@@ -1,0 +1,2275 @@
+\documentclass[11pt,a4paper,openany,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[left=29mm,right=29mm,top=26mm,bottom=23mm,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{inkgreen}{HTML}{213F39}
+\usepackage[unicode,colorlinks,linkcolor=inkgreen,citecolor=inkgreen,urlcolor=inkgreen,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newtheoremstyle{resultstyle}
+  {10pt plus 2pt}{7pt plus 2pt}{\normalfont}{}{\bfseries\color{inkgreen}}{.}{0.65em}{}
+\theoremstyle{resultstyle}
+\newtheorem{statement}{Result}[chapter]
+\newtheorem{supportstatement}{Auxiliary Result}
+\renewcommand{\thesupportstatement}{S\ifnum\value{supportstatement}<10 0\fi\arabic{supportstatement}}
+\newenvironment{requiredsupport}[3]{\clubpenalty=10000\begin{supportstatement}[#3]\leavevmode\label{aux:#1}\label{support:#2}\ignorespaces}{\end{supportstatement}}
+\newenvironment{result}[2]{\clubpenalty=10000\begin{statement}[\textnormal{[#1]} #2]\leavevmode\label{res:#1}\ignorespaces}{\end{statement}}
+\newcommand{\proofsupport}[2]{\par\noindent\phantomsection\label{support:#1}\textbf{Proof support (#2).}\enspace\ignorespaces}
+\newtheorem{lemma}[statement]{Lemma}
+\newtheorem{theorem}[statement]{Theorem}
+\newtheorem{proposition}[statement]{Proposition}
+\newtheorem{corollary}[statement]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[statement]{Definition}
+\newtheorem{example}[statement]{Example}
+\newtheorem{remark}[statement]{Remark}
+\numberwithin{equation}{chapter}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\op}{\mathrm{op}}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\Cg}{Cg}
+\DeclareMathOperator{\Sg}{Sg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Mod}{Mod}
+\DeclareMathOperator{\HSP}{HSP}
+
+\hypersetup{pdftitle={Universal Algebra},pdfauthor={MathGenome},
+  pdfsubject={Terms, varieties, congruences, and algebraic theories}}
+
+\newcommand{\scopeid}[2]{\hyperref[#1:#2]{#2}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispdfpagelabel{Cover}
+\thispagestyle{empty}
+\vspace*{0.17\textheight}
+{\large\color{inkgreen}MathGenome\par}
+\vspace{1.2em}
+{\color{inkgreen}\noindent\rule{\linewidth}{0.7pt}\par}
+\vspace{2.2em}
+{\raggedright\Huge\bfseries Universal Algebra\par}
+\vspace{1.5em}
+{\Large Equations, Congruences,\\[0.25em] and Algebraic Theories\par}
+\vfill
+{\large November 2026\par}
+\end{titlepage}
+\frontmatter
+\hypersetup{pageanchor=true}
+\tableofcontents
+
+\chapter*{Scope and conventions}
+\addcontentsline{toc}{chapter}{Scope and conventions}
+
+Universal algebra studies constructions shared by groups, rings, modules, lattices, and other structures specified by operations. A signature records the arity of each operation. Terms allow operations to be composed freely, equations specify classes of models, and congruences control which identifications are compatible with the operations. These three ideas lead to the representation of algebras by subdirect products and to the description of equational theories by finitary monads.
+
+All signatures in the main text are single sorted and finitary. The set of operation symbols may be infinite. A symbol of arity zero chooses an element, and the zeroth power of a set is a singleton. In Chapters~1--5 the carriers of algebras are nonempty. A subuniverse is a subset closed under the operations, and a subalgebra has nonempty carrier. The product of an empty family is the one-element algebra. Chapter~6 works over all sets and explicitly allows empty carriers when the signature permits them. Result~\ref{res:B11} concerns finitary monads on the base categories specified in its statement.
+
+We order congruences by inclusion and write \(0,1\) for the diagonal and full relations. Relation composition is read from left to right: \(a(\alpha\circ\beta)c\) means that \(a\mathrel\alpha b\mathrel\beta c\) for some \(b\). In this book, simple algebras and subdirectly irreducible algebras are nontrivial. The subdirect representation of the one-element algebra uses the empty product. We work in classical set theory. Products, maximality arguments, and ultrafilter extensions indicate where choice is used.
+
+The development uses the free term algebra before the HSP theorem. The quotient construction and free algebra then supply the term conditions in Chapter~4. In Chapter~5 the least nonzero congruence of a subdirectly irreducible algebra governs its role as a quotient. Chapter~6 returns to substitution, now as composition of arrows between finite powers, and uses filtered colimits to recover operations on arbitrary sets.
+
+\chapter*{Formalization scope}
+\phantomsection
+\addcontentsline{toc}{chapter}{Formalization scope}
+
+These two lists define the full formalization scope. The
+\textbf{78 required entries} consist of 68 main results and 10
+independently required auxiliary results. Each ID links to its
+complete statement.
+
+\section*{Required main results}
+\noindent\begin{tabular}{@{}lr*{12}{@{\hspace{0.6em}}l}@{}}
+Chapter & Count & \multicolumn{12}{l}{Required statement IDs} \\
+\hline
+1 & 12 & \scopeid{res}{A01} & \scopeid{res}{A02} & \scopeid{res}{A03} & \scopeid{res}{A04} & \scopeid{res}{A05} & \scopeid{res}{A06} & \scopeid{res}{A07} & \scopeid{res}{A08} & \scopeid{res}{A09} & \scopeid{res}{A10} & \scopeid{res}{A11} & \scopeid{res}{A12} \\
+2 & 11 & \scopeid{res}{B01} & \scopeid{res}{B02} & \scopeid{res}{B03} & \scopeid{res}{B04} & \scopeid{res}{B05} & \scopeid{res}{B06} & \scopeid{res}{B07} & \scopeid{res}{B08} & \scopeid{res}{B09} & \scopeid{res}{B10} & \scopeid{res}{B11} \\
+3 & 11 & \scopeid{res}{C01} & \scopeid{res}{C02} & \scopeid{res}{C03} & \scopeid{res}{C04} & \scopeid{res}{C05} & \scopeid{res}{C06} & \scopeid{res}{C07} & \scopeid{res}{C08} & \scopeid{res}{C09} & \scopeid{res}{C10} & \scopeid{res}{C11} \\
+4 & 12 & \scopeid{res}{D01} & \scopeid{res}{D02} & \scopeid{res}{D03} & \scopeid{res}{D04} & \scopeid{res}{D05} & \scopeid{res}{D06} & \scopeid{res}{D07} & \scopeid{res}{D08} & \scopeid{res}{D09} & \scopeid{res}{D10} & \scopeid{res}{D11} & \scopeid{res}{D12} \\
+5 & 11 & \scopeid{res}{E01} & \scopeid{res}{E02} & \scopeid{res}{E03} & \scopeid{res}{E04} & \scopeid{res}{E05} & \scopeid{res}{E06} & \scopeid{res}{E07} & \scopeid{res}{E08} & \scopeid{res}{E09} & \scopeid{res}{E10} & \scopeid{res}{E11} \\
+6 & 11 & \scopeid{res}{F01} & \scopeid{res}{F02} & \scopeid{res}{F03} & \scopeid{res}{F04} & \scopeid{res}{F05} & \scopeid{res}{F06} & \scopeid{res}{F07} & \scopeid{res}{F08} & \scopeid{res}{F09} & \scopeid{res}{F10} & \scopeid{res}{F11} \\
+\end{tabular}
+
+\section*{Required auxiliary results}
+\noindent\begin{tabular}{@{}*{10}{l}@{}}
+\scopeid{aux}{S01} & \scopeid{aux}{S02} & \scopeid{aux}{S03} & \scopeid{aux}{S04} & \scopeid{aux}{S05} & \scopeid{aux}{S06} & \scopeid{aux}{S07} & \scopeid{aux}{S08} & \scopeid{aux}{S09} & \scopeid{aux}{S10} \\
+\end{tabular}
+
+\section*{What must be checked}
+\begin{itemize}
+\item For every listed statement, record the Lean definition,
+construction, or checked theorem that covers its full mathematical
+content. Preserve its hypotheses and all conclusions, including any
+explicitly required example or counterexample. A verified equivalent
+declaration may be reused when the correspondence is checked.
+Several statement IDs can be covered by one implementation or task.
+
+\item The source map identifies the dependencies of the printed proofs.
+Unnumbered steps are checked within the results whose proofs use them.
+An equivalent checked proof may use different steps and dependencies.
+Every listed auxiliary still requires coverage.
+
+\item The required material consists of these lists and the proof
+obligations they entail. Background, incidental examples, remarks, and
+further reading beyond that material are outside the scope. Historical
+material removed from the current edition is outside the checklist.
+\end{itemize}
+
+\mainmatter
+\chapter{Signatures, terms, and algebraic constructions}
+\label{ch:foundations}
+
+A signature specifies which operations a carrier must support. The laws satisfied by those operations enter later. We first construct terms and explain how evaluating them interacts with homomorphisms, generated subalgebras, products, and quotients. Throughout this chapter carriers are nonempty. A subset closed under the operations is allowed to be empty.
+
+\section{Operations and evaluation}
+
+\begin{result}{A01}{Finitary single-sorted signatures}
+A finitary single-sorted signature consists of a set \(\Sigma\) of operation symbols and a function \(\mathsf{ar}\colon\Sigma\to\NN\). A \(\Sigma\)-algebra on a nonempty set \(A\) interprets each \(\sigma\) as a function \(\sigma^A\colon A^{\mathsf{ar}(\sigma)}\to A\). Nullary symbols specify elements of \(A\).
+\end{result}
+
+\begin{proof}
+Here \(A^n\) means the set of ordered \(n\)-tuples in \(A\), including the singleton \(A^0=\{()\}\). A function \(A^0\to A\) is therefore determined by its value at \(()\). Finitarity restricts the arity of each operation. The set of symbols can be infinite.
+
+See \cite[Chapter II, Definitions 1.1--1.3]{bs} and \cite[Section 1, Definition 1]{valeriote}.
+\end{proof}
+
+\begin{result}{A02}{Terms, assignments, and finite support}
+For a set \(X\) of variables, a \(\Sigma\)-term over \(X\) is a variable or an expression \(\sigma(t_1,\ldots,t_n)\), with \(n=\mathsf{ar}(\sigma)\) and each \(t_i\) a term. Terms are built by finitely many such steps. Each assignment \(u\colon X\to A\) into a \(\Sigma\)-algebra gives a unique evaluation \(t\mapsto t^A(u)\), and the value of \(t\) depends only on its finite set of occurring variables.
+\end{result}
+
+\begin{proof}
+Use the arities in Result~\ref{res:A01} to represent expressions by finite rooted ordered trees. A leaf is tagged as a variable or a nullary symbol, and an internal vertex has the prescribed ordered list of children. The tags distinguish a variable from a symbol even if their names coincide. Evaluation starts at the leaves with \(u(x)\) and \(\sigma^A()\), respectively, and uses
+\[
+  \bigl(\sigma(t_1,\ldots,t_n)\bigr)^A(u)
+  =\sigma^A\bigl(t_1^A(u),\ldots,t_n^A(u)\bigr).
+\]
+This recursion defines evaluation on all finite trees, and induction gives uniqueness. The support of a variable is its singleton, that of a nullary symbol is empty, and the support at a composite is the union of the supports of its children. Each support is finite. Two assignments agreeing on that support give equal values at each relevant leaf and thus at the root. A term is \emph{closed} if its support is empty.
+See \cite[Chapter II, Definitions 10.1--10.2]{bs}.
+\end{proof}
+
+\begin{result}{A03}{Homomorphisms and naturality of evaluation}
+A homomorphism \(h\colon A\to B\) is a map satisfying \(h(\sigma^A(\mathbf a))=\sigma^B(h\mathbf a)\) for every basic operation, where \(h\mathbf a\) is taken componentwise. For each term \(t\) and assignment \(u\colon X\to A\),
+\[
+  h\bigl(t^A(u)\bigr)=t^B(h\circ u).
+\]
+Identities and composites are homomorphisms. A bijective homomorphism has a homomorphic inverse. An embedding in this signature is an injective homomorphism.
+\end{result}
+
+\begin{proof}
+Use the evaluation recursion in Result~\ref{res:A02}. For a variable the formula is \(h(u(x))=(h\circ u)(x)\). The nullary case is exactly preservation of the designated element. At a composite, first move \(h\) through its outer basic operation and then apply the inductive formula to each child. The identity preserves every operation, and the defining equalities for two homomorphisms compose. If \(h\) is bijective, take any tuple \(\mathbf b\) in \(B\) and apply the defining equality to \(h^{-1}\mathbf b\). Applying \(h^{-1}\) to that equality proves operation preservation by the inverse, including constants when the tuple is empty. These operations of composing and taking identities give the category of algebras and homomorphisms.
+See \cite[Chapter II, Definitions 2.1 and 6.1 and Theorems 6.5 and 10.3]{bs}.
+\end{proof}
+
+\section{Closed subsets, images, and products}
+
+\begin{result}{A04}{Subuniverses and subalgebras}
+A subuniverse of \(A\) is a subset \(S\) closed under the basic operations, including all nullary operations. Arbitrary intersections of subuniverses are subuniverses, with the empty intersection equal to \(A\). A nonempty subuniverse defines a subalgebra by restriction. Closure under the basic operations is equivalent to closure under all term evaluations on finite tuples of elements of \(S\), including closed terms.
+\end{result}
+
+\begin{proof}
+For a tuple in the intersection, each coordinate belongs to every member of the family. Thus the operation value belongs to each member. Every nullary value also belongs to every member. Restriction to a nonempty subuniverse gives all required functions and the inclusion is a homomorphism. Closure under term evaluations follows by induction using Result~\ref{res:A02}. Conversely the terms \(\sigma(x_1,\ldots,x_n)\), with variables chosen distinct for positive \(n\), and the nullary terms recover the basic operations. With a nullary symbol every subuniverse contains its value, so every intersection is nonempty. Without nullary symbols the empty set is closed because there is no tuple in it of any positive arity.
+See \cite[Chapter II, Definitions 2.2--2.3 and Theorem 2.4]{bs} and \cite[Section 1, Definition 2 and Proposition 3]{valeriote}.
+\end{proof}
+
+\begin{result}{A05}{Generated subuniverses and finite support}
+For \(S\subseteq A\), let \(\Sg_A(S)\) be the smallest subuniverse containing \(S\). It consists of the values of terms with their occurring variables assigned elements of \(S\). The operator \(\Sg_A\) is extensive, monotone, and idempotent. Moreover
+\[
+ \Sg_A(S)=\bigcup_{\substack{S_0\subseteq S\\ S_0\text{ finite}}}\Sg_A(S_0).
+\]
+It preserves nonempty directed unions of subsets. Two homomorphisms that agree on \(S\) agree on \(\Sg_A(S)\).
+\end{result}
+
+\begin{proof}
+The smallest subuniverse exists by Result~\ref{res:A04}, as the intersection of all subuniverses containing \(S\). The set of indicated term values contains \(S\), using variable terms. To apply an operation to finitely many term values, rename the finitely many variable lists to be disjoint and graft the terms under the new operation symbol. For a nullary operation simply use its closed term. Hence the term values form a subuniverse. Every subuniverse containing \(S\) contains these values by Result~\ref{res:A04}. For \(S=\varnothing\) only closed terms contribute.
+
+The closure identities follow from minimality. By Result~\ref{res:A02}, every individual evaluation uses only finitely many elements of \(S\), proving the union formula. If a nonempty family of subsets is directed by inclusion, any finite subset of its union lies in one member. The formula then gives preservation of the union. Finally, the two homomorphisms evaluate each term using the same images of its occurring variables, by Result~\ref{res:A03}.
+See \cite[Chapter II, Definition 3.1 and Theorems 3.2, 6.2, and 6.6]{bs}.
+\end{proof}
+
+\begin{result}{A06}{Images, inverse images, and generated images}
+Let \(h\colon A\to B\) be a homomorphism. Images and inverse images of subuniverses are subuniverses in their respective carriers. The full image \(h(A)\) has the unique subalgebra structure making the inclusion into \(B\) a homomorphism. The map \(h\) factors through it as a surjection followed by this inclusion. For \(S\subseteq A\),
+\[
+  h\bigl(\Sg_A(S)\bigr)=\Sg_B(h(S)).
+\]
+\end{result}
+
+\begin{proof}
+Given a tuple from the image of a subuniverse, choose one preimage of each of its finitely many entries in that subuniverse. Apply the source operation there and then apply \(h\). This realizes the target operation value in the image. A target constant is the image of the corresponding source constant. For inverse images, apply \(h\) to the operation on any tuple whose images belong to the target subuniverse, and use target closure. These arguments allow an empty inverse image or image of a subuniverse. The full image is nonempty since \(A\) is; the induced operations are forced by the inclusion, and the corestriction of \(h\) is a surjective homomorphism.
+
+By Result~\ref{res:A05} any value from \(\Sg_A(S)\) is obtained from finitely many entries of \(S\). By naturality in Result~\ref{res:A03}, its image is the same term evaluated at their images. Conversely one can lift the finitely many parameters in a term value of \(\Sg_B(h(S))\) to \(S\) and evaluate the term there. A closed term requires no chosen parameters.
+See \cite[Chapter II, Theorems 2.4, 6.3, and 6.6 and Definition 6.4]{bs}.
+\end{proof}
+
+\begin{result}{A07}{Products and separation by coordinates}
+For a family \((A_i)_{i\in I}\) of \(\Sigma\)-algebras indexed by a set, the Cartesian product with coordinatewise operations is a product in the category of \(\Sigma\)-algebras. The empty product is the one-element algebra. A family of homomorphisms \(f_i\colon B\to A_i\) induces an injective homomorphism into the product exactly when every pair of distinct elements of \(B\) has distinct images in at least one coordinate.
+\end{result}
+
+\begin{proof}
+In the category from Result~\ref{res:A03}, the axiom of choice ensures that the Cartesian product of nonempty carriers is nonempty. The empty product is the singleton whose element is the empty tuple. Define each operation by taking its value in each coordinate, including the nullary constants. The coordinate projections preserve operations. A map to the product is uniquely determined by its coordinate maps, and \(b\mapsto(f_i(b))_{i\in I}\) preserves all operations because it does so on each coordinate. Equality in the product is equality at every coordinate, which gives the separation criterion. If \(I=\varnothing\), the separation requirement says \(B\) has no pair of distinct elements, exactly the condition for the unique map from \(B\) to the singleton to be injective.
+See \cite[Chapter II, Definitions 7.8, 7.11, and 7.13, Theorem 7.12, and Lemma 7.14]{bs}.
+\end{proof}
+
+\section{Congruences and passage to quotients}
+
+\begin{result}{A08}{Congruences and their generation}
+A congruence on \(A\) is an equivalence relation compatible with every basic operation. Compatibility means that \((a_i,b_i)\in\theta\) for each input gives \((\sigma^A(\mathbf a),\sigma^A(\mathbf b))\in\theta\). Equivalently the relation is compatible with all term operations. Arbitrary intersections are congruences. For every relation \(R\subseteq A^2\) there is a smallest congruence containing \(R\), denoted \(\Cg_A(R)\).
+\end{result}
+
+\begin{proof}
+Use the term recursion of Result~\ref{res:A02}. For a variable, related inputs give related outputs by the hypothesis on inputs. A nullary value is related to itself. At an internal node apply compatibility to the outputs for its immediate subterms. This proves term compatibility by induction. Applying term compatibility to the basic operations recovers the original condition. Equivalence and operation compatibility are preserved by intersection, and the empty intersection is the total relation \(\nabla_A=A^2\), which is a congruence. Intersecting all congruences containing \(R\) therefore gives \(\Cg_A(R)\). In particular \(\Cg_A(\varnothing)\) is the diagonal relation.
+See \cite[Chapter II, Definitions 5.1--5.2 and Theorems 5.3 and 5.5]{bs}.
+\end{proof}
+
+\begin{result}{A09}{Quotient algebras and their universal property}
+For a congruence \(\theta\) on \(A\), the quotient set \(A/\theta\) has a unique algebra structure for which \(q_\theta\colon A\to A/\theta\) is a homomorphism. A homomorphism \(h\colon A\to B\) factors through \(q_\theta\) if and only if \(h(a)=h(a')\) whenever \((a,a')\in\theta\). The factor is unique.
+\end{result}
+
+\begin{proof}
+Define \(\sigma^{A/\theta}([a_1],\ldots,[a_n])=[\sigma^A(a_1,\ldots,a_n)]\). Compatibility in Result~\ref{res:A08} ensures independence of every representative. For \(n=0\) the quotient value is the class of the source constant. The formula is forced because each quotient tuple has representatives in \(A\), and it makes \(q_\theta\) a surjective homomorphism. The quotient by \(\nabla_A\) is the one-element algebra.
+
+If \(h\) is constant on each class, set \(\bar h([a])=h(a)\). The operation formula and the homomorphism law for \(h\) show that \(\bar h\) is a homomorphism. Any factor through \(q_\theta\) is constant on classes, and surjectivity gives uniqueness of the factor.
+See \cite[Chapter II, Section 5 and Theorem 6.10]{bs} and \cite[Section 1, Definition 8 and Theorem 9]{valeriote}.
+\end{proof}
+
+\begin{result}{A10}{Kernels and the first isomorphism theorem}
+For a homomorphism \(h\colon A\to B\), its kernel relation
+\[
+  \ker(h)=\{(a,a')\in A^2\mid h(a)=h(a')\}
+\]
+is a congruence and \(A/\ker(h)\cong h(A)\). Every congruence is the kernel of its quotient map.
+\end{result}
+
+\begin{proof}
+Equality of images is an equivalence relation. Applying the homomorphism identity to a pair of tuples with equal images shows that the output pair also has equal images. By Results~\ref{res:A06} and \ref{res:A09} the corestriction to \(h(A)\) gives a homomorphism \([a]\mapsto h(a)\) on \(A/\ker(h)\). It is onto by the definition of the image. If two classes have equal images, their representatives are related by \(\ker(h)\), proving injectivity. Result~\ref{res:A03} gives a homomorphic inverse. For any \(\theta\), equality of \(q_\theta(a)\) and \(q_\theta(a')\) is exactly membership in \(\theta\).
+See \cite[Chapter II, Definition 6.7 and Theorems 6.8 and 6.12]{bs}.
+\end{proof}
+
+\begin{result}{A11}{Congruence correspondence and iteration of quotients}
+Pullback along \(q_\theta\) gives an order isomorphism
+\[
+  \Con(A/\theta)\ \cong\ [\theta,\nabla_A]\ \subseteq\ \Con(A).
+\]
+For \(\theta\subseteq\phi\), let \(\phi/\theta\) denote the congruence on \(A/\theta\) corresponding to \(\phi\). Then \((A/\theta)/(\phi/\theta)\cong A/\phi\).
+\end{result}
+
+\begin{proof}
+The pullback of a congruence along a homomorphism is an equivalence relation compatible with the operations. In this case it contains \(\theta\) since equal quotient classes are related. For the inverse, put \(([a],[b])\in\phi/\theta\) when \((a,b)\in\phi\). Replacing either representative changes it by a \(\theta\)-pair and hence a \(\phi\)-pair. It follows that the formula is independent of representatives and gives an equivalence relation. The quotient operation formula and compatibility of \(\phi\) give compatibility of \(\phi/\theta\). Both correspondences preserve inclusion, and their composites give the original relations by the formula and surjectivity. By Result~\ref{res:A09} the homomorphism \(A/\theta\to A/\phi\), \([a]_\theta\mapsto[a]_\phi\), factors \(q_\phi\). It is onto with kernel \(\phi/\theta\). Result~\ref{res:A10} now gives the iterated quotient.
+See \cite[Chapter II, Definitions 6.13 and 6.16 and Theorems 6.15 and 6.20]{bs}.
+\end{proof}
+
+\begin{result}{A12}{Saturation and congruences on groups and modules}
+For a subalgebra \(B\subseteq A\) and a congruence \(\theta\) on \(A\), the saturation \(B^\theta=q_\theta^{-1}(q_\theta(B))\) is a subalgebra, and
+\[
+  B/(\theta\cap B^2)\ \cong\ q_\theta(B)\
+  \cong\ B^\theta/(\theta\cap (B^\theta)^2).
+\]
+On a group with its group signature, congruences correspond to normal subgroups by the class of the unit. On a left \(R\)-module with its module signature, congruences correspond to \(R\)-submodules by the class of zero.
+\end{result}
+
+\begin{proof}
+The saturation is a subuniverse by Result~\ref{res:A06}, and contains the nonempty \(B\). Both restricted maps into \(q_\theta(B)\) are surjective homomorphisms. Their kernels are the two indicated restrictions of \(\theta\), so Result~\ref{res:A10} gives both isomorphisms.
+
+\proofsupport{a12-group-module-signatures}{A12 and B08: group and module operations}
+The group signature consists of binary multiplication, unary inverse, and the nullary unit. For left modules over a fixed unital ring \(R\), use binary addition, unary negation, nullary zero, and one unary operation \(a\mapsto ra\) for each \(r\in R\).
+
+For a group congruence \(\theta\), its unit class \(N\) is closed under multiplication and inversion by compatibility. Conjugating any relation \(a\mathrel{\theta}1\) by a fixed group element yields another such relation, so \(N\) is normal. Multiplying \(g\mathrel{\theta}h\) on the right by \(h^{-1}\) gives \(gh^{-1}\mathrel{\theta}1\), and the converse is obtained by multiplying on the right by \(h\).
+
+Given a normal subgroup \(N\), the condition \(gh^{-1}\in N\) is an equivalence relation by the subgroup laws. If \(g_1h_1^{-1}\) and \(g_2h_2^{-1}\) belong to \(N\), then
+\[
+ (g_1g_2)(h_1h_2)^{-1}
+ =\bigl(g_1(g_2h_2^{-1})g_1^{-1}\bigr)(g_1h_1^{-1})\in N .
+\]
+Also \(g^{-1}h=g^{-1}(hg^{-1})g\) lies in \(N\) whenever \(gh^{-1}\in N\), so the relation respects inversion. The unit is related to itself. This is a congruence with unit class \(N\).
+
+For a module congruence the zero class is closed under addition, negation, and all scalar operations, hence is a submodule. Adding \(-b\) to \(a\mathrel{\theta}b\) shows that \(a-b\) lies in the zero class, and adding \(b\) gives the converse. Given an \(R\)-submodule \(M\), the relation \(a-b\in M\) is an equivalence relation by additive subgroup closure. Addition adds the differences, negation negates them, and multiplication by \(r\) multiplies the difference by that scalar. Thus this is a congruence and its zero class is \(M\). Each correspondence preserves inclusion in both directions.
+See \cite[Chapter II, Section 5, Definition 6.16, Lemma 6.17, and Theorem 6.18]{bs}.
+\end{proof}
+\chapter{Term algebras, free objects, and presentations}
+\label{ch:free}
+
+The term algebra puts operations on expressions themselves. Its universal property makes evaluation and substitution into homomorphisms. Quotients of term algebras then describe two constructions: imposing all the identities of a class and imposing specified relations on chosen generators.
+
+\section{Syntax as a free algebra}
+
+\begin{result}{B01}{The absolute term algebra}
+Write \(T_\Sigma(X)\) for the set of \(\Sigma\)-terms over \(X\). Grafting ordered trees to a new root labeled \(\sigma\) defines its basic operation for \(\sigma\). Variable leaves give an injective map \(\iota_X\colon X\to T_\Sigma(X)\). The set of terms is nonempty precisely when \(X\) is nonempty or \(\Sigma\) has a nullary symbol.
+\end{result}
+
+\begin{proof}
+Grafting is the constructor for the corresponding expression in Result~\ref{res:A02}. For arity zero it makes the one-vertex tree tagged by that symbol. Distinct variables give distinct tagged trees. A variable leaf or a nullary leaf supplies a term whenever either is available. Conversely every finite rooted term tree has a leaf, and each possible leaf comes from one of these two sources. Thus when \(X=\varnothing\) and there are no nullaries, the construction yields an empty carrier.
+See \cite[Chapter II, Definitions 10.1 and 10.4 and Theorem 10.8]{bs}.
+\end{proof}
+
+\begin{result}{B02}{The universal property of the term algebra}
+Assume \(T_\Sigma(X)\) is nonempty. Every map \(u\colon X\to A\) to a \(\Sigma\)-algebra extends uniquely to a homomorphism \(\operatorname{ev}_u\colon T_\Sigma(X)\to A\). The extension is natural in \(X\) and \(A\), and its universal property determines the algebra and the variable map up to unique generating-map-preserving isomorphism.
+\end{result}
+
+\begin{proof}
+Extend \(u\) by evaluation as in Result~\ref{res:A02}. The evaluation rule for a composite is the homomorphism law for grafting. Any homomorphism extending \(u\) has the same value on the variable leaves and, by operation preservation, on every term. For a homomorphism \(h\colon A\to B\), Result~\ref{res:A03} gives \(h\operatorname{ev}_u=\operatorname{ev}_{h\circ u}\). A map \(v\colon X'\to X\) gives a homomorphism of term algebras by renaming variable leaves whenever the source and target term algebras are in the nonempty category. Its composite with \(\operatorname{ev}_u\) agrees with \(\operatorname{ev}_{u\circ v}\) on variables and hence everywhere. Thus the bijection between extending homomorphisms and assignments is natural.
+
+If two pairs \((F,\iota)\) and \((F',\iota')\) have the property, extend each generating map along the other. Both composites extend the original generating maps, so both are identities by uniqueness. This also shows uniqueness of the isomorphism.
+See \cite[Chapter II, Definition 10.5, Lemma 10.6, and Theorems 10.7--10.8]{bs}.
+\end{proof}
+
+\begin{result}{B03}{The empty set of generators}
+In the category of all nonempty \(\Sigma\)-algebras, an initial object exists precisely when \(\Sigma\) has a nullary symbol. When it exists it is \(T_\Sigma(\varnothing)\).
+\end{result}
+
+\begin{proof}
+With a nullary symbol, apply Results~\ref{res:B01} and \ref{res:B02} to the unique empty assignment. Without nullary symbols, equip the two-element set \(\{0,1\}\) with every \(n\)-ary basic operation interpreted as first projection. Every \(n\) here is positive. From any nonempty algebra into this algebra both constant maps are homomorphisms, since applying any operation to a constant tuple returns that constant. They are distinct, which precludes initiality in the category of all nonempty \(\Sigma\)-algebras.
+See \cite[Chapter II, Definitions 10.4--10.5 and Theorem 10.8]{bs} for the variable and nullary conventions for free term algebras.
+\end{proof}
+
+\begin{result}{B04}{Simultaneous substitution}
+For sets of variables \(X,Y,Z\) and maps \(s\colon X\to T_\Sigma(Y)\), \(t\colon Y\to T_\Sigma(Z)\), let \(\widehat{s}\) and \(\widehat{t}\) be the operation-preserving maps obtained by simultaneously replacing the corresponding variable leaves. Substitution of each variable by itself acts as the identity, and
+\[
+  \widehat t\circ\widehat s=\widehat{\widehat t\circ s},
+  \qquad
+  \operatorname{ev}_v\circ\widehat s
+    =\operatorname{ev}_{\operatorname{ev}_v\circ s}
+\]
+for any assignment \(v\colon Y\to A\).
+\end{result}
+
+\begin{proof}
+On the term trees from Result~\ref{res:A02}, define \(\widehat s\) recursively by replacing a variable \(x\) with \(s(x)\), keeping nullary symbols, and rebuilding each interior node on the new children. This is the unique operation-preserving map with its specified variable values. The recursion also applies when a term set is empty, in which case the relevant function out of it is empty. The recursive evaluation in Result~\ref{res:A02} preserves each operation by its defining clause. Both composite formulas compare operation-preserving functions whose values on each source variable agree. They therefore agree on every term by structural induction. Substitution of the generating variable map agrees with the identity on variables and thus on every term.
+See \cite[Chapter II, Theorem 10.8 and Definition 14.15]{bs}.
+\end{proof}
+
+\section{Free algebras inside classes}
+
+\begin{result}{B05}{Relative free algebras from evaluation kernels}
+Let \(\mathcal K\) be a class of \(\Sigma\)-algebras and suppose \(T_\Sigma(X)\) is nonempty. Set
+\[
+ \theta_{\mathcal K,X}
+   =\bigcap_{\substack{A\in\mathcal K\\u:X\to A}}\ker(\operatorname{ev}_u),
+ \qquad
+ F_{\mathcal K}(X)=T_\Sigma(X)/\theta_{\mathcal K,X}.
+\]
+Every map from \(X\) into \(A\in\mathcal K\) extends uniquely to a homomorphism from \(F_{\mathcal K}(X)\) with the specified generator values. Also \(F_{\mathcal K}(X)\) embeds into a set-indexed product of members of \(\mathcal K\).
+\end{result}
+
+\begin{proof}
+The kernel intersection denotes the relation of agreement under all the indicated evaluations. Each evaluation kernel is a congruence by Result~\ref{res:A10}. Their intersection is a congruence by Result~\ref{res:A08}. The factorization property in Result~\ref{res:A09} gives the desired homomorphisms. By Result~\ref{res:B02} their composites with the projection are unique, and the projection is onto.
+
+For each pair of terms outside \(\theta_{\mathcal K,X}\), select one model and evaluation distinguishing that pair. Only a set of pairs is involved. For a proper class of models, one may take the least rank at which witnesses exist for each pair, then make the choices within a common set containing witnesses for all pairs. Factoring these evaluations through \(F_{\mathcal K}(X)\) gives a family separating distinct quotient elements. Result~\ref{res:A07} supplies the embedding. If there is no pair to separate, the quotient is a singleton and the empty product suffices. This also covers \(\mathcal K=\varnothing\), for which the kernel intersection is the total relation.
+See \cite[Chapter II, Definition 10.9 and Theorems 10.10 and 10.12]{bs} and \cite[Section 2, Proposition 14]{valeriote}.
+\end{proof}
+
+\begin{result}{B06}{When the relative free algebra belongs to the class}
+If \(\mathcal K\) is closed under isomorphism, subalgebras, and set-indexed products including the empty one, then \(F_{\mathcal K}(X)\) of Result~\ref{res:B05} belongs to \(\mathcal K\) and is free there on \(X\). If \(\mathcal K\) contains a model with two distinct elements, the quotient variable map is injective. If \(\mathcal K\) is nonempty and every member is a singleton, then \(F_{\mathcal K}(X)\) is a singleton. In any case, the map induced into an \(A\in\mathcal K\) by a generating assignment \(u\colon X\to A\) is onto.
+\end{result}
+
+\begin{proof}
+The embedding from Result~\ref{res:B05} identifies the quotient with a nonempty subalgebra of a product from \(\mathcal K\), proving membership and hence the universal property internal to the class. To see that distinct variables remain distinct when there is a model with two different elements, assign those elements to the respective variables and assign one of them to each remaining variable. This evaluation distinguishes them. In singleton models all evaluations agree on any pair of terms, so the relation used for the quotient is total. Finally \(T_\Sigma(X)\) is generated by its variables, since its operations are the term constructors. Results~\ref{res:A05} and \ref{res:A06} identify the image of the induced homomorphism with the subuniverse generated by \(u(X)\), proving surjectivity under the stated hypothesis.
+See \cite[Chapter II, Theorem 10.10, Corollary 10.11, and Theorem 10.12]{bs}.
+\end{proof}
+
+\begin{result}{B07}{Algebras presented by generators and relations}
+Suppose a class \(\mathcal K\) is closed under surjective homomorphic images and has a free algebra \(F(X)\) with generating map \(\iota\colon X\to F(X)\). For \(R\subseteq F(X)^2\) the quotient \(F(X)/\Cg_{F(X)}(R)\) is universal for marked algebras in \(\mathcal K\) that satisfy the relations \(R\) at their marked generators. If \(X\) generates \(A\in\mathcal K\), a presentation is obtained by using the kernel of the induced map \(F(X)\to A\). In particular one may take \(X\) to be the entire nonempty carrier and use Result~\ref{res:B06} when its closure hypotheses hold.
+\end{result}
+
+\begin{proof}
+For a marked algebra \((A,u)\) extend \(u\) to \(\widehat u\colon F(X)\to A\). The relation \(R\) holds for that marking exactly if \(R\subseteq\ker(\widehat u)\). Since the kernel is a congruence by Result~\ref{res:A10}, the minimality in Result~\ref{res:A08} makes this equivalent to \(\Cg_{F(X)}(R)\subseteq\ker(\widehat u)\). Result~\ref{res:A09} gives the unique factorization, and closure under images ensures the quotient is in \(\mathcal K\). The quotient marking itself satisfies \(R\). The image of \(\widehat u\) is a subuniverse containing \(u(X)\), by Result~\ref{res:A06}. It is all of \(A\) when the marking generates \(A\). Result~\ref{res:A10} then identifies the quotient by the kernel with \(A\). Taking \(X\) to be the carrier gives the asserted presentation via Result~\ref{res:B06}. The relations here are tested at the designated generators. An identity of the signature is tested at every assignment of its variables.
+See \cite[Chapter II, Theorems 5.5, 6.12, and 10.8 and Corollary 10.11]{bs} and \cite[Introduction]{adamek}.
+\end{proof}
+
+\begin{requiredsupport}{S01}{b08-free-group-module}{Free groups and free modules}
+For any set \(X\), signed words modulo the group cancellations form a free group on \(X\). For any unital ring \(R\), the finitely supported functions \(R^{(X)}\) with their coordinatewise left \(R\)-module operations form the free left \(R\)-module on \(X\). In the two cases the canonical generators are the positive letters and the standard basis vectors respectively. Both claims include \(X=\varnothing\).
+\end{requiredsupport}
+\begin{proof}
+For the free group, take the monoid of words in signed letters from \(X\) and impose cancellation of each adjacent letter and its inverse in either order, by a monoid congruence. The empty word is its unit, and the reverse word with each sign switched gives an inverse. Evaluating words at the assigned group elements and their inverses respects cancellation, giving the unique extension because the letters generate the resulting group. The free module \(R^{(X)}\) consists of the finitely supported functions on \(X\). An assignment \(u\) extends by \((a_x)\mapsto\sum_{x\in X}a_xu(x)\), uniquely because the standard basis generates.
+The coordinatewise operations preserve finite support, since a sum is supported on the union of the two supports and scalar multiplication cannot enlarge support. For the empty set these models are the trivial group and the zero module.
+See \cite[Chapter II, Sections 1 and 10]{bs}.
+\end{proof}
+
+\begin{result}{B08}{Presentations of groups and modules}
+In the group signature, a presentation with equation pairs \(p=q\) in the free group is the quotient by the normal closure of the elements \(pq^{-1}\). A left \(R\)-module presentation with equations \(p=q\) in the free module \(R^{(X)}\) is the quotient by the submodule spanned by the elements \(p-q\).
+\end{result}
+
+\begin{proof}
+Use the free models of Auxiliary Result~\ref{aux:S01}. In both cases the congruences corresponding to subobjects in Result~\ref{res:A12} are ordered by inclusion, and a relation \(p=q\) belongs to one exactly when the indicated group element or module element belongs to the subobject. By Result~\ref{res:C02}, the group and left-module identities are preserved by surjective homomorphisms in their respective signatures. Taking the smallest such subobject proves both formulas using Result~\ref{res:B07}.
+
+See \cite[Chapter II, Sections 1 and 5 and Theorems 10.8 and 10.10]{bs}.
+\end{proof}
+
+\begin{result}{B09}{Finite support of generated congruences}
+For any set of pairs \(R\) in a finitary algebra \(A\),
+\[
+   \Cg_A(R)=\bigcup_{\substack{R_0\subseteq R\\ R_0\text{ finite}}}\Cg_A(R_0).
+\]
+In particular any equality in a presentation follows from finitely many of its relations.
+\end{result}
+
+\begin{proof}
+The congruences on the right are directed by inclusion, because two finite relation sets lie in their finite union. Their union is reflexive and symmetric. For transitivity, place both relation pairs in one member. The union is compatible with operations because the finitely many input pairs required for a given operation can all be placed in one member. For a nullary operation the required pair is reflexive. Every pair of \(R\) appears in the congruence generated by its singleton. Thus minimality from Result~\ref{res:A08} gives the inclusion of \(\Cg_A(R)\) in the union, and each member of the union lies in \(\Cg_A(R)\) by the same minimality. In the presentation of Result~\ref{res:B07}, equality in the quotient maps back to membership in its kernel congruence by Result~\ref{res:A10}.
+See \cite[Chapter II, Theorems 5.5 and 5.7]{bs}.
+\end{proof}
+
+\section{Finite presentations and filtered colimits}
+
+\begin{requiredsupport}{S02}{filtered-set-colimits}{Representatives in filtered colimits of sets}
+For a diagram of sets indexed by a small filtered category, each element of the colimit has a representative at a stage. Two representatives give the same colimit element exactly when their images agree at a common stage. Finitely many representatives and finitely many witnessed equalities between their images can be realized at one stage, including the case of an empty list.
+\end{requiredsupport}
+\begin{proof}
+Recall that a filtered category is nonempty, every pair of objects has a common successor, and parallel arrows can be made equal by postcomposition. By iteration a finite diagram has a cocone. In the colimit of a filtered diagram \(S:I\to\Set\), write \([i,x]\) for the image of \(x\in S(i)\). Two such representatives have equal image exactly when some common stage receives arrows from their stages that make the images equal. Indeed, this relation on the disjoint union of the stages is an equivalence: for transitivity, put the two witnesses in a common stage and equalize the possibly different maps from the stage of the intermediate element. It contains the generating identifications for all transition maps, and common-stage equality is itself a consequence of those identifications. The same construction handles finitely many equalities and representatives simultaneously: bring their finitely many witnessing stages into one stage and equalize the finitely many parallel routes.
+
+A finite tuple of colimit elements therefore lifts to a tuple in one stage, and two such lifts ultimately agree coordinatewise. The empty tuple can be placed at any stage.
+See \cite[Remark~2.3]{adamek} and \cite[Section~2.1]{arv}.
+\end{proof}
+
+\begin{result}{B10}{Finite presentation in a fixed equational class}
+Fix a class of nonempty \(\Sigma\)-algebras defined by identities, with all homomorphisms as its maps. An object \(A\) admits a presentation by finitely many generators and finitely many relations in that class if and only if its hom functor \(\Hom(A,-)\) preserves small filtered colimits. Here a presentation with no generators is allowed whenever the corresponding free object exists.
+\end{result}
+
+\begin{proof}
+\proofsupport{b10-equational-free}{B10: free models and quotients in the fixed equational class}
+Identities are preserved by restriction to nonempty subalgebras and by coordinatewise evaluation in products from Result~\ref{res:A07}. The empty product satisfies every identity. Isomorphisms preserve identities by Result~\ref{res:A03}. A surjective homomorphism preserves them as well. By Result~\ref{res:A02} only finitely many variables occur in each equation, so lift those values and apply naturality of evaluation. Thus Results~\ref{res:B01}, \ref{res:B06}, and \ref{res:B07} supply the free objects on nonempty sets and the quotients used below, inside the fixed class. When the empty generating set is considered, its free object is assumed to exist.
+
+\proofsupport{b10-filtered-colimits}{B10: carrier construction for filtered colimits}
+For the underlying set of a filtered colimit, use Auxiliary Result~\ref{aux:S02}. Representatives of finitely many classes can be sent to one stage. Apply the corresponding basic operation at that stage to define the operation on the colimit. Two choices of representatives or stage give equal classes, since all their finitely many equality witnesses can be combined into a further stage. A nullary operation is interpreted by its value at any stage; such values have equal images at a common stage. The carrier is nonempty, and each identity can be tested at a common stage for the finitely many variable values it uses. Hence the colimit belongs to the given class. A compatible cocone of homomorphisms factors uniquely through the carrier by sending each representative to its image, and evaluating operations at a common stage verifies the homomorphism law.
+
+Suppose \(A=F(X)/\Cg(R)\) with \(X\) nonempty and \(X,R\) finite. To lift a homomorphism to a filtered colimit, lift the images of \(X\) to a common stage. The finitely many equalities in \(R\) hold in the colimit, so after passing to a further common stage every equality holds there. This gives a homomorphism from \(A\) at that stage by Result~\ref{res:B07}. If two homomorphisms into stages give the same map to the colimit, use equality of their finitely many generator values to make the maps agree at a further stage. These are respectively surjectivity and injectivity of the canonical map from the colimit of hom sets.
+
+If the presentation used the empty set of generators, let \(I=F(\varnothing)\) and choose \(a\in I\). The free algebra \(P=F(\{x\})\) maps to \(I\) by sending \(x\) to \(a\); write this homomorphism as \(r\). Initiality of \(I\) gives \(s\colon I\to P\) with \(rs=\operatorname{id}_I\). The kernel of \(r\) is the congruence generated as in Result~\ref{res:A08} by the single pair \((x,sr(x))\), where \(x\) also denotes its image in \(P\). In fact this congruence is contained in \(\ker r\), and in the quotient the projection agrees with its composite with \(sr\) on \(x\), hence everywhere. To present a quotient of \(I\) by further finitely many relations, add their pairs after applying \(s\) to both entries. For a map that factors through \(r\), identifying the lifted pairs in \(P\) is equivalent to identifying the original pairs in \(I\), since \(rs=\operatorname{id}_I\). This gives a finite presentation on the one generator \(x\).
+
+For the converse, use the carrier of \(A\) as a set of generator names. Consider all pairs \((S,R)\), where \(S\subseteq A\) is finite nonempty and \(R\) is a finite set of pairs of terms over the carrier of \(A\), supported on \(S\), whose evaluated values in \(A\) are equal at the named elements. Form the finitely presented objects \(P_{S,R}=F(S)/\Cg(\overline R)\), where \(\overline R\) denotes the images of the term pairs in \(F(S)\). Order the pairs by componentwise inclusion. Unions of finite data give common upper bounds, and the inclusions induce homomorphisms respecting the named generators, so these objects form a directed diagram. Its canonical maps to \(A\) make \(A\) a colimit. To see this, for any compatible cocone take the image of the generator \(a\) from the stage \((\{a\},\varnothing)\) as the value of a map on \(a\in A\). Given a basic operation value \(a'=\sigma^A(a_1,\ldots,a_n)\), take a stage containing the finitely many \(a_i\) and \(a'\) and the relation \(\sigma(a_1,\ldots,a_n)=a'\). It forces the map to preserve that operation value. This works for \(n=0\) as well. Agreement on the generators at each stage gives the desired factorization and its uniqueness.
+
+If \(\Hom(A,-)\) preserves filtered colimits, \(\operatorname{id}_A\) therefore factors through some canonical map \(r\colon P_{S,R}\to A\) by a homomorphism \(s\colon A\to P_{S,R}\), with \(rs=\operatorname{id}_A\). For each of the finitely many generators \(x\) of this \(P_{S,R}\), add the relation \(x=sr(x)\) to its presentation, representing \(sr(x)\) by a term on the same generators. The congruence generated in \(P_{S,R}\) by those pairs is exactly \(\ker r\). It is contained in \(\ker r\) since \(rs=\operatorname{id}_A\). In the quotient by those pairs, the projection agrees with its composite with \(sr\) on all generators, so it identifies every pair with the same image under \(r\). To combine the relations into one presentation, lift the new pairs to terms in \(F(S)\). By Result~\ref{res:A11}, the congruence generated by the old and new pairs corresponds exactly to the least congruence in \(P_{S,R}\) containing the images of the new pairs. Result~\ref{res:A10} then identifies the resulting quotient of \(F(S)\) with \(A\).
+See \cite[Introduction, Remark 2.3, and Theorem 3.7]{adamek} for the classical statement, the set-level filtered colimit criterion, and its category-theoretic extension.
+\end{proof}
+
+\section{Finite presentability for monads}
+
+\begin{requiredsupport}{S03}{f07-free-monad-algebras}{The free algebra of a monad}
+Let \(T\) be a monad on a locally small category, with unit \(\eta\) and multiplication \(\mu\). A \(T\)-algebra \((X,a)\) has a map \(a:TX\to X\) satisfying \(a\eta_X=1_X\) and \(a\mu_X=aTa\). Then \((TP,\mu_P)\) is a \(T\)-algebra and restriction along \(\eta_P\) gives a natural bijection
+\[
+  \Hom_{T\text{-}\mathrm{Alg}}\bigl((TP,\mu_P),(X,a)\bigr)
+      \ \cong\ \Hom_{\mathcal A}(P,X)
+\]
+where \(\mathcal A\) is the base category. The inverse sends \(u\) to \(a\circ Tu\).
+\end{requiredsupport}
+\begin{proof}
+For the algebra \((TP,\mu_P)\), the structure identities are the monad's unit and associativity laws. An algebra map \(h:(TP,\mu_P)\to(X,a)\) satisfies \(h\mu_P=aTh\).
+For \(u:P\to X\), put \(h=a\circ Tu\).
+Naturality and the algebra laws give
+\[
+ h\eta_P=a\eta_Xu=u,\qquad
+ h\mu_P=a\mu_XT^2u=aT(a\circ Tu)=aTh .
+\]
+Every algebra map \(f:(TP,\mu_P)\to(X,a)\) satisfies
+\(f=f\mu_P T\eta_P=aT(f\eta_P)\), giving uniqueness.
+For \(k:P'\to P\), the map \(Tk\) preserves structure by naturality of \(\mu\). Restriction is natural in \(P\) by naturality of \(\eta\), and in \((X,a)\) by composition with an algebra map. Its inverse is then natural as well. These bijections give the free--forgetful adjunction.
+See \cite[Section~5.2]{riehl}.
+\end{proof}
+
+\begin{requiredsupport}{S04}{b11-images-colimits}{Limits, filtered colimits and regular images of monad algebras}
+Let \(\mathcal A\) be locally finitely presentable with regular epi--mono factorizations, and let \(T\) be a monad on \(\mathcal A\) preserving filtered colimits and regular epimorphisms. The forgetful functor of \(T\)-algebras creates small limits and filtered colimits. A free algebra on a finitely presentable object is finitely presentable. The regular epi--mono factorizations of underlying maps lift to algebra maps. An algebra map whose underlying map is a regular epimorphism coequalizes its kernel pair universally. Parallel algebra maps have coequalizers with underlying regular-epimorphic quotient maps.
+\end{requiredsupport}
+\begin{proof}
+Write \(F\dashv U\) for the free--forgetful adjunction of Auxiliary Result~\ref{aux:S03}.
+An object \(P\) is finitely presentable when \(\Hom(P,-)\) preserves
+small filtered colimits. Local finite presentability gives a
+locally small cocomplete category \(\mathcal A\) and a small family
+of finitely presentable objects from which every object is a
+small filtered colimit. If \(P\) is itself finitely presentable,
+its identity factors through a member of such a presentation of
+\(P\), so \(P\) is a retract of a member of the family. A retract
+is determined up to isomorphism by its split idempotent. Each member
+has a set of endomorphisms, so the finitely presentable objects
+admit a set of representatives up to isomorphism.
+
+First, the base category has the small limits needed below.
+Finite colimits of finitely presentable objects are finitely
+presentable: applying the hom functor expresses their hom sets
+as finite limits of hom sets, and filtered colimits of sets
+commute with finite limits. This set-level fact follows by realizing the entries and the equations of a finite limit at a common stage and using common-stage equality, as in Auxiliary Result~\ref{aux:S02}. The argument includes the empty diagram, whose limit is the singleton.
+For a fixed small diagram, take the
+category of cones on it whose vertices are chosen representatives
+of finitely presentable objects. This category is small, since
+the cone conditions define a subset of a small product of hom
+sets for each representative. It is filtered: a finite diagram
+of cones has a colimit cone obtained by taking the finite colimit
+of its vertices, still finitely presentable; the empty diagram
+has the initial object as its vertex. Form the filtered colimit
+of the vertices of these cones. It carries a cone induced by all
+the given cones. From any finitely presentable vertex, a map
+to this colimit factors through one of its stages. If it is a
+map of cones, that factorization is already a map of cones to
+the stage, since the structure cone of a stage is the composite
+with the colimit cone. It must therefore give the specified map
+from this finitely presentable cone to the colimit cone. This
+proves existence and uniqueness for finitely presentable
+vertices. For an arbitrary vertex, express it as a filtered
+colimit of finitely presentable objects and restrict its cone
+to them. The unique maps just constructed agree with all
+transitions, so assemble uniquely into the desired map of cones.
+Thus the colimit cone is a limit cone.
+
+Limits in the algebra category have their underlying limits in the
+base category. The structure on a limit is the unique arrow from
+its image under \(T\) with the prescribed composites into the
+components. The algebra laws follow after composing with the
+jointly monic projections. For a filtered colimit \(X=\varinjlim X_i\),
+the maps \(TX_i\to TX\) exhibit \(TX\) as the colimit of the
+\(TX_i\). The structure \(TX\to X\) is therefore prescribed by the
+structures on the \(X_i\). Use preservation by \(T^2\) for the
+multiplication law and the colimit of the \(X_i\) for the unit law.
+These formulas also give the colimit universal property for algebra
+maps. In particular \(F(P)\) is finitely presentable when \(P\) is,
+by the bijection
+\(\Hom_{T\text{-}\mathrm{Alg}}(F(P),X)\cong\Hom_{\mathcal A}(P,UX)\).
+
+For an algebra map \(h:(X,a)\to(Y,b)\), factor its underlying map
+as \(h=me\), with \(e:X\twoheadrightarrow I\) regular epic and
+\(m:I\hookrightarrow Y\) monic. The equation
+\(m e a=b(Tm)(Te)\) implies, by monicity of \(m\), that \(ea\) equalizes
+the kernel pair of \(Te\). Every regular epimorphism is a coequalizer
+of its kernel pair: the pair it originally coequalizes factors through
+that kernel pair, giving the same universal property. Since \(Te\)
+is regular epic, a unique \(c:TI\to I\) satisfies \(c(Te)=ea\).
+By naturality of the unit, \(c\eta_Ie=ea\eta_X=e\), so \(c\eta_I=1_I\).
+By naturality of multiplication, the composites of \(c\mu_I\) and
+\(c(Tc)\) with \(T^2e\) are \(ea\mu_X\) and \(ea(Ta)\), respectively,
+and are equal by the algebra law on \(X\). Since \(T^2e\) is epic, this
+is the multiplication law for \(c\). The equation \(mc=b(Tm)\)
+follows by cancellation of \(Te\). This lifts the factorization.
+If \(e\) is an algebra map with underlying regular epi, its algebra
+kernel pair is its underlying kernel pair with the induced structure.
+An algebra map equalizing that pair factors through \(e\) in the base.
+The factor is an algebra map because its two structure composites
+agree after precomposition with \(Te\). Thus \(e\) is a coequalizer of
+its kernel pair in the algebra category.
+Also any monic algebra map is underlying monic, since its regular-epic
+image map is then monic and hence invertible.
+
+Coequalizers of parallel pairs in the algebra category can now be
+constructed directly. There is a set of its subobjects of any
+object: underlying subobjects in \(\mathcal A\) form a set, and a
+monic inclusion permits at most one structure on its domain.
+For the base assertion, choose representatives of the finitely
+presentable objects. Two subobjects with identical sets of
+factorizing arrows from these representatives coincide. Indeed,
+write the domain of the first as a filtered colimit of finitely
+presentable objects. The lifts of the colimit arrows to the second
+are unique by monicity and assemble into a factorization. The reverse
+factorization follows by exchanging the two. Thus the regular
+quotients of any algebra form a set up to isomorphism, since they
+are determined by their kernel-pair subobjects. For a pair
+\(v,w:C\rightrightarrows D\), take the product of the regular
+quotients of \(D\) that coequalize the pair and factor the map into
+this product through its image. The regular-epic factor \(q\)
+coequalizes \(v,w\) by monicity of the image inclusion. Any algebra
+map out of \(D\) coequalizing the pair factors as a regular quotient
+of this kind followed by a monomorphism, so that map factors
+through \(q\). Uniqueness follows from \(q\) being epic. This gives
+the needed coequalizers as underlying regular quotients.
+See \cite[Section~3]{adamek}.
+\end{proof}
+
+\begin{requiredsupport}{S05}{b11-finite-generators}{Finitely generated monad algebras as regular quotients}
+Under the hypotheses of Auxiliary Result~\ref{aux:S04}, a \(T\)-algebra is finitely generated if and only if it is the target of an underlying regular epimorphism from a free algebra on a finitely presentable base object. Here finite generation means that its hom functor preserves small filtered colimits of diagrams whose arrows are monomorphisms.
+\end{requiredsupport}
+\begin{proof}
+Write \(F\dashv U\) as in Auxiliary Result~\ref{aux:S03} and use the image, quotient and filtered colimit properties of Auxiliary Result~\ref{aux:S04}.
+A filtered colimit of subalgebras of one algebra maps monomorphically
+to that algebra. For two maps from a finitely presentable base
+object to the underlying colimit, lift both to one stage. Equality
+of their composites into the algebra implies equality at that stage
+by monicity. Maps from finitely presentable base objects detect
+monicity since every base object is their filtered colimit. This
+argument also shows that every injection into the colimit of a
+filtered diagram of monomorphisms is monic: lift the test maps,
+use eventual equality in the filtered colimit of their hom sets,
+and cancel the transition map. Auxiliary Result~\ref{aux:S02}
+also covers two parallel witnessing arrows: after equalizing them,
+the two maps have equal composites along a single transition.
+
+If \(q:F(P)\twoheadrightarrow X\) is an underlying regular quotient
+and \(P\) is finitely presentable, then \(X\) is finitely generated.
+Given \(X\to\varinjlim X_i\) in a filtered diagram of monomorphisms,
+the composite with \(q\) lifts to a stage by finite presentability
+of \(F(P)\). The lift equalizes the kernel pair of \(q\) because
+the stage map into the colimit is monic. Hence it descends through
+\(q\). For uniqueness, compare maps from \(X\) after passage to
+a common stage and use monicity of its colimit map. Conversely, write
+\(UX\) as a filtered colimit of finitely presentable \(P_i\), with
+structure maps \(p_i:P_i\to UX\). Factor the extensions \(F(P_i)\to X\)
+through their images \(I_i\hookrightarrow X\). These form a filtered
+diagram of subalgebras. Along a transition \(i\to j\), the map from
+\(F(P_i)\) to \(I_j\) through \(F(P_j)\) equalizes the kernel pair of
+the quotient \(F(P_i)\to I_i\), because their composites into \(X\)
+agree and \(I_j\hookrightarrow X\) is monic. It descends to the
+required map \(I_i\to I_j\). The colimit \(I\to X\) of these
+subalgebras is monic as above. Every \(p_i\) factors through it by
+the unit of \(F\), and the lifts are compatible by monicity. Their
+colimit gives a right inverse to \(I\to X\) in the base category.
+It follows that \(I\to X\) is an algebra isomorphism. If \(X\) is
+finitely generated, its identity factors through one of the \(I_i\).
+That inclusion is then an isomorphism, giving a regular quotient
+\(F(P_i)\twoheadrightarrow X\).
+See \cite[Theorem~3.5]{adamek}.
+\end{proof}
+
+\begin{result}{B11}{Finite presentability for regular finitary monads}
+Let \(\mathcal A\) be a locally finitely presentable category with regular epimorphism--monomorphism factorizations, and let \(T\) be a monad on it that preserves filtered colimits and regular epimorphisms. For a \(T\)-algebra \(B\), the following conditions are equivalent:
+\begin{enumerate}
+\item \(B\) is finitely presentable in the category of \(T\)-algebras.
+\item \(B\) is the quotient of a \(T\)-algebra free on a finitely presentable object of \(\mathcal A\), modulo a finitely generated congruence.
+\item \(B\) is the coequalizer of a parallel pair between two \(T\)-algebras free on finitely presentable objects of \(\mathcal A\).
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+\proofsupport{b11-setup}{B11: finite presentability and free algebras in the base category}
+Write \(U\) for the forgetful functor and \(F\) for the free functor of
+Auxiliary Result~\ref{aux:S03}. In particular \(UF=T\).
+We use finitely generated to mean that the hom functor
+preserves filtered colimits whose transition maps are monomorphisms.
+A congruence on \(X\) is a kernel pair \(r,s:R\rightrightarrows X\).
+It is finitely generated if the quotient by the full pair is also
+the coequalizer of the two restrictions to some subalgebra of \(R\)
+that is finitely generated as a \(T\)-algebra.
+
+Auxiliary Result~\ref{aux:S04} supplies the algebra limits, filtered colimits, image factorizations and coequalizers used here. Auxiliary Result~\ref{aux:S05} characterizes the finitely generated algebras in terms of regular quotients of free algebras.
+
+\proofsupport{b11-finite-relations}{B11: finite relations and descent to a filtered stage}
+Condition (3) implies (1) because applying the hom functor of a
+coequalizer gives the equalizer of the two hom-set maps, and
+filtered colimits of sets commute with that equalizer by Auxiliary Result~\ref{aux:S02}. Explicitly,
+an element which satisfies the equality in the colimit satisfies it
+at a later stage, and two representatives of one element become
+equal at a common stage. These are the two required comparisons.
+
+For (1) implies (2), finite presentability implies finite generation.
+Choose the regular quotient \(q:F(P)\twoheadrightarrow B\) just
+constructed, and let \(r,s:R\rightrightarrows F(P)\) be its kernel
+pair. Write \(UR=\varinjlim Q_i\) as a filtered colimit of finitely
+presentable objects and extend each structure map to \(u_i:F(Q_i)\to R\).
+Let \(q_i:F(P)\to B_i\) coequalize \(ru_i,su_i\).
+Along a transition there is a unique map \(a_{ij}:B_i\to B_j\) with
+\(a_{ij}q_i=q_j\). It is epic since \(q_j\) is epic. The maps
+\(d_i:B_i\to B\) with \(d_iq_i=q\) exhibit \(B\) as the colimit.
+Indeed, any compatible cocone over the \(B_i\) yields a single map
+out of \(F(P)\) by composing with any \(q_i\), since any two
+indices have a common successor. That map equalizes \(r,s\):
+the \(u_i\) are jointly epic, as composition with the unit
+recovers the colimit maps to \(UR\). Conversely a map equalizing
+\(r,s\) factors through \(q\), and cancellation of each \(q_i\)
+gives precisely the original cocone.
+
+The identity of \(B\) lifts to \(\sigma:B\to B_i\) for some \(i\),
+with \(d_i\sigma=1\). Each \(B_i\) is finitely presentable by
+the already proved implication from (3). The composites
+\(\sigma d_i\) and \(1_{B_i}\) agree after \(d_i\), so for some
+transition \(a_{ij}\) we have \(a_{ij}\sigma d_i=a_{ij}\), by the same-source comparison in
+Auxiliary Result~\ref{aux:S02} after equalizing parallel witness arrows.
+It follows that \(d_j\) is inverse to \(a_{ij}\sigma\). One
+composite is \(d_i\sigma\). The other becomes the identity after
+precomposition with the epi \(a_{ij}\).
+Factor \(u_j\) as an underlying regular quotient onto its image
+followed by a subalgebra inclusion in \(R\).
+The image is finitely generated by the previous argument. Its
+restricted projections have the same coequalizer as \(ru_j,su_j\),
+since one can cancel the epi onto the image. This gives condition (2).
+
+For (2) implies (3), take the finitely generated subalgebra of the
+congruence witnessing finite generation and choose an underlying
+regular quotient onto it from some \(F(Q)\), with \(Q\) finitely
+presentable. Precompose the two restricted projections with that
+epi. The coequalizer is unchanged by cancellation and has the
+form in (3).
+
+For the categorical notion of congruence and the finite-presentability
+criterion, see
+\cite[Definition~3.6 and Theorem~3.7]{adamek}.
+\end{proof}
+\chapter{Identities and varieties}\label{ch:varieties}
+
+An equation between two marked generators specifies a condition on one
+assignment. An identity imposes the equation on every assignment. This
+chapter identifies the classes that can be defined by identities, gives
+a proof calculus for their consequences, and studies what changes when
+an equation is required only under finitely many premises.
+
+\section{Identities and the operators \texorpdfstring{\(H,S,P\)}{H, S, P}}
+
+\begin{result}{C01}{Identities and models}
+For terms \(p,q\) over a set of variables \(X\), write
+\(A\models p\approx q\) when \(p^A(v)=q^A(v)\) for every
+assignment \(v:X\to A\). An identity is preserved under injective
+renaming of its actual variables, under adjoining unused variables,
+and under simultaneous term substitution. All finitary identities can
+be registered over a fixed countably infinite set of variables
+\cite[II, Definition~11.1, Lemma~11.2, and Definition~14.15]{bs}.
+\end{result}
+\begin{proof}
+The union of the supports of \(p\) and \(q\) is finite by
+Result~\ref{res:A02}. Because \(A\) is nonempty, every assignment on
+this finite set extends to the ambient variable set. Thus an injective
+renaming transports exactly the same evaluations. If \(s:X\to
+T_\Sigma(Y)\) is a substitution and \(w:Y\to A\), evaluation of
+\(p[s]\) at \(w\) equals evaluation of \(p\) at the assignment
+\(x\mapsto s(x)^A(w)\), by Result~\ref{res:B04}. The same holds
+for \(q\). For closed terms the support is empty and the assignment on
+it is unique. Finally, every finite support embeds in the fixed
+countably infinite variable set.
+\end{proof}
+
+\begin{result}{C02}{Preservation of identities}
+Identities are preserved by isomorphisms, surjective homomorphic
+images, subalgebras, and set-indexed direct products. The empty product
+is a one-element algebra and satisfies every identity
+\cite[II, Lemma~11.3]{bs}\cite[Section~2, Theorem~12]{valeriote}.
+\end{result}
+\begin{proof}
+If \(h:A\twoheadrightarrow B\) and an assignment in \(B\) is given,
+lift its values at the finitely many variables of the two terms
+(Result~\ref{res:A02}) and extend to an assignment in \(A\).
+The homomorphism law for evaluation
+from Result~\ref{res:A03} sends the equality in \(A\) to the desired
+equality in \(B\). For a subalgebra, apply the same evaluation law to
+the inclusion and use injectivity. An isomorphism is in particular
+surjective. Evaluation in a product is coordinatewise by
+Result~\ref{res:A07}. For the empty product both values are its
+unique element.
+\end{proof}
+
+\proofsupport{hsp-operators}{C03: image, subalgebra, and product operators}
+For a class \(\mathcal K\) of algebras of the fixed signature, \(H\)
+takes all surjective images, \(S\) takes all isomorphic copies of
+subalgebras, and \(P\) takes all isomorphic copies of set-indexed
+products. Each operator contains its input class.
+Composition of the operators is read from right to left.
+
+\begin{result}{C03}{One application of each operator}
+The smallest class containing \(\mathcal K\) and closed under
+isomorphisms, homomorphic images, subalgebras, and arbitrary
+set-indexed products is \(\HSP(\mathcal K)\)
+\cite[II, Lemma~9.2 and Theorem~9.5]{bs}.
+\end{result}
+\begin{proof}
+If \(h\) is onto and \(B\) is a subalgebra of its codomain, the
+restriction \(h:h^{-1}(B)\to B\) is onto and the inverse image is a
+nonempty subalgebra by Result~\ref{res:A06}. This gives
+\(SH\subseteq HS\). By Result~\ref{res:A07}, products of
+subalgebra inclusions give \(PS\subseteq SP\), including the case of
+the empty product. Products of surjections give \(PH\subseteq HP\)
+by choosing a preimage in each factor. Each of \(H,S,P\) is idempotent:
+compose the surjections or inclusions, or form a single product over the
+disjoint union of the component index sets. When the class is proper,
+the least-rank witness argument in Result~\ref{res:B05} justifies
+choosing the component presentations over a set of indices. In
+particular, applying \(S\) to \(HSP\) gives a subclass of \(HSSP=HSP\),
+and applying \(P\) gives a subclass of \(HPSP\subseteq HSPP=HSP\). Applying \(H\)
+has the same conclusion by idempotence. Each construction stays inside
+any closed class containing \(\mathcal K\), so this class is minimal.
+\end{proof}
+
+\section{The variety generated by a class}
+
+\begin{result}{C04}{The identity kernel of a class}
+Suppose \(T_\Sigma(X)\) exists as a nonempty term algebra. Two terms
+\(p,q\) have the same class in the relatively free algebra
+\(F_{\mathcal K}(X)\) exactly when \(\mathcal K\models p\approx q\).
+The construction yields the same quotient for \(\mathcal K\) and
+\(\HSP(\mathcal K)\). For infinite \(X\), \(F_{\mathcal K}(X)\) and
+\(\mathcal K\) satisfy the same finitary identities
+\cite[II, Theorem~11.4 and Corollaries~11.5--11.6, 11.10]{bs}.
+\end{result}
+\begin{proof}
+In the construction of Result~\ref{res:B05}, equality of classes means
+that every evaluation in every member of \(\mathcal K\) identifies
+\(p\) and \(q\). Result~\ref{res:C02} and
+\(\mathcal K\subseteq\HSP(\mathcal K)\) give equality of the defining
+kernels. Every identity of \(\mathcal K\) holds in \(F_{\mathcal K}(X)\)
+because that algebra embeds into a product of members of
+\(\mathcal K\). Conversely, assume \(X\) is infinite and
+\(F_{\mathcal K}(X)\) satisfies an identity. Rename the finite support
+into \(X\). The assignment sending each variable to its own class
+shows the two term classes are equal. The kernel criterion just proved,
+followed by Result~\ref{res:C01}, gives the identity in \(\mathcal K\).
+\end{proof}
+
+\begin{result}{C05}{Birkhoff's HSP theorem}
+Let \(\Id(\mathcal K)\) be all identities true in \(\mathcal K\), and
+let \(\Mod(E)\) be all nonempty models of a set \(E\) of identities of
+the fixed signature. Then
+\[
+  \Mod\Id(\mathcal K)=\HSP(\mathcal K).
+\]
+Consequently a class is defined by identities if and only if it is
+closed under isomorphisms, homomorphic images, subalgebras, and all
+set-indexed direct products, including the empty product. Such a class
+is called a \emph{variety}
+\cite[II, Theorem~11.9]{bs}\cite[Section~2, Theorem~16]{valeriote}.
+\end{result}
+\begin{proof}
+Result~\ref{res:C02} gives the inclusion from right to left. Let
+\(A\models\Id(\mathcal K)\), take \(X\) to be the carrier of \(A\),
+and evaluate \(T_\Sigma(X)\) in \(A\) at the identity assignment.
+This evaluation is surjective since every element is the value of
+its namesake variable. Every pair in the defining congruence of
+\(F_{\mathcal K}(X)\) is, by Result~\ref{res:C04}, an identity valid in
+\(\mathcal K\). Rename its finite support into the fixed identity
+variable set by Result~\ref{res:C01}. Since \(A\) satisfies that
+renamed identity, the evaluation identifies the pair. By
+Result~\ref{res:A09} it therefore factors through
+\(F_{\mathcal K}(X)\). This free quotient embeds into a set-indexed
+product of members of \(\mathcal K\) by Result~\ref{res:B05}. The product
+can be indexed by one chosen separating evaluation for each term pair
+which the defining congruence does not identify. Thus \(A\) belongs to
+\(HSP(\mathcal K)\).
+
+If \(\mathcal K\) is empty, every identity belongs to
+\(\Id(\mathcal K)\), and \(x\approx y\) forces the carrier to have one
+element. That model is the empty product. The characterization now
+follows from preservation and Result~\ref{res:C03}.
+\end{proof}
+
+\begin{result}{C06}{The identity--model correspondence}
+For classes \(\mathcal K\) and sets of identities \(E\) of the fixed
+signature,
+\[
+  \mathcal K\subseteq\Mod(E)\quad\Longleftrightarrow\quad
+  E\subseteq\Id(\mathcal K).
+\]
+The two maps reverse inclusion. The closure on classes is the variety
+generated by the class, and the closure on sets of identities is
+\(\Id\Mod(E)\), the semantic consequences of \(E\)
+\cite[II, Definition~11.7, Theorem~11.9, and Definition~14.9]{bs}.
+\end{result}
+\begin{proof}
+Both sides of the equivalence say that each member of \(\mathcal K\)
+satisfies every identity in \(E\). Enlarging either input can only
+decrease its corresponding output. The double maps are extensive by
+the equivalence and monotone by order reversal twice. For idempotence,
+\(\Mod\Id\Mod(E)=\Mod(E)\): every model of \(E\) satisfies its
+consequences, and those consequences include \(E\).
+Likewise \(\Id\Mod\Id(\mathcal K)=\Id(\mathcal K)\) since every
+member of \(\mathcal K\) models its identities, and all those identities
+hold throughout \(\Mod\Id(\mathcal K)\). The class closure is
+\(\HSP\) by Result~\ref{res:C05}.
+\end{proof}
+
+\section{Equational deduction}
+
+\proofsupport{substitution-endomorphisms}{C07 and C08: substitutions as endomorphisms}
+Fix an infinite variable set \(X\), and view an identity over \(X\) as
+a pair in \(T=T_\Sigma(X)\). An endomorphism of \(T\) is determined by
+its terms assigned to the variables. It acts on every term by the
+corresponding simultaneous substitution
+(Result~\ref{res:B04}).
+
+\begin{result}{C07}{Fully invariant congruences}
+A congruence on \(T\) is fully invariant if every endomorphism of
+\(T\) preserves it. For any set \(E\) of term pairs there is a least
+fully invariant congruence \(\Theta(E)\) containing \(E\). The
+congruence of all identities valid in any given class is fully
+invariant \cite[II, Definitions~14.1 and 14.3 and Lemmas~14.2, 14.6]{bs}.
+\end{result}
+\begin{proof}
+The total relation is fully invariant. Intersect all fully invariant
+congruences containing \(E\). An intersection of congruences is a
+congruence by Result~\ref{res:A08}. Applying an endomorphism to a
+pair in the intersection leaves it in each member. The relation of
+identities valid in a class is the intersection of the kernels of all
+its evaluations (Result~\ref{res:A10}). For an endomorphism \(s\)
+and an evaluation \(f\), the composite \(fs\) is another evaluation,
+with variable assignment \(x\mapsto f(s(x))\).
+\end{proof}
+
+\begin{result}{C08}{Soundness, completeness, and finite proofs}
+An identity is a semantic consequence of \(E\) if and only if it
+has a finite derivation from \(E\) by reflexivity, symmetry,
+transitivity, compatibility with each operation, and simultaneous
+term substitution. Each consequence therefore follows from some
+finite subset of \(E\)
+\cite[II, Theorem~14.12 and Definitions~14.14--14.18, Theorem~14.19]{bs}.
+\end{result}
+\begin{proof}
+The relation of finitely derivable pairs contains \(E\). The first
+four rules make it a congruence: proofs of finitely many coordinate
+pairs combine into a proof for each finitary operation. The
+substitution rule makes it fully invariant. Conversely, induction on
+derivations shows that all their pairs belong to every fully
+invariant congruence containing \(E\). Hence this relation is
+\(\Theta(E)\) from Result~\ref{res:C07}. The evaluation laws and
+Result~\ref{res:C01} show that each rule preserves semantic consequence.
+
+For completeness take the quotient \(Q=T/\Theta(E)\) from
+Result~\ref{res:A09}. Choosing term representatives of the values
+of any assignment in \(Q\) gives a substitution, hence an
+endomorphism \(s:T\to T\) whose values on variables lift the assignment.
+For \((p,q)\in E\), full invariance gives \((s(p),s(q))\in\Theta(E)\).
+Thus every assignment in \(Q\) satisfies \(p\approx q\). If the
+pair \((u,v)\) is outside \(\Theta(E)\), the assignment sending each
+variable to its own class distinguishes \(u\) and \(v\) in \(Q\).
+This proves completeness. Since a finite derivation has finitely many
+premise leaves, it uses only finitely many identities of \(E\).
+\end{proof}
+
+\begin{result}{C09}{Local finiteness from finite generating algebras}
+A variety generated by a finite family of finite algebras is locally
+finite, meaning that each of its finitely generated members is finite.
+The variety of groups fails local finiteness
+\cite[II, Definition~10.14 and Theorems~10.15--10.16]{bs}.
+\end{result}
+\begin{proof}
+For a finite nonempty variable set \(X\), every generating algebra
+admits only finitely many assignments of \(X\). The map recording all
+their evaluations embeds \(F_{\mathcal K}(X)\) in a finite product of
+finite sets of elements (Result~\ref{res:B05}). An algebra in the
+generated variety with a finite generating set is a surjective image
+of that free algebra by Results~\ref{res:C04} and \ref{res:B06}.
+If the empty set generates the algebra, a single chosen element also
+generates it. The infinite cyclic group is generated by one element,
+so the variety of groups is not locally finite.
+\end{proof}
+
+\section{Conditional identities and quasivarieties}
+
+\proofsupport{quasi-identities-ultraproducts}{C10 and C11: quasi-identities and quasivarieties}
+A \emph{quasi-identity} is the universal closure of a formula
+\[
+  (p_1\approx q_1\ \land\ \cdots\ \land\ p_m\approx q_m)
+  \ \Longrightarrow\ p\approx q .
+\]
+The integer \(m\) is finite and may be zero. A class axiomatized in
+this way is called a \emph{quasivariety}.
+
+\begin{requiredsupport}{S06}{ultraproduct-construction}{The congruence defining an ultraproduct}
+Let \(\mathcal U\) be an ultrafilter on a nonempty index set \(I\), and let \(A_i\) be nonempty algebras of a fixed finitary signature. On \(P=\prod_{i\in I}A_i\), set \(x\sim y\) if \(\{i:x_i=y_i\}\in\mathcal U\). This is a congruence, and its quotient with the induced operations is the ultraproduct \(\prod_{\mathcal U} A_i\).
+\end{requiredsupport}
+\begin{proof}
+Reflexivity uses \(I\in\mathcal U\), symmetry uses symmetry of equality, and transitivity uses intersection and upward closure. For a finite tuple of related sequences, the intersection of their equality sets is in \(\mathcal U\) and is contained in the equality set of their operation values. A nullary operation gives identical values. The quotient and its operations are given by Result~\ref{res:A09}, using the coordinatewise operations of Result~\ref{res:A07}.
+See \cite[V, Lemma~2.2 and Definitions~2.3 and~2.8]{bs}.
+\end{proof}
+
+\begin{result}{C10}{Preservation of quasi-identities}
+Quasi-identities are preserved by isomorphisms, subalgebras,
+direct products, and ultraproducts. They can fail to be preserved by
+surjective homomorphisms
+\cite[V, Definition~2.24 and Theorem~2.25]{bs}.
+\end{result}
+\begin{proof}
+For a subalgebra, an assignment satisfying the premises also
+satisfies them in the ambient algebra by Result~\ref{res:A03}.
+The inclusion is injective, so the conclusion in the ambient
+algebra gives the conclusion in the subalgebra. An isomorphism
+transports both satisfaction of premises and the conclusion
+by the same evaluation law. In a product, evaluation is
+coordinatewise by Result~\ref{res:A07}. The premises hold at each
+coordinate, so the conclusion holds at each coordinate. In an
+ultraproduct from Auxiliary Result~\ref{aux:S06}, choose sequence representatives for the variables.
+By the quotient operation law, each premise is
+true precisely when its equality set is in \(\mathcal U\).
+The intersection of these sets is a member of \(\mathcal U\), with
+\(I\) itself the intersection for zero premises. The conclusion
+holds at every coordinate in this intersection, so its equality set
+also belongs to \(\mathcal U\). The one-element algebra satisfies
+every quasi-identity, as required for the empty product.
+
+The infinite cyclic group satisfies \(x^2\approx 1\Rightarrow
+x\approx1\). Its two-element quotient violates this quasi-identity
+at the nonidentity element.
+\end{proof}
+
+\begin{result}{C11}{The quasivariety theorem}
+A class of nonempty algebras of a fixed finitary signature is a
+quasivariety if and only if it is closed under isomorphisms,
+subalgebras, set-indexed products including the empty product, and
+ultraproducts \cite[V, Theorems~2.23 and 2.25]{bs}.
+\end{result}
+\begin{proof}
+The closure properties of a quasivariety follow from Result~\ref{res:C10}. For the converse, assume
+\(\mathcal K\) has the stated closure properties. Let \(A\) satisfy
+every quasi-identity true in \(\mathcal K\). A singleton \(A\) is
+already in \(\mathcal K\) by the empty product convention. Otherwise
+fix \(a,b\in A\) with \(a\ne b\).
+
+Introduce a variable \(x_c\) for each \(c\in A\). Let \(D\) be the
+set of operation equations in this diagram: for every \(n\)-ary symbol
+\(\sigma\) and \(c_1,\dots,c_n\in A\), it contains
+\[
+  \sigma(x_{c_1},\ldots,x_{c_n})
+  \ \approx\ x_{\sigma^A(c_1,\ldots,c_n)}.
+\]
+For a nullary symbol this simply names its value. For each finite
+subset \(d\subseteq D\), there is a \(B_d\in\mathcal K\) and an
+assignment \(v_d\) satisfying \(d\) with \(v_d(x_a)\ne v_d(x_b)\).
+Otherwise the conjunction of \(d\) would imply \(x_a\approx x_b\)
+throughout \(\mathcal K\), though the namesake assignment in \(A\)
+violates that quasi-identity. Only finitely many variables occur in
+this implication, so an injective renaming places them in the fixed
+countable variable set, as in Result~\ref{res:C01}. Extend each witness
+assignment to all diagram variables using nonemptiness.
+To choose witnesses even when \(\mathcal K\) is
+a proper class, take the least possible set-theoretic rank of a
+witnessing tuple for each index. Replacement bounds these ranks over
+the set of indices. Within that bound every choice is from a set.
+The same argument applies jointly over all distinct pairs and finite
+subdiagrams, giving set-indexed products throughout.
+
+\proofsupport{finite-diagram-ultrafilter}{C11: extending the finite-diagram filter}
+On the set \(I\) of finite subdiagrams, the tails consisting of
+subdiagrams containing a given finite subdiagram form a proper
+filter base. Each tail contains the given subdiagram, and the
+intersection of the tails of \(d_1,\ldots,d_k\) is the tail of
+\(d_1\cup\cdots\cup d_k\). Every nonempty chain of proper filters
+extending this base has a proper union. Zorn's lemma gives a maximal proper filter
+\(\mathcal U\). If \(J\subseteq I\) is outside \(\mathcal U\),
+adjoining \(J\) cannot generate a proper filter. Thus some
+member of \(\mathcal U\) is disjoint from \(J\), and \(I\setminus J\)
+belongs to \(\mathcal U\) by upward closure. Hence \(\mathcal U\)
+is an ultrafilter.
+
+The following map uses Auxiliary Result~\ref{aux:S06}:
+\[
+ A\longrightarrow\prod_{\mathcal U}B_d,\qquad
+ c\longmapsto[(v_d(x_c))_d]
+\]
+is a homomorphism because the indices containing each operation
+equation form a member of \(\mathcal U\). It separates \(a,b\), as
+they differ at every coordinate. Repeat for all distinct pairs and
+take the product of these homomorphisms by Result~\ref{res:A07}.
+The combined map is injective by coordinate separation.
+The target is in \(\mathcal K\)
+by closure under ultraproducts and products. Its subalgebra
+isomorphic to \(A\) is therefore also in \(\mathcal K\). Thus the
+quasi-identities valid in \(\mathcal K\) axiomatize it.
+\end{proof}
+\chapter{Congruence lattices and term conditions}\label{ch:congruences}
+
+The same carrier may have very different congruences when equipped
+with different operations. A theory can nevertheless force a lattice
+law on the congruences of all its models. We first develop the
+congruence lattice of a single algebra. Free algebras will then let us
+read lattice laws for a variety as identities between terms.
+
+\section{Generating and combining congruences}
+
+Write \(0_A\) for equality, \(1_A\) for the total relation, and
+\(\Con(A)\) for the congruences on \(A\), ordered by inclusion. We
+use \(a\mathrel{\alpha}b\) for \((a,b)\in\alpha\).
+
+\begin{requiredsupport}{S07}{compatible-relations}{Term operations and composition of compatible relations}
+A binary relation on an algebra is compatible if each basic operation takes coordinatewise related input tuples to a related pair, including the required diagonal pair for a nullary operation. Every compatible relation is preserved by all term operations, and the composite of two compatible relations is compatible. Here \(a(R\circ S)c\) means that \(aRb\) and \(bSc\) for some \(b\).
+\end{requiredsupport}
+\begin{proof}
+For preservation by terms, a variable selects one of the related input pairs. At a term node, apply the basic compatibility rule to the pairs obtained recursively at its children. This includes a nullary node (Result~\ref{res:A02}). For composition, choose one intermediate witness per input coordinate and apply the basic operation to their tuple. The two compatibility assumptions give the two relations to the resulting witness. For a nullary operation the common constant value is itself the witness.
+\end{proof}
+
+\begin{result}{D01}{The complete congruence lattice}
+The congruences of a finitary algebra \(A\) form a complete sublattice
+of the lattice of equivalence relations on its carrier. Meets are
+intersections. A pair belongs to the join of a family of congruences
+exactly when a finite chain joins its entries using edges from that
+family. The empty meet is \(1_A\), and the empty join is \(0_A\)
+\cite[I, Section~4 and II, Theorem~5.3]{bs}.
+\end{result}
+\begin{proof}
+Intersections of congruences are congruences by Result~\ref{res:A08}.
+To construct the join,
+declare two elements related if they are connected by such a chain,
+allowing the chain of length zero. Reversing and concatenating
+chains shows this is an equivalence relation. It is the least
+equivalence relation containing the family. To prove compatibility
+with an \(n\)-ary operation \(f\), take related input tuples and fix
+a chain between their entries in each coordinate. Change the
+coordinates one at a time. Every step changes a single coordinate
+inside one of the given congruences, while the other coordinates
+stay fixed. The two operation values for that step are therefore
+related by the same congruence. Since \(n\) and each chain length
+are finite, the operation values are joined by a finite chain. The
+nullary case gives equality. Thus the join formed among equivalence
+relations is already a congruence.
+\end{proof}
+
+\begin{result}{D02}{Finite support and compact congruences}
+For \(R\subseteq A^2\), the congruence \(\Cg_A(R)\) generated
+by \(R\) is the directed union of the congruences generated by its
+finite subsets. A congruence of \(A\) is compact in \(\Con(A)\) if
+and only if it is generated by finitely many pairs. The lattice
+\(\Con(A)\) is algebraic, and every congruence is the join of the
+principal congruences which it contains
+\cite[II, Theorems~5.5 and 5.7, Definition~5.6]{bs}
+\cite[Theorems~3.1 and 3.4]{nation}.
+\end{result}
+\begin{proof}
+By Result~\ref{res:B09} and its directed-union argument, directed
+unions of congruences are congruences and the generated congruence
+is the claimed union.
+Thus a directed join in \(\Con(A)\) is its union.
+
+Use the characterization of compactness by directed joins: if a
+compact element is below such a join, it is below one member.
+Indeed a finite-join witness is bounded by one member of the
+directed family. In the other direction an arbitrary join is the
+directed join of its finite subjoins, including the bottom element.
+If \(\Cg_A(R)\) has finite \(R\) and is below a directed join,
+its generating pairs all occur in one member. That member contains
+\(\Cg_A(R)\). Conversely, a compact \(\theta\) is the directed join
+of the congruences generated by finite subsets of \(\theta\), so it
+equals one of them. The empty set generates \(0_A\), and any two
+\(\theta\)-related elements belong to the principal congruence they
+generate inside \(\theta\). These statements give the claimed
+algebraicity and principal join expression.
+\end{proof}
+
+\begin{result}{D03}{A chain description of a principal congruence}
+A unary polynomial on \(A\) is an operation \(w\mapsto
+t^A(w,\bar a)\) given by a term and a fixed tuple of parameters from
+\(A\). The pairs of \(\Cg_A(c,d)\) are precisely those joined by a
+finite chain whose edges have the form
+\((p(c),p(d))\) or \((p(d),p(c))\), where \(p\) is a unary
+polynomial \cite[II, Section~5, Exercise~7 and V, Lemma~3.1]{bs}.
+\end{result}
+\begin{proof}
+Any congruence containing \((c,d)\) contains every displayed edge by
+term compatibility (Result~\ref{res:A08}), and hence the entire
+chain relation. In the other direction it is an equivalence relation
+containing \((c,d)\) by the identity polynomial. To check
+compatibility with an operation, change the inputs along their
+given chains one coordinate at a time. At a step in coordinate
+\(j\), fix the other inputs. Applying the operation to the step
+\((p(c),p(d))\) gives \((q(c),q(d))\), where \(q\) is the composite
+of \(p\) with the operation with all other inputs fixed. Substitute
+the term for \(p\) in the changed coordinate and use the fixed
+inputs as parameters. This represents \(q\) as a unary polynomial.
+Reversed edges work the same way and nullary operations give
+equality. The chain relation is therefore a congruence.
+\end{proof}
+
+\begin{result}{D04}{Permutability and the join}
+For congruences \(\alpha,\beta\), the following are equivalent:
+\[
+\begin{gathered}
+ \alpha\circ\beta\subseteq\beta\circ\alpha,\qquad
+ \alpha\circ\beta=\beta\circ\alpha,\qquad
+ \alpha\circ\beta=\alpha\vee\beta .
+\end{gathered}
+\]
+When these hold, the two congruences are said to permute
+\cite[II, Definition~5.8 and Theorem~5.9]{bs}.
+\end{result}
+\begin{proof}
+Taking inverse relations turns the first inclusion into its reverse
+because congruences are symmetric. If the two compositions are equal,
+their common relation is reflexive and is its own inverse. Its
+composite with itself equals
+\(\alpha\circ\alpha\circ\beta\circ\beta=\alpha\circ\beta\)
+by permutability. This proves transitivity. The common relation
+contains both factors and is contained in every equivalence relation
+containing them, so it is their join by Result~\ref{res:D01}. Finally, if
+\(\alpha\circ\beta=\alpha\vee\beta\), taking inverses gives
+\(\beta\circ\alpha=\alpha\vee\beta\).
+\end{proof}
+
+\begin{result}{D05}{Permutability implies modularity}
+If every pair of congruences of \(A\) permutes, its congruence
+lattice is modular. In symbols, for \(\gamma\le\alpha\),
+\[
+ \alpha\wedge(\beta\vee\gamma)=(\alpha\wedge\beta)\vee\gamma .
+\]
+This conclusion applies to a single algebra
+\cite[II, Theorem~5.10]{bs}\cite[Proposition~24(4)]{valeriote}.
+\end{result}
+\begin{proof}
+If \(a\mathrel{\alpha}b\) and
+\(a\mathrel{\beta\vee\gamma}b\), Result~\ref{res:D04} supplies
+\(c\) with \(a\mathrel{\gamma}c\mathrel{\beta}b\). Since
+\(\gamma\le\alpha\), also \(c\mathrel{\alpha}b\), so
+\((a,b)\in\gamma\vee(\alpha\wedge\beta)\). The reverse inclusion
+holds because both \(\gamma\) and \(\alpha\wedge\beta\) lie below
+\(\alpha\) and \(\beta\vee\gamma\).
+\end{proof}
+
+\section{From lattice laws to term identities}
+
+\begin{requiredsupport}{S08}{free-generator-identifications}{Identifying generators of a free algebra}
+In a variety, let \(X\) be a finite nonempty set of generator names and let \(Y\) be its quotient by the equivalence generated by a set of pairs of names. The induced map \(F(X)\to F(Y)\) has kernel the congruence generated by those pairs of generators. It induces an isomorphism \(F(X)/\theta\cong F(Y)\), where \(\theta\) is that congruence. Equality of terms on \(Y\) in \(F(Y)\) implies equality under every assignment of \(Y\) in any algebra of the variety.
+\end{requiredsupport}
+\begin{proof}
+In a variety, take a nonempty finite generator set \(X\) and choose
+generator pairs to identify. Let \(Y\) be the quotient of \(X\) by
+the equivalence relation generated by these pairs. The resulting map
+\(F(X)\to F(Y)\) exists by Result~\ref{res:B06} and identifies the
+chosen pairs. Its kernel is a congruence by Result~\ref{res:A10},
+so it contains the congruence \(\theta\) generated by the pairs
+(Result~\ref{res:A08}). The map thus factors through \(F(X)/\theta\)
+by Result~\ref{res:A09}. The map \(X\to F(X)/\theta\)
+also identifies the chosen pairs, so it defines a map on \(Y\).
+This map extends freely to \(F(Y)\to F(X)/\theta\), since the quotient
+belongs to the variety by Result~\ref{res:C05}. The two composites
+fix their generating sets and hence are identities. In particular,
+two elements coincide in \(F(Y)\) after the identifications exactly
+when they are \(\theta\)-related in \(F(X)\). An equality between
+terms on \(Y\) in \(F(Y)\) holds for every assignment of \(Y\) in
+every algebra of the variety, by free extension.
+See \cite[II, Theorems 6.12 and 10.8]{bs}.
+\end{proof}
+
+\begin{result}{D06}{Mal'cev's theorem}
+A variety is congruence permutable, meaning that every member has
+permuting congruences, if and only if it has a single ternary term
+\(p\) with the identities
+\[
+  p(x,x,y)\approx y,\qquad p(x,y,y)\approx x .
+\]
+The term is common to the whole variety
+\cite[II, Lemma~12.1 and Theorem~12.2]{bs}
+\cite[Theorem~2.1(1)]{freese}.
+\end{result}
+\begin{proof}
+We use Auxiliary Result~\ref{aux:S08}.
+Suppose all congruences permute. In the free algebra on \(x,y,z\),
+let \(\beta=\Cg(x,y)\) and \(\gamma=\Cg(y,z)\). Since
+\(x\mathrel{\beta}y\mathrel{\gamma}z\), permutability gives an
+element \(p(x,y,z)\) with
+\(x\mathrel{\gamma}p(x,y,z)\mathrel{\beta}z\). Collapse \(y,z\)
+in the first relation to obtain \(x\approx p(x,y,y)\). Collapse
+\(x,y\) in the second to obtain \(p(x,x,z)\approx z\). Both
+equalities are identities by the free-algebra observation.
+
+Conversely, let \(a\mathrel{\beta}b\mathrel{\gamma}c\) in a
+member of the variety. Then
+\[
+ a=p(a,b,b)\mathrel{\gamma}p(a,b,c)
+   \mathrel{\beta}p(a,a,c)=c .
+\]
+Apply Result~\ref{res:D04}. The argument also covers the trivial
+variety, in which all the required equations hold.
+\end{proof}
+
+\begin{result}{D07}{A majority term gives distributivity}
+If a variety has a ternary term \(M\) with
+\[
+ M(x,x,y)\approx M(x,y,x)\approx M(y,x,x)\approx x,
+\]
+then every member has a distributive congruence lattice. In
+particular, this holds for the variety of lattices
+\cite[II, Theorem~12.3]{bs}\cite[Theorem~5.8]{nation}.
+\end{result}
+\begin{proof}
+Take \((a,b)\in\alpha\wedge(\beta\vee\gamma)\), and choose a
+\(\beta,\gamma\)-chain \(a=c_0,\ldots,c_k=b\) by
+Result~\ref{res:D01}. Replace its entries by \(M(a,c_i,b)\).
+The first and last are \(a\) and \(b\). Each new entry is
+\(\alpha\)-equivalent to \(M(a,c_i,a)=a\). An original edge in
+\(\beta\) or \(\gamma\) gives a new edge in the same congruence.
+Hence the new chain uses \(\alpha\wedge\beta\) and
+\(\alpha\wedge\gamma\), proving the required distributive inclusion.
+The reverse inclusion is immediate from the order. In the lattice
+signature the term
+\((x\vee y)\wedge(x\vee z)\wedge(y\vee z)\) is a majority term by
+the absorption laws.
+\end{proof}
+
+\begin{result}{D08}{J\'onsson's theorem}
+A variety is congruence distributive if and only if it has
+ternary terms \(t_0,\ldots,t_n\) with the following identities:
+\[
+\begin{aligned}
+ t_0(x,y,z)&\approx x, & t_n(x,y,z)&\approx z,\\
+ t_i(x,y,x)&\approx x && (0\le i\le n),\\
+ t_i(x,x,y)&\approx t_{i+1}(x,x,y) && (i<n\text{ even}),\\
+ t_i(x,y,y)&\approx t_{i+1}(x,y,y) && (i<n\text{ odd}).
+\end{aligned}
+\]
+For extraction of these terms, it suffices that the congruence
+lattice on the free algebra on three generators be distributive
+\cite[II, Theorems~12.6--12.7]{bs}\cite[Theorem~2.1(2)]{freese}.
+\end{result}
+\begin{proof}
+We use Auxiliary Result~\ref{aux:S08}.
+On the free algebra take
+\(\alpha=\Cg(x,z)\), \(\beta=\Cg(x,y)\), and \(\gamma=\Cg(y,z)\).
+Then \((x,z)\in\alpha\wedge(\beta\vee\gamma)\). Distributivity
+and Result~\ref{res:D01} give a chain from \(x\) to \(z\) using
+edges in \(\alpha\wedge\beta\) or \(\alpha\wedge\gamma\). Insert
+repeated vertices as needed to alternate these two types, starting
+with the first. Every vertex is \(\alpha\)-related to \(x\).
+Represent the vertices by terms, choosing endpoint terms \(x\)
+and \(z\). If the endpoints are already equal in the free algebra,
+a reflexive step suffices. Identifying \(x,z\) gives
+\(t_i(x,y,x)\approx x\). Identifying \(x,y\) on even edges and
+\(y,z\) on odd edges gives the two transition identities, using
+the free-algebra observation.
+
+For the converse take \((a,b)\in\alpha\wedge(\beta\vee\gamma)\)
+in any member and a chain \(a=c_0,\ldots,c_k=b\) with edges in
+\(\beta,\gamma\), using Result~\ref{res:D01}. Put
+\(\delta=(\alpha\wedge\beta)\vee(\alpha\wedge\gamma)\).
+For each \(i\), the chain \(t_i(a,c_j,b)\) stays in the
+\(\alpha\)-class of \(a\), by \(t_i(a,c_j,a)=a\), and preserves
+the \(\beta\) or \(\gamma\) label of each edge. Consequently
+\[
+ t_i(a,a,b)\mathrel{\delta}t_i(a,b,b).
+\]
+The transition identities link consecutive terms at \((a,a,b)\)
+for even \(i\) and \((a,b,b)\) for odd \(i\). Within each row the
+two endpoints are \(\delta\)-related, so the chain can use either
+endpoint for the next transition. These connections give
+\(a\mathrel{\delta}b\). The reverse inclusion
+\(\delta\le\alpha\wedge(\beta\vee\gamma)\) follows from the
+order, so the congruence lattice is distributive.
+\end{proof}
+
+\begin{result}{D09}{Day terms and the shifting argument}
+Suppose a variety has quaternary terms \(m_0,\ldots,m_n\) satisfying
+\[
+\begin{aligned}
+ m_0(x,y,z,u)&\approx x, & m_n(x,y,z,u)&\approx u,\\
+ m_i(x,y,y,x)&\approx x && (0\le i\le n),\\
+ m_i(x,x,y,y)&\approx m_{i+1}(x,x,y,y) && (i<n\text{ even}),\\
+ m_i(x,y,y,z)&\approx m_{i+1}(x,y,y,z) && (i<n\text{ odd}).
+\end{aligned}
+\]
+These are called \emph{Day terms}. If \(b\mathrel{\delta}d\) for
+a congruence \(\delta\), then \(a\mathrel{\delta}c\) if and only
+if \(m_i(a,a,c,c)\mathrel{\delta}m_i(a,b,d,c)\) for every \(i\).
+Consequently, suppose \(R\) is reflexive and compatible,
+\(\theta,\delta\) are congruences, and
+\[
+ aRb,\qquad cRd,\qquad
+ a\mathrel{\theta}c,\qquad b\mathrel{\theta}d,\qquad
+ R\cap\theta\subseteq\delta .
+\]
+Then \(b\mathrel{\delta}d\) implies \(a\mathrel{\delta}c\)
+\cite[Lemmas~2.3--2.4 and condition \((4')\)]{freese}.
+\end{result}
+\begin{proof}
+We use Auxiliary Result~\ref{aux:S07}.
+Write \(r_i=m_i(a,a,c,c)\) and \(s_i=m_i(a,b,d,c)\).
+If \(a\mathrel{\delta}c\) and \(b\mathrel{\delta}d\), then
+compatibility lets us replace the last two inputs of each expression
+and obtain \(r_i\mathrel{\delta}m_i(a,a,a,a)=a\) and
+\(s_i\mathrel{\delta}m_i(a,b,b,a)=a\). Conversely, assume
+\(r_i\mathrel{\delta}s_i\) for every \(i\). At even steps \(r_i=r_{i+1}\).
+At odd steps \(s_i\mathrel{\delta}s_{i+1}\) because replacing \(d\)
+by \(b\) gives equal values by the odd transition identity. At these
+steps \(r_i\mathrel{\delta}s_i\mathrel{\delta}s_{i+1}
+\mathrel{\delta}r_{i+1}\). Thus the \(r_i\) give a
+\(\delta\)-chain from \(a\) to \(c\).
+
+For the shifting statement, reflexivity and compatibility give
+\(r_i R s_i\), using input pairs \((a,a),(a,b),(c,d),(c,c)\).
+The assumptions about \(\theta\) give
+\(r_i\mathrel{\theta}m_i(a,a,a,a)=a\) and
+\(s_i\mathrel{\theta}m_i(a,b,b,a)=a\). Hence
+\((r_i,s_i)\in R\cap\theta\subseteq\delta\), so the equivalence
+just proved gives \(a\mathrel{\delta}c\).
+\end{proof}
+
+\begin{result}{D10}{Day's theorem}
+A variety is congruence modular if and only if it has Day terms.
+For the forward direction, it suffices to have the relevant modular
+law in the congruence lattice of the free algebra on four generators
+\cite[Theorem~2.2]{freese}\cite[pp.~167--173]{day}.
+\end{result}
+\begin{proof}
+We use Auxiliary Results~\ref{aux:S07} and \ref{aux:S08}.
+In the free algebra on \(x,y,z,u\), put
+\[
+\begin{aligned}
+ \alpha&=\Cg(x,u)\vee\Cg(y,z),\\
+ \beta&=\Cg(x,y)\vee\Cg(z,u),\\
+ \gamma&=\Cg(y,z).
+\end{aligned}
+\]
+We have \(\gamma\le\alpha\) and
+\(x\mathrel{\beta}y\mathrel{\gamma}z\mathrel{\beta}u\).
+Thus \((x,u)\in\alpha\wedge(\beta\vee\gamma)\).
+The modular law places \((x,u)\) in
+\((\alpha\wedge\beta)\vee\gamma\). Use Result~\ref{res:D01} to
+represent a chain witnessing this membership by terms
+\(m_i(x,y,z,u)\), inserting reflexive edges so
+that even edges are in \(\alpha\wedge\beta\) and odd edges in
+\(\gamma\). Choose endpoints \(x,u\), using a reflexive step if
+they coincide in the free algebra. All vertices lie in the
+\(\alpha\)-class of \(x\). Identifying \(u=x,\ z=y\) gives
+\(m_i(x,y,y,x)\approx x\). On even edges identify \(y=x,\ u=z\)
+to get the identity at \((x,x,z,z)\), and on odd edges identify
+\(z=y\) to get it at \((x,y,y,u)\). The free-algebra observation
+makes these equalities identities, with the variable names in the
+statement.
+
+Conversely, suppose the variety has Day terms. Work in any member,
+take \(\gamma\le\alpha\), and put
+\(\delta=(\alpha\wedge\beta)\vee\gamma\). For \(k\ge0\) set
+\(R_k=\beta\circ(\gamma\circ\beta)^k\). Each \(R_k\) is
+reflexive and compatible by repeated composition, and contains
+\(\beta\). By Result~\ref{res:D01}, \(\bigcup_k R_k=\beta\vee\gamma\):
+any finite chain using \(\beta,\gamma\) can be padded with
+reflexive edges to start and end in \(\beta\) and alternate the
+two labels. We prove \(\alpha\cap R_k\subseteq\delta\) by induction.
+For \(k=0\) this is the definition of \(\delta\). If
+\((a,c)\in\alpha\cap R_{k+1}\), choose \(b,d\) so that
+\(aR_kb\), \(b\mathrel{\gamma}d\), and \(d\mathrel{\beta}c\).
+By symmetry of \(\beta\) and \(\beta\subseteq R_k\), \(cR_kd\).
+Also \(b\mathrel{\alpha}d\) and
+\(b\mathrel{\delta}d\) because \(\gamma\le\alpha,\delta\).
+Use the shift in Result~\ref{res:D09} with \(R=R_k\) and
+\(\theta=\alpha\), and apply the inductive containment.
+It gives \(a\mathrel{\delta}c\). Taking the union proves the
+modular inclusion, and the reverse follows from \(\gamma\le\alpha\).
+\end{proof}
+
+\begin{result}{D11}{Arithmetical varieties and Pixley terms}
+A variety is arithmetical if it is congruence permutable and
+congruence distributive. This holds exactly when it has a
+ternary term \(q\) satisfying
+\[
+  q(x,y,x)\approx q(x,y,y)\approx q(y,y,x)\approx x .
+\]
+Equivalently it has both a Mal'cev term and a majority term
+\cite[II, Definition~12.4 and Theorem~12.5]{bs}.
+\end{result}
+\begin{proof}
+We use Auxiliary Result~\ref{aux:S08}.
+Suppose the variety is arithmetical. It has a Mal'cev term \(p\)
+by Result~\ref{res:D06}. In the free algebra on \(x,y,z\), use
+\(\alpha=\Cg(x,z)\), \(\beta=\Cg(x,y)\), and \(\gamma=\Cg(y,z)\).
+Since \(x\mathrel{\alpha}z\) and \(x\mathrel{\beta}y
+\mathrel{\gamma}z\), distributivity puts \((x,z)\) in
+\((\alpha\wedge\beta)\vee(\alpha\wedge\gamma)\).
+Using permutability and Result~\ref{res:D04}, find a term
+\(M(x,y,z)\) with \(x\mathrel{\alpha\wedge\beta}M\) and
+\(M\mathrel{\alpha\wedge\gamma}z\). Identifying \(z=x\) and
+\(y=x\) in the first relation gives \(M(x,y,x)\approx x\)
+and \(M(x,x,z)\approx x\). Identifying \(z=y\) in the second
+gives \(M(x,y,y)\approx y\). These follow by the free-algebra
+observation and give the majority identities.
+Now \(q(x,y,z)=p(x,M(x,y,z),z)\) satisfies the three declared
+identities: at \((x,y,x)\) it equals \(p(x,x,x)=x\), at
+\((x,y,y)\) it equals \(p(x,y,y)=x\), and at \((y,y,x)\) it equals
+\(p(y,y,x)=x\).
+
+Conversely, the Pixley identities make \(q\) a Mal'cev term.
+The term \(M(x,y,z)=q(x,q(x,y,z),z)\) is a majority term:
+\[
+\begin{aligned}
+ M(x,x,y)&=q(x,y,y)=x,\\
+ M(x,y,x)&=q(x,x,x)=x,\\
+ M(y,x,x)&=q(y,y,x)=x .
+\end{aligned}
+\]
+Results~\ref{res:D06} and \ref{res:D07} give the two properties.
+\end{proof}
+
+\begin{result}{D12}{The properties in concrete algebras}
+Groups and rings have permutable, hence modular, congruences.
+Congruences of a group need not form a distributive lattice.
+Congruences of a lattice need not permute even though their lattice
+is distributive
+\cite[II, Section~5 and Theorems~12.2--12.3]{bs}
+\cite[Proposition~24]{valeriote}.
+\end{result}
+\begin{proof}
+For groups \(xy^{-1}z\) is a Mal'cev term. For rings use
+\(x-y+z\). Permutability and modularity follow from
+Results~\ref{res:D06} and \ref{res:D05}.
+In the additive group \(C_2\times C_2\), all subgroups are normal.
+Result~\ref{res:A12} identifies the congruence lattice with the
+subgroup lattice by order-preserving maps in both directions.
+For the three distinct subgroups \(U,V,W\) of order two, any two
+intersect trivially and generate the whole group. Therefore
+\[
+ U\cap(V+W)=U,\qquad (U\cap V)+(U\cap W)=0,
+\]
+so distributivity fails.
+
+In the three-element chain \(0<1<2\) with its lattice operations,
+let \(\alpha\) identify \(0\) with \(1\) and let \(\beta\)
+identify \(1\) with \(2\), each with two blocks. They are kernels
+of the monotone surjections onto the two-element chain that
+collapse the respective adjacent pair. These maps preserve both
+minimum and maximum, so their kernels are congruences by
+Result~\ref{res:A10}. There is a step
+\(0\mathrel{\alpha}1\mathrel{\beta}2\). On the other hand, the
+only \(\beta\)-neighbor of \(0\) is \(0\), and \(0\) is not
+\(\alpha\)-related to \(2\). By Result~\ref{res:D04}, the
+congruences fail to permute. Distributivity follows from
+Result~\ref{res:D07}.
+\end{proof}
+\chapter{Subdirect representations}
+\label{ch:subdirect}
+
+A system of quotients can distinguish every pair of elements of an
+algebra even when no single quotient does so. The common mechanism is
+an embedding into a product that projects onto each of its factors.
+The first part of this chapter constructs such an embedding with
+irreducible quotients. The last part uses congruence distributivity to
+locate those quotients in terms of a generating class.
+
+\section{Coordinates and kernels}
+
+\begin{result}{E01}{Subdirect embeddings and coordinate kernels}
+Let \(A\) and \(B_i\), for \(i\in I\), have the same signature, and
+let \(f_i:A\to B_i\) be homomorphisms. There is a unique homomorphism
+\(f:A\to\prod_{i\in I}B_i\) with \(\pi_i f=f_i\) for all \(i\), and
+\[
+  \ker f=\bigcap_{i\in I}\ker f_i.
+\]
+In particular, \(f\) is injective exactly when the \(f_i\) separate
+distinct elements of \(A\). A \emph{subdirect embedding} is an
+injective \(f\) for which every \(f_i\) is surjective. Its image is a
+\emph{subdirect product}, a subalgebra projecting onto each factor.
+\end{result}
+\begin{proof}
+For the product of Result~\ref{res:A07}, the only possible map
+is \(f(a)=(f_i(a))_{i\in I}\). For a basic
+operation \(\omega\) of positive arity \(n\), the \(i\)-th coordinate
+of \(f(\omega^A(a_1,\ldots,a_n))\) is
+\(\omega^{B_i}(f_i(a_1),\ldots,f_i(a_n))\). The same verification
+for a nullary operation uses \(f_i(\omega^A)=\omega^{B_i}\).
+Equality of every coordinate determines a tuple, so these equations
+give preservation and uniqueness. The argument includes \(I=\varnothing\),
+when the product is the one-element algebra and \(f\) is the unique
+homomorphism from \(A\) to it.
+
+By equality of tuples, \(f(a)=f(b)\) holds exactly when all the
+equalities \(f_i(a)=f_i(b)\) hold. The image of \(f\) is a subalgebra
+by Result~\ref{res:A06}, and its \(i\)-th projection has image
+\(f_i(A)\). Coordinate surjectivity allows a separate preimage
+for each coordinate, whereas surjectivity onto the product
+requires a single preimage for the entire tuple.
+See \cite[Chapter II, Theorem 7.12, Lemma 7.14, and Definition 8.1]{bs}.
+\end{proof}
+
+\begin{result}{E02}{Subdirect embeddings by quotient maps}
+For a family of congruences \((\theta_i)_{i\in I}\) on \(A\), the map
+\[
+  a\longmapsto ([a]_{\theta_i})_{i\in I}
+  \quad\text{from } A \text{ to } \prod_{i\in I} A/\theta_i
+\]
+is a subdirect embedding exactly when \(\bigwedge_{i\in I}\theta_i=0\).
+Every subdirect embedding of \(A\) arises in this way up to
+isomorphisms of its individual factors.
+\end{result}
+\begin{proof}
+Each quotient map \(q_i:A\to A/\theta_i\) is surjective with kernel
+\(\theta_i\). Result~\ref{res:E01} gives the criterion because
+the meet in Result~\ref{res:D01} is intersection.
+
+Conversely, if \(f:A\hookrightarrow\prod_i B_i\) is subdirect, set
+\(\theta_i=\ker(\pi_i f)\). The surjectivity of \(\pi_i f\) and
+the first isomorphism theorem in Result~\ref{res:A10} give
+\(h_i:A/\theta_i\xrightarrow{\sim} B_i\),
+\(h_i([a]_{\theta_i})=\pi_i f(a)\). The product of the \(h_i\)
+takes the stated quotient-map embedding to \(f\).
+An empty meet is \(1\), so with no factors the criterion requires
+\(0=1\), which is the one-element case.
+See \cite[Chapter II, Theorem 6.12 and Lemma 8.2]{bs}.
+\end{proof}
+
+\section{Irreducible quotients and the representation theorem}
+
+\begin{result}{E03}{Subdirect irreducibility and the monolith}
+Call a nontrivial algebra \(A\) \emph{subdirectly irreducible} if
+every subdirect embedding of \(A\) has at least one coordinate map
+that is an isomorphism. This is equivalent to \(0\) being completely
+meet-irreducible in \(\Con(A)\), which means that if a
+set-indexed family of congruences has meet \(0\), then one of its
+members equals \(0\). It is also equivalent to the existence of a
+least nonzero congruence, the \emph{monolith} of \(A\).
+For finite \(A\), binary meet-irreducibility suffices.
+\end{result}
+\begin{proof}
+A surjective coordinate is an isomorphism exactly when its kernel
+is \(0\). By Results~\ref{res:E01} and~\ref{res:E02}, the condition
+on coordinates therefore says precisely that every congruence
+family with meet \(0\) has a member equal to \(0\).
+
+Since \(A\) is nontrivial, the set of nonzero congruences contains
+\(1\). If its meet \(m\) is \(0\), it gives a family contradicting
+complete meet-irreducibility. If \(m\ne0\), it is the least nonzero
+congruence. In that case every family of nonzero congruences
+has meet at least \(m\), so complete meet-irreducibility follows.
+In a finite congruence lattice, a set of congruences has only
+finitely many distinct members. Binary meet-irreducibility applies
+repeatedly to every finite nonempty meet. The empty meet is \(1\)
+and hence cannot equal \(0\) here.
+
+\proofsupport{e03-e08-integer-subgroups}{E03 and E08: the congruences of the integer group}
+In the additive group \(\ZZ\), Result~\ref{res:A12} identifies
+congruences with subgroups in inclusion order. A nonzero subgroup
+contains a least positive integer \(m\) and contains all multiples
+of \(m\). Dividing any of its elements by \(m\) leaves a remainder
+in the subgroup in the range \(0,\ldots,m-1\). Minimality forces
+the remainder to be zero, so the subgroup is \(m\ZZ\). Any two
+nonzero subgroups \(m\ZZ,k\ZZ\) therefore have \(mk\) in their
+intersection. For a prime \(p\), the subgroups \(p^n\ZZ\) over all
+\(n\ge1\) intersect in \(\{0\}\) because for each nonzero integer
+\(a\) there is an \(n\) with \(p^n>|a|\). Thus the zero congruence
+of \(\ZZ\) is binary meet-irreducible and fails the complete
+condition.
+See \cite[Chapter II, Definition 8.3 and Theorem 8.4]{bs} and
+\cite[Proposition 18]{valeriote}.
+\end{proof}
+
+\begin{result}{E04}{Congruences with irreducible quotient}
+Let \(\theta<1\) in \(\Con(A)\).
+Then \(A/\theta\) is subdirectly irreducible if and only if
+\(\theta\) is completely meet-irreducible in \(\Con(A)\).
+When this holds, the congruences strictly above \(\theta\) have
+a least member \(\theta^+\). The monolith of \(A/\theta\) is
+\(\theta^+/\theta\).
+\end{result}
+\begin{proof}
+Pullback along \(q_\theta:A\to A/\theta\) identifies
+\(\Con(A/\theta)\) with the interval \([\theta,1]\) by
+Result~\ref{res:A11}. This order isomorphism is complete because
+both orders are complete lattices. Its image of \(0\) is
+\(\theta\), and it preserves arbitrary meets. A meet in
+\(\Con(A)\) that equals \(\theta\) has each factor above
+\(\theta\), so testing complete meet-irreducibility in the
+interval is equivalent to testing it in \(\Con(A)\). Apply
+Result~\ref{res:E03}. The least nonzero congruence on
+\(A/\theta\) pulls back to \(\theta^+\), and the inverse of
+pullback sends \(\theta^+\) to the relation
+\([a]_\theta\mathrel{\theta^+/\theta}[b]_\theta\) defined by
+\(a\mathrel{\theta^+}b\).
+See \cite[Chapter II, Theorem 6.20 and Section 8, Exercise 8]{bs}.
+\end{proof}
+
+\begin{result}{E05}{A maximal congruence avoiding a pair}
+Suppose \(\eta\in\Con(A)\) and \((a,b)\notin\eta\). There is a
+congruence \(\theta\) maximal among the congruences containing
+\(\eta\) and omitting \((a,b)\). Every congruence strictly above
+\(\theta\) contains the congruence
+\[
+  \theta^+=\theta\vee\Cg_A\{(a,b)\}>\theta.
+\]
+In particular, \(A/\theta\) is subdirectly irreducible and
+the images of \(a,b\) are distinct.
+\end{result}
+\begin{proof}
+The collection under consideration is a set and contains \(\eta\).
+A nonempty chain in it has a union that is an equivalence
+relation. For transitivity, the two given pairs lie together in
+one member of the chain. To verify preservation by an operation
+with finitely many input pairs, take a common member of the
+chain containing all the pairs. Nullary operations give equal
+outputs. The union therefore is a congruence, still contains
+\(\eta\) and omits \((a,b)\), and is an upper bound of the chain.
+Use \(\eta\) as an upper bound for the empty chain. Zorn's lemma
+gives a maximal \(\theta\).
+
+Every strict extension of \(\theta\) contains \((a,b)\) by
+maximality, so it contains the congruence generated by this
+pair (Result~\ref{res:A08}) and its join with \(\theta\).
+The join is strictly larger
+than \(\theta\) because it contains \((a,b)\). Thus the quotient
+\(A/\theta\) has a least nonzero congruence by the correspondence
+in Result~\ref{res:E04}. The images of \(a,b\) are distinct
+exactly because \((a,b)\notin\theta\).
+See \cite[Chapter II, proof of Theorem 8.6]{bs} and
+\cite[proof of Theorem 19]{valeriote}.
+\end{proof}
+
+\begin{result}{E06}{Birkhoff's subdirect representation theorem}
+Every algebra is isomorphic to a subdirect product of nontrivial
+subdirectly irreducible quotients of itself. The one-element
+algebra uses the empty product. If \(A\) is finite of size \(n\),
+its factors can be taken finite and their number at most
+\(\binom{n}{2}\).
+\end{result}
+\begin{proof}
+Suppose \(A\) is nontrivial. Take the set of all congruences
+that are maximal while omitting at least one specified pair of
+distinct elements, in the sense of Result~\ref{res:E05} with
+\(\eta=0\). Each of the corresponding quotients is nontrivial
+and subdirectly irreducible. For every \(a\ne b\), at least
+one of these congruences omits \((a,b)\). Their meet is
+therefore \(0\), and Result~\ref{res:E02} supplies the
+subdirect embedding.
+
+For a finite \(A\), its congruence lattice is finite. For each
+unordered pair of distinct elements, choose one maximal
+congruence omitting that pair. This finite family still has
+meet \(0\), and the number of factors is bounded by the
+number of pairs. The factors are finite because they are
+quotients of \(A\). When \(n=1\), the one-element algebra
+embeds into the empty product by an isomorphism.
+See \cite[Chapter II, Theorem 8.6 and Corollary 8.7]{bs} and
+\cite[Theorem 19]{valeriote}.
+\end{proof}
+
+\section{Direct factors and concrete representations}
+
+\begin{result}{E07}{The direct product criterion}
+For \(\alpha,\beta\in\Con(A)\), the map
+\(A\to A/\alpha\times A/\beta\) of Result~\ref{res:E02}
+is an isomorphism exactly when
+\[
+  \alpha\wedge\beta=0,\qquad \alpha\circ\beta=1.
+\]
+In this case \(\alpha\circ\beta=\beta\circ\alpha=\alpha\vee\beta=1\).
+Conversely, any decomposition of \(A\) into two direct factors is
+obtained by using the kernels of the two projections. Every finite
+algebra is a finite product of directly indecomposable algebras,
+where a nontrivial algebra is \emph{directly indecomposable} if it
+has no decomposition into two nontrivial direct factors.
+\end{result}
+\begin{proof}
+By Result~\ref{res:E02}, injectivity is equivalent to
+\(\alpha\wedge\beta=0\).
+For \(([x]_\alpha,[y]_\beta)\) to be in the image there must be
+\(a\in A\) with \(x\mathrel\alpha a\mathrel\beta y\).
+Such an element exists for all \(x,y\) exactly when
+\(\alpha\circ\beta=1\). A bijective homomorphism is an
+isomorphism by Result~\ref{res:A03}. The inverse relation of this composite
+is \(\beta\circ\alpha\), which therefore also equals \(1\).
+The join contains the composite by transitivity, so the join
+equals \(1\).
+
+If an isomorphism \(A\cong B\times C\) is given, the two
+projected maps are surjective. The induced isomorphisms from
+the quotients by their kernels to \(B,C\) are those of
+Result~\ref{res:E02}. Thus those kernels give the stated
+decomposition. Finally, use induction on the cardinality of
+a finite nontrivial algebra. If there is a decomposition into
+two nontrivial factors, both factors are strictly smaller,
+since their sizes multiply to the original size and each size
+is at least two. Apply induction and take the product of the
+resulting factors. Use the empty product for a singleton.
+See \cite[Chapter II, Definition 7.4, Theorem 7.5, and Theorem 7.10]{bs}.
+\end{proof}
+
+\begin{result}{E08}{Simple and indecomposable algebras}
+Call a nontrivial algebra \emph{simple} if its only congruences
+are \(0\) and \(1\). Every simple algebra is subdirectly
+irreducible, and every subdirectly irreducible algebra is directly
+indecomposable. For \(\theta<1\), the quotient \(A/\theta\) is
+simple exactly when \(\theta\) is a maximal proper congruence.
+Both implications among the three classes can be strict.
+\end{result}
+\begin{proof}
+In a simple algebra the total congruence is the least nonzero
+one. If a subdirectly irreducible algebra were isomorphic to
+\(B\times C\) with both factors nontrivial, its two projection
+kernels would both be nonzero and have meet \(0\). This
+violates Result~\ref{res:E03}. The criterion for a simple
+quotient follows from the correspondence of Result~\ref{res:A11}
+because \([\theta,1]\) has exactly two members precisely when
+\(\theta\) is maximal proper.
+
+For a prime \(p\), use the cyclic group \(\ZZ/p^2\ZZ\).
+By Results~\ref{res:A11} and~\ref{res:A12}, its congruences
+correspond in order to the subgroups of \(\ZZ\) containing
+\(p^2\ZZ\). The subgroup calculation in the proof of
+Result~\ref{res:E03} writes them as \(m\ZZ\) with
+\(m\mid p^2\), so only \(m=p\)
+lies strictly between the cases \(m=p^2\) and \(m=1\). This
+gives the least nonzero congruence, and it is proper. Thus
+the group is subdirectly irreducible and has a proper
+nonzero congruence. For the second distinction, \(\ZZ\) is
+directly indecomposable as an additive group. Indeed, in a
+decomposition into two nontrivial groups, each factor embeds as
+a nonzero subgroup of \(\ZZ\), hence is infinite cyclic. This
+would give \(\ZZ\cong\ZZ^2\), contradicted by their quotients
+by twice the group, which have respectively two and four
+elements. Result~\ref{res:E03} shows that \(\ZZ\) fails the
+subdirect criterion.
+See \cite[Chapter II, Theorems 8.4--8.5 and 8.9]{bs}.
+\end{proof}
+
+\begin{result}{E09}{Chains and Boolean algebras}
+The three-element chain, viewed as a lattice, is a subdirect
+product of two two-element chains. Every finite Boolean algebra
+is a finite direct power of the two-element Boolean algebra
+\(\mathbf 2\). Every Boolean algebra embeds as a subalgebra of
+a power of \(\mathbf 2\). The trivial cases use the empty power.
+\end{result}
+\begin{proof}
+Write the chain as \(0<a<1\). Use the two lattice homomorphisms
+of Result~\ref{res:D12} that collapse \(0,a\) and \(a,1\),
+respectively. Their kernels intersect in the diagonal relation.
+The induced map of Result~\ref{res:E01} sends \(0,a,1\) to
+\((0,0),(0,1),(1,1)\) in that order. Its three distinct points
+project onto both factors.
+
+In a Boolean algebra \(B\), let \(0<a<1\). Give each interval
+\([0,a]\) and \([0,\neg a]\) its endpoint as top and its
+relative complement. The maps
+\[
+  x\longmapsto(x\wedge a,x\wedge\neg a),
+  \qquad
+  (u,v)\longmapsto u\vee v
+\]
+are inverse. For the first composite, if \(u\le a\) and
+\(v\le\neg a\), then \((u\vee v)\wedge a=u\) and
+\((u\vee v)\wedge\neg a=v\) by distributivity. For the other,
+\((x\wedge a)\vee(x\wedge\neg a)=x\). Both coordinate maps
+of the first map preserve \(\wedge,\vee,0\) and send \(1\)
+to the relevant endpoint. They preserve the relative
+complements since, for either \(e=a\) or \(e=\neg a\),
+the meet of \(x\wedge e\) and \((\neg x)\wedge e\) is \(0\)
+and their join is \(e\). Thus the displayed bijection is an
+isomorphism of Boolean algebras. Each interval has at least
+two elements. It follows that any directly indecomposable
+nontrivial Boolean algebra has no \(a\) strictly between
+\(0\) and \(1\), so it is isomorphic to \(\mathbf 2\).
+
+The finite assertion now follows from Result~\ref{res:E07}.
+For any Boolean algebra, use Result~\ref{res:E06}. Its
+subdirect factors are Boolean algebras because they are
+homomorphic images in the Boolean signature. The bounded distributive
+lattice and complement axioms are identities, so they are preserved
+by Result~\ref{res:C02}. The subdirect factors are directly indecomposable by Result~\ref{res:E08}.
+Thus every nontrivial factor is \(\mathbf 2\).
+See \cite[Chapter II, Section 8, Exercise 1]{bs} and
+\cite[Theorem 20 and Corollaries 21--22]{valeriote}.
+\end{proof}
+
+\section{Subdirect factors of a variety}
+
+\begin{result}{E10}{A variety is determined by its subdirectly irreducible members}
+Let \(\mathcal V\) be a variety, and let \(\mathcal V_{\mathrm{SI}}\)
+be its class of nontrivial subdirectly irreducible members.
+Then \(\mathcal V=\operatorname{ISP}(\mathcal V_{\mathrm{SI}})\),
+where \(I,S,P\) mean isomorphic copies, subalgebras, and products,
+and \(P\) includes the empty product. Consequently
+\(\mathcal V_{\mathrm{SI}}\) generates \(\mathcal V\) as a variety,
+and two varieties of the same signature with the same subdirectly
+irreducible members are equal.
+\end{result}
+\begin{proof}
+If \(A\in\mathcal V\), Result~\ref{res:E06} embeds \(A\)
+into a product of its subdirectly irreducible quotients.
+The factors belong to \(\mathcal V\) by closure under
+homomorphic images. For a trivial \(A\), the empty product
+provides the same conclusion. Conversely, \(\mathcal V\)
+is closed under isomorphic copies, subalgebras and
+products, by Result~\ref{res:C02}. This proves
+equality. Any variety containing \(\mathcal V_{\mathrm{SI}}\)
+also contains all of \(\operatorname{ISP}(\mathcal V_{\mathrm{SI}})\).
+Applying the equality to each of two varieties with the
+same class of subdirectly irreducible members proves the
+last claim.
+See \cite[discussion following Theorem 19]{valeriote}
+and \cite[Chapter II, Theorem 8.6]{bs}.
+\end{proof}
+
+\begin{requiredsupport}{S09}{e11-finite-ultraproduct}{Ultraproducts of a finite family of finite algebras}
+Let \(\mathcal U\) be an ultrafilter on a nonempty set \(I\). Suppose \((K_i)_{i\in I}\) takes values in a finite set \(\mathcal K\) of finite nonempty algebras of one finitary signature. There is a unique \(K\in\mathcal K\) for which \(\{i:K_i=K\}\in\mathcal U\), and the ultraproduct is isomorphic to this \(K\).
+\end{requiredsupport}
+\begin{proof}
+Take \(P=\prod_{i\in I}K_i\) as in Auxiliary Result~\ref{aux:S06}.
+An ultrafilter contains exactly one cell of a finite partition
+into disjoint sets. Two cells in the ultrafilter would have
+empty intersection, and if all cells were absent, the
+intersection of their complements would be empty and belong
+to the ultrafilter. Thus there is \(J_0\in\mathcal U\) on which
+all \(K_i\) equal a single member \(K\) of \(\mathcal K\).
+For each tuple \(x\in P\), partition \(J_0\) by its finitely
+many possible values \(x_i\) in \(K\). Send \(x\) to the
+unique value \(k\in K\) for which
+\(\{i\in J_0:x_i=k\}\in\mathcal U\). Two tuples have the
+same value exactly when they agree on a set in
+\(\mathcal U\). The forward implication uses intersection
+of their value cells, and the reverse intersects an
+agreement set with the two value cells. Intersecting value
+cells for the input tuples gives a set in \(\mathcal U\)
+on which their operation value is the result of applying the
+operation of \(K\) to their selected values. Constants have
+their prescribed values throughout \(J_0\). Each \(k\in K\) is obtained by taking
+a tuple constant with value \(k\) on \(J_0\) and choosing
+arbitrary elements in the other factors. This gives an
+isomorphism of the ultraproduct with \(K\).
+See \cite[Corollary~3.2]{jonsson}.
+\end{proof}
+
+\begin{result}{E11}{J\'onsson's lemma}
+Let \(\mathcal K\) be a class of algebras of the same signature,
+and suppose the variety \(\HSP(\mathcal K)\) is
+congruence-distributive, meaning that every member has a
+distributive congruence lattice. Every nontrivial subdirectly
+irreducible member \(A\) of this variety is a homomorphic image
+of a subalgebra of an ultraproduct of members of \(\mathcal K\).
+If \(\mathcal K\) is a finite set of finite algebras, \(A\) is
+a homomorphic image of a subalgebra of a member of \(\mathcal K\).
+\end{result}
+\begin{proof}
+By the \(HSP\) description of the generated variety in
+Result~\ref{res:C05}, there are
+a product \(P=\prod_{i\in I}K_i\) of members of \(\mathcal K\),
+a subalgebra \(B\le P\), and a surjection \(h:B\to A\). Set
+\(\theta=\ker h\). Here \(I\ne\varnothing\) since an empty
+product could only yield a trivial image. The congruence lattice
+of \(B\) is distributive by the hypothesis. The isomorphism
+\(B/\theta\cong A\) from Result~\ref{res:A10} and
+Result~\ref{res:E04} make \(\theta\) completely meet-irreducible.
+
+For \(J\subseteq I\), let \(\alpha_J\) be the equivalence on
+\(B\) given by agreement on every coordinate in \(J\).
+It is a congruence, being the kernel of the projection to
+\(\prod_{i\in J}K_i\). In particular \(\alpha_{\varnothing}=1\),
+\(\alpha_I=0\), and \(\alpha_{J\cup L}=\alpha_J\wedge\alpha_L\).
+Consider
+\[
+  \mathcal J=\{J\subseteq I:\ \alpha_J\nleq \theta\}.
+\]
+It contains \(\varnothing\), omits \(I\), and is closed
+downwards because restricting to fewer coordinates enlarges
+\(\alpha_J\). If \(J,L\in\mathcal J\), both
+\(\theta\vee\alpha_J\) and \(\theta\vee\alpha_L\) strictly
+contain \(\theta\). Their meet strictly contains \(\theta\)
+by meet-irreducibility. Distributivity gives
+\[
+  (\theta\vee\alpha_J)\wedge(\theta\vee\alpha_L)
+     =\theta\vee(\alpha_J\wedge\alpha_L)
+     =\theta\vee\alpha_{J\cup L},
+\]
+so \(J\cup L\in\mathcal J\). This proves that \(\mathcal J\)
+is a proper ideal of the Boolean algebra of subsets of \(I\).
+
+\proofsupport{e11-coordinate-ultrafilter}{E11: an ultrafilter compatible with the quotient}
+Extend \(\mathcal J\) to a maximal proper ideal \(\mathcal M\)
+by Zorn's lemma, since the union of a nonempty chain of
+proper ideals containing \(\mathcal J\) is again such an
+ideal. The complement \(\mathcal U=\mathcal P(I)\setminus
+\mathcal M\) is an ultrafilter. To see this, for \(J\notin
+\mathcal M\) the ideal generated by \(\mathcal M\) and \(J\)
+consists of the subsets of \(J\cup L\) with \(L\in\mathcal M\).
+By maximality it contains \(I\), so there is \(L\in\mathcal M\) with
+\(J\cup L=I\). Hence \(I\setminus J\in\mathcal M\).
+A proper ideal cannot contain both \(J\) and \(I\setminus J\).
+It follows that \(\mathcal U\) contains exactly one of each
+complementary pair. It is upward closed. If \(J,L\in\mathcal U\),
+their complements are in \(\mathcal M\), so the complement
+of \(J\cap L\) is in \(\mathcal M\) and \(J\cap L\in\mathcal U\).
+These facts give the ultrafilter axioms.
+
+Use the ultraproduct construction of Auxiliary Result~\ref{aux:S06}.
+The ultraproduct is the quotient of \(P\) by agreement on a
+set in \(\mathcal U\).
+Let \(u\) be the quotient map restricted to \(B\). If
+\(u(b)=u(c)\), set \(J=\{i:b_i=c_i\}\in\mathcal U\).
+Since \(\mathcal U\) avoids \(\mathcal J\), we have
+\(\alpha_J\le\theta\). Thus \((b,c)\in\theta\), or
+equivalently \(h(b)=h(c)\). Therefore \(h\) induces a map
+from the subalgebra \(u(B)\) onto \(A\) by
+\(u(b)\mapsto h(b)\). It is a homomorphism, since for every
+operation we can choose lifts in \(B\) and use that \(u,h\)
+preserve the operation. This proves the first assertion.
+
+If \(\mathcal K\) is a finite set of finite algebras, Auxiliary
+Result~\ref{aux:S09} makes the ultraproduct isomorphic to some
+\(K\in\mathcal K\). Transport the subalgebra and its surjection to
+this \(K\) to obtain the finite form.
+See \cite[Section 3, Lemma 3.1 and Corollaries 3.2 and 3.4]{jonsson}
+and \cite[Chapter IV, Theorem 6.8 and Corollary 6.10]{bs}.
+\end{proof}
+\chapter{Lawvere theories, monads, and models}\label{ch:theories}
+
+An equational presentation describes algebras by generators for the operations and identities between terms. The category of operations records the operations of every finite arity, with substitution as composition. A monad on sets records the free algebra on every set. We construct these descriptions and compare their models over the category of sets.
+
+In this chapter, \(\Set\) includes the empty set, and a model may have empty carrier whenever its operations permit it. We use \(n=\{0,\ldots,n-1\}\) for a chosen finite set and \(A^n=\Set(n,A)\). The zeroth power is a singleton, even for \(A=\varnothing\). A variable context specifies the variables available in an equation, including variables that happen not to occur in its two terms.
+
+\section{Finite powers and substitution}
+
+\begin{result}{F01}{Single-sorted Lawvere theories}
+A single-sorted Lawvere theory is a small category \(\mathcal L\) with a functor
+\[
+  J:\mathbf{FinSet}_{\mathrm{sk}}^{\op}\longrightarrow\mathcal L
+\]
+that is the identity on objects and preserves the specified finite products. The object \(n\) is a specified \(n\)-fold power of \(1\), and \(0\) is terminal. Its \(n\)-ary operations are the arrows \(n\to1\). Models are finite-product-preserving functors \(M:\mathcal L\to\Set\), with natural transformations as morphisms \cite[Ch.~1]{arv}\cite[Def.~6.2 and Rem.~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+The maps \(1\to n\) selecting elements of \(n\) in \(\mathbf{FinSet}_{\mathrm{sk}}\) become the projections \(\pi_i^n:n\to1\). The product property makes the map \(f\mapsto(\pi_i^m f)_{i\in m}\) a bijection
+\[
+  \Hom_{\mathcal L}(n,m)\ \cong\ \Hom_{\mathcal L}(n,1)^m.
+\]
+For \(m=0\) the right side is the singleton empty tuple. For a model \(M\) with \(A=M(1)\), the maps \(M(\pi_i^n)\) yield a canonical bijection \(M(n)\to A^n\). Choose \(A\) itself for the power \(A^1\), by evaluating at the unique element of \(1\). The canonical bijection is then the identity at \(1\). Transporting all arrows along these bijections gives a model with values exactly the chosen powers. Write \(s_M:A^n\to A\) for the action of an operation \(s:n\to1\) in those coordinates.
+
+If \(h:M\to N\) is natural, naturality at the projections forces \(h_n\) to be \(h_1^n\) in these coordinates. Conversely a map \(h_1:A\to N(1)\) defines a natural transformation when \(h_1 s_M=s_N h_1^n\) for every operation \(s\). Indeed, equality of composites into \(N(m)\) is checked at each of the \(m\) projections. This also proves naturality of the canonical identifications with the power-coordinate models.
+\end{proof}
+
+\begin{result}{F02}{The theory presented by equations}
+Let \(\Sigma\) be a set of operation symbols of finite arities, and \(E\) a set of equations in finite contexts. There is a Lawvere theory \(\mathcal L_{\Sigma,E}\) whose arrows \(n\to m\) are \(m\)-tuples of \(\Sigma\)-terms in context \(n\), modulo the contextual equational consequences of \(E\). Composition is simultaneous substitution \cite[Ch.~1]{arv}\cite[Ch.~II, Secs.~10 and 14]{bs}.
+\end{result}
+
+\begin{proof}
+Let \(W_n\) be the set of terms on variables \(x_i\) for \(i\in n\). Take the least family \((\equiv_n)_{n\ge0}\) of equivalence relations on the \(W_n\) compatible with operations and arbitrary simultaneous substitutions between contexts, containing \(E\). A least family exists by intersection. A substitution \(k\to W_n\) makes every equation in context \(k\) available in context \(n\). Result~\ref{res:B01} explains when the context \(0\) has terms.
+
+Given \(p:n\to m\) and \(q:m\to r\) represented by tuples, the \(\ell\)-th component of \(q p\) is \(q_\ell[p_0,\ldots,p_{m-1}]\). Changing a representative \(q_\ell\) preserves the result by stability under substitution. Changing the components of \(p\) preserves the result by induction on \(q_\ell\) and compatibility with operations. The variable tuples give identity arrows. Associativity follows from structural recursion for simultaneous substitution, as in Result~\ref{res:B04}. Each operation symbol \(\sigma\) of arity \(n\) is represented by \(\sigma(x_0,\ldots,x_{n-1}):n\to1\).
+
+For a finite set map \(f:m\to n\), \(J(f^{\op})\) is the tuple \((x_{f(j)})_{j\in m}\). Variable substitution proves functoriality. The tuple sets realize products, with the empty tuple giving the unique map into \(0\). If \(\Sigma\) has no nullary symbols, \(W_0\) is empty, and \(\Hom_{\mathcal L_{\Sigma,E}}(0,1)\) is empty. The unique arrow \(0\to0\) is the empty tuple.
+\end{proof}
+
+\begin{result}{F03}{Equational algebras and functor models}
+The category of all Set-algebras of \((\Sigma,E)\) is equivalent over \(\Set\) to the model category of \(\mathcal L_{\Sigma,E}\). Every single-sorted Lawvere theory admits an equational presentation of this form \cite[Ch.~1]{arv}\cite[Introduction and Rem.~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+For an algebra \(A\), let \(M_A(n)=A^n\) and evaluate an arrow tuple of Result~\ref{res:F02} coordinate by coordinate. Every generating equation holds under each valuation of its declared context. Reflexivity, symmetry, transitivity, operation compatibility and substitution retain this property. Thus evaluation is defined on the quotient, and substitution gives functoriality. Conversely a model in the power coordinates of Result~\ref{res:F01} interprets each symbol by the corresponding \(n\to1\) map. Evaluating a term by recursion is then the same as interpreting its arrow, since every compound term is a composite of a basic arrow with a tuple. This proves the equations and recovers the model. Maps of algebras preserve evaluation by induction on terms, and a natural transformation gives such a map by considering the generating arrows. The identifications preserve the underlying set and map.
+
+The construction also covers the empty carrier. An arrow \(0\to1\) would require a function from a singleton to that carrier. When there is no such arrow, the only operations have positive arity and act by unique functions with empty source. Maps into the terminal power \(0\) are also unique, so these functions define the model on the empty carrier.
+
+For an arbitrary \(\mathcal L\), introduce one \(n\)-ary symbol \(c_s\) for every arrow \(s:n\to1\). Impose the projection equations \(c_{\pi_i^n}(\mathbf x)=x_i\) and the composition equations
+\[
+ c_s\bigl(c_{r_0}(\mathbf x),\ldots,c_{r_{m-1}}(\mathbf x)\bigr)
+     =c_{s\langle r_i\rangle}(\mathbf x)
+\]
+for \(s:m\to1\) and \(r_i:n\to1\). For \(m=0\), this equation substitutes the unique empty tuple. By structural induction, an \(n\)-context term is equivalent to the named symbol for its evaluated operation in \(\mathcal L\), applied to the \(n\) variables. The projection case uses the projection equations. Each composition equation holds in \(\mathcal L\), so distinct arrows do not become identified. Evaluation thus defines an isomorphism of theories over the chosen arities.
+
+\end{proof}
+
+\section{Filtered colimits and free algebras}
+
+\begin{result}{F04}{Filtered colimits on underlying sets}
+For a single-sorted finitary equational presentation, the forgetful functor from its Set-algebras creates small filtered colimits. In \(\Set\), small filtered colimits commute with finite limits \cite[Defs.~2.1 and 2.23, Prop.~2.5 and Thm.~2.19]{arv}.
+\end{result}
+
+\begin{proof}
+Auxiliary Result~\ref{aux:S02} lifts any finite tuple to one stage
+and gives common-stage equality of two lifts. This proves commutation
+with finite products. For the equalizer of \(f,g:S\to R\) between diagrams, an element \([i,x]\) with equal images yields two arrows out of \(i\) under which \(f_i(x)\) and \(g_i(x)\) agree in a common stage. After equalizing the two arrows, naturality puts the image of \(x\) in the equalizer of \(f\) and \(g\) at that stage. This gives surjectivity of the comparison map. If two representatives in stagewise equalizers agree in the colimit of \(S\), their common-stage images still belong to the equalizer, which gives injectivity. Any finite limit is an equalizer of the two compatibility maps between the products over its objects and arrows. This gives the stated commutation.
+
+For a filtered diagram of algebras, define each basic operation on the colimit by calculating on representatives in one stage. A nullary symbol is evaluated in any stage, and common successors give the same class. Independence of representatives follows by moving all equalities to one stage. Term evaluation uses its finite set of variables and the same rule. Thus all equations hold at the colimit, including equations in context \(0\). The requirement that the colimit maps be homomorphisms forces every operation value by the same stagewise formula. A map induced on underlying sets by a compatible cocone of homomorphisms preserves operations by applying that formula to its finite input tuple. This proves creation of the colimit.
+\end{proof}
+
+\begin{result}{F05}{The finitary monad of an equational presentation}
+For any \((\Sigma,E)\) as in Result~\ref{res:F02}, there is a free-forgetful adjunction \(F\dashv U\) between sets and its Set-algebras. Its monad \(T=UF\) preserves small filtered colimits. The unit \(\eta_X:X\to TX\) inserts variables, and the multiplication \(\mu_X:T(TX)\to TX\) flattens terms whose variables are term classes \cite[Defs.~A.1 and A.11, Prop.~A.19 and Thm.~A.21]{arv}\cite[Secs.~5.1--5.2]{riehl}.
+\end{result}
+
+\begin{proof}
+For arbitrary \(X\), take the set of terms with variables in \(X\) and quotient it by the least operation-compatible equivalence containing every instance of \(E\) under a substitution of terms in \(X\) for the finite context variables. In the quotient a valuation of a finite context may be represented by finitely many terms, so evaluation proves that the quotient satisfies \(E\). This includes the empty context, with the unique empty valuation. If the term set is empty, all positive-arity operations have empty source and there are no nullary symbols. Then all equations have nonempty context and the empty algebra satisfies them.
+
+Evaluation in any model descends to this quotient and is the unique homomorphism extending a given map from \(X\). This proves the adjunction, including the case \(X=\varnothing\). For a map \(h:X\to Y\), \(F(h)\) relabels variables and preserves operations and equations. Identify elements of \(TX\) with the underlying elements of \(F(X)\). Define \(\mu_X\) to be the underlying map of the unique homomorphism \(F(TX)\to F(X)\) extending the identity on \(TX\). It evaluates, or flattens, a term in term classes. Naturality follows by comparing the two corresponding homomorphisms on their variables, and \(\eta\) is natural by relabelling.
+
+The law \(\mu_X\eta_{TX}=\mathrm{id}_{TX}\) is the extension property. For \(\mu_X T\eta_X=\mathrm{id}_{TX}\), the two homomorphisms agree on each variable in \(X\). For associativity the two sides \(\mu_X T\mu_X\) and \(\mu_X\mu_{TX}\) are underlying homomorphisms out of \(F(TTX)\); both send a generator \(b\in TTX\) to \(\mu_X(b)\). Thus \(T,\eta,\mu\) give the stated monad. The left adjoint \(F\) preserves colimits, as follows by applying its adjunction to the universal property of a cocone. In particular, \(F\) preserves the small filtered colimits created by \(U\) in Result~\ref{res:F04}. Their composite \(T\) preserves them too.
+\end{proof}
+
+\begin{result}{F06}{Eilenberg--Moore algebras of the term monad}
+For the monad \(T\) in Result~\ref{res:F05}, evaluation \(U A\to U A\) on variables extends to a map \(a_A:T(U A)\to U A\) for each equational algebra \(A\). The assignment \(A\mapsto(U A,a_A)\) is an equivalence over \(\Set\) with the Eilenberg--Moore category \(T\text{-}\mathrm{Alg}\) \cite[Defs.~A.6 and A.14, Prop.~A.19 and Thm.~A.21]{arv}\cite[Secs.~5.2--5.3]{riehl}.
+\end{result}
+
+\begin{proof}
+A \(T\)-algebra has the two structural laws stated in Auxiliary Result~\ref{aux:S03}. For \(a_A\), the first law evaluates a variable at its assigned value. For the second, \(a_A T a_A\) and \(a_A\mu_X\), with \(X=UA\), underlie two homomorphisms \(F(TX)\to A\). On a generator \(b\in TX\) both have value \(a_A(b)\), so the free property gives equality.
+
+\proofsupport{f06-evaluation-reconstruction}{F06: recovering equational operations by evaluation}
+Conversely, let \((X,a)\) satisfy the two laws. For a basic \(n\)-ary symbol \(\sigma\), let \(s_\sigma\in Tn\) denote its term on the \(n\) variables. Define the operation on a tuple \(u:n\to X\) by \(a(Tu(s_\sigma))\). Evaluation of an arbitrary term in variables \(X\) with the identity assignment now has value \(a\) on its class. For a variable this is the unit law. For a compound term with argument classes \(b_i\in TX\), let \(b:n\to TX\) be their tuple. The class of the compound term is \(\mu_X(Tb(s_\sigma))\), and
+\[
+ a\bigl(\mu_X(Tb(s_\sigma))\bigr)
+   =a\bigl(T(a\circ b)(s_\sigma)\bigr).
+\]
+This is the value of the new basic operation on the already evaluated arguments. It also handles a nullary symbol. To verify \(E\), take any valuation \(u:n\to X\) of an equation in context \(n\) and rename the variables to the corresponding elements of \(X\). This is an allowed instance in the quotient defining \(TX\), so its sides have the same class. Applying \(a\) proves equality of their evaluations in \(X\). The same argument uses the unique valuation when \(n=0\). The construction recovers \(a\) by the evaluation formula. Starting instead from \(A\) recovers its original operations.
+
+If \(h:X\to Y\) commutes with the algebra structure maps, apply \(h a_X=a_YTh\) to the class of each basic operation on a tuple to obtain a homomorphism. Conversely, a homomorphism satisfies that equality by induction on representative terms. This proves the comparison on arrows as well as on objects.
+\end{proof}
+
+\section{From a monad to its finite operations}
+
+\begin{result}{F07}{The finite Kleisli category and its opposite}
+For a finitary monad \(T\) on \(\Set\), the opposite \(\mathcal L_T\) of its Kleisli category restricted to the chosen finite sets is a Lawvere theory. It satisfies
+\[
+  \Hom_{\mathcal L_T}(n,m)\cong \Set(m,Tn).
+\]
+In particular the \(n\)-ary operations are the elements of \(Tn\) \cite[Def.~A.29, Cor.~A.36 and Thm.~A.37]{arv}\cite[Example 44(i)]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+A Kleisli arrow \(u:m\to n\) is a map \(u:m\to Tn\). Its composite with \(v:n\to Tk\) is \(\mu_k\circ Tv\circ u\), and the identity at \(m\) is \(\eta_m\). The two unit laws and naturality of \(\eta\) give
+\[
+ \mu_n\circ T\eta_n\circ u=u,\qquad
+ \mu_n\circ Tu\circ\eta_m=\mu_n\circ\eta_{Tn}\circ u=u.
+\]
+For a third arrow \(w:k\to Tl\), the two associations agree since
+\[
+\begin{aligned}
+ \mu_l\circ Tw\circ\mu_k\circ Tv\circ u
+   &=\mu_l\circ\mu_{Tl}\circ T(Tw)\circ Tv\circ u\\
+   &=\mu_l\circ T\mu_l\circ T(Tw)\circ Tv\circ u\\
+   &=\mu_l\circ T(\mu_l\circ Tw\circ v)\circ u.
+\end{aligned}
+\]
+The first equality is naturality of \(\mu\) at \(w:k\to Tl\), and
+the second is its associativity law. A set map \(f:m\to n\) gives
+the pure arrow \(\eta_n f\), compatibly with identities and composition.
+
+Disjoint union gives the required finite coproducts of finite objects in the Kleisli category: maps from \(m_1+\cdots+m_r\) to \(Tn\) are exactly tuples of maps from the summands to \(Tn\), and Kleisli precomposition with a pure inclusion is ordinary restriction. The empty disjoint union also has this property. Passing to the opposite proves the finite product assertion, and the opposites of the pure arrows give \(J\).
+
+Auxiliary Result~\ref{aux:S03} identifies \(\Set(m,Tn)\) with
+algebra maps from \((Tm,\mu_m)\) to \((Tn,\mu_n)\). The extension
+of \(v:n\to Tk\) is \(\mu_k Tv\), so restricting a composite to
+the generators gives exactly the Kleisli composition above.
+Thus this identification is functorial.
+\end{proof}
+
+\begin{requiredsupport}{S10}{finitary-functor-support}{Finite supports for finitary set functors}
+Let \(T:\Set\to\Set\) preserve small filtered colimits. Each \(w\in TX\) is \(Tj(s)\) for some finite subset \(n\subseteq X\), inclusion \(j:n\hookrightarrow X\), and \(s\in Tn\). Two such representatives have the same image in \(TX\) exactly when they agree after being mapped into \(Tn'\) for a finite subset \(n'\subseteq X\) containing both supports. A finite tuple in \(TX\) admits one common finite support. These statements allow the empty subset and include \(X=\varnothing\).
+\end{requiredsupport}
+\begin{proof}
+The poset of finite subsets, including the empty one, is filtered by finite unions and its inclusion diagram has colimit \(X\). Preservation and Auxiliary Result~\ref{aux:S02} give the representations, common-stage equality and simultaneous representations. For \(X=\varnothing\) the diagram has just its empty stage.
+\end{proof}
+
+\begin{result}{F08}{Reconstructing models from finite operations}
+If \(T\) is a finitary monad on \(\Set\), finite-product-preserving models of \(\mathcal L_T\) are equivalent over \(\Set\) to \(T\text{-}\mathrm{Alg}\) \cite[Thm.~6.6]{lackrosicky}\cite[Thm.~26 and Example 44(i)]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+By Result~\ref{res:F07}, the finite operations are the elements of \(Tn\). An algebra \(a:TX\to X\) interprets \(s\in Tn\) as the function \(s_X:X^n\to X\), \(s_X(u)=a(Tu(s))\). If \(t_i\in Tn\) form \(t:m\to Tn\) and \(s\in Tm\), write \(s[t]=\mu_n(Tt(s))\). At \(u:n\to X\), naturality of \(\mu\) and the algebra law give
+\[
+ (s[t])_X(u)=s_X\bigl(((t_i)_X(u))_{i\in m}\bigr).
+\]
+The operation \(\eta_n(i)\) acts as the \(i\)-th projection by the unit law. Tupling these operations defines a model, with the empty tuple treated in the same way.
+
+\proofsupport{f08-finite-support}{F08 and F09: evaluating at a common finite support}
+For the inverse, use a model in power coordinates and write \(X=M(1)\). By Auxiliary Result~\ref{aux:S10}, each \(w\in TX\) has the form \(Tj(s)\) with \(j:n\hookrightarrow X\) an inclusion of a finite subset after an enumeration. Define
+\[
+                  a\bigl(Tj(s)\bigr)=s_M(j).
+\]
+To see that the formula is independent of the finite representation, move two representations to a common finite subset on which their images in \(Tn'\) agree, by the equality criterion of Auxiliary Result~\ref{aux:S10}. A map \(f:n\to n'\) induces reindexing by projections in the model. In particular, \((Tf(s))_M(j')=s_M(j'f)\) for any \(j':n'\to X\). This proves independence of the common stage and of the enumerations. It also proves the same evaluation formula when \(j\) is any map from a finite set, by factoring \(j\) through its finite image. If \(X=\varnothing\), its finite subset diagram consists of the empty subset, and the construction still applies.
+
+The projection identity gives \(a\eta_X=\mathrm{id}\). For multiplication, represent an arbitrary element of \(TTX\) as \(Tb(s)\) for \(s\in Tm\) and \(b:m\to TX\). Choose one finite subset of \(X\) containing supports for all \(b_i\), enumerated by \(j:n\to X\). Thus \(b=Tj\circ t\) for \(t:m\to Tn\). Naturality of \(\mu\) gives \(\mu_X(Tb(s))=Tj(s[t])\). The model's substitution law now gives
+\[
+ a\bigl(\mu_X(Tb(s))\bigr)=(s[t])_M(j)
+        =s_M(a\circ b)=a\bigl(T(a\circ b)(s)\bigr).
+\]
+This is the other algebra law. The finite representation formula shows that the two constructions recover the original finite operations and the original map \(a\). A natural transformation between the models is a map on \(M(1)\) that preserves every finite operation by Result~\ref{res:F01}. The same formula says exactly that it commutes with the algebra maps on all elements of \(TX\). The constructions are therefore mutually inverse in power coordinates and are equivalences for arbitrary product-preserving models.
+\end{proof}
+
+\begin{result}{F09}{The correspondence of theories and finitary monads}
+Single-sorted Lawvere theories with functors commuting with \(J\) and finitary monads on \(\Set\) with monad morphisms form equivalent categories. Under the equivalence the model categories agree over \(\Set\) \cite[Prop.~A.25, Cor.~A.36 and Thm.~A.37]{arv}\cite[Thm.~6.7]{lackrosicky}\cite[Thms.~19 and 26]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+For a theory \(\mathcal L\), existence of a free-forgetful adjunction follows from Results~\ref{res:F03} and \ref{res:F05}. Write \(T_{\mathcal L}\) for the induced monad, well defined up to its canonical isomorphism. The representable model \(P_n=\Hom_{\mathcal L}(n,-)\) preserves products. A natural transformation \(P_n\to M\) is determined by the image in \(M(n)\) of the identity of \(n\), and any choice of such image gives a transformation by evaluating each arrow out of \(n\). Under \(M(n)\cong M(1)^n\), the identity corresponds in \(P_n\) to the tuple of projections. Thus \(P_n\) is free on \(n\), with its underlying set \(\Hom_{\mathcal L}(n,1)\). A model map \(P_m\to P_n\) corresponds, by the same calculation, to an arrow \(n\to m\) of \(\mathcal L\), with compositions reversed. Result~\ref{res:F07} therefore identifies \(\mathcal L_{T_{\mathcal L}}\) with \(\mathcal L\), respecting \(J\).
+
+For a finitary \(T\), Result~\ref{res:F08} identifies the forgetful functor of \(\mathcal L_T\)-models with that of \(T\)-algebras. The latter has free adjunction with free algebra \((TX,\mu_X)\) by Auxiliary Result~\ref{aux:S03}. The comparison of free adjunctions identifies the induced unit and multiplication, so \(T_{\mathcal L_T}\cong T\) as monads.
+
+For the action on morphisms, a monad morphism \(p:T\to T'\) sends each \(m\to Tn\) to its composite with \(p_n\), and the unit and multiplication laws of \(p\) ensure compatibility with pure arrows and Kleisli composition. Conversely, identify the finite operations of \(\mathcal L,\mathcal L'\) with those of the free-model monads \(T=T_{\mathcal L}\) and \(T'=T_{\mathcal L'}\). A theory map \(Q:\mathcal L\to\mathcal L'\) sends \(s:n\to1\) to \(Q(s):n\to1\), defining \(p_n:Tn\to T'n\). These maps commute with finite set maps because \(Q\) commutes with \(J\), so they extend uniquely to a natural transformation \(p\) by the finite-subset colimits of Auxiliary Result~\ref{aux:S10}. A general set map preserves this extension because its restriction to a finite subset factors through the finite image. The monad unit law follows by applying the projection identity at \(1\) and transporting along each map \(1\to X\). If \(X\) is empty the unit law is equality of maps from the empty set.
+
+\proofsupport{f09-substitution-morphism}{F09: compatibility of a theory map with monad multiplication}
+For multiplication apply the common-support property of Auxiliary Result~\ref{aux:S10} as in the proof of Result~\ref{res:F08}, writing an element of \(TTX\) as \(Tb(s)\) for \(s\in Tm\) and \(b=Tj\circ t:m\to TX\), where \(j:n\to X\) and \(t:m\to Tn\). Naturality gives both evaluations:
+\[
+\begin{aligned}
+p_X\mu_X\bigl(Tb(s)\bigr)
+  &=T'j\bigl(p_n(\mu_n(Tt(s)))\bigr),\\
+\mu'_X T'p_X\,p_{TX}\bigl(Tb(s)\bigr)
+  &=T'j\bigl(\mu'_n(T'(p_n\circ t)(p_m(s)))\bigr).
+\end{aligned}
+\]
+Here the first inner argument is \(Q\) applied to the composite of \(s\) with the tuple \(t\). The second is the composite of \(Q(s)\) with the images of the components of \(t\). Product projections belong to \(J\), so \(Q\) preserves tuples and these composites agree. Thus \(p\) respects multiplication. The constructions are inverse on morphisms by the finite-subset formula and respect composition. Under the model equivalences, restriction along \(Q\) corresponds to restriction of algebra structure along \(p\), since both precompose the interpretations of finite operations by the same maps.
+\end{proof}
+
+\section{Concrete monads and the logical boundary}
+
+\begin{result}{F10}{The pointed-set and list monads}
+The pointed-set monad is \(TX=X\sqcup\{*\}\), with multiplication identifying the two successive added points. The monoid monad is the finite-list functor \(TX=\coprod_{n\ge0}X^n\), with multiplication concatenating a list of lists. The two units insert an original element or a one-element list, respectively \cite[Examples A.2.1 and A.30]{arv}\cite[Sec.~5.1 and Cor.~5.5.3]{riehl}.
+\end{result}
+
+\begin{proof}
+The free pointed set on \(X\) adjoins one new point. Its maps to a pointed set are the extensions of arbitrary maps from \(X\), and the extension sends the new point to the distinguished point. The induced multiplication sends either of the two adjoined points to the point of \(TX\). Indeed a \(T\)-algebra is forced by its unit law to be the identity on the original \(X\), and its only datum is the destination of \(*\). Every choice satisfies the multiplication law, and algebra maps preserve that choice.
+
+For monoids, words multiply by concatenation with the empty word as unit. A map out of \(X\) extends uniquely by taking the ordered product of the images of the letters. This is the free construction and hence induces the stated monad. A structure map \(a\) from lists of elements of \(X\) to \(X\) recovers a unit \(e=a([])\) and a product \(x\cdot y=a([x,y])\). The algebra law evaluated at \([[],[x]]\) and at \([[x],[]]\) gives \(e\cdot x=x=x\cdot e\). The lists of blocks \([[x,y],[z]]\) and \([[x],[y,z]]\) have the same flattening. The law gives \((x\cdot y)\cdot z=x\cdot(y\cdot z)\). Applying it to a prefix and a final singleton shows by induction that \(a\) is the ordered product. A monoid product conversely gives a list evaluation satisfying the two laws, and commuting with list evaluation is equivalent to preserving \(e\) and multiplication.
+
+When \(X=\varnothing\) the two free carriers are singletons, represented by the adjoined point and the empty list respectively.
+\end{proof}
+
+\begin{result}{F11}{Equations, implications, and arity}
+For a purely functional signature, a universal equation in context \(n\) has the same model condition as equality of the corresponding arrows \(A^n\to A\) in the finite-product semantics. Quasi-identities express a further kind of condition: an equality conclusion on those valuations where a finite family of equations holds \cite[Ch.~II, Sec.~11 and Ch.~V, Sec.~2]{bs}\cite[Remark~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+An assignment of the \(n\) variables is a point of \(A^n\). Results~\ref{res:F02} and~\ref{res:F03} identify substitution with composition and term arrows with evaluation functions. Equality of the arrows is equality on every assignment, including the unique assignment if \(n=0\). Adding an equation to a presentation consequently identifies both term arrows and every substitution of them. For a quasi-identity with premise maps \(p_i,q_i:A^n\to A\), the common equalizer consists of the points where \(p_i(u)=q_i(u)\) for every \(i\). The conclusion says that its two maps agree after restriction to this equalizer. With no premise maps the equalizer is all of \(A^n\).
+
+The group quasi-identity \(x^2=1\Rightarrow x=1\) separates the two conditions. By Result~\ref{res:C10}, the group \(\ZZ\) satisfies it and its quotient \(\ZZ/2\ZZ\) fails it. Equations in the same signature are preserved by surjective homomorphisms by Result~\ref{res:C02}, so no set of such equations defines its class of group models.
+
+\end{proof}
+
+\backmatter
+{\small\begin{thebibliography}{99}
+
+\bibitem{adamek}
+J. Ad\'amek, S. Milius, L. Sousa, and T. Wi{\ss}mann.
+Finitely presentable algebras for finitary monads.
+\href{https://arxiv.org/abs/1909.02524v1}{arXiv:1909.02524v1}, 2019.
+
+\bibitem{arv}
+J. Ad\'amek, J. Rosick\'y, and E. M. Vitale.
+\emph{Algebraic Theories: A Categorical Introduction to General Algebra}.
+Cambridge Tracts in Mathematics 184, Cambridge University Press, 2011.
+\href{https://www.cambridge.org/core/books/algebraic-theories/D6055CE69E527DE387FB557DA7264E80}{Publisher}.
+
+\bibitem{bourkegarner}
+J. Bourke and R. Garner.
+Monads and theories.
+\emph{Advances in Mathematics}, 351:1024--1071, 2019.
+\href{https://arxiv.org/abs/1805.04346v2}{Preprint, version 2}.
+
+\bibitem{bs}
+S. Burris and H. P. Sankappanavar.
+\emph{A Course in Universal Algebra}.
+Millennium edition, updated 2012.
+\href{https://www.math.uwaterloo.ca/~snburris/htdocs/UALG/univ-algebra2012.pdf}{Authors' edition}.
+
+\bibitem{day}
+A. Day.
+A characterization of modularity for congruence lattices of algebras.
+\emph{Canadian Mathematical Bulletin}, 12:167--173, 1969.
+\href{https://doi.org/10.4153/CMB-1969-016-6}{Publication}.
+
+\bibitem{freese}
+R. Freese and R. McKenzie.
+\emph{Commutator Theory for Congruence Modular Varieties}.
+London Mathematical Society Lecture Note Series 125, Cambridge University Press, 1987.
+Numbering refers to the \href{https://math.hawaii.edu/~ralph/Commutator/comm.pdf}{authors' revised manuscript}.
+
+\bibitem{jonsson}
+B. J\'onsson.
+Algebras whose congruence lattices are distributive.
+\emph{Mathematica Scandinavica}, 21:110--121, 1967.
+\href{https://doi.org/10.7146/math.scand.a-10850}{Publication}.
+
+\bibitem{lackrosicky}
+S. Lack and J. Rosick\'y.
+Notions of Lawvere theory.
+\emph{Applied Categorical Structures}, 19:363--391, 2011.
+\href{https://arxiv.org/abs/0810.2578v2}{Preprint, version 2}.
+
+\bibitem{nation}
+J. B. Nation.
+\emph{Notes on Lattice Theory}.
+\href{https://math.hawaii.edu/~jb/lattice2017.pdf}{Author's lecture notes}.
+
+\bibitem{riehl}
+E. Riehl.
+\emph{Category Theory in Context}.
+Dover Publications, 2016.
+\href{https://emilyriehl.github.io/files/context-v1.pdf}{Author's copy}.
+
+\bibitem{valeriote}
+M. Valeriote.
+\emph{Lectures on Universal Algebra}.
+Course notes, 1999.
+\href{https://math.mcmaster.ca/~matt/publications/luatcs.pdf}{Author's copy}.
+
+\end{thebibliography}\par}
+\end{document}

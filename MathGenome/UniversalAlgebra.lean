@@ -1,0 +1,5 @@
+import MathGenome.UniversalAlgebra.Topics.UniversalAlgebra
+import MathGenome.UniversalAlgebra.Topics.UniversalAlgebra.Congruences
+import MathGenome.UniversalAlgebra.Topics.UniversalAlgebra.Identities
+import MathGenome.UniversalAlgebra.Topics.UniversalAlgebra.Subdirect
+import MathGenome.UniversalAlgebra.Topics.UniversalAlgebra.Varieties

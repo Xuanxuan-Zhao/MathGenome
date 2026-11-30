@@ -1,0 +1,168 @@
+\chapter{Signatures, terms, and algebraic constructions}
+\label{ch:foundations}
+
+A signature specifies which operations a carrier must support. The laws satisfied by those operations enter later. We first construct terms and explain how evaluating them interacts with homomorphisms, generated subalgebras, products, and quotients. Throughout this chapter carriers are nonempty. A subset closed under the operations is allowed to be empty.
+
+\section{Operations and evaluation}
+
+\begin{result}{A01}{Finitary single-sorted signatures}
+A finitary single-sorted signature consists of a set \(\Sigma\) of operation symbols and a function \(\mathsf{ar}\colon\Sigma\to\NN\). A \(\Sigma\)-algebra on a nonempty set \(A\) interprets each \(\sigma\) as a function \(\sigma^A\colon A^{\mathsf{ar}(\sigma)}\to A\). Nullary symbols specify elements of \(A\).
+\end{result}
+
+\begin{proof}
+Here \(A^n\) means the set of ordered \(n\)-tuples in \(A\), including the singleton \(A^0=\{()\}\). A function \(A^0\to A\) is therefore determined by its value at \(()\). Finitarity restricts the arity of each operation. The set of symbols can be infinite.
+
+See \cite[Chapter II, Definitions 1.1--1.3]{bs} and \cite[Section 1, Definition 1]{valeriote}.
+\end{proof}
+
+\begin{result}{A02}{Terms, assignments, and finite support}
+For a set \(X\) of variables, a \(\Sigma\)-term over \(X\) is a variable or an expression \(\sigma(t_1,\ldots,t_n)\), with \(n=\mathsf{ar}(\sigma)\) and each \(t_i\) a term. Terms are built by finitely many such steps. Each assignment \(u\colon X\to A\) into a \(\Sigma\)-algebra gives a unique evaluation \(t\mapsto t^A(u)\), and the value of \(t\) depends only on its finite set of occurring variables.
+\end{result}
+
+\begin{proof}
+Use the arities in Result~\ref{res:A01} to represent expressions by finite rooted ordered trees. A leaf is tagged as a variable or a nullary symbol, and an internal vertex has the prescribed ordered list of children. The tags distinguish a variable from a symbol even if their names coincide. Evaluation starts at the leaves with \(u(x)\) and \(\sigma^A()\), respectively, and uses
+\[
+  \bigl(\sigma(t_1,\ldots,t_n)\bigr)^A(u)
+  =\sigma^A\bigl(t_1^A(u),\ldots,t_n^A(u)\bigr).
+\]
+This recursion defines evaluation on all finite trees, and induction gives uniqueness. The support of a variable is its singleton, that of a nullary symbol is empty, and the support at a composite is the union of the supports of its children. Each support is finite. Two assignments agreeing on that support give equal values at each relevant leaf and thus at the root. A term is \emph{closed} if its support is empty.
+See \cite[Chapter II, Definitions 10.1--10.2]{bs}.
+\end{proof}
+
+\begin{result}{A03}{Homomorphisms and naturality of evaluation}
+A homomorphism \(h\colon A\to B\) is a map satisfying \(h(\sigma^A(\mathbf a))=\sigma^B(h\mathbf a)\) for every basic operation, where \(h\mathbf a\) is taken componentwise. For each term \(t\) and assignment \(u\colon X\to A\),
+\[
+  h\bigl(t^A(u)\bigr)=t^B(h\circ u).
+\]
+Identities and composites are homomorphisms. A bijective homomorphism has a homomorphic inverse. An embedding in this signature is an injective homomorphism.
+\end{result}
+
+\begin{proof}
+Use the evaluation recursion in Result~\ref{res:A02}. For a variable the formula is \(h(u(x))=(h\circ u)(x)\). The nullary case is exactly preservation of the designated element. At a composite, first move \(h\) through its outer basic operation and then apply the inductive formula to each child. The identity preserves every operation, and the defining equalities for two homomorphisms compose. If \(h\) is bijective, take any tuple \(\mathbf b\) in \(B\) and apply the defining equality to \(h^{-1}\mathbf b\). Applying \(h^{-1}\) to that equality proves operation preservation by the inverse, including constants when the tuple is empty. These operations of composing and taking identities give the category of algebras and homomorphisms.
+See \cite[Chapter II, Definitions 2.1 and 6.1 and Theorems 6.5 and 10.3]{bs}.
+\end{proof}
+
+\section{Closed subsets, images, and products}
+
+\begin{result}{A04}{Subuniverses and subalgebras}
+A subuniverse of \(A\) is a subset \(S\) closed under the basic operations, including all nullary operations. Arbitrary intersections of subuniverses are subuniverses, with the empty intersection equal to \(A\). A nonempty subuniverse defines a subalgebra by restriction. Closure under the basic operations is equivalent to closure under all term evaluations on finite tuples of elements of \(S\), including closed terms.
+\end{result}
+
+\begin{proof}
+For a tuple in the intersection, each coordinate belongs to every member of the family. Thus the operation value belongs to each member. Every nullary value also belongs to every member. Restriction to a nonempty subuniverse gives all required functions and the inclusion is a homomorphism. Closure under term evaluations follows by induction using Result~\ref{res:A02}. Conversely the terms \(\sigma(x_1,\ldots,x_n)\), with variables chosen distinct for positive \(n\), and the nullary terms recover the basic operations. With a nullary symbol every subuniverse contains its value, so every intersection is nonempty. Without nullary symbols the empty set is closed because there is no tuple in it of any positive arity.
+See \cite[Chapter II, Definitions 2.2--2.3 and Theorem 2.4]{bs} and \cite[Section 1, Definition 2 and Proposition 3]{valeriote}.
+\end{proof}
+
+\begin{result}{A05}{Generated subuniverses and finite support}
+For \(S\subseteq A\), let \(\Sg_A(S)\) be the smallest subuniverse containing \(S\). It consists of the values of terms with their occurring variables assigned elements of \(S\). The operator \(\Sg_A\) is extensive, monotone, and idempotent. Moreover
+\[
+ \Sg_A(S)=\bigcup_{\substack{S_0\subseteq S\\ S_0\text{ finite}}}\Sg_A(S_0).
+\]
+It preserves nonempty directed unions of subsets. Two homomorphisms that agree on \(S\) agree on \(\Sg_A(S)\).
+\end{result}
+
+\begin{proof}
+The smallest subuniverse exists by Result~\ref{res:A04}, as the intersection of all subuniverses containing \(S\). The set of indicated term values contains \(S\), using variable terms. To apply an operation to finitely many term values, rename the finitely many variable lists to be disjoint and graft the terms under the new operation symbol. For a nullary operation simply use its closed term. Hence the term values form a subuniverse. Every subuniverse containing \(S\) contains these values by Result~\ref{res:A04}. For \(S=\varnothing\) only closed terms contribute.
+
+The closure identities follow from minimality. By Result~\ref{res:A02}, every individual evaluation uses only finitely many elements of \(S\), proving the union formula. If a nonempty family of subsets is directed by inclusion, any finite subset of its union lies in one member. The formula then gives preservation of the union. Finally, the two homomorphisms evaluate each term using the same images of its occurring variables, by Result~\ref{res:A03}.
+See \cite[Chapter II, Definition 3.1 and Theorems 3.2, 6.2, and 6.6]{bs}.
+\end{proof}
+
+\begin{result}{A06}{Images, inverse images, and generated images}
+Let \(h\colon A\to B\) be a homomorphism. Images and inverse images of subuniverses are subuniverses in their respective carriers. The full image \(h(A)\) has the unique subalgebra structure making the inclusion into \(B\) a homomorphism. The map \(h\) factors through it as a surjection followed by this inclusion. For \(S\subseteq A\),
+\[
+  h\bigl(\Sg_A(S)\bigr)=\Sg_B(h(S)).
+\]
+\end{result}
+
+\begin{proof}
+Given a tuple from the image of a subuniverse, choose one preimage of each of its finitely many entries in that subuniverse. Apply the source operation there and then apply \(h\). This realizes the target operation value in the image. A target constant is the image of the corresponding source constant. For inverse images, apply \(h\) to the operation on any tuple whose images belong to the target subuniverse, and use target closure. These arguments allow an empty inverse image or image of a subuniverse. The full image is nonempty since \(A\) is; the induced operations are forced by the inclusion, and the corestriction of \(h\) is a surjective homomorphism.
+
+By Result~\ref{res:A05} any value from \(\Sg_A(S)\) is obtained from finitely many entries of \(S\). By naturality in Result~\ref{res:A03}, its image is the same term evaluated at their images. Conversely one can lift the finitely many parameters in a term value of \(\Sg_B(h(S))\) to \(S\) and evaluate the term there. A closed term requires no chosen parameters.
+See \cite[Chapter II, Theorems 2.4, 6.3, and 6.6 and Definition 6.4]{bs}.
+\end{proof}
+
+\begin{result}{A07}{Products and separation by coordinates}
+For a family \((A_i)_{i\in I}\) of \(\Sigma\)-algebras indexed by a set, the Cartesian product with coordinatewise operations is a product in the category of \(\Sigma\)-algebras. The empty product is the one-element algebra. A family of homomorphisms \(f_i\colon B\to A_i\) induces an injective homomorphism into the product exactly when every pair of distinct elements of \(B\) has distinct images in at least one coordinate.
+\end{result}
+
+\begin{proof}
+In the category from Result~\ref{res:A03}, the axiom of choice ensures that the Cartesian product of nonempty carriers is nonempty. The empty product is the singleton whose element is the empty tuple. Define each operation by taking its value in each coordinate, including the nullary constants. The coordinate projections preserve operations. A map to the product is uniquely determined by its coordinate maps, and \(b\mapsto(f_i(b))_{i\in I}\) preserves all operations because it does so on each coordinate. Equality in the product is equality at every coordinate, which gives the separation criterion. If \(I=\varnothing\), the separation requirement says \(B\) has no pair of distinct elements, exactly the condition for the unique map from \(B\) to the singleton to be injective.
+See \cite[Chapter II, Definitions 7.8, 7.11, and 7.13, Theorem 7.12, and Lemma 7.14]{bs}.
+\end{proof}
+
+\section{Congruences and passage to quotients}
+
+\begin{result}{A08}{Congruences and their generation}
+A congruence on \(A\) is an equivalence relation compatible with every basic operation. Compatibility means that \((a_i,b_i)\in\theta\) for each input gives \((\sigma^A(\mathbf a),\sigma^A(\mathbf b))\in\theta\). Equivalently the relation is compatible with all term operations. Arbitrary intersections are congruences. For every relation \(R\subseteq A^2\) there is a smallest congruence containing \(R\), denoted \(\Cg_A(R)\).
+\end{result}
+
+\begin{proof}
+Use the term recursion of Result~\ref{res:A02}. For a variable, related inputs give related outputs by the hypothesis on inputs. A nullary value is related to itself. At an internal node apply compatibility to the outputs for its immediate subterms. This proves term compatibility by induction. Applying term compatibility to the basic operations recovers the original condition. Equivalence and operation compatibility are preserved by intersection, and the empty intersection is the total relation \(\nabla_A=A^2\), which is a congruence. Intersecting all congruences containing \(R\) therefore gives \(\Cg_A(R)\). In particular \(\Cg_A(\varnothing)\) is the diagonal relation.
+See \cite[Chapter II, Definitions 5.1--5.2 and Theorems 5.3 and 5.5]{bs}.
+\end{proof}
+
+\begin{result}{A09}{Quotient algebras and their universal property}
+For a congruence \(\theta\) on \(A\), the quotient set \(A/\theta\) has a unique algebra structure for which \(q_\theta\colon A\to A/\theta\) is a homomorphism. A homomorphism \(h\colon A\to B\) factors through \(q_\theta\) if and only if \(h(a)=h(a')\) whenever \((a,a')\in\theta\). The factor is unique.
+\end{result}
+
+\begin{proof}
+Define \(\sigma^{A/\theta}([a_1],\ldots,[a_n])=[\sigma^A(a_1,\ldots,a_n)]\). Compatibility in Result~\ref{res:A08} ensures independence of every representative. For \(n=0\) the quotient value is the class of the source constant. The formula is forced because each quotient tuple has representatives in \(A\), and it makes \(q_\theta\) a surjective homomorphism. The quotient by \(\nabla_A\) is the one-element algebra.
+
+If \(h\) is constant on each class, set \(\bar h([a])=h(a)\). The operation formula and the homomorphism law for \(h\) show that \(\bar h\) is a homomorphism. Any factor through \(q_\theta\) is constant on classes, and surjectivity gives uniqueness of the factor.
+See \cite[Chapter II, Section 5 and Theorem 6.10]{bs} and \cite[Section 1, Definition 8 and Theorem 9]{valeriote}.
+\end{proof}
+
+\begin{result}{A10}{Kernels and the first isomorphism theorem}
+For a homomorphism \(h\colon A\to B\), its kernel relation
+\[
+  \ker(h)=\{(a,a')\in A^2\mid h(a)=h(a')\}
+\]
+is a congruence and \(A/\ker(h)\cong h(A)\). Every congruence is the kernel of its quotient map.
+\end{result}
+
+\begin{proof}
+Equality of images is an equivalence relation. Applying the homomorphism identity to a pair of tuples with equal images shows that the output pair also has equal images. By Results~\ref{res:A06} and \ref{res:A09} the corestriction to \(h(A)\) gives a homomorphism \([a]\mapsto h(a)\) on \(A/\ker(h)\). It is onto by the definition of the image. If two classes have equal images, their representatives are related by \(\ker(h)\), proving injectivity. Result~\ref{res:A03} gives a homomorphic inverse. For any \(\theta\), equality of \(q_\theta(a)\) and \(q_\theta(a')\) is exactly membership in \(\theta\).
+See \cite[Chapter II, Definition 6.7 and Theorems 6.8 and 6.12]{bs}.
+\end{proof}
+
+\begin{result}{A11}{Congruence correspondence and iteration of quotients}
+Pullback along \(q_\theta\) gives an order isomorphism
+\[
+  \Con(A/\theta)\ \cong\ [\theta,\nabla_A]\ \subseteq\ \Con(A).
+\]
+For \(\theta\subseteq\phi\), let \(\phi/\theta\) denote the congruence on \(A/\theta\) corresponding to \(\phi\). Then \((A/\theta)/(\phi/\theta)\cong A/\phi\).
+\end{result}
+
+\begin{proof}
+The pullback of a congruence along a homomorphism is an equivalence relation compatible with the operations. In this case it contains \(\theta\) since equal quotient classes are related. For the inverse, put \(([a],[b])\in\phi/\theta\) when \((a,b)\in\phi\). Replacing either representative changes it by a \(\theta\)-pair and hence a \(\phi\)-pair. It follows that the formula is independent of representatives and gives an equivalence relation. The quotient operation formula and compatibility of \(\phi\) give compatibility of \(\phi/\theta\). Both correspondences preserve inclusion, and their composites give the original relations by the formula and surjectivity. By Result~\ref{res:A09} the homomorphism \(A/\theta\to A/\phi\), \([a]_\theta\mapsto[a]_\phi\), factors \(q_\phi\). It is onto with kernel \(\phi/\theta\). Result~\ref{res:A10} now gives the iterated quotient.
+See \cite[Chapter II, Definitions 6.13 and 6.16 and Theorems 6.15 and 6.20]{bs}.
+\end{proof}
+
+\begin{result}{A12}{Saturation and congruences on groups and modules}
+For a subalgebra \(B\subseteq A\) and a congruence \(\theta\) on \(A\), the saturation \(B^\theta=q_\theta^{-1}(q_\theta(B))\) is a subalgebra, and
+\[
+  B/(\theta\cap B^2)\ \cong\ q_\theta(B)\
+  \cong\ B^\theta/(\theta\cap (B^\theta)^2).
+\]
+On a group with its group signature, congruences correspond to normal subgroups by the class of the unit. On a left \(R\)-module with its module signature, congruences correspond to \(R\)-submodules by the class of zero.
+\end{result}
+
+\begin{proof}
+The saturation is a subuniverse by Result~\ref{res:A06}, and contains the nonempty \(B\). Both restricted maps into \(q_\theta(B)\) are surjective homomorphisms. Their kernels are the two indicated restrictions of \(\theta\), so Result~\ref{res:A10} gives both isomorphisms.
+
+\proofsupport{a12-group-module-signatures}{A12 and B08: group and module operations}
+The group signature consists of binary multiplication, unary inverse, and the nullary unit. For left modules over a fixed unital ring \(R\), use binary addition, unary negation, nullary zero, and one unary operation \(a\mapsto ra\) for each \(r\in R\).
+
+For a group congruence \(\theta\), its unit class \(N\) is closed under multiplication and inversion by compatibility. Conjugating any relation \(a\mathrel{\theta}1\) by a fixed group element yields another such relation, so \(N\) is normal. Multiplying \(g\mathrel{\theta}h\) on the right by \(h^{-1}\) gives \(gh^{-1}\mathrel{\theta}1\), and the converse is obtained by multiplying on the right by \(h\).
+
+Given a normal subgroup \(N\), the condition \(gh^{-1}\in N\) is an equivalence relation by the subgroup laws. If \(g_1h_1^{-1}\) and \(g_2h_2^{-1}\) belong to \(N\), then
+\[
+ (g_1g_2)(h_1h_2)^{-1}
+ =\bigl(g_1(g_2h_2^{-1})g_1^{-1}\bigr)(g_1h_1^{-1})\in N .
+\]
+Also \(g^{-1}h=g^{-1}(hg^{-1})g\) lies in \(N\) whenever \(gh^{-1}\in N\), so the relation respects inversion. The unit is related to itself. This is a congruence with unit class \(N\).
+
+For a module congruence the zero class is closed under addition, negation, and all scalar operations, hence is a submodule. Adding \(-b\) to \(a\mathrel{\theta}b\) shows that \(a-b\) lies in the zero class, and adding \(b\) gives the converse. Given an \(R\)-submodule \(M\), the relation \(a-b\in M\) is an equivalence relation by additive subgroup closure. Addition adds the differences, negation negates them, and multiplication by \(r\) multiplies the difference by that scalar. Thus this is a congruence and its zero class is \(M\). Each correspondence preserves inclusion in both directions.
+See \cite[Chapter II, Section 5, Definition 6.16, Lemma 6.17, and Theorem 6.18]{bs}.
+\end{proof}

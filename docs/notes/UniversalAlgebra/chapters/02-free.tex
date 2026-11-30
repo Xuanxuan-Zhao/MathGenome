@@ -1,0 +1,400 @@
+\chapter{Term algebras, free objects, and presentations}
+\label{ch:free}
+
+The term algebra puts operations on expressions themselves. Its universal property makes evaluation and substitution into homomorphisms. Quotients of term algebras then describe two constructions: imposing all the identities of a class and imposing specified relations on chosen generators.
+
+\section{Syntax as a free algebra}
+
+\begin{result}{B01}{The absolute term algebra}
+Write \(T_\Sigma(X)\) for the set of \(\Sigma\)-terms over \(X\). Grafting ordered trees to a new root labeled \(\sigma\) defines its basic operation for \(\sigma\). Variable leaves give an injective map \(\iota_X\colon X\to T_\Sigma(X)\). The set of terms is nonempty precisely when \(X\) is nonempty or \(\Sigma\) has a nullary symbol.
+\end{result}
+
+\begin{proof}
+Grafting is the constructor for the corresponding expression in Result~\ref{res:A02}. For arity zero it makes the one-vertex tree tagged by that symbol. Distinct variables give distinct tagged trees. A variable leaf or a nullary leaf supplies a term whenever either is available. Conversely every finite rooted term tree has a leaf, and each possible leaf comes from one of these two sources. Thus when \(X=\varnothing\) and there are no nullaries, the construction yields an empty carrier.
+See \cite[Chapter II, Definitions 10.1 and 10.4 and Theorem 10.8]{bs}.
+\end{proof}
+
+\begin{result}{B02}{The universal property of the term algebra}
+Assume \(T_\Sigma(X)\) is nonempty. Every map \(u\colon X\to A\) to a \(\Sigma\)-algebra extends uniquely to a homomorphism \(\operatorname{ev}_u\colon T_\Sigma(X)\to A\). The extension is natural in \(X\) and \(A\), and its universal property determines the algebra and the variable map up to unique generating-map-preserving isomorphism.
+\end{result}
+
+\begin{proof}
+Extend \(u\) by evaluation as in Result~\ref{res:A02}. The evaluation rule for a composite is the homomorphism law for grafting. Any homomorphism extending \(u\) has the same value on the variable leaves and, by operation preservation, on every term. For a homomorphism \(h\colon A\to B\), Result~\ref{res:A03} gives \(h\operatorname{ev}_u=\operatorname{ev}_{h\circ u}\). A map \(v\colon X'\to X\) gives a homomorphism of term algebras by renaming variable leaves whenever the source and target term algebras are in the nonempty category. Its composite with \(\operatorname{ev}_u\) agrees with \(\operatorname{ev}_{u\circ v}\) on variables and hence everywhere. Thus the bijection between extending homomorphisms and assignments is natural.
+
+If two pairs \((F,\iota)\) and \((F',\iota')\) have the property, extend each generating map along the other. Both composites extend the original generating maps, so both are identities by uniqueness. This also shows uniqueness of the isomorphism.
+See \cite[Chapter II, Definition 10.5, Lemma 10.6, and Theorems 10.7--10.8]{bs}.
+\end{proof}
+
+\begin{result}{B03}{The empty set of generators}
+In the category of all nonempty \(\Sigma\)-algebras, an initial object exists precisely when \(\Sigma\) has a nullary symbol. When it exists it is \(T_\Sigma(\varnothing)\).
+\end{result}
+
+\begin{proof}
+With a nullary symbol, apply Results~\ref{res:B01} and \ref{res:B02} to the unique empty assignment. Without nullary symbols, equip the two-element set \(\{0,1\}\) with every \(n\)-ary basic operation interpreted as first projection. Every \(n\) here is positive. From any nonempty algebra into this algebra both constant maps are homomorphisms, since applying any operation to a constant tuple returns that constant. They are distinct, which precludes initiality in the category of all nonempty \(\Sigma\)-algebras.
+See \cite[Chapter II, Definitions 10.4--10.5 and Theorem 10.8]{bs} for the variable and nullary conventions for free term algebras.
+\end{proof}
+
+\begin{result}{B04}{Simultaneous substitution}
+For sets of variables \(X,Y,Z\) and maps \(s\colon X\to T_\Sigma(Y)\), \(t\colon Y\to T_\Sigma(Z)\), let \(\widehat{s}\) and \(\widehat{t}\) be the operation-preserving maps obtained by simultaneously replacing the corresponding variable leaves. Substitution of each variable by itself acts as the identity, and
+\[
+  \widehat t\circ\widehat s=\widehat{\widehat t\circ s},
+  \qquad
+  \operatorname{ev}_v\circ\widehat s
+    =\operatorname{ev}_{\operatorname{ev}_v\circ s}
+\]
+for any assignment \(v\colon Y\to A\).
+\end{result}
+
+\begin{proof}
+On the term trees from Result~\ref{res:A02}, define \(\widehat s\) recursively by replacing a variable \(x\) with \(s(x)\), keeping nullary symbols, and rebuilding each interior node on the new children. This is the unique operation-preserving map with its specified variable values. The recursion also applies when a term set is empty, in which case the relevant function out of it is empty. The recursive evaluation in Result~\ref{res:A02} preserves each operation by its defining clause. Both composite formulas compare operation-preserving functions whose values on each source variable agree. They therefore agree on every term by structural induction. Substitution of the generating variable map agrees with the identity on variables and thus on every term.
+See \cite[Chapter II, Theorem 10.8 and Definition 14.15]{bs}.
+\end{proof}
+
+\section{Free algebras inside classes}
+
+\begin{result}{B05}{Relative free algebras from evaluation kernels}
+Let \(\mathcal K\) be a class of \(\Sigma\)-algebras and suppose \(T_\Sigma(X)\) is nonempty. Set
+\[
+ \theta_{\mathcal K,X}
+   =\bigcap_{\substack{A\in\mathcal K\\u:X\to A}}\ker(\operatorname{ev}_u),
+ \qquad
+ F_{\mathcal K}(X)=T_\Sigma(X)/\theta_{\mathcal K,X}.
+\]
+Every map from \(X\) into \(A\in\mathcal K\) extends uniquely to a homomorphism from \(F_{\mathcal K}(X)\) with the specified generator values. Also \(F_{\mathcal K}(X)\) embeds into a set-indexed product of members of \(\mathcal K\).
+\end{result}
+
+\begin{proof}
+The kernel intersection denotes the relation of agreement under all the indicated evaluations. Each evaluation kernel is a congruence by Result~\ref{res:A10}. Their intersection is a congruence by Result~\ref{res:A08}. The factorization property in Result~\ref{res:A09} gives the desired homomorphisms. By Result~\ref{res:B02} their composites with the projection are unique, and the projection is onto.
+
+For each pair of terms outside \(\theta_{\mathcal K,X}\), select one model and evaluation distinguishing that pair. Only a set of pairs is involved. For a proper class of models, one may take the least rank at which witnesses exist for each pair, then make the choices within a common set containing witnesses for all pairs. Factoring these evaluations through \(F_{\mathcal K}(X)\) gives a family separating distinct quotient elements. Result~\ref{res:A07} supplies the embedding. If there is no pair to separate, the quotient is a singleton and the empty product suffices. This also covers \(\mathcal K=\varnothing\), for which the kernel intersection is the total relation.
+See \cite[Chapter II, Definition 10.9 and Theorems 10.10 and 10.12]{bs} and \cite[Section 2, Proposition 14]{valeriote}.
+\end{proof}
+
+\begin{result}{B06}{When the relative free algebra belongs to the class}
+If \(\mathcal K\) is closed under isomorphism, subalgebras, and set-indexed products including the empty one, then \(F_{\mathcal K}(X)\) of Result~\ref{res:B05} belongs to \(\mathcal K\) and is free there on \(X\). If \(\mathcal K\) contains a model with two distinct elements, the quotient variable map is injective. If \(\mathcal K\) is nonempty and every member is a singleton, then \(F_{\mathcal K}(X)\) is a singleton. In any case, the map induced into an \(A\in\mathcal K\) by a generating assignment \(u\colon X\to A\) is onto.
+\end{result}
+
+\begin{proof}
+The embedding from Result~\ref{res:B05} identifies the quotient with a nonempty subalgebra of a product from \(\mathcal K\), proving membership and hence the universal property internal to the class. To see that distinct variables remain distinct when there is a model with two different elements, assign those elements to the respective variables and assign one of them to each remaining variable. This evaluation distinguishes them. In singleton models all evaluations agree on any pair of terms, so the relation used for the quotient is total. Finally \(T_\Sigma(X)\) is generated by its variables, since its operations are the term constructors. Results~\ref{res:A05} and \ref{res:A06} identify the image of the induced homomorphism with the subuniverse generated by \(u(X)\), proving surjectivity under the stated hypothesis.
+See \cite[Chapter II, Theorem 10.10, Corollary 10.11, and Theorem 10.12]{bs}.
+\end{proof}
+
+\begin{result}{B07}{Algebras presented by generators and relations}
+Suppose a class \(\mathcal K\) is closed under surjective homomorphic images and has a free algebra \(F(X)\) with generating map \(\iota\colon X\to F(X)\). For \(R\subseteq F(X)^2\) the quotient \(F(X)/\Cg_{F(X)}(R)\) is universal for marked algebras in \(\mathcal K\) that satisfy the relations \(R\) at their marked generators. If \(X\) generates \(A\in\mathcal K\), a presentation is obtained by using the kernel of the induced map \(F(X)\to A\). In particular one may take \(X\) to be the entire nonempty carrier and use Result~\ref{res:B06} when its closure hypotheses hold.
+\end{result}
+
+\begin{proof}
+For a marked algebra \((A,u)\) extend \(u\) to \(\widehat u\colon F(X)\to A\). The relation \(R\) holds for that marking exactly if \(R\subseteq\ker(\widehat u)\). Since the kernel is a congruence by Result~\ref{res:A10}, the minimality in Result~\ref{res:A08} makes this equivalent to \(\Cg_{F(X)}(R)\subseteq\ker(\widehat u)\). Result~\ref{res:A09} gives the unique factorization, and closure under images ensures the quotient is in \(\mathcal K\). The quotient marking itself satisfies \(R\). The image of \(\widehat u\) is a subuniverse containing \(u(X)\), by Result~\ref{res:A06}. It is all of \(A\) when the marking generates \(A\). Result~\ref{res:A10} then identifies the quotient by the kernel with \(A\). Taking \(X\) to be the carrier gives the asserted presentation via Result~\ref{res:B06}. The relations here are tested at the designated generators. An identity of the signature is tested at every assignment of its variables.
+See \cite[Chapter II, Theorems 5.5, 6.12, and 10.8 and Corollary 10.11]{bs} and \cite[Introduction]{adamek}.
+\end{proof}
+
+\begin{requiredsupport}{S01}{b08-free-group-module}{Free groups and free modules}
+For any set \(X\), signed words modulo the group cancellations form a free group on \(X\). For any unital ring \(R\), the finitely supported functions \(R^{(X)}\) with their coordinatewise left \(R\)-module operations form the free left \(R\)-module on \(X\). In the two cases the canonical generators are the positive letters and the standard basis vectors respectively. Both claims include \(X=\varnothing\).
+\end{requiredsupport}
+\begin{proof}
+For the free group, take the monoid of words in signed letters from \(X\) and impose cancellation of each adjacent letter and its inverse in either order, by a monoid congruence. The empty word is its unit, and the reverse word with each sign switched gives an inverse. Evaluating words at the assigned group elements and their inverses respects cancellation, giving the unique extension because the letters generate the resulting group. The free module \(R^{(X)}\) consists of the finitely supported functions on \(X\). An assignment \(u\) extends by \((a_x)\mapsto\sum_{x\in X}a_xu(x)\), uniquely because the standard basis generates.
+The coordinatewise operations preserve finite support, since a sum is supported on the union of the two supports and scalar multiplication cannot enlarge support. For the empty set these models are the trivial group and the zero module.
+See \cite[Chapter II, Sections 1 and 10]{bs}.
+\end{proof}
+
+\begin{result}{B08}{Presentations of groups and modules}
+In the group signature, a presentation with equation pairs \(p=q\) in the free group is the quotient by the normal closure of the elements \(pq^{-1}\). A left \(R\)-module presentation with equations \(p=q\) in the free module \(R^{(X)}\) is the quotient by the submodule spanned by the elements \(p-q\).
+\end{result}
+
+\begin{proof}
+Use the free models of Auxiliary Result~\ref{aux:S01}. In both cases the congruences corresponding to subobjects in Result~\ref{res:A12} are ordered by inclusion, and a relation \(p=q\) belongs to one exactly when the indicated group element or module element belongs to the subobject. By Result~\ref{res:C02}, the group and left-module identities are preserved by surjective homomorphisms in their respective signatures. Taking the smallest such subobject proves both formulas using Result~\ref{res:B07}.
+
+See \cite[Chapter II, Sections 1 and 5 and Theorems 10.8 and 10.10]{bs}.
+\end{proof}
+
+\begin{result}{B09}{Finite support of generated congruences}
+For any set of pairs \(R\) in a finitary algebra \(A\),
+\[
+   \Cg_A(R)=\bigcup_{\substack{R_0\subseteq R\\ R_0\text{ finite}}}\Cg_A(R_0).
+\]
+In particular any equality in a presentation follows from finitely many of its relations.
+\end{result}
+
+\begin{proof}
+The congruences on the right are directed by inclusion, because two finite relation sets lie in their finite union. Their union is reflexive and symmetric. For transitivity, place both relation pairs in one member. The union is compatible with operations because the finitely many input pairs required for a given operation can all be placed in one member. For a nullary operation the required pair is reflexive. Every pair of \(R\) appears in the congruence generated by its singleton. Thus minimality from Result~\ref{res:A08} gives the inclusion of \(\Cg_A(R)\) in the union, and each member of the union lies in \(\Cg_A(R)\) by the same minimality. In the presentation of Result~\ref{res:B07}, equality in the quotient maps back to membership in its kernel congruence by Result~\ref{res:A10}.
+See \cite[Chapter II, Theorems 5.5 and 5.7]{bs}.
+\end{proof}
+
+\section{Finite presentations and filtered colimits}
+
+\begin{requiredsupport}{S02}{filtered-set-colimits}{Representatives in filtered colimits of sets}
+For a diagram of sets indexed by a small filtered category, each element of the colimit has a representative at a stage. Two representatives give the same colimit element exactly when their images agree at a common stage. Finitely many representatives and finitely many witnessed equalities between their images can be realized at one stage, including the case of an empty list.
+\end{requiredsupport}
+\begin{proof}
+Recall that a filtered category is nonempty, every pair of objects has a common successor, and parallel arrows can be made equal by postcomposition. By iteration a finite diagram has a cocone. In the colimit of a filtered diagram \(S:I\to\Set\), write \([i,x]\) for the image of \(x\in S(i)\). Two such representatives have equal image exactly when some common stage receives arrows from their stages that make the images equal. Indeed, this relation on the disjoint union of the stages is an equivalence: for transitivity, put the two witnesses in a common stage and equalize the possibly different maps from the stage of the intermediate element. It contains the generating identifications for all transition maps, and common-stage equality is itself a consequence of those identifications. The same construction handles finitely many equalities and representatives simultaneously: bring their finitely many witnessing stages into one stage and equalize the finitely many parallel routes.
+
+A finite tuple of colimit elements therefore lifts to a tuple in one stage, and two such lifts ultimately agree coordinatewise. The empty tuple can be placed at any stage.
+See \cite[Remark~2.3]{adamek} and \cite[Section~2.1]{arv}.
+\end{proof}
+
+\begin{result}{B10}{Finite presentation in a fixed equational class}
+Fix a class of nonempty \(\Sigma\)-algebras defined by identities, with all homomorphisms as its maps. An object \(A\) admits a presentation by finitely many generators and finitely many relations in that class if and only if its hom functor \(\Hom(A,-)\) preserves small filtered colimits. Here a presentation with no generators is allowed whenever the corresponding free object exists.
+\end{result}
+
+\begin{proof}
+\proofsupport{b10-equational-free}{B10: free models and quotients in the fixed equational class}
+Identities are preserved by restriction to nonempty subalgebras and by coordinatewise evaluation in products from Result~\ref{res:A07}. The empty product satisfies every identity. Isomorphisms preserve identities by Result~\ref{res:A03}. A surjective homomorphism preserves them as well. By Result~\ref{res:A02} only finitely many variables occur in each equation, so lift those values and apply naturality of evaluation. Thus Results~\ref{res:B01}, \ref{res:B06}, and \ref{res:B07} supply the free objects on nonempty sets and the quotients used below, inside the fixed class. When the empty generating set is considered, its free object is assumed to exist.
+
+\proofsupport{b10-filtered-colimits}{B10: carrier construction for filtered colimits}
+For the underlying set of a filtered colimit, use Auxiliary Result~\ref{aux:S02}. Representatives of finitely many classes can be sent to one stage. Apply the corresponding basic operation at that stage to define the operation on the colimit. Two choices of representatives or stage give equal classes, since all their finitely many equality witnesses can be combined into a further stage. A nullary operation is interpreted by its value at any stage; such values have equal images at a common stage. The carrier is nonempty, and each identity can be tested at a common stage for the finitely many variable values it uses. Hence the colimit belongs to the given class. A compatible cocone of homomorphisms factors uniquely through the carrier by sending each representative to its image, and evaluating operations at a common stage verifies the homomorphism law.
+
+Suppose \(A=F(X)/\Cg(R)\) with \(X\) nonempty and \(X,R\) finite. To lift a homomorphism to a filtered colimit, lift the images of \(X\) to a common stage. The finitely many equalities in \(R\) hold in the colimit, so after passing to a further common stage every equality holds there. This gives a homomorphism from \(A\) at that stage by Result~\ref{res:B07}. If two homomorphisms into stages give the same map to the colimit, use equality of their finitely many generator values to make the maps agree at a further stage. These are respectively surjectivity and injectivity of the canonical map from the colimit of hom sets.
+
+If the presentation used the empty set of generators, let \(I=F(\varnothing)\) and choose \(a\in I\). The free algebra \(P=F(\{x\})\) maps to \(I\) by sending \(x\) to \(a\); write this homomorphism as \(r\). Initiality of \(I\) gives \(s\colon I\to P\) with \(rs=\operatorname{id}_I\). The kernel of \(r\) is the congruence generated as in Result~\ref{res:A08} by the single pair \((x,sr(x))\), where \(x\) also denotes its image in \(P\). In fact this congruence is contained in \(\ker r\), and in the quotient the projection agrees with its composite with \(sr\) on \(x\), hence everywhere. To present a quotient of \(I\) by further finitely many relations, add their pairs after applying \(s\) to both entries. For a map that factors through \(r\), identifying the lifted pairs in \(P\) is equivalent to identifying the original pairs in \(I\), since \(rs=\operatorname{id}_I\). This gives a finite presentation on the one generator \(x\).
+
+For the converse, use the carrier of \(A\) as a set of generator names. Consider all pairs \((S,R)\), where \(S\subseteq A\) is finite nonempty and \(R\) is a finite set of pairs of terms over the carrier of \(A\), supported on \(S\), whose evaluated values in \(A\) are equal at the named elements. Form the finitely presented objects \(P_{S,R}=F(S)/\Cg(\overline R)\), where \(\overline R\) denotes the images of the term pairs in \(F(S)\). Order the pairs by componentwise inclusion. Unions of finite data give common upper bounds, and the inclusions induce homomorphisms respecting the named generators, so these objects form a directed diagram. Its canonical maps to \(A\) make \(A\) a colimit. To see this, for any compatible cocone take the image of the generator \(a\) from the stage \((\{a\},\varnothing)\) as the value of a map on \(a\in A\). Given a basic operation value \(a'=\sigma^A(a_1,\ldots,a_n)\), take a stage containing the finitely many \(a_i\) and \(a'\) and the relation \(\sigma(a_1,\ldots,a_n)=a'\). It forces the map to preserve that operation value. This works for \(n=0\) as well. Agreement on the generators at each stage gives the desired factorization and its uniqueness.
+
+If \(\Hom(A,-)\) preserves filtered colimits, \(\operatorname{id}_A\) therefore factors through some canonical map \(r\colon P_{S,R}\to A\) by a homomorphism \(s\colon A\to P_{S,R}\), with \(rs=\operatorname{id}_A\). For each of the finitely many generators \(x\) of this \(P_{S,R}\), add the relation \(x=sr(x)\) to its presentation, representing \(sr(x)\) by a term on the same generators. The congruence generated in \(P_{S,R}\) by those pairs is exactly \(\ker r\). It is contained in \(\ker r\) since \(rs=\operatorname{id}_A\). In the quotient by those pairs, the projection agrees with its composite with \(sr\) on all generators, so it identifies every pair with the same image under \(r\). To combine the relations into one presentation, lift the new pairs to terms in \(F(S)\). By Result~\ref{res:A11}, the congruence generated by the old and new pairs corresponds exactly to the least congruence in \(P_{S,R}\) containing the images of the new pairs. Result~\ref{res:A10} then identifies the resulting quotient of \(F(S)\) with \(A\).
+See \cite[Introduction, Remark 2.3, and Theorem 3.7]{adamek} for the classical statement, the set-level filtered colimit criterion, and its category-theoretic extension.
+\end{proof}
+
+\section{Finite presentability for monads}
+
+\begin{requiredsupport}{S03}{f07-free-monad-algebras}{The free algebra of a monad}
+Let \(T\) be a monad on a locally small category, with unit \(\eta\) and multiplication \(\mu\). A \(T\)-algebra \((X,a)\) has a map \(a:TX\to X\) satisfying \(a\eta_X=1_X\) and \(a\mu_X=aTa\). Then \((TP,\mu_P)\) is a \(T\)-algebra and restriction along \(\eta_P\) gives a natural bijection
+\[
+  \Hom_{T\text{-}\mathrm{Alg}}\bigl((TP,\mu_P),(X,a)\bigr)
+      \ \cong\ \Hom_{\mathcal A}(P,X)
+\]
+where \(\mathcal A\) is the base category. The inverse sends \(u\) to \(a\circ Tu\).
+\end{requiredsupport}
+\begin{proof}
+For the algebra \((TP,\mu_P)\), the structure identities are the monad's unit and associativity laws. An algebra map \(h:(TP,\mu_P)\to(X,a)\) satisfies \(h\mu_P=aTh\).
+For \(u:P\to X\), put \(h=a\circ Tu\).
+Naturality and the algebra laws give
+\[
+ h\eta_P=a\eta_Xu=u,\qquad
+ h\mu_P=a\mu_XT^2u=aT(a\circ Tu)=aTh .
+\]
+Every algebra map \(f:(TP,\mu_P)\to(X,a)\) satisfies
+\(f=f\mu_P T\eta_P=aT(f\eta_P)\), giving uniqueness.
+For \(k:P'\to P\), the map \(Tk\) preserves structure by naturality of \(\mu\). Restriction is natural in \(P\) by naturality of \(\eta\), and in \((X,a)\) by composition with an algebra map. Its inverse is then natural as well. These bijections give the free--forgetful adjunction.
+See \cite[Section~5.2]{riehl}.
+\end{proof}
+
+\begin{requiredsupport}{S04}{b11-images-colimits}{Limits, filtered colimits and regular images of monad algebras}
+Let \(\mathcal A\) be locally finitely presentable with regular epi--mono factorizations, and let \(T\) be a monad on \(\mathcal A\) preserving filtered colimits and regular epimorphisms. The forgetful functor of \(T\)-algebras creates small limits and filtered colimits. A free algebra on a finitely presentable object is finitely presentable. The regular epi--mono factorizations of underlying maps lift to algebra maps. An algebra map whose underlying map is a regular epimorphism coequalizes its kernel pair universally. Parallel algebra maps have coequalizers with underlying regular-epimorphic quotient maps.
+\end{requiredsupport}
+\begin{proof}
+Write \(F\dashv U\) for the free--forgetful adjunction of Auxiliary Result~\ref{aux:S03}.
+An object \(P\) is finitely presentable when \(\Hom(P,-)\) preserves
+small filtered colimits. Local finite presentability gives a
+locally small cocomplete category \(\mathcal A\) and a small family
+of finitely presentable objects from which every object is a
+small filtered colimit. If \(P\) is itself finitely presentable,
+its identity factors through a member of such a presentation of
+\(P\), so \(P\) is a retract of a member of the family. A retract
+is determined up to isomorphism by its split idempotent. Each member
+has a set of endomorphisms, so the finitely presentable objects
+admit a set of representatives up to isomorphism.
+
+First, the base category has the small limits needed below.
+Finite colimits of finitely presentable objects are finitely
+presentable: applying the hom functor expresses their hom sets
+as finite limits of hom sets, and filtered colimits of sets
+commute with finite limits. This set-level fact follows by realizing the entries and the equations of a finite limit at a common stage and using common-stage equality, as in Auxiliary Result~\ref{aux:S02}. The argument includes the empty diagram, whose limit is the singleton.
+For a fixed small diagram, take the
+category of cones on it whose vertices are chosen representatives
+of finitely presentable objects. This category is small, since
+the cone conditions define a subset of a small product of hom
+sets for each representative. It is filtered: a finite diagram
+of cones has a colimit cone obtained by taking the finite colimit
+of its vertices, still finitely presentable; the empty diagram
+has the initial object as its vertex. Form the filtered colimit
+of the vertices of these cones. It carries a cone induced by all
+the given cones. From any finitely presentable vertex, a map
+to this colimit factors through one of its stages. If it is a
+map of cones, that factorization is already a map of cones to
+the stage, since the structure cone of a stage is the composite
+with the colimit cone. It must therefore give the specified map
+from this finitely presentable cone to the colimit cone. This
+proves existence and uniqueness for finitely presentable
+vertices. For an arbitrary vertex, express it as a filtered
+colimit of finitely presentable objects and restrict its cone
+to them. The unique maps just constructed agree with all
+transitions, so assemble uniquely into the desired map of cones.
+Thus the colimit cone is a limit cone.
+
+Limits in the algebra category have their underlying limits in the
+base category. The structure on a limit is the unique arrow from
+its image under \(T\) with the prescribed composites into the
+components. The algebra laws follow after composing with the
+jointly monic projections. For a filtered colimit \(X=\varinjlim X_i\),
+the maps \(TX_i\to TX\) exhibit \(TX\) as the colimit of the
+\(TX_i\). The structure \(TX\to X\) is therefore prescribed by the
+structures on the \(X_i\). Use preservation by \(T^2\) for the
+multiplication law and the colimit of the \(X_i\) for the unit law.
+These formulas also give the colimit universal property for algebra
+maps. In particular \(F(P)\) is finitely presentable when \(P\) is,
+by the bijection
+\(\Hom_{T\text{-}\mathrm{Alg}}(F(P),X)\cong\Hom_{\mathcal A}(P,UX)\).
+
+For an algebra map \(h:(X,a)\to(Y,b)\), factor its underlying map
+as \(h=me\), with \(e:X\twoheadrightarrow I\) regular epic and
+\(m:I\hookrightarrow Y\) monic. The equation
+\(m e a=b(Tm)(Te)\) implies, by monicity of \(m\), that \(ea\) equalizes
+the kernel pair of \(Te\). Every regular epimorphism is a coequalizer
+of its kernel pair: the pair it originally coequalizes factors through
+that kernel pair, giving the same universal property. Since \(Te\)
+is regular epic, a unique \(c:TI\to I\) satisfies \(c(Te)=ea\).
+By naturality of the unit, \(c\eta_Ie=ea\eta_X=e\), so \(c\eta_I=1_I\).
+By naturality of multiplication, the composites of \(c\mu_I\) and
+\(c(Tc)\) with \(T^2e\) are \(ea\mu_X\) and \(ea(Ta)\), respectively,
+and are equal by the algebra law on \(X\). Since \(T^2e\) is epic, this
+is the multiplication law for \(c\). The equation \(mc=b(Tm)\)
+follows by cancellation of \(Te\). This lifts the factorization.
+If \(e\) is an algebra map with underlying regular epi, its algebra
+kernel pair is its underlying kernel pair with the induced structure.
+An algebra map equalizing that pair factors through \(e\) in the base.
+The factor is an algebra map because its two structure composites
+agree after precomposition with \(Te\). Thus \(e\) is a coequalizer of
+its kernel pair in the algebra category.
+Also any monic algebra map is underlying monic, since its regular-epic
+image map is then monic and hence invertible.
+
+Coequalizers of parallel pairs in the algebra category can now be
+constructed directly. There is a set of its subobjects of any
+object: underlying subobjects in \(\mathcal A\) form a set, and a
+monic inclusion permits at most one structure on its domain.
+For the base assertion, choose representatives of the finitely
+presentable objects. Two subobjects with identical sets of
+factorizing arrows from these representatives coincide. Indeed,
+write the domain of the first as a filtered colimit of finitely
+presentable objects. The lifts of the colimit arrows to the second
+are unique by monicity and assemble into a factorization. The reverse
+factorization follows by exchanging the two. Thus the regular
+quotients of any algebra form a set up to isomorphism, since they
+are determined by their kernel-pair subobjects. For a pair
+\(v,w:C\rightrightarrows D\), take the product of the regular
+quotients of \(D\) that coequalize the pair and factor the map into
+this product through its image. The regular-epic factor \(q\)
+coequalizes \(v,w\) by monicity of the image inclusion. Any algebra
+map out of \(D\) coequalizing the pair factors as a regular quotient
+of this kind followed by a monomorphism, so that map factors
+through \(q\). Uniqueness follows from \(q\) being epic. This gives
+the needed coequalizers as underlying regular quotients.
+See \cite[Section~3]{adamek}.
+\end{proof}
+
+\begin{requiredsupport}{S05}{b11-finite-generators}{Finitely generated monad algebras as regular quotients}
+Under the hypotheses of Auxiliary Result~\ref{aux:S04}, a \(T\)-algebra is finitely generated if and only if it is the target of an underlying regular epimorphism from a free algebra on a finitely presentable base object. Here finite generation means that its hom functor preserves small filtered colimits of diagrams whose arrows are monomorphisms.
+\end{requiredsupport}
+\begin{proof}
+Write \(F\dashv U\) as in Auxiliary Result~\ref{aux:S03} and use the image, quotient and filtered colimit properties of Auxiliary Result~\ref{aux:S04}.
+A filtered colimit of subalgebras of one algebra maps monomorphically
+to that algebra. For two maps from a finitely presentable base
+object to the underlying colimit, lift both to one stage. Equality
+of their composites into the algebra implies equality at that stage
+by monicity. Maps from finitely presentable base objects detect
+monicity since every base object is their filtered colimit. This
+argument also shows that every injection into the colimit of a
+filtered diagram of monomorphisms is monic: lift the test maps,
+use eventual equality in the filtered colimit of their hom sets,
+and cancel the transition map. Auxiliary Result~\ref{aux:S02}
+also covers two parallel witnessing arrows: after equalizing them,
+the two maps have equal composites along a single transition.
+
+If \(q:F(P)\twoheadrightarrow X\) is an underlying regular quotient
+and \(P\) is finitely presentable, then \(X\) is finitely generated.
+Given \(X\to\varinjlim X_i\) in a filtered diagram of monomorphisms,
+the composite with \(q\) lifts to a stage by finite presentability
+of \(F(P)\). The lift equalizes the kernel pair of \(q\) because
+the stage map into the colimit is monic. Hence it descends through
+\(q\). For uniqueness, compare maps from \(X\) after passage to
+a common stage and use monicity of its colimit map. Conversely, write
+\(UX\) as a filtered colimit of finitely presentable \(P_i\), with
+structure maps \(p_i:P_i\to UX\). Factor the extensions \(F(P_i)\to X\)
+through their images \(I_i\hookrightarrow X\). These form a filtered
+diagram of subalgebras. Along a transition \(i\to j\), the map from
+\(F(P_i)\) to \(I_j\) through \(F(P_j)\) equalizes the kernel pair of
+the quotient \(F(P_i)\to I_i\), because their composites into \(X\)
+agree and \(I_j\hookrightarrow X\) is monic. It descends to the
+required map \(I_i\to I_j\). The colimit \(I\to X\) of these
+subalgebras is monic as above. Every \(p_i\) factors through it by
+the unit of \(F\), and the lifts are compatible by monicity. Their
+colimit gives a right inverse to \(I\to X\) in the base category.
+It follows that \(I\to X\) is an algebra isomorphism. If \(X\) is
+finitely generated, its identity factors through one of the \(I_i\).
+That inclusion is then an isomorphism, giving a regular quotient
+\(F(P_i)\twoheadrightarrow X\).
+See \cite[Theorem~3.5]{adamek}.
+\end{proof}
+
+\begin{result}{B11}{Finite presentability for regular finitary monads}
+Let \(\mathcal A\) be a locally finitely presentable category with regular epimorphism--monomorphism factorizations, and let \(T\) be a monad on it that preserves filtered colimits and regular epimorphisms. For a \(T\)-algebra \(B\), the following conditions are equivalent:
+\begin{enumerate}
+\item \(B\) is finitely presentable in the category of \(T\)-algebras.
+\item \(B\) is the quotient of a \(T\)-algebra free on a finitely presentable object of \(\mathcal A\), modulo a finitely generated congruence.
+\item \(B\) is the coequalizer of a parallel pair between two \(T\)-algebras free on finitely presentable objects of \(\mathcal A\).
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+\proofsupport{b11-setup}{B11: finite presentability and free algebras in the base category}
+Write \(U\) for the forgetful functor and \(F\) for the free functor of
+Auxiliary Result~\ref{aux:S03}. In particular \(UF=T\).
+We use finitely generated to mean that the hom functor
+preserves filtered colimits whose transition maps are monomorphisms.
+A congruence on \(X\) is a kernel pair \(r,s:R\rightrightarrows X\).
+It is finitely generated if the quotient by the full pair is also
+the coequalizer of the two restrictions to some subalgebra of \(R\)
+that is finitely generated as a \(T\)-algebra.
+
+Auxiliary Result~\ref{aux:S04} supplies the algebra limits, filtered colimits, image factorizations and coequalizers used here. Auxiliary Result~\ref{aux:S05} characterizes the finitely generated algebras in terms of regular quotients of free algebras.
+
+\proofsupport{b11-finite-relations}{B11: finite relations and descent to a filtered stage}
+Condition (3) implies (1) because applying the hom functor of a
+coequalizer gives the equalizer of the two hom-set maps, and
+filtered colimits of sets commute with that equalizer by Auxiliary Result~\ref{aux:S02}. Explicitly,
+an element which satisfies the equality in the colimit satisfies it
+at a later stage, and two representatives of one element become
+equal at a common stage. These are the two required comparisons.
+
+For (1) implies (2), finite presentability implies finite generation.
+Choose the regular quotient \(q:F(P)\twoheadrightarrow B\) just
+constructed, and let \(r,s:R\rightrightarrows F(P)\) be its kernel
+pair. Write \(UR=\varinjlim Q_i\) as a filtered colimit of finitely
+presentable objects and extend each structure map to \(u_i:F(Q_i)\to R\).
+Let \(q_i:F(P)\to B_i\) coequalize \(ru_i,su_i\).
+Along a transition there is a unique map \(a_{ij}:B_i\to B_j\) with
+\(a_{ij}q_i=q_j\). It is epic since \(q_j\) is epic. The maps
+\(d_i:B_i\to B\) with \(d_iq_i=q\) exhibit \(B\) as the colimit.
+Indeed, any compatible cocone over the \(B_i\) yields a single map
+out of \(F(P)\) by composing with any \(q_i\), since any two
+indices have a common successor. That map equalizes \(r,s\):
+the \(u_i\) are jointly epic, as composition with the unit
+recovers the colimit maps to \(UR\). Conversely a map equalizing
+\(r,s\) factors through \(q\), and cancellation of each \(q_i\)
+gives precisely the original cocone.
+
+The identity of \(B\) lifts to \(\sigma:B\to B_i\) for some \(i\),
+with \(d_i\sigma=1\). Each \(B_i\) is finitely presentable by
+the already proved implication from (3). The composites
+\(\sigma d_i\) and \(1_{B_i}\) agree after \(d_i\), so for some
+transition \(a_{ij}\) we have \(a_{ij}\sigma d_i=a_{ij}\), by the same-source comparison in
+Auxiliary Result~\ref{aux:S02} after equalizing parallel witness arrows.
+It follows that \(d_j\) is inverse to \(a_{ij}\sigma\). One
+composite is \(d_i\sigma\). The other becomes the identity after
+precomposition with the epi \(a_{ij}\).
+Factor \(u_j\) as an underlying regular quotient onto its image
+followed by a subalgebra inclusion in \(R\).
+The image is finitely generated by the previous argument. Its
+restricted projections have the same coequalizer as \(ru_j,su_j\),
+since one can cancel the epi onto the image. This gives condition (2).
+
+For (2) implies (3), take the finitely generated subalgebra of the
+congruence witnessing finite generation and choose an underlying
+regular quotient onto it from some \(F(Q)\), with \(Q\) finitely
+presentable. Precompose the two restricted projections with that
+epi. The coequalizer is unchanged by cancellation and has the
+form in (3).
+
+For the categorical notion of congruence and the finite-presentability
+criterion, see
+\cite[Definition~3.6 and Theorem~3.7]{adamek}.
+\end{proof}

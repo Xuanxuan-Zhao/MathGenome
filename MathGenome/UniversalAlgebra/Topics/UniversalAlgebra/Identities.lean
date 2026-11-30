@@ -1,0 +1,9 @@
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.DerivationCongruence
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.Derivations
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.EquationalCompleteness
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.FullyInvariant
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.Preservation
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.QuotientModel
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.Renaming
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.SemanticConsequence
+import MathGenome.Internal.UniversalAlgebra.UniversalAlgebra.Identities.Semantics

@@ -1,0 +1,219 @@
+\chapter{Lawvere theories, monads, and models}\label{ch:theories}
+
+An equational presentation describes algebras by generators for the operations and identities between terms. The category of operations records the operations of every finite arity, with substitution as composition. A monad on sets records the free algebra on every set. We construct these descriptions and compare their models over the category of sets.
+
+In this chapter, \(\Set\) includes the empty set, and a model may have empty carrier whenever its operations permit it. We use \(n=\{0,\ldots,n-1\}\) for a chosen finite set and \(A^n=\Set(n,A)\). The zeroth power is a singleton, even for \(A=\varnothing\). A variable context specifies the variables available in an equation, including variables that happen not to occur in its two terms.
+
+\section{Finite powers and substitution}
+
+\begin{result}{F01}{Single-sorted Lawvere theories}
+A single-sorted Lawvere theory is a small category \(\mathcal L\) with a functor
+\[
+  J:\mathbf{FinSet}_{\mathrm{sk}}^{\op}\longrightarrow\mathcal L
+\]
+that is the identity on objects and preserves the specified finite products. The object \(n\) is a specified \(n\)-fold power of \(1\), and \(0\) is terminal. Its \(n\)-ary operations are the arrows \(n\to1\). Models are finite-product-preserving functors \(M:\mathcal L\to\Set\), with natural transformations as morphisms \cite[Ch.~1]{arv}\cite[Def.~6.2 and Rem.~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+The maps \(1\to n\) selecting elements of \(n\) in \(\mathbf{FinSet}_{\mathrm{sk}}\) become the projections \(\pi_i^n:n\to1\). The product property makes the map \(f\mapsto(\pi_i^m f)_{i\in m}\) a bijection
+\[
+  \Hom_{\mathcal L}(n,m)\ \cong\ \Hom_{\mathcal L}(n,1)^m.
+\]
+For \(m=0\) the right side is the singleton empty tuple. For a model \(M\) with \(A=M(1)\), the maps \(M(\pi_i^n)\) yield a canonical bijection \(M(n)\to A^n\). Choose \(A\) itself for the power \(A^1\), by evaluating at the unique element of \(1\). The canonical bijection is then the identity at \(1\). Transporting all arrows along these bijections gives a model with values exactly the chosen powers. Write \(s_M:A^n\to A\) for the action of an operation \(s:n\to1\) in those coordinates.
+
+If \(h:M\to N\) is natural, naturality at the projections forces \(h_n\) to be \(h_1^n\) in these coordinates. Conversely a map \(h_1:A\to N(1)\) defines a natural transformation when \(h_1 s_M=s_N h_1^n\) for every operation \(s\). Indeed, equality of composites into \(N(m)\) is checked at each of the \(m\) projections. This also proves naturality of the canonical identifications with the power-coordinate models.
+\end{proof}
+
+\begin{result}{F02}{The theory presented by equations}
+Let \(\Sigma\) be a set of operation symbols of finite arities, and \(E\) a set of equations in finite contexts. There is a Lawvere theory \(\mathcal L_{\Sigma,E}\) whose arrows \(n\to m\) are \(m\)-tuples of \(\Sigma\)-terms in context \(n\), modulo the contextual equational consequences of \(E\). Composition is simultaneous substitution \cite[Ch.~1]{arv}\cite[Ch.~II, Secs.~10 and 14]{bs}.
+\end{result}
+
+\begin{proof}
+Let \(W_n\) be the set of terms on variables \(x_i\) for \(i\in n\). Take the least family \((\equiv_n)_{n\ge0}\) of equivalence relations on the \(W_n\) compatible with operations and arbitrary simultaneous substitutions between contexts, containing \(E\). A least family exists by intersection. A substitution \(k\to W_n\) makes every equation in context \(k\) available in context \(n\). Result~\ref{res:B01} explains when the context \(0\) has terms.
+
+Given \(p:n\to m\) and \(q:m\to r\) represented by tuples, the \(\ell\)-th component of \(q p\) is \(q_\ell[p_0,\ldots,p_{m-1}]\). Changing a representative \(q_\ell\) preserves the result by stability under substitution. Changing the components of \(p\) preserves the result by induction on \(q_\ell\) and compatibility with operations. The variable tuples give identity arrows. Associativity follows from structural recursion for simultaneous substitution, as in Result~\ref{res:B04}. Each operation symbol \(\sigma\) of arity \(n\) is represented by \(\sigma(x_0,\ldots,x_{n-1}):n\to1\).
+
+For a finite set map \(f:m\to n\), \(J(f^{\op})\) is the tuple \((x_{f(j)})_{j\in m}\). Variable substitution proves functoriality. The tuple sets realize products, with the empty tuple giving the unique map into \(0\). If \(\Sigma\) has no nullary symbols, \(W_0\) is empty, and \(\Hom_{\mathcal L_{\Sigma,E}}(0,1)\) is empty. The unique arrow \(0\to0\) is the empty tuple.
+\end{proof}
+
+\begin{result}{F03}{Equational algebras and functor models}
+The category of all Set-algebras of \((\Sigma,E)\) is equivalent over \(\Set\) to the model category of \(\mathcal L_{\Sigma,E}\). Every single-sorted Lawvere theory admits an equational presentation of this form \cite[Ch.~1]{arv}\cite[Introduction and Rem.~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+For an algebra \(A\), let \(M_A(n)=A^n\) and evaluate an arrow tuple of Result~\ref{res:F02} coordinate by coordinate. Every generating equation holds under each valuation of its declared context. Reflexivity, symmetry, transitivity, operation compatibility and substitution retain this property. Thus evaluation is defined on the quotient, and substitution gives functoriality. Conversely a model in the power coordinates of Result~\ref{res:F01} interprets each symbol by the corresponding \(n\to1\) map. Evaluating a term by recursion is then the same as interpreting its arrow, since every compound term is a composite of a basic arrow with a tuple. This proves the equations and recovers the model. Maps of algebras preserve evaluation by induction on terms, and a natural transformation gives such a map by considering the generating arrows. The identifications preserve the underlying set and map.
+
+The construction also covers the empty carrier. An arrow \(0\to1\) would require a function from a singleton to that carrier. When there is no such arrow, the only operations have positive arity and act by unique functions with empty source. Maps into the terminal power \(0\) are also unique, so these functions define the model on the empty carrier.
+
+For an arbitrary \(\mathcal L\), introduce one \(n\)-ary symbol \(c_s\) for every arrow \(s:n\to1\). Impose the projection equations \(c_{\pi_i^n}(\mathbf x)=x_i\) and the composition equations
+\[
+ c_s\bigl(c_{r_0}(\mathbf x),\ldots,c_{r_{m-1}}(\mathbf x)\bigr)
+     =c_{s\langle r_i\rangle}(\mathbf x)
+\]
+for \(s:m\to1\) and \(r_i:n\to1\). For \(m=0\), this equation substitutes the unique empty tuple. By structural induction, an \(n\)-context term is equivalent to the named symbol for its evaluated operation in \(\mathcal L\), applied to the \(n\) variables. The projection case uses the projection equations. Each composition equation holds in \(\mathcal L\), so distinct arrows do not become identified. Evaluation thus defines an isomorphism of theories over the chosen arities.
+
+\end{proof}
+
+\section{Filtered colimits and free algebras}
+
+\begin{result}{F04}{Filtered colimits on underlying sets}
+For a single-sorted finitary equational presentation, the forgetful functor from its Set-algebras creates small filtered colimits. In \(\Set\), small filtered colimits commute with finite limits \cite[Defs.~2.1 and 2.23, Prop.~2.5 and Thm.~2.19]{arv}.
+\end{result}
+
+\begin{proof}
+Auxiliary Result~\ref{aux:S02} lifts any finite tuple to one stage
+and gives common-stage equality of two lifts. This proves commutation
+with finite products. For the equalizer of \(f,g:S\to R\) between diagrams, an element \([i,x]\) with equal images yields two arrows out of \(i\) under which \(f_i(x)\) and \(g_i(x)\) agree in a common stage. After equalizing the two arrows, naturality puts the image of \(x\) in the equalizer of \(f\) and \(g\) at that stage. This gives surjectivity of the comparison map. If two representatives in stagewise equalizers agree in the colimit of \(S\), their common-stage images still belong to the equalizer, which gives injectivity. Any finite limit is an equalizer of the two compatibility maps between the products over its objects and arrows. This gives the stated commutation.
+
+For a filtered diagram of algebras, define each basic operation on the colimit by calculating on representatives in one stage. A nullary symbol is evaluated in any stage, and common successors give the same class. Independence of representatives follows by moving all equalities to one stage. Term evaluation uses its finite set of variables and the same rule. Thus all equations hold at the colimit, including equations in context \(0\). The requirement that the colimit maps be homomorphisms forces every operation value by the same stagewise formula. A map induced on underlying sets by a compatible cocone of homomorphisms preserves operations by applying that formula to its finite input tuple. This proves creation of the colimit.
+\end{proof}
+
+\begin{result}{F05}{The finitary monad of an equational presentation}
+For any \((\Sigma,E)\) as in Result~\ref{res:F02}, there is a free-forgetful adjunction \(F\dashv U\) between sets and its Set-algebras. Its monad \(T=UF\) preserves small filtered colimits. The unit \(\eta_X:X\to TX\) inserts variables, and the multiplication \(\mu_X:T(TX)\to TX\) flattens terms whose variables are term classes \cite[Defs.~A.1 and A.11, Prop.~A.19 and Thm.~A.21]{arv}\cite[Secs.~5.1--5.2]{riehl}.
+\end{result}
+
+\begin{proof}
+For arbitrary \(X\), take the set of terms with variables in \(X\) and quotient it by the least operation-compatible equivalence containing every instance of \(E\) under a substitution of terms in \(X\) for the finite context variables. In the quotient a valuation of a finite context may be represented by finitely many terms, so evaluation proves that the quotient satisfies \(E\). This includes the empty context, with the unique empty valuation. If the term set is empty, all positive-arity operations have empty source and there are no nullary symbols. Then all equations have nonempty context and the empty algebra satisfies them.
+
+Evaluation in any model descends to this quotient and is the unique homomorphism extending a given map from \(X\). This proves the adjunction, including the case \(X=\varnothing\). For a map \(h:X\to Y\), \(F(h)\) relabels variables and preserves operations and equations. Identify elements of \(TX\) with the underlying elements of \(F(X)\). Define \(\mu_X\) to be the underlying map of the unique homomorphism \(F(TX)\to F(X)\) extending the identity on \(TX\). It evaluates, or flattens, a term in term classes. Naturality follows by comparing the two corresponding homomorphisms on their variables, and \(\eta\) is natural by relabelling.
+
+The law \(\mu_X\eta_{TX}=\mathrm{id}_{TX}\) is the extension property. For \(\mu_X T\eta_X=\mathrm{id}_{TX}\), the two homomorphisms agree on each variable in \(X\). For associativity the two sides \(\mu_X T\mu_X\) and \(\mu_X\mu_{TX}\) are underlying homomorphisms out of \(F(TTX)\); both send a generator \(b\in TTX\) to \(\mu_X(b)\). Thus \(T,\eta,\mu\) give the stated monad. The left adjoint \(F\) preserves colimits, as follows by applying its adjunction to the universal property of a cocone. In particular, \(F\) preserves the small filtered colimits created by \(U\) in Result~\ref{res:F04}. Their composite \(T\) preserves them too.
+\end{proof}
+
+\begin{result}{F06}{Eilenberg--Moore algebras of the term monad}
+For the monad \(T\) in Result~\ref{res:F05}, evaluation \(U A\to U A\) on variables extends to a map \(a_A:T(U A)\to U A\) for each equational algebra \(A\). The assignment \(A\mapsto(U A,a_A)\) is an equivalence over \(\Set\) with the Eilenberg--Moore category \(T\text{-}\mathrm{Alg}\) \cite[Defs.~A.6 and A.14, Prop.~A.19 and Thm.~A.21]{arv}\cite[Secs.~5.2--5.3]{riehl}.
+\end{result}
+
+\begin{proof}
+A \(T\)-algebra has the two structural laws stated in Auxiliary Result~\ref{aux:S03}. For \(a_A\), the first law evaluates a variable at its assigned value. For the second, \(a_A T a_A\) and \(a_A\mu_X\), with \(X=UA\), underlie two homomorphisms \(F(TX)\to A\). On a generator \(b\in TX\) both have value \(a_A(b)\), so the free property gives equality.
+
+\proofsupport{f06-evaluation-reconstruction}{F06: recovering equational operations by evaluation}
+Conversely, let \((X,a)\) satisfy the two laws. For a basic \(n\)-ary symbol \(\sigma\), let \(s_\sigma\in Tn\) denote its term on the \(n\) variables. Define the operation on a tuple \(u:n\to X\) by \(a(Tu(s_\sigma))\). Evaluation of an arbitrary term in variables \(X\) with the identity assignment now has value \(a\) on its class. For a variable this is the unit law. For a compound term with argument classes \(b_i\in TX\), let \(b:n\to TX\) be their tuple. The class of the compound term is \(\mu_X(Tb(s_\sigma))\), and
+\[
+ a\bigl(\mu_X(Tb(s_\sigma))\bigr)
+   =a\bigl(T(a\circ b)(s_\sigma)\bigr).
+\]
+This is the value of the new basic operation on the already evaluated arguments. It also handles a nullary symbol. To verify \(E\), take any valuation \(u:n\to X\) of an equation in context \(n\) and rename the variables to the corresponding elements of \(X\). This is an allowed instance in the quotient defining \(TX\), so its sides have the same class. Applying \(a\) proves equality of their evaluations in \(X\). The same argument uses the unique valuation when \(n=0\). The construction recovers \(a\) by the evaluation formula. Starting instead from \(A\) recovers its original operations.
+
+If \(h:X\to Y\) commutes with the algebra structure maps, apply \(h a_X=a_YTh\) to the class of each basic operation on a tuple to obtain a homomorphism. Conversely, a homomorphism satisfies that equality by induction on representative terms. This proves the comparison on arrows as well as on objects.
+\end{proof}
+
+\section{From a monad to its finite operations}
+
+\begin{result}{F07}{The finite Kleisli category and its opposite}
+For a finitary monad \(T\) on \(\Set\), the opposite \(\mathcal L_T\) of its Kleisli category restricted to the chosen finite sets is a Lawvere theory. It satisfies
+\[
+  \Hom_{\mathcal L_T}(n,m)\cong \Set(m,Tn).
+\]
+In particular the \(n\)-ary operations are the elements of \(Tn\) \cite[Def.~A.29, Cor.~A.36 and Thm.~A.37]{arv}\cite[Example 44(i)]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+A Kleisli arrow \(u:m\to n\) is a map \(u:m\to Tn\). Its composite with \(v:n\to Tk\) is \(\mu_k\circ Tv\circ u\), and the identity at \(m\) is \(\eta_m\). The two unit laws and naturality of \(\eta\) give
+\[
+ \mu_n\circ T\eta_n\circ u=u,\qquad
+ \mu_n\circ Tu\circ\eta_m=\mu_n\circ\eta_{Tn}\circ u=u.
+\]
+For a third arrow \(w:k\to Tl\), the two associations agree since
+\[
+\begin{aligned}
+ \mu_l\circ Tw\circ\mu_k\circ Tv\circ u
+   &=\mu_l\circ\mu_{Tl}\circ T(Tw)\circ Tv\circ u\\
+   &=\mu_l\circ T\mu_l\circ T(Tw)\circ Tv\circ u\\
+   &=\mu_l\circ T(\mu_l\circ Tw\circ v)\circ u.
+\end{aligned}
+\]
+The first equality is naturality of \(\mu\) at \(w:k\to Tl\), and
+the second is its associativity law. A set map \(f:m\to n\) gives
+the pure arrow \(\eta_n f\), compatibly with identities and composition.
+
+Disjoint union gives the required finite coproducts of finite objects in the Kleisli category: maps from \(m_1+\cdots+m_r\) to \(Tn\) are exactly tuples of maps from the summands to \(Tn\), and Kleisli precomposition with a pure inclusion is ordinary restriction. The empty disjoint union also has this property. Passing to the opposite proves the finite product assertion, and the opposites of the pure arrows give \(J\).
+
+Auxiliary Result~\ref{aux:S03} identifies \(\Set(m,Tn)\) with
+algebra maps from \((Tm,\mu_m)\) to \((Tn,\mu_n)\). The extension
+of \(v:n\to Tk\) is \(\mu_k Tv\), so restricting a composite to
+the generators gives exactly the Kleisli composition above.
+Thus this identification is functorial.
+\end{proof}
+
+\begin{requiredsupport}{S10}{finitary-functor-support}{Finite supports for finitary set functors}
+Let \(T:\Set\to\Set\) preserve small filtered colimits. Each \(w\in TX\) is \(Tj(s)\) for some finite subset \(n\subseteq X\), inclusion \(j:n\hookrightarrow X\), and \(s\in Tn\). Two such representatives have the same image in \(TX\) exactly when they agree after being mapped into \(Tn'\) for a finite subset \(n'\subseteq X\) containing both supports. A finite tuple in \(TX\) admits one common finite support. These statements allow the empty subset and include \(X=\varnothing\).
+\end{requiredsupport}
+\begin{proof}
+The poset of finite subsets, including the empty one, is filtered by finite unions and its inclusion diagram has colimit \(X\). Preservation and Auxiliary Result~\ref{aux:S02} give the representations, common-stage equality and simultaneous representations. For \(X=\varnothing\) the diagram has just its empty stage.
+\end{proof}
+
+\begin{result}{F08}{Reconstructing models from finite operations}
+If \(T\) is a finitary monad on \(\Set\), finite-product-preserving models of \(\mathcal L_T\) are equivalent over \(\Set\) to \(T\text{-}\mathrm{Alg}\) \cite[Thm.~6.6]{lackrosicky}\cite[Thm.~26 and Example 44(i)]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+By Result~\ref{res:F07}, the finite operations are the elements of \(Tn\). An algebra \(a:TX\to X\) interprets \(s\in Tn\) as the function \(s_X:X^n\to X\), \(s_X(u)=a(Tu(s))\). If \(t_i\in Tn\) form \(t:m\to Tn\) and \(s\in Tm\), write \(s[t]=\mu_n(Tt(s))\). At \(u:n\to X\), naturality of \(\mu\) and the algebra law give
+\[
+ (s[t])_X(u)=s_X\bigl(((t_i)_X(u))_{i\in m}\bigr).
+\]
+The operation \(\eta_n(i)\) acts as the \(i\)-th projection by the unit law. Tupling these operations defines a model, with the empty tuple treated in the same way.
+
+\proofsupport{f08-finite-support}{F08 and F09: evaluating at a common finite support}
+For the inverse, use a model in power coordinates and write \(X=M(1)\). By Auxiliary Result~\ref{aux:S10}, each \(w\in TX\) has the form \(Tj(s)\) with \(j:n\hookrightarrow X\) an inclusion of a finite subset after an enumeration. Define
+\[
+                  a\bigl(Tj(s)\bigr)=s_M(j).
+\]
+To see that the formula is independent of the finite representation, move two representations to a common finite subset on which their images in \(Tn'\) agree, by the equality criterion of Auxiliary Result~\ref{aux:S10}. A map \(f:n\to n'\) induces reindexing by projections in the model. In particular, \((Tf(s))_M(j')=s_M(j'f)\) for any \(j':n'\to X\). This proves independence of the common stage and of the enumerations. It also proves the same evaluation formula when \(j\) is any map from a finite set, by factoring \(j\) through its finite image. If \(X=\varnothing\), its finite subset diagram consists of the empty subset, and the construction still applies.
+
+The projection identity gives \(a\eta_X=\mathrm{id}\). For multiplication, represent an arbitrary element of \(TTX\) as \(Tb(s)\) for \(s\in Tm\) and \(b:m\to TX\). Choose one finite subset of \(X\) containing supports for all \(b_i\), enumerated by \(j:n\to X\). Thus \(b=Tj\circ t\) for \(t:m\to Tn\). Naturality of \(\mu\) gives \(\mu_X(Tb(s))=Tj(s[t])\). The model's substitution law now gives
+\[
+ a\bigl(\mu_X(Tb(s))\bigr)=(s[t])_M(j)
+        =s_M(a\circ b)=a\bigl(T(a\circ b)(s)\bigr).
+\]
+This is the other algebra law. The finite representation formula shows that the two constructions recover the original finite operations and the original map \(a\). A natural transformation between the models is a map on \(M(1)\) that preserves every finite operation by Result~\ref{res:F01}. The same formula says exactly that it commutes with the algebra maps on all elements of \(TX\). The constructions are therefore mutually inverse in power coordinates and are equivalences for arbitrary product-preserving models.
+\end{proof}
+
+\begin{result}{F09}{The correspondence of theories and finitary monads}
+Single-sorted Lawvere theories with functors commuting with \(J\) and finitary monads on \(\Set\) with monad morphisms form equivalent categories. Under the equivalence the model categories agree over \(\Set\) \cite[Prop.~A.25, Cor.~A.36 and Thm.~A.37]{arv}\cite[Thm.~6.7]{lackrosicky}\cite[Thms.~19 and 26]{bourkegarner}.
+\end{result}
+
+\begin{proof}
+For a theory \(\mathcal L\), existence of a free-forgetful adjunction follows from Results~\ref{res:F03} and \ref{res:F05}. Write \(T_{\mathcal L}\) for the induced monad, well defined up to its canonical isomorphism. The representable model \(P_n=\Hom_{\mathcal L}(n,-)\) preserves products. A natural transformation \(P_n\to M\) is determined by the image in \(M(n)\) of the identity of \(n\), and any choice of such image gives a transformation by evaluating each arrow out of \(n\). Under \(M(n)\cong M(1)^n\), the identity corresponds in \(P_n\) to the tuple of projections. Thus \(P_n\) is free on \(n\), with its underlying set \(\Hom_{\mathcal L}(n,1)\). A model map \(P_m\to P_n\) corresponds, by the same calculation, to an arrow \(n\to m\) of \(\mathcal L\), with compositions reversed. Result~\ref{res:F07} therefore identifies \(\mathcal L_{T_{\mathcal L}}\) with \(\mathcal L\), respecting \(J\).
+
+For a finitary \(T\), Result~\ref{res:F08} identifies the forgetful functor of \(\mathcal L_T\)-models with that of \(T\)-algebras. The latter has free adjunction with free algebra \((TX,\mu_X)\) by Auxiliary Result~\ref{aux:S03}. The comparison of free adjunctions identifies the induced unit and multiplication, so \(T_{\mathcal L_T}\cong T\) as monads.
+
+For the action on morphisms, a monad morphism \(p:T\to T'\) sends each \(m\to Tn\) to its composite with \(p_n\), and the unit and multiplication laws of \(p\) ensure compatibility with pure arrows and Kleisli composition. Conversely, identify the finite operations of \(\mathcal L,\mathcal L'\) with those of the free-model monads \(T=T_{\mathcal L}\) and \(T'=T_{\mathcal L'}\). A theory map \(Q:\mathcal L\to\mathcal L'\) sends \(s:n\to1\) to \(Q(s):n\to1\), defining \(p_n:Tn\to T'n\). These maps commute with finite set maps because \(Q\) commutes with \(J\), so they extend uniquely to a natural transformation \(p\) by the finite-subset colimits of Auxiliary Result~\ref{aux:S10}. A general set map preserves this extension because its restriction to a finite subset factors through the finite image. The monad unit law follows by applying the projection identity at \(1\) and transporting along each map \(1\to X\). If \(X\) is empty the unit law is equality of maps from the empty set.
+
+\proofsupport{f09-substitution-morphism}{F09: compatibility of a theory map with monad multiplication}
+For multiplication apply the common-support property of Auxiliary Result~\ref{aux:S10} as in the proof of Result~\ref{res:F08}, writing an element of \(TTX\) as \(Tb(s)\) for \(s\in Tm\) and \(b=Tj\circ t:m\to TX\), where \(j:n\to X\) and \(t:m\to Tn\). Naturality gives both evaluations:
+\[
+\begin{aligned}
+p_X\mu_X\bigl(Tb(s)\bigr)
+  &=T'j\bigl(p_n(\mu_n(Tt(s)))\bigr),\\
+\mu'_X T'p_X\,p_{TX}\bigl(Tb(s)\bigr)
+  &=T'j\bigl(\mu'_n(T'(p_n\circ t)(p_m(s)))\bigr).
+\end{aligned}
+\]
+Here the first inner argument is \(Q\) applied to the composite of \(s\) with the tuple \(t\). The second is the composite of \(Q(s)\) with the images of the components of \(t\). Product projections belong to \(J\), so \(Q\) preserves tuples and these composites agree. Thus \(p\) respects multiplication. The constructions are inverse on morphisms by the finite-subset formula and respect composition. Under the model equivalences, restriction along \(Q\) corresponds to restriction of algebra structure along \(p\), since both precompose the interpretations of finite operations by the same maps.
+\end{proof}
+
+\section{Concrete monads and the logical boundary}
+
+\begin{result}{F10}{The pointed-set and list monads}
+The pointed-set monad is \(TX=X\sqcup\{*\}\), with multiplication identifying the two successive added points. The monoid monad is the finite-list functor \(TX=\coprod_{n\ge0}X^n\), with multiplication concatenating a list of lists. The two units insert an original element or a one-element list, respectively \cite[Examples A.2.1 and A.30]{arv}\cite[Sec.~5.1 and Cor.~5.5.3]{riehl}.
+\end{result}
+
+\begin{proof}
+The free pointed set on \(X\) adjoins one new point. Its maps to a pointed set are the extensions of arbitrary maps from \(X\), and the extension sends the new point to the distinguished point. The induced multiplication sends either of the two adjoined points to the point of \(TX\). Indeed a \(T\)-algebra is forced by its unit law to be the identity on the original \(X\), and its only datum is the destination of \(*\). Every choice satisfies the multiplication law, and algebra maps preserve that choice.
+
+For monoids, words multiply by concatenation with the empty word as unit. A map out of \(X\) extends uniquely by taking the ordered product of the images of the letters. This is the free construction and hence induces the stated monad. A structure map \(a\) from lists of elements of \(X\) to \(X\) recovers a unit \(e=a([])\) and a product \(x\cdot y=a([x,y])\). The algebra law evaluated at \([[],[x]]\) and at \([[x],[]]\) gives \(e\cdot x=x=x\cdot e\). The lists of blocks \([[x,y],[z]]\) and \([[x],[y,z]]\) have the same flattening. The law gives \((x\cdot y)\cdot z=x\cdot(y\cdot z)\). Applying it to a prefix and a final singleton shows by induction that \(a\) is the ordered product. A monoid product conversely gives a list evaluation satisfying the two laws, and commuting with list evaluation is equivalent to preserving \(e\) and multiplication.
+
+When \(X=\varnothing\) the two free carriers are singletons, represented by the adjoined point and the empty list respectively.
+\end{proof}
+
+\begin{result}{F11}{Equations, implications, and arity}
+For a purely functional signature, a universal equation in context \(n\) has the same model condition as equality of the corresponding arrows \(A^n\to A\) in the finite-product semantics. Quasi-identities express a further kind of condition: an equality conclusion on those valuations where a finite family of equations holds \cite[Ch.~II, Sec.~11 and Ch.~V, Sec.~2]{bs}\cite[Remark~6.4]{lackrosicky}.
+\end{result}
+
+\begin{proof}
+An assignment of the \(n\) variables is a point of \(A^n\). Results~\ref{res:F02} and~\ref{res:F03} identify substitution with composition and term arrows with evaluation functions. Equality of the arrows is equality on every assignment, including the unique assignment if \(n=0\). Adding an equation to a presentation consequently identifies both term arrows and every substitution of them. For a quasi-identity with premise maps \(p_i,q_i:A^n\to A\), the common equalizer consists of the points where \(p_i(u)=q_i(u)\) for every \(i\). The conclusion says that its two maps agree after restriction to this equalizer. With no premise maps the equalizer is all of \(A^n\).
+
+The group quasi-identity \(x^2=1\Rightarrow x=1\) separates the two conditions. By Result~\ref{res:C10}, the group \(\ZZ\) satisfies it and its quotient \(\ZZ/2\ZZ\) fails it. Equations in the same signature are preserved by surjective homomorphisms by Result~\ref{res:C02}, so no set of such equations defines its class of group models.
+
+\end{proof}

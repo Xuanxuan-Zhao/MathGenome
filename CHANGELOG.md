@@ -1,3 +1,9 @@
+# 0.33.0 — Universal Algebra (Core)
+
+- Add the ALG-06 core with 161 verified Lean goals and 78 numbered lecture results.
+- Cover signatures and terms, free algebras, varieties and quasivarieties, congruences, subdirect decompositions, and algebraic theories and finitary monads.
+- Add `MathGenome.UniversalAlgebra`, the 43-page PDF, LaTeX, and reviewed source links.
+
 # 0.32.0 — Topics in Lie Theory
 
 - Add the ALG-08 deepening development with 95 checked proof goals across 43 numbered lecture results.
