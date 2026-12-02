@@ -1,0 +1,6 @@
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.Basic
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.ExtraCoordinateGraph
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.ExtraCoordinateLifting
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.MembershipQueries
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.PreservedTables
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Affine.SingleTableLifting

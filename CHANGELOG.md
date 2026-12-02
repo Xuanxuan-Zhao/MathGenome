@@ -1,3 +1,9 @@
+# 0.34.0 — Topics in Universal Algebra
+
+- Add the ALG-06 deepening with 266 verified Lean goals and 109 numbered lecture results.
+- Cover tame congruence theory, constraint satisfaction, and infinitary algebraic theories.
+- Add `MathGenome.UniversalAlgebraDeepening`, the 92-page PDF, LaTeX, and reviewed source links.
+
 # 0.33.0 — Universal Algebra (Core)
 
 - Add the ALG-06 core with 161 verified Lean goals and 78 numbered lecture results.

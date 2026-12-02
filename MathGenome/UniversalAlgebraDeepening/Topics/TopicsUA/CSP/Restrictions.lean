@@ -1,0 +1,10 @@
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.BinaryTermNormalization
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.CenterAbsorption
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.CenterDiagonal
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.CenterIntersection
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.CentralObstruction
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.ChangeOfDomain
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.LinkedFullNeighbors
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.LinkingRestriction
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.LocalBinaryAbsorption
+import MathGenome.Internal.UniversalAlgebraDeepening.TopicsUA.CSP.Restrictions.Projections
