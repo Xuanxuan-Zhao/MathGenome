@@ -1,0 +1,318 @@
+\documentclass[11pt,oneside,openany]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.10in,includeheadfoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+
+\ifdefined\pdftrailerid
+  \pdftrailerid{MathGenome Algebraic K-Theory}
+\fi
+
+\definecolor{ink}{HTML}{172923}
+\definecolor{deepgreen}{HTML}{2B5242}
+\definecolor{rulegreen}{HTML}{8A9F92}
+
+\hypersetup{
+  colorlinks=true,linkcolor=deepgreen,urlcolor=deepgreen,citecolor=deepgreen,
+  pdftitle={Algebraic K-Theory},
+  pdfsubject={Projective modules, higher K-theory, and arithmetic and geometric calculations},
+  pdfauthor={MathGenome},bookmarksnumbered=true
+}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\cftbeforechapskip}{0.45em}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+
+\titleformat{\chapter}[display]
+  {\normalfont\color{ink}}{\color{deepgreen}\large\scshape Chapter \thechapter}{9pt}
+  {\huge\bfseries}
+\titlespacing*{\chapter}{0pt}{4pt}{25pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deepgreen}MathGenome}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\fancypagestyle{plain}{%
+  \fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{auxiliary}{Auxiliary Result}
+\newcommand{\kauxid}{}
+\renewcommand{\theauxiliary}{\kauxid}
+\providecommand{\theHauxiliary}{}
+\renewcommand{\theHauxiliary}{\kauxid}
+\newenvironment{kaux}[3]{%
+  \Needspace{4\baselineskip}%
+  \renewcommand{\kauxid}{#1}\begin{auxiliary}[#3]%
+  \leavevmode\label{aux:#1}\label{support:#2}\ignorespaces
+}{\end{auxiliary}}
+\newcommand{\scopeid}[2]{\hyperref[#1:#2]{#2}}
+\newcommand{\proofsupport}[2]{\par\medskip\noindent\phantomsection\label{support:#1}\textbf{Proof support (#2).}\enspace\ignorespaces}
+\allowdisplaybreaks[1]
+
+
+\input{companion-labels.tex}
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.18\textheight}
+{\Large\sffamily\bfseries MathGenome\hfill ALG-11\par}
+\vspace{1.25em}\hrule height .6pt\vspace{1.9em}
+{\raggedright\Huge\bfseries Algebraic K-Theory\par}
+\vspace{.9em}{\LARGE Volume 1\par}
+\vspace{.8em}{\Large Foundations, exact models, and Milnor symbols\par}
+\vfill
+{\large 3 December 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\begingroup\small\tableofcontents\endgroup
+
+\chapter*{Formalization scope and prerequisites}
+\markboth{Formalization scope and prerequisites}{}
+\addcontentsline{toc}{chapter}{Formalization scope and prerequisites}
+\begingroup\raggedright
+The identifiers below retain their numbering in the full edition. The accompanying result checklist and source map locate the statements and proofs.
+\par\medskip\noindent\textbf{Required results.} 
+\hyperref[res:A01]{A01},\allowbreak{} \hyperref[res:A02]{A02},\allowbreak{} \hyperref[res:A03]{A03},\allowbreak{} \hyperref[res:A04]{A04},\allowbreak{} \hyperref[res:A05]{A05},\allowbreak{} \hyperref[res:A06]{A06},\allowbreak{} \hyperref[res:A07]{A07},\allowbreak{} \hyperref[res:A08]{A08},\allowbreak{} \hyperref[res:A09]{A09},\allowbreak{} \hyperref[res:A10]{A10},\allowbreak{} \hyperref[res:A11]{A11},\allowbreak{} \hyperref[res:A12]{A12},\allowbreak{} \hyperref[res:B01]{B01},\allowbreak{} \hyperref[res:B02]{B02},\allowbreak{} \hyperref[res:B03]{B03},\allowbreak{} \hyperref[res:B04]{B04},\allowbreak{} \hyperref[res:B05]{B05},\allowbreak{} \hyperref[res:B06]{B06},\allowbreak{} \hyperref[res:B07]{B07},\allowbreak{} \hyperref[res:B08]{B08},\allowbreak{} \hyperref[res:B09]{B09},\allowbreak{} \hyperref[res:B10]{B10},\allowbreak{} \hyperref[res:B11]{B11},\allowbreak{} \hyperref[res:B12]{B12},\allowbreak{} \hyperref[res:C01]{C01},\allowbreak{} \hyperref[res:C02]{C02},\allowbreak{} \hyperref[res:C03]{C03},\allowbreak{} \hyperref[res:C04]{C04},\allowbreak{} \hyperref[res:C05]{C05},\allowbreak{} \hyperref[res:C06]{C06},\allowbreak{} \hyperref[res:C07]{C07},\allowbreak{} \hyperref[res:C08]{C08},\allowbreak{} \hyperref[res:C09]{C09},\allowbreak{} \hyperref[res:C10]{C10},\allowbreak{} \hyperref[res:D02]{D02},\allowbreak{} \hyperref[res:D03]{D03},\allowbreak{} \hyperref[res:D04]{D04},\allowbreak{} \hyperref[res:D05]{D05},\allowbreak{} \hyperref[res:E01]{E01},\allowbreak{} \hyperref[res:E02]{E02},\allowbreak{} \hyperref[res:E03]{E03},\allowbreak{} \hyperref[res:E04]{E04},\allowbreak{} \hyperref[res:E05]{E05}.
+\par\medskip\noindent\textbf{Required auxiliary results.} 
+\hyperref[aux:SA01]{SA01},\allowbreak{} \hyperref[aux:SA02]{SA02},\allowbreak{} \hyperref[aux:SA03]{SA03},\allowbreak{} \hyperref[aux:SA04]{SA04},\allowbreak{} \hyperref[aux:SB01]{SB01},\allowbreak{} \hyperref[aux:SC01]{SC01},\allowbreak{} \hyperref[aux:SC02]{SC02},\allowbreak{} \hyperref[aux:SC03]{SC03},\allowbreak{} \hyperref[aux:SC04]{SC04},\allowbreak{} \hyperref[aux:SC05]{SC05},\allowbreak{} \hyperref[aux:SC06]{SC06},\allowbreak{} \hyperref[aux:SC07]{SC07},\allowbreak{} \hyperref[aux:SC08]{SC08},\allowbreak{} \hyperref[aux:SC09]{SC09},\allowbreak{} \hyperref[aux:SC13]{SC13},\allowbreak{} \hyperref[aux:SD03]{SD03},\allowbreak{} \hyperref[aux:SD04]{SD04},\allowbreak{} \hyperref[aux:SE01]{SE01},\allowbreak{} \hyperref[aux:SE02]{SE02}.
+\par\medskip\noindent\textbf{Proof prerequisites.}
+\par Uses the fixed Algebra Core, commutative algebra, and homological algebra inputs listed in the source map.
+\par\endgroup
+
+\chapter*{Scope and conventions}
+\addcontentsline{toc}{chapter}{Scope and conventions}
+
+The first two chapters begin with two concrete groups. Direct sum
+makes the isomorphism classes of finite projective modules into a
+monoid, and group completion gives \(K_0\). Stabilization and
+elementary matrices give \(K_1\). The third chapter constructs higher
+groups from exact categories and compares the \(Q\), plus, and
+Waldhausen constructions. It explains the role of perfect complexes
+and the effect of completing an input category under retracts.
+The fourth chapter uses these models to prove or apply the
+localization, d\'evissage, excision, and homotopy invariance
+theorems. The last two chapters develop Milnor residues and
+transfer, then work out applications to finite fields, number
+fields, curves, and projective spaces.
+
+Rings have identity and their homomorphisms preserve it. Modules
+in the ring-theoretic definitions are right modules. The
+determinant, tensor-product ring structures on \(K_0\), and
+scheme-theoretic results will use the indicated commutative
+hypotheses. A finite projective module means a finitely generated
+projective module. Exact categories are taken up to a small
+equivalent model when a classifying space is formed.
+
+We generally write \(K(\mathcal E)\) for the connective theory of
+an exact category and \(K^{\mathrm{nc}}\) for a nonconnective
+spectrum. For a right noetherian ring, \(G\) uses finitely generated
+modules. Over a scheme, \(K\) uses perfect complexes and \(G\) uses
+coherent theory where specified. The context indicates when we
+display a \(K\)-space as the infinite loop space of a spectrum.
+The localization boundary lowers degree by one. For the discrete
+valuation examples we normalize the boundary on a uniformizer
+by \(\partial_1[\pi]=1\) under the residue-field rank map.
+In degree two this gives the Milnor convention
+\(\partial_2\{\pi,u\}=\bar u\).
+
+The arguments use projective modules, localization of modules,
+and homological algebra from Algebra Core and the advanced
+commutative and homological algebra notes
+\cite{p103,commalg,homalg}. The companion source and scope maps
+identify the proof locations, the steps used from this volume,
+and the fixed versions of the earlier proofs used here.
+
+
+\mainmatter
+\setcounter{chapter}{0}
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{0}
+\setcounter{auxiliary}{0}
+\input{chapters/01-grothendieck.tex}
+\setcounter{chapter}{1}
+\setcounter{section}{3}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{12}
+\setcounter{auxiliary}{4}
+\input{chapters/02-stable-linear-groups.tex}
+\setcounter{chapter}{2}
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{12}
+\setcounter{auxiliary}{5}
+\input{chapters/models-initial.tex}
+\setcounter{chapter}{3}
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{12}
+\setcounter{auxiliary}{17}
+\input{chapters/models-group-completion.tex}
+\setcounter{chapter}{4}
+\setcounter{section}{1}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{1}
+\setcounter{auxiliary}{20}
+\input{chapters/localization-resolution.tex}
+\setcounter{chapter}{4}
+\setcounter{section}{6}
+\setcounter{subsection}{0}
+\setcounter{subsubsection}{0}
+\setcounter{paragraph}{0}
+\setcounter{subparagraph}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{14}
+\setcounter{auxiliary}{35}
+\input{chapters/symbols-basic.tex}
+\backmatter
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliography}
+
+
+\bibitem{buehler}
+Theo B\"uhler.
+\emph{Exact Categories}.
+Expositiones Mathematicae, 2010.
+\href{https://arxiv.org/abs/0811.1480v2}{Author's version}.
+
+\bibitem{dugger}
+Daniel Dugger.
+\emph{A Geometric Introduction to K-Theory}.
+\href{https://pages.uoregon.edu/ddugger/kgeom_040524.pdf}{Author manuscript, April 2024}.
+
+\bibitem{kan-ex}
+D. M. Kan, \emph{On c.s.s. complexes}, American Journal of Mathematics
+79 (1957), 449--476.
+\url{https://doi.org/10.2307/2372558}.
+
+\bibitem{moss-ex}
+S. Moss, \emph{Another approach to the Kan--Quillen model structure},
+\url{https://arxiv.org/abs/1506.04887}.
+
+\bibitem{matsumoto}
+Hideya Matsumoto.
+\emph{Sur les sous-groupes arithm\'etiques des groupes semi-simples d\'eploy\'es}.
+Annales scientifiques de l'\'Ecole Normale Sup\'erieure, 1969.
+\href{https://doi.org/10.24033/asens.1174}{Article}.
+
+\bibitem{quillen}
+Daniel Quillen.
+\emph{Higher algebraic K-theory: I}.
+In Higher K-Theories, Lecture Notes in Mathematics 341, Springer, 1973.
+\href{https://doi.org/10.1007/BFb0067053}{Chapter}.
+
+\bibitem{rosenberg}
+Jonathan Rosenberg.
+\emph{Algebraic K-Theory and Its Applications}.
+Graduate Texts in Mathematics 147, Springer, 1994.
+\href{https://doi.org/10.1007/978-1-4612-4314-4}{Book}.
+
+\bibitem{tt}
+Robert W. Thomason and Thomas Trobaugh.
+\emph{Higher Algebraic K-Theory of Schemes and of Derived Categories}.
+In The Grothendieck Festschrift, Volume III, Birkh\"auser, 1990.
+\href{https://doi.org/10.1007/978-0-8176-4576-2_10}{Chapter}.
+
+\bibitem{wald-spaces}
+Friedhelm Waldhausen.
+\emph{Algebraic K-theory of spaces}.
+In Algebraic and Geometric Topology, Lecture Notes in Mathematics 1126, 1985.
+\href{https://doi.org/10.1007/BFb0074449}{Chapter}.
+
+\bibitem{weibel}
+Charles A. Weibel.
+\emph{The K-book: An Introduction to Algebraic K-theory}.
+Graduate Studies in Mathematics 145, American Mathematical Society, 2013.
+Locators follow the numbered results of the
+\href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.pdf}{complete author manuscript}.
+
+\bibitem{p103}
+MathGenome.
+\emph{Algebra Core} (P1-03), accepted notes and formalization.
+MathGenome v0.22.0.
+
+\bibitem{commalg}
+MathGenome.
+\emph{Advanced Commutative Algebra}.
+MathGenome v0.22.0.
+
+\bibitem{homalg}
+MathGenome.
+\emph{Advanced Homological Algebra}.
+Companion lecture notes, verified edition of 19 November 2026.
+
+\bibitem{d07}
+MathGenome.
+\emph{Abstract Algebra} (D07), MathGenome v0.22.0.
+The cited inputs are in the chapters on Sylow subgroups, finite
+fields, and fixed fields.
+
+\bibitem{p202}
+MathGenome.
+\emph{Algebraic Topology and Riemannian Geometry} (P2-02),
+MathGenome v0.22.0. See the sections on Seifert--van Kampen
+and CW structures.
+
+
+\end{thebibliography}
+
+\end{document}

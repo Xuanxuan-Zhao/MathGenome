@@ -1,3 +1,9 @@
+# 0.35.0 — Algebraic K-Theory
+
+- Add ALG-11-01 with 250 verified Lean goals and 62 numbered lecture results.
+- Cover projective modules and Grothendieck groups, stable linear groups and K₁, selected models of higher K-theory, and Milnor symbols and the tame boundary.
+- Add `MathGenome.AlgebraicKTheory01`, the 62-page PDF, LaTeX, and reviewed source links.
+
 # 0.34.0 — Topics in Universal Algebra
 
 - Add the ALG-06 deepening with 266 verified Lean goals and 109 numbered lecture results.
