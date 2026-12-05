@@ -1,3 +1,9 @@
+# 0.37.0 — Time–Frequency, Group Fourier Analysis, and Further Estimates
+
+- Add AN-06-02 with 125 verified Lean goals and 44 numbered lecture results.
+- Cover Fourier convergence and time–frequency estimates, Fourier analysis on locally compact abelian groups, Besov and wavelet scales, oscillatory estimates, weighted extrapolation, paraproducts and T(1), and real Hardy spaces.
+- Add `MathGenome.HarmonicAnalysis02`, the 50-page PDF, LaTeX, and reviewed source links.
+
 # 0.36.0 — Classical Fourier Methods and Core Estimates
 
 - Add AN-06-01 with 188 verified Lean goals and 60 numbered lecture results.
