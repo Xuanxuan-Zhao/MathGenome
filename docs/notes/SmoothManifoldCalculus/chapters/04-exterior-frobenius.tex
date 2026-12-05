@@ -1,0 +1,197 @@
+\chapter{Differential forms, Cartan calculus, and Frobenius}
+\section{Exterior powers and pullback}
+
+\begin{definition}[C04.01 --- Exterior forms and pullback]
+\label{geo:C04.01}
+Let \(V\) be a real vector space of dimension \(n\). Alternating \(k\)-linear covariant tensors on \(V\) form \(\Lambda^kV^*\). For a basis \(e^1,\ldots,e^n\) of \(V^*\), the elements
+\[
+ e^{i_1}\wedge\cdots\wedge e^{i_k},\qquad i_1<\cdots<i_k,
+\]
+form a basis. With the determinant normalization, the wedge product is associative and satisfies \(\alpha\wedge\beta=(-1)^{k\ell}\beta\wedge\alpha\) in degrees \(k,\ell\). The zeroth exterior power is \(\R\), and the exterior powers above degree \(n\) vanish. On an \(n\)-manifold \(M\), a differential \(k\)-form is a smooth section of \(\Lambda^kT^*M\). Its coefficients in the increasing coordinate wedges determine and detect its smoothness.
+
+For a smooth map \(F:M\to N\), define
+\[
+ (F^*\omega)_p(v_1,\ldots,v_k)
+ =\omega_{F(p)}(\dd F_p v_1,\ldots,\dd F_p v_k).
+\]
+In degree zero this is composition with \(F\). The resulting form is smooth, pullback is contravariantly functorial, and \(F^*(\alpha\wedge\beta)=F^*\alpha\wedge F^*\beta\). Restriction to a submanifold is given by the same evaluation formula for its inclusion. For a \(C^1\) map between smooth manifolds the formula uses the coordinate differential of \cref{geo:C02.03} and pulls continuous alternating fields back to continuous alternating fields, in particular for a \(C^1\) inclusion. For a smooth inclusion the formula preserves the regularity of continuous, \(C^1\), and smooth coefficients. If \(M,N\) have the same dimension, the top-form coordinate multiplier is the signed Jacobian determinant.
+\end{definition}
+
+\begin{proof}
+If \(v_1,\ldots,v_k\) are expanded in the basis dual to the \(e^i\), multilinearity and alternation collect the terms with each increasing index set into its determinant. Thus evaluation on increasing basis vectors gives exactly the coordinates of an alternating tensor. On these wedges the product of two disjoint index sets is the sorted union with the sign of the sorting permutation. A repeated index gives zero. In the basis-free shuffle formula, sum over the increasing choices \(i_1<\cdots<i_k\) of arguments for the first factor and use the increasing complement for the second factor. The sign is that of the permutation taking the original list to the concatenation of these two lists. In particular the formula agrees with determinant evaluation on products of one-forms. Sorting three sets gives the same total sign with either parenthesization, and interchanging two blocks makes \(k\ell\) transpositions. This proves the two identities by multilinearity, including degrees zero and greater than \(n\).
+
+For a smooth frame change in \(T^*M\), the transition on exterior powers has entries that are minors of the frame change matrix. The exterior power is therefore a smooth bundle by \cref{geo:C02.06}. In a local coframe its sections have a unique coefficient expansion. The pointwise wedge is smooth on sections since the coefficient of every increasing wedge is a finite sum of products of smooth functions.
+
+In source coordinates \(x\) and target coordinates \(y\), \(F^*(\dd y^i)=\dd F^i\), where \(F^i=y^i\circ F\). The coefficients of the general pullback are finite sums of \(\omega_I\circ F\) times minors of \((\partial F^i/\partial x^j)\). This proves the smoothness and top-degree assertions. The chain rule proves functoriality. Substitution in the shuffle formula gives compatibility with wedge. The inclusion uses exactly the tangent inclusion of its source.
+\end{proof}
+
+\section{Exterior differentiation}
+
+\begin{theorem}[C04.02 --- Exterior differentiation and naturality]
+\label{geo:C04.02}
+There is a unique family of real-linear operators \(\dd:\Omega^k(M)\to\Omega^{k+1}(M)\) compatible with restriction to open sets, which agrees with the differential on functions, satisfies \(\dd^2=0\), and satisfies
+\[
+ \dd(\alpha\wedge\beta)=\dd\alpha\wedge\beta+(-1)^k\alpha\wedge\dd\beta
+ \quad(\alpha\in\Omega^k(M)).
+\]
+It commutes with restriction to open sets and obeys \(F^*(\dd\omega)=\dd(F^*\omega)\) for every smooth map \(F\). In particular \(\supp(\dd\omega)\subseteq\supp(\omega)\). The coordinate formula, locality, and naturality also hold for \(C^1\) forms, with continuous derivative, and the same formula applies in smoothly compatible half-space and orthant charts.
+\end{theorem}
+
+\begin{proof}
+On a coordinate domain the candidate is
+\begin{equation}\label{eq:geo-exterior-coordinate}
+ \dd\Big(\sum_I a_I\,\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}\Big)
+ =\sum_{I,j}\partial_j a_I\,\dd x^j\wedge\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}.
+\end{equation}
+Differentiating a coefficient product and moving the new one-form past the first \(k\) slots gives the displayed Leibniz rule. The double sum for \(\dd^2\) is zero because the second derivatives are symmetric in their indices and the corresponding wedge is antisymmetric. Both identities hold first in Euclidean open sets. On a relatively open part of a half-space or orthant, local coefficient extensions give the same derivatives on the ordinary interior. That interior is dense, so the derivatives agree everywhere by continuity. This establishes extension independence, also for \(C^1\) coefficients. On a zero-dimensional model there are no positive-degree coordinates and the derivative is zero.
+
+For the naturality calculation, use both coordinate systems on a sufficiently small source neighborhood. Each target term \(a_I\,\dd y^I\) pulls back to
+\[
+ (a_I\circ F)\,\dd F^{i_1}\wedge\cdots\wedge\dd F^{i_k}.
+\]
+Differentiating it yields the differential of \(a_I\circ F\) wedged with the same one-forms, because each \(\dd(\dd F^i)\) vanishes. The chain rule identifies that first differential with \(F^*\dd a_I\). If the target point is on a boundary or corner, use extensions of the target coefficient and the coordinate functions of \(F\) for this calculation. The extended coordinate map need only be defined near the source point and have its image in the open neighborhood on which the target coefficient was extended. It is required to map into the actual target model only on the original source. The equality thus restricts to the desired equation. The calculation uses only first derivatives of \(a_I\). In particular it proves compatibility of \eqref{eq:geo-exterior-coordinate} on chart overlaps before the global operator is defined, and proves naturality of that global operator.
+
+An operator satisfying the axioms and commuting with restriction can be evaluated in any chart. It sends \(a_I\) to \(\dd a_I\) and sends \(\dd x^i\) to zero, by applying its square to \(x^i\). The graded product rule therefore forces \eqref{eq:geo-exterior-coordinate} on all forms. This proves uniqueness. The coordinate formula also gives locality.
+\end{proof}
+\begin{proposition}[C04.04 --- Invariant evaluation of the exterior derivative]
+\label{geo:C04.04}
+For a smooth \(k\)-form \(\omega\) and local smooth fields \(X_0,\ldots,X_k\), the following expression is \(C^\infty\)-linear in each field and gives the indicated value:
+\begin{align}
+ (\dd\omega)(X_0,\ldots,X_k)
+ &=\sum_i(-1)^i X_i\big(\omega(X_0,\ldots,\widehat X_i,\ldots,X_k)\big)
+ \notag\\
+ &\quad+\sum_{i<j}(-1)^{i+j}
+ \omega([X_i,X_j],X_0,\ldots,\widehat X_i,\ldots,\widehat X_j,\ldots,X_k).
+ \label{eq:geo-invariant-exterior}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+The right side is alternating by reindexing. If \(X_0\) is multiplied by a function \(h\), the terms involving \(X_j(h)\), \(j>0\), in the first sum have coefficient \((-1)^j\). In the second sum, \([hX_0,X_j]=h[X_0,X_j]-X_j(h)X_0\) contributes the opposite coefficients. Hence the right side is linear over smooth functions in each slot, and it suffices to test it on the commuting coordinate fields. There it gives \eqref{eq:geo-exterior-coordinate}.
+\end{proof}
+
+\section{Homotopy and support}
+
+\begin{theorem}[C04.05 --- The homotopy operator and the local Poincaré lemma]
+\label{geo:C04.05}
+Let \(F:M\times[0,1]\to N\) be a smooth homotopy, with smoothness understood by local extensions in product model coordinates at the edges and corners. Write \(f_t(p)=F(p,t)\) and decompose a pulled-back form uniquely as
+\[
+ F^*\omega=\alpha_t+\dd t\wedge\beta_t.
+\]
+Here \(\alpha_t\) and \(\beta_t\) are forms on \(M\), depending on \(t\). The operator \(K\omega=\int_0^1\beta_t\,\dd t\), with \(K=0\) in degree zero, satisfies
+\[
+ \dd K+K\dd=f_1^*-f_0^*.
+\]
+In positive degrees every closed smooth form on a nonempty star-shaped Euclidean open set is exact. This yields local primitives in charts, including relatively open convex half-balls at a boundary.
+\end{theorem}
+
+\begin{proof}
+In product coordinates let \(\alpha_t\) be the restriction to the slice at \(t\). For \(\beta_t\), evaluate \(F^*\omega\) with \(\partial_t\) in its first slot and the remaining vectors tangent to the slice. These operations commute with the \(M\)-coordinate changes, so the forms and the coefficientwise integral are well-defined. Differentiation under the integral on a compact interval shows that the integral is smooth, using local extensions in the model with boundary. When more than one time chart is needed, a finite partition in the time variable near each fixed base point lets one perform the same check for each local extension.
+
+The component of \(\dd(F^*\omega)\) with \(\dd t\) first is
+\[
+ \dd t\wedge(\partial_t\alpha_t-\dd_M\beta_t).
+\]
+By \cref{geo:C04.02}, this is the time component for \(F^*(\dd\omega)\). Integration gives \(K(\dd\omega)=\alpha_1-\alpha_0-\dd_MK\omega\), including degree zero. For the homotopy from a star center to the identity, the degree-positive pullback at time zero vanishes. A closed form is then the exterior derivative of its image under \(K\). In a relatively open convex half-ball use the line segments in the half-ball and the same local extension calculation, and transport both the identity and its primitive through the coordinate chart.
+\end{proof}
+\begin{theorem}[C04.06 --- Path integrals, periods, and primitives]
+\label{geo:C04.06}
+For a smooth one-form \(\alpha\), integration over a piecewise smooth path \(\gamma:[a,b]\to M\) is
+\(\int_\gamma\alpha=\int_a^b\alpha_{\gamma(t)}(\dot\gamma(t))\,\dd t\), summed over its smooth pieces. It is additive under concatenation, changes sign on reversal, and is preserved by piecewise smooth nondecreasing reparametrizations onto the original interval. For a smooth function \(u\), \(\int_\gamma\dd u=u(\gamma(b))-u(\gamma(a))\). On any manifold, \(\alpha\) is exact if and only if its integral on every piecewise smooth closed path is zero, or equivalently path integrals are independent of paths with fixed endpoints. A primitive is unique up to locally constant functions.
+
+If \(\alpha\) is closed, its integral is invariant under continuous homotopy of piecewise smooth paths with fixed endpoints. In particular every closed smooth one-form on a simply connected smooth manifold is exact.
+\end{theorem}
+
+\begin{proof}
+On each smooth piece the integral is the integral of the coefficient of \(\gamma^*\alpha\), so the chain rule and one-dimensional substitution give subdivision and reparametrization invariance. Splitting intervals gives concatenation, and reversing them changes the sign. For \(\dd u\), use the derivative of \(u\circ\gamma\) and sum the fundamental theorem of calculus over the pieces.
+
+The closed-path condition gives path independence by following one path and then the reverse of another. Any two points in a connected component can be joined by a piecewise smooth path. Indeed the set reachable from one point by such paths and its complement are both open in that component, by the existence of small convex coordinate neighborhoods, including half-balls. Choose a base point on each component and define \(u(p)\) to be the integral from that point to \(p\). In a convex relative coordinate ball about \(x\) with coefficients \(\alpha_i\), path independence gives
+\[
+ u(y)-u(x)
+ =\int_0^1\sum_i \alpha_i(x+t(y-x))(y^i-x^i)\,\dd t .
+\]
+The right side is smooth in \(y\) using local extensions in a boundary chart and differentiation under the integral. For every interior \(x\), the derivative at \(y=x\) is \(\sum_i\alpha_i(x)\dd x^i\). Equality extends to the boundary by continuity. Thus \(\dd u=\alpha\). If two primitives differ, their difference is constant on piecewise smooth paths by the first part, hence on every component. The empty manifold is covered by the same statement with no components to choose.
+
+To prove the homotopy assertion, let \(H:[0,1]^2\to M\) be a continuous homotopy. By \cref{geo:C04.05}, \(M\) has open neighborhoods on each of which \(\alpha=\dd u\) for a smooth \(u\). The inverse images of these neighborhoods cover the square. Choose a rectangular grid fine enough that each closed cell maps into one of these neighborhoods, using a Lebesgue number on the compact square. For each oriented edge of a cell assign the difference of that cell's primitive at its two endpoint images. On an edge shared by two cells, the image of the edge is a connected subset of the overlap. The difference of the two primitives on the overlap has zero differential and hence is locally constant, so it is constant on that connected subset. The two assigned differences therefore have opposite signs. The four differences on a single cell sum to zero. Summing over the cells leaves only the outer boundary. The values on the constant endpoint sides vanish, and on the other sides the differences equal the actual path integrals on the edge segments by the fundamental theorem for \(\dd u\). This identity holds for piecewise smooth restrictions even if a segment contains a breakpoint, by subdividing there. The side integrals of the two paths are therefore equal. A contractible loop relative to its base point has period zero, which proves the simply connected case.
+\end{proof}
+\begin{proposition}[C04.07 --- Pullback, restriction, and compact supports]
+\label{geo:C04.07}
+Let \(F:M\to N\) be smooth and \(\omega\) be a \(C^1\) form. Then
+\[
+ \supp(F^*\omega)\subseteq F^{-1}(\supp\omega),
+ \qquad \supp(\dd\omega)\subseteq\supp\omega .
+\]
+The pullback support inclusion also holds for a \(C^1\) map and a continuous field, with the continuous pullback of \cref{geo:C04.01}. A proper \(C^1\) map pulls compactly supported continuous fields back to compactly supported continuous fields. This applies to the inclusion of a closed embedded submanifold. A smooth map retains the pullback regularity of \cref{geo:C04.01}. For an open \(U\subseteq M\), a compactly supported \(C^1\) or smooth form on \(U\) extends by zero to \(M\) with the same regularity, and extension commutes with \(\dd\). A compactly supported form on \(M\) restricts to a compactly supported form on \(U\) when its restricted support is compact in \(U\).
+\end{proposition}
+
+\begin{proof}
+Outside \(F^{-1}(\supp\omega)\), a neighborhood maps into the open set where \(\omega\) vanishes, and then the pullback formula gives zero there. The analogous claim for \(\dd\) is locality from \cref{geo:C04.02}. For a proper map, the inverse image of a compact support is compact, and the support contained in it is closed. A closed embedding is proper since compact sets restrict to compact closed subsets. If the support of a form on \(U\) is compact in \(U\), it is also compact and therefore closed in \(M\). At every point of \(M\setminus U\) its zero extension is consequently zero on a neighborhood. The derivative commutes with this extension by locality there and by restriction compatibility on \(U\). For a form restricted from \(M\), its support is the intersection of the old support with \(U\), since closure in an open subspace is computed by intersecting the ambient closure. That intersection may fail to be compact in \(U\).
+\end{proof}
+
+\section{Contraction and Lie differentiation}
+
+\begin{theorem}[C04.03 --- Cartan identities]
+\label{geo:C04.03}
+Let \(X,Y\) be smooth vector fields on a boundaryless manifold, or tangent to the boundary in the boundary case. For forms, first-slot contraction \(\iota_X\) has degree \(-1\) and vanishes on functions. The local-flow definition of \(\mathcal L_X\) gives
+\begin{align*}
+ \mathcal L_X&=\dd\iota_X+\iota_X\dd, &
+ [\mathcal L_X,\dd]&=0, &
+ [\mathcal L_X,\iota_Y]&=\iota_{[X,Y]},\\
+ [\mathcal L_X,\mathcal L_Y]&=\mathcal L_{[X,Y]}, &
+ \iota_X\iota_Y+\iota_Y\iota_X&=0 .
+\end{align*}
+The brackets on degree-zero operators and their displayed partners are ordinary commutators. For a field on a manifold with boundary that is not tangent there, the identities remain local identities on the ordinary interior and extend as coordinate identities to the boundary.
+\end{theorem}
+
+\begin{proof}
+Splitting the shuffle sum according to which factor receives the first argument gives
+\[
+ \iota_X(\alpha\wedge\beta)
+ =(\iota_X\alpha)\wedge\beta+(-1)^k\alpha\wedge\iota_X\beta .
+\]
+The second contraction anticommutes by alternation. Pullbacks preserve wedges, so differentiating the local-flow pullbacks gives a degree-zero derivation. In a fixed chart the coefficients are smooth in \((t,p)\), so spatial and time derivatives commute. We may therefore differentiate the commutation of pullback with \(\dd\). On functions \(\mathcal L_X f=Xf\). The operator \(\dd\iota_X+\iota_X\dd\) is a degree-zero derivation by the two graded Leibniz identities, with the mixed terms cancelling. It gives \(Xf\) on functions and \(\dd(Xf)\) on \(\dd f\). So does \(\mathcal L_X\). Since functions and coordinate differentials generate the forms locally, the two operators coincide.
+
+For the commutator with contraction, pullback by a local diffeomorphism \(\psi\) obeys
+\[
+ \psi^*(\iota_Y\omega)=\iota_{\psi^*Y}(\psi^*\omega),\qquad
+ (\psi^*Y)_p=\dd(\psi^{-1})_{\psi(p)}Y_{\psi(p)}.
+\]
+The evaluation point of the inverse derivative is essential. This equality follows by substituting all tangent vectors. In local coordinates the derivative of \(\varphi_t^*Y\) at zero is \(DY\,X-DX\,Y=[X,Y]\). Differentiation proves the third identity. Using the Cartan formula and \([\mathcal L_X,\dd]=0\), the commutator of the two Lie derivatives is
+\(\dd[\mathcal L_X,\iota_Y]+[\mathcal L_X,\iota_Y]\dd=\mathcal L_{[X,Y]}\).
+All computations can be made on a fixed smaller flow neighborhood of a point for a short time. At a boundary, tangent fields have such two-sided local flows by \cref{geo:D01.01}. For other fields the invariant formula \(\dd\iota_X+\iota_X\dd\) and the component formulas on the dense interior give the asserted extension without requiring a boundary-preserving flow.
+\end{proof}
+
+\section{Regular distributions and their leaves}
+
+\begin{theorem}[C06.08 --- Frobenius and maximal integral leaves]
+\label{geo:C06.08}
+Let \(D\subseteq TM\) be a smooth rank-\(k\) subbundle on a boundaryless smooth \(n\)-manifold. An integral immersion is an immersion of a \(k\)-manifold whose tangent image everywhere equals \(D\). The following are equivalent:
+\begin{enumerate}
+\item brackets of local sections of \(D\) are sections of \(D\)
+\item near every point, coordinates \((u^1,\ldots,u^k,z^1,\ldots,z^{n-k})\) express \(D\) as the span of the \(u\)-coordinate fields
+\item an integral immersion passes through every point
+\item the graded ideal of forms that evaluate to zero on \(D\) is stable under \(\dd\).
+\end{enumerate}
+When these conditions hold, the slices of constant \(z\) are local integral plaques. The manifold is partitioned into unique maximal point sets among images of nonempty connected integral immersions. Each such leaf has its own connected Hausdorff second-countable boundaryless smooth \(k\)-manifold structure, with smooth injective integral inclusion into \(M\). This structure is unique among connected boundaryless smooth \(k\)-manifold structures on the leaf point set with smooth integral inclusion.
+\end{theorem}
+
+\begin{proof}
+At an interior point of the source of an integral immersion, choose ambient coordinates \((u,z)\) in which the smooth distribution is the graph of a smooth matrix \(A(u,z)\) over the \(u\)-directions. The projection to \(u\) composed with the immersion has invertible derivative, so the image is locally a \(C^1\) graph \(z=g(u)\). Its tangent condition gives \(Dg(u)=A(u,g(u))\), which makes \(g\) smooth by induction on the available derivatives. A smooth field with values in \(D\) is tangent to this graph, and its bracket with another such field is tangent by naturality under the graph inclusion. At a boundary point of the source, approach it by interior points in a half-space chart. In a smooth local frame adapted to \(D\), the components of the bracket transverse to \(D\) are continuous, and their vanishing passes to the image of the boundary point. A local frame suffices because
+\([fX,gY]=fg[X,Y]+fX(g)Y-gY(f)X\).
+
+The annihilator is a subbundle by the dual frame construction. For local sections \(X,Y\) of \(D\) and \(\theta\) of \(D^\circ\), \eqref{eq:geo-invariant-exterior} gives
+\[
+ \dd\theta(X,Y)=-\theta([X,Y]).
+\]
+Every covector in the annihilator extends to a local section of the annihilator using a local frame, so simultaneous vanishing of these evaluations is equivalent to \([X,Y]\in D\). Extend a local frame of \(D\) to one of \(TM\). In its dual coframe a \(j\)-form restricts to zero on \(D\) exactly when its expansion has at least one annihilator covector in every nonzero term. Thus the local ideal is generated by the annihilator one-forms. Involutivity puts the derivative of each generator in the ideal. The Leibniz rule then proves preservation of the ideal. Conversely, preservation of the global ideal gives the local test by multiplying a local annihilator section by a bump equal to one near the test point and extending it by zero. Its derivative at the test point equals that of the original local section.
+
+Take a chart centered at \(p\) and linearly change its coordinates so the projection \(\pi\) to the first \(k\) coordinates has differential an isomorphism from \(D_p\) to \(\R^k\). This remains true on a smaller chart because the determinant of the projected local frame is nonzero at \(p\). There are unique smooth sections \(Y_i\) of \(D\) whose projected vectors are the constant coordinate vectors of \(\R^k\). The \(Y_i\) are \(\pi\)-related to commuting vector fields. Thus \([Y_i,Y_j]\) lies in \(\ker\dd\pi\). It also belongs to \(D\) by involutivity. Injectivity of \(\dd\pi\) on \(D\) forces all these brackets to vanish.
+
+Let \(S\) be the coordinate slice on which the first \(k\) coordinates vanish. On a small product neighborhood of \((0,p)\) in \(\R^k\times S\), define \(\Psi(u,q)\) by flowing from \(q\) for time \(u^i\) in \(Y_i\), in succession. A common neighborhood for this finite composition exists by openness of the local flow domains. After shrinking it, the commutation of the local flows from \cref{geo:C03.05} allows any one flow to be placed last. Consequently \(\partial\Psi/\partial u^i=Y_i\circ\Psi\). At \((0,p)\), the \(u\)-derivatives are a basis of \(D_p\) and the derivatives in \(q\) are the complementary vectors in \(T_pS\). The inverse function theorem gives the desired chart. The converse follows either from the frame test or from the slices themselves. For \(k=0\) the coordinates have only transverse variables and the slices are points. For \(k=n\) the transverse factor is a point and the whole chart is integral.
+
+Choose a countable cover by adapted charts whose images are products of open balls. Within one chart call each slice with fixed transverse coordinate a plaque. Each plaque is an embedded connected integral patch. Declare two points equivalent when a finite chain of intersecting plaques joins them. A plaque that meets a second adapted chart locally has constant transverse coordinate in that chart, because the derivative of the second transverse coordinate vanishes on \(D\). In particular, around each intersection point two plaques through it agree locally as subsets of \(M\). To see both inclusions, apply this argument first to a small connected part of the first plaque lying in the second chart, then to a small connected part of the second lying in the first chart. Projection onto the appropriate longitudinal coordinates shows that the overlap is open in both plaques and that the restricted transition maps are smooth.
+
+Equip an equivalence class \(L\) with the topology whose basis consists of open subsets of its plaques. The overlap observation supplies the basis property and compatible smooth transitions. Ambient open sets restrict to open sets in \(L\), so the Hausdorff property follows from that of \(M\). Each plaque meets at most countably many plaques of the fixed cover. Indeed, its intersection with any one chart is open in the plaque and has at most countably many components, since components of a Euclidean open set are open and a countable basis detects them. Each component has constant transverse coordinate in the intersecting chart, so lies in just one of its plaques. The set of plaques reachable from a fixed plaque by chains of any prescribed finite length is therefore countable by induction. Taking the countable union over lengths shows that the leaf has a countable plaque cover, and the Euclidean bases on these plaques give second countability. This argument does not assume a leaf meets an entire chart in only one plaque.
+
+The inclusion \(L\to M\) is a smooth injective immersion by the plaque charts. The class \(L\) is connected because it is the union of connected plaque chains meeting a fixed plaque. If \(f:N\to M\) is an integral immersion with nonempty connected source, then in each adapted chart the transverse coordinate of \(f\) is locally constant on its inverse image, since its differential is zero. Thus the image near any point of \(N\) lies in one plaque. The inverse images of different classes are disjoint open sets and \(N\) is connected, so the image lies in a single \(L\). In plaque coordinates the local factorization is the longitudinal component of \(f\), so it is \(C^r\) whenever \(f\) is \(C^r\), including the smooth case. Its full differential is invertible everywhere by the tangent image condition and equality of dimensions. At intrinsic interior points of the source the inverse function theorem gives a local \(C^r\) diffeomorphism onto an open neighborhood in the leaf. An empty source has the unique empty factor into any specified leaf. This proves that the leaves are the maximal point sets among images of nonempty connected integral immersions. For another connected boundaryless smooth structure on the point set \(L\) whose inclusion is smooth and integral, the factorization of that inclusion through the plaque leaf is the identity on \(L\). It is a bijective local smooth diffeomorphism at every point, and the local inverses make its inverse smooth. Hence the topology and maximal smooth atlas on \(L\) are unique in this category.
+\end{proof}

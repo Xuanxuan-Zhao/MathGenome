@@ -233,3 +233,20 @@ The later source is from [Mathlib PR #43046](https://github.com/leanprover-commu
 [CategoryTheory/Triangulated/Functor.lean](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Functor.lean#L39-L53) · Joël Riou. Copyright (c) 2023 Joël Riou. All rights reserved. [Apache-2.0](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/LICENSE).
 
 - [`CotangentTransitivity.lean`](MathGenome/Internal/HomologicalAlgebraDeepening/Specs/DerivedFormalization/Affine/CotangentTransitivity.lean#L492-L510) adapts `mapTriangle` to take an explicit shift-by-one isomorphism and retains the componentwise action and commutativity proofs.
+
+## Finite-regularity Sard estimates
+
+[FiniteRegularitySard.lean](MathGenome/Internal/SmoothManifoldCalculus/Geo06/FiniteRegularitySard.lean)
+contains adapted Lean code from [SardMoreira at commit 14bc8a1](https://github.com/urkud/SardMoreira/tree/14bc8a1eeaedb14f9ae95e125c95a5eb4f47f8c5/SardMoreira),
+by Yury G. Kudryashov. Copyright (c) 2025 Yury G. Kudryashov.
+The compatibility port used is [Project-Navi/takens-formalization at commit d05c1c0](https://github.com/Project-Navi/takens-formalization/tree/d05c1c0b20d916385059c8fbb9fd643bbaff0abf/TakensFormal/ForMathlib/SardMoreira).
+The source retains the upstream copyright and per-section source paths.
+MathGenome consolidated the imported sections and applies the estimates to its
+real coordinate models. The adapted portions are distributed under the
+[Apache License 2.0](LICENSES/Apache-2.0.txt).
+
+The closed-ball covering interface in the same file uses the statement and
+calls the implementation of
+[Mathlib's Besicovitch covering theorem at the pinned commit](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/MeasureTheory/Covering/Besicovitch.lean#L854-L861),
+by Sébastien Gouëzel. Copyright (c) 2021 Sébastien Gouëzel.
+The Mathlib file is distributed under the Apache License 2.0.

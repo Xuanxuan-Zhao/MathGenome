@@ -1,3 +1,8 @@
+# 0.39.0 — Smooth Manifolds and Manifold Calculus
+
+- Add GEO-06 with 200 accepted goals and 67 numbered results on smooth manifolds, tangent and normal bundles, flows and Frobenius, Stokes and corners, tubular neighborhoods, fiber integration, and degree.
+- Add `MathGenome.SmoothManifoldCalculus`, the 71-page combined lecture, and reviewed source links.
+
 # 0.38.0 — Algebraic Topology: Products, Local Systems, and Compact Supports
 
 - Add TOP-03 with 48 accepted goals and 28 numbered results on relative products and Künneth comparisons, local systems and duality, and compactly supported de Rham cohomology.

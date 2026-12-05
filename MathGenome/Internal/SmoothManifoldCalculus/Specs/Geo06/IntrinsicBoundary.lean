@@ -1,0 +1,133 @@
+import MathGenome.Internal.SmoothManifoldCalculus.Specs.Geo06.ManifoldMaps
+import MathGenome.Internal.SmoothManifolds.Specs.SmoothManifolds.Foundations.Boundary
+
+/-! GEO-06 C01.03. The intrinsic boundary and its induced smooth structure. -/
+
+namespace Specs.Geo06.IntrinsicBoundary
+
+open Set
+open _root_.SmoothManifolds _root_.SmoothManifolds.ModelData
+  _root_.SmoothManifolds.AtlasData _root_.SmoothManifolds.BoundaryData
+  _root_.SmoothManifolds.MapData
+open Specs.Geo06.ManifoldModels (MixedModelChartValue)
+open Specs.Geo06.SmoothAtlases (IsMixedContDiffAtlas)
+open Specs.Geo06.ManifoldMaps (mixedManifoldContDiffAtValue)
+
+universe u
+
+abbrev modelFaceType := Specs.SmoothManifolds.Foundations.Boundary.modelFaceType
+abbrev modelFaceValue : modelFaceType := BoundaryData.modelFace
+abbrev intrinsicBoundaryType := Specs.SmoothManifolds.Foundations.Boundary.intrinsicBoundaryType.{u}
+abbrev intrinsicBoundaryValue : intrinsicBoundaryType.{u} := @BoundaryData.intrinsicBoundary
+abbrev manifoldInteriorType := Specs.SmoothManifolds.Foundations.Boundary.manifoldInteriorType.{u}
+abbrev manifoldInteriorValue : manifoldInteriorType.{u} := @BoundaryData.manifoldInterior
+abbrev faceEmbeddingType := Specs.SmoothManifolds.Foundations.Boundary.faceEmbeddingType
+abbrev faceEmbeddingValue : faceEmbeddingType := @BoundaryData.faceEmbedding
+abbrev IsFaceRestrictionType := Specs.SmoothManifolds.Foundations.Boundary.IsFaceRestrictionType.{u}
+abbrev IsFaceRestrictionValue : IsFaceRestrictionType.{u} := @BoundaryData.IsFaceRestriction
+
+/-- The face-point predicate is defined on a bare atlas, also at finite regularity. -/
+def mixedIntrinsicBoundaryValue {n : ℕ} {M : Type u} [TopologicalSpace M]
+    (A : Set (MixedModelChartValue n M)) : Set M :=
+  {p | ∃ c ∈ A, p ∈ c.2.source ∧ (c.2 p).val ∈ modelFace n c.1}
+
+def mixedIntrinsicBoundaryType := type_of% @mixedIntrinsicBoundaryValue
+
+def mixedManifoldInteriorValue {n : ℕ} {M : Type u} [TopologicalSpace M]
+    (A : Set (MixedModelChartValue n M)) : Set M :=
+  {p | ∃ c ∈ A, p ∈ c.2.source ∧ (c.2 p).val ∈ interior (modelSet n c.1)}
+
+def mixedManifoldInteriorType := type_of% @mixedManifoldInteriorValue
+
+def modelFace_chart_independentType : Prop :=
+  ∀ {n : ℕ} {a b : ModelKind} {M : Type u} [TopologicalSpace M] {r : ℕ∞},
+    1 ≤ r → ∀ (c : ModelChart n a M) (d : ModelChart n b M) (p : M),
+    p ∈ c.source → p ∈ d.source →
+    ChartContDiffAt r c d id p → ChartContDiffAt r d c id p →
+    ((c p).val ∈ modelFace n a ↔ (d p).val ∈ modelFace n b)
+
+def mixedIntrinsicBoundary_iff_chartType : Prop :=
+  ∀ {n : ℕ} {M : Type u} [TopologicalSpace M] {r : ℕ∞},
+    1 ≤ r → ∀ {A : Set (MixedModelChartValue n M)}, IsMixedContDiffAtlas r A →
+    ∀ c ∈ A, ∀ p ∈ c.2.source,
+      p ∈ mixedIntrinsicBoundaryValue A ↔ (c.2 p).val ∈ modelFace n c.1
+
+def mixedIntrinsicBoundary_zeroType : Prop :=
+  ∀ {M : Type u} [TopologicalSpace M] (A : Set (MixedModelChartValue 0 M)),
+    mixedIntrinsicBoundaryValue A = ∅
+
+def isOpen_mixedManifoldInteriorType : Prop :=
+  ∀ {n : ℕ} {M : Type u} [TopologicalSpace M] (A : Set (MixedModelChartValue n M)),
+    IsOpen (mixedManifoldInteriorValue A)
+
+def compl_mixedIntrinsicBoundaryType : Prop :=
+  ∀ {n : ℕ} {M : Type u} [TopologicalSpace M] {r : ℕ∞},
+    1 ≤ r → ∀ {A : Set (MixedModelChartValue n M)}, IsMixedContDiffAtlas r A →
+    (mixedIntrinsicBoundaryValue A)ᶜ = mixedManifoldInteriorValue A
+
+def isClosed_mixedIntrinsicBoundaryType : Prop :=
+  ∀ {n : ℕ} {M : Type u} [TopologicalSpace M] {r : ℕ∞},
+    1 ≤ r → ∀ {A : Set (MixedModelChartValue n M)}, IsMixedContDiffAtlas r A →
+    IsClosed (mixedIntrinsicBoundaryValue A)
+
+abbrev intrinsicBoundary_iff_chartType :=
+  Specs.SmoothManifolds.Foundations.Boundary.intrinsicBoundary_iff_chartType.{u}
+abbrev intrinsicBoundary_zeroType :=
+  Specs.SmoothManifolds.Foundations.Boundary.intrinsicBoundary_zeroType.{u}
+abbrev intrinsicBoundary_euclideanType :=
+  Specs.SmoothManifolds.Foundations.Boundary.intrinsicBoundary_euclideanType.{u}
+abbrev isOpen_manifoldInteriorType :=
+  Specs.SmoothManifolds.Foundations.Boundary.isOpen_manifoldInteriorType.{u}
+abbrev compl_intrinsicBoundaryType :=
+  Specs.SmoothManifolds.Foundations.Boundary.compl_intrinsicBoundaryType.{u}
+abbrev isClosed_intrinsicBoundaryType :=
+  Specs.SmoothManifolds.Foundations.Boundary.isClosed_intrinsicBoundaryType.{u}
+
+/-- All the nonempty face restrictions, as charts in the subspace topology. -/
+def faceRestrictionAtlasValue {n : ℕ} {kind : ModelKind} {M : Type u} [TopologicalSpace M]
+    (P : Set M) (A : Set (ModelChart (n + 1) kind M)) :
+    Set (ModelChart n .euclidean P) :=
+  {b | b.source.Nonempty ∧ ∃ c ∈ A,
+    b.source = Subtype.val ⁻¹' c.source ∧
+    b.target = faceEmbedding kind ⁻¹' c.target ∧
+    ∀ p ∈ b.source, ∀ i : Fin n, (b p).val i = (c p.val).val i.castSucc}
+
+def faceRestrictionAtlasType := type_of% @faceRestrictionAtlasValue
+
+/-- The boundary structure is generated by the face charts. A chart whose
+face is empty contributes no domain, and the construction permits an empty boundary. -/
+def exists_boundary_smoothManifoldType : Prop :=
+  ∀ {n : ℕ} {kind : ModelKind} {M : Type u} [TopologicalSpace M]
+    (S : SmoothManifold (n + 1) kind M),
+    let A := faceRestrictionAtlasValue (intrinsicBoundary S) S.smoothStructure.val
+    ∃ B : SmoothManifold n .euclidean (intrinsicBoundary S),
+      B.topologicalManifold.atlas = A ∧
+      B.smoothStructure.val = maximalExtension (⊤ : ℕ∞) A ∧
+      intrinsicBoundary B = ∅ ∧ IsSmoothMap B S Subtype.val ∧
+      ∀ c ∈ S.smoothStructure.val,
+        Nonempty {p : intrinsicBoundary S // p.val ∈ c.source} →
+        ∃ b ∈ A, IsFaceRestriction S c b
+
+/-- With mixed ordinary charts, exactly the half-space charts meeting the
+boundary contribute face charts. The inclusion uses the original mixed atlas. -/
+def exists_mixedBoundary_smoothManifoldType : Prop :=
+  ∀ {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
+    (A : Set (MixedModelChartValue (n + 1) M)),
+    IsMixedContDiffAtlas (⊤ : ℕ∞) A →
+    let P := mixedIntrinsicBoundaryValue A
+    let F := faceRestrictionAtlasValue P {c | (⟨.halfSpace, c⟩ : MixedModelChartValue (n + 1) M) ∈ A}
+    ∃ B : SmoothManifold n .euclidean P,
+      B.topologicalManifold.atlas = F ∧
+      B.smoothStructure.val = maximalExtension (⊤ : ℕ∞) F ∧
+      intrinsicBoundary B = ∅ ∧
+      (∀ p : P, mixedManifoldContDiffAtValue (⊤ : ℕ∞)
+        ((fun c => (⟨.euclidean, c⟩ : MixedModelChartValue n P)) '' B.smoothStructure.val)
+        A Subtype.val p) ∧
+      ∀ c : ModelChart (n + 1) .halfSpace M,
+        (⟨.halfSpace, c⟩ : MixedModelChartValue (n + 1) M) ∈ A →
+        (Subtype.val ⁻¹' c.source : Set P).Nonempty →
+        ∃ b ∈ F, b.source = Subtype.val ⁻¹' c.source ∧
+          b.target = faceEmbedding .halfSpace ⁻¹' c.target ∧
+          ∀ p ∈ b.source, ∀ i : Fin n, (b p).val i = (c p.val).val i.castSucc
+
+end Specs.Geo06.IntrinsicBoundary

@@ -42,4 +42,5 @@ import MathGenome.AlgebraicKTheory01
 import MathGenome.HarmonicAnalysis01
 import MathGenome.HarmonicAnalysis02
 import MathGenome.AlgebraicTopologyDeepening
+import MathGenome.SmoothManifoldCalculus
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/
