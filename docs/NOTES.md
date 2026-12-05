@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.35.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.36.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -42,6 +42,7 @@ The table lists the lecture notes accompanying MathGenome v0.35.0. The PDF and L
 | ALG-06 | [Universal Algebra (Core)](notes/UniversalAlgebra/universal-algebra.pdf) | 43 | [`paper.tex`](sources/UniversalAlgebra/paper.tex) |
 | ALG-06-D | [Topics in Universal Algebra](notes/UniversalAlgebraDeepening/topics-in-universal-algebra.pdf) | 92 | [`paper.tex`](sources/UniversalAlgebraDeepening/paper.tex) |
 | ALG-11-01 | [Algebraic K-Theory](notes/AlgebraicKTheory01/ALG-11-01.pdf) | 62 | [`paper.tex`](sources/AlgebraicKTheory01/paper.tex) |
+| AN-06-01 | [Classical Fourier Methods and Core Estimates](notes/HarmonicAnalysis01/AN-06-01.pdf) | 50 | [`paper.tex`](sources/HarmonicAnalysis01/paper.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -92,6 +93,8 @@ The [ALG-06 source map](notes/UniversalAlgebra/reviewed-source-map.json) links a
 The [ALG-06 deepening source map](notes/UniversalAlgebraDeepening/reviewed-source-map.json) links all 109 numbered results to their PDF destinations, LaTeX sources, and Lean declarations. The [split LaTeX edition](notes/UniversalAlgebraDeepening/topics-in-universal-algebra.tex) and [source ZIP](notes/UniversalAlgebraDeepening/topics-in-universal-algebra-latex.zip) reproduce the same lecture. MathGenome authored the notes. The bibliography identifies external books and papers used as references.
 
 The [ALG-11-01 source map](notes/AlgebraicKTheory01/reviewed-source-map.json) links all 62 numbered results to their PDF destinations, LaTeX sources, and Lean declarations. The [split LaTeX edition](notes/AlgebraicKTheory01/ALG-11-01.tex) and [source ZIP](notes/AlgebraicKTheory01/ALG-11-01-latex.zip) reproduce the same lecture. MathGenome authored the notes. The bibliography identifies external books and papers used as references.
+
+The [AN-06-01 source map](notes/HarmonicAnalysis01/reviewed-source-map.json) links all 60 numbered results to their PDF destinations, LaTeX sources, and Lean declarations. The [split LaTeX edition](notes/HarmonicAnalysis01/AN-06-01.tex) and [source ZIP](notes/HarmonicAnalysis01/AN-06-01-latex.zip) reproduce the same lecture. MathGenome authored the notes. The bibliography identifies external books and papers used as references.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).

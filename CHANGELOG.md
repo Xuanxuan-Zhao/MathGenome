@@ -1,3 +1,9 @@
+# 0.36.0 — Classical Fourier Methods and Core Estimates
+
+- Add AN-06-01 with 188 verified Lean goals and 60 numbered lecture results.
+- Cover Fourier analysis on the circle, Euclidean space and compact groups, together with convolution, interpolation, maximal estimates, singular integrals, Littlewood–Paley theory, restriction, and weighted estimates.
+- Add `MathGenome.HarmonicAnalysis01`, the 50-page PDF, LaTeX, and reviewed source links.
+
 # 0.35.0 — Algebraic K-Theory
 
 - Add ALG-11-01 with 250 verified Lean goals and 62 numbered lecture results.

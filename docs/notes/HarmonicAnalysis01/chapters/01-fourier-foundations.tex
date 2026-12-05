@@ -1,0 +1,392 @@
+\chapter{Fourier transforms, kernels, and interpolation}
+\label{chap:fourier-foundations}
+
+We use \(d\)-dimensional Lebesgue measure \(dx\) on \(\mathbb R^d\),
+\(d\ge1\), and Haar probability measure on the period-one torus
+\(\mathbb T^d=(\mathbb R/\mathbb Z)^d\).
+For functions on \(\mathbb R^d\) the Fourier convention is
+\[
+ \widehat f(\xi)=\int_{\mathbb R^d}f(x)e^{-2\pi i x\cdot\xi}\,dx,
+ \qquad
+ \check g(x)=\int_{\mathbb R^d}g(\xi)e^{2\pi i x\cdot\xi}\,d\xi .
+\]
+A multi-index \(\alpha\) specifies a coordinate derivative
+\(\partial^\alpha\). The Schwartz space \(\mathcal S\) consists
+of the smooth functions for which all \(x^\alpha\partial^\beta f\)
+are bounded, with these supremum seminorms.
+
+\section{Fourier series and the Euclidean transform}
+
+\begin{theorem}[Fourier series, Parseval, and Fej\'er recovery]
+\label{res:an06-c01-01}
+The functions \(e_k(t)=e^{2\pi i k\cdot t}\), \(k\in\mathbb Z^d\),
+form an orthonormal Hilbert basis of \(L^2(\mathbb T^d)\).
+With \(\widehat f(k)=\int_{\mathbb T^d}f(t)e_{-k}(t)\,dt\),
+\[
+ f=\sum_{k\in\mathbb Z^d}\widehat f(k)e_k\quad\hbox{in }L^2,
+ \qquad \|f\|_2^2=\sum_{k\in\mathbb Z^d}|\widehat f(k)|^2 .
+\]
+The one-dimensional Fej\'er kernels
+\[
+ F_N(t)=\frac{1}{N+1}\left|\sum_{k=0}^Ne^{2\pi ikt}\right|^2
+\]
+have mass one. Convolution with their \(d\)-fold products gives
+trigonometric polynomials and converges uniformly to every
+continuous torus function, and in \(L^p\) for every
+\(f\in L^p(\mathbb T^d)\), \(1\le p<\infty\).
+\end{theorem}
+\begin{proof}
+The one-dimensional results are the Fej\'er and Fourier basis theorems
+of \cite[Unit 1]{mg-p102}; D16 also implements the positive-period circle
+basis and normalization. Here is the extension to the product torus.
+Orthogonality follows by integration in each coordinate. Expanding the
+square in \(F_N\), its constant coefficient is \(1\) and all other
+modes integrate to zero, giving its mass. The geometric-series
+formula bounds \(F_N\) by \(O_\delta((N+1)^{-1})\)
+off the \(\delta\)-neighborhood of the zero class. Since \(F_N\ge0\)
+and has mass one, the product kernel has mass tending to zero
+off any fixed product neighborhood, by summing the tail estimates
+of the individual coordinates. For continuous \(f\), split the
+convolution error into small translations (uniform continuity)
+and its remaining bounded error. For finite \(p\), translations
+are norm continuous: this follows first for continuous functions,
+then by density and translation invariance of the norm.
+The same split and Minkowski's integral inequality give \(L^p\)
+convergence. Thus the trigonometric span is dense in \(L^2\),
+which yields the Hilbert-basis assertions. In particular
+two continuous torus functions with the same coefficients agree.
+For the torus of period \(T\) in each coordinate, replace \(t\)
+by \(t/T\) and use density \(T^{-d}\) on its fundamental cube.
+\end{proof}
+
+\begin{theorem}[Fourier inversion and Plancherel on Euclidean space]
+\label{res:an06-c01-02}
+The Fourier and inverse transforms are continuous inverse maps on
+\(\mathcal S\), and \(\widehat{\widehat f}(x)=f(-x)\).
+For every \(f\in L^1(\mathbb R^d)\), its Fourier transform is continuous,
+bounded by \(\|f\|_1\), and tends to zero at infinity.
+If \(f,\widehat f\in L^1(\mathbb R^d)\), then
+\(f=\check{\widehat f}\) almost everywhere, and equality holds at
+every continuity point of the chosen \(f\).
+The Fourier transform extends uniquely from \(\mathcal S\) to a
+unitary map of \(L^2\), compatible on \(L^1\cap L^2\) with the
+integral definition. In the Schwartz normalization,
+\[
+ \widehat{\partial_j f}=2\pi i\xi_j\widehat f,\qquad
+ \widehat{x_j f}=-(2\pi i)^{-1}\partial_{\xi_j}\widehat f,\qquad
+ \widehat{f*g}=\widehat f\,\widehat g.
+\]
+\end{theorem}
+\begin{proof}
+Use \cite[Unit 3, Riemann--Lebesgue, inversion, and Plancherel]{mg-p102}
+and \cite[Part IV, Fourier inversion and Plancherel]{mg-d16}.
+Integration by parts and differentiation under the integral give
+the Schwartz estimates and the displayed rules. For \(L^1\) inputs,
+dominated convergence proves continuity and the integral gives the
+uniform bound. Approximation in \(L^1\) by Schwartz functions therefore
+gives decay at infinity. The Fourier transform of \(e^{-\pi x^2}\)
+in one variable is itself: integration by parts gives the differential
+equation \(g'(\xi)=-2\pi\xi g(\xi)\), and \(g(0)=1\) follows by
+squaring the Gaussian integral and integrating in polar coordinates.
+Scale and multiply in the coordinates to obtain
+\(\widehat{G_t}(\xi)=e^{-\pi t|\xi|^2}\), where
+\(G_t(x)=t^{-d/2}e^{-\pi|x|^2/t}\).
+Fubini, with \(\int |f|\int e^{-\pi t|\xi|^2}<\infty\), identifies
+the inverse regularized integral with \(G_t*f\).
+These kernels have mass one and their mass outside any fixed ball
+tends to zero. Translation continuity in \(L^1\) follows from
+density of continuous compactly supported functions. Integrating
+the translation error against \(G_t\), with small translations
+controlled by continuity and the remaining error by \(2\|f\|_1\),
+gives \(G_t*f\to f\) in \(L^1\). If \(\widehat f\)
+is integrable, dominated convergence gives the inverse integral
+uniformly as \(t\downarrow0\), identifying it almost everywhere.
+At a continuity point \(x\) use small oscillation for \(|y|<\delta\),
+and bound the remaining error by
+\(\|f\|_1\sup_{|y|\ge\delta}G_t(y)
+ +|f(x)|\int_{|y|\ge\delta}G_t(y)\), which tends to zero.
+On \(\mathcal S\), insert the inverse
+integral of one member into the scalar product and use Fubini
+for the isometry. Density and the inverse transform give
+surjectivity on \(L^2\). For compatibility on \(L^1\cap L^2\),
+truncate both support and size, then approximate by compactly
+supported smooth functions in both norms by mollification. The
+integral transforms converge uniformly and the \(L^2\) transforms
+converge in \(L^2\), so their limits agree almost everywhere.
+\end{proof}
+
+\begin{theorem}[Poisson summation on a cubical lattice]
+\label{res:an06-c01-03}
+For \(T>0\) and \(f\in\mathcal S(\mathbb R^d)\),
+\[
+ \sum_{k\in\mathbb Z^d} f(x+Tk)
+ =T^{-d}\sum_{m\in\mathbb Z^d}
+           \widehat f(m/T)e^{2\pi i m\cdot x/T}.
+\]
+The series converge absolutely and locally uniformly in \(x\);
+the Fourier series on the right converges uniformly on all of
+\(\mathbb R^d\).
+\end{theorem}
+\begin{proof}
+This is \cite[Unit 3, Poisson summation on a cubical lattice]{mg-p102}.
+On a bounded set in \(x\), the Schwartz decay bounds the tails of
+the left side uniformly, also after differentiation. Periodization
+and integration on a fundamental cube give coefficient
+\(T^{-d}\widehat f(m/T)\): after a tile translation the character
+is unchanged, and the tiles partition the space up to their
+boundaries. The coefficients decay rapidly by
+Theorem~\ref{res:an06-c01-02}. The right-hand sum is therefore
+continuous, and uniqueness of coefficients
+(Theorem~\ref{res:an06-c01-01}) gives equality.
+\end{proof}
+
+\section{Convolution and concentration of kernels}
+
+Write \(\tau_yf(x)=f(x-y)\) and
+\((k*f)(x)=\int k(y)f(x-y)\,dy\) when that integral is defined.
+
+\begin{theorem}[Young's convolution inequality]
+\label{res:an06-c02-01}
+For \(1\le p,q,r\le\infty\) with \(1+1/r=1/p+1/q\),
+the convolution of \(f\in L^p\) and \(g\in L^q\) exists
+absolutely almost everywhere, and
+\[
+                       \|f*g\|_r\le\|f\|_p\|g\|_q .
+\]
+For \(r=\infty\) the Hölder bound applies at every \(x\)
+where the translated representatives are used.
+\end{theorem}
+\begin{proof}
+Use \cite[Part IV, Young inequalities and approximate identities]{mg-d16}.
+For fixed \(g\in L^q\), Minkowski gives the \(L^1\to L^q\)
+bound and Hölder the \(L^{q'}\to L^\infty\) bound, with the
+same constant \(\|g\|_q\). These linear actions agree on the
+intersection by the same integral and thus define one action
+on the sum of the endpoint domains. Theorem~\ref{res:an06-c04-01}
+gives the
+remaining indices. The endpoint \(q=1\) is Minkowski directly
+for all \(p\), and \(q=\infty\) forces \(p=1, r=\infty\).
+Applying the bound to bounded compactly supported nonnegative
+truncations of \(|f|,|g|\) and then using monotone convergence
+justifies absolute existence for arbitrary representatives,
+since the integral of the absolute product is controlled in \(L^r\).
+\end{proof}
+
+\begin{proposition}[Translation continuity and approximate identities]
+\label{res:an06-c02-02}
+For \(1\le p<\infty\), \(\|\tau_yf-f\|_p\to0\) as \(y\to0\)
+for each \(f\in L^p\). Suppose \(k_\varepsilon\in L^1\) has
+integral one, \(\sup_\varepsilon\|k_\varepsilon\|_1<\infty\),
+and \(\int_{|y|>\delta}|k_\varepsilon(y)|\,dy\to0\) for
+every \(\delta>0\) as \(\varepsilon\downarrow0\).
+Then \(k_\varepsilon*f\to f\) in \(L^p\), \(1\le p<\infty\).
+The convergence is uniform for bounded uniformly continuous \(f\).
+If \(k_\varepsilon=\varepsilon^{-d}k(\,\cdot\,/\varepsilon)\)
+with \(k\) bounded, compactly supported, and of mass one, then
+\(k_\varepsilon*f(x)\to f(x)\) at each Lebesgue point of any
+locally integrable \(f\).
+\end{proposition}
+\begin{proof}
+Translation continuity follows on compactly supported continuous
+functions by uniform continuity and a common compact support for
+small \(y\). Approximation by such functions in \(L^p\) and the
+isometry of translation give it for general \(f\); this is also
+the \(L^p\) translation theorem in \cite[Part IV]{mg-d16}.
+By the mass condition and Minkowski the \(L^p\)-norm error is
+bounded by
+\[
+        \int |k_\varepsilon(y)|\|\tau_yf-f\|_p\,dy .
+\]
+On a small ball the translation norm is uniformly small, and
+outside it the norm is at most \(2\|f\|_p\).
+The hypotheses control the two integrals. Apply the same
+split in the supremum norm for a bounded uniformly continuous
+function. For the last claim choose \(R>0\) with
+\(\operatorname{supp}k\subset\overline B(0,R)\).
+The pointwise error is at most
+\[
+ \|k\|_\infty\varepsilon^{-d}\!
+ \int_{B(0,R\varepsilon)}|f(x-y)-f(x)|\,dy,
+\]
+which tends to zero by the defining average at a Lebesgue point.
+\end{proof}
+For a continuous \(f\) and a fixed compactly supported scaled
+kernel the small-translation argument is locally uniform,
+by uniform continuity on a compact neighborhood of the compact
+on which the error is measured. Approximation in \(L^\infty\)
+of arbitrary bounded measurable functions is not needed here.
+
+\section{The Hardy--Littlewood maximal operator}
+
+\begin{theorem}[Weak and strong maximal estimates]
+\label{res:an06-c03-01}
+For locally integrable \(f\) set
+\[
+ Mf(x)=\sup_{r>0}\frac{1}{|B(x,r)|}\int_{B(x,r)}|f(y)|\,dy .
+\]
+This is measurable. If \(f\in L^1\) and \(\lambda>0\), then
+\[
+           |\{Mf>\lambda\}|\le C_d\lambda^{-1}\|f\|_1 .
+\]
+For \(1<p\le\infty\) there is \(C_{d,p}\) with
+\(\|Mf\|_p\le C_{d,p}\|f\|_p\), with constant \(1\) for \(p=\infty\).
+There is no strong \(L^1\) estimate.
+\end{theorem}
+\begin{proof}
+Use \cite[Part IV, Hardy--Littlewood maximal bounds]{mg-d16}
+and \cite[Ch.~13, The centered maximal estimate]{mg-d11}.
+At each positive fixed radius the average is continuous in the
+center by integration over symmetric differences in compact
+neighborhoods, and hence the strict superlevel set of \(M\) is open.
+Cover any compact part of it by finitely many balls whose averages
+are too large. Select disjoint balls greedily by largest radius;
+the discarded balls are covered by triple dilates of the selected
+ones. Volume scaling and pairwise disjointness give the bound,
+then inner regularity extends it to the full level set.
+The \(L^\infty\) bound is immediate. Combining these endpoints by
+Theorem~\ref{res:an06-c04-02} gives the strong interior estimates.
+For \(f=1_{B(0,1)}\), a ball centered at a distant \(x\) and of
+radius \(|x|+2\) contains \(B(0,1)\), giving a lower bound
+\(c|x|^{-d}\), whose radial integral diverges at infinity.
+The uncentered maximal operator, with balls containing \(x\),
+is between \(M\) and \(2^d M\), since any such ball is contained
+in its radius-doubled ball centered at \(x\).
+\end{proof}
+
+\begin{theorem}[Differentiation by balls]
+\label{res:an06-c03-02}
+If \(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\), almost every \(x\)
+is a Lebesgue point:
+\[
+ \lim_{r\downarrow0}
+ \frac{1}{|B(x,r)|}\int_{B(x,r)}|f(y)-f(x)|\,dy=0 .
+\]
+The same holds along balls containing \(x\) with radius tending
+to zero. In particular measurable sets have density one almost
+everywhere on the set and density zero almost everywhere off it.
+\end{theorem}
+\begin{proof}
+Use \cite[Ch.~13, Lebesgue differentiation and density points]{mg-d11}.
+For \(f\in L^1\) and \(g\) continuous compactly supported, the
+limsup of the mean error is at most
+\(M(f-g)(x)+|f(x)-g(x)|\). The weak maximal estimate and the
+integrable approximation make its positive superlevel sets
+null as \(\|f-g\|_1\to0\). For local \(f\), apply this to the
+restriction to each of a countable succession of bounded
+balls, comparing only sufficiently small balls about interior
+points. The comparison with radius-doubled centered balls
+handles uncentered ones. Take \(f=1_A\) for the density result.
+\end{proof}
+
+\section{Two interpolation arguments}
+
+\begin{theorem}[Riesz--Thorin on a common domain]
+\label{res:an06-c04-01}
+On two sigma-finite measure spaces, suppose one complex-linear
+operator \(T\) on \(L^{p_0}+L^{p_1}\) is bounded
+\(L^{p_j}\to L^{q_j}\) with constants \(M_j\) for \(j=0,1\),
+where all endpoint exponents lie in \([1,\infty]\).
+For \(0<\theta<1\), set
+\[
+ p^{-1}=(1-\theta)p_0^{-1}+\theta p_1^{-1},
+ \qquad q^{-1}=(1-\theta)q_0^{-1}+\theta q_1^{-1}.
+\]
+Then \(T:L^p\to L^q\) has norm at most
+\(M_0^{1-\theta}M_1^\theta\).
+In particular, on \(\mathbb R^d\) the Fourier transform is
+bounded \(L^p\to L^{p'}\) with constant one for \(1\le p\le2\).
+\end{theorem}
+\begin{proof}
+Use \cite[Part IV, Riesz--Thorin, with common-domain compatibility]{mg-d16}.
+The proof applies the three-lines lemma to the integral pairing of
+\(T\) on complex powers of simple inputs and dual tests, with
+reciprocal exponents affine in the strip coordinate. Endpoint
+Hölder bounds hold for the same analytic pairing because the two
+endpoint actions agree on the common inputs. Continuation by
+density handles finite intermediate exponents; the same source
+treats an exponent that remains infinity by unchanged bounded
+tests or dual pairing with \(L^1\) as appropriate.
+For the Fourier application, the integral definition gives the
+\(L^1\to L^\infty\) bound, while Theorem~\ref{res:an06-c01-02}
+gives the \(L^2\)
+bound. They agree on \(L^1\cap L^2\), so define one action on
+the sum by linearity. The interpolation exponent in the range
+is the conjugate of the domain exponent.
+\end{proof}
+
+\begin{theorem}[Marcinkiewicz and a strong interior bound]
+\label{res:an06-c04-02}
+Let \(T\) be a measurable-output sublinear operator on
+\(L^{p_0}+L^{p_1}\) with weak \((p_0,p_0)\) and weak
+\((p_1,p_1)\) bounds, where \(1\le p_0<p_1\le\infty\). The infinity endpoint means
+\(\|Tf\|_\infty\le C_1\|f\|_\infty\).
+For each \(p_0<p<p_1\), \(T\) is strongly \(L^p\) bounded.
+If \(T\) is linear on a common initial domain stable under
+the two size truncations used below and dense in \(L^p\), the
+estimate on that domain yields a bounded extension by completion.
+\end{theorem}
+\begin{proof}
+Use \cite[Part IV, Marcinkiewicz interpolation]{mg-d16}.
+Split \(f=f1_{\{|f|>c\lambda\}}+f1_{\{|f|\le c\lambda\}}\).
+Sublinearity and the two weak estimates bound the distribution
+of \(|Tf|\) by two integrals of \(|f|^{p_j}\) over the indicated
+sets, with powers \(\lambda^{-p_j}\).
+After integrating the distribution bound against
+\(p\lambda^{p-1}\,d\lambda\), Tonelli gives the inner integrals
+\(\int_0^{|f|/c}\lambda^{p-p_0-1}\,d\lambda\) and
+\(\int_{|f|/c}^{\infty}\lambda^{p-p_1-1}\,d\lambda\) on \(\{|f|>0\}\).
+Multiplication by \(|f|^{p_j}\) leaves a constant times
+\(|f|^p\), with respective denominators \(p-p_0\) and \(p_1-p\).
+At \(p_1=\infty\) take
+\(c\) small enough to make the low part bounded by \(\lambda/2\);
+only the first integral remains. The two strict inequalities
+on \(p\) are exactly the convergence conditions in this argument.
+For use of the split, the endpoint actions must come from a
+single sublinear operator on the sums (or on a common initial
+class stable under these truncations).
+\end{proof}
+
+\begin{proposition}[The real \(K\)-functional for \(L^1,L^\infty\)]
+\label{res:an06-c04-03}
+For \(f\in L^1+L^\infty\) and \(t>0\), put
+\[
+ K(t,f)=\inf_{f=g+h}\bigl(\|g\|_1+t\|h\|_\infty\bigr).
+\]
+Write \(f^*(s)=\inf\{\lambda\ge0:|\{|f|>\lambda\}|\le s\}\).
+Then \(K(t,f)=\int_0^t f^*(s)\,ds\).
+For \(0<\theta<1,\ p^{-1}=1-\theta,\ 1\le q\le\infty\),
+the real interpolation norm \(\|t^{-\theta}K(t,f)\|_{L^q(dt/t)}\)
+is equivalent to the Lorentz norm expression
+\(\|t^{1/p}f^*(t)\|_{L^q(dt/t)}\).
+\end{proposition}
+\begin{proof}
+Set \(D(\lambda)=|\{|f|>\lambda\}|\). Layer cake for the inverse
+distribution gives
+\(\int_0^t f^*(s)\,ds=\int_0^\infty\min\{t,D(\lambda)\}\,d\lambda\).
+Indeed for each \(\lambda\) the measure of
+\(\{0<s<t:f^*(s)>\lambda\}\) is \(\min(t,D(\lambda))\),
+using right continuity of the distribution function, up to
+endpoint values. If \(f=g+h\) and \(c=\|h\|_\infty\), then
+\((|f|-c)_+\le |g|\), so
+\[
+ \|g\|_1+tc\ \ge\ \int_c^\infty D(\lambda)\,d\lambda+tc\
+                    \ge\ \int_0^\infty\min\{t,D(\lambda)\}\,d\lambda .
+\]
+Conversely choose \(c=f^*(t)<\infty\). Clipping the magnitude of
+\(f\) at \(c\) gives \(h\) with \(\|h\|_\infty\le c\) and
+\(g\) with \(|g|=(|f|-c)_+\). Except for the threshold itself,
+\(D(\lambda)\ge t\) below \(c\) and \(D(\lambda)\le t\) above it.
+Thus this decomposition attains the lower bound.
+
+For the norms, decreasingness yields
+\(t^{1/p}f^*(t)\le t^{-\theta}K(t,f)\). For the reverse bound write
+\[
+ t^{-\theta}K(t,f)
+  =\int_0^1 u^{-1/p}\bigl[(tu)^{1/p}f^*(tu)\bigr]\,du .
+\]
+Minkowski for finite \(q\), or the supremum for \(q=\infty\),
+and invariance of \(dt/t\) under \(t\mapsto tu\) give the
+bound \((\int_0^1 u^{-1/p}\,du)\|t^{1/p}f^*(t)\|_q\).
+This factor is finite for \(p>1\).
+\end{proof}
+

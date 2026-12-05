@@ -15,7 +15,7 @@ MathGenome 是一座可查阅、可核验的数学知识库，收录用 Lean 形
 
 [Explore MathGenome](https://mathgenome.org).
 
-The current release, v0.35.0, adds Algebraic K-Theory (ALG-11-01).
+The current release, v0.36.0, adds Classical Fourier Methods and Core Estimates (AN-06-01).
 
 ## Library
 
@@ -59,6 +59,7 @@ The current release, v0.35.0, adds Algebraic K-Theory (ALG-11-01).
 | Universal Algebra (Core) | `MathGenome.UniversalAlgebra` |
 | Topics in Universal Algebra | `MathGenome.UniversalAlgebraDeepening` |
 | Algebraic K-Theory | `MathGenome.AlgebraicKTheory01` |
+| Classical Fourier Methods and Core Estimates | `MathGenome.HarmonicAnalysis01` |
 
 The [lecture notes index](docs/NOTES.md) links the PDF and LaTeX sources for each
 subject. The [revised notes edition registry](docs/notes-revisions/v0.13.0/index.json)
@@ -71,8 +72,8 @@ declaration from the repository root with Python 3:
 python tools/search.py Brouwer
 ```
 
-For full declaration search, download `mathgenome-v0.35.0-declarations.zip`
-from the [v0.35.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.35.0)
+For full declaration search, download `mathgenome-v0.36.0-declarations.zip`
+from the [v0.36.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.36.0)
 and save it in `catalog/`. The search tool reads the ZIP directly.
 
 ```sh
@@ -103,10 +104,10 @@ dependencies.
 ## Use in a Lean project
 
 Use the same Lean toolchain and pin MathGenome to a release tag in your
-`lakefile.lean`. For v0.35.0, add this dependency and run `lake update`.
+`lakefile.lean`. For v0.36.0, add this dependency and run `lake update`.
 
 ```lean
-require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.35.0"
+require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.36.0"
 ```
 
 Then import the subject you need.
