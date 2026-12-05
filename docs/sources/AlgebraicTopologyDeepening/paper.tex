@@ -1,0 +1,1683 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=28mm,includeheadfoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,xcolor,fancyhdr,etoolbox,needspace}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\ifdefined\pdftrailerid
+  \pdftrailerid{MathGenome TOP-03 Algebraic Topology Further Topics}
+\fi
+\definecolor{deepgreen}{HTML}{2B5242}
+\hypersetup{colorlinks=true,linkcolor=deepgreen,urlcolor=deepgreen,
+  citecolor=deepgreen,bookmarksnumbered=true,
+  pdftitle={Algebraic Topology: Products, Local Systems, and Compact Supports},
+  pdfauthor={MathGenome}}
+\setcounter{tocdepth}{1}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deepgreen}MathGenome}
+\fancyhead[R]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand*{\keeptheoremheading}[1]{\BeforeBeginEnvironment{#1}{\Needspace{4\baselineskip}}}
+\forcsvlist{\keeptheoremheading}{theorem,lemma,proposition,corollary,definition,example,remark}
+\BeforeBeginEnvironment{example}{\Needspace{12\baselineskip}}
+\pretocmd{\section}{\Needspace{12\baselineskip}}{}{}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\colim}{colim}
+\allowdisplaybreaks[1]
+\begin{document}
+\frontmatter
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.14\textheight}
+{\large\sffamily\bfseries\color{deepgreen}MathGenome \hfill TOP-03\par}
+\vspace{2em}
+{\color{deepgreen}\hrule height 0.75pt}
+\vspace{1.8em}
+{\Huge\bfseries Algebraic Topology\par}
+\vspace{1em}
+{\Large Products, Local Systems, and Compact Supports\par}
+\vfill
+{\sffamily Revised 1 December 2026\par}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents
+% SOURCE-BEGIN formalization-scope.tex
+\clearpage\thispagestyle{plain}
+\phantomsection\addcontentsline{toc}{chapter}{Formalization scope}
+\vspace*{16pt}\noindent{\huge\bfseries Formalization scope\par}\medskip
+\noindent This volume requires faithful formalization of \textbf{11 main results}
+and \textbf{17 independently numbered auxiliary results}. Every number below is
+required, including numbered definitions and examples. Preserve the stated
+hypotheses and conclusions. Complete equivalent proofs and verified reuse are permitted.
+Unnumbered steps belong to the proofs that use them. Background exposition and
+source comparisons add no independent requirements.
+Each listed number links to its statement.\par\medskip
+\begingroup\small
+\noindent\textbf{1. Relative products and K\"unneth formulas}\par
+\noindent\makebox[7em][l]{Main (4)}\hyperref[prod:excisive-relative-ez]{\mbox{\texttt{1.1}}}\enspace \hyperref[prod:relative-external]{\mbox{\texttt{1.2}}}\enspace \hyperref[prod:relative-kunneth-pid]{\mbox{\texttt{1.3}}}\enspace \hyperref[prod:cohom-kunneth-field]{\mbox{\texttt{1.6}}}\par
+\noindent\makebox[7em][l]{Auxiliary (3)}\hyperref[prod:field-evaluation]{\mbox{\texttt{1.4}}}\enspace \hyperref[prod:dual-tensor]{\mbox{\texttt{1.5}}}\enspace \hyperref[prod:infinite-rank]{\mbox{\texttt{1.7}}}\par
+\smallskip
+\noindent\textbf{2. Local coefficients and twisted duality}\par
+\noindent\makebox[7em][l]{Main (5)}\hyperref[loc:monodromy]{\mbox{\texttt{2.2}}}\enspace \hyperref[loc:cover-model]{\mbox{\texttt{2.5}}}\enspace \hyperref[loc:fundamental-class]{\mbox{\texttt{2.9}}}\enspace \hyperref[loc:twisted-poincare]{\mbox{\texttt{2.12}}}\enspace \hyperref[loc:rp2]{\mbox{\texttt{2.13}}}\par
+\noindent\makebox[7em][l]{Auxiliary (8)}\hyperref[loc:systems]{\mbox{\texttt{2.1}}}\enspace \hyperref[loc:singular-complex]{\mbox{\texttt{2.3}}}\enspace \hyperref[loc:cw-covering]{\mbox{\texttt{2.4}}}\enspace \hyperref[loc:orientation-cover]{\mbox{\texttt{2.6}}}\enspace \hyperref[loc:cover-exact]{\mbox{\texttt{2.7}}}\enspace \hyperref[loc:top-detection]{\mbox{\texttt{2.8}}}\enspace \hyperref[loc:cap-transfer]{\mbox{\texttt{2.10}}}\enspace \hyperref[loc:two-complex-descent]{\mbox{\texttt{2.11}}}\par
+\smallskip
+\noindent\textbf{3. Compactly supported de Rham comparison}\par
+\noindent\makebox[7em][l]{Main (2)}\hyperref[dr:compact-de-rham]{\mbox{\texttt{3.7}}}\enspace \hyperref[dr:proper-naturality]{\mbox{\texttt{3.8}}}\par
+\noindent\makebox[7em][l]{Auxiliary (6)}\hyperref[dr:cutoff]{\mbox{\texttt{3.1}}}\enspace \hyperref[dr:infinity-surjection]{\mbox{\texttt{3.2}}}\enspace \hyperref[dr:exact-comparison]{\mbox{\texttt{3.3}}}\enspace \hyperref[dr:cone-kernel]{\mbox{\texttt{3.4}}}\enspace \hyperref[dr:fixed-support]{\mbox{\texttt{3.5}}}\enspace \hyperref[dr:filtered-colimit]{\mbox{\texttt{3.6}}}\par
+\smallskip
+\endgroup
+% SOURCE-END formalization-scope.tex
+
+\chapter*{Scope and prerequisites}
+\addcontentsline{toc}{chapter}{Scope and prerequisites}
+Three constructions extend the ordinary singular theory in different
+directions. For products of pairs, subdivision connects the two pieces of
+the relative boundary to the actual union. For local coefficients, a
+simplex carries a value at a vertex and transports it along its edges.
+For compact supports, a class is compared with ordinary cohomology on
+the complement of a fixed compact set before the support is enlarged.
+
+The first chapter proves the relative product comparison, the
+homological Künneth sequence over a principal ideal domain, and the
+cohomological Künneth isomorphism over a field under a finite-type
+hypothesis. The second chapter constructs the local-coefficient models
+and proves the integral orientation-system dualities for closed
+manifolds. The last chapter proves compactly supported de Rham
+comparison on smooth manifolds without boundary.
+
+We use the ordinary definitions of singular homology and cohomology,
+chain homotopy, coverings, and smooth differential forms. All new
+results and the steps connecting them to earlier results are proved
+here. The precise prior results are collected in the reference section
+at the end. It states the used hypotheses and gives theorem locators in
+the archived P2-02 and P1-03 proofs. The accompanying dependency table
+identifies the proof locations and corresponding Lean declarations
+in MathGenome v0.33.0. Coefficients in singular chains have finite support in
+the simplex basis. Singular cochains are full module duals, even when
+that basis is infinite.
+
+\mainmatter
+% SOURCE-BEGIN chapters/01-products.tex
+\chapter{Relative products and Künneth formulas}
+
+Fix a commutative unital coefficient ring \(R\). Write \(C(X)\) for the
+ordinary singular chain complex \(C_*(X;R)\), in nonnegative degrees, with
+zero differential out of degree zero. For a subspace \(A\subseteq X\), the
+inclusion identifies \(C(A)\) with the subcomplex spanned by singular
+simplices whose images lie in \(A\). Write \(C(X,A)=C(X)/C(A)\). In each
+degree the latter is free on the complementary subset of the simplex
+basis. For any chain complex \(C\) in this chapter its dual cochain complex
+has term \(\operatorname{Hom}_R(C_n,R)\) and coboundary
+\(\delta a(c)=a(\partial c)\). Thus the homology and dual cohomology of
+\(C(X,A)\) are \(H_*(X,A;R)\) and \(H^*(X,A;R)\).
+
+\section{The product of two open pairs}
+
+For pairs \((X,A)\) and \((Y,B)\) put
+\[
+ P=X\times Y,\qquad U=A\times Y,\qquad V=X\times B,\qquad W=U\cup V.
+\]
+We will use both \(C(W)\) and the smaller subcomplex
+\(S=C(U)+C(V)\) of \(C(P)\). The latter is spanned by simplices
+lying entirely in one of the two specified subspaces.
+
+\begin{theorem}[Eilenberg--Zilber for two open pairs]\label{prod:excisive-relative-ez}
+Suppose \(A\) is open in \(X\) and \(B\) is open in \(Y\). There is a
+natural chain map
+\[
+ s:C(X,A)\otimes_R C(Y,B)\longrightarrow C(P,W)
+\]
+induced by the ordinary shuffle map, and it is a chain homotopy equivalence.
+More precisely, the Alexander--Whitney and shuffle maps are inverse up to
+chain homotopy between \(C(X,A)\otimes_R C(Y,B)\) and \(C(P)/S\), and the
+quotient map \(q:C(P)/S\to C(P,W)\) is a chain homotopy equivalence.
+In particular the comparisons induce natural isomorphisms on homology
+and, by precomposition, on the cohomology of the dual complexes.
+Naturality here is for pairs of maps \((X,A)\to(X',A')\)
+and \((Y,B)\to(Y',B')\) between such pairs.
+\end{theorem}
+\begin{proof}
+Put \(T=C(X)\otimes_R C(Y)\), using the direct-sum total and
+\[
+ \partial(c\otimes d)=\partial c\otimes d+(-1)^i c\otimes\partial d
+ \quad(c\in C_i(X)).
+\]
+Let \(J=C(A)\otimes_R C(Y)+C(X)\otimes_R C(B)\) inside \(T\), where
+both terms embed in each degree because the corresponding
+simplex inclusions are inclusions of free direct summands. In bidegree
+\((i,j)\), the tensor basis consists of pairs of singular simplices.
+The pairs for which the first simplex lies in \(A\) or the second
+lies in \(B\) span \(J\). In the quotient \(T/J\) the complementary
+pairs are the tensor basis of \(C(X,A)\otimes_R C(Y,B)\). The
+basis identification takes the class of \(c\otimes d\) to
+\(\bar c\otimes\bar d\), so it is canonical and respects the displayed
+differential. The same formula proves its naturality under pair maps.
+
+Use the absolute Eilenberg--Zilber theorem of P2-02
+(\texttt{P202-T26}) with its Alexander--Whitney map
+\(\operatorname{AW}:C(P)\to T\), oriented shuffle map
+\(\operatorname{sh}:T\to C(P)\), and the homotopies of their two composites
+with the identities, all natural in the two factors. For inclusions
+\(A\to X\) and \(B\to Y\), naturality implies that \(\operatorname{AW}\)
+takes \(C(U)\) into \(C(A)\otimes C(Y)\) and \(C(V)\) into
+\(C(X)\otimes C(B)\). The shuffle takes those two subcomplexes in the
+opposite direction. The homotopies preserve the corresponding
+subcomplexes because they commute with the same inclusions.
+Passing to the sums, the maps and homotopies give
+\[
+ \overline{\operatorname{AW}}:C(P)/S\longrightarrow T/J,\qquad
+ \overline{\operatorname{sh}}:T/J\longrightarrow C(P)/S
+\]
+as chain homotopy inverses.
+
+Since \(A\) and \(B\) are open in their factors, \(U\) and \(V\)
+are open in \(P\), and in particular in \(W\); their union covers \(W\).
+Thus \(S\) is the small-chain complex of this cover of \(W\).
+Its inclusion \(S\to C(W)\) induces an isomorphism
+on homology by the small-chain comparison
+(\texttt{P202-T17}). The homology long exact sequence of
+\(0\to S\to C(W)\to C(W)/S\to0\) gives \(H_*(C(W)/S)=0\).
+Indeed the two adjacent maps from \(H_j(S)\) to \(H_j(C(W))\) are
+isomorphisms in every degree, with terms in negative degrees zero.
+Now apply the homology long exact sequence (\texttt{P202-T16}) to
+\[
+ 0\longrightarrow C(W)/S\longrightarrow C(P)/S
+     \xrightarrow{\ q\ } C(P,W)\longrightarrow0.
+\]
+The kernel is acyclic, so \(q\) induces an isomorphism on homology.
+Both complexes of this last map are bounded below and degreewise free:
+their denominators are spans of subsets of the simplex basis of \(C(P)\).
+The free chain comparison of P2-02 (\texttt{P202-T23}) makes \(q\) a
+chain homotopy equivalence. Dualizing a chain homotopy gives a cochain
+homotopy by precomposition, so \(q^*\) induces an isomorphism on dual
+cohomology.
+
+Finally \(s=q\overline{\operatorname{sh}}\) is the required comparison.
+All the maps just displayed before choosing any inverse of \(q\)
+commute with pair maps. In particular their induced isomorphisms are
+natural, and the inverse of an induced natural isomorphism is natural.
+\end{proof}
+
+For a cohomology class \(a\) and a homology class \(x\) in the same
+degree of a complex, write \(\langle a,x\rangle\in R\) for evaluation of
+a cocycle on a cycle. This does not depend on either representative:
+a cocycle is zero on boundaries, and a coboundary is zero on cycles.
+
+\begin{theorem}[Relative external products and their pairing]\label{prod:relative-external}
+For the open pairs of \cref{prod:excisive-relative-ez} there are natural
+external products
+\[
+\begin{aligned}
+ H_p(X,A;R)\otimes_R H_q(Y,B;R)&\longrightarrow H_{p+q}(P,W;R),\\
+ H^p(X,A;R)\otimes_R H^q(Y,B;R)&\longrightarrow H^{p+q}(P,W;R).
+\end{aligned}
+\]
+The first product is represented on relative cycles by the shuffle.
+The second is the relative cup product of the pullbacks along the two
+projections. Both are compatible with the corresponding absolute
+products. If \(p+q=r+t\), then for classes
+\(a\in H^p(X,A;R)\), \(b\in H^q(Y,B;R)\), \(x\in H_r(X,A;R)\),
+and \(y\in H_t(Y,B;R)\) their pairing is
+\[
+ \langle a\times b,x\times y\rangle=
+ \begin{cases}
+  \langle a,x\rangle\,\langle b,y\rangle,&(r,t)=(p,q),\\
+  0,&(r,t)\ne(p,q).
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Given relative cycles \(c,d\), the tensor \(c\otimes d\) is a cycle.
+Replacing \(c\) by a homologous cycle changes \(c\otimes d\) by a
+boundary, since \((\partial u)\otimes d=\partial(u\otimes d)\).
+Replacing \(d\) has the same effect since
+\(c\otimes\partial v=(-1)^p\partial(c\otimes v)\).
+The homology map of \(s\) defines \(x\times y\) from this tensor class.
+
+For cochains \(\alpha,\beta\) of degrees \(p,q\) on the two relative
+complexes, define \(E_{\alpha,\beta}\) on degree \(p+q\) of
+\(C(X,A)\otimes_R C(Y,B)\) by
+\[
+ E_{\alpha,\beta}(c\otimes d)=\alpha(c)\beta(d)
+       \quad\text{on bidegree \((p,q)\)},
+\]
+and as zero on the other bidegrees. This uses no extra sign. The
+tensor differential gives
+\[
+ \delta E_{\alpha,\beta}
+   = E_{\delta\alpha,\beta}+(-1)^p E_{\alpha,\delta\beta}.
+\]
+To see this, a term of bidegree \((p+1,q)\) contributes only its
+first differential, and a term of bidegree \((p,q+1)\) contributes
+only its second, with sign \((-1)^p\). Every other bidegree
+contributes zero. Therefore cocycles give a cocycle and replacing
+either by a cohomologous cocycle changes it by a coboundary.
+Define \(a\times b\) to be the unique class whose image under
+\(H(q^*)\) is \(H(\overline{\operatorname{AW}}^{\,*})[E_{\alpha,\beta}]\).
+The isomorphism of \cref{prod:excisive-relative-ez} ensures that this
+class exists. Both products respect pair maps because the tensor,
+the comparisons and cochain evaluation are functorial with the
+indicated covariant or contravariant direction.
+
+The two projections are pair maps
+\((P,U)\to(X,A)\) and \((P,V)\to(Y,B)\).
+For a singular simplex \(\sigma\) of degree \(p+q\) in \(P\), evaluating
+the \((p,q)\)-term of \(\operatorname{AW}(\sigma)\) gives
+\[
+ \alpha\bigl((\pi_X\sigma)[0,\ldots,p]\bigr)\,
+ \beta\bigl((\pi_Y\sigma)[p,\ldots,p+q]\bigr).
+\]
+Here the cochains also denote their representatives on absolute
+chains, zero on the corresponding subspaces. This formula vanishes
+on \(S\): for a simplex in \(U\) the front face in the first factor
+lies in \(A\), and for one in \(V\) the back face in the second factor
+lies in \(B\). This is precisely the ordinary cup formula for the
+two projected cochains on \(C(P)/S\). As \(U,V\) are open in \(P\),
+the accepted relative cup product (\texttt{P202-T25}) transports
+the same cohomology class across the same comparison \(H(q^*)\).
+Thus it equals \(a\times b\). The absolute cohomology product is
+therefore \(\pi_X^*a\smile\pi_Y^*b\) when \(A=B=\varnothing\), and the
+same comparison gives compatibility under forgetting the subspaces.
+On homology, the chain quotient maps commute with the ordinary shuffle:
+applying the shuffle to representatives and then taking their quotient
+produces the shuffle of the relative classes. This gives the corresponding
+compatibility.
+
+For the pairing, pull back \(a\times b\) along the homological comparison:
+\[
+ H(s^*)(a\times b)
+  =H(\overline{\operatorname{sh}}^{\,*})H(q^*)(a\times b)
+  =H\bigl((\overline{\operatorname{AW}}\,
+        \overline{\operatorname{sh}})^*\bigr)[E_{\alpha,\beta}]
+  =[E_{\alpha,\beta}].
+\]
+In the last step the composite differs from the identity by a chain
+homotopy on the tensor quotient, and evaluation of a cocycle on
+homologous cycles gives the same scalar. Evaluate this identity on
+the tensor cycle \(c\otimes d\) of bidegree \((r,t)\). The value is
+the displayed formula.
+\end{proof}
+
+\section{Relative homology over a principal ideal domain}
+
+\begin{theorem}[Relative homological Künneth over a PID]\label{prod:relative-kunneth-pid}
+Let \(R\) be a principal ideal domain and \(A\subseteq X\), \(B\subseteq Y\)
+open. For every \(n\geq0\) there is a natural short exact sequence of
+\(R\)-modules
+\[
+\begin{aligned}
+ 0 \longrightarrow {}&
+     \bigoplus_{i+j=n} H_i(X,A;R)\otimes_R H_j(Y,B;R)\\
+ \xrightarrow{\ \times\ } {}&
+     H_n(X\times Y,A\times Y\cup X\times B;R)\\
+ \longrightarrow {}&
+     \bigoplus_{i+j=n-1}
+         \operatorname{Tor}_1^R\bigl(H_i(X,A;R),H_j(Y,B;R)\bigr)
+ \longrightarrow 0 .
+\end{aligned}
+\]
+The first map is the relative shuffle product, and the sequence splits
+as \(R\)-modules with a choice of splitting. The right-hand sum is zero
+in degree zero.
+\end{theorem}
+\begin{proof}
+Use the algebraic Künneth theorem (\texttt{P103-KUNNETH}) on the
+nonnegative complexes \(C=C(X,A)\) and \(D=C(Y,B)\). Their
+relative simplex bases make the chain groups free. The arbitrary-rank
+PID submodule theorem (\texttt{P103-PID-FREE}) gives freeness of each
+boundary module of \(C\), since it lies in a free chain group.
+Free modules are flat: tensoring with a
+free module is taking a direct sum of copies of the other module,
+which preserves an exact sequence coordinate by coordinate. These are
+the required flatness hypotheses on the terms and boundaries, and
+termwise freeness over a PID gives the algebraic splitting.
+
+The theorem's first map takes the product of cycle classes to the
+class of their tensor. Transporting the middle term via the
+homology of \(s\) in \cref{prod:excisive-relative-ez} turns that map
+into the product of \cref{prod:relative-external}. Transporting
+the rest of the sequence preserves exactness, the existence of a
+splitting, and naturality. The algebraic splitting uses choices of
+sections of boundary projections, so no natural splitting is
+asserted. When \(n=0\) there are no nonnegative \(i,j\) with \(i+j=-1\).
+\end{proof}
+
+\section{Cohomology over a field}
+
+Let \(k\) be a field. For a vector space \(E\) write
+\(E^\vee=\operatorname{Hom}_k(E,k)\).
+
+\begin{lemma}[Evaluation of dual cohomology over a field]\label{prod:field-evaluation}
+For a chain complex \(C\) of \(k\)-vector spaces in nonnegative degrees,
+evaluation gives a natural isomorphism
+\[
+ H^n\bigl(\operatorname{Hom}_k(C,k)\bigr)\longrightarrow H_n(C)^\vee .
+\]
+There is no finite-dimensionality assumption on the chain groups.
+\end{lemma}
+\begin{proof}
+Write \(Z_n=\ker\partial_n\) and \(B_n=\operatorname{im}\partial_{n+1}\).
+A cocycle in \(C_n^\vee\) is zero on \(B_n\). Its restriction to \(Z_n\)
+therefore defines an element of \(H_n(C)^\vee\). A coboundary
+vanishes on \(Z_n\), so evaluation is a well-defined map on classes.
+Any functional on \(Z_n/B_n\) gives a functional on \(Z_n\) that
+vanishes on \(B_n\). Extend it to \(C_n\) using a basis extension. The
+resulting functional is a cocycle, proving surjectivity.
+
+If the restriction is zero on \(Z_n\), the rule
+\(\partial_n c\mapsto a(c)\) defines a functional on \(B_{n-1}\).
+Extend it to \(C_{n-1}\) and precompose with \(\partial_n\), recovering
+\(a\). For \(n=0\) a functional that vanishes on \(Z_0=C_0\) is already
+zero. This proves injectivity. The original evaluation map commutes
+with precomposition by every chain map, even though the chosen
+extensions used to prove that it is an isomorphism need not do so.
+\end{proof}
+
+\begin{lemma}[Dual of a tensor product with finite-dimensional factor]\label{prod:dual-tensor}
+If at least one of the \(k\)-vector spaces \(E,F\) is finite-dimensional,
+the canonical map
+\[
+ E^\vee\otimes_k F^\vee\longrightarrow(E\otimes_k F)^\vee,
+ \qquad
+ \lambda\otimes\mu\longmapsto
+    [e\otimes f\longmapsto\lambda(e)\mu(f)]
+\]
+is an isomorphism.
+\end{lemma}
+\begin{proof}
+When \(E=0\) or \(F=0\) both sides are zero. Otherwise suppose \(E\) is
+finite-dimensional with basis \(e_1,\ldots,e_m\) and dual basis
+\(e_1^\vee,\ldots,e_m^\vee\). Given a functional \(\phi\) on \(E\otimes F\),
+define \(\phi_i(f)=\phi(e_i\otimes f)\). Then
+\(\sum_i e_i^\vee\otimes\phi_i\) maps to \(\phi\), by expanding \(e\)
+in the chosen basis on each elementary tensor \(e\otimes f\).
+The same expansion on an elementary \(\lambda\otimes\mu\) shows
+that this reconstruction is also a left inverse. If \(F\) is
+finite-dimensional instead, use its basis and expand the second
+factor. The canonical map is independent of all such choices, and
+is natural in both vector spaces by evaluation on elementary tensors.
+\end{proof}
+
+\begin{theorem}[Cohomological Künneth over a field]\label{prod:cohom-kunneth-field}
+Let \(k\) be a field and \(A\subseteq X\), \(B\subseteq Y\) open. Suppose
+one of the two pairs has finite-dimensional homology over \(k\) in
+each degree. Then the relative cohomological cross product gives
+natural isomorphisms in every degree \(n\geq0\)
+\[
+ \bigoplus_{i+j=n} H^i(X,A;k)\otimes_k H^j(Y,B;k)
+     \ \xrightarrow{\ \simeq\ }\ H^n(P,W;k).
+\]
+For \(A=B=\varnothing\), the map in all degrees is an isomorphism of
+graded \(k\)-algebras, where the domain has multiplication
+\[
+ (a\otimes b)(a'\otimes b')
+    =(-1)^{|b||a'|}(a\smile a')\otimes(b\smile b')
+\]
+on homogeneous classes.
+\end{theorem}
+\begin{proof}
+Every vector space over \(k\) is free, so
+\(\operatorname{Tor}_1^k(E,F)=0\) for all \(E,F\): use the free
+resolution with no positive-degree terms. Thus
+\cref{prod:relative-kunneth-pid} makes \(H_n(P,W;k)\)
+the direct sum of the homological tensor groups on the diagonal
+\(i+j=n\), via the cross product. In degree \(n\) the diagonal
+has only \(n+1\) possibilities. Dualizing its sum therefore
+gives the sum of the duals, with no infinite-product comparison.
+For each summand, the same chosen factor of the pair has finite-dimensional
+homology in its corresponding degree. Thus
+\cref{prod:field-evaluation,prod:dual-tensor} identify its dual with
+\(H^i(X,A;k)\otimes_k H^j(Y,B;k)\).
+Apply \cref{prod:field-evaluation} also to the target \(C(P,W)\).
+Under all these identifications the cohomological cross product
+is exactly the displayed isomorphism: by \cref{prod:relative-external}
+a product cocycle pairs with the matched homological tensor by
+the product of the two evaluations and with every other
+bidegree by zero. This also proves naturality.
+
+In the absolute case the product is
+\(a\times b=\pi_X^*a\smile\pi_Y^*b\).
+Use associativity, naturality, and graded commutativity of the
+ordinary cup product (\texttt{P202-T24}). Moving \(\pi_Y^*b\)
+past \(\pi_X^*a'\) contributes exactly \((-1)^{|b||a'|}\), and the
+remaining two products pull back from the two factors. The tensor
+of the two units pulls back to the unit. These facts give the
+graded algebra statement.
+\end{proof}
+
+\begin{example}[An infinite-dimensional degree-zero obstruction]\label{prod:infinite-rank}
+Take \(X=Y=\mathbb N\) with the discrete topology and \(A=B=\varnothing\).
+For any discrete space \(D\), every singular path has equal endpoints:
+its image is connected and a connected subset of a discrete space has
+at most one point. As each path boundary is zero, every degree-zero
+cochain is a cocycle, and there are no degree-zero coboundaries.
+Evaluation on points therefore gives \(H^0(D;k)=k^D\).
+The cross product of \cref{prod:relative-external} in degree zero
+maps a finite sum of elementary tensors to
+\[
+ (i,j)\longmapsto\sum_{\ell=1}^m a_\ell(i)b_\ell(j).
+\]
+For all \(i\), the row of this function indexed by \(i\) is in the
+span of \(b_1,\ldots,b_m\). The function on \(\mathbb N^2\) that is
+one on the diagonal and zero off the diagonal has infinitely many
+linearly independent rows: evaluating any finite linear combination
+on the coordinate of one of its rows extracts that row's coefficient.
+This function is a degree-zero cohomology class outside the image.
+\end{example}
+% SOURCE-END chapters/01-products.tex
+% SOURCE-BEGIN chapters/02-local-duality.tex
+\chapter{Local coefficients and twisted duality}
+\label{ch:local-duality}
+
+The sign of an orientation can change when transported along a loop.
+Local coefficients retain this information in the singular differential.
+For a closed manifold the orientation double cover relates the two
+resulting cap maps to ordinary duality over the integers.
+
+\section{Transport and singular chains}
+
+\begin{definition}[Integral local systems]\label{loc:systems}
+Let \(X\) be a space. Its path groupoid has points as objects and
+endpoint-preserving homotopy classes of paths as arrows. Composition
+\(\beta\alpha\) means traverse \(\alpha\) and then \(\beta\). An integral
+local system \(L\) assigns an abelian group \(L_x\) to each point and an
+isomorphism \(T_\gamma:L_x\to L_y\) to each path class \(\gamma:x\to y\),
+with \(T_{\beta\alpha}=T_\beta T_\alpha\) and identity transport on constant
+paths. A morphism is a fiberwise homomorphism commuting with transport.
+The constant system \(\underline{\mathbb Z}\) has fiber \(\mathbb Z\)
+and identity transports.
+\end{definition}
+
+\begin{proposition}[Monodromy]\label{loc:monodromy}
+If \(X\) is path connected with basepoint \(b\), evaluation at \(b\),
+with its transports along loops, gives an equivalence between integral
+local systems on \(X\) and left \(\mathbb Z[\pi_1(X,b)]\)-modules.
+\end{proposition}
+\begin{proof}
+The composition convention makes the transport maps a left action of
+\(G=\pi_1(X,b)\) on \(L_b\). Conversely, choose paths \(\lambda_x:b\to x\)
+with \(\lambda_b\) constant. From a left \(\mathbb Z[G]\)-module \(V\) form a
+system with fiber \(V\) at each point. Along \(\gamma:x\to y\) let the
+transport act by the loop \(\lambda_y^{-1}\gamma\lambda_x\). These loop
+classes multiply under path composition because adjacent \(\lambda_y\)
+and \(\lambda_y^{-1}\) cancel. A module homomorphism gives the same
+fiber homomorphism at every point and commutes with these transports.
+For an original system \(L\), the maps \(T_{\lambda_x}\) identify the
+reconstructed fibers with \(L_x\) and commute with transport. They are
+natural in \(L\). Evaluation of the reconstruction recovers the input
+module with its action, so the two constructions give the equivalence.
+\end{proof}
+
+
+\begin{proposition}[Singular complexes with transport]\label{loc:singular-complex}
+For a singular simplex \(\sigma:\Delta^q\to X\) write \(x_i\) for its
+\(i\)th vertex and \(T_{ij}\) for transport along its edge from \(x_i\)
+to \(x_j\). The notation \(\sigma[0,\ldots,\widehat i,\ldots,q]\), or
+\(\sigma_{\hat i}\), denotes the face obtained by omitting vertex \(i\).
+The following formulas define a chain complex with direct sums and a
+cochain complex with direct products. Both take coefficients at the
+first vertex.
+\[
+\begin{aligned}
+C_q(X;L)&=\bigoplus_{\sigma:\Delta^q\to X}L_{x_0},&
+\partial(u\sigma)&=(T_{01}u)\sigma_{\hat 0}
+ +\sum_{i=1}^{q}(-1)^i u\sigma_{\hat i},\\
+C^q(X;L)&=\prod_{\sigma:\Delta^q\to X}L_{x_0},&
+(\delta a)(\sigma)&=T_{10}\,a(\sigma_{\hat 0})
+ +\sum_{i=1}^{q+1}(-1)^i a(\sigma_{\hat i}).
+\end{aligned}
+\]
+In the cochain formula \(\sigma\) has degree \(q+1\). The degree-zero chain
+differential is zero. Both complexes vanish in negative degrees.
+For a subspace \(A\subseteq X\), relative chains are the quotient by
+chains on \(A\) with the restricted system. Relative cochains vanish on
+simplices in \(A\).
+\end{proposition}
+\begin{proof}
+Deleting two vertices in either order yields the same parametrized
+face. In both deletions the nontrivial transports can occur only when
+the current first vertex is deleted. If the first two vertices are
+deleted, the two routes are transport directly along edge \(02\) and
+transport along \(01\) then \(12\). These paths are homotopic relative to
+their endpoints in the triangular face. If the smallest surviving
+vertex is \(0\) or \(1\), the transport is respectively the identity or
+\(T_{01}\) in both orders. The cochain transport is the reverse of the
+chain transport along the same paths, so it has the same compatibility.
+The alternating signs of the two orders are opposite and cancel.
+This proves \(\partial^2=0\) and \(\delta^2=0\). Faces of simplices in
+\(A\) remain in \(A\), giving the relative complexes. Their homology and
+cohomology are denoted \(H_q(X,A;L)\) and \(H^q(X,A;L)\).
+\end{proof}
+
+\begin{lemma}[Covering hypotheses for CW complexes]\label{loc:cw-covering}
+A connected CW complex is path connected, locally path connected, and
+semilocally simply connected.
+\end{lemma}
+\begin{proof}
+We use the closure-finite weak topology of a Hausdorff CW complex. First,
+a compact subset meets only finitely many open cells. Otherwise choose
+one point in it from each of infinitely many distinct cells. The chosen
+set and all its subsets are closed in the whole complex, since they meet
+each cell closure in finitely many points. The weak topology then makes
+the chosen set closed and discrete inside the compact subset. This is
+impossible, since an infinite discrete space cannot be compact by its
+singletons cover. The union of the closures of the finitely many cells
+met is contained in a finite subcomplex: include their attached faces,
+then repeat in the smaller dimensions.
+
+Let \(x\) lie in an open \(d\)-cell and \(W\) be an open neighborhood.
+In the \(d\)-skeleton choose an open coordinate ball about \(x\) lying
+in that cell and in \(W\), to be \(U_d\), with \(U_k=\varnothing\) for
+\(k<d\). Given \(U_k\), in each \((k+1)\)-disk add an open radial collar
+of the boundary points whose attaching images lie in \(U_k\). Its
+width can be chosen continuously on the sphere, positive exactly on
+the open preimage of \(U_k\), and small enough to stay inside the
+preimage of \(W\). Indeed take the minimum of \(1/4\), half the distance
+on the sphere to the complement of the preimage of \(U_k\), and half the
+distance in the disk to the complement of the preimage of \(W\). Omit
+a distance term if its complement is empty. At a boundary point with
+positive width, all radial segments of that width lie in the required
+preimage. The set specified by a strict radial inequality is open near
+the boundary, and its attaching boundary part is precisely the
+preimage of \(U_k\). Together with \(U_k\), these collars give an open set
+\(U_{k+1}\) in the next skeleton. The union \(U\subseteq W\) is open by
+the weak topology. Every point of \(U\) can be carried into \(U_d\) by
+finitely many radial paths, so \(U\) is path connected.
+
+A loop in \(U\) based at \(x\) has compact image and lies in a finite
+subcomplex \(F\). Starting at the largest dimension represented in
+\(F\), on collars in that dimension interpolate the radius linearly
+to \(1\), fixing the lower skeleton and the angular coordinate. The
+radius only increases, so the homotopy stays inside its collar.
+Repeat one dimension at a time down to \(U_d\). Each collapse is
+continuous on the collars
+and on the lower cells and agrees at their attaching points. To check
+continuity on the quotient with the time parameter, take the disjoint
+union of the finitely many characteristic disks. Its map to \(F\),
+and its product with the compact time interval, are closed surjections
+from compact to Hausdorff spaces. Restricting them over the open
+domain \(U\cap F\) gives quotient maps. Thus these finitely many
+homotopies are continuous on the required subspaces. The cell
+containing \(x\) belongs to \(F\), so the resulting loop contracts in
+\(U_d\), with \(x\) fixed. This proves the local properties. Finally,
+path components of a locally path connected space are open, since any
+connected-by-path neighborhood of a point belongs to its component.
+If there were more than one, the components would disconnect the space.
+\end{proof}
+
+\begin{theorem}[The universal-cover chain model]\label{loc:cover-model}
+Let \(X\) be a connected CW complex and \(V=L_b\) the left
+\(\mathbb Z[G]\)-module of a system \(L\), where \(G=\pi_1(X,b)\). Write
+\(\widetilde X\) for the universal cover. Let its chains act on the right
+by deck transformations, and on the left by the inverse right action.
+Then there are isomorphisms of complexes
+\[
+\begin{aligned}
+C_*(X;L)&\simeq C_*(\widetilde X;\mathbb Z)
+             \otimes_{\mathbb Z[G]} V,\\
+C^*(X;L)&\simeq \operatorname{Hom}_{\mathbb Z[G]}
+                 (C_*(\widetilde X;\mathbb Z),V),
+\end{aligned}
+\]
+using respectively the indicated right and left actions on the
+covering chains.
+\end{theorem}
+\begin{proof}
+By \cref{loc:cw-covering} the path construction of the universal cover
+in P2-02, T07, applies. The point over \(x\) represented by a path
+\(\lambda:b\to x\) acts on the right by \([\lambda]\cdot g=[\lambda g]\).
+This permutes the sheets over each covering neighborhood. On a sheet,
+its composite with the projection is just the original projection.
+It is therefore continuous, and the action by \(g^{-1}\) is its inverse.
+The cancellation law for path classes shows the action is free and
+transitive on each fiber. The left action is
+\(g\cdot\widetilde\sigma=\widetilde\sigma\cdot g^{-1}\). A simplex has a
+unique lift for each chosen first vertex by P2-02, T05. For existence,
+lift the homotopy \((v,t)\mapsto\sigma((1-t)v_0+tv)\) from the constant
+lift at \(t=0\). Any two lifts with the same first vertex agree by
+uniqueness of lifted paths from that vertex. This makes the lifts of
+each simplex one free deck orbit.
+
+If the first vertex of a lift \(\widetilde\sigma\) represents
+\(\lambda\), send \(\widetilde\sigma\otimes u\) to \((T_\lambda u)\sigma\).
+Replacing the lift by \(\widetilde\sigma\cdot g\) gives
+\(T_\lambda T_g u\), as required by the balanced tensor relation. Choose
+one lift of each simplex to see the inverse on each direct summand,
+using \(T_\lambda^{-1}\) on coefficients. On the first face of the lift
+the first vertex represents the path \(\sigma|_{01}\,\lambda\). This
+gives exactly the chain transport \(T_{01}\) in
+\cref{loc:singular-complex}. All other faces have the same first vertex.
+
+For an equivariant homomorphism \(h\) on the covering chains, the
+associated cochain has value \(T_\lambda h(\widetilde\sigma)\) on
+\(\sigma\). Equivariance gives
+\(h(\widetilde\sigma\cdot g)=T_g^{-1}h(\widetilde\sigma)\), making
+the value independent of the lift. Conversely, a cochain value
+\(a(\sigma)\) determines \(h(\widetilde\sigma)=T_\lambda^{-1}a(\sigma)\)
+on every lift, and this satisfies equivariance. Precomposition with the
+boundary corresponds at the first face to \(T_{10}\) applied to the
+value of \(a\) on that face. It corresponds to the ordinary face terms
+at the other faces. This proves the cochain comparison. Both
+identifications commute with coefficient morphisms directly by their
+formulas.
+\end{proof}
+
+\section{The orientation double cover}
+
+From now on a closed manifold means a compact Hausdorff second-countable
+topological manifold without boundary. All local homology groups in
+this section are integral.
+
+\begin{proposition}[The orientation cover and sign system]\label{loc:orientation-cover}
+Let \(M\) be a closed connected \(n\)-manifold. Write
+\(O_x=H_n(M,M\setminus\{x\};\mathbb Z)\). The generators of the groups
+\(O_x\) form a double covering \(p:\widehat M\to M\). Path lifting
+defines on the groups \(O_x\) a local system \(O\), called the integral
+orientation system. The covering manifold \(\widehat M\) is closed and
+has a canonical ordinary orientation. Its sheet involution reverses this
+orientation at each point. There is a transport-invariant pairing
+\(O\otimes_{\mathbb Z}O\to\underline{\mathbb Z}\) determined by
+\(\langle u,u\rangle=1\) for each generator \(u\) of a fiber.
+\end{proposition}
+\begin{proof}
+The local orientation calculation in P2-02, T29, identifies each
+\(O_x\) with \(\mathbb Z\). On a coordinate ball a choice of its
+orientation determines a compatible generator at every point by
+restriction. The opposite choice gives a second sheet. On smaller
+overlap balls the comparison is locally constant by the same local
+calculation. These sheets give the covering topology. A path lifted
+from a generator ends at a generator and hence determines a unique
+isomorphism of the two local groups. The lifting and endpoint homotopy
+properties in P2-02, T05, give the composition and homotopy laws.
+
+An evenly covered ball \(U\) near \(x\) and the sheet \(U'\) through
+\(\widehat x=(x,u)\) identify the local homology at \(\widehat x\) with
+\(O_x\). This uses excision on the two local pairs and the homeomorphism
+\(U'\to U\). The unique local generator carried to \(u\) gives the
+ordinary orientation on \(\widehat M\). It is a compatible choice on
+each such sheet by construction, and interchanging sheets replaces
+\(u\) by \(-u\), reversing the orientation. Points over distinct points
+of \(M\) can be separated using inverse images of disjoint neighborhoods.
+Points over the same point are separated by sheets, so the cover is
+Hausdorff. A countable open subcover by evenly covered sets exists
+because \(M\) has a countable basis. Indeed choose a containing cover
+member for each basis element lying in some member. The sheets over
+those sets are countably many second-countable open subspaces covering
+\(\widehat M\), giving it a countable basis. The sheet charts give it
+the same dimension and no boundary.
+
+For compactness, take an open cover of \(\widehat M\). For each \(x\in M\),
+choose a cover member containing each of its two lifts. Shrink an
+evenly covered neighborhood of \(x\) so that its two sheets lie in
+these chosen members. Finitely many of these neighborhoods cover the
+compact base, giving a finite subcover upstairs. Finally, in a fiber
+write \(v=au,w=bu\) and set \(\langle v,w\rangle=ab\). Replacing \(u\) by
+\(-u\) changes both signs, so the pairing is canonical and preserved
+by every transport. It identifies each \(O_x\) with its integral dual.
+\end{proof}
+
+\begin{proposition}[Two exact sequences from the sheets]\label{loc:cover-exact}
+For \(O\), \(M\), and \(\widehat M\) as above there are natural
+degreewise split short exact sequences of singular chain complexes
+\[
+\begin{aligned}
+0\to C_*(M;O)&\xrightarrow{i}C_*(\widehat M;\mathbb Z)
+       \xrightarrow{p_*} C_*(M;\mathbb Z)\to0,\\
+0\to C_*(M;\mathbb Z)&\xrightarrow{t}C_*(\widehat M;\mathbb Z)
+       \xrightarrow{s}C_*(M;O)\to0.
+\end{aligned}
+\]
+They also hold for relative chains of \((M,A)\) with cover pair
+\((\widehat M,p^{-1}A)\), for any subspace \(A\subseteq M\). Naturality
+refers to maps of covering pairs commuting with the sheet involutions.
+The integral duals are short exact cochain sequences. With the pairing
+of \(O\), the integral dual of \(C_*(M;O)\) is \(C^*(M;O)\).
+\end{proposition}
+\begin{proof}
+For each singular simplex \(\sigma\) in \(M\) choose a generator \(u\) of
+the first vertex fiber. Write \(\sigma_+,\sigma_-\) for the lifts with
+initial generators \(u,-u\). They exist uniquely by applying the
+P2-02, T05, homotopy lifting theorem to the affine contraction of the
+simplex from its first vertex. Define the maps on these generators by
+\[
+\begin{aligned}
+i(u\sigma)&=\sigma_+-\sigma_-, &
+p_*(\sigma_+)&=p_*(\sigma_-)=\sigma,\\
+t(\sigma)&=\sigma_++\sigma_-, &
+s(\sigma_+)&=u\sigma,\qquad s(\sigma_-)=-u\sigma .
+\end{aligned}
+\]
+Replacing \(u\) by \(-u\) interchanges the two lifts and leaves the maps
+unchanged. When the first vertex of a face changes, lifting the edge
+to it changes the coefficient by its transport. For any other face,
+the first vertex is unchanged. Thus the maps commute with the
+boundaries of \cref{loc:singular-complex}. Each base simplex gives an
+integral sequence with middle group \(\mathbb Z^2\) and both end groups
+\(\mathbb Z\). The kernel of sum is generated by \((1,-1)\), and the
+kernel of difference by \((1,1)\). Both quotient maps are onto and split
+as homomorphisms, for example by choosing the first lift. This proves
+the assertions on the direct sum over simplices. Relative quotients
+simply drop the terms over simplices in \(A\). A map commuting with
+sheet involutions sends a pair of lifted simplices to the corresponding
+pair of lifts of its image and transports the signed generator to the
+signed generator specified by that map of covers. The formulas thus
+commute with such maps, including support restrictions.
+
+The degreewise splittings make the dual cochain sequences exact. The
+identification on twisted cochains sends a cochain value \(a(\sigma)\)
+to the functional on this summand with value
+\(\langle a(\sigma),v\rangle\) on \(v\sigma\). Its compatibility with
+the differential follows from invariance of the pairing under transport,
+which moves \(T_{01}\) on the chain input to \(T_{10}\) on the cochain
+coefficient. The cochains on ordinary chains are the ordinary
+integral duals without any fiber identification.
+\end{proof}
+
+\begin{lemma}[High-degree vanishing and detection at points]\label{loc:top-detection}
+Let \(N\) be a Hausdorff second-countable \(n\)-manifold without boundary,
+possibly nonorientable or disconnected. For any compact \(K\subseteq N\),
+\(H_j(N,N\setminus K;\mathbb Z)=0\) for \(j>n\). The degree-\(n\) map
+to the product of the local groups at points of \(K\) is injective.
+\end{lemma}
+\begin{proof}
+If \(K=\varnothing\) the pair is \((N,N)\) and its groups are zero.
+If \(K\) is in one coordinate ball, excision identifies the groups
+and restrictions with those in the coordinate ball, where the
+ordinary compact orientation theorem of P2-02, T29, applies with
+the chart orientation. Explicitly, the closed complement of the
+ball is contained in the open complement of \(K\). For compact
+subsets \(K,L\), put \(U=N\setminus K\) and \(V=N\setminus L\).
+The chain quotients by \(C_*(U\cap V)\), by \(C_*(U)\) and \(C_*(V)\),
+and by \(C_*(U)+C_*(V)\) form a short exact sequence with diagonal
+and difference as in P2-02, T29. The first arrow is injective because
+the intersection of the two chain subgroups is spanned by exactly
+the simplices in \(U\cap V\). The last arrow is onto, and a pair in
+its kernel has representatives agreeing after changing by the two
+subgroups, proving exactness at the middle. The small-chains
+comparison from P2-02, T17, identifies the homology of the last
+quotient with that of \((N,U\cup V)\). For this last comparison,
+the kernel of the quotient map is
+\(C_*(U\cup V)/(C_*(U)+C_*(V))\), which is acyclic by the homology
+sequence since the small-chains inclusion induces isomorphisms.
+Thus there is an exact segment
+\[
+\begin{split}
+H_{j+1}(N,N\setminus (K\cap L))\longrightarrow
+H_j(N,N\setminus (K\cup L))\longrightarrow{}&
+H_j(N,N\setminus K)\\[-2pt]
+&\oplus H_j(N,N\setminus L).
+\end{split}
+\]
+The coefficients here are \(\mathbb Z\). The homology sequence of a
+short exact sequence lifts a cycle in its right complex, takes its
+boundary, then regards it in the left complex. Changing the lift adds
+a boundary on the left, and changing the representative by a boundary
+permits a lift of that boundary on the middle. Exactness follows since
+a lifted cycle can be corrected to a middle cycle exactly when its
+boundary is null on the left. At the left term, a class dies in the
+middle exactly when it is the boundary of a chain whose projection
+is a cycle on the right. The intervening image-kernel assertion is
+obtained by lifting a primitive of a null projected cycle. These same
+arguments will be used for cochain complexes with degrees reversed.
+
+The segment gives above-dimension vanishing for the union once it
+holds for the other three compacts. At \(j=n\), it gives injectivity
+into the two groups on the right. A class with all local values zero
+is then zero if the same detection assertion holds for \(K,L\).
+To write \(K\) as a finite union, cover it by interiors of closed small
+balls, each lying in one chart, and intersect \(K\) with the finitely
+many chosen closed balls. On adding the last of \(m\) pieces, its
+intersection with the earlier union is the union of its intersections
+with the first \(m-1\) pieces. These are compact and lie in charts, so
+the same induction applies to that intersection. This proves both
+assertions. No
+compatibility of orientations on different charts is used.
+\end{proof}
+
+\begin{theorem}[The twisted fundamental class]\label{loc:fundamental-class}
+There is a canonical class \([M]_O\in H_n(M;O)\) with
+\(i_*[M]_O=[\widehat M]\), the fundamental class for the tautological
+orientation of the cover. At each point it restricts to the canonical
+generator of \(H_n(M,M\setminus\{x\};O)\) determined by the orientation
+pairing of the two sheets.
+\end{theorem}
+\begin{proof}
+Use the ordinary fundamental class theorem of P2-02, T29, for the
+closed oriented manifold \(\widehat M\). For \(x\in M\), the degree-\(n\)
+relative group of \((\widehat M,\widehat M\setminus p^{-1}\{x\})\)
+is the direct sum of the two local groups at its lifts. Indeed excise
+the closed complement of a pair of disjoint open sheets over a small
+ball about \(x\). The relative complexes on that disjoint union split
+because a simplex has connected domain. Under this identification the
+restriction of \([\widehat M]\) is the pair of tautological generators.
+Their images in the local group at \(x\) are \(u\) and \(-u\). Here
+\(p\) maps the pair with both lifts removed to the pair with \(x\)
+removed, so it induces the sum of the two local identifications.
+Therefore \(p_*[\widehat M]\) has zero local values at every \(x\),
+and is zero by \cref{loc:top-detection} with \(K=M\).
+
+In the homology sequence of the first sequence in
+\cref{loc:cover-exact}, the cover class has a preimage and its preimage
+is unique since \(H_{n+1}(M;\mathbb Z)=0\) by
+\cref{loc:top-detection}. On the deleted-point pairs the same exact
+sequence identifies twisted local degree \(n\) with the kernel of the
+sum of the two local identifications, using the local vanishing
+above degree \(n\). Under the local identifications, the component at
+the lift \((x,v)\) is \(v\in O_x\). Thus in the order
+\((x,u),(x,-u)\) the element is \((u,-u)\), a generator of the kernel
+of sum. Its intrinsic definition by the lift labels is independent
+of their order. Its preimage is the stated generator, and compatibility
+with restrictions proves the assertion for \([M]_O\). This construction
+also applies to a trivial double cover. Its two components carry the
+opposite orientations and their two contributions cancel after
+projection. Moreover \(H_j(M;O)=0\) for \(j>n\), since in that range
+\(H_{j+1}(M;\mathbb Z)\) and \(H_j(\widehat M;\mathbb Z)\) both vanish
+in the first exact sequence.
+\end{proof}
+
+\section{Cap maps and integral descent}
+
+\begin{proposition}[Cap products on the two exact sequences]\label{loc:cap-transfer}
+Choose a twisted singular cycle \(z\in C_n(M;O)\) representing \([M]_O\)
+and put \(\widehat z=i(z)\). There are cochain maps
+\[
+\begin{aligned}
+F&:C^*(M;\mathbb Z)\longrightarrow C_{n-*}(M;O),\\
+G&:C^*(M;O)\longrightarrow C_{n-*}(M;\mathbb Z),\\
+\widehat F&:C^*(\widehat M;\mathbb Z)
+    \longrightarrow C_{n-*}(\widehat M;\mathbb Z).
+\end{aligned}
+\]
+They are cap with \(z,z,\widehat z\), respectively, where the differential
+on a target complex in degree \(p\) is \((-1)^{p+1}\partial\). The
+following squares of cochain maps commute:
+\[
+\widehat F\,p^*=iF,\qquad p_*\widehat F=G i^*,\qquad
+\widehat F\,s^*=tG,\qquad s\widehat F=F t^*.
+\]
+Here stars on maps to cochains mean the integral dual arrows of
+\cref{loc:cover-exact}, with the pairing used whenever the coefficient
+group is \(O\).
+\end{proposition}
+\begin{proof}
+The operations vanish for \(p>n\), and the source complexes vanish in
+negative degrees. For \(0\leq p\leq n\), on a term \(u\sigma\) of \(z\) let
+\(\sigma_f=\sigma[0,\ldots,p]\) and \(\sigma_b=\sigma[p,\ldots,n]\) denote
+its front and back faces. For an ordinary cochain \(a\), define
+\(F(a)\) on the term to be \(a(\sigma_f)(T_{0p}u)\sigma_b\).
+For a twisted cochain \(c\), use \(\langle c(\sigma_f),u\rangle\sigma_b\)
+for \(G(c)\). These formulas extend additively in the chain and the
+cochain. The ordinary cap operation of P2-02, T29, defines
+\(\widehat F\). Its boundary identity on a cycle gives
+\(\partial(\widehat F(b))=(-1)^{p+1}\widehat F(\delta b)\), so it is a
+cochain map with the stated target sign.
+
+To verify the four identities, it suffices to take \(u\) a generator
+of the initial fiber. Use \(\sigma_+,\sigma_-\) from the exact sequences.
+The front faces start at the signed copies of \(u\). The back faces
+start at the same signed copies of \(T_{0p}u\). The contribution to
+\(\widehat F(b)\) of the two lifts is
+\[
+b(\sigma_{+,f})\sigma_{+,b}-b(\sigma_{-,f})\sigma_{-,b}.
+\]
+For \(b=p^*a\), both coefficients equal \(a(\sigma_f)\), giving
+\(iF(a)\). Pushing this displayed expression by \(p_*\) for arbitrary
+\(b\) gives the difference of its two cochain values times \(\sigma_b\).
+The same difference is \(\langle (i^*b)(\sigma_f),u\rangle\), giving
+\(G i^*(b)\). For \(b=s^*c\), its two values are \(\langle c(\sigma_f),u\rangle\)
+and the negative of this number. The expression thus gives the sum
+of the back lifts times the first value, namely \(tG(c)\). Applying
+\(s\) to the expression for arbitrary \(b\) gives the sum of the two
+values times \((T_{0p}u)\sigma_b\). Their sum is \((t^*b)(\sigma_f)\),
+so this is \(F t^*(b)\).
+
+Finally \(p^*,s^*,i,t\) are maps of complexes by
+\cref{loc:cover-exact}, also with the reindexed target sign. Since
+\(i,t\) are injective degree by degree, the first and third identities
+and the cochain-map property of \(\widehat F\) show that \(F\) and \(G\)
+commute with the respective differentials. The construction uses no
+change to the prescribed cap operation on the covering chains.
+\end{proof}
+
+\begin{lemma}[Two exact sequences and comparison maps]\label{loc:two-complex-descent}
+Suppose \(F:A\to B\), \(G:A'\to B'\), and \(U:C\to D\) are cochain
+maps. Suppose there are two diagrams of short exact sequences of
+complexes, one with vertical maps ordered \((F,U,G)\) and the other
+with vertical maps ordered \((G,U,F)\), all squares commuting. If
+\(U\) induces an isomorphism in cohomology and \(A,A',B,B'\) have zero
+cohomology in all sufficiently negative degrees, then both \(F\) and
+\(G\) induce isomorphisms in every degree.
+\end{lemma}
+\begin{proof}
+For a cochain map \(f:P\to Q\), set
+\(K(f)^p=Q^p\oplus P^{p+1}\) with differential
+\((q,a)\mapsto(d_Qq+f(a),-d_Pa)\). The cochain-map identity makes the
+square of this differential zero. This is the mapping cone. Projection
+to the second summand, with its negative differential, gives the
+short exact sequence with subcomplex \(Q\) and quotient the degree
+shift of \(P\). In its cohomology sequence, obtained by the lifting
+argument in the proof of \cref{loc:top-detection}, the connecting map is
+induced by \(f\), by lifting a closed \(a\) to \((0,a)\) and taking the
+differential. Thus \(K(f)\) has zero cohomology if and only if \(f\)
+induces cohomology isomorphisms. If both input complexes have zero
+cohomology in sufficiently negative degrees, the same exact sequence
+gives that property for \(K(f)\).
+
+The two diagrams give short exact sequences of the cones with ordered
+terms \((K(F),K(U),K(G))\) and \((K(G),K(U),K(F))\). The sequences are
+exact degreewise on the two summands. Commuting squares ensure that
+their maps commute with the cone differentials. Since \(K(U)\) has
+zero cohomology, the connecting maps give isomorphisms
+\[
+H^p(K(G))\simeq H^{p+1}(K(F)),\qquad
+H^p(K(F))\simeq H^{p+1}(K(G)).
+\]
+Each outer cone therefore has two-periodic cohomology. In any fixed
+degree, repeated use of the inverse of this two-step isomorphism
+reaches a sufficiently negative degree, where the groups are zero.
+The cone criterion then proves the claim.
+\end{proof}
+
+\begin{theorem}[Twisted Poincar\'e duality over the integers]\label{loc:twisted-poincare}
+Let \(M\) be a closed connected \(n\)-manifold and \(O\) its integral
+orientation system. Cap with \([M]_O\) gives isomorphisms
+\[
+H^p(M;\mathbb Z)\xrightarrow{\ \,\simeq\ \,}H_{n-p}(M;O),
+\qquad
+H^p(M;O)\xrightarrow{\ \,\simeq\ \,}H_{n-p}(M;\mathbb Z)
+\]
+in every degree. The second cap pairing uses the canonical evaluation
+\(O\otimes O\to\underline{\mathbb Z}\).
+\end{theorem}
+\begin{proof}
+Use the cochain maps of \cref{loc:cap-transfer}. The maps on cohomology
+depend only on the indicated fundamental class. In fact, if a
+representative changes by \(\partial w\), cap of a closed cochain on
+the cover changes by a boundary by the ordinary cap boundary identity.
+On the base the same identity follows on chains by the first and
+third cap-transfer computations, using any chain instead of \(z\)
+and then the injectivity of \(i\) and \(t\). Specifically, the identity
+\(a\frown\partial w=(-1)^p\partial(a\frown w)+(\delta a)\frown w\)
+on the cover implies the same equation for each of the two base
+coefficient choices after applying its respective injection. Thus
+closed cochains give well-defined pairings with the class.
+
+The dual of the first exact chain sequence in \cref{loc:cover-exact},
+with maps \((p^*,i^*)\), lies over the first reindexed exact chain
+sequence with maps \((i,p_*)\). The vertical maps are
+\((F,\widehat F,G)\). The second dual sequence, with maps \((s^*,t^*)\),
+lies over the reindexed one with maps \((t,s)\), and the vertical maps
+are \((G,\widehat F,F)\). These are the two diagrams of
+\cref{loc:two-complex-descent}. The middle map is ordinary Poincar\'e
+duality by P2-02, T30, because \(\widehat z\) represents the fundamental
+class of the closed canonically oriented cover. This applies also
+if the cover is disconnected, with the tautological orientation on
+each component. The singular chain and cochain complexes split as
+direct sums over its two components, and cap acts on the two summands
+separately.
+
+The two cochain sources have zero cohomology in negative degrees.
+The target in negative degree \(p\) has homology in degree \(n-p>n\),
+which is zero by \cref{loc:top-detection} in the ordinary case and by
+the vanishing proved in \cref{loc:fundamental-class} in the twisted
+case. The two-complex comparison now gives both isomorphisms.
+\end{proof}
+
+\begin{example}[The real projective plane]\label{loc:rp2}
+For \(M=\mathbb{RP}^2\), the orientation transport acts by \(-1\)
+along the loop whose lift joins a point of \(S^2\) to its antipode.
+The four groups in degrees \(0,1,2\) are as follows.
+\[
+\begin{array}{c|ccc}
+ &0&1&2\\ \hline
+H_q(M;\mathbb Z)&\mathbb Z&\mathbb Z/2&0\\
+H_q(M;O)&\mathbb Z/2&0&\mathbb Z\\
+H^q(M;\mathbb Z)&\mathbb Z&0&\mathbb Z/2\\
+H^q(M;O)&0&\mathbb Z/2&\mathbb Z
+\end{array}
+\]
+The top twisted homology is generated by \([M]_O\).
+\end{example}
+\begin{proof}
+The antipodal quotient \(q:S^2\to\mathbb{RP}^2\) is a two-sheeted
+covering, since a sufficiently small open coordinate neighborhood in
+the sphere is disjoint from its antipode. The quotient is a closed
+connected manifold. Compactness and connectedness follow by taking
+the image of the sphere. Two distinct pairs of antipodes have disjoint
+invariant open neighborhoods, proving Hausdorffness, and the images
+of a countable basis are a basis since the quotient map is open.
+The antipodal map on \(S^2\) has degree \(-1\) by the reflection
+calculation of P2-02, T21. Its action on the fundamental class thus
+multiplies by \(-1\). Restricting through the map of deleted-point pairs
+shows that it sends each local orientation to the negative of the
+chosen local orientation at the antipodal point. At each point of the sphere, take the local
+orientation generator and transport it to the base by the local
+homeomorphism \(q\). The two points of a fiber give the two opposite
+generators, so this identifies \(q\) with the orientation double
+cover, by the local descriptions through the sheets. Lifting a loop
+joining the two sheets then gives the indicated sign.
+
+For the ordinary groups, use the cellular models of the sphere and
+of projective space in P2-02, T20--T21. There is one cell in each of
+degrees zero, one, two in \(M\), with differentials \(d_2=2\) and
+\(d_1=0\). The one-cell is a circle loop and has equal endpoints.
+The boundary of the two-cell goes twice around that circle by the
+antipodal quotient on the equator. For \(S^2\) the groups are
+\(\mathbb Z,0,\mathbb Z\) in degrees zero through two. In the first
+exact sequence of \cref{loc:cover-exact}, the vanishing of
+\(H_3(M;\mathbb Z)\) and \(H_2(M;\mathbb Z)\) makes \(i_*\) an
+isomorphism in degree two. Degree one vanishes for the twisted
+system, since both \(H_2(M;\mathbb Z)\) and \(H_1(S^2;\mathbb Z)\)
+are zero. In degree zero the exact segment has
+\(H_1(M;\mathbb Z)\simeq\mathbb Z/2\) injecting into \(H_0(M;O)\),
+and its image is the whole group because
+\(H_0(S^2;\mathbb Z)\to H_0(M;\mathbb Z)\) is an isomorphism.
+These zero-degree generators are the classes of any points, which
+the projection maps to each other. This computes the two homology
+rows. The cohomology rows follow from \cref{loc:twisted-poincare}.
+The identification of the top generator follows from
+\cref{loc:fundamental-class} and \(i_*\) in degree two.
+\end{proof}
+% SOURCE-END chapters/02-local-duality.tex
+% SOURCE-BEGIN chapters/03-compact-derham.tex
+\chapter{Integration with compact supports}
+\label{ch:compact-derham}
+
+Throughout this chapter a smooth manifold is finite-dimensional,
+Hausdorff, second-countable, and without boundary. All scalar
+coefficients are real. We use the ordinary comparison from P2-02, T33
+in two parts. First, integration on smooth singular simplices is a
+natural cochain map from differential forms and is a quasi-isomorphism
+to smooth singular cochains. Second, restriction from ordinary to
+smooth singular cochains is a quasi-isomorphism. These are respectively
+the integration theorem and the smooth singular comparison proved
+there, recorded in the appendix under
+\hyperref[input:P202-T33-INTEGRATION]{ordinary integration} and
+\hyperref[input:P202-T33-SMOOTH]{smooth singular comparison}.
+An open submanifold satisfies the same hypotheses. On the empty
+manifold all three complexes are zero in each degree, so the
+comparison applies there as well. The argument below passes from
+these ordinary comparisons to the compactly supported one.
+
+\section{Restriction away from a compact set}
+
+Write \(\Omega^q(M)\) for smooth differential forms on \(M\), with
+exterior derivative \(d\). The support of a form is the closure of
+the set of points where it is nonzero. Forms with compact support
+give a subcomplex \(\Omega_c^*(M)\), since on any open set on which
+a form is zero its derivative is also zero. For a compact subset
+\(K\subset M\) put \(U_K=M\setminus K\). As \(K\) increases the
+open sets \(U_K\) decrease, with restriction maps between the
+corresponding form complexes. The index set of compact subsets is
+directed by inclusion because finite unions of compact sets are
+compact.
+
+\begin{lemma}[Smooth cutoff about a compact set]\label{dr:cutoff}
+For every compact \(K\subset M\) there is a smooth function
+\(\chi:M\to[0,1]\) with compact support, identically one on a
+neighborhood of \(K\).
+\end{lemma}
+
+\begin{proof}
+Use \(\chi=0\) when \(K\) is empty. Otherwise choose around every
+point in \(K\) a chart centered at that point and radii
+\(0<\rho<R\) with the closed coordinate ball of radius \(R\) inside
+the chart image. To give a smooth cutoff on such a chart, put
+\(\theta(t)=e^{-1/t}\) for \(t>0\) and \(\theta(t)=0\) for
+\(t\le 0\). On \(t>0\) each derivative is a polynomial in \(1/t\)
+times \(e^{-1/t}\). These expressions, also after division by \(t\),
+tend to zero at zero, since for any nonnegative integer \(m\),
+\(s^m e^{-s}\to0\) as \(s\to\infty\), by the exponential series.
+This proves inductively that all derivatives extend by zero and
+that \(\theta\) is smooth. In coordinates \(x\) use
+\[
+  \chi_{\rho,R}(x)=
+  \frac{\theta(R^2-\|x\|^2)}
+       {\theta(R^2-\|x\|^2)+\theta(\|x\|^2-\rho^2)} .
+\]
+The denominator is positive everywhere, because \(\rho<R\).
+The function equals one on the smaller ball and is zero outside
+the larger ball. The inverse chart carries the larger closed ball
+to a compact subset of the chart domain. Extension by zero to \(M\)
+is smooth because every point outside that compact subset has an
+open neighborhood disjoint from it. In dimension zero a chart is
+a single point and the same formula gives the function equal to
+one there. Select finitely many smaller balls covering \(K\), with
+cutoffs \(\chi_1,\ldots,\chi_r\), and use
+\(\chi=1-\prod_{i=1}^r(1-\chi_i)\). It is one on their union and
+its support lies in the union of the finitely many larger compact
+sets. This also applies when \(M\) is compact and \(K=M\).
+\end{proof}
+
+\begin{lemma}[Forms outside compact sets]\label{dr:infinity-surjection}
+Put
+\[
+  \Omega_\infty^*(M)=\varinjlim_{K\subset M\,\mathrm{compact}}
+                         \Omega^*(U_K).
+\]
+The restriction map \(r_\infty:\Omega^*(M)\to\Omega_\infty^*(M)\)
+is degreewise surjective, with kernel \(\Omega_c^*(M)\).
+\end{lemma}
+
+\begin{proof}
+In this direct limit a representative over \(U_K\) and one over
+\(U_L\) agree if their restrictions agree over \(U_H\) for some
+compact \(H\supset K\cup L\). In particular a global form maps to
+zero exactly when it vanishes on \(U_H\) for some compact \(H\).
+Since compact subsets are closed in \(M\), this is equivalent to
+compact support. Given a representative \(\beta\in\Omega^q(U_K)\),
+take \(\chi\) from \cref{dr:cutoff}. The form \((1-\chi)\beta\)
+is zero near \(K\) within \(U_K\), so it extends by zero smoothly
+across \(K\). Its restriction to the complement of
+\(K\cup\operatorname{supp}\chi\) is \(\beta\). The global extension
+therefore maps to the given class.
+\end{proof}
+
+\section{Comparison for relative complexes}
+
+For a map \(r:C^*\to D^*\) of cochain complexes, use the relative
+cone convention
+\[
+  R(r)^q=C^q\oplus D^{q-1},
+  \qquad d_R(c,b)=(dc,rc-db).
+\]
+Here \(d_R^2=0\) follows from \(r\) commuting with the
+differentials. The complex \(D[-1]\) in degree \(q\) has
+\(D^{q-1}\) and differential \(-d\). Inclusion in the second
+summand and projection onto the first give a short exact
+sequence \(0\to D[-1]\to R(r)\to C\to 0\).
+
+\begin{lemma}[Two terms determine a comparison]\label{dr:exact-comparison}
+In a commuting map of degreewise short exact sequences of
+cochain complexes, quasi-isomorphisms on any two terms imply
+a quasi-isomorphism on the third. In particular a commuting
+square of cochain maps \(r:C\to D\), \(r':C'\to D'\) induces a
+quasi-isomorphism \(R(r)\to R(r')\) when the comparisons
+\(C\to C'\) and \(D\to D'\) are quasi-isomorphisms.
+\end{lemma}
+
+\begin{proof}
+In a short exact sequence \(0\to A\to B\to E\to0\), lift a cocycle
+of \(E\) to \(B\) and take its differential, which comes from a
+cocycle of \(A\). Two lifts differ by an element of \(A\), so
+their resulting cocycles differ by its coboundary.
+Changing the input by a coboundary allows the
+corresponding change of the lift by a differential from \(B\).
+This gives the connecting map. It is natural because a
+comparison takes a chosen lift and its differential to a
+lift and its differential in the second sequence.
+
+The resulting cohomology sequence is exact. At \(H^*(B)\),
+a closed element whose image is a coboundary in \(E\) can be
+corrected by the differential of a lift of that primitive,
+leaving a cocycle in \(A\). At \(H^*(E)\), a zero connecting
+class allows the lift to be corrected by an element of \(A\)
+to make it closed. At \(H^*(A)\), if an element becomes the
+differential of a primitive in \(B\), the image of that
+primitive is a cocycle in \(E\) whose connecting class is the
+given element. In each case the preceding image lies in the
+following kernel by construction.
+
+In two corresponding five-term segments of exact groups,
+suppose the four arrows away from the middle are isomorphisms.
+For injectivity of the middle arrow, an element sent to zero
+maps to zero at the next position by injectivity there, so it
+lifts to the previous position. The image of this lift comes
+from the first position in the lower row. Correct the lift
+using a corresponding element at the first position upstairs,
+then use injectivity at the previous position to make it zero.
+For surjectivity, take an element in the lower middle position,
+lift its image at the fourth position upstairs and use
+injectivity at the fifth to conclude the lift comes from the
+upper middle. The difference in the lower row comes from the
+second position, whose comparison is surjective. This proves the
+five-term assertion. The segments centered at \(H^q(A)\),
+\(H^q(B)\), and \(H^q(E)\) have their other four terms from
+the other two complexes, in the appropriate adjacent degrees.
+This yields the two-out-of-three statement. For the cone square
+the comparisons on \(D[-1]\) and \(C\) are quasi-isomorphisms,
+so the comparison on the middle cones is one as well.
+\end{proof}
+
+\begin{lemma}[A surjective restriction and its kernel]\label{dr:cone-kernel}
+If \(r:C^*\to D^*\) is degreewise surjective, then
+\(\ker r\to R(r)\), \(c\mapsto(c,0)\), is a natural
+quasi-isomorphism.
+\end{lemma}
+
+\begin{proof}
+The quotient of \(R(r)\) by the image of \(\ker r\) identifies
+degreewise with \(D^q\oplus D^{q-1}\) by
+\((c,b)\mapsto(rc,b)\). Surjectivity gives the identification.
+Under it the differential is \((a,b)\mapsto(da,a-db)\).
+The degree-minus-one map \(h(a,b)=(b,0)\) satisfies
+\(dh+hd=\mathrm{id}\) on this quotient. Its cohomology is zero,
+so the long exact sequence of the quotient, established in
+\cref{dr:exact-comparison}, gives the stated quasi-isomorphism.
+The kernel inclusion commutes with every square of restriction
+maps, giving naturality.
+\end{proof}
+
+For a space \(X\) let \(C^*(X)\) denote ordinary real singular
+cochains. For a smooth manifold \(X\) let \(C_{\mathrm{sm}}^*(X)\)
+denote real smooth singular cochains. Each is the linear dual
+of the chain complex freely spanned by the corresponding
+simplices. For an open submanifold \(U\subset X\), relative
+cochains \(C^*(X,U)\) and \(C_{\mathrm{sm}}^*(X,U)\) are
+the kernels of restriction. For each cochain degree the
+restriction is surjective: extend a function on the basis
+of simplices in \(U\) to the basis of all simplices in \(X\)
+by assigning zero to the other simplices. This extension is
+used only degreewise.
+
+\begin{proposition}[Relative comparison at a compact set]\label{dr:fixed-support}
+For every compact \(K\subset M\), integration gives a
+quasi-isomorphism
+\[
+ R\bigl(\Omega^*(M)\to\Omega^*(U_K)\bigr)
+ \longrightarrow
+ R\bigl(C_{\mathrm{sm}}^*(M)\to C_{\mathrm{sm}}^*(U_K)\bigr).
+\]
+The comparison
+\(C^*(M,U_K)\to C_{\mathrm{sm}}^*(M,U_K)\) is a
+quasi-isomorphism as well. The two maps commute with enlarging
+\(K\) and with smooth maps of pairs.
+\end{proposition}
+
+\begin{proof}
+The integration map \(I\) in degree \(q\) assigns to a form
+\(\omega\) the cochain with value
+\(\int_{\Delta^q}\sigma^*\omega\) on a smooth singular
+simplex \(\sigma\). The ordinary theorem from P2-02, T33
+gives quasi-isomorphisms on \(M\) and \(U_K\), with
+commutation with restriction. Thus \((\alpha,\beta)\mapsto
+(I\alpha,I\beta)\) is a cochain map of relative cones and
+is a quasi-isomorphism by \cref{dr:exact-comparison}.
+
+Restriction to smooth cochains is a quasi-isomorphism on
+\(M\) and \(U_K\) by the smooth
+singular comparison in P2-02, T33. Apply
+\cref{dr:exact-comparison} to the two short exact
+restriction sequences with relative kernels. This gives the
+second assertion. Enlarging \(K\) restricts the open
+complement and fixes the absolute complexes.
+For a smooth map of pairs \(f:(M,U_K)\to(N,U_L)\),
+the pullbacks commute with restriction. Integration is
+natural by composition of pullbacks along a simplex.
+Restriction to smooth cochains is natural because
+composition with \(f\) sends smooth simplices to smooth
+simplices.
+\end{proof}
+
+\section{The compact support comparison}
+
+\begin{lemma}[Cohomology of a filtered direct limit]\label{dr:filtered-colimit}
+For a directed system of cochain complexes the natural map
+from the direct limit of their cohomologies to the cohomology
+of their degreewise direct limit is an isomorphism. In
+particular a compatible family of quasi-isomorphisms induces
+a quasi-isomorphism of direct-limit complexes.
+\end{lemma}
+
+\begin{proof}
+An element of a direct limit is represented at one stage,
+and equality between two representatives is witnessed at a
+common later stage. Every cocycle in the direct limit is
+therefore represented by a cocycle after advancing to a
+stage at which its differential is zero. This gives
+surjectivity. If a cocycle from a stage becomes a
+coboundary in the direct limit, represent a primitive at
+some stage. At a common later stage its differential
+equals the image of the cocycle, proving injectivity.
+These constructions commute with maps of systems. If all
+cohomology comparisons of a system are isomorphisms, their
+inverses commute with the transition maps, so their direct
+limit is an isomorphism.
+\end{proof}
+
+Define ordinary and smooth singular cochains with compact
+supports by
+\[
+\begin{aligned}
+ C_c^*(M)&=\varinjlim_{K\subset M\,\mathrm{compact}}
+                      C^*(M,U_K),\\
+ C_{\mathrm{sm},c}^*(M)&=
+           \varinjlim_{K\subset M\,\mathrm{compact}}
+                      C_{\mathrm{sm}}^*(M,U_K).
+\end{aligned}
+\]
+The transition maps are inclusions of kernels inside the
+absolute cochain complexes. Consequently the direct limits
+identify with the unions of these subcomplexes. A cochain in either
+union vanishes on every corresponding simplex lying wholly in
+the complement of some compact set. Write
+\[
+ H_c^q(M;\mathbb R)=\varinjlim_K H^q(M,U_K;\mathbb R).
+\]
+By \cref{dr:filtered-colimit} this is the cohomology of
+\(C_c^*(M)\).
+
+\begin{theorem}[Compactly supported de Rham comparison]\label{dr:compact-de-rham}
+Integration defines a cochain map
+\(I_c:\Omega_c^*(M)\to C_{\mathrm{sm},c}^*(M)\).
+It is a quasi-isomorphism, as is the restriction
+\(\rho_c:C_c^*(M)\to C_{\mathrm{sm},c}^*(M)\).
+In particular integration induces
+\[
+  \Phi_M=H^q(\rho_c)^{-1}H^q(I_c):
+  H^q(\Omega_c^*(M))\xrightarrow{\;\cong\;}H_c^q(M;\mathbb R).
+\]
+\end{theorem}
+
+\begin{proof}
+For \(\alpha\in\Omega_c^q(M)\) choose a compact \(K\)
+containing its support. Every smooth simplex with image
+in \(U_K\) has zero pullback of \(\alpha\). Thus \(I\alpha\)
+lies in \(C_{\mathrm{sm}}^q(M,U_K)\). Its representative
+is the same absolute cochain at all larger compacts. This
+defines \(I_c\), commuting with the differentials by
+ordinary integration.
+
+The relative form cones have direct limit \(R(r_\infty)\): the first
+coordinate stays in \(\Omega^*(M)\), and the second has limit
+\(\Omega_\infty^{*-1}(M)\). This degreewise identification respects the
+cone differential. The map \(r_\infty\) is surjective by
+\cref{dr:infinity-surjection}. Thus \cref{dr:cone-kernel} gives a
+quasi-isomorphism from \(\Omega_c^*(M)\) to the limit, sending \(\alpha\)
+to the class of \((\alpha,0)\). Representatives at two compacts containing
+its support agree at their union.
+
+On the smooth singular side, the kernel inclusions
+\[
+ C_{\mathrm{sm}}^*(M,U_K) \longrightarrow
+ R\bigl(C_{\mathrm{sm}}^*(M)\to C_{\mathrm{sm}}^*(U_K)\bigr),
+ \qquad c\longmapsto(c,0),
+\]
+are quasi-isomorphisms by \cref{dr:cone-kernel} and
+degreewise surjectivity of cochain restriction. Taking
+direct limits preserves this assertion by
+\cref{dr:filtered-colimit}. By
+\cref{dr:fixed-support,dr:filtered-colimit}, taking
+direct limits of the cone integration maps also gives a
+quasi-isomorphism. At any compact \(K\) containing the
+support of \(\alpha\), its cone representative
+\((\alpha,0)\) goes to \((I\alpha,0)\). This is exactly
+the image under the kernel inclusion of the relative
+cochain defining \(I_c\). Thus the comparison triangle
+commutes on cochains in the direct limit. The other maps
+in it induce isomorphisms in cohomology, so \(I_c\) does
+as well. Finally \(\rho_c\) is the direct limit of the
+relative comparisons of \cref{dr:fixed-support}, hence a
+quasi-isomorphism. This proves the formula for \(\Phi_M\).
+\end{proof}
+
+\begin{theorem}[Naturality for proper smooth maps]\label{dr:proper-naturality}
+If \(f:M\to N\) is smooth and proper, meaning that compact
+sets have compact inverse images, then
+\[
+   \Phi_M\circ f^*_{\mathrm{dR},c}
+     =f^*_{\mathrm{sing},c}\circ \Phi_N.
+\]
+Here the pullback on de Rham cohomology is induced by
+pulling back compactly supported forms, and the singular
+pullback is induced by the compact-support direct systems
+of relative cochains.
+\end{theorem}
+
+\begin{proof}
+Suppose \(K\subset N\) is compact and put
+\(L=f^{-1}(K)\), which is compact by properness. If a
+form is zero on \(N\setminus K\), its pullback is zero
+on \(M\setminus L\). The pair map
+\[
+ f:(M,M\setminus L)\longrightarrow (N,N\setminus K)
+\]
+gives pullbacks on ordinary and smooth relative cochains.
+A simplex contained in \(M\setminus L\) maps into
+\(N\setminus K\), so the pulled-back cochains satisfy the
+required kernel condition. If \(K\) increases then
+\(L\) increases, and these pair maps commute with
+the inclusions of kernels used as the transition maps.
+Thus the pullbacks are defined on the direct limits.
+They respect composition and identity by using inverse
+images of compact sets and the corresponding composition
+and identity of pair maps.
+
+For a smooth singular simplex \(\sigma\) into \(M\),
+\[
+  \int_{\Delta^q}\sigma^*(f^*\omega)
+  =\int_{\Delta^q}(f\circ\sigma)^*\omega .
+\]
+This gives commutation for \(I_c\). Restricting a cochain and pulling it
+back agree in either order on each smooth simplex, giving commutation
+for \(\rho_c\). Passing to cohomology and inverting \(H^q(\rho_c)\)
+gives the asserted equality.
+\end{proof}
+% SOURCE-END chapters/03-compact-derham.tex
+\backmatter
+\markboth{Earlier proofs used in this volume}{Earlier proofs used in this volume}
+% SOURCE-BEGIN proof-inputs.tex
+\chapter*{Earlier proofs used in this volume}
+\addcontentsline{toc}{chapter}{Earlier proofs used in this volume}
+
+The labels below refer to proved results in the MathGenome lecture
+notes for P2-02 (sections T05 etc.) and P1-03 (Chapter 11).
+The dependency table locates every cited proof in the frozen source.
+
+\section*{Chain complexes and products}
+
+\paragraph{P202-T16: exactness of a pair.}
+\label{input:P202-T16}
+The singular chains of a subspace span a subset of the simplex basis.
+With ordinary coefficients in a commutative unital ring, inclusion and
+quotient give the natural short exact sequence of chain complexes and
+the long exact homology sequence of the pair. The connecting map lifts
+a quotient cycle and takes its boundary in the subcomplex. The same
+boundary construction yields the long exact sequence for a short exact
+sequence of other complexes.
+
+\paragraph{P202-T17: small chains and excision.}
+\label{input:P202-T17}
+For an open cover, the chain complex spanned by the simplices contained
+in individual cover members includes by a chain homotopy equivalence
+into ordinary singular chains. The relative version uses the
+subspace's restricted cover. Excision applies when the closure of the
+removed subset lies in the interior of the subspace of a pair. This
+is the subdivision and subdivision-homotopy argument of T17. With two
+open members the small-chain complex is the sum of their singular
+complexes.
+
+\paragraph{P202-T23: free chain comparison.}
+\label{input:P202-T23}
+A quasi-isomorphism of bounded-below degreewise free chain complexes
+is a chain homotopy equivalence, and taking the cochain dual with
+values in any module preserves that equivalence. The cone is an
+acyclic bounded-below complex of free modules. Inductively split
+the surjections onto its cycle modules, starting at the lowest
+degree. The resulting contraction proves the comparison.
+
+\paragraph{P202-T24 and P202-T25: the cup formulas.}
+\label{input:P202-T24}\label{input:P202-T25}
+On a simplex the cup cochain evaluates the two cochains on the
+overlapping front and back faces. Its coboundary satisfies the
+Leibniz identity. The product is natural, associative, unital, and
+graded-commutative in cohomology. For two open subspaces the formula
+descends to relative cohomology of their union via small chains.
+
+\paragraph{P202-T26: Alexander--Whitney and shuffle.}
+\label{input:P202-T26}
+For arbitrary spaces and a commutative unital coefficient ring,
+Alexander--Whitney and the oriented shuffle give natural chain maps
+between the singular chains of a product and the tensor total
+complex, with natural homotopies to the two identities. The tensor
+boundary on bidegree $(p,q)$ has second term sign $(-1)^p$.
+Naturality gives preservation of each of the subcomplexes belonging
+to one factor being replaced by a subspace; hence the maps and
+homotopies preserve their sums. This last preservation also has an
+explicit Lean implementation.
+
+\paragraph{P103-PID-FREE and P103-KUNNETH: algebra over a PID.}
+\label{input:P103-PID-FREE}\label{input:P103-KUNNETH}
+Every submodule of a free module over a principal ideal domain is free,
+including for arbitrary rank. For nonnegative degreewise free
+complexes over a PID, the cycle tensor map into homology of the total
+complex is injective, with cokernel the degree-shifted direct sum
+of first Tor groups of the homology modules. The sequence is natural
+and admits a splitting obtained from choices of sections onto boundary
+modules. The splitting is noncanonical.
+
+\section*{Coverings and manifold duality}
+
+\paragraph{P202-T05 and P202-T07: lifting and the universal cover.}
+\label{input:P202-T05}\label{input:P202-T07}
+Paths and homotopies lift uniquely after their starting lifts are
+specified. A path-connected, locally path-connected, semilocally
+simply connected space admits a simply connected universal covering.
+Chapter 2 verifies these local assumptions for a connected CW complex.
+
+\paragraph{P202-T09: CW complexes.}
+\label{input:P202-T09}
+We use the Hausdorff CW structure with characteristic disks, the
+skeletal attaching quotients, closure-finiteness and the weak topology
+with respect to the disks. The local covering hypotheses and the
+containment of compact sets in finite subcomplexes are proved in
+Chapter 2.
+
+\paragraph{P202-T20 and P202-T21: cellular comparison and calculation.}
+\label{input:P202-T20}\label{input:P202-T21}
+The groups of successive CW skeletal pairs, equipped with the
+connecting boundary followed by quotient, form the cellular
+complex and compute ordinary singular homology. The degrees of
+the attaching maps into the corresponding quotient spheres give
+its differential. For the real projective plane's one-cell-per-degree
+presentation, the boundary in degree two is multiplication by two
+and the boundary in degree one is zero. The antipodal map on the
+covering $2$-sphere reverses its orientation.
+
+\paragraph{P202-T29-LOCAL: local orientations.}
+\label{input:P202-T29-LOCAL}
+For a finite-dimensional boundaryless manifold the relative local
+integral homology group at a point is infinite cyclic in the
+dimension of the manifold. Chart orientations are local choices of
+generator. The transition signs are locally constant, as seen by
+restriction of a small ball class, and the two generators form the
+orientation double cover.
+
+\paragraph{P202-T29-TOP: top-degree detection.}
+\label{input:P202-T29-TOP}
+For compact $K$ in a Hausdorff second-countable finite-dimensional
+boundaryless $n$-manifold, ordinary $H_j(M,M\setminus K;\Z)$ is zero
+for $j>n$. In degree $n$ restriction to the individual local
+groups at points of $K$ is injective. These two parts of the
+compact-orientation proof do not require a global orientation.
+The exact Lean statements are the separate results
+\texttt{aboveDimension} and \texttt{localDetection}; the chapter
+also explains the unoriented gluing argument.
+
+\paragraph{P202-T29-FUND: the ordinary fundamental class.}
+\label{input:P202-T29-FUND}
+For a compact oriented Hausdorff second-countable $n$-manifold
+without boundary, there exists a unique integral homology class
+in degree $n$ with the prescribed local generators. This holds
+componentwise on a finite disjoint union.
+
+\paragraph{P202-T29-CAP and P202-T30: cap and ordinary duality.}
+\label{input:P202-T29-CAP}\label{input:P202-T30}
+The ordinary front-back cap has the identity
+$\partial(a\cap c)=(-1)^p(a\cap\partial c-\delta a\cap c)$ for $a$ of
+degree $p$. In a compact integrally oriented Hausdorff
+second-countable $n$-manifold without boundary, cap with the
+ordinary fundamental class is an isomorphism
+$H^p(M;\Z)\to H_{n-p}(M;\Z)$. It applies componentwise to a finite
+disjoint union. In the local-coefficient proof it is applied only
+on the oriented double cover.
+
+\section*{Ordinary de Rham comparison}
+
+\paragraph{P202-T33-SMOOTH: smooth and continuous singular chains.}
+\label{input:P202-T33-SMOOTH}
+For a finite-dimensional Hausdorff second-countable smooth manifold
+without boundary, the inclusion of smooth singular chains with real
+coefficients into continuous singular chains induces an isomorphism
+in ordinary homology. Restriction of real cochains induces the
+natural ordinary cohomology isomorphism. The same theorem applies
+to every open submanifold.
+
+\paragraph{P202-T33-INTEGRATION: ordinary integration.}
+\label{input:P202-T33-INTEGRATION}
+In the same class of manifolds, integration of the pullback form
+over each oriented smooth singular simplex is a natural map of
+cochain complexes and induces an isomorphism from ordinary
+de Rham cohomology to smooth singular cohomology. We use the
+underlying ordinary isomorphism in the relative cone argument.
+% SOURCE-END proof-inputs.tex
+% SOURCE-BEGIN bibliography.tex
+\chapter*{Sources}
+\addcontentsline{toc}{chapter}{Sources}
+
+\begin{description}
+\item[P2-02] MathGenome, \emph{Basic Algebraic Topology and
+Riemannian Geometry}, 2026. See the preceding reference section
+for the exact reused results.
+\item[P1-03] MathGenome, \emph{Algebra Core}, 2026.
+Chapter 11 contains the required algebraic Künneth theorem and
+arbitrary-rank freeness over a principal ideal domain.
+\item[Hatcher] Allen Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\href{https://pi.math.cornell.edu/~hatcher/AT/ATpage.html}{Author's edition}.
+Section 3.2 discusses cohomological products and Section 3.H local
+coefficients. Use the \href{https://pi.math.cornell.edu/~hatcher/AT/Pduality.pdf}
+{author's correction to p.~335} for twisted duality.
+\item[Munkres et al.] James R. Munkres, Steven G. Krantz, and
+Harold R. Parks, \emph{Elements of Algebraic Topology}, 2nd ed.,
+CRC Press, 2025. Chapter 7 develops chain products.
+\item[Bredon] Glen E. Bredon, \emph{Topology and Geometry},
+Springer, 1993. Chapter VI, Sections 3--4, treats the cross and
+cup products and their coefficient conditions.
+\item[Miller] Haynes Miller, \emph{Lectures on Algebraic Topology},
+MIT 18.905--18.906, revision of 27 August 2021.
+\href{https://math.mit.edu/~hrm/papers/lectures-905-906.pdf}{Author's notes}.
+Sections 31 and 34--37 and Remark 62.4 give local systems
+and their role in duality.
+\item[Sun] Fang Sun, \emph{An elementary proof for Poincare Duality
+with local coefficients}, 2017.
+\href{https://arxiv.org/abs/1709.00569}{arXiv:1709.00569}.
+This is a comparison source for the orientation-cover construction.
+\item[Bott--Tu] Raoul Bott and Loring W. Tu,
+\emph{Differential Forms in Algebraic Topology}, Springer, 1982.
+Chapter I treats compact supports and relative form complexes.
+\item[Viaclovsky] Jeff A. Viaclovsky, \emph{Algebraic Topology
+250AB}, UC Irvine, 2020--2021. Sections 13--14 treat compactly
+supported forms and extension by zero.
+\end{description}
+% SOURCE-END bibliography.tex
+\end{document}

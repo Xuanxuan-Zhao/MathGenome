@@ -1,3 +1,8 @@
+# 0.38.0 — Algebraic Topology: Products, Local Systems, and Compact Supports
+
+- Add TOP-03 with 48 accepted goals and 28 numbered results on relative products and Künneth comparisons, local systems and duality, and compactly supported de Rham cohomology.
+- Add `MathGenome.AlgebraicTopologyDeepening`, the 28-page lecture, and reviewed source links.
+
 # 0.37.0 — Time–Frequency, Group Fourier Analysis, and Further Estimates
 
 - Add AN-06-02 with 125 verified Lean goals and 44 numbered lecture results.
