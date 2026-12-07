@@ -250,3 +250,7 @@ calls the implementation of
 [Mathlib's Besicovitch covering theorem at the pinned commit](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/MeasureTheory/Covering/Besicovitch.lean#L854-L861),
 by Sébastien Gouëzel. Copyright (c) 2021 Sébastien Gouëzel.
 The Mathlib file is distributed under the Apache License 2.0.
+
+## GEO-01-01 · Open immersion for an affine localization
+
+[FiniteProjectiveLineModel.lean](MathGenome/Internal/AlgebraicGeometry01/SchemeFoundations/FiniteProjectiveLineModel.lean#L260-L269) uses the proof pattern from Andrew Yang’s [`IsOpenImmersion.of_isLocalization`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/OpenImmersion.lean#L340-L351). The local proof transports the canonical principal localization via an explicit scheme isomorphism and applies it to projective-chart overlaps. Copyright (c) 2021 Andrew Yang. All rights reserved. The upstream file is distributed under the [Apache License 2.0](LICENSES/Apache-2.0.txt).

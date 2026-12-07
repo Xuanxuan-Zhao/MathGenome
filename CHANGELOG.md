@@ -1,3 +1,8 @@
+# 0.40.0 — Foundations of Algebraic Geometry
+
+- Add GEO-01-01 with 348 accepted goals and 99 numbered results on affine and projective varieties, schemes and morphisms, coherent sheaves and cohomology, divisors and curves, intersection theory, and algebraic surfaces.
+- Add `MathGenome.AlgebraicGeometry01`, the 84-page combined lecture, and reviewed source links.
+
 # 0.39.0 — Smooth Manifolds and Manifold Calculus
 
 - Add GEO-06 with 200 accepted goals and 67 numbered results on smooth manifolds, tangent and normal bundles, flows and Frobenius, Stokes and corners, tubular neighborhoods, fiber integration, and degree.

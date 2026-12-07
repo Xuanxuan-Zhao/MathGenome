@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.39.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.40.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -46,6 +46,7 @@ The table lists the lecture notes accompanying MathGenome v0.39.0. The PDF and L
 | AN-06-02 | [Time–Frequency, Group Fourier Analysis, and Further Estimates](notes/HarmonicAnalysis02/AN-06-02.pdf) | 50 | [`paper.tex`](sources/HarmonicAnalysis02/paper.tex) |
 | TOP-03 | [Algebraic Topology: Products, Local Systems, and Compact Supports](notes/AlgebraicTopologyDeepening/TOP-03.pdf) | 28 | [`paper.tex`](sources/AlgebraicTopologyDeepening/paper.tex) |
 | GEO-06 | [Smooth Manifolds and Manifold Calculus](notes/SmoothManifoldCalculus/GEO-06.pdf) | 71 | [`paper.tex`](sources/SmoothManifoldCalculus/paper.tex) |
+| GEO-01-01 | [Foundations of Algebraic Geometry](notes/AlgebraicGeometry01/GEO-01-01.pdf) | 84 | [`paper.tex`](sources/AlgebraicGeometry01/paper.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -104,6 +105,8 @@ The [AN-06-02 source map](notes/HarmonicAnalysis02/reviewed-source-map.json) lin
 The [TOP-03 reviewed source map](notes/AlgebraicTopologyDeepening/reviewed-source-map.json) links 28 numbered results to PDF, LaTeX, and Lean declarations. The [split LaTeX master](notes/AlgebraicTopologyDeepening/algebraic-topology-deepening.tex) and [source ZIP](notes/AlgebraicTopologyDeepening/TOP-03-latex.zip) reproduce the lecture.
 
 The [GEO-06 reviewed source map](notes/SmoothManifoldCalculus/reviewed-source-map.json) links 67 numbered results to PDF, LaTeX, and Lean declarations. The [combined LaTeX master](notes/SmoothManifoldCalculus/smooth-manifolds-and-manifold-calculus.tex) and [source ZIP](notes/SmoothManifoldCalculus/GEO-06-latex.zip) reproduce the 71-page lecture. See the [reviewed errata](notes/SmoothManifoldCalculus/勘误.md) and [complete correction record](notes/SmoothManifoldCalculus/approved-source-corrections.json).
+
+The [GEO-01-01 reviewed source map](notes/AlgebraicGeometry01/reviewed-source-map.json) links 99 numbered results to PDF, LaTeX, and Lean declarations. The [combined LaTeX master](notes/AlgebraicGeometry01/GEO-01-01.tex) and [source ZIP](notes/AlgebraicGeometry01/GEO-01-01-latex.zip) reproduce the 84-page lecture.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).
