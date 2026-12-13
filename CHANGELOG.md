@@ -1,3 +1,8 @@
+# 0.41.0 — Foundations of Algebraic Geometry, Volume 2
+
+- Add GEO-01-02 with 761 accepted goals and 79 numbered results on surfaces, descent and stacks, moduli, étale cohomology, derived geometry and duality, invariant theory, differential operators, toric and tropical geometry, birational models, and motives.
+- Add `MathGenome.AlgebraicGeometry02`, the two-part lecture (119 pages), and reviewed source links.
+
 # 0.40.0 — Foundations of Algebraic Geometry
 
 - Add GEO-01-01 with 348 accepted goals and 99 numbered results on affine and projective varieties, schemes and morphisms, coherent sheaves and cohomology, divisors and curves, intersection theory, and algebraic surfaces.
