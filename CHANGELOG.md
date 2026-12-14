@@ -1,3 +1,8 @@
+# 0.43.0 — Riemannian and Pseudo-Riemannian Geometry, Volume 1
+
+- Add GEO-07-01 with 214 accepted goals and 38 principal results and 11 auxiliaries on metrics, Jacobi fields, comparison, splitting and submanifold variation.
+- Add `MathGenome.RiemannianGeometry01`, the lecture (74 pages), and reviewed source links.
+
 # 0.42.0 — Local Uniformity of Multiplicative Functions and Logarithmic Averages
 
 - Add NT-LU with 421 accepted goals and five main theorems on short intervals, prime grids, multiplicative inverse theorems, and the logarithmically averaged Chowla and Sarnak problems.

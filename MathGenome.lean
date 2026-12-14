@@ -46,4 +46,5 @@ import MathGenome.SmoothManifoldCalculus
 import MathGenome.AlgebraicGeometry01
 import MathGenome.AlgebraicGeometry02
 import MathGenome.LocalUniformity
+import MathGenome.RiemannianGeometry01
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/
