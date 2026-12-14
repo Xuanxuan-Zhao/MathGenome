@@ -1,3 +1,8 @@
+# 0.42.0 — Local Uniformity of Multiplicative Functions and Logarithmic Averages
+
+- Add NT-LU with 421 accepted goals and five main theorems on short intervals, prime grids, multiplicative inverse theorems, and the logarithmically averaged Chowla and Sarnak problems.
+- Add `MathGenome.LocalUniformity`, the lecture (261 pages), and reviewed source links.
+
 # 0.41.0 — Foundations of Algebraic Geometry, Volume 2
 
 - Add GEO-01-02 with 761 accepted goals and 79 numbered results on surfaces, descent and stacks, moduli, étale cohomology, derived geometry and duality, invariant theory, differential operators, toric and tropical geometry, birational models, and motives.

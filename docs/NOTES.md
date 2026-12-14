@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.41.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.42.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -48,6 +48,7 @@ The table lists the lecture notes accompanying MathGenome v0.41.0. The PDF and L
 | GEO-06 | [Smooth Manifolds and Manifold Calculus](notes/SmoothManifoldCalculus/GEO-06.pdf) | 71 | [`paper.tex`](sources/SmoothManifoldCalculus/paper.tex) |
 | GEO-01-01 | [Foundations of Algebraic Geometry](notes/AlgebraicGeometry01/GEO-01-01.pdf) | 84 | [`paper.tex`](sources/AlgebraicGeometry01/paper.tex) |
 | GEO-01-02 | Foundations of Algebraic Geometry, Volume 2 · [Part A](notes/AlgebraicGeometry02/GEO-01-02.pdf) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.pdf) | 81 + 38 | [Part A](notes/AlgebraicGeometry02/GEO-01-02.tex) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.tex) |
+| NT-LU | [Local Uniformity of Multiplicative Functions and Logarithmic Averages](notes/LocalUniformity/LocalUniformity.pdf) | 261 | [LocalUniformity.tex](notes/LocalUniformity/LocalUniformity.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -110,6 +111,8 @@ The [GEO-06 reviewed source map](notes/SmoothManifoldCalculus/reviewed-source-ma
 The [GEO-01-01 reviewed source map](notes/AlgebraicGeometry01/reviewed-source-map.json) links 99 numbered results to PDF, LaTeX, and Lean declarations. The [combined LaTeX master](notes/AlgebraicGeometry01/GEO-01-01.tex) and [source ZIP](notes/AlgebraicGeometry01/GEO-01-01-latex.zip) reproduce the 84-page lecture.
 
 The [GEO-01-02 reviewed source map](notes/AlgebraicGeometry02/reviewed-source-map.json) links 79 numbered results to PDF destinations, LaTeX sources and Lean declarations. Part B contains Chapter 14 on étale cohomology. The [formalization source](sources/AlgebraicGeometry02/paper.tex) places Chapter 14 between Chapters 13 and 15. Use the [build instructions](notes/AlgebraicGeometry02/BUILD.md) in the [source ZIP](notes/AlgebraicGeometry02/GEO-01-02-latex.zip) to rebuild both parts. Keep both PDFs and the included [Volume 1](notes/AlgebraicGeometry02/GEO-01-01.pdf) together for cross-volume links.
+
+The [NT-LU lecture index](notes/LocalUniformity/reviewed-source-map.json) links 421 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/LocalUniformity/LocalUniformity-source.zip) and run pdfLaTeX three times on LocalUniformity.tex in the directory containing mathgenome-notes.sty.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).
