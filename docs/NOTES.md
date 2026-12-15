@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.43.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.44.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -50,6 +50,7 @@ The table lists the lecture notes accompanying MathGenome v0.43.0. The PDF and L
 | GEO-01-02 | Foundations of Algebraic Geometry, Volume 2 · [Part A](notes/AlgebraicGeometry02/GEO-01-02.pdf) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.pdf) | 81 + 38 | [Part A](notes/AlgebraicGeometry02/GEO-01-02.tex) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.tex) |
 | NT-LU | [Local Uniformity of Multiplicative Functions and Logarithmic Averages](notes/LocalUniformity/LocalUniformity.pdf) | 261 | [LocalUniformity.tex](notes/LocalUniformity/LocalUniformity.tex) |
 | GEO-07-01 | [Riemannian and Pseudo-Riemannian Geometry, Volume 1](notes/RiemannianGeometry01/GEO-07-01.pdf) | 74 | [GEO-07-01.tex](notes/RiemannianGeometry01/GEO-07-01.tex) |
+| GEO-05 | [Metric and Coarse Geometry](notes/MetricAndCoarseGeometry/GEO-05.pdf) | 80 | [GEO-05.tex](notes/MetricAndCoarseGeometry/GEO-05.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -116,6 +117,8 @@ The [GEO-01-02 reviewed source map](notes/AlgebraicGeometry02/reviewed-source-ma
 The [NT-LU lecture index](notes/LocalUniformity/reviewed-source-map.json) links 421 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/LocalUniformity/LocalUniformity-source.zip) and run pdfLaTeX three times on LocalUniformity.tex in the directory containing mathgenome-notes.sty.
 
 The [GEO-07-01 lecture index](notes/RiemannianGeometry01/reviewed-source-map.json) links 214 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/RiemannianGeometry01/GEO-07-01-latex.zip) and run pdfLaTeX three times on GEO-07-01.tex in the directory containing mathgenome-notes.sty.
+
+The [GEO-05 lecture index](notes/MetricAndCoarseGeometry/reviewed-source-map.json) links 316 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/MetricAndCoarseGeometry/GEO-05-latex.zip) and run pdfLaTeX three times on GEO-05.tex in the directory containing mathgenome-notes.sty.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).

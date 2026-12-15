@@ -1,3 +1,8 @@
+# 0.44.0 — Metric and Coarse Geometry
+
+- Add GEO-05 with 316 accepted goals and 39 principal results and 4 auxiliaries on length spaces, Gromov--Hausdorff limits, curvature, geometric group actions and transport.
+- Add `MathGenome.MetricAndCoarseGeometry`, the lecture (80 pages), and reviewed source links.
+
 # 0.43.0 — Riemannian and Pseudo-Riemannian Geometry, Volume 1
 
 - Add GEO-07-01 with 214 accepted goals and 38 principal results and 11 auxiliaries on metrics, Jacobi fields, comparison, splitting and submanifold variation.
