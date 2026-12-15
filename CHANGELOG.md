@@ -1,3 +1,8 @@
+# 0.45.0 — Strong Aperiodicity, Local Uniformity and Dynamical Orthogonality of Multiplicative Functions
+
+- Add NT-OC with 437 accepted goals and 48 numbered results on prime distances, local Gowers uniformity, ordinary affine correlations and orthogonality to zero-entropy systems.
+- Add `MathGenome.OrdinaryCorrelations`, the lecture (162 pages), and reviewed source links.
+
 # 0.44.0 — Metric and Coarse Geometry
 
 - Add GEO-05 with 316 accepted goals and 39 principal results and 4 auxiliaries on length spaces, Gromov--Hausdorff limits, curvature, geometric group actions and transport.

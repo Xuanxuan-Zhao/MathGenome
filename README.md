@@ -15,7 +15,7 @@ MathGenome 是一座可查阅、可核验的数学知识库，收录用 Lean 形
 
 [Explore MathGenome](https://mathgenome.org).
 
-The current release, v0.44.0, adds Metric and Coarse Geometry (GEO-05).
+The current release, v0.45.0, adds Strong Aperiodicity, Local Uniformity and Dynamical Orthogonality of Multiplicative Functions (NT-OC).
 
 ## Library
 
@@ -68,6 +68,7 @@ The current release, v0.44.0, adds Metric and Coarse Geometry (GEO-05).
 | Local Uniformity of Multiplicative Functions and Logarithmic Averages | `MathGenome.LocalUniformity` |
 | Riemannian and Pseudo-Riemannian Geometry, Volume 1 | `MathGenome.RiemannianGeometry01` |
 | Metric and Coarse Geometry | `MathGenome.MetricAndCoarseGeometry` |
+| Strong Aperiodicity, Local Uniformity and Dynamical Orthogonality of Multiplicative Functions | `MathGenome.OrdinaryCorrelations` |
 
 The [lecture notes index](docs/NOTES.md) links the PDF and LaTeX sources for each
 subject. The [revised notes edition registry](docs/notes-revisions/v0.13.0/index.json)
@@ -80,8 +81,8 @@ declaration from the repository root with Python 3:
 python tools/search.py Brouwer
 ```
 
-For full declaration search, download `mathgenome-v0.44.0-declarations.zip`
-from the [v0.44.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.44.0)
+For full declaration search, download `mathgenome-v0.45.0-declarations.zip`
+from the [v0.45.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.45.0)
 and save it in `catalog/`. The search tool reads the ZIP directly.
 
 ```sh
@@ -112,10 +113,10 @@ dependencies.
 ## Use in a Lean project
 
 Use the same Lean toolchain and pin MathGenome to a release tag in your
-`lakefile.lean`. For v0.44.0, add this dependency and run `lake update`.
+`lakefile.lean`. For v0.45.0, add this dependency and run `lake update`.
 
 ```lean
-require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.44.0"
+require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.45.0"
 ```
 
 Then import the subject you need.
