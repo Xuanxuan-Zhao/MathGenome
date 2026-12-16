@@ -1,3 +1,8 @@
+# 0.46.0 — Correlations and Shift Limits of Multiplicative Functions
+
+- Add NT-SL with 295 accepted goals and 59 numbered results on multiplicative correlations, shift limits, prime factors and local uniformity.
+- Add `MathGenome.ShiftLimits`, the lecture (189 pages), and reviewed source links.
+
 # 0.45.0 — Strong Aperiodicity, Local Uniformity and Dynamical Orthogonality of Multiplicative Functions
 
 - Add NT-OC with 437 accepted goals and 48 numbered results on prime distances, local Gowers uniformity, ordinary affine correlations and orthogonality to zero-entropy systems.

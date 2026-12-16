@@ -1,0 +1,9 @@
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.AdaptiveUpper
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.GrowingTests
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.HammingMean
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.MaskData
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.MaskIntegral
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.MoebiusDensity
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.OpenQuestions
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.QuotientWord
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Questions.SampleSupport

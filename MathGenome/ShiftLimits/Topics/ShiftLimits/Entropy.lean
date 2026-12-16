@@ -1,0 +1,10 @@
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.Arc
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcConcavity
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcContinuity
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcCoupling
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcExamples
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcInjection
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcModulation
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcObservations
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.ArcRate
+import MathGenome.Internal.ShiftLimits.ShiftLimits.Entropy.BinaryConcavity

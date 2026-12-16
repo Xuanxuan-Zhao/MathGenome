@@ -49,4 +49,5 @@ import MathGenome.LocalUniformity
 import MathGenome.RiemannianGeometry01
 import MathGenome.MetricAndCoarseGeometry
 import MathGenome.OrdinaryCorrelations
+import MathGenome.ShiftLimits
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/
