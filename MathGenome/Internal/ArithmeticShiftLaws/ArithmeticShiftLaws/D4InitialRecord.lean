@@ -1,0 +1,9 @@
+import MathGenome.Internal.ArithmeticShiftLaws.Specs.ArithmeticShiftLaws.D4InitialRecord
+import MathGenome.Internal.ComplexShiftLimits.ComplexShiftLimits.Companion.InitialRecord
+
+namespace ArithmeticShiftLaws.D4InitialRecord
+
+theorem initialRecord : D4InitialRecordSpec.initialRecordStatement :=
+  ComplexShiftLimits.Companion.InitialRecord.initialRecord
+
+end ArithmeticShiftLaws.D4InitialRecord

@@ -1,0 +1,9 @@
+import MathGenome.Internal.ArithmeticShiftLaws.Specs.ArithmeticShiftLaws.D7MarkedCorner
+import MathGenome.Internal.ComplexShiftLimits.ComplexShiftLimits.Companion.MarkedCorner
+
+namespace ArithmeticShiftLaws.D7MarkedCorner
+
+theorem norm_markedCornerMean_le : D7MarkedCornerSpec.markedCornerStatement :=
+  ComplexShiftLimits.Companion.MarkedCorner.norm_markedCornerMean_le
+
+end ArithmeticShiftLaws.D7MarkedCorner

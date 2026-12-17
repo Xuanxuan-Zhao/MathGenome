@@ -1,3 +1,8 @@
+# 0.48.0 — Finite Coprime Rank and the Structure of Arithmetic Shift Limits
+
+- Add NT-AS with 358 accepted goals and 78 numbered results on finite coprime rank, phase approximation, conditional sampling, entropy and affine shift laws.
+- Add `MathGenome.ArithmeticShiftLaws`, the lecture (150 pages), and reviewed source links.
+
 # 0.47.0 — Structure and Randomness of Ordinary Shift Limits of Complex-Valued Multiplicative Functions
 
 - Add NT-OS with 429 accepted goals and 88 numbered results on ordinary shift limits of complex-valued multiplicative functions, character lattices, entropy and arithmetic transfer.

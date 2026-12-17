@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.47.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.48.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -54,6 +54,7 @@ The table lists the lecture notes accompanying MathGenome v0.47.0. The PDF and L
 | NT-OC | [Strong Aperiodicity, Local Uniformity and Dynamical Orthogonality of Multiplicative Functions](notes/OrdinaryCorrelations/NT-OC.pdf) | 162 | [NT-OC.tex](notes/OrdinaryCorrelations/NT-OC.tex) |
 | NT-SL | [Correlations and Shift Limits of Multiplicative Functions](notes/ShiftLimits/NT-SL.pdf) | 189 | [NT-SL.tex](notes/ShiftLimits/NT-SL.tex) |
 | NT-OS | [Structure and Randomness of Ordinary Shift Limits of Complex-Valued Multiplicative Functions](notes/ComplexShiftLimits/NT-OS.pdf) | 165 | [NT-OS.tex](notes/ComplexShiftLimits/NT-OS.tex) |
+| NT-AS | [Finite Coprime Rank and the Structure of Arithmetic Shift Limits](notes/ArithmeticShiftLaws/NT-AS.pdf) | 150 | [NT-AS.tex](notes/ArithmeticShiftLaws/NT-AS.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -128,6 +129,8 @@ The [NT-OC lecture index](notes/OrdinaryCorrelations/reviewed-source-map.json) l
 The [NT-SL lecture index](notes/ShiftLimits/reviewed-source-map.json) links 295 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/ShiftLimits/NT-SL-latex.zip) and run pdfLaTeX three times on NT-SL.tex in the directory containing companion.tex and mathgenome-notes.sty.
 
 The [NT-OS lecture index](notes/ComplexShiftLimits/reviewed-source-map.json) links 429 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/ComplexShiftLimits/NT-OS-latex.zip) and run pdfLaTeX three times on NT-OS.tex in the directory containing companion.tex and mathgenome-notes.sty.
+
+The [NT-AS lecture index](notes/ArithmeticShiftLaws/reviewed-source-map.json) links 358 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/ArithmeticShiftLaws/NT-AS-latex.zip) and run pdfLaTeX three times on NT-AS.tex in the directory containing companion.tex and mathgenome-notes.sty.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).
