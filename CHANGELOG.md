@@ -1,3 +1,8 @@
+# 0.47.0 — Structure and Randomness of Ordinary Shift Limits of Complex-Valued Multiplicative Functions
+
+- Add NT-OS with 429 accepted goals and 88 numbered results on ordinary shift limits of complex-valued multiplicative functions, character lattices, entropy and arithmetic transfer.
+- Add `MathGenome.ComplexShiftLimits`, the lecture (165 pages), and reviewed source links.
+
 # 0.46.0 — Correlations and Shift Limits of Multiplicative Functions
 
 - Add NT-SL with 295 accepted goals and 59 numbered results on multiplicative correlations, shift limits, prime factors and local uniformity.

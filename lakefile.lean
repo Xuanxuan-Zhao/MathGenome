@@ -2,7 +2,7 @@ import Lake
 open Lake DSL
 
 package mathGenome where
-  version := v!"0.46.0"
+  version := v!"0.47.0"
   fixedToolchain := true
   enableArtifactCache := false
 

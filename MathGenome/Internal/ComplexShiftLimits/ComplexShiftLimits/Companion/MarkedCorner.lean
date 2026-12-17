@@ -1,0 +1,9 @@
+import MathGenome.Internal.ComplexShiftLimits.Specs.ComplexShiftLimits.Companion.MarkedCorner
+import MathGenome.Internal.OrdinaryCorrelations.OrdinaryV89.AffineMarked
+
+namespace ComplexShiftLimits.Companion.MarkedCorner
+
+theorem norm_markedCornerMean_le : MarkedCornerSpec.markedCornerStatement :=
+  OrdinaryV89.AffineMarked.norm_markedCornerMean_le
+
+end ComplexShiftLimits.Companion.MarkedCorner

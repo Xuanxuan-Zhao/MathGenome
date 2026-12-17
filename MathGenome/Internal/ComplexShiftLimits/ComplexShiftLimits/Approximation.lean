@@ -1,0 +1,15 @@
+import MathGenome.Internal.ComplexShiftLimits.ComplexShiftLimits.Residues
+import MathGenome.Internal.ComplexShiftLimits.Specs.ComplexShiftLimits.Approximation
+
+namespace ComplexShiftLimits
+
+noncomputable section
+
+abbrev IsFixedCharacterApproximation := ApproximationSpec.IsFixedCharacterApproximation
+abbrev HasFixedCharacterApproximation := ApproximationSpec.HasFixedCharacterApproximation
+abbrev IsExactPretence := ApproximationSpec.IsExactPretence
+abbrev exactPowers := ApproximationSpec.exactPowers
+abbrev movingResidual := ApproximationSpec.movingResidual
+
+end
+end ComplexShiftLimits

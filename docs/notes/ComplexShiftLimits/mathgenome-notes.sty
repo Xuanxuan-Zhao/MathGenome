@@ -1,0 +1,207 @@
+% MathGenome | Lecture notes. Use with the standard book class.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mathgenome-notes}[2026/12/14 v0.5 MathGenome lecture notes]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[scale=.91]{tgheros}
+\RequirePackage{mathtools,amssymb,amsthm,mathrsfs}
+\RequirePackage{microtype,enumitem,booktabs,array,xcolor,etoolbox,needspace,fancyhdr}
+\RequirePackage[hmargin=23mm,vmargin=18mm,headheight=22pt,headsep=12pt,footskip=26pt,includeheadfoot]{geometry}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,svg.path}
+\definecolor{MGink}{HTML}{172D26}
+\definecolor{MGgreen}{HTML}{315844}
+\definecolor{MGmint}{HTML}{CDE6A9}
+\definecolor{MGnavy}{HTML}{224968}
+\definecolor{MGgold}{HTML}{9F6321}
+\definecolor{MGline}{HTML}{BACBC0}
+\definecolor{MGgray}{HTML}{475C57}
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MGgreen,urlcolor=MGnavy,citecolor=MGnavy,
+  pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\RequirePackage{bookmark}
+\newcommand{\MGbookfont}{\fontfamily{qpl}\selectfont}
+\newcommand{\MGtag}[1]{{\sffamily\bfseries\small\color{MGgreen}\textls[125]{\MakeUppercase{#1}}}}
+\newcommand{\MGlinebreak}{\par\noindent{\color{MGline}\rule{\linewidth}{.5pt}}\par}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\widowpenalty=8800\clubpenalty=8800\displaywidowpenalty=8500
+\setlength{\parskip}{1.45pt plus .6pt minus .45pt}
+\setlength{\parindent}{1.28em}
+\allowdisplaybreaks[2]
+\newcommand{\MGheadtitle}{Lecture Notes}
+\newcommand{\MGshorttitle}[1]{\gdef\MGheadtitle{#1}}
+\newcommand{\MGleftlink}{\hyperlink{mgcontents.0}{Contents}}
+\newcommand{\MGrightlink}{}
+\newcommand{\MGnavigation}[2]{\gdef\MGleftlink{#1}\gdef\MGrightlink{#2}}
+\newcommand{\MGstyle}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\sffamily\color{MGgreen}\textbf{MathGenome}\enskip{\color{MGline}\textbar}\enskip\color{MGgray}\MGheadtitle}%
+  \fancyhead[R]{\footnotesize\sffamily\color{MGgray}\nouppercase{\leftmark}}%
+  \fancyfoot[L]{\footnotesize\sffamily\MGleftlink}%
+  \fancyfoot[C]{\small\color{MGink}\thepage}%
+  \fancyfoot[R]{\footnotesize\sffamily\MGrightlink}%
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{MGline}\leaders\hrule height .42pt\hfill}}}
+\pagestyle{fancy}\MGstyle
+\fancypagestyle{plain}{\MGstyle}
+\renewcommand{\chaptermark}[1]{\markboth{\@chapapp~\thechapter}{}}
+\renewcommand{\@makechapterhead}[1]{%
+  \par\begingroup\parindent\z@\raggedright\normalfont
+  \ifnum \c@secnumdepth >\m@ne\if@mainmatter
+    \MGtag{\@chapapp\space\thechapter}\par\nobreak\vspace{6pt}\fi\fi
+  \MGbookfont\fontsize{25}{28}\selectfont\bfseries\color{MGink}#1\par\endgroup
+  \nobreak\vspace{13pt}}
+\renewcommand{\@makeschapterhead}[1]{%
+  \par\begingroup\parindent\z@\raggedright\normalfont
+  \MGbookfont\fontsize{25}{28}\selectfont\bfseries\color{MGink}#1\par\endgroup\nobreak\vspace{13pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3.15ex plus -1ex minus -.3ex}{1.15ex plus .25ex}{\normalfont\MGbookfont\Large\bfseries\raggedright\color{MGink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.55ex plus -.6ex minus -.3ex}{.85ex plus .25ex}{\normalfont\large\bfseries\raggedright\color{MGnavy}}}
+\newtheoremstyle{MGstatement}{9pt plus 2pt}{7pt plus 1pt}{\itshape}{}{\bfseries\color{MGnavy}}{.}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{MGink}(#3)}}
+\newtheoremstyle{MGdefinition}{9pt plus 2pt}{7pt plus 1pt}{}{}{\bfseries\color{MGgreen}}{.}{.55em}{\thmname{#1}\thmnumber{ #2}\thmnote{ \normalfont\color{MGink}(#3)}}
+\theoremstyle{MGstatement}
+\renewcommand{\qedsymbol}{\textcolor{MGgreen}{\ensuremath{\square}}}
+\newcommand{\MGkeep}[1]{\BeforeBeginEnvironment{#1}{\par\Needspace{3.6\baselineskip}}}
+\forcsvlist{\MGkeep}{theorem,lem,prop,cor,defn,lemma,proposition,corollary,definition,example}
+\newcommand{\MGfront}[2][]{\chapter*{#2}\ifstrempty{#1}{\markboth{#2}{}}{\markboth{#1}{}}\addcontentsline{toc}{chapter}{#2}}
+\newcommand{\MGcontents}{\clearpage\pdfbookmark[0]{Contents}{mgcontents}%
+  \begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup\clearpage}
+\let\MGpending\relax
+\newcommand{\MGpart}[1]{\gdef\MGpending{\phantomsection\addcontentsline{toc}{part}{#1}\global\let\MGpending\relax}}
+\pretocmd{\@chapter}{\MGpending}{}{}
+\pretocmd{\@schapter}{\MGpending}{}{}
+\renewcommand*\l@part[2]{\addpenalty{-100}\addvspace{12pt}\begingroup{\sffamily\bfseries\color{MGgreen}\noindent #1\par}\nobreak\endgroup}
+% The title panel matches the supplied MathGenome home page screenshot.
+\definecolor{MGsage}{HTML}{E4EAD7}
+\definecolor{MGhomeink}{HTML}{1E2C26}
+\definecolor{MGhomegreen}{HTML}{3D5646}
+\definecolor{MGhomegray}{HTML}{516257}
+\definecolor{MGpaper}{HTML}{F7F5EB}
+\definecolor{MGwarm}{HTML}{E2C58C}
+\definecolor{MGolive}{HTML}{315844}
+\definecolor{MGmuted}{HTML}{4B6356}
+\newcommand{\MGcovertheme}{duo}
+\newcommand{\MGcoverstyle}[1]{\renewcommand{\MGcovertheme}{#1}}
+\newcommand{\MGground}[2]{\put(0,0){\color{#1}\rule[-#2]{\paperwidth}{#2}}}
+\newcommand{\MGcoverbackground}{%
+  \ifdefstring{\MGcovertheme}{ink}
+    {\MGground{MGink}{\paperheight}}
+    {\MGground{MGpaper}{\paperheight}%
+      \ifdefstring{\MGcovertheme}{duo}{\MGground{MGsage}{.526\paperheight}}{}}}
+\newcommand{\MGnightplate}{%
+  \colorlet{MGplatebase}{MGink}\colorlet{white}{MGink}%
+  \colorlet{MGink}{MGpaper}%
+  \colorlet{MGline}{MGpaper!57!MGplatebase}%
+  \colorlet{MGgreen}{MGmint}%
+  \colorlet{MGnavy}{MGpaper}%
+  \colorlet{MGmint}{MGolive}%
+  \colorlet{MGgold}{MGwarm}%
+  \colorlet{MGgray}{MGpaper}%
+  \color{MGpaper}}
+% Discipline, identifier, title, subtitle, plate and edition.
+\newcommand{\MGcover}[6]{\clearpage\thispagestyle{empty}
+  \begingroup\parindent=0pt\parskip=0pt\raggedright
+  \AddToHookNext{shipout/background}{\MGcoverbackground}%
+  \ifdefstring{\MGcovertheme}{paper}{
+   \colorlet{MGtitleink}{MGink}\colorlet{MGaccent}{MGolive}%
+   \colorlet{MGsubtitle}{MGmuted}\colorlet{MGhairline}{MGolive!50!MGpaper}%
+  }{
+   \colorlet{MGtitleink}{MGpaper}\colorlet{MGaccent}{MGmint}%
+   \colorlet{MGsubtitle}{MGpaper!91!MGink}\colorlet{MGhairline}{MGmint!42!MGink}%
+  }%
+  \ifdefstring{\MGcovertheme}{duo}{%
+    \colorlet{MGtitleink}{MGhomeink}\colorlet{MGaccent}{MGhomegreen}%
+    \colorlet{MGsubtitle}{MGhomegray}\colorlet{MGhairline}{MGhomegreen!50!MGsage}%
+  }{}%
+  \begingroup
+  \colorlet{MGline}{MGhairline}%
+  \raisebox{-.24em}{\MGmark}\hspace{7pt}{\sffamily\bfseries\fontsize{17}{18}\selectfont\color{MGtitleink}Math\textcolor{MGaccent}{Genome}}\hfill{\colorlet{MGgreen}{MGaccent}\MGtag{Lecture Notes}}\par
+  \vspace{3pt}\MGlinebreak
+  \vspace*{21mm}{\colorlet{MGgreen}{MGaccent}\MGtag{#1}}\par\vspace{6mm}
+  {\MGbookfont\fontsize{34}{39}\selectfont\bfseries\color{MGtitleink}#3\par}
+  \vspace{6mm}{\MGbookfont\fontsize{16}{21}\selectfont\color{MGsubtitle}#4\par}
+  \endgroup
+  \vfill
+  \begingroup
+    \ifdefstring{\MGcovertheme}{ink}{\MGnightplate}{\colorlet{MGplatebase}{MGpaper}\colorlet{white}{MGpaper}\color{MGink}}%
+    \noindent\makebox[\linewidth][c]{#5}\par
+  \endgroup
+  \vspace*{18mm}
+  \ifdefstring{\MGcovertheme}{ink}{\colorlet{MGline}{MGhairline}\colorlet{MGgray}{MGpaper}}{\colorlet{MGline}{MGolive!48!MGpaper}\colorlet{MGgray}{MGolive}}%
+  \MGlinebreak\vspace{7pt}
+  {\sffamily\small\color{MGgray}\textbf{#2}\hfill #6\par}
+  \endgroup\clearpage}
+\newcommand{\MGmark}{%
+\begin{tikzpicture}[baseline=0pt]
+\begin{scope}[shift={(0,18pt)},scale=.395,yscale=-1]
+\path[fill=MGmint,rounded corners=4.1pt] (0,0) rectangle (48pt,48pt);
+\path[draw=MGink,line width=1.06pt,opacity=0.94] svg {M15.16 13.47L31.24 11.42};
+\path[draw=MGink,line width=0.62pt,opacity=0.69] svg {M32.89 30.8L16.47 26.31};
+\path[draw=MGink,line width=0.62pt,opacity=0.75] svg {M33.37 38.8L13.95 35.84};
+\path[fill=MGgreen] svg {M37.7 5.16C37.59 5.47 37.31 6.41 37.05 7C36.78 7.58 36.46 8.14 36.11 8.67C35.76 9.2 35.36 9.71 34.95 10.2C34.54 10.69 34.09 11.16 33.63 11.62C33.17 12.08 32.68 12.53 32.19 12.97C31.69 13.41 31.18 13.84 30.66 14.27C30.14 14.7 29.6 15.12 29.07 15.55C28.53 15.98 27.99 16.4 27.44 16.83C26.9 17.27 26.35 17.7 25.82 18.14C25.28 18.58 24.74 19.03 24.22 19.5C23.7 19.96 23.19 20.44 22.7 20.93C22.21 21.43 21.74 21.94 21.29 22.46C20.84 22.98 20.41 23.52 20 24.06C19.59 24.61 19.21 25.17 18.85 25.73C18.48 26.3 18.12 26.91 17.81 27.46C17.5 28 17.21 28.52 16.97 29.02C16.73 29.52 16.52 29.98 16.36 30.44C16.19 30.89 16.07 31.32 15.98 31.75C15.89 32.18 15.83 32.58 15.82 33.02C15.8 33.45 15.81 33.87 15.86 34.34C15.91 34.8 16 35.28 16.13 35.8C16.26 36.33 16.43 36.89 16.63 37.49C16.84 38.1 17.07 38.76 17.37 39.45C17.66 40.15 18.22 41.29 18.39 41.66Q16.97 43.31 14.81 43.54C14.61 43.14 13.95 41.94 13.58 41.17C13.22 40.41 12.87 39.67 12.6 38.93C12.33 38.2 12.11 37.47 11.96 36.76C11.81 36.05 11.71 35.35 11.67 34.66C11.63 33.97 11.66 33.3 11.73 32.64C11.81 31.99 11.96 31.35 12.14 30.73C12.32 30.11 12.57 29.52 12.84 28.94C13.11 28.36 13.43 27.81 13.76 27.24C14.1 26.68 14.47 26.14 14.87 25.57C15.26 25.01 15.67 24.42 16.12 23.84C16.57 23.26 17.06 22.64 17.55 22.07C18.05 21.51 18.56 20.96 19.08 20.43C19.6 19.89 20.14 19.38 20.67 18.86C21.2 18.35 21.74 17.85 22.27 17.35C22.8 16.86 23.33 16.36 23.86 15.88C24.38 15.4 24.91 14.92 25.42 14.45C25.94 13.98 26.45 13.52 26.95 13.07C27.44 12.61 27.93 12.16 28.4 11.71C28.87 11.27 29.32 10.83 29.74 10.39C30.17 9.95 30.57 9.52 30.94 9.09C31.31 8.67 31.66 8.24 31.97 7.83C32.27 7.41 32.54 6.99 32.78 6.59C33.01 6.18 33.2 5.79 33.36 5.39C33.51 5 33.64 4.43 33.7 4.24Z};
+\path[fill=MGink] svg {M14.34 4.95C14.34 5.16 14.31 5.8 14.36 6.24C14.41 6.69 14.5 7.15 14.64 7.63C14.77 8.11 14.95 8.62 15.18 9.15C15.42 9.67 15.7 10.23 16.04 10.8C16.37 11.37 16.77 11.97 17.2 12.57C17.64 13.18 18.13 13.81 18.65 14.44C19.18 15.07 19.75 15.71 20.35 16.35C20.94 17 21.58 17.65 22.22 18.29C22.87 18.93 23.54 19.57 24.21 20.2C24.87 20.83 25.56 21.45 26.23 22.05C26.9 22.64 27.58 23.22 28.23 23.78C28.88 24.33 29.53 24.86 30.14 25.37C30.74 25.88 31.33 26.37 31.87 26.85C32.41 27.33 32.9 27.77 33.37 28.26C33.84 28.74 34.3 29.24 34.69 29.77C35.07 30.31 35.41 30.88 35.67 31.45C35.94 32.03 36.14 32.64 36.27 33.24C36.4 33.84 36.46 34.47 36.46 35.07C36.46 35.67 36.38 36.28 36.26 36.86C36.13 37.43 35.94 38 35.72 38.54C35.49 39.08 35.22 39.61 34.91 40.1C34.6 40.6 34.25 41.08 33.87 41.52C33.49 41.97 33.06 42.38 32.63 42.77C32.2 43.17 31.51 43.71 31.28 43.9Q29.58 43.11 29.11 41.3C29.27 41.13 29.77 40.64 30.06 40.29C30.35 39.93 30.61 39.56 30.85 39.2C31.08 38.83 31.31 38.47 31.49 38.12C31.68 37.76 31.84 37.4 31.96 37.06C32.08 36.71 32.17 36.37 32.23 36.04C32.29 35.71 32.32 35.39 32.31 35.07C32.31 34.75 32.27 34.44 32.2 34.12C32.13 33.8 32.04 33.49 31.89 33.16C31.74 32.83 31.56 32.49 31.33 32.14C31.09 31.78 30.82 31.45 30.46 31.05C30.1 30.65 29.66 30.2 29.19 29.74C28.71 29.27 28.18 28.78 27.61 28.26C27.05 27.74 26.43 27.2 25.79 26.64C25.14 26.09 24.45 25.52 23.75 24.93C23.06 24.35 22.32 23.75 21.6 23.14C20.87 22.53 20.13 21.9 19.42 21.25C18.71 20.61 18 19.95 17.33 19.28C16.66 18.62 16 17.93 15.39 17.24C14.78 16.55 14.2 15.85 13.68 15.15C13.16 14.45 12.68 13.73 12.26 13.02C11.84 12.31 11.47 11.58 11.17 10.86C10.87 10.14 10.63 9.41 10.46 8.69C10.29 7.97 10.19 7.25 10.15 6.54C10.12 5.83 10.25 4.8 10.26 4.45Z};
+\end{scope}
+\end{tikzpicture}}
+% MathGenome spine cover. The first two arguments hold the field and main
+% title. Use \\ for deliberate breaks. Third argument continues the title
+% in italic (leave it empty if the title ends in the second argument).
+% Arguments 4, 5 and 6 give subtitle, identifier and edition.
+\definecolor{MGbronze}{HTML}{946936}
+\DeclareFontFamily{TS1}{mgcoverhv}{}
+\DeclareFontShape{TS1}{mgcoverhv}{m}{n}{<-> ts1-qhvr}{}
+\DeclareFontFamily{T1}{mgcoverhv}{}
+\DeclareFontShape{T1}{mgcoverhv}{m}{n}{<-> ec-qhvr}{}
+\DeclareFontShape{T1}{mgcoverhv}{b}{n}{<-> ec-qhvb}{}
+\DeclareFontShape{T1}{mgcoverhv}{bx}{n}{<->ssub * mgcoverhv/b/n}{}
+\newcommand{\MGcoverSans}[1]{\fontfamily{mgcoverhv}\fontsize{#1}{#1}\selectfont}
+\newcommand{\MGcoverPal}[1]{\fontfamily{qpl}\fontsize{#1}{#1}\selectfont}
+\newcommand{\MGcoverGara}[1]{\fontfamily{EBGaramond-OsF}\fontsize{#1}{#1}\selectfont}
+\newcommand{\MGcoverLogo}{\raisebox{-.25em}{\MGmark}\hspace{.45em}\MGcoverSans{16}\bfseries Math\textcolor{MGhomegreen}{Genome}}
+\newsavebox{\MGspinebox}
+\newcommand{\MGfitline}[2]{\sbox{\MGspinebox}{#2}%
+  \ifdim\wd\MGspinebox>#1\relax\resizebox{#1}{!}{\usebox{\MGspinebox}}%
+  \else\usebox{\MGspinebox}\fi}
+\ExplSyntaxOn
+\seq_new:N \l_mgspine_lines_seq
+\cs_new_protected:Npn \MGspineRows #1#2#3#4#5#6#7
+  {
+    \seq_set_split:Nnn \l_mgspine_lines_seq {\\}{#7}
+    \seq_map_indexed_inline:Nn \l_mgspine_lines_seq
+      {
+        \node[anchor=base~west,text=#5] at (#1,{#2+(1-##1)*#3})
+          {\MGfitline{#4}{#6{##2}}};
+      }
+  }
+\cs_new_protected:Npn \MGspineTitles #1#2#3
+  {
+    \seq_set_split:Nnn \l_mgspine_lines_seq {\\}{#1}
+    \pgfmathsetmacro{\MGafterTitle}{195.6-16*(\seq_count:N\l_mgspine_lines_seq)}
+    \MGspineRows{30.4}{195.6}{16}{159.6mm}{MGhomeink}{\MGcoverPal{36.5}\bfseries\textls[-10]}{#1}
+    \tl_if_blank:nTF {#2}{
+      \pgfmathsetmacro{\MGafterTitle}{\MGafterTitle+16}
+    }{
+      \node[anchor=base~west,text=MGhomegreen] at (30.4,\MGafterTitle)
+        {\MGfitline{159.6mm}{\MGcoverPal{34.5}\itshape #2}};
+    }
+    \MGspineRows{31}{\MGafterTitle-30.6}{9}{159mm}{MGhomegreen}{\MGcoverGara{21}\itshape}{#3}
+  }
+\ExplSyntaxOff
+\newcommand{\MGSpineCover}[6]{%
+ \clearpage\thispagestyle{empty}%
+ \begingroup\parindent=0pt\parskip=0pt\normalfont\fontfamily{EBGaramond-OsF}\selectfont
+ \noindent\begin{tikzpicture}[remember picture,overlay]
+ \begin{scope}[shift={(current page.south west)},x=1mm,y=1mm,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=MGhomeink}]
+ \fill[MGpaper] (0,0) rectangle (210,297);
+ \fill[MGhomegreen] (0,0) rectangle (12,297);
+ \draw[MGbronze,line width=.9pt] (14,0)--(14,297);
+ \node[rotate=90,text=MGpaper] at (6.2,56){\MGcoverSans{10}\bfseries\textls[230]{MATHGENOME\quad LECTURE NOTES}};
+ \node[anchor=west] at (31,272){\scalebox{1.18}{\MGcoverLogo}};
+ \draw[MGhomegreen,line width=.6pt] (31,258)--(190,258);
+ \node[anchor=west,text=MGhomegreen] at (31,221.5){\MGfitline{159mm}{\MGcoverSans{11}\bfseries\textls[140]{\MakeUppercase{#1}}}};
+ \MGspineTitles{#2}{#3}{#4}
+ \draw[MGhomegreen,line width=.6pt] (31,41)--(190,41);
+ \node[anchor=west,text=MGhomegreen] at (31,28){\MGfitline{73mm}{\MGcoverSans{10.2}\bfseries\textls[120]{\MakeUppercase{#5}}}};
+ \node[anchor=east,text=MGhomegray] at (190,28){\MGfitline{78mm}{\MGcoverSans{11}#6}};
+ \end{scope}\end{tikzpicture}\par\endgroup\clearpage}
+
+\endinput
