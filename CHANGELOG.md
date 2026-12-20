@@ -1,3 +1,8 @@
+# 0.49.0 — Riemannian and Pseudo-Riemannian Geometry, Volume 2
+
+- Add GEO-07-02 with 362 accepted goals and 47 numbered results on submanifolds, variation, Gauss–Bonnet, holonomy, causal geometry and spinors.
+- Add `MathGenome.RiemannianGeometry02`, two volumes (71 + 51 pages), and reviewed source links.
+
 # 0.48.0 — Finite Coprime Rank and the Structure of Arithmetic Shift Limits
 
 - Add NT-AS with 358 accepted goals and 78 numbered results on finite coprime rank, phase approximation, conditional sampling, entropy and affine shift laws.

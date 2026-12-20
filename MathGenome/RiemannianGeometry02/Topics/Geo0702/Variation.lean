@@ -1,0 +1,7 @@
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.AreaData
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.AreaDensity
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.AreaIntegration
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.AreaJet
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.C0608
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.MinimalSecondVariation
+import MathGenome.Internal.RiemannianGeometry02.Geo0702.Variation.NormalTests

@@ -1,0 +1,50 @@
+import MathGenome.Internal.RiemannianGeometry02.Specs.Geo0702.Core.Models
+import MathGenome.Internal.RiemannianGeometry02.Specs.Geo0702.Immersion.FundamentalData
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace Specs.Geo0702.Immersion.C0610FlatRealization
+
+open _root_.SmoothManifolds (differential)
+open SmoothManifolds.AtlasData SmoothManifolds.MapData SmoothManifolds.ModelData
+  SmoothManifolds.BundleData SmoothManifolds.TangentData SmoothManifolds.FrameData
+open P202.MetricData P202.ConnectionData P202.LeviCivitaData P202.SpaceFormData
+open Specs.Geo0702.Core.Models
+open Specs.Geo0702.Immersion.ImmersionData
+open Specs.Geo0702.Immersion.FundamentalData (equationsValue)
+
+universe u v w
+
+/-- Local existence at curvature zero with the induced smooth atlas and the restrictions of
+all the prescribed data to the open neighborhood. -/
+def LocalExistenceFlat : Prop :=
+  ∀ {n k : ℕ} {M : Type u} [TopologicalSpace M]
+    {S : SmoothManifold n .euclidean M} {ι : Type v} {E : M → Type w}
+    [∀ p, AddCommGroup (E p)] [∀ p, Module ℝ (E p)]
+    [TopologicalSpace (Bundle.TotalSpace (Euclidean k) E)]
+    {B : SmoothVectorBundle S k ι E}
+    (g : RiemannianMetric S) (C : Connection (tangentBundle S))
+    (hC : IsLeviCivita g C) (N : NormalData B)
+    (Q : SpaceForm.{u} (n + k) 0),
+    2 ≤ n + k → equationsValue g C hC N 0 →
+    letI := Q.topology
+    ∀ p : M, ∃ (U : Set M) (hU : IsOpen U) (_hp : p ∈ U)
+      (R : SmoothManifold n .euclidean U)
+      (hi : IsSmoothMap R S Subtype.val)
+      (gU : RiemannianMetric R),
+      R.smoothStructure.val = maximalExtension (⊤ : ℕ∞)
+        (openSubsetAtlas S.smoothStructure.val U hU) ∧
+      let I := differential R S Subtype.val hi
+      (∀ q, Function.Bijective (I q)) ∧
+      IsMetricPreserving gU g Subtype.val I ∧
+      let P := P202.PullbackData.bundle B R Subtype.val hi
+      letI := P.space.topology
+      ∃ NU : NormalData P.space.bundle,
+        (∀ q, NU.metric.form q = N.metric.form q.val) ∧
+        P202.PullbackData.IsPullback B N.connection Subtype.val hi P NU.connection ∧
+        (∀ q x y, NU.form q x y = N.form q.val (I q x) (I q y)) ∧
+        Nonempty (Realization gU Q.metric NU)
+
+end Specs.Geo0702.Immersion.C0610FlatRealization
