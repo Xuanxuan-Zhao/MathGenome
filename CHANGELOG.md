@@ -1,3 +1,8 @@
+# 0.50.0 — Lie Groups, Homogeneous Spaces and Transformation Groups
+
+- Add GEO-11 with 461 accepted goals and 75 numbered results on Lie algebras and integration, homogeneous spaces, torus actions, symmetric spaces and induced representations.
+- Add `MathGenome.LieGroupsAndHomogeneousSpaces`, two volumes (75 + 59 pages), and reviewed source links.
+
 # 0.49.0 — Riemannian and Pseudo-Riemannian Geometry, Volume 2
 
 - Add GEO-07-02 with 362 accepted goals and 47 numbered results on submanifolds, variation, Gauss–Bonnet, holonomy, causal geometry and spinors.

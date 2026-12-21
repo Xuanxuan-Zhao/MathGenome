@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.49.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.50.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -56,6 +56,7 @@ The table lists the lecture notes accompanying MathGenome v0.49.0. The PDF and L
 | NT-OS | [Structure and Randomness of Ordinary Shift Limits of Complex-Valued Multiplicative Functions](notes/ComplexShiftLimits/NT-OS.pdf) | 165 | [NT-OS.tex](notes/ComplexShiftLimits/NT-OS.tex) |
 | NT-AS | [Finite Coprime Rank and the Structure of Arithmetic Shift Limits](notes/ArithmeticShiftLaws/NT-AS.pdf) | 150 | [NT-AS.tex](notes/ArithmeticShiftLaws/NT-AS.tex) |
 | GEO-07-02 | Riemannian and Pseudo-Riemannian Geometry, Volume 2 · [Results](notes/RiemannianGeometry02/GEO-07-02.pdf) and [Geometric arguments](notes/RiemannianGeometry02/GEO-07-02-geometry.pdf) | 71 + 51 | [Results](notes/RiemannianGeometry02/GEO-07-02.tex) and [Geometric arguments](notes/RiemannianGeometry02/GEO-07-02-geometry.tex) |
+| GEO-11 | Lie Groups, Homogeneous Spaces and Transformation Groups · [Results](notes/LieGroupsAndHomogeneousSpaces/GEO-11.pdf) and [Geometric arguments](notes/LieGroupsAndHomogeneousSpaces/GEO-11-geometry.pdf) | 75 + 59 | [Results](notes/LieGroupsAndHomogeneousSpaces/GEO-11.tex) and [Geometric arguments](notes/LieGroupsAndHomogeneousSpaces/GEO-11-geometry.tex) |
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
@@ -134,6 +135,8 @@ The [NT-OS lecture index](notes/ComplexShiftLimits/reviewed-source-map.json) lin
 The [NT-AS lecture index](notes/ArithmeticShiftLaws/reviewed-source-map.json) links 358 formalization goals to their PDF pages, LaTeX passages and Lean declarations. To rebuild, download the [source ZIP](notes/ArithmeticShiftLaws/NT-AS-latex.zip) and run pdfLaTeX three times on NT-AS.tex in the directory containing companion.tex and mathgenome-notes.sty.
 
 The [GEO-07-02 lecture index](notes/RiemannianGeometry02/reviewed-source-map.json) links 362 formalization goals to their PDF pages, LaTeX passages and Lean declarations. The companion develops 47 numbered results in detail. To rebuild both volumes, unpack the [source ZIP](notes/RiemannianGeometry02/GEO-07-02-latex.zip) and run pdfLaTeX three times on each of GEO-07-02.tex and GEO-07-02-geometry.tex in the directory containing mathgenome-notes.sty.
+
+The [GEO-11 lecture index](notes/LieGroupsAndHomogeneousSpaces/reviewed-source-map.json) links 461 formalization goals to their PDF pages, LaTeX passages and Lean declarations. The companion develops 75 numbered results in detail. To rebuild both volumes, unpack the [source ZIP](notes/LieGroupsAndHomogeneousSpaces/GEO-11-latex.zip) and run pdfLaTeX three times on each of GEO-11.tex and GEO-11-geometry.tex in the directory containing mathgenome-notes.sty.
 
 The original lecture notes are licensed under CC BY 4.0.
 The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).
