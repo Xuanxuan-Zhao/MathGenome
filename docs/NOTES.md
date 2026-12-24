@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.50.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.50.1. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -57,6 +57,10 @@ The table lists the lecture notes accompanying MathGenome v0.50.0. The PDF and L
 | NT-AS | [Finite Coprime Rank and the Structure of Arithmetic Shift Limits](notes/ArithmeticShiftLaws/NT-AS.pdf) | 150 | [NT-AS.tex](notes/ArithmeticShiftLaws/NT-AS.tex) |
 | GEO-07-02 | Riemannian and Pseudo-Riemannian Geometry, Volume 2 · [Results](notes/RiemannianGeometry02/GEO-07-02.pdf) and [Geometric arguments](notes/RiemannianGeometry02/GEO-07-02-geometry.pdf) | 71 + 51 | [Results](notes/RiemannianGeometry02/GEO-07-02.tex) and [Geometric arguments](notes/RiemannianGeometry02/GEO-07-02-geometry.tex) |
 | GEO-11 | Lie Groups, Homogeneous Spaces and Transformation Groups · [Results](notes/LieGroupsAndHomogeneousSpaces/GEO-11.pdf) and [Geometric arguments](notes/LieGroupsAndHomogeneousSpaces/GEO-11-geometry.pdf) | 75 + 59 | [Results](notes/LieGroupsAndHomogeneousSpaces/GEO-11.tex) and [Geometric arguments](notes/LieGroupsAndHomogeneousSpaces/GEO-11-geometry.tex) |
+| CD-I | [No Invariant Line Fields. Part I. Exponential Maps](notes/ExponentialMapsRigidity/CD-I.pdf) · [Proof reader](notes/ExponentialMapsRigidity/CD-I-reader.zip) | 186 | [Source](notes/ExponentialMapsRigidity/CD-I-latex.zip) |
+| CD-II | [No Invariant Line Fields. Part II. Rational Maps](notes/RationalMapsRigidity/CD-II.pdf) · [Proof reader](notes/RationalMapsRigidity/CD-II-reader.zip) | 181 | [Source](notes/RationalMapsRigidity/CD-II-latex.zip) |
+
+The two volumes of *No Invariant Line Fields* are by Zihao Ye, Zhangchi Chen and Xuanxuan Zhao. For author addresses see the second page of each volume. Each source ZIP builds with three runs of pdfLaTeX on main.tex. To follow the local links, extract the corresponding proof reader and open its main.pdf or reader/index.html. Each record includes both the specification and the implementation.
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 

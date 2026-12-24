@@ -1,3 +1,8 @@
+# 0.50.1 — No Invariant Line Fields
+
+- Add independent public imports for exponential and rational maps, with 483 and 454 formalization goals.
+- Link 3,995 declarations and 1,420 checked definition values to the two lecture volumes and their offline proof readers.
+
 # 0.50.0 — Lie Groups, Homogeneous Spaces and Transformation Groups
 
 - Add GEO-11 with 461 accepted goals and 75 numbered results on Lie algebras and integration, homogeneous spaces, torus actions, symmetric spaces and induced representations.

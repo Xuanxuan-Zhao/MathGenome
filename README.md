@@ -15,7 +15,7 @@ MathGenome 是一座可查阅、可核验的数学知识库，收录用 Lean 形
 
 [Explore MathGenome](https://mathgenome.org).
 
-The current release, v0.50.0, adds Lie Groups, Homogeneous Spaces and Transformation Groups (GEO-11).
+The current release, v0.50.1, adds the two volumes of [No Invariant Line Fields](docs/NOTES.md) by Zihao Ye, Zhangchi Chen and Xuanxuan Zhao.
 
 ## Library
 
@@ -74,6 +74,8 @@ The current release, v0.50.0, adds Lie Groups, Homogeneous Spaces and Transforma
 | Finite Coprime Rank and the Structure of Arithmetic Shift Limits | `MathGenome.ArithmeticShiftLaws` |
 | Riemannian and Pseudo-Riemannian Geometry, Volume 2 | `MathGenome.RiemannianGeometry02` |
 | Lie Groups, Homogeneous Spaces and Transformation Groups | `MathGenome.LieGroupsAndHomogeneousSpaces` |
+| No Invariant Line Fields. Part I. Exponential Maps | `MathGenome.ExponentialMapsRigidity` |
+| No Invariant Line Fields. Part II. Rational Maps | `MathGenome.RationalMapsRigidity` |
 
 The [lecture notes index](docs/NOTES.md) links the PDF and LaTeX sources for each
 subject. The [revised notes edition registry](docs/notes-revisions/v0.13.0/index.json)
@@ -86,8 +88,8 @@ declaration from the repository root with Python 3:
 python tools/search.py Brouwer
 ```
 
-For full declaration search, download `mathgenome-v0.50.0-declarations.zip`
-from the [v0.50.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.50.0)
+For full declaration search, download `mathgenome-v0.50.1-declarations.zip`
+from the [v0.50.1 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.50.1)
 and save it in `catalog/`. The search tool reads the ZIP directly.
 
 ```sh
@@ -118,10 +120,10 @@ dependencies.
 ## Use in a Lean project
 
 Use the same Lean toolchain and pin MathGenome to a release tag in your
-`lakefile.lean`. For v0.50.0, add this dependency and run `lake update`.
+`lakefile.lean`. For v0.50.1, add this dependency and run `lake update`.
 
 ```lean
-require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.50.0"
+require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.50.1"
 ```
 
 Then import the subject you need.

@@ -318,3 +318,12 @@ The following implementations adapt proofs or share proof patterns with [Mathlib
 - The Lean development uses and adapts work from MathGenome v0.49.0 under Apache-2.0. The [factorization through a leaf](MathGenome/Internal/LieGroupsAndHomogeneousSpaces/GeoEleven/C02/TangentFactorization.lean) uses the local saturation argument of [maximal integral leaves](MathGenome/Internal/SmoothManifoldCalculus/Geo06/MaximalIntegralLeaves.lean). The [compact rank-one map](MathGenome/Internal/LieGroupsAndHomogeneousSpaces/GeoEleven/C05/CompactRankOneLie.lean) shares the matrix formula in [simple modules for the rank-one Lie algebra](MathGenome/Internal/LieAlgebrasAndRepresentations/LieAlgebrasAndRepresentations/Sl2SimpleModules.lean).
 - The treatment of invariant integration uses the [Haar measure interfaces](MathGenome/Internal/HarmonicAnalysis01/Specs/AN06/Groups/Haar.lean). The geometric arguments use the earlier volumes on [smooth manifolds](MathGenome/SmoothManifolds.lean), [topology and Riemannian geometry](MathGenome/TopologyRiemannianGeometry.lean), [Riemannian geometry I](MathGenome/RiemannianGeometry01.lean) and [Riemannian geometry II](MathGenome/RiemannianGeometry02.lean).
 - The notes identify mathematical sources and prerequisites. Original expository writing is available under CC BY 4.0. Third-party books and lecture files are excluded from the public distribution.
+
+## CD-I and CD-II · No Invariant Line Fields
+
+The MathGenome lecture editions are by Zihao Ye, Zhangchi Chen and Xuanxuan Zhao. The original papers are by Zihao Ye and Zhangchi Chen.
+
+- [Part I. Exponential Maps](https://hexagonmath.org/2612.05603v1). The independent lectures distinguish the target puzzle piece from the plane, state the boundary condition in Corollary 13.4 and fix the interior section in Lemma 4.4(iii). The source paper and its working revision are not distributed here.
+- [Part II. Rational Maps](https://hexagonmath.org/2612.05773v1), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The lectures reorganize the proofs and add estimates, exercises and links to the formal development. The original authors retain their rights in the source material.
+
+See the source sections in the lectures for the methods and references used in the arguments. The licenses of third-party materials remain in effect.
