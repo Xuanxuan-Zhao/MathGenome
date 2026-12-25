@@ -1,3 +1,8 @@
+# 0.51.0 — Computational, classical and real geometry
+
+- Add GEO-02, GEO-03 and GEO-13 with a shared public import, 784 formal targets and 3,949 declaration bindings.
+- Preserve the public interfaces of both volumes on invariant line fields. See [verification scope](docs/GEOMETRY.md).
+
 # 0.50.1 — No Invariant Line Fields
 
 - Add independent public imports for exponential and rational maps, with 483 and 454 formalization goals.

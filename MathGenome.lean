@@ -56,4 +56,5 @@ import MathGenome.RiemannianGeometry02
 import MathGenome.LieGroupsAndHomogeneousSpaces
 import MathGenome.ExponentialMapsRigidity
 import MathGenome.RationalMapsRigidity
+import MathGenome.ComputationalClassicalAndRealGeometry
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/

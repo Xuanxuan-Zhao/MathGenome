@@ -1,0 +1,8 @@
+import MathGenome.Internal.ComputationalClassicalAndRealGeometry.Specs.JointGeometry.GEO13_UniversalClassifying
+
+namespace Specs.JointGeometry.GEO13_UniversalClassifying_PullbackHomotopy
+
+def homotopicPullbacksType : Prop :=
+  GEO13_UniversalClassifying.homotopicPullbacksType
+
+end Specs.JointGeometry.GEO13_UniversalClassifying_PullbackHomotopy

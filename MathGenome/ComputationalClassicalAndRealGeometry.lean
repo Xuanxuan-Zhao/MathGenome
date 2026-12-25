@@ -1,0 +1,2 @@
+import MathGenome.ComputationalClassicalAndRealGeometry.Topics.JointGeometry
+import MathGenome.Internal.ComputationalClassicalAndRealGeometry.JointGeometry.GEO_Algorithms

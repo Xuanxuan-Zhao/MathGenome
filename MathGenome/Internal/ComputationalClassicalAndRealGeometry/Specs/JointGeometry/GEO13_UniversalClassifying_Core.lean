@@ -1,0 +1,18 @@
+import MathGenome.Internal.ComputationalClassicalAndRealGeometry.Specs.JointGeometry.GEO13_UniversalClassifying
+
+namespace Specs.JointGeometry.GEO13_UniversalClassifying_Core
+
+open Specs.JointGeometry.GEO13_UniversalClassifying
+
+abbrev coreStiefelSpaceType := framesType
+noncomputable abbrev coreStiefelSpaceValue : coreStiefelSpaceType := framesValue
+abbrev coreFrameProjectionType := spanType
+noncomputable abbrev coreFrameProjectionValue : coreFrameProjectionType := spanValue
+abbrev coreCompactFramesFactorType := compactFramesFactorType
+abbrev coreWeaklyContractibleFramesType := weaklyContractibleFramesType
+abbrev corePrincipalFrameBundleType := principalFrameBundleType
+abbrev coreAssociatedTautologicalType := associatedTautologicalType
+abbrev coreFrameFlagQuotientType := frameFlagQuotientType
+abbrev coreFlagComparisonType := flagComparisonType
+
+end Specs.JointGeometry.GEO13_UniversalClassifying_Core
