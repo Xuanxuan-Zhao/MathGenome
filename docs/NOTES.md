@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.51.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.52.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -62,6 +62,12 @@ The table lists the lecture notes accompanying MathGenome v0.51.0. The PDF and L
 | GEO-02 | [Computational Algebra and Algebraic Geometry](notes/GEO-02/GEO-02.pdf) | 124 | [Source](notes/GEO-02/GEO-02-latex.zip) |
 | GEO-03 | [Classical, Analytic, and Incidence Geometry](notes/GEO-03/GEO-03.pdf) | 89 | [Source](notes/GEO-03/GEO-03-latex.zip) |
 | GEO-13 | [Real Algebraic, Semialgebraic, and Tame Geometry](notes/GEO-13/GEO-13.pdf) | 169 | [Source](notes/GEO-13/GEO-13-latex.zip) |
+| AN-03 | [Measure, Integration, and Real-Function Theory](notes/AN-03/AN-03.pdf) | 82 | [Source](notes/AN-03/AN-03-latex.zip) |
+| AN-07 | [Topological Vector Spaces and Functional Analysis](notes/AN-07/AN-07.pdf) | 92 | [Source](notes/AN-07/AN-07-latex.zip) |
+| AN-08 | [Structure and Geometry of Banach Spaces](notes/AN-08/AN-08.pdf) | 97 | [Source](notes/AN-08/AN-08-latex.zip) |
+| AN-11 | [Distributions, Generalized Functions, and Function Spaces](notes/AN-11/AN-11.pdf) | 115 | [Source](notes/AN-11/AN-11-latex.zip) |
+
+The four analysis volumes share the public import `MathGenome.MeasureFunctionalBanachDistributions`. The [analysis guide](ANALYSIS.md) lists the individual imports and source maps. To rebuild a volume, unpack its source ZIP and run `pdflatex main.tex` three times in that directory.
 
 The three geometry volumes share the public import `MathGenome.ComputationalClassicalAndRealGeometry`. Each source ZIP builds with three runs of pdfLaTeX on main.tex. See the [geometry verification note](GEOMETRY.md) for the scope of the checks.
 

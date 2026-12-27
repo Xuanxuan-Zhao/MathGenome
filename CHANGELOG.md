@@ -1,3 +1,9 @@
+# 0.52.0 — Measure theory, functional analysis, Banach spaces and distributions
+
+- Add [AN-03, AN-07, AN-08 and AN-11](docs/ANALYSIS.md) with a shared import and four individual module imports.
+- Link 661 formal targets to 1,908 declaration bindings, including 375 checked definition values. Retain the 334 original identifiers.
+- Add 12,429 declarations to the downloadable search index. Lean and Mathlib stay pinned to the versions used in v0.51.0.
+
 # 0.51.0 — Computational, classical and real geometry
 
 - Add GEO-02, GEO-03 and GEO-13 with a shared public import, 784 formal targets and 3,949 declaration bindings.
