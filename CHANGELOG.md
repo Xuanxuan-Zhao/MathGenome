@@ -1,3 +1,9 @@
+# 0.55.0 — Five volumes on foundations
+
+- Add [FND-01, FND-07, FND-02, FND-03 and FND-08](docs/FOUNDATIONS.md) covering mathematical structures, order, sets, models and categories.
+- Link 246 original statements and 571 supporting entries to 3,039 Lean declarations. The specification comparisons include 844 definition values.
+- Add 36,070 declarations to the downloadable search index. Lean and Mathlib remain pinned to their previous versions.
+
 # 0.54.0 — Eight volumes in analysis and topology
 
 - Add [AN-02, AN-04, AN-09 and AN-17](docs/ANALYSIS.md) with 634 targets and [TOP-02-01, TOP-02-02, TOP-04 and TOP-06](docs/TOPOLOGY.md) with 879.

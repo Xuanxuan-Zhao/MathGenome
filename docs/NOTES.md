@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.54.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.55.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -74,8 +74,15 @@ The table lists the lecture notes accompanying MathGenome v0.54.0. The PDF and L
 | TOP-02-02 | [Differential Topology: Core and Further Topics · Volume 2](notes/TOP-02-02/TOP-02-02.pdf) | 104 | [Source](notes/TOP-02-02/TOP-02-02-latex.zip) |
 | TOP-04 | [Homotopy and Obstruction Theory](notes/TOP-04/TOP-04.pdf) | 122 | [Source](notes/TOP-04/TOP-04-latex.zip) |
 | TOP-06 | [Fiber Bundles and Characteristic Classes](notes/TOP-06/TOP-06.pdf) | 135 | [Source](notes/TOP-06/TOP-06-latex.zip) |
+| FND-01 | [Mathematical Structures and Number Systems](notes/FND-01/FND-01.pdf) | 62 | [Source](notes/FND-01/FND-01-latex.zip) |
+| FND-07 | [Order, Lattices, and Boolean Structures](notes/FND-07/FND-07.pdf) | 74 | [Source](notes/FND-07/FND-07-latex.zip) |
+| FND-02 | [Axiomatic Set Theory](notes/FND-02/FND-02.pdf) | 135 | [Source](notes/FND-02/FND-02-latex.zip) |
+| FND-03 | [Model Theory](notes/FND-03/FND-03.pdf) | 194 | [Source](notes/FND-03/FND-03-latex.zip) |
+| FND-08 | [Category Theory](notes/FND-08/FND-08.pdf) | 145 | [Source](notes/FND-08/FND-08-latex.zip) |
 
-[Download the eight new volumes together](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.54.0/MathGenome-Eight-Volumes-Notes-v0.54.0.zip). The [analysis guide](ANALYSIS.md) and [topology guide](TOPOLOGY.md) list the individual imports, source maps and Lean examples. Each group also has a shared import.
+[Download the five foundations books](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.55.0/MathGenome-Foundations-Notes-v0.55.0.zip). The [foundations guide](FOUNDATIONS.md) lists the imports, maps and Lean examples.
+
+[Download the eight analysis and topology volumes together](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.54.0/MathGenome-Eight-Volumes-Notes-v0.54.0.zip). The [analysis guide](ANALYSIS.md) and [topology guide](TOPOLOGY.md) list the individual imports, source maps and Lean examples. Each group also has a shared import.
 
 - AN-02, AN-04, AN-09 and AN-17 use `MathGenome.AnalysisCalculusComplexSpectralVariational`.
 - TOP-02-01, TOP-02-02, TOP-04 and TOP-06 use `MathGenome.DifferentialTopologyHomotopyBundles`.

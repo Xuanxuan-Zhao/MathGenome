@@ -1,0 +1,2997 @@
+% Compile this file three times with pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{mathgenome-notes}
+\usepackage{longtable,xurl}
+\colorlet{inkblue}{MGgreen}
+\setcounter{tocdepth}{1}
+\MGshorttitle{Mathematical Structures and Number Systems}
+\MGnavigation{\hyperlink{mgcontents.0}{Contents}}{\hyperref[guide]{Result finder}}
+\hypersetup{pdfauthor={MathGenome},pdfsubject={FND-01. MathGenome Lecture Notes}}
+\hypersetup{pdftitle={Mathematical Structures and Number Systems. Sets, recursion, and canonical models}}
+\newcommand{\fndnumber}{FND-01}
+% Preserve the stable IDs of the statements and their proof destinations.
+\theoremstyle{MGstatement}
+\newtheorem*{mgresult}{\mgresultid}
+\newcounter{scopeentry}
+\makeatletter
+\newenvironment{result}[2]{%
+  \par\Needspace{5\baselineskip}\refstepcounter{scopeentry}%
+  \gdef\mgresultid{#1}\def\@currentlabel{#1}\def\@currentlabelname{#2}%
+  \begin{mgresult}[#2]\def\@currentlabel{#1}\hypertarget{result.#1}{}\ignorespaces
+}{\end{mgresult}}
+\makeatother
+
+\newenvironment{closureauxiliary}[2]{\begin{result}{#1}{#2}}{\end{result}}
+\newcommand{\resref}[1]{\hyperlink{result.#1}{#1}}
+\makeatletter
+\newcommand{\otherresult}[2]{\hyper@linkfile{#1}{#2.pdf}{result.#1}}
+\makeatother
+\pretocmd{\section}{\par\Needspace{9\baselineskip}}{}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\usepackage{bm,graphicx}
+\newcommand{\anhead}[2]{\par\Needspace{7\baselineskip}\medskip\noindent
+ \hypertarget{t.#1}{}{\sffamily\footnotesize\bfseries\color{MGgreen}#1}\hfill
+ {\footnotesize\sffamily\hyperlink{p.#1}{#2}\quad\hyperlink{l.#1}{Lean}}\par\nobreak}
+\newcommand{\anproof}[1]{\par\Needspace{3\baselineskip}\noindent\hypertarget{p.#1}{}\par\nobreak\vspace{-\baselineskip}}
+\newcommand{\anentry}[2]{\anhead{#1}{Argument}\noindent\textbf{\color{MGink}#2.}\enspace\ignorespaces}
+\newcommand{\anwhy}[1]{\par\Needspace{3\baselineskip}\noindent\hypertarget{p.#1}{}{\itshape Argument.}\enspace\ignorespaces}
+\newcommand{\anend}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\(\square\)\par\medskip}
+\newcommand{\mgsrc}[2]{\par\Needspace{6\baselineskip}\medskip\noindent
+\hypertarget{l.#1}{}\hyperlink{t.#1}{\textbf{\sffamily #1}}\hfill\hyperlink{p.#1}{\textsf{#2}}\par\nobreak}
+\newcommand{\mgfile}[1]{\noindent{\footnotesize\color{MGgreen}\nolinkurl{#1}}\par\nobreak}
+\newcommand{\mgdecl}[2]{\noindent\hangindent=3.5em\makebox[3.5em][l]{\textsf{#1}}\nolinkurl{#2}\par}
+\newcommand{\mgrow}[3]{\hyperlink{t.#1}{\footnotesize\nolinkurl{#1}}&\hyperlink{l.#1}{#2}&\hyperlink{p.#1}{\footnotesize #3}\\}
+\allowdisplaybreaks[2]\raggedbottom\setlength{\emergencystretch}{3em}
+\begin{document}
+\frontmatter
+\pdfbookmark[0]{Mathematical Structures and Number Systems}{cover}
+\MGSpineCover{Foundations of mathematics}
+{Mathematical Structures\\and Number Systems}{}{Sets, recursion, and canonical models}{FND-01}{Study edition\quad\textperiodcentered\quad v0.55.0}
+\MGcontents
+\MGfront{Result finder}\label{guide}
+This volume presents 41 numbered results with 32 supporting definitions and arguments.
+Select an identifier for the statement, a title for its Lean declarations, or the last column for the proof or construction.
+\begingroup\small\raggedright\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.32\linewidth}>{\raggedright\arraybackslash}p{.49\linewidth}r@{}}
+\toprule Identifier & Result and Lean index & Argument\\\midrule\endhead
+\mgrow{FND01-C01-01}{Set extensionality and the image-preimage adjunction}{Proof}
+\mgrow{FND01-C01-02}{Dependent products and disjoint unions}{Proof}
+\mgrow{FND01-C01-03}{Decomposition into fibers}{Proof}
+\mgrow{FND01-C01-04}{Relation operations and transport}{Proof}
+\mgrow{FND01-C02-01}{Equivalence relations and partitions}{Proof}
+\mgrow{FND01-C02-02}{The universal property of a quotient}{Proof}
+\mgrow{FND01-C02-03}{The fiber quotient and the image}{Proof}
+\mgrow{FND01-C02-04}{Comparison of quotient maps}{Proof}
+\mgrow{FND01-C02-05}{Saturated subsets and quotient subsets}{Proof}
+\mgrow{FND01-C04-01}{Induction and the least counterexample}{Proof}
+\mgrow{FND01-C04-02}{Accessibility and tests for well-foundedness}{Proof}
+\mgrow{FND01-Accessibility}{Inductive subsets and accessibility}{Argument}
+\mgrow{FND01-C04-03}{Existence and uniqueness of well-founded recursion}{Proof}
+\mgrow{FND01-C04-04}{Structural recursion on lists and finite terms}{Proof}
+\mgrow{FND01-TreeEvaluation}{Evaluation on ordered terms}{Argument}
+\mgrow{FND01-TupleLists}{Tuples indexed by length}{Argument}
+\mgrow{FND01-C05-01}{Natural numbers and their ordered arithmetic}{Proof}
+\mgrow{FND01-InductiveSet}{The least inductive set}{Argument}
+\mgrow{FND01-PeanoArithmetic}{Transport of arithmetic}{Argument}
+\mgrow{FND01-C05-02}{The integer difference model and group completion}{Proof}
+\mgrow{FND01-IntegerPairs}{Differences of natural numbers}{Argument}
+\mgrow{FND01-C05-03}{The rational fraction model and ordered embeddings}{Proof}
+\mgrow{FND01-C05-04}{The complete ordered-field interface}{Proof}
+\mgrow{FND01-ArchDensity}{Rational points in an ordered field}{Argument}
+\mgrow{FND01-OrderedField}{Order and sequential conventions}{Argument}
+\mgrow{FND01-C05-05}{The complex pair field and conjugation}{Proof}
+\mgrow{FND01-FieldRoots}{The nonnegative square root}{Argument}
+\mgrow{FND01-PairField}{The pair algebra}{Argument}
+\mgrow{FND01-C03-01}{Finite cardinality and the pigeonhole principle}{Proof}
+\mgrow{FND01-C03-02}{Countable unions and finite products}{Proof}
+\mgrow{FND01-CountableCoding}{Explicit codes for unions}{Argument}
+\mgrow{FND01-CountableSizes}{Cardinal forms of countability}{Argument}
+\mgrow{FND01-C03-03}{Cantor's diagonal theorem and binary sequences}{Proof}
+\mgrow{FND01-C03-04}{The Schroeder--Bernstein theorem}{Proof}
+\mgrow{FND01-C03-05}{Cardinal comparison and monotonicity}{Proof}
+\mgrow{FND01-C06-01}{Transport of operations and relations along a bijection}{Proof}
+\mgrow{FND01-Transport}{Changing the carrier}{Argument}
+\mgrow{FND01-C06-02}{Transport of substructures and compatible quotients}{Proof}
+\mgrow{FND01-QuotientOperations}{Descent at finite arity}{Argument}
+\mgrow{FND01-C06-03}{Finite basis coordinates and matrices of maps}{Proof}
+\mgrow{FND01-MatrixCoordinates}{The column convention}{Argument}
+\mgrow{FND01-D01-01}{Indexed primitive recursion and Peano models}{Proof}
+\mgrow{FND01-Peano}{A set formulation of induction}{Argument}
+\mgrow{FND01-PeanoComparison}{The canonical enumeration}{Argument}
+\mgrow{FND01-Primitive}{Dependent iteration}{Argument}
+\mgrow{FND01-D01-02}{The natural numbers as an initial algebra}{Proof}
+\mgrow{FND01-ConstructorInitial}{Comparison of initial structures}{Argument}
+\mgrow{FND01-D01-03}{Lists as an initial algebra}{Proof}
+\mgrow{FND01-D01-04}{Finite terms and universal evaluation}{Proof}
+\mgrow{FND01-D02-01}{Cauchy and least-upper-bound completeness}{Proof}
+\mgrow{FND01-Bisection}{Approximating an upper bound}{Argument}
+\mgrow{FND01-TailBounds}{Squeezing a Cauchy sequence}{Argument}
+\mgrow{FND01-D02-02}{The ordered field of rational Cauchy classes}{Proof}
+\mgrow{FND01-CauchyClasses}{The quotient of rational Cauchy sequences}{Argument}
+\mgrow{FND01-D02-03}{Completing the rational field}{Proof}
+\mgrow{FND01-D02-04}{The Dedekind cut model}{Proof}
+\mgrow{FND01-CutData}{Operations before closure}{Argument}
+\mgrow{FND01-CutImage}{Recovering points from cuts}{Argument}
+\mgrow{FND01-CutOrder}{Suprema in the cut order}{Argument}
+\mgrow{FND01-CutPositive}{Products and reciprocals of positive cuts}{Argument}
+\mgrow{FND01-CutSum}{Sums and reflection of cuts}{Argument}
+\mgrow{FND01-D02-05}{The unique comparison of complete ordered fields}{Proof}
+\mgrow{FND01-D02-06}{The complex field as a polynomial quotient}{Proof}
+\mgrow{FND01-PairQuotient}{Evaluation at the distinguished root}{Argument}
+\mgrow{FND01-D03-01}{Simple algebraic adjunction and extension along a root}{Proof}
+\mgrow{FND01-AlgebraicTower}{Finite adjunctions and algebraic towers}{Argument}
+\mgrow{FND01-SimpleRoot}{A simple extension and its embeddings}{Argument}
+\mgrow{FND01-D03-02}{Extension of embeddings into algebraically closed fields}{Proof}
+\mgrow{FND01-D03-03}{Existence of algebraic closures}{Proof}
+\mgrow{FND01-D03-04}{Comparison and relative realization of algebraic closures}{Proof}
+\mgrow{FND01-D03-05}{Transport across base field isomorphisms}{Proof}
+\mgrow{FND01-ClosureAutomorphism}{Distinct automorphisms above the identity}{Argument}
+\mgrow{FND01-TransportPolynomial}{Coefficient transport}{Argument}
+\bottomrule\end{longtable}
+
+\endgroup
+
+\MGfront{Conventions and prerequisites}
+\paragraph{Set-theoretic language.}
+We work with classical logic and the usual set constructions,
+including separation, replacement, power sets, and the formation of indexed
+families. The axiom of infinity provides a set containing the empty
+set and closed under \(x\mapsto x\cup\{x\}\). A Peano system has
+a zero, an injective successor omitting zero, and induction for
+all subsets. Chapter~3 constructs such a system and verifies its
+counting order. We use countable choice where a countable family of witnesses
+must be selected. In the algebraic-closure arguments we use Zorn's
+lemma, the form of choice asserting that a partially ordered set
+with an upper bound for every chain has a maximal element. Uses of
+these principles are identified in the relevant proofs.
+
+\paragraph{Algebraic conventions.}
+The operation names have their usual meaning. A commutative
+ring has an additive abelian group, a commutative associative
+multiplication with unit, and distributivity. An integral domain
+has a nonzero unit and has no zero divisors, and in a field
+every nonzero element has a multiplicative inverse. All ring and
+field maps in embeddings preserve the unit. We use ordered fields
+with total order compatible with addition and with multiplication
+of positive elements. A basis is an independent spanning family,
+and finite sums over a finite set are evaluated in any order in
+a commutative additive group.
+
+\paragraph{Reading order.}
+Chapters~1 and~2 establish sets, indexed constructions, and quotient
+maps. The natural-number order and well-founded recursion precede
+the algebraic construction of the number systems. The chapter on
+finite sets and countability then uses that arithmetic. The last
+three chapters give initial structures, complete ordered-field
+models, and algebraic closures. The result identifiers retain the
+module codes from the mathematical plan so they can be tracked
+directly in the formalization checklist.
+
+\mainmatter
+\chapter{Sets, maps, and indexed constructions}
+
+A family \(i\mapsto X_i\) is indexed by a set \(I\). The product
+\(\prod_{i\in I}X_i\) consists of functions \(u\) on \(I\) with
+\(u(i)\in X_i\) for all \(i\). The disjoint union
+\(\coprod_{i\in I}X_i\) consists of pairs \((i,x)\) with \(x\in X_i\).
+The index is part of such a pair, even if different fibers share an
+element. A function has a specified domain and codomain. For
+\(f:X\to Y\) we use \(f[A]\) for the image of \(A\subseteq X\) and
+\(f^{-1}[B]\) for the inverse image of \(B\subseteq Y\).
+See \cite[Sections 4.1, 5.1 and 5.5]{velleman} and
+\cite[Sections 7--8]{aitken-appendix}.
+
+\anhead{FND01-C01-01}{Proof}
+\begin{result}{FND01-C01-01}{Set extensionality and the image-preimage adjunction}
+\label{res:FND01-C01-01}
+Two subsets of a specified set are equal precisely when they have the
+same members. If \(f:X\to Y\), \(A\subseteq X\), and \(B\subseteq Y\),
+then
+\[
+ f[A]\subseteq B\quad\Longleftrightarrow\quad A\subseteq f^{-1}[B].
+\]
+Inverse image preserves arbitrary unions, arbitrary intersections,
+and complements in the specified ambient sets. Image preserves
+arbitrary unions and satisfies
+\(f[A\cap A']\subseteq f[A]\cap f[A']\) for \(A,A'\subseteq X\).
+Equality in this last inclusion for every \(A,A'\) is equivalent to
+injectivity of \(f\).
+\end{result}
+\anproof{FND01-C01-01}
+\begin{proof}\hypertarget{proof.FND01-C01-01}{}
+If two sets have the same members, extensionality gives their equality.
+Substitution gives the converse. An element \(f(a)\) belongs to the
+image of \(A\) for every \(a\in A\), so \(f[A]\subseteq B\) implies
+\(a\in f^{-1}[B]\). Conversely, if \(A\subseteq f^{-1}[B]\) and
+\(y\in f[A]\), take a witness \(a\in A\) with \(f(a)=y\).
+It follows that \(y\in B\).
+
+For a family \((B_j)_{j\in J}\) in \(Y\), membership of \(x\) in the
+inverse image of its union means that \(f(x)\) belongs to \(B_j\) for
+some \(j\). This is membership in the union of the inverse images.
+For intersections the same membership calculation uses universal
+instead of existential quantification over \(j\).
+Complement preservation follows from \(f(x)\notin B\) precisely when
+\(x\notin f^{-1}[B]\). An empty intersection is the ambient set,
+so its inverse image is \(X\). An empty union has empty inverse image.
+
+If \(y\in f[\bigcup_j A_j]\), a witness \(a\) lies in some \(A_j\).
+Thus \(y\in f[A_j]\). Any witness for membership in some \(f[A_j]\)
+also witnesses membership in \(f[\bigcup_j A_j]\). A witness in
+\(A\cap A'\) establishes both image memberships. Conversely, suppose
+\(y=f(a)=f(a')\) with \(a\in A\) and \(a'\in A'\). If \(f\) is
+injective, then \(a=a'\), so \(y\in f[A\cap A']\). If equality of the
+images of intersections always holds and \(f(a)=f(a')\), apply it to
+\(\{a\}\) and \(\{a'\}\). Their intersection has nonempty image and
+hence is nonempty, which gives \(a=a'\).
+\end{proof}
+
+
+\anhead{FND01-C01-02}{Proof}
+\begin{result}{FND01-C01-02}{Dependent products and disjoint unions}
+\label{res:FND01-C01-02}
+For each \(i\in I\) let \(p_i:\prod_{j\in I}X_j\to X_i\) be
+evaluation and let \(j_i:X_i\to\coprod_{j\in I}X_j\) be
+\(x\mapsto(i,x)\). For a set \(Z\), a family of maps \(a_i:Z\to X_i\)
+determines a unique map \(a:Z\to\prod_{i\in I}X_i\) with
+\(p_i\circ a=a_i\). A family of maps \(b_i:X_i\to Z\) determines a
+unique map \(b:\coprod_{i\in I}X_i\to Z\) with \(b\circ j_i=b_i\).
+If \(e:J\to I\) is a bijection, reindexing along \(e\) gives
+bijections
+\[
+ \prod_{i\in I}X_i\longrightarrow\prod_{j\in J}X_{e(j)}
+ \qquad\text{and}\qquad
+ \coprod_{j\in J}X_{e(j)}\longrightarrow\coprod_{i\in I}X_i.
+\]
+\end{result}
+\anproof{FND01-C01-02}
+\begin{proof}\hypertarget{proof.FND01-C01-02}{}
+Define \(a(z)(i)=a_i(z)\). This is an element of the product for
+each \(z\). The projection equations hold by evaluation.
+They determine every value of \(a(z)\) pointwise, so the graphs
+agree by Result~\ref{res:FND01-C01-01}. This determines \(a\).
+Define \(b(i,x)=b_i(x)\). Each input \((i,x)\) is
+\(j_i(x)\), so the equations determine \(b\) on every input.
+When \(I\) is empty, the product has one element, the empty function,
+and the disjoint union is empty. The existence and uniqueness
+arguments cover both cases.
+
+For products the reindexing map sends \(u\) to \(j\mapsto u(e(j))\).
+Its inverse sends \(v\) to \(i\mapsto v(e^{-1}(i))\).
+The two composites are the identity by pointwise evaluation.
+On disjoint unions the forward and inverse maps are
+\((j,x)\mapsto(e(j),x)\) and \((i,x)\mapsto(e^{-1}(i),x)\).
+Each preserves the defining membership condition, and each
+composite fixes both entries of a pair.
+\end{proof}
+
+
+\anhead{FND01-C01-03}{Proof}
+\begin{result}{FND01-C01-03}{Decomposition into fibers}
+\label{res:FND01-C01-03}
+For \(f:X\to Y\) and \(y\in Y\), put \(X_y=\{x\in X\mid f(x)=y\}\).
+The map \((y,x)\mapsto x\) from \(\coprod_{y\in Y}X_y\) to \(X\)
+is a bijection, with inverse \(x\mapsto(f(x),x)\). Its composition
+with \(f\) is the map \((y,x)\mapsto y\). The same assertion holds
+with the index restricted to \(f[X]\), where the projection
+to \(f[X]\) is followed by the inclusion \(f[X]\hookrightarrow Y\)
+when comparing with the original \(f\).
+\end{result}
+\anproof{FND01-C01-03}
+\begin{proof}\hypertarget{proof.FND01-C01-03}{}
+The map out of the disjoint union is obtained from the fiber
+inclusions by Result~\ref{res:FND01-C01-02}.
+By the defining condition for a fiber, \(x\mapsto(f(x),x)\) is
+well defined. Its composition with the first map in one order sends
+\(x\) to \(x\). In the other order it sends \((y,x)\) to
+\((f(x),x)=(y,x)\). The equation for the composition with \(f\)
+uses \(f(x)=y\). If the index is restricted to \(f[X]\), the
+forward map still has the same inverse since \(f(x)\in f[X]\).
+\end{proof}
+
+
+A relation \(R\) from \(X\) to \(Y\) is a subset of \(X\times Y\).
+Write \(xRy\) when \((x,y)\in R\). The opposite relation \(R^{\mathrm{op}}\)
+from \(Y\) to \(X\) is defined by \(yR^{\mathrm{op}}x\) precisely when
+\(xRy\). For \(S\) from \(Y\) to \(Z\), write \(S\circ R\) for the
+relation defined by the existence of \(y\in Y\) with \(xRy\) and
+\(ySz\). The identity relation \(\Delta_X\) is the diagonal of
+\(X\times X\). For relations on \(X\), reflexivity means \(xRx\),
+symmetry means \(xRy\) implies \(yRx\), and transitivity means
+\(xRy\) and \(yRz\) imply \(xRz\), in all cases for all indicated
+points. An equivalence relation has all three properties.
+See \cite[Sections 4.2--4.5]{velleman}.
+
+\anhead{FND01-C01-04}{Proof}
+\begin{result}{FND01-C01-04}{Relation operations and transport}
+\label{res:FND01-C01-04}
+Composition of relations is associative, diagonals are the identity
+relations, and
+\((S\circ R)^{\mathrm{op}}=R^{\mathrm{op}}\circ S^{\mathrm{op}}\).
+For a bijection \(e:X\to X'\), define \(R'\) on \(X'\) by
+\[
+ uR'v\quad\Longleftrightarrow\quad e^{-1}(u)R e^{-1}(v).
+\]
+Transport along \(e\) commutes with opposite, composition of
+relations on \(X\), and the identity relation. It preserves and
+reflects each of reflexivity, symmetry, and transitivity.
+\end{result}
+\anproof{FND01-C01-04}
+\begin{proof}\hypertarget{proof.FND01-C01-04}{}
+For composable \(R,S,T\), membership of \((x,w)\) in either
+parenthesization of their composition means there are \(y,z\)
+with \(xRy\), \(ySz\), and \(zTw\). Equality of the two relations
+now follows from extensionality in Result~\ref{res:FND01-C01-01}.
+An intermediate point constrained by the diagonal must equal the
+corresponding outer point, giving the identity equations.
+Reversing \((x,z)\) in \(S\circ R\) changes the two conditions on
+its witness \(y\) into \(zS^{\mathrm{op}}y\) and
+\(yR^{\mathrm{op}}x\), giving the formula for the opposite.
+
+The transported diagonal is the diagonal because \(e^{-1}\) is
+injective, and swapping two points commutes with applying \(e^{-1}\).
+For composition, a witness \(y\) for the relation between
+\(e^{-1}(u)\) and \(e^{-1}(v)\) becomes the witness \(e(y)\)
+for the transported relations. Conversely, every witness in \(X'\)
+has that form. Finally, each defining implication for reflexivity,
+symmetry, or transitivity can be applied to the preimages of the
+points in \(X'\). That proves preservation. Transport back along
+\(e^{-1}\) recovers the original relation and proves reflection.
+\end{proof}
+
+\chapter{Equivalence relations and quotients}
+
+For a relation \(\sim\) on \(X\), the class of a point \(x\) is
+\([x]=\{u\in X\mid u\sim x\}\). A partition of \(X\) is a family
+of nonempty, pairwise disjoint subsets whose union is \(X\), regarded
+as a set of subsets. The empty set has the empty partition.
+See \cite[Section 4.5]{velleman} and
+\cite[Sections 9--10]{aitken-appendix}.
+
+\anhead{FND01-C02-01}{Proof}
+\begin{result}{FND01-C02-01}{Equivalence relations and partitions}
+\label{res:FND01-C02-01}
+For an equivalence relation \(\sim\), the distinct classes \([x]\)
+form a partition of \(X\). Every partition defines an equivalence
+relation by membership in the same block, and the two assignments
+are inverse.
+\end{result}
+\anproof{FND01-C02-01}
+\begin{proof}\hypertarget{proof.FND01-C02-01}{}
+Reflexivity guarantees \(x\in[x]\), so the classes are nonempty
+and cover \(X\). Whenever \(z\in[x]\cap[y]\), we have
+\(z\sim x\) and \(z\sim y\). Symmetry and transitivity give
+\(x\sim y\). If \(u\in[x]\), transitivity gives \(u\sim y\),
+so \([x]\subseteq[y]\). Symmetry yields the reverse inclusion.
+Consequently intersecting classes are equal. We have also proved
+\([x]=[y]\) precisely when \(x\sim y\), since \(x\in[x]\).
+
+In a partition every point belongs to exactly one block.
+Membership in the same block is therefore reflexive and symmetric.
+If \(x,y\) share one block and \(y,z\) share a second, the blocks
+must be equal since both contain \(y\). This gives transitivity.
+For the relation arising from a partition, \([x]\) is the original
+block of \(x\). Starting instead from an equivalence relation,
+membership in the same class recovers \(\sim\) by the equality of
+classes just proved. For \(X=\varnothing\) the only relation and the
+only partition are empty, so the same descriptions apply.
+\end{proof}
+
+
+The quotient \(X/{\sim}\) is the set of equivalence classes.
+Its projection \(q:X\to X/{\sim}\) sends \(x\) to \([x]\).
+Every class is \(q(x)\) for some \(x\), and
+\(q(x)=q(x')\) holds precisely when \(x\sim x'\), by
+Result~\ref{res:FND01-C02-01}.
+
+\anhead{FND01-C02-02}{Proof}
+\begin{result}{FND01-C02-02}{The universal property of a quotient}
+\label{res:FND01-C02-02}
+For every set \(Y\) and map \(f:X\to Y\), there is a unique
+\(\overline f:X/{\sim}\to Y\) with \(\overline f\circ q=f\)
+if and only if
+\[
+ x\sim x'\quad\Longrightarrow\quad f(x)=f(x')
+ \qquad (x,x'\in X).
+\]
+In particular precomposition with \(q\) is a bijection from
+functions \(X/{\sim}\to Y\) to functions \(X\to Y\) that satisfy
+this compatibility condition.
+\end{result}
+\anproof{FND01-C02-02}
+\begin{proof}\hypertarget{proof.FND01-C02-02}{}
+If a factorization exists, \(x\sim x'\) implies \(q(x)=q(x')\)
+by Result~\ref{res:FND01-C02-01}.
+Applying \(\overline f\) gives \(f(x)=f(x')\).
+Conversely, given the compatibility condition, define the graph
+of \(\overline f\) by
+\[
+ \{(q(x),f(x))\mid x\in X\}\subseteq (X/{\sim})\times Y.
+\]
+Every class occurs as a first coordinate. Two pairs with the same
+first coordinate have equal second coordinates, by compatibility
+and the equality test for classes. Thus this graph defines a function
+and gives the required equation. No choice of representatives is
+needed. If two functions factor \(f\), they agree on every \(q(x)\)
+and hence on the entire quotient. It follows that precomposition and
+the assignment \(f\mapsto\overline f\) are inverse.
+\end{proof}
+
+
+\anhead{FND01-C02-03}{Proof}
+\begin{result}{FND01-C02-03}{The fiber quotient and the image}
+\label{res:FND01-C02-03}
+Let \(f:X\to Y\) be any map, and let
+\(x\sim_f x'\) mean \(f(x)=f(x')\). There is a unique bijection
+\[
+ b:X/{\sim_f}\longrightarrow f[X],\qquad b([x])=f(x).
+\]
+Thus \(f\) factors as the quotient projection, followed by \(b\)
+and the inclusion of the image into \(Y\).
+\end{result}
+\anproof{FND01-C02-03}
+\begin{proof}\hypertarget{proof.FND01-C02-03}{}
+Equality in \(Y\) makes \(\sim_f\) reflexive, symmetric, and
+transitive. Result~\ref{res:FND01-C01-03} identifies \(X\) with the
+disjoint union of its nonempty fibers \(X_y\) for \(y\in f[X]\).
+Each such fiber is one class for \(\sim_f\), since for an
+\(x\in X_y\) the equation \(f(u)=f(x)\) says \(u\in X_y\).
+Consider \(f\) as a map to \(f[X]\).
+It is constant on classes, so Result~\ref{res:FND01-C02-02}
+gives the unique map \(b\) and the displayed formula. If
+\(b([x])=b([x'])\), then \(f(x)=f(x')\), which gives
+\([x]=[x']\). Each \(y\in f[X]\) equals \(f(x)\) for some
+\(x\), so \(b\) is surjective. The factorization follows by
+evaluating the maps on \(x\). The construction applies to the
+empty image as well.
+\end{proof}
+
+
+\anhead{FND01-C02-04}{Proof}
+\begin{result}{FND01-C02-04}{Comparison of quotient maps}
+\label{res:FND01-C02-04}
+Let \(q:X\to Q\) and \(r:X\to P\) be surjective. There is a
+bijection \(u:Q\to P\) with \(u\circ q=r\) exactly when
+\[
+ q(x)=q(x')\quad\Longleftrightarrow\quad r(x)=r(x')
+ \qquad (x,x'\in X).
+\]
+When it exists, this bijection is unique.
+\end{result}
+\anproof{FND01-C02-04}
+\begin{proof}\hypertarget{proof.FND01-C02-04}{}
+If \(r=u\circ q\) for a bijection \(u\), then equality of two values
+of \(q\) implies equality of the corresponding values of \(r\).
+Injectivity of \(u\) gives the converse. If the displayed
+equivalence holds, both maps have the same kernel equivalence
+relation \(\sim\). By Result~\ref{res:FND01-C02-03} they
+induce bijections \(b_q:X/{\sim}\to Q\) and
+\(b_r:X/{\sim}\to P\), because their images are their codomains.
+The map \(u=b_r\circ b_q^{-1}\) is a bijection and sends \(q(x)\)
+to \(r(x)\). Any other such map agrees on every \(q(x)\),
+hence on all of \(Q\).
+\end{proof}
+
+
+A subset \(A\subseteq X\) is \emph{saturated} for \(\sim\) when
+\(a\in A\) and \(x\sim a\) imply \(x\in A\). Equivalently,
+it is a union of whole equivalence classes.
+
+\anhead{FND01-C02-05}{Proof}
+\begin{result}{FND01-C02-05}{Saturated subsets and quotient subsets}
+\label{res:FND01-C02-05}
+For the quotient projection \(q:X\to X/{\sim}\),
+\[
+ q^{-1}[q[A]]
+   =\{x\in X\mid \text{there is an }a\in A\text{ with }x\sim a\}
+ \qquad(A\subseteq X).
+\]
+This is the least saturated subset containing \(A\).
+Inverse image along \(q\) gives an inclusion-preserving bijection
+between subsets of \(X/{\sim}\) and saturated subsets of \(X\).
+Its inverse is image along \(q\). These maps preserve unions,
+intersections, and complements in the respective ambient sets.
+\end{result}
+\anproof{FND01-C02-05}
+\begin{proof}\hypertarget{proof.FND01-C02-05}{}
+Membership in \(q^{-1}[q[A]]\) means \(q(x)=q(a)\) for some \(a\in A\).
+The equality test from Result~\ref{res:FND01-C02-01} gives the
+formula. Reflexivity shows
+that this set contains \(A\), and transitivity makes it saturated.
+If \(S\) is saturated and contains \(A\), every \(x\sim a\) for
+\(a\in A\) belongs to \(S\). This proves leastness.
+In particular \(q^{-1}[q[A]]=A\) for saturated \(A\).
+
+For \(B\subseteq X/{\sim}\), the set \(q^{-1}[B]\) is saturated
+because equivalent points have equal images. Surjectivity of
+\(q\) gives \(q[q^{-1}[B]]=B\). The two operations are therefore
+inverse on the stated collections, and both preserve inclusion.
+By Result~\ref{res:FND01-C01-01}, inverse image preserves
+unions, intersections, and complements, so those operations
+on saturated sets remain saturated. Applying the inverse bijection
+to each preservation equation proves preservation by image on this
+restricted collection.
+\end{proof}
+
+\chapter{Induction and well-founded recursion}
+
+Induction proves statements about a family of objects. Recursion specifies
+values on those objects. In a well-founded recursion every requested
+value on the right side of a defining equation lies strictly below the
+input of that equation.
+
+For the counting order used here, start from the axiom of infinity
+and intersect the subsets of an inductive set that contain
+\(0=\varnothing\) and are closed under \(S(x)=x\cup\{x\}\).
+The result \(\mathbb N\) has ordinary induction by minimality. Its
+elements are transitive sets, and all their members are in
+\(\mathbb N\), both by induction. For a transitive \(n\) we have
+\(\bigcup S(n)=n\), so successor is injective. Every \(S(n)\)
+is nonempty. Every number is zero or a successor, since the
+subset with this property contains zero and is successor-closed.
+No natural number belongs to itself. This holds for zero, and
+if \(S(n)\in S(n)\) then either \(S(n)=n\) or \(S(n)\in n\).
+In either case \(n\in n\), using transitivity in the second case.
+
+Write \(m<n\) for \(m\in n\). This order is transitive and
+irreflexive by the preceding facts. For \(m\in n\), induction on
+\(n\) shows that \(S(m)\) either belongs to \(n\) or equals \(n\):
+at a successor \(S(n')\), use \(m=n'\) or apply the assertion at
+\(n'\) and note that \(n'\in S(n')\). Also \(0\) belongs to every
+nonzero natural by induction. Therefore induction on \(n\)
+proves trichotomy with any \(m\). At the successor step, if
+\(m<n\) or \(m=n\), then \(m<S(n)\); otherwise \(n<m\), and
+the assertion about \(S(n)\) just proved gives the comparison.
+The alternatives are mutually exclusive by transitivity
+and irreflexivity. In particular \(m<S(n)\) means \(m\le n\).
+
+\anhead{FND01-C04-01}{Proof}
+\begin{result}{FND01-C04-01}{Induction and the least counterexample}
+\label{res:FND01-C04-01}
+On \(\mathbb N=\{0,1,2,\ldots\}\), the following principles are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item If \(P(0)\) holds and \(P(n)\) implies \(P(n+1)\) for every \(n\),
+  then \(P(n)\) holds for every \(n\).
+\item If \(\bigl(\forall m<n,\ P(m)\bigr)\) implies \(P(n)\) for every \(n\),
+  then \(P(n)\) holds for every \(n\).
+\item Every nonempty subset of \(\mathbb N\) has a least element. In
+  particular, whenever a predicate fails somewhere, it has a least
+  counterexample.
+\end{enumerate}
+\end{result}
+\anproof{FND01-C04-01}
+\begin{proof}\hypertarget{proof.FND01-C04-01}{}
+For (i) to (ii) use ordinary induction on the predicate
+\(Q(n)\equiv \forall m\le n,\ P(m)\). At \(n=0\) the hypothesis of (ii)
+is empty, so it gives \(P(0)\). If \(Q(n)\) holds, every \(m<n+1\)
+satisfies \(P(m)\), so the hypothesis gives \(P(n+1)\). Together these
+statements give \(Q(n+1)\).
+
+For (ii) to (iii), suppose that a nonempty set \(S\) has no least member.
+If no \(m<n\) belongs to \(S\), membership of \(n\) in \(S\) would make
+it the least member, because the natural number order is total.
+Strong induction gives \(n\notin S\) for every \(n\), a contradiction.
+For (iii) to (i), a least counterexample is positive because \(P(0)\)
+holds. Its predecessor satisfies \(P\) by minimality, and then the
+successor step contradicts the counterexample.
+\cite[Sections 6.1 and 6.4]{velleman}
+\end{proof}
+
+
+\anhead{FND01-C04-02}{Proof}
+\begin{result}{FND01-C04-02}{Accessibility and tests for well-foundedness}
+\label{res:FND01-C04-02}
+Let \(R\) be a relation on a set \(A\), with \(yRx\) meaning that \(y\)
+is a predecessor of \(x\). Call a subset \(S\subseteq A\)
+\emph{\(R\)-inductive} if \(x\in S\) whenever every \(R\)-predecessor of
+\(x\) is in \(S\). The accessible set is the intersection of all such
+subsets. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item Every element of \(A\) is accessible.
+\item Well-founded induction holds: if the truth of a predicate at all
+  \(R\)-predecessors of \(x\) implies its truth at \(x\), for every \(x\),
+  then it is true at every \(x\).
+\item Every nonempty subset of \(A\) has an \(R\)-minimal member, meaning
+  a member with no \(R\)-predecessor in the subset.
+\end{enumerate}
+A relation satisfying these conditions is called \emph{well-founded}.
+Any subrelation of a well-founded relation is well-founded. More
+generally, if \(S\) is a relation on \(B\) and \(u:B\to A\) satisfies
+\(ySx\Rightarrow u(y)R u(x)\), then \(S\) is well-founded whenever \(R\) is.
+\end{result}
+\anproof{FND01-C04-02}
+\begin{proof}\hypertarget{proof.FND01-C04-02}{}
+The accessible set is itself \(R\)-inductive. If all predecessors of
+\(x\) belong to its intersection, they belong to each \(R\)-inductive
+set, and each such set then contains \(x\). Saying that this
+intersection is \(A\) is equivalent to saying that every
+\(R\)-inductive set is \(A\), which is (ii) applied to membership.
+
+If a nonempty \(U\subseteq A\) has no minimal element, its complement
+is \(R\)-inductive. Indeed, if all the predecessors of \(x\) are outside
+\(U\) but \(x\in U\), then \(x\) is minimal in \(U\). This gives
+(ii) to (iii). Conversely, if an \(R\)-inductive set omits a point,
+an \(R\)-minimal point in its nonempty complement has all its
+predecessors inside the set, which contradicts inductiveness.
+For the comparison by \(u\), let \(U\subseteq B\) be nonempty.
+Choose a minimal element of \(u[U]\) and take a point \(x\in U\) over it.
+Any \(S\)-predecessor \(y\in U\) of \(x\) would contradict the minimality
+of \(u(x)\). The subrelation case uses \(u=\operatorname{id}_A\).
+\cite[Sections 6.1--6.3]{winskel}
+\end{proof}
+
+\anentry{FND01-Accessibility}{Inductive subsets and accessibility}
+Let $R$ be a relation on $A$. A point is accessible precisely when it belongs to every subset $S$ satisfying $(\forall y,\ yRx\Rightarrow y\in S)\Rightarrow x\in S$ for every $x$. Thus accessibility everywhere characterizes well-foundedness.
+\anwhy{FND01-Accessibility}
+Induction on the constructor for accessibility puts an accessible point in every such $S$. Conversely the accessible points themselves form an inductive subset by that constructor. Intersecting all inductive subsets therefore recovers exactly the accessible points.\anend
+
+
+\anhead{FND01-C04-03}{Proof}
+\begin{result}{FND01-C04-03}{Existence and uniqueness of well-founded recursion}
+\label{res:FND01-C04-03}
+Suppose \(R\) is well-founded on \(A\) and \(B_x\) is a set for each
+\(x\in A\). Put \(P_x=\{y\in A:yRx\}\). For each \(x\), let
+\(\Phi_x:\prod_{y\in P_x}B_y\to B_x\) be a step function. Its input is
+the assignment of predecessor values, so if two such assignments
+agree at every predecessor, their images under \(\Phi_x\) agree.
+Then there is a unique \(f\in\prod_{x\in A}B_x\) satisfying
+\[
+ f(x)=\Phi_x\bigl(f|_{P_x}\bigr)\qquad (x\in A).
+\]
+\end{result}
+\anproof{FND01-C04-03}
+\begin{proof}\hypertarget{proof.FND01-C04-03}{}
+Use the dependent products of Result~\ref{res:FND01-C01-02}. Call a
+subset \(U\subseteq A\) downward closed if \(x\in U\) and \(yRx\)
+imply \(y\in U\). A solution on \(U\) is an assignment on \(U\)
+satisfying the displayed equations there. Two solutions on
+downward-closed sets \(U,V\) agree on \(U\cap V\). Otherwise an
+\(R\)-minimal point of disagreement has all its predecessors in
+the intersection and they agree there. The two applications of
+\(\Phi_x\) then use equal assignments, a contradiction.
+
+For \(x\in A\) let \(D(x)\) be the set of \(x\) and all points that
+reach \(x\) along a finite sequence of predecessor steps. This set is
+downward closed. There is no nonempty finite cycle of \(R\)-steps
+because the set of its vertices would have no \(R\)-minimal member.
+Consequently
+\[
+ D(x)\setminus\{x\}=\bigcup_{yRx}D(y).
+\]
+The equality follows by reading the last step of a positive-length
+path to \(x\). For the reverse inclusion, concatenate a path to
+\(y\) with \(yRx\). If the concatenated path started at \(x\), it
+would be a cycle.
+
+Apply induction for \(R\) as in Result~\ref{res:FND01-C04-02} to
+existence of a solution on \(D(x)\). If solutions exist on every
+\(D(y)\) with \(yRx\), take the union of their graphs. The agreement
+proved above makes it a single assignment on \(D(x)\setminus\{x\}\).
+Each equation on that union holds in one of the constituent
+solutions, whose domain contains all its predecessors. Extend to
+\(x\) by applying \(\Phi_x\) to the predecessor assignment from the
+union. No earlier equation changes, since the union's domain is
+downward closed. When there are no predecessors, the union is
+empty and \(\Phi_x\) is applied to the empty assignment.
+
+Finally the union of the solutions on all \(D(x)\) is defined on
+all of \(A\) and satisfies every equation. At both uses of union
+one may collect the graphs of all solutions on the indicated
+domains, since they agree on overlaps. The same agreement argument
+for \(U=V=A\) proves uniqueness.
+\cite[Section 6.5.1]{winskel}\cite[Section 8.5]{lean-recursion}
+\end{proof}
+
+
+\anhead{FND01-C04-04}{Proof}
+\begin{result}{FND01-C04-04}{Structural recursion on lists and finite terms}
+\label{res:FND01-C04-04}
+For a set \(A\), let a list over \(A\) be a tuple indexed by
+\(I_n=\{j\in\mathbb N:j<n\}\) for a specified \(n\in\mathbb N\). Lists of
+different lengths belong to disjoint summands. Every list is either
+empty or uniquely \(a::\ell\), obtained by prepending \(a\in A\)
+to a list \(\ell\). If \(e\in B\) and \(h:A\times B\to B\), there
+is a unique function on lists satisfying
+\[
+ f([])=e,\qquad f(a::\ell)=h(a,f(\ell)).
+\]
+
+For a set \(X\) of variables and a set \(\Sigma\) of symbols with
+specified finite arities \(k_\sigma\), let a finite term be a finite
+ordered rooted tree. Each node is labelled either by a variable
+\(x\in X\), with no children, or by a symbol \(\sigma\in\Sigma\),
+with children indexed by \(I_{k_\sigma}\). The label distinguishes a
+variable node from a nullary symbol. Given \(v:X\to B\) and
+operations \(\beta_\sigma:B^{I_{k_\sigma}}\to B\), there is a unique
+function on terms satisfying
+\[
+ f(x)=v(x),\qquad
+ f\bigl(\sigma((t_j)_j)\bigr)=\beta_\sigma\bigl((f(t_j))_j\bigr).
+\]
+\end{result}
+\anproof{FND01-C04-04}
+\begin{proof}\hypertarget{proof.FND01-C04-04}{}
+For lists, the first coordinate of a nonempty tuple supplies \(a\).
+Its remaining coordinates reindex along \(j\mapsto S(j)\) to give
+the tail. For \(j<n\), the order facts above put \(S(j)\) in
+\(I_{S(n)}\). Every nonzero member of \(I_{S(n)}\) is a unique
+\(S(j)\le n\), which gives \(j<n\). Conversely the given head and tail determine every
+coordinate of the original tuple. The indexed sets of tuples and
+their disjoint union use Result~\ref{res:FND01-C01-02}.
+The tail shortens the length.
+The natural order is well-founded by Result~\ref{res:FND01-C04-01},
+so the tail relation is well-founded by Result~\ref{res:FND01-C04-02}.
+Result~\ref{res:FND01-C04-03} applies with a constant codomain \(B\).
+The step on a nonempty list takes the value at its sole predecessor,
+the tail, and the step on the empty list returns \(e\).
+
+For terms, one can realize the trees as finite sets of addresses, each
+address a finite tuple of natural numbers, closed under taking prefixes
+and containing the empty address for the root. Include the labeling
+function whose immediate children have the allowed indices.
+These are data in sets of finite subsets and indexed products, so
+the collection of trees is a set. Reading the root label of a
+symbol tree and deleting the first address index in the descendants
+of each child recovers exactly the indexed list of subtrees.
+Conversely, prepend each index to every address in its own subtree
+and supply the common root. Finiteness here means admitting an
+enumeration without repetitions by some \(I_n\). Adjoining one
+address preserves this property by appending it if new. For
+each child, traverse a finite enumeration of its addresses
+and adjoin the prefixed addresses one at a time. Induction on
+the number of children therefore gives a finite tree. The
+tagged label and the recovered subtrees determine the original
+tree. The height is the largest address length. This maximum
+exists by induction on the length of the nonempty enumeration,
+comparing the final length with the preceding maximum when
+the prefix is nonempty. Prefixing the index of a
+subtree increases the length of every address by one, so each
+immediate subtree has strictly smaller height. Hence the subtree
+relation is well-founded by Result~\ref{res:FND01-C04-02}. In
+the recursion step the values at the subtrees form the indicated
+tuple even if identical subtrees occur at several positions. A
+nullary symbol supplies the unique empty tuple and a variable
+supplies its assigned value. Result~\ref{res:FND01-C04-03} therefore
+gives the required function and its uniqueness.
+\cite[Section 5.4]{winskel}\cite[A02--A03]{mg-alg06}
+\end{proof}
+
+\anentry{FND01-TreeEvaluation}{Evaluation on ordered terms}
+For a finitary signature, terms over $X$ are variables or operation nodes with ordered tuples of children. A valuation $X\to B$ in an algebra $B$ extends uniquely to evaluation of terms.
+\anwhy{FND01-TreeEvaluation}
+Assign each node size one plus the sum of child sizes. Every child is smaller. Heights are finite by taking finite maxima with zero as the empty default. The constructors distinguish even a nullary operation from a variable. Recursion evaluates the children and applies the operation. Tree induction forces each value, including repeated children. Only the valuation and operations are needed.\anend
+
+\anentry{FND01-TupleLists}{Tuples indexed by length}
+Tagged tuples $(n,t)$ with $t:\{0,\dots,n-1\}\to A$ correspond to lists. The empty tuple and prepending are disjoint constructors determining a unique recursion into any set with a point and a step $A\times B\to B$.
+\anwhy{FND01-TupleLists}
+Read entries in increasing order. In reverse take list length and the element at each valid index. Induction verifies both composites. At positive length, coordinate zero and restriction along successor recover head and tail. Recursion on length gives existence and uniqueness. For empty $A$ only the empty list occurs.\anend
+
+\chapter{The natural, integer, rational, and complex models}
+
+We build the algebraic structures starting from a natural-number system.
+All ordered rings are understood to have the usual compatibility of
+the order with translation and with multiplication of positive elements.
+A field embedding preserves the multiplicative identity. The ordered-field
+interface in this chapter applies to any given complete ordered field.
+Chapter~8 supplies the existence of such a field.
+
+\section{From successors to fractions}
+
+\anhead{FND01-C05-01}{Proof}
+\begin{result}{FND01-C05-01}{Natural numbers and their ordered arithmetic}
+\label{res:FND01-C05-01}
+The least inductive set for \(0=\varnothing\) and
+\(S(x)=x\cup\{x\}\) satisfies the Peano conditions. On a Peano system,
+the recursions
+\[
+  a+0=a,\quad a+S(b)=S(a+b),\qquad
+  a\,0=0,\quad a\,S(b)=ab+a
+\]
+give a commutative semiring, with \(1=S(0)\). Its additive monoid is
+cancellative. The relation \(a\le b\) defined by \(b=a+c\) for some
+\(c\) is a linear order. The unique unital semiring map to any
+commutative semiring sends \(n\) to the \(n\)-fold sum of the unit.
+In an ordered field this map is an order embedding.
+\end{result}
+\anproof{FND01-C05-01}
+\begin{proof}\hypertarget{proof.FND01-C05-01}{}
+The inductive-set construction and the Peano conditions were
+verified at the start of Chapter~3. In an arbitrary Peano system
+the subset consisting of zero and the successors is inductive,
+so every nonzero element has a predecessor, unique by injectivity.
+For the predecessor relation the accessible subset of
+Result~\ref{res:FND01-C04-02} contains zero and is closed under
+successor. Ordinary Peano induction therefore gives accessibility
+of the whole system. Result~\ref{res:FND01-C04-03} now gives the
+recursions, which read only the value at the immediate predecessor.
+Inducting on \(b\) gives \(0+b=b\)
+and \(S(a)+b=S(a+b)\). Consequently \(a+b=b+a\), by induction on
+\(b\), using these identities in the zero and successor steps.
+Associativity follows by induction on the last summand, since adding
+its successor applies \(S\) to both sides of the associativity equation
+for that summand. From the product recursion,
+\[
+ 0b=0,\qquad S(a)b=ab+b.
+\]
+For the second identity the successor step uses
+\(S(a)S(b)=S(a)b+S(a)=(ab+b)+(a+1)=aS(b)+S(b)\).
+These two identities give product commutativity by induction on the
+second factor. The recursion gives \(a1=a\). Distributivity
+\(a(b+c)=ab+ac\) follows by induction on \(c\) using associativity
+of addition, and commutativity gives the other distributive law.
+For \((ab)c=a(bc)\), the successor step uses
+\((ab)S(c)=(ab)c+ab=a(bc)+ab=a(bS(c))\).
+This proves the semiring identities.
+
+If \(a+c=b+c\), induction on \(c\) cancels the same successor from
+both sides. A sum is zero only when both summands are zero, since
+every nonzero summand has a predecessor and \(S\) never equals zero.
+The sum definition of order is reflexive and transitive by adding
+increments. If \(b=a+c\) and \(a=b+d\), cancellation gives \(c+d=0\),
+so it is antisymmetric. For totality, first \(0\le b\) for any \(b\).
+For the induction step assume \(a\ne0\). If \(b=0\), then \(b\le a\). Otherwise write \(a=S(a')\) and
+\(b=S(b')\) and use the comparison for \(a',b'\), adding a
+successor on both sides. This gives induction on \(a\) with all \(b\)
+permitted. Addition preserves order because it preserves increments.
+Multiplication by a nonzero element preserves strict order because
+the product of two successors is nonzero by the recurrence.
+In the set model this order agrees with the counting order of
+Chapter~3. Both have zero as the first element and satisfy
+\(a<S(b)\) exactly when \(a\le b\). For the sum order,
+\(b=a+d\) implies \(S(b)=a+S(d)\), a strict increment. Conversely
+a strict increment to \(S(b)\) has the form \(S(d)\), so cancelling
+the successors gives \(b=a+d\). Induction on \(b\)
+then identifies the two orders.
+
+In a target semiring, adding one gives the same recursion, and
+induction together with distributivity shows the repeated-unit map
+preserves both operations. Since \(S(n)=n+1\), its values are forced
+in any unital semiring map. In an ordered field the values are
+nonnegative by induction, and every successor maps to a value
+strictly greater than zero, since its predecessor's value is
+nonnegative and the unit is positive. Thus a positive
+increment maps to a positive increment. This proves the order
+embedding.
+\end{proof}
+
+\anentry{FND01-InductiveSet}{The least inductive set}
+Inside any inductive set, intersection of all its inductive subsets yields the same copy of the natural numbers. Its successor is $S(x)=x\cup\{x\}$ and membership corresponds to strict order.
+\anwhy{FND01-InductiveSet}
+Every inductive subset contains $n^*=S^n(\varnothing)$ by induction, and the range of these iterates is itself inductive. Induction using $z\in S(x)$ iff $z=x$ or $z\in x$ gives $n^*=\{m^*:m<n\}$. Thus each iterate is transitive. Foundation rules out self-membership, giving injectivity by trichotomy of indices. Also $\bigcup S(n^*)=n^*$ by transitivity. Successor is injective, every nonzero iterate is a successor containing zero, and induction transfers from the indexing naturals.\anend
+
+\anentry{FND01-PeanoArithmetic}{Transport of arithmetic}
+On a Peano structure there are unique operations with $a+z=a$, $a+s(b)=s(a+b)$, $az=z$ and $a\,s(b)=ab+a$. They give a commutative semiring with $1=s(z)$ and linear order $a\le b$ iff $b=a+c$ for some $c$.
+\anwhy{FND01-PeanoArithmetic}
+Transport the natural operations and order along the constructor bijection. Its equations give the recursions. Fix $a$ and use induction on $b$ for uniqueness, first for addition and then for multiplication. Additive cancellation, the order characterization by differences, monotonicity of addition and strict monotonicity of multiplication by nonzero factors all transfer.\anend
+
+
+\anhead{FND01-C05-02}{Proof}
+\begin{result}{FND01-C05-02}{The integer difference model and group completion}
+\label{res:FND01-C05-02}
+Put \((a,b)\sim(c,d)\) on \(\mathbb N^2\) when \(a+d=c+b\).
+The quotient \(\mathbb Z\) is an ordered integral domain with
+\[
+ [a,b]+[c,d]=[a+c,b+d],\qquad
+ -[a,b]=[b,a],\qquad
+ [a,b][c,d]=[ac+bd,ad+bc].
+\]
+The map \(j(n)=[n,0]\) is an order-preserving semiring embedding.
+Every additive monoid map \(h:\mathbb N\to G\) to an abelian
+group extends uniquely to a group homomorphism \(\mathbb Z\to G\).
+Every unital semiring map \(\mathbb N\to R\) to a commutative ring
+extends uniquely to a unital ring homomorphism \(\mathbb Z\to R\).
+\end{result}
+\anproof{FND01-C05-02}
+\begin{proof}\hypertarget{proof.FND01-C05-02}{}
+Transitivity of \(\sim\) follows by adding the two balance equations
+and cancelling the middle terms, using Result~\ref{res:FND01-C05-01}.
+Reflexivity and symmetry are direct. Addition is well-defined by
+adding balance equations, and negation by exchanging their sides.
+The componentwise sum gives the group laws, with zero \([0,0]\).
+The map \(j\) is injective since \((n,0)\sim(m,0)\) implies \(n=m\).
+Every class is \(j(a)-j(b)\). The proposed extension to \(G\)
+is \(h(a)-h(b)\); the same balance equation after applying \(h\)
+proves independence of the pair. This respects addition and is
+forced by the displayed difference representation, as in the
+quotient lifting property of Result~\ref{res:FND01-C02-02}.
+
+For natural \(n\) the preceding extension applied to \(a\mapsto j(na)\)
+gives an additive endomorphism \(T_n\) of the quotient. The map
+\(n\mapsto T_n\) is additive since \(T_{n+m}=T_n+T_m\) on the
+generators \(j(a)\). Extend it to the additive group of endomorphisms.
+For \(x=[a,b]\), multiplication of \(y=[c,d]\) by \(x\) is then
+\((T_a-T_b)(y)\), giving the pair formula and a product additive in
+each argument. On two generators it is \(j(ac)\). Commutativity and
+the unit law hold on the generators and hence on differences.
+Associativity follows the same way by expanding a difference in each
+of its three arguments, when both products on triples of generators
+are \(j(abc)\). This also makes the additive extension to \(R\)
+multiplicative, since it respects products on generators and both
+products are additive in each argument.
+
+By totality on \(\mathbb N\), every nonzero difference is \(j(n)\)
+or \(-j(n)\) for some positive \(n\). These possibilities cannot
+coincide, as \(j(n)+j(m)=0\) would force \(n+m=0\). Positive
+differences \(j(n)\) with \(n>0\) are closed under addition and
+multiplication. They therefore define a linear order by
+\(x<y\) if \(y-x\) is positive. This order extends the natural
+order, respects translation and positive multiplication, and the
+same description by signs shows a product of two nonzero elements
+cannot vanish.
+\end{proof}
+
+\anentry{FND01-IntegerPairs}{Differences of natural numbers}
+For natural pairs put $(a,b)\sim(c,d)$ iff $a+d=c+b$. Then $[a,b]\mapsto a-b$ identifies the quotient with the ordered ring $\mathbb Z$.
+\anwhy{FND01-IntegerPairs}
+The relation expresses equality of differences. Positive and negative parts give representatives. Transporting arithmetic yields coordinatewise addition, negation by exchange and product $[ac+bd,ad+bc]$. Zero and one are $[0,0]$ and $[1,0]$. A positive class equals $[n,0]$ for a unique $n>0$. These formulas make the natural embedding $n\mapsto[n,0]$ an order embedding preserving both operations.\anend
+
+
+\anhead{FND01-C05-03}{Proof}
+\begin{result}{FND01-C05-03}{The rational fraction model and ordered embeddings}
+\label{res:FND01-C05-03}
+For \(a,c\in\mathbb Z\) and \(b,d\in\mathbb Z_{>0}\) identify
+\((a,b)\) with \((c,d)\) when \(ad=bc\). The quotient \(\mathbb Q\)
+is an ordered field under
+\[
+ \frac ab+\frac cd=\frac{ad+bc}{bd},\qquad
+ \frac ab\,\frac cd=\frac{ac}{bd},\qquad
+ \frac ab<\frac cd\ \Longleftrightarrow\ ad<bc.
+\]
+The canonical chain
+\(\mathbb N\to\mathbb Z\to\mathbb Q\to F\)
+into an arbitrary ordered field \(F\) consists of order embeddings
+and preserves the indicated semiring, ring, and field operations.
+The last map is the unique unital field map to \(F\).
+\end{result}
+\anproof{FND01-C05-03}
+\begin{proof}\hypertarget{proof.FND01-C05-03}{}
+The usual fraction construction applies by
+Result~\ref{res:FND01-C05-02}. From \(ad=bc\) and \(cf=de\),
+we get \(d(af)=bcf=bde=d(be)\). Cancellation of \(d>0\) gives
+\(af=be\). For
+well-definedness of a sum or product, two choices of denominators
+for a single fraction can both be replaced by their product,
+multiplying numerators by the corresponding factors. The resulting
+numerators are equal by the balance equation. The formulas are
+unchanged in the quotient when a positive common factor is applied
+to a numerator and denominator, since the two pairs cross-multiply
+equally. This also proves the comparison is well-defined, because
+multiplication by a positive factor preserves strict order.
+
+Any finite set of fractions may be written with a common positive
+denominator. For sums, associativity and commutativity are then
+the numerator laws. For products of three fractions either
+parenthesization uses the product of the three numerators and of
+the three denominators. For distributivity put the summed terms
+over a common denominator and distribute on their numerators after
+multiplying. The zero and unit identities use \(0/1\) and \(1/1\),
+and the negative of \(a/b\) uses numerator \(-a\). For \(a\ne0\),
+the reciprocal is \(b/a\) if \(a>0\) and \((-b)/(-a)\) otherwise,
+so these formulas give a field. The comparison reduces to integer
+comparison after putting over a common denominator. The positive
+fractions are exactly those of positive numerator, so addition
+and multiplication have the required order compatibility.
+
+The field \(F\) has the natural map of
+Result~\ref{res:FND01-C05-01}, extended additively to a ring map
+on integers as in Result~\ref{res:FND01-C05-02}. It is positive on
+the positive integers, hence injective and order-preserving.
+Division by the image of the positive denominator now gives
+the fraction map by quotient lifting
+(Result~\ref{res:FND01-C02-02}). The displayed formulas verify that
+it is an ordered field embedding. Its values on fractions are
+forced by the units, repeated addition and multiplicative inverses.
+\end{proof}
+
+
+\section{The real interface and the complex field}
+
+\anhead{FND01-C05-04}{Proof}
+\begin{result}{FND01-C05-04}{The complete ordered-field interface}
+\label{res:FND01-C05-04}
+Let \(F\) be an ordered field in which every nonempty
+bounded-above subset has a least upper bound. Every nonempty
+bounded-below subset has an infimum. The natural numbers embedded
+in \(F\) are unbounded above, and their reciprocal positive
+values approach zero. The canonically embedded \(\mathbb Q\)
+is order-dense in \(F\), in the sense that \(x<y\) implies
+there is a rational \(q\) with \(x<q<y\). The density conclusion
+holds in any ordered field in which the embedded natural numbers
+are unbounded above.
+\end{result}
+\anproof{FND01-C05-04}
+\begin{proof}\hypertarget{proof.FND01-C05-04}{}
+The infimum is \(-\sup(-A)\), by reversing the order. If the
+natural numbers were bounded above, their supremum \(s\) would
+satisfy \(s-1<s\). Hence some natural \(n\) would be larger than
+\(s-1\), and then \(n+1>s\), a contradiction. For any \(\epsilon>0\),
+choose a positive integer \(m>1/\epsilon\). For all \(n\ge m\)
+we have \(0<1/n\le 1/m<\epsilon\).
+
+For rational density only the unboundedness and the embeddings
+of Result~\ref{res:FND01-C05-03} are needed. Choose \(n>0\) with
+\(n(y-x)>1\). An integer \(M>|nx|+1\) gives a nonempty finite
+set of integers in \([-M,M]\) strictly greater than \(nx\).
+Let \(k\) be its least element. To see existence without a counting
+formula, translate the set by \(M\) into the nonnegative integers,
+identify them with naturals by Result~\ref{res:FND01-C05-02},
+apply Result~\ref{res:FND01-C04-01}, and translate back. Its predecessor belongs to
+\([-M,M]\) and cannot exceed \(nx\). Thus
+\(nx<k\le nx+1<ny\), and \(q=k/n\) has the required property.
+\end{proof}
+
+\anentry{FND01-ArchDensity}{Rational points in an ordered field}
+In an ordered field whose natural numbers are unbounded above, rational points lie strictly between any two distinct ordered points. The reciprocals $1/n$ are eventually positive and smaller than any fixed $\varepsilon>0$.
+\anwhy{FND01-ArchDensity}
+Choose $n>1/(y-x)$ positive for $x<y$. Then $(\lfloor nx\rfloor+1)/n$ lies in the required interval. The integer part exists by the Archimedean property, using a natural translate and the least integer above it. For the second assertion take all $n>1/\varepsilon$.\anend
+
+\anentry{FND01-OrderedField}{Order and sequential conventions}
+An ordered field has the supremum property if each nonempty bounded-above subset has a least upper bound. It is Archimedean if every element lies strictly below a natural number.
+\anwhy{FND01-OrderedField}
+Use the canonical integer and rational maps. A sequence is Cauchy if for every $\varepsilon>0$ some $N$ gives $|x_n-x_m|<\varepsilon$ for all $m,n\ge N$. A limit $a$ requires $|x_n-a|<\varepsilon$ on a tail. These order formulas require no chosen supremum operation.\anend
+
+
+\anhead{FND01-C05-05}{Proof}
+\begin{result}{FND01-C05-05}{The complex pair field and conjugation}
+\label{res:FND01-C05-05}
+For a complete ordered field \(F\), the set \(F^2\) with
+coordinatewise addition and
+\[
+ (a,b)(c,d)=(ac-bd,ad+bc)
+\]
+is a field \(F(i)\) extending \(F\) by \(a\mapsto(a,0)\).
+Here \(i=(0,1)\), \(i^2=-1\), and every element is uniquely
+\(a+bi\). Conjugation \(a+bi\mapsto a-bi\) is an involutive
+\(F\)-algebra automorphism. It satisfies
+\[
+ z\overline z=a^2+b^2,\qquad
+ |zw|=|z|\,|w|,\qquad |z+w|\le |z|+|w|,
+ \qquad |a+bi|=\sqrt{a^2+b^2}.
+\]
+The field \(F(i)\) admits no compatible field order. Taking \(F\)
+to be the real model gives the usual complex pair field.
+\end{result}
+\anproof{FND01-C05-05}
+\begin{proof}\hypertarget{proof.FND01-C05-05}{}
+The additive group is the product group. Multiplication is
+bilinear by expansion and symmetric in the two factors. For
+associativity, assign to \(z=(a,b)\) the map
+\(T_z(x,y)=(ax-by,bx+ay)\). Substitution gives \(T_zT_w=T_{zw}\),
+and \(z\mapsto T_z\) is injective by evaluation at \((1,0)\).
+Associativity of maps transfers to the product. The element
+\((1,0)\) is the unit, and the scalar embedding and coordinate
+representation follow from the formulas. Conjugation preserves
+the two operations by substitution and fixes the scalar
+embedding. Direct multiplication gives \(z\overline z=a^2+b^2\),
+which is positive for \(z\ne0\). It follows that
+\(\overline z/(a^2+b^2)\) is the multiplicative inverse of \(z\).
+Any ordered field has nonnegative squares and positive unit,
+which is incompatible with \(i^2=-1\).
+
+We give the needed square-root argument. For \(u\ge0\), the
+set of \(t\ge0\) with \(t^2\le u\) contains zero. If \(t>u+1\)
+then \(t>1\) and \(t^2>t>u\), so \(u+1\) is an upper bound.
+Let its supremum be \(s\). If \(s^2<u\), take
+\(0<h\le1\) with \(h(2s+1)<u-s^2\). Then \((s+h)^2<u\),
+contradicting the upper bound. If \(s^2>u\), then \(s>0\);
+choose \(0<h<s\) with \(2sh<s^2-u\). Then
+\((s-h)^2>u\), so \(s-h\) is already an upper bound.
+Thus \(s^2=u\). Squaring is strictly increasing on nonnegative
+elements, so the nonnegative square root is unique.
+
+Write \(N(z)=z\overline z\), a scalar. Conjugation and commutativity
+give \(N(zw)=N(z)N(w)\), and uniqueness of nonnegative roots
+gives \(|zw|=|z||w|\). Also \(|\operatorname{Re}(z)|\le|z|\)
+by comparing squares. Expanding \(N(z+w)\) gives
+\[
+ N(z+w)=N(z)+N(w)+2\operatorname{Re}(z\overline w)
+ \le N(z)+N(w)+2|z||w|.
+\]
+Comparison of the nonnegative square roots proves the triangle
+inequality.
+\end{proof}
+
+\anentry{FND01-FieldRoots}{The nonnegative square root}
+In an ordered field with the supremum property every $u\ge0$ has a unique nonnegative square root.
+\anwhy{FND01-FieldRoots}
+Take $s=\sup\{t\ge0:t^2\le u\}$, using $0$ and $u+1$ as a member and upper bound. If $s^2<u$, take $0<h<1$ with $(2s+1)h<u-s^2$. Then $s+h$ still belongs to the set. If $s^2>u$, then $s>0$ and $0<h<s$ with $2sh<s^2-u$ makes $s-h$ an upper bound. Both contradict the defining property. Strict increase of squaring on nonnegative elements gives uniqueness, including at zero.\anend
+
+\anentry{FND01-PairField}{The pair algebra}
+Over the complete ordered field $F$, put $i=(0,1)$ and embed $a$ by $(a,0)$. Each pair is uniquely $a+bi$. Coordinatewise addition and $(a,b)(c,d)=(ac-bd,ad+bc)$ give a field with an involutive conjugation and no compatible field order.
+\anwhy{FND01-PairField}
+Expand with $i^2=-1$ to verify associativity, distributivity and the unit $(1,0)$. Changing the sign of the second coordinate commutes with products and fixes scalars. For $z\ne0$, $z\bar z=a^2+b^2>0$, hence $z^{-1}=\bar z/(a^2+b^2)$. An order would force $i^2\ge0$.\anend
+
+\chapter{Finite sets, countability, and cardinal comparison}
+
+Write \([n]=\{0,\ldots,n-1\}\) for a natural number \(n\), with
+\([0]=\varnothing\). The counting order and least-number
+principle are those of Chapter~3. Arithmetic on these numbers
+and the integer and fraction models are constructed in Chapter~4.
+A set is \emph{finite} if it is in bijection
+with some \([n]\), and \emph{at most countable} if it injects into
+\(\mathbb N\). It is \emph{countably infinite} if it is in bijection
+with \(\mathbb N\). For two sets \(A,B\) the relations
+\(|A|\le |B|\) and \(|A|=|B|\) mean that there is an injection and
+a bijection, respectively, of the indicated kind from \(A\) to \(B\).
+A label \(|A|\) in these comparisons can be read as the cardinal
+type represented by \(A\). See \cite[Sections 2--6]{aitken-count}
+and \cite[Sections 8.1--8.2]{velleman}.
+
+\anhead{FND01-C03-01}{Proof}
+\begin{result}{FND01-C03-01}{Finite cardinality and the pigeonhole principle}
+\label{res:FND01-C03-01}
+If \(A\) is finite then the natural number \(m\) with
+\(A\cong[m]\) is unique. For finite sets with cardinalities \(m,n\),
+an injection \(A\to B\) implies \(m\le n\), while a surjection implies
+\(n\le m\). If \(m=n\), a map \(A\to B\) is injective exactly when
+it is surjective. Disjoint union has cardinality \(m+n\) and
+cartesian product has cardinality \(mn\).
+\end{result}
+\anproof{FND01-C03-01}
+\begin{proof}\hypertarget{proof.FND01-C03-01}{}
+Transport an injection to a map \([m]\to[n]\). For \(n=0\) its
+domain must be empty. For \(n>0\), the case \(m=0\) is immediate.
+If \(m>0\), transpose the image of \(m-1\) with \(n-1\) in the
+codomain. Injectivity now gives an injection \([m-1]\to[n-1]\)
+by restriction. Induction on \(n\) gives \(m-1\le n-1\), hence
+\(m\le n\). A bijection \([m]\to[n]\) supplies injections in both
+directions and therefore \(m=n\). If \(f:[m]\to[n]\) is onto,
+send each \(j\in[n]\) to the least element in \(f^{-1}[\{j\}]\).
+This is an injection \([n]\to[m]\), which proves \(n\le m\).
+
+Suppose \(m=n\) and \(f\) is injective. If a point were missing
+from its image, transpose that point with \(n-1\) and regard the
+resulting \(f\) as an injection into \([n-1]\), an impossibility.
+When \(n=0\) the empty map is onto. If \(f\) is onto, the injection
+\(s\) obtained by least preimages is onto by the just-proved
+implication. For \(f(x)=f(x')=j\), write \(x=s(k)\) and \(x'=s(k')\).
+Since \(f\circ s\) is the identity, \(k=j=k'\), so \(x=x'\).
+
+By Result~\ref{res:FND01-C01-02} we can transport the tags and the
+product coordinates to \([m]\) and \([n]\). The disjoint union then
+maps bijectively to \([m+n]\) by sending the first summand's \(i\)
+to \(i\) and the second summand's \(j\) to \(m+j\).
+The two image intervals are disjoint and exhaust \([m+n]\).
+If \(n>0\), \((i,j)\mapsto ni+j\) is a bijection
+\([m]\times[n]\to[mn]\). The quotient and remainder after division
+by \(n\) recover \(i,j\) uniquely, and a number \(<mn\) has quotient
+\(<m\). In detail, any \(k\ge0\) has a largest \(i\) with \(ni\le k\)
+when \(n>0\). The candidates contain zero and are among \(0,\ldots,k\)
+since \(ni\ge i\). A nonempty subset of this finite interval has
+a largest element, by induction on \(k\): use \(k\) if present,
+and otherwise use the assertion for the smaller interval.
+The largest candidate gives \(0\le k-ni<n\).
+These inequalities force uniqueness since consecutive multiples
+of \(n\) differ by \(n\). If \(n=0\) both sides of the proposed
+bijection are empty.
+\end{proof}
+
+
+\anhead{FND01-C03-02}{Proof}
+\begin{result}{FND01-C03-02}{Countable unions and finite products}
+\label{res:FND01-C03-02}
+An at most countable set is finite or countably infinite.
+For a nonempty set, being at most countable is equivalent to
+being the image of a sequence indexed by \(\mathbb N\).
+Suppose an index set \(I\) and each set \(A_i\), \(i\in I\), are
+at most countable. Given injections witnessing these hypotheses,
+both \(\coprod_{i\in I} A_i\) and \(\bigcup_{i\in I} A_i\)
+are at most countable. The conclusion with merely existential
+countability hypotheses follows using countable choice.
+A product of finitely many at most countable sets is at most
+countable. In particular the integer and rational models are
+at most countable.
+\end{result}
+\anproof{FND01-C03-02}
+\begin{proof}\hypertarget{proof.FND01-C03-02}{}
+An injection into \(\mathbb N\) identifies a set with its image
+\(S\subseteq\mathbb N\). If \(S\) is infinite, enumerate it by
+successively taking the least element not yet taken. To apply
+Result~\ref{res:FND01-C04-03} on the strict natural order,
+allow any tuple of previous values in \(S\). Its image is finite,
+since we can adjoin one value at a time, appending it to a
+finite enumeration if it is new. Thus \(S\) has a remaining
+element for every such tuple. Take the least one by
+Result~\ref{res:FND01-C04-01}.
+The selected elements are strictly increasing. If \(s\in S\)
+were never selected, every selected element would be \(<s\),
+giving injections of arbitrarily long finite intervals into
+\([s]\), contrary to Result~\ref{res:FND01-C03-01}. Thus this
+enumeration is a bijection for infinite \(S\).
+For any injection of a nonempty set \(A\) into \(\mathbb N\),
+invert the injection on its image and send the remaining naturals
+to a fixed \(a_0\in A\). This gives a sequence with image \(A\).
+Conversely, from a surjection \(\mathbb N\to A\) choose the
+least index of each element. Distinct elements receive distinct
+indices.
+
+Let \(v:I\to\mathbb N\) and \(u_i:A_i\to\mathbb N\) be given
+injections. One injection of \(\mathbb N^2\) into \(\mathbb N\)
+is
+\[
+ p(m,n)=2^m(2n+1)-1.
+\]
+Indeed, repeated division by \(2\) of the positive integer
+\(p(m,n)+1\) uniquely recovers its power of \(2\) and its odd
+part. By using \(p(v(i),u_i(a))\) as the code of \((i,a)\),
+the disjoint union injects into \(\mathbb N\).
+For \(a\) in the ordinary union, use the least code of a pair
+\((i,a)\) that represents it. The set of candidate codes is
+nonempty, and distinct elements have disjoint sets of codes.
+This gives the desired injection of the union. When \(I\) is empty,
+both sets are empty and the construction is vacuous.
+If only existence of the \(u_i\) is assumed, a single witness
+\(v\) identifies \(I\) with a subset of \(\mathbb N\). Countable
+choice applied to the nonempty sets of possible \(u_i\) then gives
+the family used above. Specified injections need no new choice.
+
+For a finite index set, select one injection for each factor.
+Only finitely many choices are made, by induction on the number of
+factors. An enumeration of the finite index set reindexes the
+product by Result~\ref{res:FND01-C01-02}. Repeated application
+of \(p\) to the tuple of codes produces an injection. The empty
+tuple is coded by \(0\), which also handles the empty product.
+If a factor is empty then the product is empty.
+
+For the integers of Result~\ref{res:FND01-C05-02}, a sign and
+a nonnegative magnitude determine the value. The two sign
+summands are countable by the disjoint union result just proved.
+The integer set is their image, so choosing least preimage codes
+gives an injection into \(\mathbb N\). The positive-denominator
+fraction pairs of Result~\ref{res:FND01-C05-03} form a subset of
+a product of two countable sets. The same least-code argument
+shows that their quotient \(\mathbb Q\) is countable.
+\end{proof}
+
+\anentry{FND01-CountableCoding}{Explicit codes for unions}
+Injections $I\hookrightarrow\mathbb N$ and $A_i\hookrightarrow\mathbb N$ supplied as a family induce injections for the dependent sum and, for subsets of a common set, the union.
+\anwhy{FND01-CountableCoding}
+Pair the index code and the element code. Equality of pairs recovers the index, then the element in its fiber. For an element of the union take the least pair code of a tagged representative. A single code cannot represent two distinct elements. Empty fibers contribute no representatives. If only existence of individual injections is given, countable choice along the image of $I$ supplies the family.\anend
+
+\anentry{FND01-CountableSizes}{Cardinal forms of countability}
+A set admitting an injection into $\mathbb N$ is bijective to a finite ordinal or to $\mathbb N$. For nonempty sets countability is also equivalent to receiving a surjection from $\mathbb N$. Finite products of at most countable sets are at most countable.
+\anwhy{FND01-CountableSizes}
+Enumerate the image in increasing order. Every member is reached since it has finitely many smaller natural numbers. A finite nonempty enumeration can be prolonged by repetition, and a surjection gives least preimage indices. For a finite product enumerate the factors and iterate pairing on their codes. The empty product is a singleton and a product with an empty factor is empty.\anend
+
+
+\anhead{FND01-C03-03}{Proof}
+\begin{result}{FND01-C03-03}{Cantor's diagonal theorem and binary sequences}
+\label{res:FND01-C03-03}
+There is no surjection \(A\to\mathcal P(A)\) for any set \(A\).
+The singleton map gives \(|A|\le|\mathcal P(A)|\), and there is no
+injection \(\mathcal P(A)\to A\). Consequently the set
+\(\{0,1\}^{\mathbb N}\) of binary sequences is uncountable.
+\end{result}
+\anproof{FND01-C03-03}
+\begin{proof}\hypertarget{proof.FND01-C03-03}{}
+For a map \(f:A\to\mathcal P(A)\), separation gives
+\(D=\{a\in A\mid a\notin f(a)\}\). If \(D=f(a_0)\), then
+\(a_0\in D\) holds precisely when \(a_0\notin D\), a
+contradiction. The map \(a\mapsto\{a\}\) is injective.
+If \(g:\mathcal P(A)\to A\) were injective, its inverse on
+its image could be extended to all of \(A\) by sending any point
+outside the image to \(\varnothing\in\mathcal P(A)\).
+The resulting function would be onto, since it sends
+\(g(B)\) back to \(B\) for each \(B\subseteq A\).
+This contradicts the diagonal argument.
+
+For \(A=\mathbb N\), the map sending a subset to its characteristic
+function is a bijection onto the set of binary sequences.
+Its inverse takes a sequence to the set of indices at which it
+equals \(1\). An injection of that set of sequences into
+\(\mathbb N\) would give an injection of \(\mathcal P(\mathbb N)\)
+into \(\mathbb N\), which is impossible. Thus the finite-product
+assertion of Result~\ref{res:FND01-C03-02} cannot be extended to
+arbitrary countable products, even for a fixed two-element factor.
+\end{proof}
+
+
+\anhead{FND01-C03-04}{Proof}
+\begin{result}{FND01-C03-04}{The Schroeder--Bernstein theorem}
+\label{res:FND01-C03-04}
+If there are injections \(f:A\to B\) and \(g:B\to A\), then
+there is a bijection \(A\to B\).
+\end{result}
+\anproof{FND01-C03-04}
+\begin{proof}\hypertarget{proof.FND01-C03-04}{}
+Let \(A_0=A\setminus g[B]\) and let \(U\) be the set of points
+obtained from \(A_0\) by finitely many applications of \(g\circ f\).
+Equivalently, \(x\in U\) if there is a finite string
+\(x_0,\ldots,x_n=x\) with \(x_0\in A_0\) and
+\(x_{i+1}=g(f(x_i))\) for every \(i<n\). Splitting such strings
+according to whether they have a last step shows by
+Result~\ref{res:FND01-C01-01} that
+\[
+ U=A_0\cup g[f[U]].
+\]
+The two displayed sets on the right are disjoint since the second
+lies in \(g[B]\). For \(b\in B\), this identity and injectivity of
+\(g\) give
+\[
+ g(b)\in U\quad\Longleftrightarrow\quad b\in f[U].
+\]
+Hence \(g\) restricts to a bijection
+\(B\setminus f[U]\to A\setminus U\). Indeed, every element outside
+\(U\) is outside \(A_0\), so has a preimage under \(g\), and that
+preimage must be outside \(f[U]\). Define \(h:A\to B\) to equal
+\(f\) on \(U\) and the inverse of the restricted \(g\) on
+\(A\setminus U\). These two restrictions are bijections with
+respective images \(f[U]\) and \(B\setminus f[U]\), which partition
+\(B\). Therefore \(h\) is a bijection. The proof uses unique
+preimages under \(g\) on its image. See
+\cite[Section 8.3, Theorem 8.3.2]{velleman} and
+\cite[Section 2.7]{paulson}.
+\end{proof}
+
+
+\anhead{FND01-C03-05}{Proof}
+\begin{result}{FND01-C03-05}{Cardinal comparison and monotonicity}
+\label{res:FND01-C03-05}
+Cardinal comparison by injections is reflexive and transitive, and
+it is antisymmetric up to bijection. The cardinalities of disjoint
+union and cartesian product depend only on those of the factors
+and are monotone in each factor. For finite sets these operations
+agree with addition and multiplication of the finite cardinalities.
+\end{result}
+\anproof{FND01-C03-05}
+\begin{proof}\hypertarget{proof.FND01-C03-05}{}
+The identity is injective, as is the composition of injections.
+If two sets inject into one another, Result~\ref{res:FND01-C03-04}
+gives a bijection, which is antisymmetry for cardinal types.
+Bijections of representatives can be composed with the comparison
+maps to compare any other representatives.
+
+For \(a:A\to A'\) and \(b:B\to B'\) injective, use
+Result~\ref{res:FND01-C01-02} to assemble the maps on each
+summand and each projection. On disjoint unions the induced map
+applies \(a\) or \(b\) to the element and retains its tag. Equality
+of the outputs preserves the tag and then gives equality of the
+elements by the appropriate injectivity. On the product the
+induced map is \((x,y)\mapsto(a(x),b(y))\), which is injective
+since equality is coordinatewise. Using identities for one of
+\(a,b\) proves monotonicity in each factor. When the maps are
+bijective, the same constructions on their inverses provide
+inverses of the induced maps. This proves independence of the
+representatives. The finite formulas are those in
+Result~\ref{res:FND01-C03-01}.
+\end{proof}
+
+\chapter{Transport and concrete representations}
+
+This chapter records how operations and relations change under
+a bijection. It then identifies the coordinate representation of
+finite linear maps. A transport always carries its structure and
+its comparison map as explicit data.
+
+\section{Transport of structure}
+
+\anhead{FND01-C06-01}{Proof}
+\begin{result}{FND01-C06-01}{Transport of operations and relations along a bijection}
+\label{res:FND01-C06-01}
+Let \(e:X\to Y\) be a bijection. If \(X\) has specified finitary
+operations and relations, there are unique operations and relations
+on \(Y\) for which \(e\) preserves each operation and preserves
+and reflects each relation. Transport respects identities and composition
+of bijections. An equality of terms or an assertion of a specified
+relation between terms holds on \(X\) exactly when the corresponding
+assertion holds on \(Y\) at the transported inputs. In particular
+the construction transports structures such as groups, rings, and
+modules together with their laws.
+\end{result}
+\anproof{FND01-C06-01}
+\begin{proof}\hypertarget{proof.FND01-C06-01}{}
+For an \(n\)-ary operation \(m\) on \(X\) the only possible formula
+on \(Y\) is
+\[
+ m_Y(y_1,\ldots,y_n)
+ =e\bigl(m_X(e^{-1}y_1,\ldots,e^{-1}y_n)\bigr).
+\]
+An \(n\)-ary relation is true on the tuple in \(Y\) exactly when
+it is true on the pulled-back tuple. This agrees with the transport
+of binary relations in Result~\ref{res:FND01-C01-04}, and
+the formula for \(n=0\) sends a constant to its image. The formulas
+show preservation and reflection where appropriate, and force
+uniqueness since every tuple in \(Y\) has a unique pullback.
+For \(d:Y\to Z\) a second bijection, substitution of the two
+formulas gives the formula with \(de\) and inverse \(e^{-1}d^{-1}\).
+The identity map leaves both formulas unchanged.
+
+The value of a term commutes with \(e\) by induction on the term
+trees of Result~\ref{res:FND01-C04-04}, ordered by their height.
+For variables it is the chosen assignment. For an operation node
+first apply the induction hypothesis to its arguments, then
+the operation formula. Injectivity of \(e\) reflects equalities,
+and the relation formula gives the relation claim. Universal
+equations hold for all assignments on one side precisely when they
+hold on the other, since assignments correspond by applying \(e\)
+pointwise. For a module over a fixed ring, multiplication by each
+scalar is an operation indexed by that scalar. The argument for
+each index and for addition applies to all module laws.
+\end{proof}
+
+\anentry{FND01-Transport}{Changing the carrier}
+A bijection $e:X\to Y$ transports finite-arity operations and relations uniquely so as to preserve operations and preserve and reflect relations. Successive transports compose.
+\anwhy{FND01-Transport}
+Pull the entries of $t$ back along $e^{-1}$. For operations take $e(f(e^{-1}\circ t))$ and for predicates use the original truth value on $e^{-1}\circ t$. Surjectivity on tuples forces these formulas. The identity and composition laws follow by cancellation, also on the empty tuple.\anend
+
+
+\anhead{FND01-C06-02}{Proof}
+\begin{result}{FND01-C06-02}{Transport of substructures and compatible quotients}
+\label{res:FND01-C06-02}
+Under the bijection of Result~\ref{res:FND01-C06-01}, direct image
+and inverse image give mutually inverse, inclusion-preserving
+correspondences between subsets closed under the specified operations.
+An equivalence relation \(R\) compatible with the operations on \(X\)
+is transported to a compatible equivalence relation \(R'\) on \(Y\).
+The map \([x]\mapsto[e(x)]\) is an isomorphism of the quotient
+operation structures \(X/R\) and \(Y/R'\).
+\end{result}
+\anproof{FND01-C06-02}
+\begin{proof}\hypertarget{proof.FND01-C06-02}{}
+Given inputs in an image subset, pull them back uniquely and
+apply the operation on the source. Its image is the target
+operation, proving closure. This also includes nullary operations.
+The inverse bijection proves the converse, and set images in
+either direction preserve inclusions. The formulas are inverse
+by the inverse laws of \(e\).
+
+Define \(yR'y'\) by \(e^{-1}y\,R\,e^{-1}y'\). The equivalence
+laws are inherited, and for compatible tuples the operation
+formula proves compatibility. For each quotient, an operation
+is defined by applying the operation to representatives and
+taking its class. A tuple of classes has representatives by
+finite induction on the arity. No simultaneous section of
+the entire quotient is needed. Compatibility gives independence
+of all representatives. The equivalence and quotient lifting of
+Results~\ref{res:FND01-C02-01} and~\ref{res:FND01-C02-02}
+give the induced map and the analogous map for \(e^{-1}\).
+The two composites fix every class by evaluating on representatives.
+The operation formula verifies that the induced map preserves
+each descended operation. These claims for arbitrary relations
+on a quotient would require their own compatibility conditions.
+\end{proof}
+
+\anentry{FND01-QuotientOperations}{Descent at finite arity}
+For an equivalence relation on $X$ let $q$ be the quotient map. An $n$-ary operation $f$ respecting pointwise equivalence descends uniquely by $\bar f(q\circ t)=q(f(t))$.
+\anwhy{FND01-QuotientOperations}
+Lift a quotient tuple one coordinate at a time by finite induction. Two lifts agree modulo the relation in each entry, so the proposed value is independent of the lift. Every tuple lifts, giving uniqueness. At arity zero the sole tuple is empty and the descended constant is its image under $q$.\anend
+
+
+\section{Coordinates and matrices}
+
+\anhead{FND01-C06-03}{Proof}
+\begin{result}{FND01-C06-03}{Finite basis coordinates and matrices of maps}
+\label{res:FND01-C06-03}
+Let \(K\) be a field. If \(V\) has a basis \(b=(b_j)_{j\in J}\)
+indexed by a finite set \(J\), its coordinate map is a
+\(K\)-linear isomorphism \(V\to K^J\) with inverse
+\((x_j)\mapsto\sum_jx_jb_j\).
+For a second space \(W\) with finite basis \(c=(c_i)_{i\in I}\),
+linear maps \(V\to W\) correspond bijectively to \(I\)-by-\(J\)
+matrices over \(K\). The \(j\)-th column consists of the
+\(c\)-coordinates of the image of \(b_j\).
+Under compatible coordinates, composition is matrix multiplication.
+Changing the labels of a basis by a bijection reindexes the
+corresponding coordinates. Independent changes of source and
+target bases compose the coordinate map with the two corresponding
+linear isomorphisms. For an endomorphism with the same basis
+change on source and target, this is conjugation.
+\end{result}
+\anproof{FND01-C06-03}
+\begin{proof}\hypertarget{proof.FND01-C06-03}{}
+A basis spans and is linearly independent, so every vector has a
+unique expansion in the basis. Taking coefficients is inverse
+to forming the sum. The sum is linear by the distributive laws
+for finite sums and scalar multiplication, so its inverse is linear
+as well. For the empty basis the coordinate function space contains
+one element and the empty sum is zero, which is the required
+isomorphism for the zero space.
+
+For a map \(T:V\to W\), let \(A_{ij}\) be the \(i\)-th coordinate
+of \(T b_j\). If \(x\) has coordinates \(x_j\), then linearity
+and the uniqueness of coefficients give
+\[
+ \bigl([Tx]_c\bigr)_i=\sum_{j\in J} A_{ij}x_j.
+\]
+Conversely the right side gives a linear function \(K^J\to K^I\).
+Compose it with the source and inverse target coordinate maps.
+On each basis vector the resulting column is the one prescribed,
+so these assignments are inverse. If \(B\) represents
+\(U:W\to Z\), the \(k\)-th component of \(UTx\) is
+\(\sum_i B_{ki}\sum_j A_{ij}x_j=\sum_j(\sum_iB_{ki}A_{ij})x_j\).
+The equality follows by distributivity and rearrangement of a
+finite sum. It shows \(UT\) has matrix \(BA\).
+
+In a relabeling \(b'_k=b_{\rho(k)}\), the unique expansion with
+the new label \(k\) has coefficient \(x_{\rho(k)}\); this is also
+the reindexing of the family in Result~\ref{res:FND01-C01-02}.
+For arbitrary bases \(b'\) of \(V\) and \(c'\) of \(W\), write
+\(\beta_b,\beta_c\) for the old coordinate maps and
+\(\beta_{b'},\beta_{c'}\) for the new maps. If
+\(A=\beta_cT\beta_b^{-1}\) is the old coordinate operator, the
+new one is
+\[
+ \beta_{c'}T\beta_{b'}^{-1}
+ =(\beta_{c'}\beta_c^{-1})A(\beta_b\beta_{b'}^{-1}).
+\]
+This is the stated change of coordinates, and in the endomorphism
+case with the same change of basis on domain and codomain it
+is conjugation.
+\end{proof}
+
+\anentry{FND01-MatrixCoordinates}{The column convention}
+For finite bases $b,c,d$ of three spaces over a field, the coordinates of $T(b_j)$ form column $j$ of $A=[T]_{c,b}$. If $B=[U]_{d,c}$, then $[UT]_{d,b}=BA$.
+\anwhy{FND01-MatrixCoordinates}
+The inverse coordinate map sends $(x_j)$ to $\sum_jx_j b_j$. Prescribing images of the $b_j$ determines a unique linear map, so each matrix occurs exactly once. Applying linearity gives coordinate $i$ as $\sum_j A_{ij}x_j$. Use the formula twice on each $b_j$ for composition. Empty bases give empty sums.\anend
+
+\chapter{Recursive definitions and initial structures}
+
+The defining equations of a recursive function can also express
+compatibility with a chosen algebraic structure. The examples here
+use sets with explicit constructors. The existence and uniqueness
+statements translate into a universal property for maps.
+
+\anhead{FND01-D01-01}{Proof}
+\begin{result}{FND01-D01-01}{Indexed primitive recursion and Peano models}
+\label{res:FND01-D01-01}
+For a family of sets \(B_n\) indexed by \(n\in\mathbb N\), a starting
+value \(b_0\in B_0\), and maps \(h_n:B_n\to B_{n+1}\), there is a
+unique assignment \(n\mapsto b_n\in B_n\) such that
+\(b_{n+1}=h_n(b_n)\). In particular the step of a recursion in a
+fixed set may depend on \(n\) as well as on the preceding value.
+
+A Peano model here is a set \(P\) with a point \(z\), an injection
+\(s:P\to P\) whose image omits \(z\), and the following induction
+property for all subsets: every subset containing \(z\) and closed
+under \(s\) is \(P\). There is a unique bijection
+\(g:\mathbb N\to P\) with \(g(0)=z\) and \(g(n+1)=s(g(n))\).
+\end{result}
+\anproof{FND01-D01-01}
+\begin{proof}\hypertarget{proof.FND01-D01-01}{}
+First, constant-codomain iteration follows from
+Result~\ref{res:FND01-C04-03} on the immediate predecessor relation
+on \(\mathbb N\). This relation is a subrelation of the natural
+order, which is well-founded by Results~\ref{res:FND01-C04-01}
+and~\ref{res:FND01-C04-02}. At \(0\) the predecessor tuple is
+empty, so use the chosen start. At \(n+1\) apply the iterated map
+to the value at the unique predecessor \(n\).
+
+Use the disjoint union \(\coprod_{n\in\mathbb N}B_n\) from
+Result~\ref{res:FND01-C01-02} as the set for iteration, with
+starting state \((0,b_0)\) and step
+\((n,b)\mapsto(n+1,h_n(b))\). By induction the state at time \(n\)
+is in the \(n\)-th summand, so its second coordinate has the
+required type. The iteration equation gives the prescribed
+recursion. If two assignments start at \(b_0\), induction on
+\(n\) proves they agree, because their values at \(n+1\) are
+the same function \(h_n\) applied to equal values.
+
+For a Peano model take the starting value \(z\) and step \(s\).
+The image of \(g\) contains \(z\) and is closed under \(s\), so
+the model's induction property makes \(g\) surjective. Prove
+injectivity by induction on \(n\), using the assertion
+\(\forall m,\ g(n)=g(m)\Rightarrow n=m\). At \(n=0\), a positive
+\(m\) would put \(z\) in the image of \(s\). In the successor
+case, \(m=0\) is likewise impossible. If \(m=k+1\), injectivity
+of \(s\) reduces the equality to \(g(n)=g(k)\) at the preceding
+induction step. This proves injectivity. The recursion determines
+every map preserving zero and successor, so the bijection is unique.
+Its inverse preserves the same displayed operations by surjectivity.
+\cite[Sections 8--9]{aitken-peano}\cite[Remark 6.1.6]{taylor}
+\end{proof}
+
+\anentry{FND01-Peano}{A set formulation of induction}
+A Peano structure consists of a set $P$, a point $z$ and an injection $s:P\to P$ omitting $z$, with every subset containing $z$ and closed under $s$ equal to $P$.
+\anwhy{FND01-Peano}
+Apply the subset condition to the truth set of a predicate to obtain induction. Conversely apply induction to membership in the subset. In particular $\{z\}\cup s(P)=P$, with the two branches disjoint.\anend
+
+\anentry{FND01-PeanoComparison}{The canonical enumeration}
+Every Peano structure admits a unique bijection $e:\mathbb N\to P$ satisfying $e(0)=z$ and $e(n+1)=s(e(n))$.
+\anwhy{FND01-PeanoComparison}
+Define $e$ by iteration. Its range contains $z$ and is closed under $s$. For injectivity cancel equal successors until both indices are zero or a successor would equal $z$. The inverse takes $z$ to zero and $s(x)$ to the successor of the inverse image. Induction forces every constructor map to agree with $e$.\anend
+
+\anentry{FND01-Primitive}{Dependent iteration}
+For fibers $B_n$, a point $b\in B_0$ and maps $h_n:B_n\to B_{n+1}$ there is a unique section $u$ with $u_0=b$ and $u_{n+1}=h_n(u_n)$.
+\anwhy{FND01-Primitive}
+Natural-number elimination into $B$ supplies a section. Equality at $n$ implies equality after applying the same step. Induction and function extensionality give uniqueness. Even constant fibers allow steps depending on the index.\anend
+
+
+\anhead{FND01-D01-02}{Proof}
+\begin{result}{FND01-D01-02}{The natural numbers as an initial algebra}
+\label{res:FND01-D01-02}
+Write \(1=\{\ast\}\) and \(F(U)=1\sqcup U\), acting on a map
+by leaving the first summand fixed and applying the map in the
+second. An \(F\)-algebra is a set \(U\) with a structure map
+\(\alpha:F(U)\to U\). A map from \((U,\alpha)\) to \((V,\beta)\)
+is an algebra morphism if \(f\alpha=\beta F(f)\). The algebra
+on \(\mathbb N\) whose two branches are zero and successor is
+initial, meaning it has a unique morphism to each \(F\)-algebra.
+Any other initial algebra for the same constructors is isomorphic
+to it by a unique algebra isomorphism.
+\end{result}
+\anproof{FND01-D01-02}
+\begin{proof}\hypertarget{proof.FND01-D01-02}{}
+The action of \(F\) preserves identity and composition, by
+checking the fixed and mapped summands separately. Specifying
+\(\alpha\) is equivalent to specifying a point and a unary
+operation. For an algebra \((V,\beta)\), write \(v_0\) for its
+point and \(t\) for its unary operation. The morphism equation
+on the two summands says
+\[
+ f(0)=v_0,\qquad f(n+1)=t(f(n)).
+\]
+This is precisely the constant-step case of
+Result~\ref{res:FND01-D01-01}, giving existence and uniqueness.
+If two algebras are initial, the unique morphisms between them
+in opposite directions compose to endomorphisms of the two
+initial algebras. Their identities are also endomorphisms, so
+these composites are the identities. It follows that the
+morphisms are inverse and the algebra isomorphism is unique.
+This comparison argument applies to each constructor functor below.
+\cite[Sections 6.1.5--6.1.7]{taylor}
+\end{proof}
+
+\anentry{FND01-ConstructorInitial}{Comparison of initial structures}
+For a functor $F$ on sets, take structures $\alpha:FU\to U$ and arrows satisfying $f\alpha=\beta F(f)$. Two initial structures admit exactly one structure-preserving isomorphism, provided the respective mapping properties include both carriers.
+\anwhy{FND01-ConstructorInitial}
+The functor laws make identities and composites into arrows. Apply each initial property to the other structure. The two composites are endomorphisms of initial objects, so uniqueness identifies them with the identities. Uniqueness of the forward arrow already forces uniqueness of the isomorphism.\anend
+
+
+\anhead{FND01-D01-03}{Proof}
+\begin{result}{FND01-D01-03}{Lists as an initial algebra}
+\label{res:FND01-D01-03}
+For any set \(A\), the list set over \(A\) with the constructors
+\([]\) and \((a,\ell)\mapsto a::\ell\) is initial for
+\(F_A(U)=1\sqcup(A\times U)\). The action on maps fixes \(1\)
+and \(A\) and applies the map in the remaining coordinate.
+Thus for any set \(B\) with an element \(e\) and a map
+\(h:A\times B\to B\), there is a unique constructor-preserving
+map from the list set to \(B\). These initial algebras are
+unique up to unique constructor-preserving isomorphism.
+\end{result}
+\anproof{FND01-D01-03}
+\begin{proof}\hypertarget{proof.FND01-D01-03}{}
+The summand decomposition makes the given action on maps preserve
+identities and composition. Specifying a structure map on
+\(1\sqcup(A\times B)\) is equivalent to specifying \(e\) and \(h\)
+by the disjoint union and product rules from
+Result~\ref{res:FND01-C01-02}. On these two branches the morphism
+equation is exactly the pair of list equations of
+Result~\ref{res:FND01-C04-04}. Its unique recursive function
+therefore establishes initiality. The two-morphism argument
+of Result~\ref{res:FND01-D01-02} compares any two initial
+\(F_A\)-algebras. If \(A=\varnothing\) there is only the empty list,
+and the same morphism equation specializes to its value \(e\).
+\cite[Chapter 12]{alg-theories}
+\end{proof}
+
+
+\anhead{FND01-D01-04}{Proof}
+\begin{result}{FND01-D01-04}{Finite terms and universal evaluation}
+\label{res:FND01-D01-04}
+Fix a set \(X\) of variables and a set \(\Sigma\) of symbols of
+finite arities \(k_\sigma\). The set of finite terms on \(X\) is
+the initial algebra for the functor on sets given by
+\[
+ H_X(U)=X\sqcup \coprod_{\sigma\in\Sigma}U^{I_{k_\sigma}},
+ \qquad I_k=\{0,\ldots,k-1\}.
+\]
+Here a map acts as the identity on the variable branch and
+componentwise in each symbol branch. In particular any assignment
+of the variables to a carrier \(B\) with operations
+\(\beta_\sigma:B^{I_{k_\sigma}}\to B\) extends uniquely to a map
+that preserves the given operations. If \(p:B\to B'\) preserves
+the operations, applying \(p\) after evaluation is evaluation
+at the composed variable assignment.
+\end{result}
+\anproof{FND01-D01-04}
+\begin{proof}\hypertarget{proof.FND01-D01-04}{}
+The indexed sums and products of Result~\ref{res:FND01-C01-02}
+give the displayed action. On a symbol branch, applying two
+successive maps to every coordinate agrees with applying their
+composite, and applying the identity leaves every coordinate
+fixed. The variable branch is fixed, so this defines a functor.
+The variable and symbol constructors give a structure map on
+the set of terms, and an \(H_X\)-structure on \(B\) supplies
+exactly the variable map and operations in the statement.
+For the variable branch the morphism equation fixes the
+images of variables. For each symbol branch it reads as the
+recursive equation for that operation. Result~\ref{res:FND01-C04-04}
+gives exactly one solution to all these equations. If \(p\)
+preserves the operations, its composite with this solution
+satisfies the equations in \(B'\) for the composed assignment,
+giving the last claim by uniqueness.
+
+For a nullary symbol the empty tuple gives the specified constant.
+If \(X\) and the nullary symbols are both absent, no leaf can be
+labelled, so the term set is empty. Its constructor and morphism
+maps are empty functions. Initial algebras have the unique comparison of
+Result~\ref{res:FND01-D01-02}.
+\cite[Results A02--A03 and B01--B02]{mg-alg06}\cite[Proposition 12.6]{alg-theories}
+\end{proof}
+
+\chapter{Complete real fields and two models of the complex field}
+
+An ordered field \(F\) is \emph{Archimedean} when its natural numbers
+are unbounded above. Use the absolute value \(|x|=\max\{x,-x\}\).
+A sequence \((x_n)\) is \emph{Cauchy} when for every \(\epsilon>0\) in
+\(F\) one has \(|x_n-x_m|<\epsilon\) for all sufficiently large \(m,n\).
+Convergence to \(x\) means that \(|x_n-x|<\epsilon\) eventually for
+every \(\epsilon>0\). The \emph{least-upper-bound property} says that
+every nonempty subset bounded above has a least upper bound in \(F\).
+In particular, applying this property to the negatives gives greatest
+lower bounds for nonempty subsets bounded below.
+
+\anhead{FND01-D02-01}{Proof}
+\begin{result}{FND01-D02-01}{Cauchy and least-upper-bound completeness}
+\label{res:FND01-D02-01}
+In an Archimedean ordered field, convergence of every Cauchy sequence
+is equivalent to the least-upper-bound property.
+\end{result}
+\anproof{FND01-D02-01}
+\begin{proof}\hypertarget{proof.FND01-D02-01}{}
+Assume the least-upper-bound property. A Cauchy sequence \((x_n)\)
+is bounded since its entries from some \(N\) onward lie between
+\(x_N-1\) and \(x_N+1\), and there are only finitely many earlier
+entries. Put \(l_n=\inf_{k\ge n}x_k\) and
+\(u_n=\sup_{k\ge n}x_k\). The quantity \(u_n-l_n\) tends to zero.
+Indeed, for any \(\epsilon>0\), take a tail on which every two entries
+differ by less than \(\epsilon/4\). For every \(n\) in that tail,
+\(x_n-\epsilon/4\le l_n\le u_n\le x_n+\epsilon/4\).
+For any \(m,n\), an entry with index at least \(\max\{m,n\}\)
+lies between \(l_m\) and \(u_n\). Thus every \(u_n\) bounds all the
+\(l_m\). It follows that \(x=\sup_m l_m\) exists and lies in every
+\([l_n,u_n]\), as does \(x_n\). This proves \(x_n\to x\).
+
+Conversely, let \(S\) be nonempty and bounded above. Choose
+\(a_0\) strictly below a point of \(S\) and \(b_0\) an upper bound.
+Bisect \([a_n,b_n]\) at \(c_n\). Use \([a_n,c_n]\) at the
+next step if \(c_n\) is an upper bound of \(S\), and \([c_n,b_n]\)
+otherwise. Each \(b_n\) is an upper bound and each \(a_n\) is
+strictly below some point of \(S\). The intervals are nested and
+have lengths \(2^{-n}(b_0-a_0)\), which tend to zero since
+\(2^n\ge n+1\) and \(F\) is Archimedean. Hence \((a_n)\) is Cauchy.
+By assumption it has a limit \(x\), and the interval lengths imply
+that \(b_n\to x\) as well. A point \(s\in S\) above \(x\) would be
+above \(b_n\) for large \(n\). An upper bound \(b<x\) would be
+below \(a_n\) for large \(n\), whereas each \(a_n\) lies below some
+point of \(S\). Both are impossible, so \(x=\sup S\).
+\end{proof}
+
+\anentry{FND01-Bisection}{Approximating an upper bound}
+In an Archimedean ordered field, a nonempty bounded-above set $S$ admits nested intervals $[a_n,b_n]$ with $b_n$ an upper bound, $a_n$ below some member and widths tending to zero. Both endpoint sequences are Cauchy. Every limit of $(a_n)$ is $\sup S$.
+\anwhy{FND01-Bisection}
+Begin below a chosen member and end at an upper bound. At each midpoint retain the lower half if the midpoint bounds $S$, and the upper half otherwise. The widths are $(b_0-a_0)2^{-n}$, tending to zero since $2^n\ge n+1$. All later endpoints remain in the current interval. If $a_n\to x$, then $b_n\to x$. Every member lies below all $b_n$ and every upper bound lies above all $a_n$. Passage to the common limit proves the assertion.\anend
+
+\anentry{FND01-TailBounds}{Squeezing a Cauchy sequence}
+An Archimedean ordered field with the supremum property contains a limit of every Cauchy sequence.
+\anwhy{FND01-TailBounds}
+A tail lies within one unit of a fixed term. Include the finite initial segment to bound the sequence. Each tail has supremum $u_n$ and infimum $l_n$, the latter by negation. Each $u_n$ bounds every $l_m$ by taking an index beyond both. Thus $s=\sup_m l_m$ lies in each $[l_n,u_n]$. Tail oscillation below $\varepsilon/2$ gives $u_n-l_n\le\varepsilon/2$ by two applications of the bound property. Hence $|x_n-s|<\varepsilon$ eventually.\anend
+
+
+\section{The rational Cauchy model}
+
+\anhead{FND01-D02-02}{Proof}
+\begin{result}{FND01-D02-02}{The ordered field of rational Cauchy classes}
+\label{res:FND01-D02-02}
+Let \(\mathcal C\) be the set of Cauchy sequences for the ordinary
+absolute value on \(\mathbb Q\). Declare \(a\sim b\) if
+\(a_n-b_n\to0\) in \(\mathbb Q\). The quotient
+\(K=\mathcal C/{\sim}\) is an Archimedean ordered field under
+termwise addition and multiplication, where \([a]>0\) means
+that \(a_n\ge\delta\) eventually for some rational \(\delta>0\).
+The constant sequences give an order-preserving field embedding
+\(\iota:\mathbb Q\to K\) with dense image. For every \(a\in\mathcal C\),
+the sequence \((\iota(a_n))\) converges to \([a]\) in \(K\).
+\end{result}
+\anproof{FND01-D02-02}
+\begin{proof}\hypertarget{proof.FND01-D02-02}{}
+Write \(\mathcal N\) for the set of rational sequences converging to
+zero. Such sequences are Cauchy. The triangle inequality gives
+closure of \(\mathcal C\) and \(\mathcal N\) under addition and
+additive inverse. Every Cauchy sequence is bounded, since some tail
+lies within \(1\) of its first term and finitely many entries remain.
+If \(|a_n|,|b_n|\le M\) for \(M\ge1\), then
+\[
+|a_nb_n-a_mb_m|
+\le M\,|b_n-b_m|+M\,|a_n-a_m|.
+\]
+This shows that \(\mathcal C\) is closed under termwise multiplication.
+For \(b\in\mathcal N\), the bound \(|a_nb_n|\le M|b_n|\) shows
+\(ab\in\mathcal N\). Hence \(\mathcal N\) is an ideal of the
+commutative ring \(\mathcal C\) and \(\sim\) is its additive
+coset relation. In particular
+\[
+ab-a'b' = a(b-b')+(a-a')b'
+\]
+is null if \(a\sim a'\) and \(b\sim b'\), so multiplication descends
+along with addition and negation by Result~\ref{res:FND01-C02-02}.
+All commutative ring identities hold termwise. The constant sequences
+\(0,1\) have different classes because the constant \(1\) is not null.
+
+If \(a\) is not null, there exists a rational \(\eta>0\) for which
+\(|a_n|\ge\eta\) at arbitrarily late indices. On a tail all pairwise
+differences have absolute value less than \(\eta/2\). Choosing one
+index in that tail with \(|a_n|\ge\eta\) shows either \(a_m\ge\eta/2\)
+throughout the tail or \(a_m\le-\eta/2\) throughout the tail. The
+positive and negative alternatives are mutually exclusive and each
+is preserved by adding a null sequence, with the eventual bound
+replaced by half of it if necessary. The sum and product of two
+positive sequences have eventual positive bounds given by the sum
+and product of their respective bounds. Thus the positive classes
+form a positive cone: every nonzero element or its negative, exactly
+one, is in the cone, and the cone is closed under sums and products.
+The relation \(x<y\) when \(y-x\) belongs to this cone is therefore
+a total strict order preserved by addition and by multiplication
+by a positive element. For example, transitivity follows by adding
+the two positive differences.
+
+For a nonzero class \([a]\), we have \(|a_n|\ge\delta>0\) eventually
+for some rational \(\delta\). Choose \(b_n=1/a_n\) on this tail and
+\(b_n=0\) before it. On the tail,
+\[
+|b_n-b_m|=\frac{|a_n-a_m|}{|a_na_m|}
+\le \delta^{-2}|a_n-a_m|.
+\]
+Hence \(b\) is Cauchy and \(a_nb_n=1\) eventually, giving the
+inverse of \([a]\). Inverses are unique in the quotient ring, so the
+class of \(b\) is independent of the chosen representative and cut-off.
+
+For a nonzero rational \(r\), the constant sequence \(r\) is not
+null, and a constant positive rational belongs to the positive
+cone. Thus \(\iota\) is an ordered field embedding. If \(a\) is
+bounded above by a rational \(M\), take a natural \(N>M+1\).
+Such a number exists by writing \(M+1\) as an integer divided
+by a positive integer, and taking \(N\) larger than the
+absolute value of its numerator. By the eventual-bound
+definition, \([a]<\iota(N)\).
+This proves that \(K\) is Archimedean. For density, if \([a]<[b]\),
+choose \(\delta>0\) with \(b_n-a_n\ge\delta\) eventually and take
+one such index \(n\) in a Cauchy tail of both sequences where
+pairwise differences are less than \(\delta/4\). With
+\(q=a_n+\delta/2\), for all \(m\) in that tail,
+\[
+q-a_m\ge\delta/4,\qquad b_m-q\ge\delta/4.
+\]
+Consequently \([a]<\iota(q)<[b]\).
+
+Finally fix a rational \(r>0\). For \(n\) beyond a Cauchy threshold
+for \(r/2\), all sufficiently late \(m\) satisfy
+\(|a_m-a_n|<r/2\). Both \(\iota(r)-([a]-\iota(a_n))\)
+and \(\iota(r)+([a]-\iota(a_n))\) thus have representatives
+eventually bounded below by \(r/2\). This gives
+\(|[a]-\iota(a_n)|<\iota(r)\). Since any positive threshold
+in \(K\) bounds some such \(\iota(r)>0\) by density, we have
+\(\iota(a_n)\to [a]\).
+\end{proof}
+
+\anentry{FND01-CauchyClasses}{The quotient of rational Cauchy sequences}
+The real-number construction presents an ordered field of rational Cauchy sequences modulo null differences. Addition, negation and multiplication are termwise. A class is positive exactly when a representative is eventually bounded below by a positive rational.
+\anwhy{FND01-CauchyClasses}
+The two-index Cauchy criterion implies the single-reference criterion by fixing one index in the tail. The converse uses the triangle inequality with tolerance $\varepsilon/2$. In the Cauchy completion the projection is onto and its kernel consists of null sequences. Converging differences preserve the positive lower bound after halving it. The equivalence with the real field identifies the quotient operations and positive cone, hence gives the field laws, the Archimedean property and the rational embedding.\anend
+
+
+\anhead{FND01-D02-03}{Proof}
+\begin{result}{FND01-D02-03}{Completing the rational field}
+\label{res:FND01-D02-03}
+Every Cauchy sequence in \(K\) converges in \(K\). In particular
+\(K\) has the least-upper-bound property.
+\end{result}
+\anproof{FND01-D02-03}
+\begin{proof}\hypertarget{proof.FND01-D02-03}{}
+Let \((x_n)\) be Cauchy in \(K\). Write
+\(\epsilon_n=\iota(2^{-n})\), which tends to zero by the Archimedean
+property of \(K\), since \(2^n\ge n+1\) by induction. Density
+supplies \(a_n\in\mathbb Q\) such that
+\(\lvert x_n-\iota(a_n)\rvert<\epsilon_n\).
+The \(a_n\) may be selected as the first suitable rational in
+a fixed list of all rationals supplied by Result~\ref{res:FND01-C03-02}.
+For a rational \(r>0\), take \(n,m\) large enough that
+\(\epsilon_n,\epsilon_m<\iota(r)/3\) and
+\(\lvert x_n-x_m\rvert<\iota(r)/3\). Then
+\[
+\bigl|\iota(a_n)-\iota(a_m)\bigr|
+\le \bigl|\iota(a_n)-x_n\bigr|+|x_n-x_m|
+    +\bigl|x_m-\iota(a_m)\bigr|
+<\iota(r).
+\]
+As \(\iota\) is an order embedding, \(|a_n-a_m|<r\).
+Thus \(a=(a_n)\) lies in \(\mathcal C\), and
+Result~\ref{res:FND01-D02-02} gives \(\iota(a_n)\to[a]\).
+The bound
+\(\lvert x_n-[a]\rvert\le\epsilon_n+\lvert\iota(a_n)-[a]\rvert\)
+proves \(x_n\to[a]\). Apply Result~\ref{res:FND01-D02-01}
+to the Archimedean ordered field \(K\).
+\end{proof}
+
+
+\section{Dedekind cuts and the comparison map}
+
+For any Archimedean ordered field \(F\), we identify rational
+scalars with their image under the unique unital field embedding
+of \(\mathbb Q\) from Result~\ref{res:FND01-C05-03}. This embedding
+preserves order. By Result~\ref{res:FND01-C05-04} the embedded
+rationals are order dense. We write \(c_F(x)=\{q\in\mathbb Q:q<x\}\)
+for the lower cut of \(x\in F\).
+
+\anhead{FND01-D02-04}{Proof}
+\begin{result}{FND01-D02-04}{The Dedekind cut model}
+\label{res:FND01-D02-04}
+Let \(D\) be the set of nonempty proper subsets of \(\mathbb Q\)
+that are downward closed and have no greatest element. Then \(D\)
+is a complete ordered field with order given by inclusion and
+rational embedding \(r\mapsto\{q\in\mathbb Q:q<r\}\).
+Its additive zero is \(0_D=\{q:q<0\}\), and for all cuts \(A,B\)
+the sum and negative are
+\[
+A+B=\{a+b:a\in A,\ b\in B\},\qquad
+-A=\{q\in\mathbb Q:\ \exists r\in\mathbb Q\setminus A,\ q<-r\}.
+\]
+For \(A,B\supseteq0_D\), their product is
+\[
+AB=0_D\ \cup\
+\{q\in\mathbb Q:\ \exists a\in A,\ b\in B,\
+                 a>0,\ b>0,\ q<ab\}.
+\]
+Products of other signs are obtained by negation using this formula.
+For \(A\supsetneq0_D\), the reciprocal is
+\[
+A^{-1}=\{q\in\mathbb Q:\ \exists r\in\mathbb Q\setminus A,\
+                       r>0,\ q<1/r\}.
+\]
+For a negative cut the reciprocal is the negative of the
+reciprocal of its negative. The supremum of a nonempty bounded-above
+family of cuts is its union. The lower-cut map \(c_K:K\to D\) is
+an ordered field isomorphism.
+\end{result}
+\anproof{FND01-D02-04}
+\begin{proof}\hypertarget{proof.FND01-D02-04}{}
+Inclusion is a total order on \(D\). If both \(A\setminus B\)
+and \(B\setminus A\) were nonempty, pick \(a\) in the first and
+\(b\) in the second. If \(a<b\), downward closure of \(B\) implies
+\(a\in B\). If \(b<a\), downward closure of \(A\) implies
+\(b\in A\). Equality also contradicts the chosen membership.
+The union of a nonempty family bounded above by a cut remains
+nonempty and proper. The union is downward closed and has
+no greatest member, since any member belongs to some cut in the
+family and has a larger member there. It is the least upper
+bound by inclusion.
+
+In any Archimedean ordered field \(F\), the rational cut \(c_F(x)\)
+is nonempty and proper by rational bounds for \(x\), and has no
+greatest member by density. It is downward closed. If \(x<y\),
+choose \(q\in\mathbb Q\) with \(x<q<y\). Then
+\(c_F(x)\subsetneq c_F(y)\), showing that \(c_F\) is an order
+embedding. If \(F\) has the least-upper-bound property, every
+\(A\in D\) has a supremum \(x\) in \(F\). Indeed, \(A\) is
+nonempty, and any rational \(r\notin A\) bounds it by downward
+closure. Each \(a\in A\) has a larger member of \(A\) and
+therefore \(a<x\). Conversely, if \(q<x\), then \(q\) is not
+an upper bound of \(A\), and downward closure gives \(q\in A\).
+Thus \(A=c_F(x)\). In particular \(c_K\) is a bijection by
+Result~\ref{res:FND01-D02-03}.
+
+To identify the displayed operations, let \(A=c_F(x)\),
+\(B=c_F(y)\) in any Archimedean ordered field \(F\) and reason
+in that field. If \(a<x\) and \(b<y\), then \(a+b<x+y\).
+If \(q<x+y\) is rational, choose a rational \(a\) with
+\(q-y<a<x\) and set \(b=q-a\). This proves \(A+B=c_F(x+y)\).
+If \(q<-r\) for \(r\notin A\), then \(r\ge x\) and \(q<-x\).
+Conversely, if \(q<-x\), choose \(r\in\mathbb Q\) with
+\(x<r<-q\). This proves \(-A=c_F(-x)\).
+
+For \(x,y\ge0\), all \(q<0\) lie below \(xy\), and if
+\(a\in A,\ b\in B\) are positive, then \(ab<xy\). For \(q\ge0\)
+with \(q<xy\), both \(x\) and \(y\) are positive. Choose
+rational \(a,b\) successively with \(q/y<a<x\) and \(q/a<b<y\).
+They are both positive and satisfy \(q<ab\). This proves the
+product identity for nonnegative \(x,y\), including the zero case.
+For one negative argument, negate that argument, multiply with
+the nonnegative one, and negate the resulting cut. With two
+negative arguments, use the product cut of both negatives.
+The already verified negative formula thus gives the correct
+product in each sign case. If \(x>0\) and \(r>0\) satisfies
+\(r\notin A\), then \(r\ge x\) and \(1/r\le 1/x\). For
+\(q<1/x\) with \(q>0\), choose \(r\) rational with \(x<r<1/q\).
+For \(q\le0\), any rational \(r>x\) gives \(q<1/r\).
+This proves the reciprocal identity for positive \(x\), and
+negation gives the identity for negative \(x\).
+
+Apply these identities with \(F=K\). Since every cut has a
+unique preimage in \(K\), each formula produces another cut and
+gives the corresponding field operation transported from \(K\).
+In particular all field and ordered-field laws follow from those
+of \(K\) via \(c_K\). The constants \(0,1\) and the rational
+embedding are given by their rational cuts. The union property
+proved at the outset supplies the required suprema in \(D\).
+\end{proof}
+
+\anentry{FND01-CutData}{Operations before closure}
+A cut is a nonempty proper lower subset of $\mathbb Q$ without a largest member. Write $c(x)=\{q:q<x\}$ and compare cuts by inclusion. Use rational cuts for $0,1$ and all rational constants.
+\anwhy{FND01-CutData}
+Define the raw sum by pairwise sums and the raw negative by $q<-r$ for some $r$ outside the cut. For nonnegative inputs include the negative rationals in the product and all rationals strictly below a product of two positive members. For positive input include in its inverse the rationals below $1/r$ for some positive nonmember $r$. Apply the sign rules to negative inputs and assign zero inverse to zero. These are formulas for subsets of $\mathbb Q$ whose closure follows from the comparison below.\anend
+
+\anentry{FND01-CutImage}{Recovering points from cuts}
+For an Archimedean ordered field $F$, $x\mapsto c(x)$ is an order embedding into the cuts. If every nonempty bounded-above set has a supremum, this embedding is onto.
+\anwhy{FND01-CutImage}
+Rational bounds give nonemptiness and properness, and density excludes a greatest member and separates distinct points. For a cut $A$ let $x$ be the supremum of its members in $F$, using any nonmember as a bound. A member has a larger member, hence is below $x$. A nonmember bounds all of $A$, hence is at least $x$. Thus $c(x)=A$, with uniqueness by order reflection.\anend
+
+\anentry{FND01-CutOrder}{Suprema in the cut order}
+Inclusion totally orders the cuts. The union of a nonempty family bounded above by a cut is its supremum.
+\anwhy{FND01-CutOrder}
+If $a\in A\setminus B$, each member of $B$ is less than $a$, hence in $A$. Antisymmetry is set extensionality. The union is inhabited, stays inside the bounding proper cut and inherits downward closure. Each of its elements can be increased in a member cut. Its universal property follows from inclusion.\anend
+
+\anentry{FND01-CutPositive}{Products and reciprocals of positive cuts}
+For $x,y\ge0$ in an Archimedean ordered field the raw nonnegative product represents $xy$. The positive reciprocal formula represents $1/x$ for $x>0$.
+\anwhy{FND01-CutPositive}
+For $0\le q<xy$ both factors are positive. Choose a rational $a$ between $q/y$ and $x$, then $b$ between $q/a$ and $y$. Conversely $q<ab$ with positive $a<x,b<y$ implies $q<xy$. Negative $q$ are included even for zero factors. For $0<q<1/x$ choose a rational $r$ between $x$ and $1/q$. If $q\le0$ any rational $r>x$ works. In reverse, $r\ge x>0$ gives $1/r\le1/x$.\anend
+
+\anentry{FND01-CutSum}{Sums and reflection of cuts}
+In an Archimedean ordered field, $c(x+y)=c(x)+c(y)$ for the raw sum and $c(-x)$ is the raw negative of $c(x)$.
+\anwhy{FND01-CutSum}
+If $q<x+y$, choose a rational $a$ with $q-y<a<x$. Then $b=q-a<y$. The reverse inclusion follows by addition. If $q<-x$ choose a rational $r$ with $x<r<-q$. Conversely any $r\ge x$ with $q<-r$ gives $q<-x$.\anend
+
+
+\anhead{FND01-D02-05}{Proof}
+\begin{result}{FND01-D02-05}{The unique comparison of complete ordered fields}
+\label{res:FND01-D02-05}
+If the ordered fields \(F,F'\) have the least-upper-bound property,
+there is exactly one ordered field isomorphism \(F\to F'\). It commutes with their
+rational embeddings and sends \(x\) to the supremum in \(F'\)
+of the rationals below \(x\) in \(F\). It preserves suprema of
+nonempty bounded-above subsets. In particular the Cauchy and
+Dedekind constructions give the same complete ordered field up to
+this unique isomorphism.
+\end{result}
+\anproof{FND01-D02-05}
+\begin{proof}\hypertarget{proof.FND01-D02-05}{}
+By Result~\ref{res:FND01-C05-04}, both fields are Archimedean.
+In the proof of Result~\ref{res:FND01-D02-04}, the rational cut
+map is shown to be bijective for any field with the
+least-upper-bound property, and its compatibility with the field
+operations follows from the formulas proved for all Archimedean
+ordered fields. Thus \(c_{F'}^{-1}\circ c_F\) is an ordered field
+isomorphism. The argument for surjectivity of \(c_{F'}\) gives
+the stated supremum formula.
+
+Every ordered field isomorphism \(h:F\to F'\) sends \(1\) to \(1\)
+and therefore preserves the images of integers and their
+nonzero quotients. For each rational \(q\) and every \(x\in F\),
+\(q<x\) holds in \(F\) precisely when \(q<h(x)\) holds in \(F'\).
+It follows that \(c_{F'}(h(x))=c_F(x)\), so \(h\) is fixed by
+the injectivity of \(c_{F'}\). Finally an order isomorphism sends
+upper bounds of a subset bijectively to upper bounds of its image,
+so it preserves their least member if it exists. Existence of
+both complete models is proved in Results~\ref{res:FND01-D02-03}
+and~\ref{res:FND01-D02-04}.
+\end{proof}
+
+
+\section{A second model of the complex field}
+
+From now on we may use \(\mathbb R\) for either complete ordered
+field just constructed. Use \(\mathbb C\) for the pair model
+of Result~\ref{res:FND01-C05-05}, and let \(i=(0,1)\).
+
+\anhead{FND01-D02-06}{Proof}
+\begin{result}{FND01-D02-06}{The complex field as a polynomial quotient}
+\label{res:FND01-D02-06}
+There is a unique \(\mathbb R\)-algebra isomorphism
+\[
+\mathbb R[X]/(X^2+1)\ \longrightarrow\ \mathbb C
+\]
+carrying the class of \(X\) to \(i\). Under it, complex conjugation
+corresponds to the substitution \([p(X)]\mapsto[p(-X)]\).
+The comparison commutes with the unique ordered-field comparison
+between any two choices of complete real scalar field, acting
+coefficientwise on the quotient and coordinatewise on the pair model.
+\end{result}
+\anproof{FND01-D02-06}
+\begin{proof}\hypertarget{proof.FND01-D02-06}{}
+The real-linear coordinates of a complex pair \((a,b)\) express it
+uniquely as \(a+bi\), and \(i^2=-1\). Evaluation at \(i\) gives a
+unital \(\mathbb R\)-algebra homomorphism since addition and
+multiplication of finite polynomial sums commute with evaluation.
+It is onto because \(a+bi\) is the value of \(a+bX\). Repeatedly
+subtracting the current leading coefficient times the appropriate
+power of \(X\) times the monic polynomial \(X^2+1\) strictly lowers
+the degree until we have \(p=(X^2+1)q+a+bX\) for some
+\(q\in\mathbb R[X]\). At \(i\), this evaluates to \(a+bi\).
+The value vanishes if and only if \(a=b=0\). Thus the kernel
+consists precisely of multiples of \(X^2+1\). Evaluation descends
+by Result~\ref{res:FND01-C02-02}, and the resulting map
+is an algebra homomorphism because both operations descend
+from polynomials. The kernel computation gives injectivity,
+and surjectivity was already proved. Its value on the class of
+\(X\) and on real scalars determines it on every polynomial class.
+
+The substitution \(X\mapsto -X\) leaves \(X^2+1\) fixed,
+so it acts on the quotient and squares to the identity.
+Conjugation on \(\mathbb C\) is multiplicative, fixes the
+scalars and sends \(i\) to \(-i\). Therefore
+\(\overline{p(i)}=p(-i)\) and the claimed correspondence holds.
+Under any real-scalar comparison \(\sigma\) of
+Result~\ref{res:FND01-D02-05}, apply \(\sigma\) to coefficients
+of a polynomial or to both entries of a pair. The polynomial
+map preserves the defining ideal because it fixes \(1\) and
+sends the variable to the variable. The pair map carries complex
+addition and multiplication to their counterparts and sends
+\((0,1)\) to \((0,1)\). Both routes send the class of a remainder
+\(a+bX\) to \((\sigma(a),\sigma(b))\), which proves compatibility.
+\end{proof}
+
+\anentry{FND01-PairQuotient}{Evaluation at the distinguished root}
+Over a complete ordered field $F$, the unique $F$-algebra isomorphism from $F[X]/(X^2+1)$ to the pair field taking the root to $i$ intertwines $X\mapsto-X$ with conjugation.
+\anwhy{FND01-PairQuotient}
+Polynomial division leaves $a+bX$, evaluated as $(a,b)$. These remainders give surjectivity and vanish only for zero coefficients, proving the kernel assertion. Scalars and the root generate the quotient. Substitution sends the remainder to $a-bX$.\anend
+
+\chapter{Algebraic closures and changes of base model}
+
+A field extension is presented by a specified embedding of its base
+field. We identify the base with its image when there is no ambiguity.
+An element of an extension is algebraic over a subfield if a nonzero
+polynomial with coefficients in that subfield vanishes at the element.
+A field is algebraically closed if each nonconstant polynomial over it
+has a root there. By division by a monic linear factor and induction
+on the degree, in an algebraically closed field each such polynomial
+splits. We use the classical forms of choice stated in the front matter.
+
+\section{Simple extensions and extension of embeddings}
+
+\anhead{FND01-D03-01}{Proof}
+\begin{result}{FND01-D03-01}{Simple algebraic adjunction and extension along a root}
+\label{res:FND01-D03-01}
+Let \(p\in F[T]\) be monic and irreducible of positive degree \(d\).
+The quotient \(F[T]/(p)\) is a degree \(d\) field extension generated
+by the class of \(T\), a root of \(p\). If \(a\) is algebraic over
+\(F\) with monic minimal polynomial \(p\), evaluation at \(a\)
+identifies this quotient with \(F(a)\). Given an embedding
+\(\sigma:F\to E\) and a root \(b\in E\) of the coefficientwise image
+\(\sigma(p)\), there is a unique embedding \(F(a)\to E\) extending
+\(\sigma\) and sending \(a\) to \(b\).
+Finitely many algebraic elements over \(F\) generate a finite extension,
+and algebraicity is transitive in a tower of fields.
+\end{result}
+\anproof{FND01-D03-01}
+\begin{proof}\hypertarget{proof.FND01-D03-01}{}
+Over a field the polynomial division algorithm subtracts the multiple
+of the divisor that cancels the leading term, reducing the degree.
+Iteration gives a remainder of smaller degree than the divisor.
+The difference of two alleged remainders would have smaller degree
+than the divisor and be a multiple of it, so the remainder is unique.
+The Euclidean algorithm repeats this procedure on successive nonzero
+remainders. Its last nonzero remainder, made monic, is a greatest
+common divisor, since common divisors are unchanged by replacing
+a dividend by its remainder. Back-substitution expresses that greatest
+common divisor as a polynomial combination of the original pair.
+Thus if \(r\) is a nonzero remainder modulo \(p\), there are \(u,v\)
+with \(ur+vp=1\) by irreducibility of \(p\). It follows that every
+nonzero class is invertible. Remainders of degree less than \(d\)
+give the basis \(1,T,\ldots,T^{d-1}\) in the quotient.
+
+For an algebraic \(a\), take a monic polynomial of smallest positive
+degree vanishing at \(a\). It is irreducible since a product vanishes
+in a field only when one factor does. By division every polynomial
+vanishing at \(a\) is its multiple. Two choices of least-degree
+monic polynomial therefore coincide. Evaluation factors through the
+quotient by Result~\ref{res:FND01-C02-02}; it is injective by
+the kernel computation. Its image is a field containing \(F\) and
+\(a\), generated by these elements, hence is \(F(a)\).
+For an embedding \(\sigma\), map coefficients by \(\sigma\) and
+evaluate at \(b\). This sends \(p\) to zero, so it factors through
+the same field quotient. The factor sends \(1\) to \(1\) and is
+injective because the kernel of a homomorphism from a field is zero
+or the whole field. Its values on polynomials in \(a\) are forced,
+giving the uniqueness.
+
+Adjoin the finitely many algebraic elements one at a time.
+An element algebraic over \(F\) remains algebraic over a larger
+intermediate field since its original equation still holds. A finite
+step has the powers basis just proved. In a tower of two finite steps
+over \(F\), products of the two bases span over \(F\), and a linear
+combination equal to zero first forces the coefficients in the
+upper basis to vanish and then those in the lower basis. This gives
+finiteness of the composed extension. In dimension \(d\), the first
+\(d+1\) powers of any element give a homogeneous system for their
+coefficients with \(d\) rows and \(d+1\) unknowns. Elimination
+uses a nonzero entry of each nonzero row as a pivot and eliminates
+its column from later rows. There are at most \(d\) pivots. Set
+one free variable to \(1\), the other free variables to zero,
+and solve for the pivot variables backwards. The resulting
+nonzero kernel vector gives a polynomial equation. Finally suppose
+\(L/F\) is algebraic and \(x\) is algebraic
+over \(L\). The finitely many coefficients of an equation for \(x\)
+in \(L[T]\) generate a finite extension of \(F\). Adjoining \(x\)
+to it gives another finite extension, so \(x\) is algebraic
+over \(F\).
+\end{proof}
+
+\anentry{FND01-AlgebraicTower}{Finite adjunctions and algebraic towers}
+Finitely many elements algebraic over $F$ generate a finite-dimensional intermediate field. If $L/F$ is algebraic and $x$ is algebraic over $L$ in a compatible tower, then $x$ is algebraic over $F$.
+\anwhy{FND01-AlgebraicTower}
+Each generator is integral over the field and satisfies a monic relation over every preceding field. The powers below its degree span the simple adjunction. Multiply the finite spanning sets up the tower. The coefficients of a monic relation for $x$ generate one such finite extension of $F$. Adjoining $x$ once more gives a finite extension, hence a dependence among its powers over $F$. Apply this to each element for fieldwise transitivity.\anend
+
+\anentry{FND01-SimpleRoot}{A simple extension and its embeddings}
+For monic irreducible $p$ of degree $d>0$ over $F$, the quotient by $(p)$ has a power basis $1,\alpha,\ldots,\alpha^{d-1}$ and $p(\alpha)=0$. If $p$ is the minimal polynomial of $a$, embeddings of $F(a)$ above $\sigma:F\to E$ correspond to roots of $\sigma(p)$ in $E$.
+\anwhy{FND01-SimpleRoot}
+Maximality of $(p)$ gives the field. Division gives spanning, and a multiple of $p$ of degree below $d$ vanishes. Evaluation identifies this field with $F(a)$. Evaluation with transported coefficients descends exactly at the specified roots. A unital map from a field is injective and its value on the generator forces uniqueness.\anend
+
+
+\anhead{FND01-D03-02}{Proof}
+\begin{result}{FND01-D03-02}{Extension of embeddings into algebraically closed fields}
+\label{res:FND01-D03-02}
+Let \(L/F\) be algebraic, let \(E\) be algebraically closed, and let
+\(\sigma:F\to E\) be an embedding. There is an embedding
+\(L\to E\) extending \(\sigma\). The same assertion applies when
+an embedding has already been specified on an intermediate field:
+treat that field as the base.
+\end{result}
+\anproof{FND01-D03-02}
+\begin{proof}\hypertarget{proof.FND01-D03-02}{}
+Consider pairs \((M,j)\) with \(F\subseteq M\subseteq L\) and
+\(j:M\to E\) an embedding extending \(\sigma\). Order them by
+extension of both the domain and the map. The pair on \(F\)
+is present. In any nonempty chain, the union of the domains
+is a field, since each finite list of elements lies in one
+domain. The maps agree on overlaps, so they define an embedding
+on the union which is an upper bound. An empty chain has the
+pair on \(F\) as an upper bound. Zorn's lemma gives a maximal
+pair. If \(a\in L\setminus M\), it is algebraic over \(M\).
+The image of its monic minimal polynomial under \(j\) is still
+monic of positive degree. Choose a root in \(E\) by algebraic
+closedness. Result~\ref{res:FND01-D03-01} gives an embedding on
+\(M(a)\) extending \(j\), contrary to maximality. Therefore the
+domain of the maximal pair is \(L\). For an already specified
+embedding on \(M_0\), the extension \(L/M_0\) is algebraic and
+the argument uses \(M_0\) in place of \(F\).
+\end{proof}
+
+
+\section{Construction and comparison}
+
+\anhead{FND01-D03-03}{Proof}
+\begin{result}{FND01-D03-03}{Existence of algebraic closures}
+\label{res:FND01-D03-03}
+Every field \(F\) embeds in a field \(\overline F\) that is
+algebraic over the embedded \(F\) and algebraically closed.
+\end{result}
+\anproof{FND01-D03-03}
+\begin{proof}\hypertarget{proof.FND01-D03-03}{}
+For every nonconstant monic \(p\in F[T]\) take a variable \(X_p\)
+and put \(A=F[X_p:p\text{ nonconstant monic}]\). This is the
+ring of finite sums of monomials in finitely many of the variables.
+Let \(I\) be the ideal generated by all \(p(X_p)\). If \(1\)
+belonged to \(I\), it would be a finite sum of multiples
+of finitely many \(p(X_p)\). Successively adjoin a root of
+each of these polynomials in some algebraic field extension.
+At each step an irreducible factor exists by descent on the
+positive degree using a nontrivial factorization whenever needed.
+Result~\ref{res:FND01-D03-01} adjoins a root of that factor.
+Evaluate the variable belonging to each listed polynomial at its
+chosen root. Set all other variables to zero. Evaluation is
+defined by finite sums and products and preserves the ring
+operations. It sends the alleged sum to zero and \(1\) to \(1\),
+a contradiction. Hence \(I\) is proper.
+
+Among proper ideals containing \(I\), the union of any nonempty
+chain is an ideal avoiding \(1\), and the empty chain has \(I\)
+as an upper bound. Zorn's lemma gives a maximal proper ideal
+\(\mathfrak m\) containing \(I\). The quotient \(A/\mathfrak m\)
+is a field: for any \(u\notin\mathfrak m\), maximality puts \(1\)
+in \(\mathfrak m+(u)\), furnishing an inverse for the class
+of \(u\). The constants embed because this quotient is a
+nonzero field. Each image of \(X_p\) satisfies \(p\), and every
+class has an expression in finitely many such images.
+Result~\ref{res:FND01-D03-01} shows that this field is algebraic
+over \(F\). Every nonconstant polynomial over \(F\) has a root
+there by first dividing by its nonzero leading coefficient.
+
+For each length, form the set of all finite towers obtained by
+this recipe. Given one such tower, the possible next quotients
+are indexed by maximal ideals in a fixed polynomial ring,
+hence form a set. Taking the union over the lengths gives
+a set of finite towers in which every tower has a successor.
+The levels themselves require no choice. Start with the singleton
+of the base tower. Given a level, use Replacement and Union
+to take the union, over its members, of their sets of one-stage
+extensions. For each \(n\), induction gives a unique finite list
+of levels through \(n\), since each next level contains
+\emph{all} possible extensions and nothing else. Replacement
+now collects these uniquely defined levels.
+For each tower \(t\) let \(S_t\) be its nonempty set of extensions
+by one stage. To obtain a simultaneous selection, order partial
+selections by extension. A chain has its union as an upper bound
+(including the empty selection for the empty chain). If a maximal
+partial selection omits \(t\), choosing one element of \(S_t\)
+extends it, a contradiction. Thus the Zorn principle stated at
+the outset gives a successor function on the tower set.
+Iterating it from the tower of length zero gives a sequence
+of embedded fields \(F=F_0\hookrightarrow F_1\hookrightarrow\cdots\).
+Use nested copies, or take the disjoint union modulo equality in a
+common later stage. In the latter description the composites of the
+embeddings preserve the operations, so the operations at a common
+stage are independent of stage and representatives. Every finite
+list of elements occurs in one stage, which gives the field laws
+and inverses for the union. Each stage is algebraic over \(F\)
+by transitivity, so the union is algebraic over \(F\).
+A nonconstant polynomial over the union has finitely many
+coefficients belonging to one stage \(F_n\). It has a root
+in \(F_{n+1}\), showing that the union is algebraically closed.
+\end{proof}
+
+
+\anhead{FND01-D03-04}{Proof}
+\begin{result}{FND01-D03-04}{Comparison and relative realization of algebraic closures}
+\label{res:FND01-D03-04}
+Any two algebraic closures of \(F\), with their specified base
+embeddings, are isomorphic over \(F\). If \(E\) is any field
+extension of \(F\), its elements algebraic over \(F\) form the
+largest algebraic intermediate field. When \(E\) is algebraically
+closed, that intermediate field is an algebraic closure of \(F\).
+\end{result}
+\anproof{FND01-D03-04}
+\begin{proof}\hypertarget{proof.FND01-D03-04}{}
+By Result~\ref{res:FND01-D03-02}, the base embedding in the
+second closure extends to an embedding of the first closure
+into the second. Its image is algebraically closed: a polynomial
+with image coefficients pulls back to one in the first closure,
+whose roots map into the image. Every element of the second
+closure is algebraic over the image, since it is already algebraic
+over \(F\). An algebraic extension of an algebraically closed
+field is trivial: by Result~\ref{res:FND01-D03-01} each minimal
+polynomial is irreducible, hence linear as it has a root. It follows
+that the embedding of closures is surjective.
+
+For the second assertion, any finite list of \(F\)-algebraic
+elements of \(E\) lies in a finite extension of \(F\) within
+\(E\) by Result~\ref{res:FND01-D03-01}. This proves closure under
+all field operations, including the inverse of a nonzero element.
+The definition then makes this intermediate field \(B\) the largest
+algebraic one. If \(E\) is algebraically closed, a nonconstant
+polynomial with coefficients in \(B\) has a root \(a\) in \(E\).
+Its coefficients generate a finite extension of \(F\), and
+the root is algebraic over that finite extension by the polynomial
+equation. Transitivity gives \(a\in B\). Hence \(B\) is algebraically
+closed as well. Existence of such an ambient field for the base
+itself follows from Result~\ref{res:FND01-D03-03}.
+\end{proof}
+
+
+\anhead{FND01-D03-05}{Proof}
+\begin{result}{FND01-D03-05}{Transport across base field isomorphisms}
+\label{res:FND01-D03-05}
+Let \(\sigma:F\to F'\) be an isomorphism of fields. If
+\(\overline F/F\) and \(\overline{F'}/F'\) are chosen algebraic
+closures, there is a field isomorphism
+\(\widetilde\sigma:\overline F\to\overline{F'}\) respecting the
+base embeddings and restricting to \(\sigma\) on the base.
+For any isomorphism \(h:E\to E'\) of ambient extensions that
+intertwines their base embeddings by \(\sigma\),
+the \(F\)-algebraic elements of \(E\) are carried to the
+\(F'\)-algebraic elements of \(E'\). The monic minimal polynomial
+of an algebraic element is carried to the monic minimal polynomial
+of its image by applying \(\sigma\) to coefficients.
+In general an isomorphism extending \(\sigma\) is not unique.
+\end{result}
+\anproof{FND01-D03-05}
+\begin{proof}\hypertarget{proof.FND01-D03-05}{}
+View \(\overline{F'}\) as an \(F\)-extension via the composite of
+\(\sigma\) and its specified \(F'\)-embedding. The image of
+\(F\) under the composite is precisely the image of \(F'\).
+Thus \(\overline{F'}\) is still algebraic and algebraically closed,
+and the comparison of Result~\ref{res:FND01-D03-04} gives the
+desired isomorphism.
+
+Transport of subfields is the field instance of
+Result~\ref{res:FND01-C06-02}. For \(p=\sum_j c_j T^j\)
+with coefficients in \(F\) and for \(a\in E\), compatibility and
+the field laws give
+\(h(p(a))=\sum_j\sigma(c_j)\,h(a)^j\).
+The inverse isomorphism yields the reverse implication for
+polynomial vanishing. The coefficient map preserves degree and
+monicity, and is a bijection on polynomial sets. The characterization
+in Result~\ref{res:FND01-D03-01} by least positive degree
+therefore carries the monic minimal polynomial to that of \(h(a)\).
+It also shows directly that the two sets of algebraic elements
+correspond.
+
+For nonuniqueness take \(F=F'=\mathbb Q\) and \(\sigma\) the
+identity. The polynomial \(T^2-2\) is irreducible over \(\mathbb Q\):
+if a root existed, use the fraction model of
+Result~\ref{res:FND01-C05-03} and choose a representation \(a/b\)
+with the least positive denominator. The equation gives \(a^2=2b^2\).
+Every integer is even or odd by induction on its magnitude,
+and the square of \(2k+1\) is \(2(2k(k+1))+1\). Thus \(a\)
+is even. Writing \(a=2c\) yields \(b^2=2c^2\), so \(b\) is
+even too. Dividing both by two contradicts the choice of \(b\).
+A quadratic with no root has no nontrivial factorization.
+A root \(\alpha\) in a chosen algebraic closure is
+nonzero, and \(-\alpha\ne\alpha\). By
+Result~\ref{res:FND01-D03-01}, sending \(\alpha\) to \(-\alpha\)
+defines a base embedding of the generated subfield into the same
+closure. By Result~\ref{res:FND01-D03-02} it extends to the
+whole closure. The image of the resulting embedding is algebraically
+closed, and the ambient closure is algebraic over that image.
+The argument of Result~\ref{res:FND01-D03-04} makes the embedding
+surjective. This automorphism differs from the identity at \(\alpha\).
+\end{proof}
+
+\anentry{FND01-ClosureAutomorphism}{Distinct automorphisms above the identity}
+An algebraic closure of $\mathbb Q$ admits at least two automorphisms fixing $\mathbb Q$.
+\anwhy{FND01-ClosureAutomorphism}
+The polynomial $X^2-2$ is irreducible by Eisenstein at $2$. Its roots $\alpha$ and $-\alpha$ are distinct in characteristic zero. Evaluation at the latter gives an embedding of $\mathbb Q(\alpha)$ sending $\alpha$ to $-\alpha$. Extend the embedding to the closure. Its image is algebraically closed and the whole field is algebraic over that image, so it is surjective. It differs from the identity on $\alpha$.\anend
+
+\anentry{FND01-TransportPolynomial}{Coefficient transport}
+Let $\sigma:F\cong F'$ and $h:E\cong E'$ be field isomorphisms commuting with the specified inclusions. Evaluation of $\sigma(p)$ at $h(x)$ gives $h(p(x))$. Algebraicity is equivalent on both sides, and the minimal polynomial of an algebraic element transports coefficientwise.
+\anwhy{FND01-TransportPolynomial}
+Apply the homomorphism laws to the sum of monomials. A nonzero annihilator stays nonzero and the inverse maps give the converse. The transported polynomial is monic and annihilates $h(x)$, so its minimal polynomial divides it. Applying the inverse argument and transporting back gives reverse divisibility. Monicity gives equality.\anend
+
+\backmatter
+\begingroup
+\raggedright\small
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliography}
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{aitken-analysis} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Completeness and Continuity}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch9CompletenessContinuity.pdf}{FND-01-N01, 09}.
+\bibitem{aitken-appendix} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Logic and Set Theory}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/AppendixCh0Background.pdf}{FND-01-N01, A}.
+\bibitem{aitken-complex} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Complex Numbers}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch12ComplexNumbers.pdf}{FND-01-N01, 12}.
+\bibitem{aitken-count} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Cardinality and Counting}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch3Counting.pdf}{FND-01-N01, 03}.
+\bibitem{aitken-integers} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Integers}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch4integers.pdf}{FND-01-N01, 04}.
+\bibitem{aitken-order} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Order for Natural Numbers}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch2OrderForN.pdf}{FND-01-N01, 02}.
+\bibitem{aitken-peano} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Peano Axioms}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch1PeanoAxioms.pdf}{FND-01-N01, 01}.
+\bibitem{aitken-rational} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Rational Numbers}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch7RationalNumbers.pdf}{FND-01-N01, 07}.
+\bibitem{aitken-real} Wayne Aitken and Linda Holt. \emph{Number Systems, summer 2019, Constructing the Real Numbers}. \href{https://public.csusm.edu/aitken_html/m378_summer2019/Ch10RealNumbers.pdf}{FND-01-N01, 10}.
+\bibitem{alg-theories} Jiri Adamek, Jiri Rosicky, and Enrico M. Vitale. \emph{Algebraic Theories: A Categorical Introduction to General Algebra}. \href{https://www.cambridge.org/core/books/algebraic-theories/D6055CE69E527DE387FB557DA7264E80}{ALG-06-S02}.
+\bibitem{kemp} Todd Kemp. \emph{The Cauchy Construction of the Real Numbers}. \href{https://mathweb.ucsd.edu/~bseward/140a_fall20/Cauchy_construction_of_R.pdf}{UC San Diego, Section 4}.
+\bibitem{krapp} Lothar Sebastian Krapp. \emph{Constructions of the Real Numbers: A Set Theoretical Approach, corrected version}. \href{https://www.math.uni-konstanz.de/~krapp/research/Constructions_of_the_real_numbers_Errata.pdf}{FND-01-N02}.
+\bibitem{lean-recursion} Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich. \emph{Theorem Proving in Lean 4, Induction and Recursion}. \href{https://lean-lang.org/theorem_proving_in_lean4/Induction-and-Recursion/}{Chapter 8}.
+\bibitem{mg-alg06} MathGenome. \emph{Universal Algebra, Terms, Quotients, and Free Algebras}. ALG-06.
+\bibitem{mg-an01} MathGenome. \emph{Real Variables and One Variable Analysis, Foundations}. AN-01, C01.
+\bibitem{mg-d03} MathGenome. \emph{Single Variable Analysis, Sequences and Completeness}. D03, v0.13.0.
+\bibitem{mg-d05} MathGenome. \emph{Linear Algebra, Coordinates and Matrices of Linear Maps}. D05, v0.13.0.
+\bibitem{mg-d07} MathGenome. \emph{Abstract Algebra, Field Extensions}. D07, Chapter 12.
+\bibitem{mg-d07-cosets} MathGenome. \emph{Abstract Algebra, Cosets and Index}. D07, Chapter 3.
+\bibitem{mg-d07-rings} MathGenome. \emph{Abstract Algebra, Ideals, Quotients, and Fraction Fields}. D07, Chapter 8.
+\bibitem{milne} J. S. Milne. \emph{Fields and Galois Theory}. \href{https://www.jmilne.org/math/CourseNotes/FT.pdf}{ALG-04-N01, v5.10}.
+\bibitem{paulson} Lawrence C. Paulson. \emph{Set Theory for Verification II: Induction and Recursion}. \href{https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-312.pdf}{UCAM-CL-TR-312}.
+\bibitem{seward} Brandon Seward. \emph{Uniqueness of R and Containment of Q}. \href{https://mathweb.ucsd.edu/~bseward/140a_fall20/uniqueness_of_R.pdf}{UC San Diego, 2020}.
+\bibitem{stacks} The Stacks Project Authors. \emph{The Stacks Project, Algebraic Closure}. \href{https://stacks.math.columbia.edu/tag/09GP}{Tag 09GP}.
+\bibitem{taylor} Paul Taylor. \emph{Practical Foundations of Mathematics, Natural Numbers and Algebra}. \href{https://www.paultaylor.eu/prafm/html/s61.html}{Section 6.1}.
+\bibitem{velleman} Daniel J. Velleman. \emph{How to Prove It: A Structured Approach}. \href{https://assets.cambridge.org/97811084/39534/frontmatter/9781108439534_frontmatter.pdf}{F01, 3rd ed.}.
+\bibitem{winskel} Glynn Winskel. \emph{Discrete Mathematics II: Set Theory for Computer Science}. \href{https://www.cl.cam.ac.uk/teaching/1011/DiscMathII/DiscMath2010.pdf}{Cambridge, 2010}.
+\end{thebibliography}
+
+
+\endgroup
+\chapter{Lean declaration index}
+\label{lean-declaration-index}
+All paths below start in
+\begin{quote}\small\raggedright\nolinkurl{MathGenome/Internal/FoundationsStructuresOrderSetsModelsCategories/}\end{quote}
+Each group lists the implementation and its specification files. Numbers in the left margin locate declared names in the implementation. The smaller line gives the specification of the type and, when present, the value. A different file is named explicitly.
+\begingroup\small\raggedright\Urlmuskip=0mu plus 1mu\relax
+\mgsrc{FND01-C01-01}{Proof}
+\mgfile{JointFoundations/FND01/C01_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C01_01.lean}
+\mgdecl{31}{JointFoundations.FND01.C01_01.image_iUnion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgdecl{41}{JointFoundations.FND01.C01_01.image_inter_iff_injective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{36}{JointFoundations.FND01.C01_01.image_inter_subset}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgdecl{11}{JointFoundations.FND01.C01_01.image_subset_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{26}{JointFoundations.FND01.C01_01.preimage_compl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{21}{JointFoundations.FND01.C01_01.preimage_iInter}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{16}{JointFoundations.FND01.C01_01.preimage_iUnion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{7}{JointFoundations.FND01.C01_01.set_ext_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-C01-02}{Proof}
+\mgfile{JointFoundations/FND01/C01_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C01_02.lean}
+\mgdecl{27}{JointFoundations.FND01.C01_02.emptyIndex}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{18}{JointFoundations.FND01.C01_02.productReindex}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{6}{JointFoundations.FND01.C01_02.productUniversal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{23}{JointFoundations.FND01.C01_02.sumReindex}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{12}{JointFoundations.FND01.C01_02.sumUniversal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{FND01-C01-03}{Proof}
+\mgfile{JointFoundations/FND01/C01_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C01_03.lean}
+\mgdecl{5}{JointFoundations.FND01.fiberDecomposition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgsrc{FND01-C01-04}{Proof}
+\mgfile{JointFoundations/FND01/C01_04.lean}
+\mgfile{Specs/JointFoundations/FND01/C01_04.lean}
+\mgdecl{9}{JointFoundations.FND01.Relations.comp_assoc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{13}{JointFoundations.FND01.Relations.diagonal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{16}{JointFoundations.FND01.Relations.opposite_comp}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{25}{JointFoundations.FND01.Relations.transport_comp}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgdecl{30}{JointFoundations.FND01.Relations.transport_diagonal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgdecl{22}{JointFoundations.FND01.Relations.transport_opposite}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{34}{JointFoundations.FND01.Relations.transport_reflexive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 38}}\par
+\mgdecl{38}{JointFoundations.FND01.Relations.transport_symmetric}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 42}}\par
+\mgdecl{42}{JointFoundations.FND01.Relations.transport_transitive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 46}}\par
+\mgsrc{FND01-C02-01}{Proof}
+\mgfile{JointFoundations/FND01/C02_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C02_01.lean}
+\mgdecl{52}{JointFoundations.FND01.C02_01.class_eq_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgdecl{32}{JointFoundations.FND01.C02_01.classes_partition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{19}{JointFoundations.FND01.C02_01.empty_partition_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{7}{JointFoundations.FND01.C02_01.partition_iff_cover}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{64}{JointFoundations.FND01.C02_01.quotient_projection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgdecl{47}{JointFoundations.FND01.C02_01.recover_partition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{42}{JointFoundations.FND01.C02_01.recover_relation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{36}{JointFoundations.FND01.C02_01.same_block}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgsrc{FND01-C02-02}{Proof}
+\mgfile{JointFoundations/FND01/C02_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C02_02.lean}
+\mgdecl{34}{JointFoundations.FND01.C02_02.precomp_bijective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{13}{JointFoundations.FND01.C02_02.projection_eq_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{8}{JointFoundations.FND01.C02_02.projection_surjective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{23}{JointFoundations.FND01.C02_02.unique_factor_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{FND01-C02-03}{Proof}
+\mgfile{JointFoundations/FND01/C02_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C02_03.lean}
+\mgdecl{9}{JointFoundations.FND01.C02_03.imageEquiv_mk}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{23}{JointFoundations.FND01.C02_03.image_factorization}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{13}{JointFoundations.FND01.C02_03.unique_imageEquiv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-C02-04}{Proof}
+\mgfile{JointFoundations/FND01/C02_04.lean}
+\mgfile{Specs/JointFoundations/FND01/C02_04.lean}
+\mgdecl{9}{JointFoundations.FND01.C02_04.comparison_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{25}{JointFoundations.FND01.C02_04.comparison_unique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-C02-05}{Proof}
+\mgfile{JointFoundations/FND01/C02_05.lean}
+\mgfile{Specs/JointFoundations/FND01/C02_05.lean}
+\mgdecl{61}{JointFoundations.FND01.C02_05.image_preimage}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{29}{JointFoundations.FND01.C02_05.least_saturation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{104}{JointFoundations.FND01.C02_05.preimage_compl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 62}}\par
+\mgdecl{92}{JointFoundations.FND01.C02_05.preimage_iInter}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 53}}\par
+\mgdecl{80}{JointFoundations.FND01.C02_05.preimage_iUnion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 44}}\par
+\mgdecl{56}{JointFoundations.FND01.C02_05.preimage_image}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{108}{JointFoundations.FND01.C02_05.saturated_compl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 66}}\par
+\mgdecl{96}{JointFoundations.FND01.C02_05.saturated_iInter}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 57}}\par
+\mgdecl{84}{JointFoundations.FND01.C02_05.saturated_iUnion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 48}}\par
+\mgdecl{39}{JointFoundations.FND01.C02_05.saturated_iff_union_classes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{22}{JointFoundations.FND01.C02_05.saturated_preimage}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{13}{JointFoundations.FND01.C02_05.saturation_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{65}{JointFoundations.FND01.C02_05.subset_correspondence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgsrc{FND01-C04-01}{Proof}
+\mgfile{JointFoundations/FND01/C04_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C04_01.lean}
+\mgdecl{43}{JointFoundations.FND01.C04_01.inductionCycle}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgsrc{FND01-C04-02}{Proof}
+\mgfile{JointFoundations/FND01/C04_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C04_02.lean}
+\mgdecl{7}{JointFoundations.FND01.all_accessible_iff_induction}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{14}{JointFoundations.FND01.induction_iff_minimal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{31}{JointFoundations.FND01.wellFounded_of_predecessor_map}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{36}{JointFoundations.FND01.wellFounded_of_subrelation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{FND01-Accessibility}{Argument}
+\mgfile{JointFoundations/FND01/Accessibility.lean}
+\mgfile{Specs/JointFoundations/FND01/Accessibility.lean}
+\mgdecl{8}{JointFoundations.FND01.accessibleSet_isInductive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{20}{JointFoundations.FND01.all_accessible_iff_wellFounded}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{12}{JointFoundations.FND01.mem_accessibleSet_iff_acc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{FND01-C04-03}{Proof}
+\mgfile{JointFoundations/FND01/C04_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C04_03.lean}
+\mgdecl{9}{JointFoundations.FND01.existsUnique_wellFoundedRecursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{FND01-C04-04}{Proof}
+\mgfile{JointFoundations/FND01/C04_04.lean}
+\mgfile{Specs/JointFoundations/FND01/C04_04.lean}
+\mgdecl{10}{JointFoundations.FND01.C04_04.structuralRecursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{FND01-TreeEvaluation}{Argument}
+\mgfile{JointFoundations/FND01/TreeEvaluation.lean}
+\mgfile{Specs/JointFoundations/FND01/TreeEvaluation.lean}
+\mgdecl{46}{JointFoundations.FND01.Tree.evaluation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 45}}\par
+\mgdecl{34}{JointFoundations.FND01.Tree.finiteTree}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgsrc{FND01-TupleLists}{Argument}
+\mgfile{JointFoundations/FND01/TupleLists.lean}
+\mgfile{Specs/JointFoundations/FND01/TupleLists.lean}
+\mgdecl{20}{JointFoundations.FND01.TupleLists.correspondence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{29}{JointFoundations.FND01.TupleLists.decomposition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgdecl{47}{JointFoundations.FND01.TupleLists.recursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgsrc{FND01-C05-01}{Proof}
+\mgfile{JointFoundations/FND01/C05_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C05_01.lean}
+\mgdecl{44}{JointFoundations.FND01.countingAgreement}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgdecl{12}{JointFoundations.FND01.orderedArithmetic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{FND01-InductiveSet}{Argument}
+\mgfile{JointFoundations/FND01/InductiveSet.lean}
+\mgfile{Specs/JointFoundations/FND01/InductiveSet.lean}
+\mgdecl{46}{JointFoundations.FND01.Counting.construction}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{9}{JointFoundations.FND01.Counting.inductiveSet}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 13}}\par
+\mgdecl{13}{JointFoundations.FND01.Counting.infinity}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{10}{JointFoundations.FND01.Counting.least}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 17}}\par
+\mgdecl{137}{JointFoundations.FND01.Counting.model}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par
+\mgdecl{11}{JointFoundations.FND01.Counting.numeral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 20}}\par
+\mgdecl{103}{JointFoundations.FND01.Counting.setLaws}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgdecl{8}{JointFoundations.FND01.Counting.succ}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgsrc{FND01-PeanoArithmetic}{Argument}
+\mgfile{JointFoundations/FND01/PeanoArithmetic.lean}
+\mgfile{Specs/JointFoundations/FND01/PeanoArithmetic.lean}
+\mgdecl{10}{JointFoundations.FND01.peanoArithmetic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-C05-02}{Proof}
+\mgfile{JointFoundations/FND01/C05_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C05_02.lean}
+\mgdecl{19}{JointFoundations.FND01.C05_02.additive_extension}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{49}{JointFoundations.FND01.C05_02.ring_extension}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{FND01-IntegerPairs}{Argument}
+\mgfile{JointFoundations/FND01/IntegerPairs.lean}
+\mgfile{Specs/JointFoundations/FND01/IntegerPairs.lean}
+\mgdecl{11}{JointFoundations.FND01.IntegerPairs.diff_surjective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 59}}\par
+\mgdecl{24}{JointFoundations.FND01.IntegerPairs.domain}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 67}}\par
+\mgdecl{63}{JointFoundations.FND01.IntegerPairs.equiv_j}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 86}}\par
+\mgdecl{22}{JointFoundations.FND01.IntegerPairs.equiv_le}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par
+\mgdecl{20}{JointFoundations.FND01.IntegerPairs.equiv_pair}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 63}}\par
+\mgdecl{77}{JointFoundations.FND01.IntegerPairs.j_injective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 90}}\par
+\mgdecl{79}{JointFoundations.FND01.IntegerPairs.j_le_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 92}}\par
+\mgdecl{67}{JointFoundations.FND01.IntegerPairs.j_pair}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 84}}\par
+\mgdecl{71}{JointFoundations.FND01.IntegerPairs.j_strictMono}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 88}}\par
+\mgdecl{7}{JointFoundations.FND01.IntegerPairs.kernel_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 57}}\par
+\mgdecl{26}{JointFoundations.FND01.IntegerPairs.ordered}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 69}}\par
+\mgdecl{28}{JointFoundations.FND01.IntegerPairs.pair_add}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 71}}\par
+\mgdecl{17}{JointFoundations.FND01.IntegerPairs.pair_eq_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 61}}\par
+\mgdecl{37}{JointFoundations.FND01.IntegerPairs.pair_mul}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 75}}\par
+\mgdecl{33}{JointFoundations.FND01.IntegerPairs.pair_neg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 73}}\par
+\mgdecl{47}{JointFoundations.FND01.IntegerPairs.pair_one}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 80}}\par
+\mgdecl{43}{JointFoundations.FND01.IntegerPairs.pair_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 78}}\par
+\mgdecl{51}{JointFoundations.FND01.IntegerPairs.pos_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 82}}\par
+\mgsrc{FND01-C05-03}{Proof}
+\mgfile{JointFoundations/FND01/C05_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C05_03.lean}
+\mgdecl{12}{JointFoundations.FND01.C05_03.frac_eq_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{17}{JointFoundations.FND01.C05_03.rational_model}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{FND01-C05-04}{Proof}
+\mgfile{JointFoundations/FND01/C05_04.lean}
+\mgfile{Specs/JointFoundations/FND01/C05_04.lean}
+\mgdecl{51}{JointFoundations.FND01.C05_04.density}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgdecl{47}{JointFoundations.FND01.C05_04.densityOfUnbounded}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgdecl{55}{JointFoundations.FND01.C05_04.fractionEmbedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{12}{JointFoundations.FND01.C05_04.infima}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{29}{JointFoundations.FND01.C05_04.naturalsUnbounded}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{81}{JointFoundations.FND01.C05_04.realHasSuprema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 45}}\par
+\mgdecl{43}{JointFoundations.FND01.C05_04.reciprocals}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{FND01-ArchDensity}{Argument}
+\mgfile{JointFoundations/FND01/ArchDensity.lean}
+\mgfile{Specs/JointFoundations/FND01/ArchDensity.lean}
+\mgdecl{15}{JointFoundations.FND01.ArchDensity.eventualReciprocals}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{10}{JointFoundations.FND01.ArchDensity.rationalDensity}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-OrderedField}{Argument}
+\mgfile{JointFoundations/FND01/OrderedField.lean}
+\mgfile{Specs/JointFoundations/FND01/OrderedField.lean}
+\mgdecl{8}{JointFoundations.FND01.OrderedField.FieldCauchy}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 18}}\par
+\mgdecl{9}{JointFoundations.FND01.OrderedField.FieldConverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 23}}\par
+\mgdecl{6}{JointFoundations.FND01.OrderedField.HasSuprema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgdecl{7}{JointFoundations.FND01.OrderedField.NaturalsUnbounded}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 14}}\par
+\mgsrc{FND01-C05-05}{Proof}
+\mgfile{JointFoundations/FND01/C05_05.lean}
+\mgfile{Specs/JointFoundations/FND01/C05_05.lean}
+\mgdecl{10}{JointFoundations.FND01.C05_05.algebraic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{53}{JointFoundations.FND01.C05_05.laws}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{8}{JointFoundations.FND01.C05_05.modulus}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 9}}\par
+\mgdecl{57}{JointFoundations.FND01.C05_05.realModel}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgsrc{FND01-FieldRoots}{Argument}
+\mgfile{JointFoundations/FND01/FieldRoots.lean}
+\mgfile{Specs/JointFoundations/FND01/FieldRoots.lean}
+\mgdecl{10}{JointFoundations.FND01.FieldRoots.existsUnique_root}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{6}{JointFoundations.FND01.FieldRoots.fieldSqrt}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 7}}\par
+\mgdecl{48}{JointFoundations.FND01.FieldRoots.fieldSqrt_spec}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{55}{JointFoundations.FND01.FieldRoots.fieldSqrt_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{FND01-PairField}{Argument}
+\mgfile{JointFoundations/FND01/PairField.lean}
+\mgfile{Specs/JointFoundations/FND01/PairField.lean}
+\mgdecl{10}{JointFoundations.FND01.PairField.algebra}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 43}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 44}}\par
+\mgdecl{5}{JointFoundations.FND01.PairField.carrier}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 37}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 9}}\par
+\mgdecl{8}{JointFoundations.FND01.PairField.conj}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{36}{JointFoundations.FND01.PairField.conjugation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par
+\mgdecl{6}{JointFoundations.FND01.PairField.coords}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 38}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 15}}\par
+\mgdecl{29}{JointFoundations.FND01.PairField.decomposition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 61}}\par
+\mgdecl{18}{JointFoundations.FND01.PairField.embedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 55}}\par
+\mgdecl{9}{JointFoundations.FND01.PairField.field}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 41}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 28}}\par
+\mgdecl{7}{JointFoundations.FND01.PairField.i}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 17}}\par
+\mgdecl{22}{JointFoundations.FND01.PairField.i_sq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 59}}\par
+\mgdecl{55}{JointFoundations.FND01.PairField.inverse}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 77}}\par
+\mgdecl{42}{JointFoundations.FND01.PairField.mul_conj}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 69}}\par
+\mgdecl{61}{JointFoundations.FND01.PairField.no_order}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 81}}\par
+\mgdecl{12}{JointFoundations.FND01.PairField.operations}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 48}}\par
+\mgdecl{48}{JointFoundations.FND01.PairField.positive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 73}}\par
+\mgsrc{FND01-C03-01}{Proof}
+\mgfile{JointFoundations/FND01/C03_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C03_01.lean}
+\mgdecl{17}{JointFoundations.FND01.C03_01.finiteCardinality}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{9}{JointFoundations.FND01.C03_01.uniqueSize}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-C03-02}{Proof}
+\mgfile{JointFoundations/FND01/C03_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C03_02.lean}
+\mgdecl{11}{JointFoundations.FND01.C03_02.finite_or_countablyInfinite}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{52}{JointFoundations.FND01.C03_02.finite_product}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgdecl{17}{JointFoundations.FND01.C03_02.iff_sequence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{62}{JointFoundations.FND01.C03_02.integer_countable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par
+\mgdecl{67}{JointFoundations.FND01.C03_02.rational_countable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 43}}\par
+\mgdecl{42}{JointFoundations.FND01.C03_02.sigma_countable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{28}{JointFoundations.FND01.C03_02.sigma_of_embeddings}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{47}{JointFoundations.FND01.C03_02.union_countable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{35}{JointFoundations.FND01.C03_02.union_of_embeddings}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgsrc{FND01-CountableCoding}{Argument}
+\mgfile{JointFoundations/FND01/CountableCoding.lean}
+\mgfile{Specs/JointFoundations/FND01/CountableCoding.lean}
+\mgdecl{11}{JointFoundations.FND01.CountableCoding.sigmaCoding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgdecl{58}{JointFoundations.FND01.CountableCoding.sigmaCountable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{20}{JointFoundations.FND01.CountableCoding.unionCoding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{65}{JointFoundations.FND01.CountableCoding.unionCountable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgsrc{FND01-CountableSizes}{Argument}
+\mgfile{JointFoundations/FND01/CountableSizes.lean}
+\mgfile{Specs/JointFoundations/FND01/CountableSizes.lean}
+\mgdecl{21}{JointFoundations.FND01.countableFiniteProduct}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{16}{JointFoundations.FND01.countableSequence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{9}{JointFoundations.FND01.countableSizes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-C03-03}{Proof}
+\mgfile{JointFoundations/FND01/C03_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C03_03.lean}
+\mgdecl{48}{JointFoundations.FND01.C03_03.binaryUncountable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{29}{JointFoundations.FND01.C03_03.characteristicEquiv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{17}{JointFoundations.FND01.C03_03.noReverseInjection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{7}{JointFoundations.FND01.C03_03.noSurjection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{13}{JointFoundations.FND01.C03_03.singletonInjection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{FND01-C03-04}{Proof}
+\mgfile{JointFoundations/FND01/C03_04.lean}
+\mgfile{Specs/JointFoundations/FND01/C03_04.lean}
+\mgdecl{6}{JointFoundations.FND01.schroederBernstein}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgsrc{FND01-C03-05}{Proof}
+\mgfile{JointFoundations/FND01/C03_05.lean}
+\mgfile{Specs/JointFoundations/FND01/C03_05.lean}
+\mgdecl{22}{JointFoundations.FND01.C03_05.comparisonAntisymm}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{29}{JointFoundations.FND01.C03_05.comparisonCongr}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{11}{JointFoundations.FND01.C03_05.comparisonRefl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{16}{JointFoundations.FND01.C03_05.comparisonTrans}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{54}{JointFoundations.FND01.C03_05.finiteSumProd}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{40}{JointFoundations.FND01.C03_05.sumProdCongr}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{47}{JointFoundations.FND01.C03_05.sumProdMono}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgsrc{FND01-C06-01}{Proof}
+\mgfile{JointFoundations/FND01/C06_01.lean}
+\mgfile{Specs/JointFoundations/FND01/C06_01.lean}
+\mgdecl{28}{JointFoundations.FND01.Transport.equationTerms}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{34}{JointFoundations.FND01.Transport.equationTermsAll}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{10}{JointFoundations.FND01.Transport.evalTransport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{55}{JointFoundations.FND01.Transport.groupTransport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 61}}\par
+\mgdecl{75}{JointFoundations.FND01.Transport.moduleTransport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 120}}\par
+\mgdecl{40}{JointFoundations.FND01.Transport.relationTerms}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{48}{JointFoundations.FND01.Transport.relationTermsAll}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgdecl{65}{JointFoundations.FND01.Transport.ringTransport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 92}}\par
+\mgsrc{FND01-Transport}{Argument}
+\mgfile{JointFoundations/FND01/Transport.lean}
+\mgfile{Specs/JointFoundations/FND01/Transport.lean}
+\mgdecl{12}{JointFoundations.FND01.Transport.operations}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{24}{JointFoundations.FND01.Transport.operationsIff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{49}{JointFoundations.FND01.Transport.operationsRefl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 38}}\par
+\mgdecl{53}{JointFoundations.FND01.Transport.operationsTrans}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 45}}\par
+\mgdecl{16}{JointFoundations.FND01.Transport.relations}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 25}}\par
+\mgdecl{38}{JointFoundations.FND01.Transport.relationsIff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{51}{JointFoundations.FND01.Transport.relationsRefl}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 41}}\par
+\mgdecl{56}{JointFoundations.FND01.Transport.relationsTrans}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 50}}\par
+\mgsrc{FND01-C06-02}{Proof}
+\mgfile{JointFoundations/FND01/C06_02.lean}
+\mgfile{Specs/JointFoundations/FND01/C06_02.lean}
+\mgdecl{14}{JointFoundations.FND01.Transport.closedSubsets}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{45}{JointFoundations.FND01.Transport.compatibleQuotients}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{FND01-QuotientOperations}{Argument}
+\mgfile{JointFoundations/FND01/QuotientOperations.lean}
+\mgfile{Specs/JointFoundations/FND01/QuotientOperations.lean}
+\mgdecl{26}{JointFoundations.FND01.QuotientOperations.independent}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{10}{JointFoundations.FND01.QuotientOperations.tuple_surjective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{32}{JointFoundations.FND01.QuotientOperations.unique_descent}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{47}{JointFoundations.FND01.QuotientOperations.unique_family_descent}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgsrc{FND01-C06-03}{Proof}
+\mgfile{JointFoundations/FND01/C06_03.lean}
+\mgfile{Specs/JointFoundations/FND01/C06_03.lean}
+\mgdecl{23}{JointFoundations.FND01.C06_03.changeBases}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{30}{JointFoundations.FND01.C06_03.conjugation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{8}{JointFoundations.FND01.C06_03.finiteCoordinates}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{13}{JointFoundations.FND01.C06_03.relabel}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{FND01-MatrixCoordinates}{Argument}
+\mgfile{JointFoundations/FND01/MatrixCoordinates.lean}
+\mgfile{Specs/JointFoundations/FND01/MatrixCoordinates.lean}
+\mgdecl{7}{JointFoundations.FND01.MatrixCoordinates.coordinates}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{13}{JointFoundations.FND01.MatrixCoordinates.matrixBijection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{20}{JointFoundations.FND01.MatrixCoordinates.matrixColumn}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{34}{JointFoundations.FND01.MatrixCoordinates.matrixComposition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{27}{JointFoundations.FND01.MatrixCoordinates.matrixEvaluation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgsrc{FND01-D01-01}{Proof}
+\mgfile{JointFoundations/FND01/D01_01.lean}
+\mgfile{Specs/JointFoundations/FND01/D01_01.lean}
+\mgdecl{10}{JointFoundations.FND01.indexedRecursionAndPeanoModels}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{FND01-Peano}{Argument}
+\mgfile{JointFoundations/FND01/Peano.lean}
+\mgfile{Specs/JointFoundations/FND01/Peano.lean}
+\mgdecl{8}{JointFoundations.FND01.Peano}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgsrc{FND01-PeanoComparison}{Argument}
+\mgfile{JointFoundations/FND01/PeanoComparison.lean}
+\mgfile{Specs/JointFoundations/FND01/PeanoComparison.lean}
+\mgdecl{34}{JointFoundations.FND01.peanoComparison}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgdecl{42}{JointFoundations.FND01.peanoComparisonInverse}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgsrc{FND01-Primitive}{Argument}
+\mgfile{JointFoundations/FND01/Primitive.lean}
+\mgfile{Specs/JointFoundations/FND01/Primitive.lean}
+\mgdecl{19}{JointFoundations.FND01.fixedPrimitiveRecursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{8}{JointFoundations.FND01.indexedPrimitiveRecursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-D01-02}{Proof}
+\mgfile{JointFoundations/FND01/D01_02.lean}
+\mgfile{Specs/JointFoundations/FND01/D01_02.lean}
+\mgdecl{21}{JointFoundations.FND01.NatAlgebra.branchesBijective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{31}{JointFoundations.FND01.NatAlgebra.equations}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{43}{JointFoundations.FND01.NatAlgebra.initial}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 37}}\par
+\mgdecl{14}{JointFoundations.FND01.NatAlgebra.mapComp}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgdecl{10}{JointFoundations.FND01.NatAlgebra.mapId}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{67}{JointFoundations.FND01.NatAlgebra.uniqueIso}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par
+\mgsrc{FND01-ConstructorInitial}{Argument}
+\mgfile{JointFoundations/FND01/ConstructorInitial.lean}
+\mgfile{Specs/JointFoundations/FND01/ConstructorInitial.lean}
+\mgdecl{21}{JointFoundations.FND01.Constructor.comparison}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{41}{JointFoundations.FND01.Constructor.initialEquiv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par
+\mgsrc{FND01-D01-03}{Proof}
+\mgfile{JointFoundations/FND01/D01_03.lean}
+\mgfile{Specs/JointFoundations/FND01/D01_03.lean}
+\mgdecl{15}{JointFoundations.FND01.ListAlgebra.branches}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{66}{JointFoundations.FND01.ListAlgebra.emptyAlphabet}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 56}}\par
+\mgdecl{28}{JointFoundations.FND01.ListAlgebra.equations}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par
+\mgdecl{54}{JointFoundations.FND01.ListAlgebra.initial}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 48}}\par
+\mgdecl{9}{JointFoundations.FND01.ListAlgebra.laws}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{59}{JointFoundations.FND01.ListAlgebra.uniqueIso}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 51}}\par
+\mgdecl{42}{JointFoundations.FND01.ListAlgebra.universal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 44}}\par
+\mgsrc{FND01-D01-04}{Proof}
+\mgfile{JointFoundations/FND01/D01_04.lean}
+\mgfile{Specs/JointFoundations/FND01/D01_04.lean}
+\mgdecl{62}{JointFoundations.FND01.Terms.compareInitial}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 45}}\par
+\mgdecl{36}{JointFoundations.FND01.Terms.extension}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{52}{JointFoundations.FND01.Terms.initial}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 41}}\par
+\mgdecl{9}{JointFoundations.FND01.Terms.laws}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{71}{JointFoundations.FND01.Terms.leaves}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 59}}\par
+\mgdecl{66}{JointFoundations.FND01.Terms.naturality}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 52}}\par
+\mgdecl{24}{JointFoundations.FND01.Terms.structureData}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgsrc{FND01-D02-01}{Proof}
+\mgfile{JointFoundations/FND01/D02_01.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_01.lean}
+\mgdecl{9}{JointFoundations.FND01.D02_01.cauchyCompleteIffHasSuprema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{FND01-Bisection}{Argument}
+\mgfile{JointFoundations/FND01/Bisection.lean}
+\mgfile{Specs/JointFoundations/FND01/Bisection.lean}
+\mgdecl{55}{JointFoundations.FND01.Bisection.exists_intervals}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{FND01-TailBounds}{Argument}
+\mgfile{JointFoundations/FND01/TailBounds.lean}
+\mgfile{Specs/JointFoundations/FND01/TailBounds.lean}
+\mgdecl{53}{JointFoundations.FND01.TailBounds.cauchyConvergenceOfSuprema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{FND01-D02-02}{Proof}
+\mgfile{JointFoundations/FND01/D02_02.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_02.lean}
+\mgdecl{10}{JointFoundations.FND01.D02_02.fraction_embedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{21}{JointFoundations.FND01.D02_02.ordered_field_of_classes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{25}{JointFoundations.FND01.D02_02.rational_density}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{29}{JointFoundations.FND01.D02_02.representative_converges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{FND01-CauchyClasses}{Argument}
+\mgfile{JointFoundations/FND01/CauchyClasses.lean}
+\mgfile{Specs/JointFoundations/FND01/CauchyClasses.lean}
+\mgdecl{42}{JointFoundations.FND01.CauchyClasses.archimedean_field}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgdecl{6}{JointFoundations.FND01.CauchyClasses.cauchy_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{45}{JointFoundations.FND01.CauchyClasses.constant_embedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par
+\mgdecl{30}{JointFoundations.FND01.CauchyClasses.mk_add}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{23}{JointFoundations.FND01.CauchyClasses.mk_eq_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{33}{JointFoundations.FND01.CauchyClasses.mk_mul}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgdecl{36}{JointFoundations.FND01.CauchyClasses.mk_neg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{38}{JointFoundations.FND01.CauchyClasses.mk_pos_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{18}{JointFoundations.FND01.CauchyClasses.mk_surjective}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{15}{JointFoundations.FND01.CauchyClasses.quotient_map}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgsrc{FND01-D02-03}{Proof}
+\mgfile{JointFoundations/FND01/D02_03.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_03.lean}
+\mgdecl{13}{JointFoundations.FND01.D02_03.cauchy_complete}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgdecl{9}{JointFoundations.FND01.D02_03.has_suprema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{FND01-D02-04}{Proof}
+\mgfile{JointFoundations/FND01/D02_04.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_04.lean}
+\mgdecl{124}{JointFoundations.FND01.D02_04.dedekind_model}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{FND01-CutData}{Argument}
+\mgfile{JointFoundations/FND01/CutData.lean}
+\mgfile{Specs/JointFoundations/FND01/CutData.lean}
+\mgdecl{7}{JointFoundations.FND01.CutData.D}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 58}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 14}}\par
+\mgdecl{6}{JointFoundations.FND01.CutData.IsRatCut}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 57}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 9}}\par
+\mgdecl{13}{JointFoundations.FND01.CutData.cutAdd}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 28}}\par
+\mgdecl{18}{JointFoundations.FND01.CutData.cutInv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 64}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 50}}\par
+\mgdecl{16}{JointFoundations.FND01.CutData.cutInvPos}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 64}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 37}}\par
+\mgdecl{8}{JointFoundations.FND01.CutData.cutLE}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 59}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 16}}\par
+\mgdecl{17}{JointFoundations.FND01.CutData.cutMul}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 41}}\par
+\mgdecl{15}{JointFoundations.FND01.CutData.cutMulNonneg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 34}}\par
+\mgdecl{14}{JointFoundations.FND01.CutData.cutNeg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 64}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 31}}\par
+\mgdecl{12}{JointFoundations.FND01.CutData.cutOne}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 63}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 26}}\par
+\mgdecl{11}{JointFoundations.FND01.CutData.cutZero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 63}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 24}}\par
+\mgdecl{9}{JointFoundations.FND01.CutData.lowerCut}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 60}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{10}{JointFoundations.FND01.CutData.ratCut}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 62}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 22}}\par
+\mgsrc{FND01-CutImage}{Argument}
+\mgfile{JointFoundations/FND01/CutImage.lean}
+\mgfile{Specs/JointFoundations/FND01/CutImage.lean}
+\mgdecl{47}{JointFoundations.FND01.CutImage.lowerCut_inverse}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{10}{JointFoundations.FND01.CutImage.lowerCut_isRatCut}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{82}{JointFoundations.FND01.CutImage.lowerCut_one}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{76}{JointFoundations.FND01.CutImage.lowerCut_rat}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{21}{JointFoundations.FND01.CutImage.lowerCut_subset_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{79}{JointFoundations.FND01.CutImage.lowerCut_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{FND01-CutOrder}{Argument}
+\mgfile{JointFoundations/FND01/CutOrder.lean}
+\mgfile{Specs/JointFoundations/FND01/CutOrder.lean}
+\mgdecl{5}{JointFoundations.FND01.CutOrder.cutInclusionLinear}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgdecl{21}{JointFoundations.FND01.CutOrder.cutUnionLUB}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{FND01-CutPositive}{Argument}
+\mgfile{JointFoundations/FND01/CutPositive.lean}
+\mgfile{Specs/JointFoundations/FND01/CutPositive.lean}
+\mgdecl{11}{JointFoundations.FND01.CutPositive.lowerCut_mul_nonneg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{45}{JointFoundations.FND01.CutPositive.lowerCut_one_div_pos}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-CutSum}{Argument}
+\mgfile{JointFoundations/FND01/CutSum.lean}
+\mgfile{Specs/JointFoundations/FND01/CutSum.lean}
+\mgdecl{11}{JointFoundations.FND01.CutSum.lowerCut_add}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{27}{JointFoundations.FND01.CutSum.lowerCut_neg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-D02-05}{Proof}
+\mgfile{JointFoundations/FND01/D02_05.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_05.lean}
+\mgdecl{55}{JointFoundations.FND01.D02_05.cauchyDedekind}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{46}{JointFoundations.FND01.D02_05.uniqueComparison}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{FND01-D02-06}{Proof}
+\mgfile{JointFoundations/FND01/D02_06.lean}
+\mgfile{Specs/JointFoundations/FND01/D02_06.lean}
+\mgdecl{58}{JointFoundations.FND01.D02_06.cauchyDedekind}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{53}{JointFoundations.FND01.D02_06.naturality}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{FND01-PairQuotient}{Argument}
+\mgfile{JointFoundations/FND01/PairQuotient.lean}
+\mgfile{Specs/JointFoundations/FND01/PairQuotient.lean}
+\mgdecl{61}{JointFoundations.FND01.PairQuotient.conjugation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{51}{JointFoundations.FND01.PairQuotient.evaluation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{39}{JointFoundations.FND01.PairQuotient.uniqueComparison}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{FND01-D03-01}{Proof}
+\mgfile{JointFoundations/FND01/D03_01.lean}
+\mgfile{Specs/JointFoundations/FND01/D03_01.lean}
+\mgdecl{9}{JointFoundations.FND01.simpleAlgebraicAdjunction}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{FND01-AlgebraicTower}{Argument}
+\mgfile{JointFoundations/FND01/AlgebraicTower.lean}
+\mgfile{Specs/JointFoundations/FND01/AlgebraicTower.lean}
+\mgdecl{20}{JointFoundations.FND01.algebraic_extension_trans}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{7}{JointFoundations.FND01.finiteDimensional_adjoin_of_algebraic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{14}{JointFoundations.FND01.isAlgebraic_of_tower}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgsrc{FND01-SimpleRoot}{Argument}
+\mgfile{JointFoundations/FND01/SimpleRoot.lean}
+\mgfile{Specs/JointFoundations/FND01/SimpleRoot.lean}
+\mgdecl{23}{JointFoundations.FND01.simpleEmbedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{13}{JointFoundations.FND01.simpleEvaluation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{7}{JointFoundations.FND01.simpleRoot}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-D03-02}{Proof}
+\mgfile{JointFoundations/FND01/D03_02.lean}
+\mgfile{Specs/JointFoundations/FND01/D03_02.lean}
+\mgdecl{10}{JointFoundations.FND01.extendEmbedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgdecl{16}{JointFoundations.FND01.extendIntermediateEmbedding}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{FND01-D03-03}{Proof}
+\mgfile{JointFoundations/FND01/D03_03.lean}
+\mgfile{Specs/JointFoundations/FND01/D03_03.lean}
+\mgdecl{9}{JointFoundations.FND01.existsAlgebraicClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{FND01-D03-04}{Proof}
+\mgfile{JointFoundations/FND01/D03_04.lean}
+\mgfile{Specs/JointFoundations/FND01/D03_04.lean}
+\mgdecl{5}{JointFoundations.FND01.D03_04.closuresIsomorphic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgdecl{12}{JointFoundations.FND01.D03_04.largestAlgebraicIntermediateField}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{22}{JointFoundations.FND01.D03_04.relativeClosureIsAlgClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgsrc{FND01-D03-05}{Proof}
+\mgfile{JointFoundations/FND01/D03_05.lean}
+\mgfile{Specs/JointFoundations/FND01/D03_05.lean}
+\mgdecl{20}{JointFoundations.FND01.closureExtensionNonunique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{7}{JointFoundations.FND01.extendClosureEquiv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgdecl{13}{JointFoundations.FND01.transportAlgebraicElements}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{FND01-ClosureAutomorphism}{Argument}
+\mgfile{JointFoundations/FND01/ClosureAutomorphism.lean}
+\mgfile{Specs/JointFoundations/FND01/ClosureAutomorphism.lean}
+\mgdecl{17}{JointFoundations.FND01.closureAutomorphism}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{11}{JointFoundations.FND01.irreducibleXSqSubTwo}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{FND01-TransportPolynomial}{Argument}
+\mgfile{JointFoundations/FND01/TransportPolynomial.lean}
+\mgfile{Specs/JointFoundations/FND01/TransportPolynomial.lean}
+\mgdecl{7}{JointFoundations.FND01.aeval_transport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{17}{JointFoundations.FND01.isAlgebraic_transport_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{31}{JointFoundations.FND01.minpoly_transport}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\endgroup
+\end{document}
