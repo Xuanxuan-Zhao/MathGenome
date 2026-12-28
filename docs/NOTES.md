@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.52.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.54.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -66,8 +66,22 @@ The table lists the lecture notes accompanying MathGenome v0.52.0. The PDF and L
 | AN-07 | [Topological Vector Spaces and Functional Analysis](notes/AN-07/AN-07.pdf) | 92 | [Source](notes/AN-07/AN-07-latex.zip) |
 | AN-08 | [Structure and Geometry of Banach Spaces](notes/AN-08/AN-08.pdf) | 97 | [Source](notes/AN-08/AN-08-latex.zip) |
 | AN-11 | [Distributions, Generalized Functions, and Function Spaces](notes/AN-11/AN-11.pdf) | 115 | [Source](notes/AN-11/AN-11-latex.zip) |
+| AN-02 | [Multivariable and Banach-Space Calculus](notes/AN-02/AN-02.pdf) | 61 | [Source](notes/AN-02/AN-02-latex.zip) |
+| AN-04 | [One-Complex-Variable Function Theory](notes/AN-04/AN-04.pdf) | 79 | [Source](notes/AN-04/AN-04-latex.zip) |
+| AN-09 | [Operator, Spectral, and Unbounded-Operator Theory](notes/AN-09/AN-09.pdf) | 79 | [Source](notes/AN-09/AN-09-latex.zip) |
+| AN-17 | [Variational Methods and Nonlinear Functional Analysis](notes/AN-17/AN-17.pdf) | 85 | [Source](notes/AN-17/AN-17-latex.zip) |
+| TOP-02-01 | [Differential Topology: Core and Further Topics · Volume 1](notes/TOP-02-01/TOP-02-01.pdf) | 137 | [Source](notes/TOP-02-01/TOP-02-01-latex.zip) |
+| TOP-02-02 | [Differential Topology: Core and Further Topics · Volume 2](notes/TOP-02-02/TOP-02-02.pdf) | 104 | [Source](notes/TOP-02-02/TOP-02-02-latex.zip) |
+| TOP-04 | [Homotopy and Obstruction Theory](notes/TOP-04/TOP-04.pdf) | 122 | [Source](notes/TOP-04/TOP-04-latex.zip) |
+| TOP-06 | [Fiber Bundles and Characteristic Classes](notes/TOP-06/TOP-06.pdf) | 135 | [Source](notes/TOP-06/TOP-06-latex.zip) |
 
-The four analysis volumes share the public import `MathGenome.MeasureFunctionalBanachDistributions`. The [analysis guide](ANALYSIS.md) lists the individual imports and source maps. To rebuild a volume, unpack its source ZIP and run `pdflatex main.tex` three times in that directory.
+[Download the eight new volumes together](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.54.0/MathGenome-Eight-Volumes-Notes-v0.54.0.zip). The [analysis guide](ANALYSIS.md) and [topology guide](TOPOLOGY.md) list the individual imports, source maps and Lean examples. Each group also has a shared import.
+
+- AN-02, AN-04, AN-09 and AN-17 use `MathGenome.AnalysisCalculusComplexSpectralVariational`.
+- TOP-02-01, TOP-02-02, TOP-04 and TOP-06 use `MathGenome.DifferentialTopologyHomotopyBundles`.
+- AN-03, AN-07, AN-08 and AN-11 retain `MathGenome.MeasureFunctionalBanachDistributions`.
+
+To rebuild any of these volumes, extract its LaTeX ZIP to a separate directory and run `pdflatex main.tex` three times there. For links between the differential topology books, keep both PDFs together under their original names.
 
 The three geometry volumes share the public import `MathGenome.ComputationalClassicalAndRealGeometry`. Each source ZIP builds with three runs of pdfLaTeX on main.tex. See the [geometry verification note](GEOMETRY.md) for the scope of the checks.
 

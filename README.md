@@ -15,7 +15,7 @@ MathGenome 是一座可查阅、可核验的数学知识库，收录用 Lean 形
 
 [Explore MathGenome](https://mathgenome.org).
 
-The current release, v0.52.0, adds [four analysis volumes](docs/NOTES.md) with 661 formal targets and 1,908 Lean declaration bindings. See [the analysis guide](docs/ANALYSIS.md) for individual imports, source maps and verification details.
+In v0.54.0, [four new analysis volumes](docs/ANALYSIS.md) and [four topology volumes](docs/TOPOLOGY.md) connect 1,513 formal targets to 4,295 Lean declarations. [Download all eight books](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.54.0/MathGenome-Eight-Volumes-Notes-v0.54.0.zip) with their LaTeX sources and maps from the text to Lean.
 
 ## Library
 
@@ -78,6 +78,8 @@ The current release, v0.52.0, adds [four analysis volumes](docs/NOTES.md) with 6
 | No Invariant Line Fields. Part II. Rational Maps | `MathGenome.RationalMapsRigidity` |
 | Computational, classical and real geometry | `MathGenome.ComputationalClassicalAndRealGeometry` |
 | Measure theory, functional analysis, Banach spaces and distributions | `MathGenome.MeasureFunctionalBanachDistributions` |
+| Calculus, complex analysis, operator theory and variational methods | `MathGenome.AnalysisCalculusComplexSpectralVariational` |
+| Differential topology, homotopy, fiber bundles and characteristic classes | `MathGenome.DifferentialTopologyHomotopyBundles` |
 
 The [lecture notes index](docs/NOTES.md) links the PDF and LaTeX sources for each
 subject. The [revised notes edition registry](docs/notes-revisions/v0.13.0/index.json)
@@ -90,8 +92,8 @@ declaration from the repository root with Python 3:
 python tools/search.py Brouwer
 ```
 
-For full declaration search, download `mathgenome-v0.52.0-declarations.zip`
-from the [v0.52.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.52.0)
+For full declaration search, download `mathgenome-v0.54.0-declarations.zip`
+from the [v0.54.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.54.0)
 and save it in `catalog/`. The search tool reads the ZIP directly.
 
 ```sh
@@ -122,18 +124,18 @@ dependencies.
 ## Use in a Lean project
 
 Use the same Lean toolchain and pin MathGenome to a release tag in your
-`lakefile.lean`. For v0.52.0, add this dependency and run `lake update`.
+`lakefile.lean`. For v0.54.0, add this dependency and run `lake update`.
 
 ```lean
-require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.52.0"
+require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.54.0"
 ```
 
 Then import the subject you need.
 
 ```lean
-import MathGenome.MeasureFunctionalBanachDistributions.Topics.JointAnalysis.AN08
+import MathGenome.AnalysisCalculusComplexSpectralVariational.Topics.FourVolumeAnalysis.AN02
 
-#check JointAnalysis.AN08.C01_01.goldstine_and_reflexive_ball
+#check FourVolumeAnalysis.AN02.banach_inverse_function
 ```
 
 ## Licenses

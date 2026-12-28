@@ -1,3 +1,9 @@
+# 0.54.0 — Eight volumes in analysis and topology
+
+- Add [AN-02, AN-04, AN-09 and AN-17](docs/ANALYSIS.md) with 634 targets and [TOP-02-01, TOP-02-02, TOP-04 and TOP-06](docs/TOPOLOGY.md) with 879.
+- Retain all 540 original identifiers and link 1,513 targets to 4,295 Lean declarations, including 1,130 definition values checked against their specifications.
+- Add 65,846 declarations to the downloadable search index since v0.52.0. Keep the existing Lean and Mathlib versions.
+
 # 0.52.0 — Measure theory, functional analysis, Banach spaces and distributions
 
 - Add [AN-03, AN-07, AN-08 and AN-11](docs/ANALYSIS.md) with a shared import and four individual module imports.

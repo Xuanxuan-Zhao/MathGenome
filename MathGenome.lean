@@ -58,4 +58,6 @@ import MathGenome.ExponentialMapsRigidity
 import MathGenome.RationalMapsRigidity
 import MathGenome.ComputationalClassicalAndRealGeometry
 import MathGenome.MeasureFunctionalBanachDistributions
+import MathGenome.AnalysisCalculusComplexSpectralVariational
+import MathGenome.DifferentialTopologyHomotopyBundles
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/

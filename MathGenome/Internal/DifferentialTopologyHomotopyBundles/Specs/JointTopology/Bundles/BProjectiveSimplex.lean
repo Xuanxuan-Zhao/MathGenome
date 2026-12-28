@@ -1,0 +1,5 @@
+import MathGenome.Internal.DifferentialTopologyHomotopyBundles.Specs.JointTopology.Bundles.BProjectiveRing
+
+namespace JointTopology.ProjectiveSimplexSpec
+def positiveType : Prop := ProjectiveRingSpec.positiveType
+end JointTopology.ProjectiveSimplexSpec

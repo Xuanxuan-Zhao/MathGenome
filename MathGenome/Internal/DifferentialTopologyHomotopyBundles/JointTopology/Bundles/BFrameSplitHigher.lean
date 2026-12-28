@@ -1,0 +1,8 @@
+import MathGenome.Internal.DifferentialTopologyHomotopyBundles.JointTopology.Bundles.BFrameTwisted
+import MathGenome.Internal.DifferentialTopologyHomotopyBundles.JointTopology.Bundles.BFrameSplitReduction
+import MathGenome.Internal.DifferentialTopologyHomotopyBundles.Specs.JointTopology.Bundles.BFrameSplitHigher
+namespace JointTopology.Bundles.FrameObstruction
+universe u
+theorem splitHigher : splitHigherExpected.{u} :=
+  SplitCompare.splitHigher FrameNatural.Twisted.existence
+end JointTopology.Bundles.FrameObstruction
