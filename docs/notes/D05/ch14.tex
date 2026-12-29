@@ -1,0 +1,341 @@
+\chapter{Adjoints and finite-dimensional spectral theory}
+Here all inner-product spaces are finite-dimensional over $\mathbb F=\R$ or $\C$, unless an explicitly algebraic assertion is made over another field. The inner product is linear in its first argument. We write $T^\dagger$ for the adjoint and reserve $T^+$ for the pseudoinverse.
+
+\Kentry{13.adjoint}{Construction of the adjoint}{\mgFlag{112}}
+\begin{theorem}
+For a linear map $T:V\to W$ there is a unique linear map $T^\dagger:W\to V$ satisfying
+\[
+\ip{Tv}{w}_W=\ip{v}{T^\dagger w}_V\qquad(v\in V,\ w\in W).
+\]
+\end{theorem}
+\begin{proof}\mgWork{112}
+For fixed $w$, the left side is a linear functional in $v$. By \kref{12.riesz} it has a unique representing vector, which we call $T^\dagger w$. For $w=aw_1+bw_2$, the functional is $\bar a\ip{Tv}{w_1}+\bar b\ip{Tv}{w_2}$, represented by $aT^\dagger w_1+bT^\dagger w_2$. Uniqueness proves linearity. Any map satisfying the displayed identity has the same representing vector at every $w$, proving uniqueness. This argument also covers zero domain or codomain.
+\end{proof}
+
+\Kentry{13.adjoint_laws}{Algebra and matrices of adjoints}{\mgFlag{113}}
+\begin{theorem}
+For maps of compatible types,
+\[
+(S+T)^\dagger=S^\dagger+T^\dagger,\quad
+(aT)^\dagger=\bar a T^\dagger,\quad
+(ST)^\dagger=T^\dagger S^\dagger,\quad
+(T^\dagger)^\dagger=T.
+\]
+In orthonormal bases, the matrix of $T^\dagger$ is the conjugate transpose of the matrix of $T$.
+\end{theorem}
+\begin{proof}\mgWork{113}
+Add the two defining adjoint identities to prove the sum law by uniqueness. For the scalar law, $\ip{aTv}{w}=a\ip v{T^\dagger w}=\ip v{\bar a T^\dagger w}$. For composition, $\ip{STv}{u}=\ip{Tv}{S^\dagger u}=\ip v{T^\dagger S^\dagger u}$. Taking conjugates of $\ip{Tv}{w}=\ip v{T^\dagger w}$ gives $\ip{T^\dagger w}{v}=\ip w{Tv}$, proving the last law. If $e_j$ and $f_i$ are the chosen bases, then $A_{ij}=\ip{Te_j}{f_i}=\ip{e_j}{T^\dagger f_i}=\overline{\ip{T^\dagger f_i}{e_j}}$, so the adjoint matrix entry $(j,i)$ is $\overline{A_{ij}}$. In particular $I^\dagger=I$, and if $T$ is invertible, applying the composition law to both inverse identities gives $(T^{-1})^\dagger=(T^\dagger)^{-1}$.
+\end{proof}
+
+\Kentry{13.adjoint_kernel}{Kernels, images, and orthogonal complements}{\mgFlag{256}}
+\begin{theorem}
+For $T:V\to W$,
+\[
+\ker T^\dagger=(\im T)^\perp,\quad
+\im T^\dagger=(\ker T)^\perp,\quad
+\rank T^\dagger=\rank T,\quad
+\ker(T^\dagger T)=\ker T.
+\]
+\end{theorem}
+\begin{proof}\mgWork{256}
+A vector $w$ is in $\ker T^\dagger$ exactly when $\ip v{T^\dagger w}=0$ for every $v$: the reverse implication follows by taking $v=T^\dagger w$. By the adjoint identity this is equivalent to $w\perp\im T$. Apply the same identity to $T^\dagger$ and use $(T^\dagger)^\dagger=T$ to get $\ker T=(\im T^\dagger)^\perp$. Double orthogonal complements in finite dimension yield the image formula. It implies $\rank T^\dagger=\dim V-\dim\ker T=\rank T$ by rank--nullity. Finally,
+$\ip{T^\dagger Tv}{v}=\ip{Tv}{Tv}=\norm{Tv}^2$.
+Thus $T^\dagger Tv=0$ implies $Tv=0$, and the other inclusion is immediate from composition.
+\end{proof}
+
+\Kentry{13.self_adjoint}{Self-adjointness and its limits}{\mgFlag{257}}
+\par\Needspace{4.2\baselineskip}\mgWork{257}\nobreak
+\begin{definition}
+An endomorphism $T$ is self-adjoint if $T=T^\dagger$. It is normal if $TT^\dagger=T^\dagger T$.
+\end{definition}
+Here the star operation is the adjoint. The symmetry identity $\ip{Tx}y=\ip{x}{Ty}$ for all $x,y$ is equivalent to self-adjointness by uniqueness of the adjoint. Self-adjointness implies normality because both products then equal $T^2$. The converse fails: on $\R^2$, the matrix
+$J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ satisfies $J^\dagger=-J$ and $JJ^\dagger=J^\dagger J=I$, but $J\ne J^\dagger$ and $\det(tI-J)=t^2+1$ has no real root. Consequently a real normal operator need not have a real eigenbasis.
+
+\mgSet{\mgFlag{258}\mgRule A self-adjoint map with zero diagonal values}
+\begin{lemma}\label{aux:selfadjoint-diagonal-test}
+If $D$ is self-adjoint and $\ip{Dv}{v}=0$ for every $v$, then $D=0$.
+\end{lemma}
+\begin{proof}\mgWork{258}
+Set $b(u,v)=\ip{Du}{v}$. The adjoint identity shows $b(v,u)=\overline{b(u,v)}$. Expanding $b(u+v,u+v)-b(u-v,u-v)$ gives $4\operatorname{Re}b(u,v)$, and over $\C$ the analogous difference with $iv$ gives $4\operatorname{Im}b(u,v)$. These differences vanish by hypothesis; over $\R$ the real part is already the whole scalar. Hence $b(u,v)=0$ for all $u,v$. Taking $v=Du$ proves $\norm{Du}^2=0$, so $Du=0$ for every $u$.
+\end{proof}
+
+Over $\C$, one has stronger diagonal tests without assuming $T$ self-adjoint in advance:
+\[
+\bigl(\ip{Tv}{v}=0\text{ for all }v\bigr)\Longleftrightarrow T=0,
+\qquad
+\bigl(\ip{Tv}{v}\in\R\text{ for all }v\bigr)\Longleftrightarrow T=T^\dagger.
+\]
+Apply the full sesquilinear diagonal criterion in \kref{11.hermitian_diagonal} to $b(u,v)=\ip{Tu}{v}$ and the operator--form correspondence in \kref{11.form_operator}. Those entries prove that zero diagonal implies zero form and that real diagonal is equivalent to Hermitian symmetry; the latter is precisely the adjoint identity $T=T^\dagger$. Thus the earlier self-adjoint lemma over both fields is not mistaken for the stronger arbitrary-operator complex theorem. Over $\R$, the nonzero rotation $J$ above has $\ip{Jv}{v}=0$ for every $v$, so that stronger zero-diagonal assertion is false there.
+
+\Kentry{13.unitary}{Isometries and unitary maps}{\mgFlag{259}}
+\begin{definition}
+A linear map $U:V\to W$ is an isometry if $\ip{Ux}{Uy}=\ip xy$ for every $x,y$. A surjective isometry is called unitary over $\C$, or orthogonal over $\R$.
+\end{definition}
+\begin{proposition}
+In arbitrary dimension a linear isometry is injective and is equivalently a norm-preserving linear map. A surjective one is thus a linear isometric equivalence. These assertions, including the tests for the zero map below, need no adjoint. For the adjoint criteria resume the finite-dimensional convention. An isometry is characterized by $U^\dagger U=I_V$. For an endomorphism of a finite-dimensional space, this condition also implies $UU^\dagger=I_V$, and $U^{-1}=U^\dagger$.
+\end{proposition}
+\begin{proof}\mgWork{259}
+The defining equality is equivalent to $\ip{x}{(U^\dagger U-I)y}=0$ for all $x,y$, hence to $U^\dagger U=I$. It implies $\norm{Ux}=\norm x$ and therefore injectivity. For an endomorphism, rank--nullity makes an injective map surjective, and multiplication of $U^\dagger U=I$ by its inverse gives $U^\dagger=U^{-1}$, hence the other product identity. More generally, a surjective isometry between distinct spaces is bijective by the same norm argument and again has inverse $U^\dagger$. Preservation of norms alone also characterizes a linear isometry, by the polarization identities in \kref{12.parallelogram}.
+For $U:V\to W$, $UU^\dagger=I_W$ gives surjectivity directly.
+Together with $U^\dagger U=I_V$ it characterizes a surjective
+isometry, whose inverse is $U^\dagger$. The zero map is an isometry
+exactly when $V=0$, and a surjective one exactly when $V=W=0$.
+\end{proof}
+
+\Kentry{13.normal}{Normal operators as a separate class}{\mgFlag{260}}
+\mgWork{260}An endomorphism is normal precisely when $TT^\dagger=T^\dagger T$. Self-adjoint maps and unitary endomorphisms are normal: in the first case both products are $T^2$, in the second both are $I$. The rotation $J$ above is a normal map that is not self-adjoint. Normality is therefore retained as its own condition rather than identified with self-adjointness. If $U$ is unitary, the adjoint laws show $(UTU^{-1})^\dagger=UT^\dagger U^{-1}$; multiplying verifies that normality is invariant under unitary equivalence.
+
+\Kentry{13.normal_basic}{Elementary identities for normal maps}{\mgFlag{263}}%
+\mgRoute{\mgFlag{261}\mgRule The norm test and the two kernels\\*\mgFlag{262}\mgRule Shifts and the eigenspaces of the adjoint}
+\begin{theorem}
+Normality is equivalent to $\norm{Tv}=\norm{T^\dagger v}$ for every $v$. For normal $T$,
+\[
+\ker T=\ker T^\dagger,\qquad \im T=\im T^\dagger,
+\qquad V=\ker T\mathbin{\oplus^{\perp}}\im T.
+\]
+For such a normal $T$, every $T-\lambda I$ is normal, and
+$Tv=\lambda v$ if and only if $T^\dagger v=\bar\lambda v$.
+Distinct eigenspaces are orthogonal. Over $\C$, for any operator $T$, the operators
+\[
+A=(T+T^\dagger)/2,\qquad B=(T-T^\dagger)/(2i)
+\]
+are self-adjoint, $T=A+iB$, and $T$ is normal exactly when $AB=BA$.
+\end{theorem}
+\begin{proof}\mgWork{263}
+\mgWork{261}The difference $D=T^\dagger T-TT^\dagger$ is self-adjoint, and
+$\ip{Dv}{v}=\norm{Tv}^2-\norm{T^\dagger v}^2$. Normality makes this zero. Conversely, equality of the norms makes this zero for every $v$, and Lemma~\ref{aux:selfadjoint-diagonal-test} gives $D=0$. Equality of norms immediately identifies the two kernels. By \kref{13.adjoint_kernel}, their orthogonal complements identify the two images and give $\im T=(\ker T)^\perp$; the displayed orthogonal decomposition follows.
+
+\mgWork{262}The adjoint of $T-\lambda I$ is $T^\dagger-\bar\lambda I$. Expanding the two products shows their difference is still $TT^\dagger-T^\dagger T$, so the shifted map is normal. Its two kernels coincide by the just-proved assertion, giving the eigenvector equivalence. If $Tu=\alpha u$ and $Tv=\beta v$, then
+\[
+\alpha\ip uv=\ip{Tu}{v}=\ip{u}{T^\dagger v}
+=\ip u{\bar\beta v}=\beta\ip uv.
+\]
+When $\alpha\ne\beta$, division by their nonzero difference gives $\ip uv=0$. Finally the adjoint laws verify $A^\dagger=A$, $B^\dagger=B$ and $T=A+iB$. Direct multiplication gives
+$AB-BA=(T^\dagger T-TT^\dagger)/(2i)$, proving the equivalence with commutation. Conversely, any expression $T=A+iB$ with self-adjoint $A,B$ forces the displayed formulas by adding and subtracting the adjoint identity, so the assertion does not depend on an unspecified choice of parts.
+\end{proof}
+
+\Kentry{13.self_adjoint_eigenvalues}{Eigenvalues of self-adjoint maps}{\mgFlag{264}}
+\begin{theorem}
+Every eigenvalue of a complex self-adjoint operator is real, and distinct eigenspaces of a self-adjoint operator over $\R$ or $\C$ are orthogonal. Orthogonality also holds for complex normal operators, whose eigenvalues need not be real.
+\end{theorem}
+\begin{proof}\mgWork{264}
+If $Tv=\lambda v$ with $v\ne0$ and $T=T^\dagger$, then
+$\lambda\norm v^2=\ip{Tv}{v}=\ip v{Tv}=\bar\lambda\norm v^2$.
+The norm square is positive, so $\lambda=\bar\lambda$. Orthogonality follows from \kref{13.normal_basic}, since self-adjoint maps are normal. Multiplication by $i$ on any complex inner-product space of the chapter preserves inner products by $i\bar i=1$ and has inverse multiplication by $-i$. It is unitary and normal, and on a nonzero space has eigenvalue $i$; this proves that real eigenvalues cannot be claimed for all normal operators.
+\end{proof}
+
+\Kentry{13.normal_reducing}{Invariant subspaces reduce normal maps}{\mgFlag{267}}%
+\mgRoute{\mgFlag{265}\mgRule An invariant subspace of a normal operator\\*\mgFlag{266}\mgRule The graph of a commuting map}
+\begin{theorem}
+For a normal endomorphism $T$ over $\R$ or $\C$, every $T$-invariant subspace $M$ is also $T^\dagger$-invariant, and $M^\perp$ is invariant under both maps. Every endomorphism $S$ commuting with $T$ also commutes with $T^\dagger$.
+\end{theorem}
+\begin{proof}\mgWork{267}
+\mgWork{265}Choose orthonormal bases of $M$ and $M^\perp$. In their concatenation, invariance gives
+\[
+T=\begin{pmatrix}A&B\\0&C\end{pmatrix},\qquad
+T^\dagger=\begin{pmatrix}A^*&0\\B^*&C^*\end{pmatrix},
+\]
+where a star denotes conjugate transpose of a matrix. The upper left blocks of $TT^\dagger=T^\dagger T$ imply
+$AA^*+BB^*=A^*A$. The trace of $AA^*$ and of $A^*A$ is in both cases $\sum_{i,j}|A_{ij}|^2$. Taking traces therefore gives $\sum_{i,j}|B_{ij}|^2=0$. Every summand is nonnegative, so every entry of $B$ is zero. Both matrices are block diagonal, proving all the invariance assertions. On each summand the adjoint identity restricts, so the two restricted maps are adjoints of one another. Their restrictions to each summand are normal because the two block products still agree.
+
+\mgWork{266}For the commutant assertion, equip $V\oplus V$ with the direct-sum inner product. In any dimension a two-index direct sum is identified with pairs by taking coordinates, and their inner product is the sum of the two component inner products. The diagonal action and graph invariance below also require no dimension bound. When taking adjoints we again work in finite dimension, where the sum formula gives $\widetilde T^\dagger(x,y)=(T^\dagger x,T^\dagger y)$. The operator $\widetilde T(x,y)=(Tx,Ty)$ is normal. If $ST=TS$, the graph $G=\{(x,Sx):x\in V\}$ is $\widetilde T$-invariant, since $\widetilde T(x,Sx)=(Tx,STx)$. The first part makes $G$ invariant under $\widetilde T^\dagger$. Thus $(T^\dagger x,T^\dagger Sx)$ lies in $G$, which means $T^\dagger Sx=ST^\dagger x$ for every $x$. Finite dimension is essential to the trace argument; no infinite-dimensional extension is being assumed.
+\end{proof}
+
+\Kentry{13.complex_spectral}{The complex spectral theorem}{\mgFlag{268}}
+\begin{theorem}
+A complex endomorphism has an orthonormal eigenbasis if and only if it is normal.
+\end{theorem}
+\begin{proof}\mgWork{268}
+A diagonal matrix in an orthonormal basis commutes with its conjugate transpose, proving one implication. For the converse, induct on $n=\dim V$. At $n=0$ the empty basis works. If $n>0$, \kref{09.existence} gives an eigenvalue and a nonzero eigenvector; normalize it to $e$. By \kref{13.normal_basic}, $T^\dagger e=\bar\lambda e$. Consequently the orthogonal complement of $\mathbb C e$ is invariant under $T$ and its adjoint: for $x\perp e$, the two adjoint identities give $\ip{Tx}{e}=0$ and $\ip{T^\dagger x}{e}=0$. The adjoint of the restriction is the restriction of the adjoint, so the restriction is normal. Its dimension is $n-1$, and the induction hypothesis provides an orthonormal eigenbasis there. Append $e$ to obtain the required basis of $V$.
+\end{proof}
+
+\Kentry{13.real_spectral}{The real spectral theorem}{\mgFlag{269}}
+\begin{theorem}
+A real endomorphism has an orthonormal eigenbasis if and only if it is self-adjoint.
+\end{theorem}
+\begin{proof}\mgWork{269}
+A real diagonal matrix is its own transpose, proving necessity. For sufficiency, represent a self-adjoint $T$ in a real orthonormal basis by a real symmetric matrix $A$. Regard the same matrix as an operator on $\mathbb C^n$ with its standard inner product. Its conjugate transpose is still $A$, so it is complex self-adjoint. If $n>0$, it has a complex eigenpair $Az=\lambda z$ by \kref{09.existence}, and \kref{13.self_adjoint_eigenvalues} makes $\lambda$ real. Write $z=x+iy$ with real vectors $x,y$. Equality of real and imaginary parts yields $Ax=\lambda x$ and $Ay=\lambda y$; at least one of $x,y$ is nonzero. Hence $T$ has a real eigenvector, which can be normalized to $e$.
+
+The real subspace $e^\perp$ is invariant, because $\ip{Tx}{e}=\ip x{Te}=\lambda\ip xe=0$. The restriction is self-adjoint. Induction on dimension, with the empty basis at dimension zero, now supplies an orthonormal eigenbasis of $e^\perp$, and adjoining $e$ completes the proof. The rotation in \kref{13.self_adjoint} shows why real normality alone is insufficient.
+\end{proof}
+
+\Kentry{13.schur}{Orthonormal triangularization}{\mgFlag{270}}
+\begin{theorem}
+Every endomorphism of a finite-dimensional complex inner-product space has an upper-triangular matrix in an orthonormal basis. Over either $\R$ or $\C$, an endomorphism already known to be triangularizable can be triangularized orthonormally.
+\end{theorem}
+\begin{proof}\mgWork{270}
+Suppose $v_1,\ldots,v_n$ is a triangularizing basis. Its initial spans $V_j=\Span(v_1,\ldots,v_j)$ satisfy $T(V_j)\subseteq V_j$, because the first $j$ matrix columns have zero entries below row $j$. Gram--Schmidt gives an orthonormal basis $e_1,\ldots,e_n$ with the same initial spans. Thus $Te_j\in\Span(e_1,\ldots,e_j)$, exactly the upper-triangular condition. Over $\C$, \kref{10.triangularization} provides the starting basis; its proof uses existence of an eigenvector and induction on the quotient dimension, not a spectral theorem. The empty basis handles dimension zero. Normality is not required anywhere in this argument.
+\end{proof}
+
+\Kentry{13.real_normal_blocks}{Orthogonal blocks for real normal maps}{\mgFlag{271}}
+\begin{theorem}
+A real normal endomorphism has, in a real orthonormal basis, one-dimensional real blocks and two-dimensional blocks
+$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$ with $b>0$.
+For an orthogonal endomorphism the one-dimensional blocks are $1$ or $-1$, and every two-dimensional block has $a^2+b^2=1$.
+\end{theorem}
+\begin{proof}\mgWork{271}
+Use a real orthonormal basis to view $T$ as a real matrix $A$ and extend its coefficients to $\mathbb C^n$. The equality $AA^t=A^tA$ makes the complex extension normal. For $n>0$ it has an eigenvalue by \kref{09.existence}. If that eigenvalue is real, taking a nonzero real or imaginary part of an eigenvector gives a real eigenline, and \kref{13.normal_reducing} splits off its orthogonal complement.
+
+Otherwise, conjugating the eigenpair lets us choose $\lambda=a+ib$ with $b>0$ and eigenvector $z=x+iy$. Since $A$ is real, $\bar z$ has eigenvalue $\bar\lambda\ne\lambda$. Normal-eigenspace orthogonality gives
+\[
+0=\ip z{\bar z}=\sum_j z_j^2
+=\norm x^2-\norm y^2+2i\ip xy.
+\]
+Hence $x\perp y$ and $\norm x=\norm y=c>0$; positivity of $c$ follows from $z\ne0$. Comparing real and imaginary parts gives $Ax=ax-by$ and $Ay=bx+ay$. The orthonormal pair $e=x/c$, $f=-y/c$ therefore satisfies $Te=ae+bf$ and $Tf=-be+af$. Its span is invariant and has the asserted block. Its orthogonal complement is invariant and the restriction is normal by \kref{13.normal_reducing}. Induction on the remaining dimension, with dimension zero as base, completes the decomposition. The parameter tests need only an isometry acting on the specified block of an orthonormal family, even in arbitrary dimension. In a one-dimensional orthogonal block, preservation of norm forces the scalar to have square one. For the displayed two-dimensional block, its product with its transpose in either order is $(a^2+b^2)I$ for any real $a,b$, so orthogonality is exactly $a^2+b^2=1$.
+Suppose each member of an orthonormal family is a real
+eigenvector or forms one of the stated two-dimensional blocks
+with another member of that same family. Then the partition into these blocks defines
+an involution on its index set. It fixes exactly the real lines
+and interchanges the two indices in each plane. In a plane the
+nonzero off-diagonal coefficient identifies the unique partner,
+and the other basis vector has the reverse partner.
+\end{proof}
+
+\Kentry{13.algebraic_projections}{Algebraic eigenspace projections}{\mgFlag{272}}
+\begin{theorem}
+Let $T$ be diagonalizable on a finite-dimensional space over a field $\K$, with distinct eigenvalues $\lambda_1,\ldots,\lambda_r$. Then
+\[
+p_i(t)=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j},\qquad P_i=p_i(T)
+\]
+is the projection onto $E_{\lambda_i}$ along the sum of the other eigenspaces. The projections sum to $I$, satisfy $P_i^2=P_i$, and satisfy $P_iP_j=0$ for $i\ne j$.
+\end{theorem}
+\begin{proof}\mgWork{272}
+First consider the formula for any finite list of scalars and any endomorphism, with zero inverse set to zero. For distinct scalars all denominators are nonzero. Even without finite dimension or diagonalizability, for $v\in E_{\lambda_j}$, polynomial evaluation gives $p_i(T)v=p_i(\lambda_j)v=\delta_{ij}v$. Resume the theorem hypotheses. The list exhausts the spectrum, so the eigenspaces span $V$ by diagonalizability, so this calculation determines the maps on all vectors and proves every stated identity component by component. In particular, the projection sends a sum of one vector from the selected space and one from the sum of the others to the first vector, identifying its image and kernel. Spanning alone allows repetitions in an exhaustive list, and implies that an empty spectrum forces $V=0$. In the zero space the spectrum is empty, the sum of projections is the zero map, and that map is also the identity of the zero space. No inner product enters this proof, so these projections need not be orthogonal.
+\end{proof}
+
+\Kentry{13.spectral_projections}{Orthogonal spectral projections}{\mgFlag{273}}
+\begin{theorem}
+For real self-adjoint or complex normal $T$, its distinct eigenspaces give orthogonal projections $P_\lambda$ such that
+$I=\sum_\lambda P_\lambda$ and $T=\sum_\lambda\lambda P_\lambda$. These are precisely the interpolation polynomials from \kref{13.algebraic_projections}.
+\end{theorem}
+\begin{proof}\mgWork{273}
+In finite dimension over any field the spectrum is finite, since every finite list of distinct eigenvalues yields as many independent eigenvectors. Hence it admits a nonrepeating enumeration. Over $\R$ or $\C$, for any operator and scalar, projection on the corresponding kernel of $T-\lambda I$ is self-adjoint and idempotent with that image and perpendicular kernel by \kref{12.projection}. For normal $T$ the projections at distinct scalars multiply to zero by eigenspace orthogonality, whether or not these spaces span. Now impose the stated spectral hypotheses. The appropriate spectral theorem provides a full orthonormal eigenbasis. Grouping its vectors by eigenvalue gives an orthogonal direct sum of eigenspaces. The formula in \kref{12.projection} selects exactly the coordinates in one group. Thus $P_\lambda$ is the identity on that eigenspace and zero on the other groups. Summing these actions gives the two displayed decompositions. The interpolation polynomial has exactly the same actions on a spanning eigenbasis, so it is the same operator. This also proves pairwise orthogonality of the projections as maps: $P_\lambda P_\mu=0$ when $\lambda\ne\mu$, and each is self-adjoint. Empty sums give both decompositions in dimension zero.
+\end{proof}
+
+\Kentry{13.functional_calculus}{Functions on a finite spectrum}{\mgFlag{274}}
+\begin{definition}
+For diagonalizable $T$ over $\K$ and any function $f:\{\lambda_1,\ldots,\lambda_r\}\to\K$, set $f(T)=\sum_i f(\lambda_i)P_i$, where the $P_i$ are the algebraic projections.
+\end{definition}
+\begin{proposition}
+This construction is linear and multiplicative in $f$, sends the constant function $1$ to $I$, agrees with polynomial evaluation, and depends only on the values on the spectrum. In the orthogonal spectral setting over $\R$ or $\C$, $f(T)^\dagger=\bar f(T)$.
+\end{proposition}
+\begin{proof}\mgWork{274}
+For any finite list, using the same zero-inverse convention, the weighted sum is linear in the values on the list. Substitution is linear, so it equals evaluation of $\sum_i f(\lambda_i)p_i$, even with repetitions or on an infinite-dimensional space. An empty list gives zero. Equal functions on the listed values give identical sums, in particular on any exhaustive list for the spectrum. For distinct entries the single-eigenspace calculation needs no diagonalizability. On $E_{\lambda_i}$, $f(T)$ is multiplication by $f(\lambda_i)$. Assume now diagonalizability and a full list of distinct eigenvalues as above. The action on a spanning family shows independence of enumeration. Addition, scalar multiplication and composition therefore give the corresponding operations on the functions, and the identity assertion follows from $\sum_i P_i=I$. A polynomial $q(T)$ has the same action $q(\lambda_i)$ on every eigenspace, so the two definitions agree. Alternatively, interpolation constructs a polynomial representing any specified finite set of values. Since the eigenspaces span, equal values give equal operators. For a normal diagonalizable operator over either scalar field, distinct eigenspaces are orthogonal, hence each $P_i^\dagger=P_i$, so the adjoint laws give $f(T)^\dagger=\sum_i\overline{f(\lambda_i)}P_i$. The empty-spectrum, zero-dimensional case satisfies all these identities because its identity map is zero.
+\end{proof}
+
+\Kentry{13.simultaneous_spectral}{Common orthonormal eigenbases}{\mgFlag{275}}
+\begin{theorem}
+A possibly infinite pairwise commuting family of real self-adjoint operators has a common orthonormal eigenbasis. A possibly infinite pairwise commuting family of complex normal operators also has one.
+\end{theorem}
+\begin{proof}\mgWork{275}
+Induct on $\dim V$, with the empty basis at zero. If every member of the family is scalar, any orthonormal basis works. Otherwise choose a nonscalar member $T$. Its spectral theorem shows that it has at least two distinct eigenspaces: a diagonalizable map with only one eigenvalue is scalar. Each eigenspace has smaller dimension. If $S$ commutes with $T$ and $Tv=\lambda v$, then $T(Sv)=S(Tv)=\lambda Sv$, so every member preserves each eigenspace. In the real case, restricting a self-adjoint map to such a subspace remains self-adjoint, because its perpendicular is invariant by the adjoint identity. In the complex case \kref{13.normal_reducing} shows that the subspace also reduces each normal $S$, so each restricted map remains normal. The restrictions still commute. Apply the dimension induction in each eigenspace and concatenate the resulting orthonormal bases. Distinct eigenspaces of $T$ are orthogonal, so the concatenation is orthonormal and is an eigenbasis for every member. This also covers an empty family, which falls in the all-scalar case vacuously.
+\end{proof}
+
+The induction above is on the dimension, not on the size of the family, so it applies verbatim to arbitrary families. In the real case it also covers commuting normal operators individually diagonalizable over $\R$: their real eigenspaces are mutually orthogonal by \kref{13.normal_basic}, and orthonormal bases inside those eigenspaces give real diagonal matrices, hence self-adjointness.
+
+\mgSet{\mgFlag{276}\mgRule Joint eigenprojections\\*\mgFlag{277}\mgRule The algebra generated by joint projections}
+\begin{theorem}[Joint projections and a single generator]
+For either family $\mathcal F$ above, let $W_1,\ldots,W_q$ be its distinct nonzero joint eigenspaces, grouping vectors that have the same eigenvalue for every member of $\mathcal F$. They form an orthogonal direct sum of $V$. Let $P_j$ be the orthogonal projection onto $W_j$. The unital algebra generated by $\mathcal F$ is exactly
+\[
+\mathcal A=\left\{\sum_{j=1}^q c_jP_j:c_j\in\mathbb F\right\}.
+\]
+It is closed under adjoints. For any distinct real numbers $t_1,\ldots,t_q$, the self-adjoint operator $D=\sum_jt_jP_j$ generates this same algebra: $\mathcal A=\mathbb F[D]$.
+\end{theorem}
+\begin{proof}
+\mgWork{276}Take a common orthonormal eigenbasis and partition its finite set of vectors by their eigenvalue functions on $\mathcal F$. The grouping rule itself works for any common finite eigenbasis over any field. An eigenvalue function not occurring on that basis gives the zero joint subspace. The spans $W_j$ are intrinsic: if $v$ is a joint eigenvector with one such function, expansion in the basis forces every nonzero coefficient to have the same function. Hence the resulting spaces are exactly the joint eigenspaces. Every member of $\mathcal F$ is scalar on each $W_j$, and distinct $W_j$ are orthogonal. Every algebraic sum or product of family members and $I$ consequently lies in $\Span(P_1,\ldots,P_q)$.
+
+\mgWork{277}To finish the joint projection assertion as well, record one factor for each other space, in any fixed order. For $j\ne k$, the two eigenvalue functions differ, so choose $T_{jk}\in\mathcal F$ whose values on $W_j,W_k$ differ. By \kref{13.algebraic_projections}, a polynomial $Q_{jk}$ in $T_{jk}$ is the projection onto its eigenspace with the value found on $W_j$. It acts as identity on $W_j$ and as zero on $W_k$, and acts by zero or one on each other joint space. The product $\prod_{k\ne j}Q_{jk}$ is therefore identity on $W_j$ and zero on every other joint space, hence equals $P_j$. All factors are in the generated algebra, so each $P_j$ belongs to it. This proves the algebra identity without assuming that $\mathcal F$ is finite; only finitely many pairs of nonzero joint spaces needed separation. Since $P_j^\dagger=P_j$, adjoints conjugate the coefficients and preserve this algebra.
+
+The map $D$ is self-adjoint because all $t_j$ are real. Interpolation gives
+\[
+P_j=\prod_{k\ne j}\frac{D-t_kI}{t_j-t_k},
+\]
+by checking its action on each $W_k$. Thus every element of $\mathcal A$ is a polynomial in $D$, and the reverse inclusion follows from $D\in\mathcal A$. If $V\ne0$ and the family is empty, there is a single joint space $V$, its projection is $I$, and the algebra is $\mathbb F I$ (take $D=0$). For $V=0$, the joint-space list is empty, $I=0$, and both algebras consist of the unique zero map; take $D=0$ again.
+\end{proof}
+
+\Kentry{13.unitary_spectrum}{Spectral tests within the normal class}{\mgFlag{278}}
+\begin{theorem}
+For a complex normal $T$, self-adjointness is equivalent to all eigenvalues being real, and unitarity is equivalent to every eigenvalue having absolute value one.
+\end{theorem}
+\begin{proof}\mgWork{278}
+In an orthonormal eigenbasis, $T$ has diagonal entries $\lambda_i$, its adjoint has entries $\bar\lambda_i$, and $T^\dagger T$ has entries $|\lambda_i|^2$. Equality with $T$ or with $I$ is therefore equivalent to the respective scalar conditions. The arguments are valid for the empty diagonal as well. Without normality these tests fail: $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only the real eigenvalue $1$, of modulus one, but its transpose is different from itself and its two columns have inner product $1$.
+\end{proof}
+
+\mgSet{\mgFlag{279}\mgRule The Cayley transform and its inverse}
+\begin{theorem}[Cayley transform and inverse]
+On a finite-dimensional complex inner-product space, a self-adjoint $T$ determines a unitary operator
+\[
+U=(T-iI)(T+iI)^{-1},
+\]
+and $I-U$ is invertible. Conversely, for every unitary $U$ with $I-U$ invertible,
+\[
+T=i(I+U)(I-U)^{-1}
+\]
+is self-adjoint. These constructions are inverse bijections. The alternate convention $(I-iT)(I+iT)^{-1}$ is also unitary; its excluded eigenvalue is $-1$, instead of $1$.
+\end{theorem}
+\begin{proof}\mgWork{279}
+The three expressions can be defined on all complex endomorphisms in any dimension by setting the inverse of a nonunit to zero. The assertions concern finite dimension under the given hypotheses, where the indicated factors are units. Choose an orthonormal eigenbasis of the self-adjoint $T$. Its eigenvalues $\lambda$ are real, so $\lambda+i\ne0$. This proves $T+iI$ invertible. The displayed $U$ is diagonal in the same basis, with eigenvalues $z=(\lambda-i)/(\lambda+i)$. They have modulus one because numerator and denominator have equal squared modulus $\lambda^2+1$. Also $z\ne1$, since equality would give $-i=i$. Hence $U$ is unitary and $I-U$ is invertible by their diagonal matrices.
+
+Conversely, a unitary $U$ is normal and has an orthonormal eigenbasis with eigenvalues $|z|=1$. The assumption makes $z\ne1$. In that basis the proposed $T$ has eigenvalues $t=i(1+z)/(1-z)$. They are real, since $\bar z=z^{-1}$ and
+\[
+\bar t=-i\frac{1+z^{-1}}{1-z^{-1}}
+=i\frac{1+z}{1-z}=t.
+\]
+Thus its diagonal matrix is self-adjoint. Solving $z=(t-i)/(t+i)$ for $t$ gives exactly $t=i(1+z)/(1-z)$; all denominators already proved nonzero, so the two constructions are inverse on every basis vector and hence on operators. For the alternate convention, the corresponding eigenvalue is $(1-i\lambda)/(1+i\lambda)$, of modulus one and never $-1$, by the same scalar calculation. Zero-dimensional spaces satisfy all invertibility and empty-spectrum statements as well.
+\end{proof}
+
+\Kentry{13.normal_classification}{Classification up to unitary equivalence}{\mgFlag{280}}
+\begin{theorem}
+Two normal operators on finite-dimensional inner-product spaces over the same field $\R$ or $\C$ are unitarily equivalent if and only if their characteristic polynomials are equal.
+\end{theorem}
+\begin{proof}\mgWork{280}
+A unitary intertwining map is invertible, so its matrix conjugates the two operator matrices. Multiplicativity of determinant yields equality of characteristic polynomials. Conversely, over $\C$ the spectral theorem produces orthonormal eigenbases. Equality of characteristic polynomials gives the same eigenvalues with the same multiplicities, so order the two bases to have matching eigenvalue lists. The linear map sending one basis to the other is unitary and intertwines the two operators.
+
+Over $\R$, use \kref{13.real_normal_blocks}. The one-dimensional block $a$ contributes $t-a$ and a block with $b>0$ contributes the irreducible polynomial $(t-a)^2+b^2$. Unique factorization in $\R[t]$ makes equality of characteristic polynomials equivalent to equality of these block multisets. The condition $b>0$ fixes the representative of each conjugate pair. Reorder the orthonormal block bases to obtain identical block matrices; the basis-to-basis map is then an orthogonal intertwiner. Over any field the characteristic polynomial of an endomorphism of a finite-dimensional space is monic of degree the dimension. Equality of polynomial degrees therefore guarantees equal dimensions, including the zero-dimensional case.
+\end{proof}
+
+\mgSet{\mgFlag{282}\mgRule Cyclic layers of a normal operator\\*\mgFlag{283}\mgRule An orthogonal cyclic decomposition}
+\begin{theorem}[Orthogonal cyclic decomposition of a normal operator]
+A normal operator $T$ over $\R$ or $\C$ has an orthogonal decomposition
+\[
+V=C_T(w_1)\mathbin{\oplus^\perp}\cdots\mathbin{\oplus^\perp}C_T(w_r),
+\qquad C_T(w)=\Span\{w,Tw,T^2w,\ldots\},
+\]
+whose nonconstant monic vector-annihilator polynomials $d_1,\ldots,d_r$ may be ordered so that $d_{j+1}\mid d_j$. The reversed list is the ascending invariant-factor list from \kref{10.invariant_factors}. Each $d_j$ is a product of distinct irreducible factors over the base field. The orthogonal projections onto the primary spaces of $T$ are polynomials in $T$.
+\end{theorem}
+\begin{proof}
+\mgWork{282}The algebraic part works over any field. Call an invariant subspace $H$ a block of label $p$ if $p$ is monic irreducible, $p(T)$ kills $H$ and $\dim H=\deg p$. In particular a nonzero eigenvector spans a block of label $t-a$ for its eigenvalue $a$, in any ambient dimension. For any nonzero vector of a block the monic annihilator divides $p$ and cannot be $1$. Hence it equals $p$, and the cyclic span has dimension $\deg p$, so fills the block. In particular a nonzero vector may be chosen in each such block. Over $\C$, the spectral theorem expresses $V$ as an orthogonal sum of one-dimensional blocks, on which $T$ acts by a scalar $a$ and the minimal polynomial is $p(t)=t-a$. Over $\R$, \kref{13.real_normal_blocks} adds two-dimensional blocks with matrix
+$\begin{pmatrix}a&-b\\b&a\end{pmatrix}$, $b>0$.
+On such a block $H$, $(T-aI)^2=-b^2I$, so the irreducible polynomial $p(t)=(t-a)^2+b^2$ annihilates it. Every nonzero $v\in H$ is cyclic: if $v,Tv$ were dependent, $Tv=cv$ for a real $c$, contradicting $((c-a)^2+b^2)v=0$. Thus $v,Tv$ span $H$ and its vector-annihilator is $p$. The same cyclic assertion is immediate on each one-dimensional block.
+
+\mgWork{283}For any finite list of blocks, group by label and enumerate each nonempty fiber. This gives a bijection of the indices with pairs consisting of a label and an index in its fiber, even for a list with repeated blocks. In our orthogonal setting, group blocks by their irreducible polynomial $p$, and denote them $H_{p,1},\ldots,H_{p,m_p}$. All blocks are mutually orthogonal and invariant. Put $r=\max_p m_p$ if $V\ne0$. For each $j\le r$ choose a nonzero $v_{p,j}\in H_{p,j}$ whenever $m_p\ge j$, and set
+\[
+w_j=\sum_{m_p\ge j}v_{p,j},\qquad
+d_j(t)=\prod_{m_p\ge j}p(t).
+\]
+The factors are distinct irreducibles and hence pairwise coprime. The polynomial Chinese remainder construction in \mgSee{281} supplies a polynomial equal to $1$ modulo one of these factors and $0$ modulo all the others. More generally, for any finite list of pairwise coprime monic annihilating polynomials, such a selector acts as the indicated identity or zero on each corresponding subspace, by subtracting its residue. Applying selectors to a relation with sum zero proves each component zero, without any orthogonality assumption. Applying the selector for $p$ to $T$ and $w_j$ extracts the corresponding $v_{p,j}$. Since each such vector is cyclic in $H_{p,j}$, this proves
+$C_T(w_j)=\bigoplus_{m_p\ge j}H_{p,j}$.
+Conversely this direct sum is invariant and contains $w_j$, so no further components enter the cyclic span. A polynomial kills $w_j$ exactly when it kills every component, exactly when it is divisible by each participating $p$, hence by their product $d_j$. Thus $d_j$ is its monic vector-annihilator.
+
+The conclusions for a single layer hold over any field without orthogonality. A nonempty layer gives a monic product of positive degree, the empty layer has vector zero and polynomial one. Inclusion of index sets proves the divisibility even beyond the last layer. For assembly we only need the blocks to be pairwise orthogonal and spanning. Every block occurs in exactly one of these layers, so the cyclic summands are mutually orthogonal and exhaust $V$. The set of factors in layer $j+1$ is a subset of that in layer $j$, proving $d_{j+1}\mid d_j$. For any such orthogonal cyclic decomposition with nonconstant monic annihilators in descending divisibility order, taking power bases presents the space as the sum of the corresponding polynomial quotient modules. This argument no longer needs normality. Uniqueness of invariant factors in \kref{10.invariant_factors} identifies the reversed list. Finally the full primary space for $p$ is $\bigoplus_jH_{p,j}$. A Chinese-remainder polynomial which is $1$ modulo $p$ and $0$ modulo every other factor acts as identity on that primary space and as zero on its orthogonal complement. It is therefore its orthogonal projection and is a polynomial in $T$. For $V=0$, take the empty decomposition and factor list; there are no nonzero primary spaces to project onto.
+For a monic irreducible $p$ and a block labelled $q\ne p$,
+$ap+bq=1$ gives an inverse to $p(T)$ there. On blocks labelled $p$
+the operator $p(T)$ vanishes. Thus for every $k\ge1$ the kernel of
+$p(T)^k$ is exactly the orthogonal sum of the $p$-blocks.
+An absent label gives the zero projection, represented by the
+zero polynomial.
+\end{proof}
+The summands in this theorem are orthogonal, but the power basis of a cyclic summand need not be orthonormal. Consequently this theorem does not assert unitary similarity to a matrix of ordinary companion blocks.
+
+\Kentry{13.simultaneous_schur}{Simultaneous Schur form for an arbitrary commuting family}{\mgFlag{284}}
+\begin{theorem}
+Every possibly infinite pairwise commuting family $\mathcal F\subseteq\End_\C(V)$ has a common orthonormal triangularizing basis.
+\end{theorem}
+\begin{proof}\mgWork{284}
+By \kref{03.hom_dimension}, the endomorphism space has dimension $(\dim V)^2$. Its subspace $E=\Span(\mathcal F)$ is therefore finite-dimensional. Select a finite subfamily spanning $E$: start with the empty list; if the current span is not $E$, some member of $\mathcal F$ is outside it, since otherwise $E$ would be contained in it. Adjoin that member. Each step increases dimension by one, so the process stops after at most $\dim E$ steps. The selected maps still commute. By \kref{10.simultaneous_triangular}, they have a common triangularizing basis, hence a common invariant complete flag. For any already triangularized family over either scalar field, even without commutation, Gram--Schmidt preserves that flag as proved in \kref{13.schur}, giving an orthonormal common triangularizing basis. Every member of $\mathcal F$ is a linear combination of the selected maps, and a linear combination of upper-triangular matrices is upper triangular. For an indexed family use its range, since repeated operators impose identical conditions. If $E=0$, every family member is zero and any orthonormal basis works. Thus neither the family size nor the zero-space case creates an exception.
+\end{proof}
+
+% END modules/M05.13.tex
+
+
+% BEGIN modules/M05.14.tex

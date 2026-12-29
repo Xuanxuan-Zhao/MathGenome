@@ -1,0 +1,646 @@
+\chapter{The proper Riemann integral}
+\SourceRef{Zorich I, Section 6.1, PDF pp. 351--363, for mesh-tagged sums; Rudin, Chapter 6, for Darboux sums with integrator $x$; Apostol, Section 7.26, PDF pp. 182--185, for countable covers and oscillation; Tao I, Chapter 11, for step-function bounds}
+For $a\le b$ we start with bounded Darboux integration on $[a,b]$.
+We verify integrability separately before using an integral value.
+%
+%
+
+\KEntry{K03.08.partitions}{Partitions and tags}{\mgFlag{007}\mgRule}
+\begin{definition}\mgWork{007}
+For $a<b$, a partition is $P=(a=x_0<x_1<\cdots<x_n=b)$.
+Its mesh is $|P|=\max_i\Delta x_i$, where $\Delta x_i=x_i-x_{i-1}$.
+A tagging chooses $\xi_i\in[x_{i-1},x_i]$, and its sum is
+$S(f;P,\xi)=\sum_i f(\xi_i)\Delta x_i$. A refinement inserts partition
+points. Two partitions have the common refinement formed by their union.
+For $a=b$ use one node, no cells, mesh zero, the unique empty
+tag list and sums zero. When $a<b$, choose a positive integer
+$n>(b-a)/\delta$ for $\delta>0$. The points $a+i(b-a)/n$,
+$0\le i\le n$, give mesh $(b-a)/n<\delta$. Left endpoints are legal tags. A weighted sum itself needs only
+a real vector space as target (widths act as real scalars); the
+empty sum is its zero vector. Node inclusion also makes refinement
+reflexive and transitive. In general sorting a finite set containing the endpoints
+and contained in $[a,b]$ lists a unique partition. Node inclusion
+then gives refinement, proving the union assertion.
+\end{definition}
+
+\KEntry{K03.08.darboux_sums}{Upper and lower sums}{\mgFlag{018}\mgRule}
+\begin{definition}
+For bounded $f:[a,b]\to\R$, set
+\[M_i=\sup_{[x_{i-1},x_i]}f,\quad m_i=\inf_{[x_{i-1},x_i]}f,\quad
+ U(f,P)=\sum_iM_i\Delta x_i,\quad L(f,P)=\sum_im_i\Delta x_i.
+\]
+\end{definition}
+\begin{lemma}
+Refinement increases $L$ and decreases $U$. For arbitrary $P,Q$,
+$L(f,P)\le U(f,Q)$, and every tagged sum for $P$ lies between its
+lower and upper sums.
+\end{lemma}
+\begin{proof}\mgWork{018}
+On a subinterval inserted into an old cell, its infimum is at least the old
+infimum and its supremum at most the old supremum. Multiplication by the
+positive new lengths and their additivity gives the refinement inequalities.
+For the common refinement $R$, $L(P)\le L(R)\le U(R)\le U(Q)$.
+The last assertion is the termwise inequality $m_i\le f(\xi_i)\le M_i$.
+\end{proof}
+
+\KEntry{K03.08.integral}{The integrability predicate}{}
+\mgRoute{\mgFlag{028}\mgRule The Darboux integral\\*\mgFlag{040}\mgRule Integrals of step majorants and minorants}
+\begin{definition}\mgWork{028}
+The lower and upper integrals are
+\[\underline{I}(f)=\sup_P L(f,P),\qquad
+\overline{I}(f)=\inf_P U(f,P).
+\]
+Each family is nonempty. By common refinement every fixed upper
+sum bounds every lower sum above and conversely. Thus for bounded
+$f$ both extrema of the two families in the displayed sense are
+finite and $\underline I\le\overline I$. For $a=b$ they are zero.
+The ordinary real integral requires $a\le b$, boundedness and
+equality of these two values. Their common value
+%
+is $\int_a^bf$. A complex function is integrable if its real and imaginary
+parts are, and its integral is their componentwise integral.
+\end{definition}
+\mgWork{040}On $n$ cells of $P$ a step function has constants $c_i$ on their
+open interiors and independent finite values $d_j$ at the $n+1$
+nodes. Write $W=\sum_i c_i\Delta x_i$. Bound all values in modulus
+by $B$. Refine to $Q$ with arbitrarily small mesh by adjoining the
+nodes of a fine uniform partition. At most two cells of $Q$ touch
+any old node. All other cells contribute exactly their constant
+times their width to both sums. Even counting contacts twice,
+the affected length is at most $2(n+1)|Q|$, with oscillation at
+most $2B$. Since subdivision preserves the sum of widths,
+\[
+ L(s,Q)\ge W-4B(n+1)|Q|,\qquad U(s,Q)\le W+4B(n+1)|Q|.
+\]
+Taking arbitrarily fine meshes proves integrability with value $W$,
+including the empty sum.
+
+For a step minorant $s\le f$, every lower sum is bounded by the
+corresponding lower sum of $f$, so $\int s\le\underline I(f)$.
+Dually $\int t\ge\overline I(f)$ for every step majorant $t$.
+Constant bounds show that both families are nonempty. Conversely
+use $m_i$ or $M_i$ on each open cell and $f$ itself at all nodes.
+The resulting step functions bound $f$ and have values $L(f,P)$
+and $U(f,P)$ upon integration. Taking the supremum over minorants
+and the infimum over majorants now recovers the two Darboux integrals.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\KEntry{K03.08.criterion}{The Darboux criterion}{\mgFlag{041}\mgRule}
+\begin{theorem}
+A bounded real function is integrable if and only if for each $\eps>0$
+some partition $P$ satisfies $U(f,P)-L(f,P)<\eps$.
+\end{theorem}
+\begin{proof}\mgWork{041}
+If $\underline I=\overline I=I$, choose $P,Q$ with
+$U(P)<I+\eps/2$ and $L(Q)>I-\eps/2$. Their common refinement
+has gap less than $\eps$. Conversely every such partition gives
+$0\le\overline I-\underline I\le U(P)-L(P)<\eps$, hence equality.
+\end{proof}
+
+\KEntry{K03.08.tagged_equivalence}{Equivalence with all fine tagged sums}{}
+\mgRoute{\mgFlag{054}\mgRule From Darboux integrability to a uniform mesh estimate\\*\mgFlag{072}\mgRule The converse criterion for arbitrary tags}
+\begin{theorem}
+For bounded real $f$, Darboux integrability with value $I$ is equivalent to:
+for every $\eps>0$ there is $\delta>0$ such that
+$|S(f;Q,\xi)-I|<\eps$ for every tagging of every $Q$ with $|Q|<\delta$.
+The analogous statement for complex functions is equivalent componentwise.
+\end{theorem}
+\begin{proof}\mgWork{054}
+The componentwise test also makes sense for $a>b$, when there
+are no increasing partitions and the tests are vacuous. This does
+not assign an integral value in that order. When $a=b$ the sole
+sum, even for a normed additive group with a real vector space
+structure, is zero, with mesh zero, so the criterion
+holds exactly for $I=0$. Suppose $a<b$. Two proposed limits can
+be compared on the same tagged partition finer in mesh than both
+thresholds. Using tolerance $\eps/2$ for each bounds their distance
+by $\eps$ for every $\eps>0$, hence they coincide.
+
+Let $|f|\le M$ and fix $P$ with Darboux gap $<\eps/2$.
+If $P$ has $m$ interior points, cells of $Q$ whose interiors contain
+such a point have total length at most $m|Q|$; even counting cells
+touching such points gives the harmless bound $2m|Q|$.
+Every other $Q$ cell lies in a single $P$ cell. Insert the $P$ points
+into $Q$ and compare sums: the good terms are unchanged, while the total
+change on the exceptional cells has magnitude at most $4Mm|Q|$.
+For the precise choice of refined tags and even the factor $2$
+in place of $4$, see \mgSee{396} through \mgSee{402} below.
+The refined tagged sum is between $L(P)$ and $U(P)$, as is $I$.
+Thus $|S(Q,\xi)-I|\le\eps/2+4Mm|Q|$. Choose $\delta$ to make the
+second term $<\eps/2$; if $M m=0$ it is already zero.
+
+\mgWork{072}Conversely suppose all fine sums approach $I$. Choose a fine $Q$ such that
+every sum differs from $I$ by less than $\eps/4$. In each cell choose a
+tag with value within $\eps/(8(b-a))$ of its supremum and, independently,
+a tag equally close to its infimum. Such tags exist by the definition of
+supremum, without assuming extrema are attained. The two sums differ by
+at most $\eps/2$, and together approximate $U(Q),L(Q)$ with total error
+at most $\eps/4$. Hence $U(Q)-L(Q)<\eps$. The criterion proves
+integrability, and the first direction plus uniqueness of a limit proves
+the value is $I$. For complex values use $|\Re z|,|\Im z|\le|z|$ in one
+direction and $|z|\le|\Re z|+|\Im z|$ in the other.
+\end{proof}
+
+\subsection*{The cost of inserting partition points}
+\mgUnit{396}{Endpoints, cells and tags of a finite partition}
+For $a<b$, a partition $u$ of size $k$ has $k\ge1$ and strictly
+increasing real nodes $a=u_0<\cdots<u_k=b$. Write $N(u)$ for their
+finite image. Cell $i$ ($0\le i<k$) has ends $u_i,u_{i+1}$, width
+$w_i(u)=u_{i+1}-u_i$ and closed interval $[u_i,u_{i+1}]$.
+The mesh $|u|$ is the maximum width.
+\mgWork{396} Strict increase gives positive widths. There is at least one,
+so adjoining zero to the finite set before taking the maximum does
+not alter it. In particular $0<w_i(u)\le|u|$.
+
+For partitions $p,q$ of sizes $s,n$, let $J_s=\{k:0<k<s\}$ be
+the interior node indices of $p$, let $m=s-1$ and put
+\[
+ E=E(p,q)=\{i:0\le i<n,\ \exists k\in J_s,\ q_i<p_k<q_{i+1}\}.
+\]
+A shared endpoint never marks a cell. For the sum and comparison estimates below, $\K$ may be any
+real normed vector space (in particular $\R$ or $\C$). We take any $f:[a,b]\to\K$. A legal tag list $\xi$ chooses
+$\xi_i\in[q_i,q_{i+1}]$ for each $i$. Its sum is
+$S(q,\xi)=\sum_{i=0}^{n-1}w_i(q)f(\xi_i)$ with real scalar action.
+The domain of $f$ is exactly the closed interval.
+
+\mgUnit{397}{The sorted union of two partitions}
+For any such $p,q$ there is a partition $r$ of size $t\ge1$ with
+$N(r)=N(p)\cup N(q)$.
+\mgWork{397} Repeatedly take the least element of the remaining finite union
+and remove it. A least element of any nonempty finite real set exists by
+induction, comparing one more element with the previous least. The
+process enumerates all distinct points strictly increasingly. The
+first is $a$ and the last is $b$, which are distinct.
+
+\mgUnit{398}{Locating a cell of a refinement}
+For \emph{any} partition $r$ with this node set, each of its cells
+lies in a unique cell of $q$, its parent $c(j)$. The fiber at $i$
+is a singleton exactly when $i\notin E$. In that case its sole
+cell agrees at both ends with the old one.
+\mgWork{398} Write $r_{h_i}=q_i$ for the unique positions of the old nodes.
+Then $0=h_0<\cdots<h_n=t$. For each $0\le j<t$ there is exactly
+one $i$ with $h_i\le j<h_{i+1}$, by taking the last $h_i\le j$.
+These inequalities are equivalent to
+$q_i\le r_j<r_{j+1}\le q_{i+1}$. Thus the fiber consists precisely
+of $h_i,\ldots,h_{i+1}-1$. It has size one exactly when there is
+no node strictly inside the old cell. By the union property any
+such node would be an interior $p$-node. Strict ordering gives the
+claimed equality and uniqueness of the endpoint pair.
+
+\mgUnit{399}{Adding the lengths of refined cells}
+For every parent map satisfying containment, the refined widths in
+each old cell sum to its original width. For any summands in a commutative additive monoid (addition
+associative and commutative with an identity zero), such as real
+or complex summands $H_j$ we have
+\[
+ \sum_{j:c(j)=i}w_j(r)=w_i(q),\qquad
+ \sum_{j=0}^{t-1}H_j=\sum_{i=0}^{n-1}\sum_{j:c(j)=i}H_j.
+\]
+\mgWork{399} By uniqueness the fibers are the consecutive blocks just
+determined. Telescoping gives $r_{h_{i+1}}-r_{h_i}=q_{i+1}-q_i$.
+These blocks are disjoint and cover the indices, giving the sum formula.
+For this regrouping alone any map between finite index sets works:
+each index occurs once in the fiber of its image, and an empty
+fiber contributes zero.
+
+\mgUnit{400}{How much length can the new cuts affect?}
+For $p,q$ alone, $\#J_s=m$, $\#E\le m$ and
+$0\le\sum_{i\in E} w_i(q)\le m|q|$.
+\mgWork{400} The cardinality identity alone includes $s=0$, with natural
+subtraction truncated at zero. The first count lists $1,\ldots,s-1$. Choose the least
+witness $k\in J_s$ for each marked cell. Distinct open cells are
+disjoint, so these witnesses are distinct. Sum the width bounds
+from \mgSee{396}. For $s=1$ the marked set is empty.
+
+\mgUnit{401}{A localized comparison of tagged sums}
+For any partition $r$ as in \mgSee{398}, assume $M\ge0$ and
+$|f|\le M$ on $[a,b]$. Given any legal $\xi$ on $q$, there are
+legal tags $\zeta$ on $r$ preserving the old tags on all unmarked
+cells and satisfying
+\[
+ |S(q,\xi)-S(r,\zeta)|\le2M\sum_{i\in E}w_i(q).
+\]
+\mgWork{401} On an unmarked parent copy its tag to the identical cell,
+including if it lies at an endpoint. In every other refined cell take
+its left endpoint. These choices are legal. Regroup by \mgSee{399}.
+Unmarked terms cancel. On a marked parent the original contribution
+has norm at most $Mw_i(q)$, and the new ones together have norm at most
+$M\sum_{c(j)=i}w_j(r)=Mw_i(q)$. Add the local bounds by the triangle
+inequality. This argument applies to both fields without integrability.
+
+\mgUnit{402}{An explicit insertion estimate}
+For every pair $p,q$ and all $f,M,\xi$ as in \mgSee{401}, one
+can construct a partition $r$ with $N(r)=N(p)\cup N(q)$ and
+legal $\zeta$ so that, for every $i\notin E$, there exists $j$ with
+$(r_j,r_{j+1},\zeta_j)=(q_i,q_{i+1},\xi_i)$. The same witnesses satisfy
+\[
+ |S(q,\xi)-S(r,\zeta)|\le2M(s-1)|q|\le4M(s-1)|q|.
+\]
+If $M(s-1)=0$, the sums are equal.
+\mgWork{402} Take the sorted union from \mgSee{397}. Its unchanged cells are
+given by \mgSee{398}. Use the tag choice of \mgSee{401}, then the
+budget of \mgSee{400}. All factors on the right are nonnegative.
+When their product vanishes the norm is zero.
+\KEntry{K03.08.cauchy}{Cauchy criterion for sums}{\mgFlag{093}\mgRule}
+\begin{theorem}
+The pairwise condition below by itself makes sense in any normed
+additive group equipped with a real vector space structure. For
+bounded scalar $f$, a common fine-mesh limit exists if and only if
+for every $\eps>0$ there is a $\delta>0$ such that any two tagged
+sums whose meshes are both less than $\delta$
+differ in norm by less than $\eps$.
+\end{theorem}
+\begin{proof}\mgWork{093}
+A common limit implies the assertion by the triangle inequality.
+Conversely choose any sequence of tagged partitions with meshes tending
+to zero (uniform partitions suffice). Their sums are a Cauchy sequence,
+so scalar completeness gives a limit $I$. Given $\eps$, choose the
+threshold for mutual distance $\eps/2$, then one of these sums below that
+threshold and within $\eps/2$ of $I$. Every sum of mesh below the same
+threshold is within $\eps$ of $I$. The preceding equivalence identifies
+this limit with the Darboux integral.
+\end{proof}
+
+\KEntry{K03.08.continuous}{Continuous scalar functions}{\mgFlag{150}\mgRule}
+\begin{theorem}
+Every continuous real or complex function on $[a,b]$ is integrable.
+\end{theorem}
+\begin{proof}\mgWork{150}
+For $a=b$ this follows from the empty sums. For $a<b$,
+compactness gives boundedness and uniform continuity. For real $f$, choose
+$\delta$ so that $|f(x)-f(y)|<\eps/(b-a)$ when $|x-y|<\delta$.
+Any partition of mesh below $\delta$ then has each oscillation
+$M_i-m_i\le\eps/(b-a)$, and hence gap at most $\eps$.
+Apply the criterion with a smaller input tolerance for a strict bound.
+For complex $f$, its two continuous real components are integrable.
+\end{proof}
+
+\KEntry{K03.08.monotone}{Monotone, step and piecewise continuous functions}{\mgFlag{172}\mgRule}
+\begin{theorem}
+Bounded monotone real functions, finite step functions, and functions
+continuous on each of finitely many open cells with finite one-sided
+boundary limits are integrable, provided all assigned boundary values are finite.
+\end{theorem}
+\begin{proof}\mgWork{172}
+For increasing $f$ and a uniform partition of mesh $(b-a)/n$,
+\[U-L=\frac{b-a}{n}\sum_{i=1}^n(f(x_i)-f(x_{i-1}))
+=\frac{b-a}{n}(f(b)-f(a))\longrightarrow0.
+\]
+Decreasing functions follow on changing sign. A step function has zero
+oscillation outside cells touching its finitely many breaks; their total
+length is at most twice the number of breaks times the mesh, making the
+gap tend to zero. A function in the last class extends continuously to
+each closed cell using its one-sided limits. Those finitely many continuous
+pieces are integrable by the previous theorem, and changing finitely many
+endpoint values has zero effect by \KRef{K03.08.finite_changes}.
+Combining their partitions proves integrability on the whole interval;
+the same partition argument proves the additivity used here.
+\end{proof}
+
+\KEntry{K03.08.linearity}{Linearity and splitting intervals}{\mgFlag{094}\mgRule}
+\begin{theorem}
+Finite scalar linear combinations of integrable functions are integrable
+and their integrals are the same combinations. For $c\in[a,b]$, a bounded
+function is integrable on $[a,b]$ if and only if both restrictions to
+$[a,c]$ and $[c,b]$ are, and then
+$\int_a^bf=\int_a^cf+\int_c^bf$.
+\end{theorem}
+\begin{proof}\mgWork{094}
+For real functions the oscillation inequality
+$\osc(\alpha f+\beta g,J)\le|\alpha|\osc(f,J)+|\beta|\osc(g,J)$,
+on common refinements of their small-gap partitions, proves integrability.
+Every tagged sum is linear, so its limit is linear. For splitting, insert
+$c$ into a partition. Its Darboux gap is the sum of the two nonnegative
+restricted gaps. Small whole gaps therefore give small restricted gaps;
+conversely combine two small-gap partitions. Tagged sums for partitions
+containing $c$ split exactly, and their limits give the asserted equality.
+Complex versions follow by components and complex scalar multiplication.
+\end{proof}
+
+\KEntry{K03.08.order}{Order, modulus and norm estimates}{\mgFlag{115}\mgRule}
+\begin{theorem}
+For integrable real $f\le g$, $\int f\le\int g$. For integrable real
+or complex $f$, $|f|$ is integrable and
+\[\left|\int_a^bf\right|\le\int_a^b|f|\le(b-a)\sup_{[a,b]}|f|.
+\]
+\end{theorem}
+\begin{proof}\mgWork{115}
+All paired tagged sums preserve a real pointwise inequality, so their
+limits preserve it. For real values $||u|-|v||\le|u-v|$ bounds the
+Darboux gap for $|f|$ by that for $f$. For complex values the oscillation
+of $|f|$ is at most the sum of those of the two components, so common
+partitions prove its integrability as well. Put $z=\int f$. If $z\ne0$,
+choose $\lambda=\bar z/|z|$. Then
+$|z|=\int\Re(\lambda f)\le\int|f|$; if $z=0$ the assertion follows
+from positivity. Comparing $|f|$ with its supremum proves the last bound.
+\end{proof}
+
+\KEntry{K03.08.products}{Products and continuous composition}{\mgFlag{134}\mgRule}
+\begin{theorem}
+Products of bounded integrable scalar functions are integrable. If $f$ is
+real integrable and $\Phi$ is real or complex valued and continuous on a compact interval containing
+its range, then $\Phi\circ f$ is integrable. In particular $1/f$ is
+integrable when $|f|\ge d>0$.
+\end{theorem}
+\begin{proof}\mgWork{134}
+If $|f|\le A$, $|g|\le B$, then
+$\osc(fg,J)\le A\osc(g,J)+B\osc(f,J)$; take common small-gap
+partitions. Complex products reduce to four real products.
+For composition let $|\Phi|\le H$. Given $\eta>0$, uniform continuity
+provides $d>0$ such that $|u-v|<d$ gives
+$|\Phi(u)-\Phi(v)|<\eta$. On cells with $\osc(f,J)<d$ the new
+oscillation is at most $\eta$. The total length of the remaining cells
+is at most $(U(f,P)-L(f,P))/d$. Thus the composition gap is at most
+$\eta(b-a)+2H(U-L)/d$, which can be made arbitrarily small in that order.
+For complex $\Phi$ apply this real gap argument separately to each
+component, whose differences are bounded by the modulus differences.
+For reciprocals, even when the range crosses both signs, use
+$|1/u-1/v|\le|u-v|/d^2$ on the actual range. For a complex
+integrable $f$ with $|f|\ge d$ we have $|1/f|\le 1/d$. On each cell
+the oscillation of either component of $1/f$ is at most
+$d^{-2}(\osc(\Re f,J)+\osc(\Im f,J))$. Use a common refinement of
+partitions giving small gaps for the two components of $f$.
+%
+\end{proof}
+
+\KEntry{K03.08.finite_changes}{Finite changes}{\mgFlag{114}\mgRule}
+\begin{theorem}
+If bounded $f,g$ differ at only finitely many points and $f$ is integrable,
+then $g$ is integrable with the same integral.
+\end{theorem}
+\begin{proof}\mgWork{114}
+It suffices to treat $h=g-f$, supported on $N$ points, with $|h|\le M$.
+The estimate for tagged sums alone works in any real normed
+vector space. Only partition cells touching those points contribute nonzero oscillation;
+their total length is at most $2N|P|$. Thus the Darboux gap is at most
+$4MN|P|\to0$, and every tagged sum has magnitude at most
+$2MN|P|\to0$. Hence $h$ is integrable with value zero, proving the
+claim by linearity, componentwise if necessary. This argument also
+justifies all finite endpoint assignments in step-function comparisons.
+\end{proof}
+
+\KEntry{K03.08.uniform_stability}{Uniform limits preserve integrability}{\mgFlag{135}\mgRule}
+\noindent{\small See also \mgSee{147}.}\par\nobreak
+\begin{theorem}
+If integrable $f_n:[a,b]\to\K$ converge uniformly to $f$, then $f$ is
+bounded and integrable, and
+$\int f_n\to\int f$ with error at most $(b-a)\|f_n-f\|_\infty$.
+\end{theorem}
+\begin{proof}\mgWork{135}
+A uniform error at most one from any bounded $f_N$ bounds $f$.
+In the real case,
+$U(f,P)-L(f,P)\le U(f_N,P)-L(f_N,P)+2(b-a)\|f-f_N\|_\infty$.
+First choose $N$ with small uniform error and then a small-gap partition
+for $f_N$. This proves integrability. By \KRef{K03.08.linearity}
+the difference $f-f_N$ is integrable. Apply \KRef{K03.08.order}
+to bound the modulus of its integral by $(b-a)\|f-f_N\|_\infty$,
+which tends to zero. Apply the integrability argument to components
+%
+for complex values, and then use the complex integral norm estimate for
+the same final error bound.
+\end{proof}
+
+\KEntry{K03.08.zero_covers}{Length-zero sets using countable covers}{\mgFlag{136}\mgRule}
+\begin{definition}
+$E\subset\R$ has length zero if, for each $\eps>0$, it is covered by
+countably many open bounded intervals $I_j$ with $\sum_j|I_j|<\eps$.
+Use the nonnegative extended sum. If an infinite list is needed,
+extend a finite one by intervals whose lengths form a positive
+geometric series smaller in sum than the remaining budget.
+A point can be covered by one arbitrarily short interval, the empty
+set by inclusion, and a countable set by the countable union property.
+Subsets of length-zero sets have length zero.
+\end{definition}
+\begin{theorem}
+Countable unions of length-zero sets have length zero. No nondegenerate
+interval has length zero.
+\end{theorem}
+\begin{proof}\mgWork{136}
+For $E=\bigcup_{n\ge1}E_n$, cover $E_n$ with intervals of total length
+less than $\eps2^{-n-1}$. Enumerate the pairs of indices in the resulting
+countable family. Finite sums of lengths are bounded by the sum of the
+row bounds, so the total is less than $\eps$.
+For $d\le c$ the length bound is immediate by nonnegativity.
+Suppose $c<d$. If a countable open cover covers $[c,d]$, compactness supplies a finite
+subcover. Its total length is at least $d-c$: sort all its endpoints
+with $c,d$. Assign each resulting open cell inside $(c,d)$ to a covering interval
+containing its midpoint. With no covering endpoint inside the cell,
+that interval contains the whole open cell. The assigned cells
+have disjoint interiors, so their total length for each interval
+is bounded by its length. Summing proves the assertion.
+Thus $[c,d]$ cannot have length zero
+%
+%
+when $c<d$. Every nondegenerate interval contains such a compact interval.
+\end{proof}
+
+\KEntry{K03.08.zero_vs_content}{Countable length zero versus finite content}{\mgFlag{151}\mgRule}
+\begin{example}\mgWork{151}
+Finite content zero would require a \emph{finite} open interval
+cover with total length below each prescribed positive tolerance.
+Enumerate $\Q\cap[0,1]=\{r_n:n\ge1\}$. Intervals centered at $r_n$
+of length $\eps2^{-n-1}$ cover this set with total length less than
+$\eps$, so it has length zero. However, any finite interval cover of it
+has total length at least one. Indeed the union of the closures of those
+finitely many intervals is closed and contains a dense subset of $[0,1]$,
+hence contains all of $[0,1]$. Enlarge the finitely many closed
+intervals to open ones at total extra cost less than $\eta$, even
+for zero-length pieces. Their previous total was at least $1-\eta$
+for every $\eta>0$, hence at least one. The same argument applies
+to covering sets enclosed in these closed intervals. This proves
+the difference between the two notions.
+%
+%
+\end{example}
+
+\KEntry{K03.08.cantor_set}{The middle-thirds set}{\mgFlag{152}\mgRule}
+\begin{construction}
+Let $C_0=[0,1]$, and obtain $C_{n+1}$ by deleting the open middle third
+of each component of $C_n$. Put $C=\bigcap_{n\ge0}C_n$.
+\end{construction}
+\begin{proof}[Compactness, perfection, empty interior and length zero]\mgWork{152}
+For $w=(d_1,\ldots,d_n)\in\{0,2\}^n$ put
+$\ell_w=\sum_{j=1}^n d_j3^{-j}$. The components are
+$[\ell_w,\ell_w+3^{-n}]$. The empty word gives the initial interval.
+Appending $0$ and $2$ gives precisely its two disjoint surviving
+thirds at each step. Induction yields $2^n$ such intervals.
+The stages form a decreasing sequence, so $C$ is closed in $[0,1]$, compact and nonempty
+(it contains $0,1$). Every component endpoint remains in all later sets.
+For $x\in C$ and every $n$, the component of $C_n$ containing $x$ has
+two endpoints in $C$, at least one different from $x$, at distance at most
+$3^{-n}$. Hence $x$ is a limit point of $C$: the set is perfect.
+If an open interval were contained in $C$, it would be contained in every
+$C_n$, impossible once its length exceeds $3^{-n}$, since a connected
+interval cannot cross the gaps between distinct components. Thus the
+interior is empty. The total length of the $C_n$ components is $(2/3)^n$.
+Enlarge their finitely many closed intervals slightly to open intervals,
+adding less than any prescribed further length. Choosing $n$ large
+produces arbitrarily small open covers, so $C$ has length zero.
+Equivalently, $C$ consists of numbers admitting a ternary expansion using
+only digits $0,2$: membership chooses a left or right component at each
+stage, whose nested intervals shrink to that digit expansion, and conversely
+such digits select surviving components since the infinite tail is
+between zero and $\sum_{j>n}2\cdot3^{-j}=3^{-n}$ after the $n$th
+prefix. At an endpoint of a deleted open gap
+use the expansion with only $0,2$, for example $1/3=0.0222\ldots_3$;
+the alternative $0.1000\ldots_3$ is not the membership convention.
+\end{proof}
+
+\KEntry{K03.08.oscillation_criterion}{The discontinuity criterion}{}
+\mgRoute{\mgFlag{137}\mgRule Relative oscillation and closed exceptional sets\\*\mgFlag{153}\mgRule Covering the discontinuities of an integrable function\\*\mgFlag{173}\mgRule Riemann integrability from the size of the discontinuity set}
+\begin{theorem}[Lebesgue criterion, proved with interval covers]
+A bounded real function on $[a,b]$ is Riemann integrable if and only if
+its set of discontinuities has length zero.
+\end{theorem}
+\begin{proof}
+\mgWork{137}For any real $x$ define its relative oscillation by
+\[\omega(x)=\inf_{r>0}\osc(f,(x-r,x+r)\cap[a,b]).\]
+For $|f|\le M$ all local pairwise differences are bounded in modulus
+by $2M$, so $0\le\omega\le2M$. Outside $[a,b]$ a small enough neighborhood has empty intersection,
+giving zero by \mgSee{076}. Fix $\alpha>0$ and $\eta>0$. For
+$x\in[a,b]$ the oscillation is zero exactly when $f$ is continuous at $x$: continuity makes all
+nearby values close, and conversely oscillation below $\eps$ bounds
+$|f(y)-f(x)|$ for all sufficiently close $y$. The set $E_\alpha=\{x\in[a,b]:\omega(x)\ge\alpha\}$ is closed, since a neighborhood
+with oscillation less than $\alpha$ also supplies such a neighborhood
+at every sufficiently close point. It is consequently compact.
+The discontinuity set is $D=\bigcup_{n\ge1}E_{1/n}$.
+
+\mgWork{153}Suppose $f$ integrable. Choose a partition with gap below $\alpha\eta$.
+Every $x\in E_\alpha$ in the interior of a cell forces that cell's
+oscillation at least $\alpha$. The total length of these bad cells
+is therefore below $\eta$. Their interiors cover $E_\alpha$ except
+possibly for finitely many partition endpoints. Enlarge the bad cells
+and cover those endpoints by tiny open intervals, adding less than $\eta$
+to total length. Since $\eta$ is arbitrary, $E_\alpha$ has length zero,
+and the countable-union theorem makes $D$ length zero.
+
+\mgWork{173}Conversely suppose $D$ length zero and $|f|\le M$.
+Choose $\alpha>0$ and cover the compact $E_\alpha\subset D$ by finitely
+many open intervals of total length $<\eta$; let their union be $G$.
+Use the family of all relative open sets $V$ on which the oscillation
+is $<\alpha$. Each point outside $E_\alpha$ belongs to such a $V$. Together with $G$ these cover $[a,b]$.
+There is a mesh $\delta>0$ such that every cell of mesh below $\delta$
+is contained in one member of this cover. To see this elementary cover
+fact, consider all relative balls whose doubled radius lies in one cover member, take finitely many of the smaller balls covering the compact
+interval, and use the least of their radii. A cell of smaller length
+meeting a selected smaller ball lies in its doubled ball.
+On cells contained in such a $V$ the oscillation is $<\alpha$.
+All other cells lie in $G$, and their total length is at most $\eta$:
+their disjoint interiors form a subset of the finite union of covering
+intervals, so the finite endpoint length calculation applies.
+Hence $U-L\le\alpha(b-a)+2M\eta$. Choose $\alpha$ and then $\eta$
+arbitrarily small. The Darboux criterion proves integrability.
+This argument constructed no Lebesgue integral and used no measure-theoretic
+convergence theorem.
+\end{proof}
+
+\KEntry{K03.08.dirichlet}{The rational indicator}{\mgFlag{095}\mgRule}
+\begin{example}\mgWork{095}
+Let $D(x)=1$ on rational $x\in[0,1]$ and $D(x)=0$ otherwise.
+Every nondegenerate interval contains both a rational and an irrational:
+Archimedean rational density gives the first, and if $a<q<b$ with $q$ rational, then $q+\sqrt2/n\in(a,b)$
+for sufficiently large positive $n$ and is irrational by \mgSee{056}. Thus every Darboux cell has supremum one and infimum zero.
+For every partition $U(D,P)=1$, $L(D,P)=0$, so $D$ is not integrable.
+It is discontinuous relative to $[0,1]$ at every point of that interval for the same density reason.
+\end{example}
+
+\KEntry{K03.08.thomae}{Thomae's function}{\mgFlag{116}\mgRule}
+\begin{example}
+For a reduced fraction $p/q\in[0,1]$ with $q>0$ set $T(p/q)=1/q$,
+and put $T(x)=0$ on irrationals and outside $[0,1]$. On $[0,1]$ it is continuous at every irrational,
+discontinuous at every rational, and integrable with integral zero.
+\end{example}
+\begin{proof}\mgWork{116}
+For a fixed integer $N\ge1$, only finitely many reduced fractions in $[0,1]$ have
+$q\le N$, since $0\le p\le q$. Near an irrational $x$, choose a
+neighborhood avoiding this finite set; then $0\le T<1/N$ there, proving
+continuity. At a rational $p/q$, irrational points approaching it have
+value zero, different from $1/q$, so continuity fails (one-sided at
+endpoints). For an integral proof independent of the discontinuity criterion,
+put tiny intervals around the finitely many rationals of denominator
+$\le N$ and choose a partition for which all cells touching them have
+total length less than $\eta$. Indeed, for $m$ exceptional points, mesh below
+$\eta/(2m+1)$ suffices by counting at most two cells per point.
+On every other cell $T\le1/N$.
+Thus $U(T,P)\le\eta+1/N$. Every cell contains an irrational, so
+$L(T,P)=0$. Let $N\to\infty$ and $\eta\downarrow0$ to obtain the result.
+\end{proof}
+
+\KEntry{K03.08.countable_changes}{Countable modifications can fail}{\mgFlag{154}\mgRule}
+\begin{example}\mgWork{154}
+The zero function is integrable with value zero, while the rational
+indicator is not integrable. They differ exactly on the countable set
+$\Q\cap[0,1]$, which has length zero. Thus equality off a length-zero
+set does not by itself preserve Riemann integrability. If both functions
+are already bounded and Riemann integrable, such equality does imply
+equal integrals. Their difference $h$ is integrable and zero
+off a length-zero set $E$. If $a=b$, both integrals are zero.
+If $a<b$, every cell has positive length, so it has a point
+$\xi_i\notin E$ by the interval lower bound on cover lengths.
+Choose these points as tags. Then each $h(\xi_i)=0$, so we obtain
+a sum zero for arbitrarily small mesh. Its all-tags limit must be
+zero. The argument requires both integrals to exist.
+%
+%
+%
+%
+%
+%
+\end{example}
+
+\KEntry{K03.08.oriented}{Orientation and finite-dimensional values}{\mgFlag{155}\mgRule}
+\begin{definition}
+For $a>b$ define $\int_a^bf=-\int_b^af$, requiring integrability on
+$[b,a]$; define $\int_a^af=0$. For a finite-vector function
+$f=(f_1,\ldots,f_d)$, integrability means integrability of every component,
+and $\int f=(\int f_1,\ldots,\int f_d)$.
+\end{definition}
+\begin{proposition}
+Interval additivity holds for arbitrary ordered triples whenever $f$ is
+integrable on the compact interval containing them. For Euclidean norm,
+$\|\int_a^bf\|\le\int_{\min(a,b)}^{\max(a,b)}\|f\|$.
+\end{proposition}
+\begin{proof}\mgWork{155}
+Sort the three points; ordinary additivity on the resulting adjacent
+intervals and the sign convention prove every ordering. Put
+$p=\min(a,b)$, $q=\max(a,b)$. The norm of the oriented integral
+equals that from $p$ to $q$. The norm of the function is integrable:
+a norm difference is bounded by the sum of the absolute differences
+of the real coordinates, including both parts of each complex
+coordinate. Use finite common refinement for their gaps. The tagged
+sums converge coordinatewise, hence in norm, by the same finite
+estimate. On $[p,q]$ the triangle inequality gives
+\[
+ \Big\|\sum_i f(\xi_i)\Delta x_i\Big\|
+ \le\sum_i\|f(\xi_i)\|\Delta x_i .
+\]
+Pass to the two limits. In dimension zero both sums are zero.
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.08.bridge_lebesgue}{Outgoing interface to D11}{}
+\begin{remark}
+This is a routing-only record, outside the proved D03 scope. The future
+D11 interface must specify its Lebesgue integral and prove that a bounded
+Riemann-integrable function on a compact interval is Lebesgue integrable
+with the same oriented value. No such assertion is assumed as a lemma
+in these notes, and no matching formal-library declaration is claimed.
+The countable-cover criterion proved above is an elementary D03 theorem;
+it does not silently supply the full Lebesgue integral or this comparison.
+\end{remark}

@@ -1,0 +1,353 @@
+\chapter{Linear Programming and Total Unimodularity}
+
+\section{Duality and certificates}
+
+Vectors and matrices in this chapter are finite and real unless
+integrality is specified. Inequalities on vectors are coordinatewise.
+We use the finite-dimensional linear programming theorem and Farkas
+alternative proved in \cite[units 051, 059, 076, 094 and 107]{p106}. Schrijver
+\cite[vol.~A, Sections 5.4--5.6 and 13.2]{schrijver} gives a parallel
+treatment.
+
+\mgSet{\mgFlag{053}\mgRule Certificates in linear programming\\*\mgFlag{054}\mgRule A descent ray for an unbounded program}
+\begin{theorem}[Linear programming certificates]\label{p205:W31}
+Consider the primal and dual
+\[
+ \inf\{c^{\mathsf T}x:Ax=b,\ x\ge0\},
+ \qquad
+ \sup\{b^{\mathsf T}y:A^{\mathsf T}y\le c\}.
+\]
+For feasible \(x,y\), their objective values are equal exactly when
+\(x_i(c-A^{\mathsf T}y)_i=0\) for every \(i\). Either condition certifies
+optimality on both sides. If the primal is feasible with finite
+infimum, there is such a pair. The primal is infeasible exactly when
+there exists \(u\) with \(A^{\mathsf T}u\ge0\) and \(b^{\mathsf T}u<0\).
+For a feasible primal, the infimum is \(-\infty\) exactly when there
+exists \(d\ge0\) with \(Ad=0\) and \(c^{\mathsf T}d<0\).
+\end{theorem}
+
+\begin{proof}\mgWork{053}
+For primal feasible \(x\), the gap identity holds for arbitrary
+\(y\).
+Subtract the objectives and use \(Ax=b\) to get
+\(x^{\mathsf T}(c-A^{\mathsf T}y)\). For feasible \(x,y\),
+all its summands are nonnegative.
+This proves weak duality, the equality test and the optimality
+certificate. Attainment of both optima and equality of their values
+in the finite case are precisely \cite[units 059, 076, 094 and 107]{p106} in this
+standard form.
+
+If both \(x\) and \(u\) in the infeasibility test existed, then
+\(0\le x^{\mathsf T}A^{\mathsf T}u=b^{\mathsf T}u<0\). The converse
+is the Farkas alternative for \(Ax=b,\ x\ge0\).
+\mgWork{054}For the unboundedness test, start at any feasible \(x_0\) and use
+\(x_0+td\) for \(t\ge0\). Conversely, unboundedness makes the dual
+infeasible by weak duality. Write its feasibility conditions as
+\[
+ [\,A^{\mathsf T},-A^{\mathsf T},I\,](y^+,y^-,s)^{\mathsf T}=c,
+ \qquad y^+,y^-,s\ge0 .
+\]
+The Farkas certificate for this system is a vector \(d\) with
+\(Ad\ge0\), \(-Ad\ge0\), \(d\ge0\), and \(c^{\mathsf T}d<0\),
+as required.
+\end{proof}
+
+\mgSet{\mgFlag{055}\mgRule Reduction to standard form}
+\mgWork{055}To pass to standard form, consider free coordinates \(x\) with
+\[
+ Ex=h,\qquad Ux\le u,\qquad Lx\ge l
+\]
+and objective \(c^{\mathsf T}x\). Stack the rows of \(U,-L\)
+to form \(G\) and their bounds \(u,-l\) to form \(g\).
+With nonnegative variables \(p,q,s\) use
+\[
+ G(p-q)+s=g,\qquad E(p-q)=h,\qquad
+ \text{objective }c^{\mathsf T}p-c^{\mathsf T}q .
+\]
+A feasible \(x\) lifts to \(p_i=\max(x_i,0)\),
+\(q_i=\max(-x_i,0)\), \(s=g-Gx\). Conversely every standard
+feasible triple decodes to \(x=p-q\) satisfying the original
+rows, with the slacks forced to equal \(g-Gx\). In fact these three conditions, namely nonnegativity, decoded
+feasibility and the stated slack identity, suffice for standard
+feasibility by substitution. Decoding a lift
+recovers \(x\). The objective identity holds for every triple, so a standard
+feasible triple minimizes precisely when its decoding minimizes.
+Both operations preserve the objective, so the
+sets of feasible values agree. Feasibility, unboundedness in
+either direction and attainment of any optimal value therefore
+correspond, including when a block of rows or variables is empty.
+
+For maximization, minimize the negated objective. This replaces
+the value set \(D\) by \(-D\), so \(\inf(-D)=-\sup D\) in the
+extended reals, also for empty or unbounded value sets. A maximum
+of value \(a\) corresponds to a minimum of value \(-a\).
+Write the standard dual multiplier in the three row blocks as
+\((-\alpha,\beta,-\gamma)\), which parametrizes every multiplier.
+The slack columns give \(\alpha\ge0,\ \beta\le0\), while
+\(\gamma\) is free. The columns for \(p,q\) give opposite
+inequalities, hence
+\[
+ U^{\mathsf T}\alpha+L^{\mathsf T}\beta+E^{\mathsf T}\gamma=c .
+\]
+The standard dual objective is the negative of
+\(u^{\mathsf T}\alpha+l^{\mathsf T}\beta+h^{\mathsf T}\gamma\),
+so in the original maximization convention we minimize this
+last sum. A coordinate already required to be nonnegative can
+be left unsplit. With only its positive column the corresponding
+dual constraint becomes \(\ge c_i\) on that coordinate.
+%
+%
+%
+%
+%
+%
+%
+%
+We apply this correspondence explicitly to the two matching models
+in Chapter~\ref{p205:ch08}.
+
+\section{Vertices and active rows}
+
+\mgSet{\mgFlag{057}\mgRule The midpoint test for extremality}
+\mgWork{057}For an arbitrary convex set \(P\), both the extreme-point and
+midpoint tests require \(x\in P\). The usual extreme-point test
+says that if \(x=ty+(1-t)z\) with \(y,z\in P\) and \(0<t<1\),
+then \(y=z=x\). The midpoint test is the special case
+\(t=1/2\), so it follows at once.
+Conversely suppose the midpoint test holds and consider any
+such representation. With \(a=\min\{t,1-t\}>0\) the two points
+\[
+ (t+a)y+(1-t-a)z,\qquad (t-a)y+(1-t+a)z
+\]
+lie in \(P\) by convexity and have midpoint \(x\). They must
+coincide, so \(2a(y-z)=0\) and \(y=z=x\). No closedness or
+restriction on the finite dimension is needed. A polyhedron is pointed if it
+%
+%
+%
+%
+contains no affine line. We use vertex to mean extreme point of a
+polyhedron.
+
+\mgSet{\mgFlag{056}\mgRule Vertex tests by active rows\\*\mgFlag{058}\mgRule An optimal vertex in a pointed polyhedron\\*\mgFlag{059}\mgRule A bounded polyhedron as a convex hull}
+\begin{theorem}[Active rows and vertex optima]\label{p205:W32}
+Let \(P=\{x\in\mathbb R^n:Ax\le b\}\). A point \(x\in P\) is a vertex
+exactly when the rows with \(a_i^{\mathsf T}x=b_i\) span the dual
+coordinate space. If \(P\) is nonempty and pointed, a linear
+functional with finite optimum on \(P\) attains it at a vertex.
+Every nonempty bounded \(P\) is the convex hull of its vertices.
+\end{theorem}
+
+\begin{proof}\mgWork{056}
+The halfspaces are convex, since a convex combination of two
+values at most \(b_i\) is again at most \(b_i\). Thus their
+intersection is convex and the midpoint test applies.
+If the active rows fail to span, choose a nonzero \(d\) annihilated
+by all of them. The finitely many inactive inequalities have
+strict slack, so \(x\pm\epsilon d\) are feasible for sufficiently
+small \(\epsilon>0\). Conversely, if \(x\) is the midpoint of two
+feasible points, every row active at \(x\) is active at both
+endpoints. Spanning forces the endpoints to coincide.
+In dimension zero the dual space is zero, spanned even by the
+empty family, and there is at most one feasible point.
+
+\mgWork{058}Start at an optimal point, whose existence follows from the
+standard-form transformation and Theorem~\ref{p205:W31}.
+If the active rows do not span, take \(d\) as above. A small step
+in either direction is feasible, so the objective vanishes on \(d\).
+If every row vanished on \(d\), the entire line through \(x\)
+parallel to \(d\) would be feasible. By pointedness, change the
+sign of \(d\) if necessary to make some row positive on \(d\).
+The first new active constraint occurs after a step of length
+\[
+ t_*=\min_{i:a_i^{\mathsf T}d>0}
+          \frac{b_i-a_i^{\mathsf T}x}{a_i^{\mathsf T}d}.
+\]
+The minimum is over a nonempty finite set and is positive. The new
+row is independent of the old active span, since it is positive
+on \(d\). The rank therefore increases without changing the
+objective. After finitely many steps the active rows span.
+
+\mgWork{059}For the last assertion start at any feasible \(x\). If the active
+rows fail to span, use a nonzero \(d\) in their common kernel.
+Boundedness gives first hits in both directions, at positive
+distances \(t_+,t_-\). The point \(x\) is the convex combination of
+\(x+t_+d\) and \(x-t_-d\) with respective weights
+\(t_-/(t_++t_-)\) and \(t_+/(t_++t_-)\). At both new points
+the active rank increases. Induction on the rank deficit expresses
+\(x\) as a finite convex combination of vertices. The reverse
+containment is convexity.
+\end{proof}
+
+\section{Integer hulls and incidence matrices}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Total unimodularity]\label{p205:W33}\mgFlag{060}\mgRule
+An integer matrix is \emph{totally unimodular} if every square
+submatrix has determinant in \(\{0,1,-1\}\). We include the
+empty determinant \(1\).
+\end{definition}
+
+\mgSet{\mgFlag{061}\mgRule Integral right-hand sides and vertices\\*\mgFlag{062}\mgRule The integer hull of a polyhedron}
+\begin{theorem}[Integer right-hand sides]\label{p205:integer-hull} {\small\sffamily\color{MGgreen}\mgSee{060}.}\enspace
+Let \(A\) be totally unimodular and \(b\) integer.
+Every vertex of \(P=\{x:Ax\le b\}\) is integral. In fact
+\(P=\operatorname{conv}(P\cap\mathbb Z^n)\), with the empty
+hull interpreted as empty. For nonempty \(P\), a finite
+linear optimum has an integer optimizer if \(P\) is pointed,
+in particular if it is bounded.
+\end{theorem}
+
+\begin{proof}\mgWork{060}
+Selecting rows and columns by arbitrary index maps gives the
+same minor test as selecting distinct indices. If either map
+repeats an index, two rows or two columns agree and the
+determinant is zero. This proves closure under submatrices
+and repetitions. Transposition preserves determinants, while
+permutations and row sign changes affect at most the sign.
+Transposition and bijective reindexing are reversible.
+We may also append any number of zero rows or signed coordinate
+rows. A minor using such a row vanishes if the row restricts to
+zero, and otherwise expansion along the row gives a smaller
+minor up to sign. Induct down to an original minor or the empty
+determinant \(1\). These arguments test only finite minors and
+allow arbitrary ambient row and column index sets, including
+empty ones. These facts cover bounds, and cover replacing an equality
+%
+%
+%
+%
+%
+row by two opposite inequalities.
+
+\mgWork{061}At a vertex take \(n\) independent active rows by
+Theorem~\ref{p205:W32}. Their square matrix has determinant
+\(\pm1\), so Cramer's rule expresses every coordinate as an integer.
+\mgWork{062}Now for any \(x\in P\), add the coordinate box
+\(\lfloor x_i\rfloor\le z_i\le\lceil x_i\rceil\) on the variable
+\(z\). This is a nonempty bounded polyhedron with integer right-hand
+side and a totally unimodular constraint matrix. Its vertices are
+integral and lie in \(P\), and its vertex hull contains \(x\)
+by Theorem~\ref{p205:W32}. This argument also works if \(P\) contains
+a line. The reverse hull inclusion follows from convexity. Finally
+a finite optimum on pointed \(P\) has an integral optimal vertex by
+Theorem~\ref{p205:W32} and the active-row argument above.
+For nonempty bounded \(P\), both extrema are finite because a
+linear functional is bounded on a bounded set. Also such a set
+contains no line, so the conclusion applies to both extrema.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Hoffman--Kruskal criterion]\label{p205:W34}\mgFlag{063}\mgRule
+An integer matrix \(A\) is totally unimodular exactly when every
+polyhedron \(\{x:x\ge0,\ Ax\le b\}\) with integral \(b\) has
+integral vertices.
+\end{theorem}
+
+\begin{proof}\mgWork{063}
+The forward direction follows by adjoining \(-I\) and applying
+Theorem~\ref{p205:integer-hull}. For the converse, suppose that
+a nonsingular submatrix \(B\) on row set \(I_0\) and column set
+\(J_0\) has determinant of absolute value at least two. There is
+an integer vector \(q\) with \(B^{-1}q\) nonintegral. Indeed, if
+every column \(B^{-1}e_i\) were integral, the determinant of
+\(B^{-1}\) would be an integer. Choose an integer vector \(k\)
+so that \(z=B^{-1}q+k\) has positive entries, and set
+\(x_{J_0}=z\), \(x_{J_0^c}=0\). On \(I_0\) use the integer right-hand
+side \(q+Bk\), and on all other rows use the ceilings of the
+row products \(a_i^{\mathsf T}x\). The resulting point is feasible,
+with \(I_0\) and all the coordinate rows on \(J_0^c\) active.
+A vector annihilated by these rows must first vanish on \(J_0^c\)
+and then vanish on \(J_0\) by invertibility of \(B\). Thus \(x\)
+is a vertex, contradicting integrality.
+\end{proof}
+
+\mgSet{\mgFlag{066}\mgRule Unimodularity of incidence matrices\\*\mgFlag{067}\mgRule Integrality for bounded flows\\*\mgFlag{068}\mgRule Matching polytopes of a bipartite graph}
+\phantomsection\label{p205:allowedpairs}For the bipartite assertions here and in Chapter~\ref{p205:ch08},
+take the vertex set to be a disjoint union \(L\sqcup R\) of finite
+parts, retaining isolated vertices. The allowed pairs \(E\subseteq
+L\times R\) are the edge coordinates. The map \(ij\mapsto\{i,j\}\)
+is a bijection to the edges of the associated simple graph,
+since the part labels recover the order of the endpoints. Its
+image and inverse image therefore identify subsets of allowed
+pairs with edge sets in this graph.
+
+For \(M\subseteq E\) the indicator \(\mathbf 1_M\) takes the value
+one on \(M\) and zero elsewhere. With \(A_{ve}=1\) at each of the
+two endpoints of \(e\) and \(0\) elsewhere, the load
+\((Ax)_v=\sum_{e\ni v}x_e\) at \(x=\mathbf 1_M\) is the degree
+in \(M\). Positive degree means covered. A matching uses no
+endpoint twice, equivalently all its degrees are at most one.
+It is perfect if every vertex is covered, equivalently all
+degrees are one. The empty set is a matching.
+
+In the subgraph convention take exactly the covered vertices
+and the chosen edges. A matching gives each such vertex a
+unique neighbor. Conversely a subgraph with that property has
+precisely its edge endpoints as vertices, so reading off its
+allowed pairs and forming the subgraph again recovers it.
+This correspondence preserves perfect matchings, which cover
+the entire original vertex set.
+\begin{theorem}[Network and bipartite integrality]\label{p205:W35} {\small\sffamily\color{MGgreen}\mgSee{065}.}\enspace
+The node--arc incidence matrix of a finite directed network and the
+unsigned vertex--edge incidence matrix of a finite bipartite graph
+are totally unimodular. If \(B\) is a node--arc incidence matrix
+using the net-outflow sign, \(b,\ell,u\) are integral and the bounds
+are finite, all vertices of
+\[
+             \{f:Bf=b,\ \ell\le f\le u\}
+\]
+are integral. A nonempty such polyhedron has an integral optimizer
+for every linear objective. For a bipartite graph \((V,E)\), the
+matching polytope is exactly
+\[
+ \left\{x\in\mathbb R^E:x\ge0,\
+              \sum_{e\ni v}x_e\le1\ \text{for every }v\in V\right\}.
+\]
+Replacing every degree inequality by equality gives the hull of
+perfect matchings. Here a matching polytope denotes the convex
+hull of the respective incidence vectors.
+\end{theorem}
+
+\begin{proof}\mgWork{066}
+A nonloop arc contributes \(+1\) at its tail and \(-1\) at its
+head. A loop has zero column. The empty minor has determinant
+one. In a square submatrix of positive order with distinct
+row and column indices, a column
+with at most one nonzero entry allows determinant expansion.
+If every column has two nonzero entries, the row sum is zero,
+and the determinant vanishes. Induction gives total unimodularity,
+also for parallel arcs. Only the minor itself has to be finite.
+For a bipartite graph, negating the rows
+of one part gives the directed incidence matrix of the
+orientation from the other part.
+
+\mgWork{067}Equality and bound constraints preserve the minor property by
+the closure rules in Theorem~\ref{p205:integer-hull}. This gives the flow assertions, since the bounds give a bounded set and an
+inconsistent system has no vertices. Thus when feasible,
+both a minimum and a maximum are achieved at integral vertices.
+Only the arc set needs to be finite here. Outside the finite
+set of endpoints the balance equations have zero left side,
+so they are either redundant or inconsistent.
+\mgWork{068}In the bipartite systems each nonnegative
+edge coordinate is at most one by either of its incident vertex
+constraints. The polyhedra are bounded, so each is the hull of
+its integral vertices. Integral feasible points are precisely
+the required zero-one matching vectors, or perfect matching
+vectors in the equality case. If there is no perfect matching,
+the latter polyhedron is empty, because otherwise it has an
+integral vertex.
+\end{proof}
+
+\mgSet{\mgFlag{069}\mgRule A fractional vertex on the triangle}
+\begin{example}[The degree relaxation on a triangle]
+\mgWork{069}Order the edges as \(01,12,20\), which lists each unordered pair
+of distinct vertices exactly once. Set each edge coordinate to
+\(1/2\). These coordinates are nonnegative, and the three degree inequalities
+are equalities. The active
+equations are \(x_1+x_2=x_2+x_3=x_3+x_1=1\), with the unique
+solution \((1/2,1/2,1/2)\). Thus this is a fractional vertex.
+Any two distinct edges share a vertex, so every matching has at
+most one edge. Thus every point of the matching hull has coordinate
+sum at most one, whereas the fractional vertex has sum \(3/2\).
+\end{example}

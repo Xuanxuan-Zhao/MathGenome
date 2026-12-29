@@ -1,0 +1,574 @@
+\chapter{Complexes, homotopies, and resolutions}
+\label{p103:ch10}
+
+The module proofs in this chapter work over an arbitrary unital ring
+on either fixed side. For chain complexes the differential lowers
+degree. For cochain complexes it raises degree. Terms outside a
+specified range are zero. Our signs for shifts and tensor products
+will also be used in Chapter~\ref{p103:ch11}.
+We may index by all integers, extending by zero modules and
+zero maps as needed. More generally the degree set can have
+a relation giving at most one outgoing and at most one incoming
+arrow per degree. Maps off these arrows are zero and every
+composite of successive differentials is zero. Along any
+injective relabeling preserving arrows, keep the original
+terms and maps under their canonical identifications, put
+zero terms outside the image and make all remaining maps zero.
+A zero term forces both incident maps to vanish. In particular
+extension from nonnegative degrees to the integers has support
+in the nonnegative degrees, for either grading. This preserves the original cycles and
+boundaries, using zero for an absent predecessor or successor.
+
+\section{Homology and homotopy}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Complexes and homology]\label{p103:ALG-10-C01-R01}\mgFlag{137}\mgRule \mgWork{137}
+%
+A chain complex \(C\) is a family of modules \(C_n\) with maps
+\(d_n:C_n\to C_{n-1}\) satisfying \(d_{n-1}d_n=0\). Its cycles and
+boundaries in degree \(n\) are \(Z_n(C)=\ker d_n\) and
+\(B_n(C)=\operatorname{im}d_{n+1}\), and its homology is
+\(H_n(C)=Z_n(C)/B_n(C)\). The corresponding definitions for
+\(d^n:C^n\to C^{n+1}\) are \(Z^n(C)=\ker d^n\),
+\(B^n(C)=\operatorname{im}d^{n-1}\), and \(H^n(C)=Z^n(C)/B^n(C)\).
+A complex is acyclic if all these quotients vanish, equivalently
+if the boundaries equal the cycles everywhere. For any of the
+index sets above, use the kernel of the outgoing map and
+image of the incoming map. Their inclusion follows from
+\(d^2=0\). Taking the inverse image of the boundaries along
+the inclusion of the cycles thus gives the same boundaries
+inside the cycle module.
+\end{definition}
+
+A chain map \(f:C\to D\) consists of maps \(f_n\) commuting with the
+differentials. This commutation carries cycles to cycles and
+boundaries to boundaries, so \(H_n(f)[z]=[f_n(z)]\) is well defined.
+This formula preserves the identity, composition, and addition.
+The cochain construction uses the same formula in degree \(n\).
+Two cycles have equal class exactly when their difference is a
+boundary, in either grading.
+A map inducing isomorphisms in all degrees is a
+\emph{quasi-isomorphism}. See \cite[\S1.1]{weibel} and
+\cite[\S6.1]{rotman}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Homotopy invariance and contraction]\label{p103:ALG-10-C01-R02}\mgFlag{138}\mgRule
+%
+If chain maps \(f,g:C\to D\) satisfy
+\[
+ f_n-g_n=d_{n+1}^D s_n+s_{n-1}d_n^C,\qquad s_n:C_n\to D_{n+1},
+\]
+they induce the same map on homology. A chain homotopy equivalence
+therefore induces isomorphisms. The same statements hold for
+cochain complexes, with \(s\) lowering degree. A complex is
+contractible, meaning that its identity is homotopic to zero, if and
+only if it is acyclic and the short exact sequences
+\[
+ 0\longrightarrow Z_n(C)\longrightarrow C_n
+ \xrightarrow{d_n} Z_{n-1}(C)\longrightarrow 0
+\]
+split in every degree.
+\end{theorem}
+
+\begin{proof}\mgWork{138}
+On a cycle \(z\), the difference \(f_n(z)-g_n(z)=d_{n+1}^D s_n(z)\)
+is a boundary. If \(gf\) and \(fg\) are homotopic to the respective
+identities, the induced maps are inverse by functoriality.
+For a contracting homotopy, every cycle \(z\) equals \(d s(z)\), and
+\(s\) restricted to the cycles is a section of the displayed map
+in the adjacent degree. Conversely, write \(C_n=Z_n\oplus Z_{n-1}\)
+using the sections. In these coordinates \(d_n(z,w)=(w,0)\), and
+\(s_n(z,w)=(0,z)\) gives \(d s+s d=1\).
+The cycle calculation also proves homotopy invariance, and
+therefore acyclicity of contractible complexes, for the general
+index sets above. Use homotopy components in the reverse
+direction of each arrow and zero for absent components.
+Replacing \(C^n\) by \(C_{-n}\) gives the cochain statements.
+\end{proof}
+
+For example, place
+\(0\to\mathbb Z/2\xrightarrow{1\mapsto 2}\mathbb Z/4
+\to\mathbb Z/2\to0\) in chain degrees \(2,1,0\), with last differential reduction modulo \(2\). It is acyclic
+but fails to be contractible. A lift of \(1\) along the last
+surjection has order four and hence cannot define a section.
+For the general statements see \cite[\S1.4]{weibel} and
+\cite[Theorem 6.14 and Proposition 6.15]{rotman}.
+
+\section{The homology sequence and mapping cones}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Long exact homology and cohomology sequences]\label{p103:ALG-10-C01-R03}\mgFlag{139}\mgRule
+%
+A degreewise short exact sequence of complexes
+\(0\to A\xrightarrow{i}B\xrightarrow{p}C\to0\) gives a natural long
+exact homology sequence with connecting maps
+\(\partial:H_n(C)\to H_{n-1}(A)\). In cohomology the connecting map
+is \(H^n(C)\to H^{n+1}(A)\).
+\end{theorem}
+
+\begin{proof}\mgWork{139}
+For a cycle \(c\in C_n\), choose \(b\in B_n\) with \(p b=c\).
+Then \(p(db)=0\), so there is a unique \(a\in A_{n-1}\) with
+\(i a=db\). Injectivity of \(i\) and \(d^2=0\) give \(da=0\).
+Replacing \(b\) by \(b+i a'\) changes \(a\) by \(da'\).
+Replacing \(c\) by \(c+dc'\) can be accompanied by replacing \(b\)
+by \(b+db'\), for a lift \(b'\) of \(c'\), and leaves \(a\)
+unchanged. Thus \(\partial[c]=[a]\) is well defined and additive
+and linear, since sums and scalar multiples of lifts are lifts.
+
+At \(H_n(B)\), suppose \(b\) is a cycle with \(p b=dc'\).
+Lift \(c'\) to \(b'\), and then \(b-db'\) comes from a cycle in
+\(A_n\). Conversely \(p i=0\). At \(H_n(C)\), if
+\(\partial[c]=0\), write the associated \(a=da'\). Then \(b-i a'\)
+is a cycle lifting \(c\). The converse follows by choosing a cycle
+lift. At \(H_{n-1}(A)\), if \(i a=db\), the element \(p b\) is a
+cycle and connects to \([a]\). Conversely a connecting class has
+image a boundary by construction. These three chases repeat in
+each degree. A commuting map of short exact sequences carries a lift
+and its differential to the corresponding lift and differential in
+the other sequence, giving naturality. Reindexing with
+\(C_n=C^{-n}\) gives the cochain case and its stated degree.
+In particular a connecting map is injective if the term just
+before its source vanishes, and surjective if the term just
+after its target vanishes. Zero extensions outside a specified
+range therefore give the endpoint assertions by exactness.
+In general let \(n\to m\) be any arrow in the degree set above.
+The same lift calculation uses only this arrow and its neighbors
+and specifies a unique connecting map since every class has a
+cycle representative. A term outside the support has zero homology.
+In the segment
+\[
+ H_n(A)\to H_n(B)\to H_n(C)\to H_m(A)\to H_m(B),
+\]
+a zero term \(T_i\) forces \(T_{i+1}\to T_{i+2}\) to be
+injective and \(T_{i-2}\to T_{i-1}\) to be surjective,
+whenever present, by exactness at the adjacent terms.
+\end{proof}
+
+This is the complex application of the snake construction in
+Theorem~\ref{p103:ALG-10-C01-R04}. The lift calculation specifies the
+sign used here. See \cite[Theorem 1.3.1]{weibel} and
+\cite[Theorems 6.10 and 6.13]{rotman}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Shift and cone criterion]\label{p103:ALG-10-C01-S01}\mgFlag{140}\mgRule
+%
+The chain shift has \(C[1]_n=C_{n-1}\) and differential \(-d_C\).
+For \(f:C\to D\) the mapping cone is
+\[
+ \operatorname{Cone}(f)_n=D_n\oplus C_{n-1},\qquad
+ d(y,x)=(d_D y+f(x),-d_C x).
+\]
+There is a short exact sequence \(0\to D\to\operatorname{Cone}(f)
+\to C[1]\to0\). The connecting map
+\(H_n(C[1])\to H_{n-1}(D)\) identifies with \(H_{n-1}(f)\).
+Consequently \(f\) is a quasi-isomorphism if and only if its cone
+is acyclic. The cochain cone of \(u:Y\to X\) has
+\(\operatorname{Cone}(u)^n=X^n\oplus Y^{n+1}\) with
+\(d(x,y)=(d_Xx+u(y),-d_Yy)\) and satisfies the same criterion.
+\end{theorem}
+
+\begin{proof}\mgWork{140}
+In the first component of \(d^2(y,x)\), the terms involving \(x\)
+are \(d_Df(x)-f(d_Cx)=0\). The second component is zero by \(d_C^2=0\).
+The injection and projection onto the indicated summands are chain
+maps. In each degree the inclusion has a retraction and the
+projection has a section by the direct-sum coordinates, even
+though these splittings need not be chain maps. Negation of
+the differential preserves both kernel and image, giving
+\(H_n(C[1])=H_{n-1}(C)\). Lift the class of a cycle \(x\in C_{n-1}\) to \((0,x)\).
+Its differential is \((f(x),0)\), giving the connecting map.
+If \(H(f)\) is an isomorphism in all degrees, exactness on
+either side of \(H_n(\operatorname{Cone}(f))\) makes both
+arrows incident with this group zero. Exactness at the group
+itself then forces it to vanish. Conversely vanishing of the
+cone groups makes each connecting map injective and surjective.
+More generally, at each arrow \(n\to m\) the cone coordinates
+are \(D_n\oplus C_m\), with inverse given by adding the two
+inclusions. Along two successive arrows the same differential
+formula holds. If every index has a successor the shift,
+projection and degreewise split sequence are defined as above
+using that successor. If each also has a predecessor the shift
+identifies homology via the same cycle representatives. The
+connecting calculation and acyclicity criterion then apply at
+every index, as does the contraction below for the identity.
+For cochains the shifted term is \(Y^{n+1}\) with differential
+\(-d_Y\), and a lift \((0,y)\) has differential \((u(y),0)\)
+for a cocycle \(y\). Thus the same argument applies.
+%
+%
+%
+\end{proof}
+
+The cone of \(1_C\) is contractible, with homotopy
+\((y,x)\mapsto(0,y)\). Indeed \(ds(y,x)=(y,-d_Cy)\) and
+\(sd(y,x)=(0,d_Cy+x)\), so \(ds+sd=1\).
+A quasi-isomorphism need not be a homotopy
+equivalence. The augmentation
+\((\mathbb Z\xrightarrow{2}\mathbb Z)\to(\mathbb Z/2)[0]\)
+is a quasi-isomorphism, but every chain map in the reverse direction
+is zero. Multiplication by \(2\) is injective with cokernel
+\(\mathbb Z/2\), so the augmentation induces the claimed
+isomorphisms. A reverse degree-zero map vanishes because
+\(\mathbb Z\) has no nonzero element killed by \(2\). Thus no reverse chain map can induce the inverse in
+degree zero. Compare \cite[\S1.5]{weibel}.
+
+\section{Total complexes and acyclic assembly}
+
+\mgSet{\mgFlag{141}\mgRule Assembly by total degree\\*\mgFlag{177}\mgRule Total complexes and signs\\*\mgFlag{178}\mgRule Assembly for chain complexes\\*\mgFlag{179}\mgRule Assembly for cochain complexes}
+\begin{theorem}[First-quadrant assembly]\label{p103:ALG-10-C01-S02}
+%
+Suppose a bicomplex \(E_{p,q}\) has commuting horizontal and vertical
+chain differentials \(d_h,d_v\), and is supported in the first
+quadrant, allowing a fixed translation of that quadrant. The
+direct-sum total complex is
+\[
+ \operatorname{Tot}(E)_n=\bigoplus_{p+q=n} E_{p,q},
+ \qquad d|_{E_{p,q}}=d_h+(-1)^p d_v .
+\]
+If all columns are acyclic, its total complex is acyclic. The same
+holds if all rows are acyclic. These assertions also hold for
+commuting first-quadrant cochain differentials and the indicated
+cochain totalization. If the given differentials anticommute,
+their ordinary sum is the total differential instead.
+\end{theorem}
+
+\begin{proof}\mgWork{141}
+\mgWork{177}For arbitrary integer indices the algebraic direct sum on a
+diagonal realizes the coproduct, since a family of maps out
+of its summands extends uniquely by finite addition. Thus the
+canonical comparison with a coproduct total sends each
+inclusion to the coordinate inclusion \(\iota_{p,q}\).
+Write \(\pi_{p,q}\) for coordinate projection. Its composite
+with an inclusion is the identity on the matching summand
+and zero otherwise. Every \(z\) is the finite sum of
+\(\iota_{p,q}\pi_{p,q}z\) over its support, so equality of all
+projections tests equality of elements and equality on all
+inclusions tests equality of maps out. Applying the displayed
+differential on these inclusions gives
+\[
+ \begin{aligned}
+ (dz)_{p,q}&=d_h z_{p+1,q}+(-1)^p d_v z_{p,q+1}
+                  &&\text{for chains},\\
+ (dz)_{p,q}&=d_h z_{p-1,q}+(-1)^p d_v z_{p,q-1}
+                  &&\text{for cochains}.
+ \end{aligned}
+\]
+For support in \(p\ge a,\ q\ge b\) only \(a\le p\le n-b\)
+can contribute in degree \(n\), a finite interval which is
+empty for \(n<a+b\).
+The direct-sum calculation also works for an integer index
+shape admitting tensor signs. This means the two moves from
+\((p,q)\) go to the prescribed successor total degree when
+defined, with vertical term multiplied by a unit
+\(\epsilon(p)\in\{1,-1\}\) changing sign along each horizontal
+arrow. A summand landing off a requested diagonal contributes
+zero there. With these signs the two mixed composites cancel.
+For anticommuting maps twisting each column by \(\epsilon(p)\)
+likewise converts the signs, since its square is one.
+In the displayed chain and cochain formulas the two cross
+terms cancel, since the horizontal differential changes \(p\) by one.
+\mgWork{178}Suppose columns are acyclic, and let \(z\) be a chain cycle
+on a total diagonal. If it is zero there is nothing to prove. At its largest horizontal
+index \(p\), the equation \(dz=0\) implies \(d_vz_{p,q}=0\) because
+there is no horizontal contribution from index \(p+1\).
+Choose \(w\in E_{p,q+1}\) with
+\((-1)^p d_vw=z_{p,q}\). Subtracting \(dw\) removes the component
+at \(p\) and changes only the component at \(p-1\).
+There is a lower bound for \(p\), so this procedure expresses
+the cycle as a finite boundary sum.
+\mgWork{179}For cochains start at the smallest
+\(p\) and lift vertically from degree \(q-1\). Subtracting the
+total coboundary then changes only the next index \(p+1\).
+On the fixed diagonal there is an upper bound for \(p\), and a
+cycle at the lowest vertical degree is zero if it has no
+predecessor. This proves termination in that case as well.
+For rows, interchange the two indices and multiply the summand
+\(E_{p,q}\) by \((-1)^{pq}\). This gives an isomorphism of total
+complexes since an index shift by one changes that sign by
+\((-1)^p\) or \((-1)^q\).
+Explicitly the flip on \((p,q)\) followed by the reverse flip
+has factor \((-1)^{2pq}=1\). The horizontal term after a flip
+becomes vertical with sign \((-1)^q\), agreeing with
+\((-1)^{(p\pm1)q}/(-1)^{pq}\), and likewise the vertical term
+becomes horizontal. Thus it identifies the quotient homology
+in either grading.
+
+For anticommuting differentials, keep \(d_h\) and replace
+\(d_v\) in column \(p\) by \((-1)^p d_v\). This gives commuting
+differentials, since the change of horizontal degree reverses
+the extra sign. The signed total for this new bicomplex is
+exactly the original ordinary sum \(d_h+d_v\). Each column
+has unchanged cycle and boundary modules because the multiplying
+sign is a unit, and the rows are unchanged. Thus either original
+acyclicity hypothesis suffices, for chains and cochains in
+every integer degree, by applying the preceding argument to
+the twisted bicomplex.
+\end{proof}
+\mgSet{\mgFlag{142}\mgRule Assembly with an augmentation}
+\begin{corollary}[Assembly with augmentation]
+For a horizontal augmentation suppose the bicomplex is supported
+in \(p\ge0,\ q\ge b\) before augmentation, where \(b\) is any integer.
+Require commuting squares also along the new edge at \(p=-1\).
+If every augmented row is exact, the chain augmentation
+\(\operatorname{Tot}(E)\to Y\), respectively the cochain
+augmentation \(Y\to\operatorname{Tot}(E)\), is a quasi-isomorphism.
+For a vertical augmentation use \(p\ge a,\ q\ge0\) with any integer
+\(a\), the edge at \(q=-1\) and exact augmented columns instead.
+\end{corollary}
+\begin{proof}\mgWork{142}
+Splitting a total element into its column \(-1\) component
+and the sum in nonnegative columns only requires vanishing
+to the left of \(-1\). Projecting and adding the two parts
+are inverse by finite support. The comparison maps themselves
+only use the differential between columns \(0\) and \(-1\)
+and the truncation retaining nonnegative columns. Their
+verification below requires no bounds or acyclicity.
+The augmented total, supported in a translated quadrant, is
+acyclic by the preceding theorem. Apply the cone criterion.
+For example, augment a chain bicomplex in the horizontal direction
+to a column \(Y_q\) at \(p=-1\). Write \(X\) for the unaugmented
+total and \(f:X\to Y\) for the map induced by augmentation. On the
+augmented total in degree \(n-1\), the coordinates are
+\(Y_n\oplus X_{n-1}\) and the differential is
+\((y,x)\mapsto(-d_Yy+f(x),d_Xx)\). Shifting it by \([1]\)
+and changing the sign on \(x\) identifies it with
+\(\operatorname{Cone}(f)\). Thus exact augmented rows imply that
+\(f\) is a quasi-isomorphism. In the cochain direction an
+augmentation \(Y^q\to E_{0,q}\) from \(p=-1\) produces
+\(Y^{n+1}\oplus X^n\) in total degree \(n\), with differential
+\((y,x)\mapsto(-d_Yy,f(y)+d_Xx)\). Reordering the summands gives
+\(\operatorname{Cone}(Y\to X)\), so this comparison too is a
+quasi-isomorphism. In both cases the comparison uses the augmentation at
+\(p=0\) and zero on the other components. The vertical sign at
+\(p=0\) is positive, and the composite of two consecutive
+horizontal arrows including the augmentation is zero. Together with the assumed commutation on the augmentation
+edge these
+show that the comparison commutes
+with differentials. The column version follows by the
+same signed interchange of indices. Compare
+\cite[\S1.2 and Lemma 2.7.3]{weibel}.
+\end{proof}
+
+\section{Resolutions and comparison}
+
+\mgSet{\mgFlag{143}\mgRule Projective resolutions\\*\mgFlag{144}\mgRule Injective resolutions}
+\begin{theorem}[Free, projective, and injective resolutions]\label{p103:ALG-10-C02-R01}
+%
+Every module \(A\) has a free and hence a projective resolution
+\(\cdots\to P_1\to P_0\to A\to0\) and an injective resolution
+\(0\to A\to I^0\to I^1\to\cdots\). In a resolution the augmented
+sequence is exact. When taking the homology of the resolution as
+a complex, the term \(A\) and the augmentation are deleted.
+\end{theorem}
+
+\begin{proof}\mgWork{143}
+Send the basis of a free module on the underlying set of \(A\) to
+the corresponding elements of \(A\). Repeat on its kernel and then
+on each subsequent kernel. The differential is the new surjection
+followed by the inclusion of the kernel. This identifies its image
+with the previous kernel at each step.
+After deleting the augmentation, all positive homology groups
+vanish and \(\epsilon:P_0\to A\) induces
+\(P_0/\operatorname{im}d_1\simeq A\). For a map of augmented
+resolutions the square with \(\epsilon\) makes this identification
+natural, on either module side.
+
+\mgWork{144}For the dual construction use the enough-injectives argument of
+Theorem~\ref{p103:ALG-03-C02-S03}. Recall its concrete form.
+The group \(\mathbb Q/\mathbb Z\) is injective by divisibility and
+Baer's criterion over \(\mathbb Z\). A nonzero element of an
+abelian group is detected by a homomorphism to this group, first
+on its cyclic subgroup, then by extending the homomorphism.
+For left modules the coinduced module
+\(J=\operatorname{Hom}_{\mathbb Z}(R,\mathbb Q/\mathbb Z)\) has
+action \((r f)(s)=f(sr)\). Evaluation at \(1\) identifies
+\(\operatorname{Hom}_R(A,J)\) with
+\(\operatorname{Hom}_{\mathbb Z}(A,\mathbb Q/\mathbb Z)\).
+The inverse sends \(\chi\) to \(a\mapsto(s\mapsto\chi(sa))\).
+This gives extension along every monomorphism, so \(J\) is
+injective. The product of copies of \(J\) indexed by those
+homomorphisms is injective by extending each component, and the
+product evaluation map embeds \(A\). Right modules use the
+opposite ring. Now embed the cokernel of \(A\hookrightarrow I^0\)
+into \(I^1\), and repeat on successive cokernels. The resulting
+augmented cochain sequence is exact.
+Deleting the initial injection \(\eta:A\to I^0\) leaves zero
+positive cohomology and identifies \(A\) by \(\eta\) with
+\(H^0(I)=\ker(I^0\to I^1)\). The augmentation square again
+proves naturality for maps of these resolutions.
+\end{proof}
+
+See \cite[\S\S2.2--2.3]{weibel} and
+\cite[\S6.1, Proposition 6.4]{rotman}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Comparison and homotopy uniqueness]\label{p103:ALG-10-C02-R02}\mgFlag{145}\mgRule
+%
+A module map \(u:A\to B\) lifts to a chain map from any projective
+resolution \(P\) of \(A\) to any resolution \(Q\) of \(B\).
+Any two lifts are homotopic. Dually \(u\) extends to a map from
+any cochain resolution of \(A\) to any injective cochain resolution
+of \(B\), unique up to homotopy. Two projective resolutions of
+one module are homotopy equivalent, as are two injective
+resolutions. Applying a covariant or contravariant additive functor to modules or abelian groups and then taking homology gives functorial maps independent
+of these choices, up to canonical natural isomorphism.
+\end{theorem}
+
+\begin{proof}\mgWork{145}
+Lift \(u\epsilon_P\) along \(Q_0\to B\) using projectivity of
+\(P_0\). Treat the augmentation as \(d_0\) during the induction.
+If the lift has been constructed through degree \(n-1\), the map
+\(f_{n-1}d_n^P\) takes values in \(\ker d_{n-1}^Q\), by the
+preceding chain equation. Exactness gives an epimorphism
+\(Q_n\to\ker d_{n-1}^Q\). Projectivity lifts the map to \(f_n\).
+
+For two lifts \(f,g\), set \(s_{-1}=0\). Suppose the homotopy
+equations hold in lower degrees. The residual
+\(r_n=f_n-g_n-s_{n-1}d_n^P\) lies in \(\ker d_n^Q\).
+For \(n=0\) this follows from equality after augmentation.
+For \(n>0\), substitute the equation for \(f_{n-1}-g_{n-1}\)
+into \(d_n^Q r_n\). The only remaining term contains
+\(d_{n-1}^P d_n^P=0\). Lift \(r_n\) along
+\(Q_{n+1}\to\ker d_n^Q\) to obtain \(s_n\).
+For cochain resolutions \(A\to X^\bullet\) and
+\(B\to I^\bullet\) with \(I^n\) injective, first extend the map
+on \(A\) to \(X^0\to I^0\). Having constructed \(f^n\), define
+a map on \(\operatorname{im}d_X^n\) by
+\(d_X^n x\mapsto d_I^n f^n x\). This kills ambiguity on
+\(\ker d_X^n\) by exactness and the preceding square, so it
+extends to \(X^{n+1}\to I^{n+1}\). For two lifts take \(s^0=0\).
+The difference \(f^n-g^n-d_I^{n-1}s^n\), omitting the last
+term for \(n=0\), kills \(\ker d_X^n\), by the agreement on
+\(A\) or the preceding homotopy equation and \(d_I^2=0\).
+It thus factors through \(\operatorname{im}d_X^n\), and extending
+to \(X^{n+1}\to I^n\) gives \(s^{n+1}\) as required.
+%
+%
+
+Lifts of an identity in both directions compose to lifts of the
+identity, so their composites are homotopic to identity maps.
+Additive functors preserve the homotopy equation, with degrees
+reversed for a contravariant functor. The homotopy invariance
+theorem then gives the comparison isomorphisms after taking
+homology. A lift of a composite and the composite of lifts lift
+the same map, which proves the functoriality and the compatibility
+of the comparison isomorphisms.
+A sum of lifts lifts the sum, so the induced maps are additive.
+For three resolutions the two successive comparisons compose
+to the direct comparison because both lift the same identity.
+\end{proof}
+
+Compare \cite[Comparison Theorems 2.2.6 and 2.3.7]{weibel} and
+\cite[Theorem 6.16]{rotman}.
+
+\mgSet{\mgFlag{146}\mgRule The horseshoe lemma\\*\mgFlag{147}\mgRule Naturality of the horseshoe construction}
+\begin{theorem}[Horseshoe construction]\label{p103:ALG-10-C02-S01}
+%
+Given a short exact sequence \(0\to A'\to A\to A''\to0\) and projective resolutions
+\(P'\) and \(P''\) of the outside terms, there is a projective
+resolution \(P\) of \(A\) and a short exact sequence of resolutions
+\(0\to P'\to P\to P''\to0\), split in every nonaugmented degree,
+with \(P_n=P'_n\oplus P''_n\). There is a dual construction for
+injective resolutions. A map between short exact sequences lifts
+to a commuting diagram of the chosen horseshoe resolutions.
+\end{theorem}
+
+\begin{proof}\mgWork{146}
+At stage \(n\) let \(0\to K'_n\xrightarrow{i}K_n\to K''_n\to0\)
+be the exact sequence of current kernels, with \(K_0=A\) and
+the analogous convention outside. The given resolutions
+provide epimorphisms \(p':P'_n\to K'_n\) and \(p'':P''_n\to K''_n\).
+Choose a lift \(\ell:P''_n\to K_n\) of \(p''\), and define
+\(p:P_n\to K_n\) by \(p(x,y)=i p'(x)+\ell(y)\).
+For \(k\in K_n\), first lift its image in \(K''_n\) to \(y\).
+Then lift \(k-\ell(y)\) from \(K'_n\) to \(x\).
+Thus \(p\) is surjective. Projection on the second coordinate
+sends \(\ker p\) onto \(\ker p''\). If \(p'' y=0\), choose
+\(x\) with \(i p' x=-\ell y\). The kernel of that projection is
+\(\ker p'\) in the first summand. This gives the next short exact
+sequence of kernels. The differential \(P_n\to P_{n-1}\) for
+\(n>0\) is \(p\) followed by the inclusion \(K_n\subseteq P_{n-1}\).
+Its image is the preceding kernel, giving exactness and \(d^2=0\).
+The diagonal blocks are the prescribed differentials. Its
+off-diagonal block is the first component of the chosen lift
+\(\ell\) into \(K_n\subseteq P'_{n-1}\oplus P''_{n-1}\).
+The lower-left block is zero.
+
+For injectives start with the given sequence and at each stage
+write the current exact sequence as
+\(0\to L'\xrightarrow{i}L\xrightarrow{\pi}L''\to0\).
+Let \(j':L'\to I'\), \(j'':L''\to I''\) be the given outside
+injections. Extend \(j'\) to \(e:L\to I'\). Then
+\(j=(e,j''\pi):L\to I'\oplus I''\) is injective since a kernel
+element lies in \(i(L')\) and \(ei=j'\). The diagram with the
+split row \(I'\to I'\oplus I''\to I''\) gives a short exact
+sequence of cokernels by the snake lemma. Iterate on that row.
+Each differential is the quotient onto the current cokernel
+followed by its injection, giving exactness with the prescribed
+outside differentials. The finite direct sums are injective.
+Only the nonaugmented degrees are asserted to split.
+
+\mgWork{147}These arguments apply to any chosen diagrams with the
+indicated degreewise coordinates. Indeed the differential
+or augmentation in each given middle term induces the surjection
+onto the current kernel or the injection from the current
+cokernel by exactness. Restricting that surjection to the
+second summand recovers the chosen lift, or projecting that
+injection to the first recovers the extension.
+For naturality, suppose the maps of syzygies through stage \(n\)
+are known. Choose lifts \(\alpha:P'_n\to\widetilde P'_n\) and
+\(\gamma:P''_n\to\widetilde P''_n\) of the outside maps.
+If \(u:K_n\to\widetilde K_n\) is the middle map, then
+\(u\ell-\widetilde\ell\gamma\) lands in
+\(\widetilde K'_n\). Lift that difference to a map
+\(t:P''_n\to\widetilde P'_n\). The middle lift is
+\((x,y)\mapsto(\alpha x+t y,\gamma y)\).
+It commutes with the three epimorphisms and hence induces the
+next diagram of kernels. This starts at the module maps and
+constructs a compatible diagram in all degrees. Different choices
+induce the same maps on homology after an additive functor by
+the comparison theorem. For the injective construction let \(u',u,u''\) be the maps
+of current cokernels, with the module maps used initially.
+Choose \(\alpha:I'\to\widetilde I'\) and
+\(\gamma:I''\to\widetilde I''\) extending the outside squares.
+The difference \(\widetilde e u-\alpha e\) vanishes on \(i(L')\).
+It descends to \(L''\) and extends across \(j''\) to
+\(t:I''\to\widetilde I'\) by injectivity. Thus
+\((x,y)\mapsto(\alpha x+ty,\gamma y)\) commutes with the
+injections, induces the next cokernel diagram and completes
+the induction.
+\end{proof}
+
+This degreewise splitting is the reason an additive functor
+preserves the short exact sequence of resolutions even when the
+functor itself fails to be exact on all modules. The connecting
+maps of the resulting complexes are therefore natural.
+Indeed an additive functor preserves the splitting identities,
+reversing the order for a contravariant functor. Applying
+naturality of the long exact sequence to a lift of the identity
+diagram transports the connecting maps between any two choices.
+Comparison makes all three induced maps independent of the
+chosen lifts. More explicitly, even between preadditive
+categories an additive functor preserves
+\(ri=1,\ ps=1,\ pi=0,\ ir+sp=1\) degree by degree, with
+the identities reversed for opposite categories. For modules
+these identities imply exactness, since \(px=0\) gives
+\(x=irx\). Thus for module or abelian-group values (view the
+latter as integer modules), the preceding sequence theorem
+gives unique connecting maps with all adjacent squares natural.
+In nonnegative degrees a degreewise exact sequence gives
+\(H_0(A)\to H_0(B)\to H_0(C)\to0\) for chains and
+\(0\to H^0(A)\to H^0(B)\to H^0(C)\) for cochains by zero
+extension. This includes the resulting complexes after a
+contravariant functor with the order and grading reversed.
+For any coherent comparisons, meaning functorial maps
+agreeing with every lift and comparison isomorphisms
+induced by identity lifts, simply replace the maps of a
+commuting lifted diagram by these functorial maps in each
+homology square. For an identity diagram this gives
+transport by the comparison isomorphisms. In either variance
+the result is independent of the resolutions by the
+comparison theorem. See
+\cite[Horseshoe Lemma 2.2.8]{weibel} and
+\cite[Proposition 6.24 and Theorem 6.27]{rotman}.

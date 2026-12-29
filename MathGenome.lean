@@ -62,4 +62,8 @@ import MathGenome.AnalysisCalculusComplexSpectralVariational
 import MathGenome.DifferentialTopologyHomotopyBundles
 import MathGenome.FoundationsStructuresOrderSetsModelsCategories
 import MathGenome.AnalysisRealComplexPDEODE
+import MathGenome.AnalysisApproximationSpecialAsymptoticMicrolocalTransforms
+import MathGenome.PC2GeometryTransportA056
+import MathGenome.NotesSupplements057
+import MathGenome.Review057
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/

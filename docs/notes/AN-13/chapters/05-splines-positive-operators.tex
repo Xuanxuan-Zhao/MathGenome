@@ -1,0 +1,460 @@
+\chapter{Splines and positive approximation operators}
+
+\par\Needspace{13\baselineskip}
+\section{Polynomial pieces and the local basis}
+
+% MG|an13:c05-spline-space|support|schumaker Ch 4 Sect 1, polynomial splines and truncated powers|-|-
+\goalhead{AN13-C05-SPLINE-SPACE}{Proof}
+\begin{proposition}[Spline dimension with knot multiplicity]
+\label{an13:c05-spline-space}
+Let \(a<\xi_1<\cdots<\xi_k<b\), let \(p\geq0\) be an integer, and let
+\(m_j\) be integers with \(1\leq m_j\leq p+1\).
+The space of piecewise polynomials of degree
+at most \(p\) with matching derivatives of orders \(0,\ldots,p-m_j\)
+at \(\xi_j\) has dimension \(p+1+\sum_jm_j\).
+It has a basis consisting of \(1,x,\ldots,x^p\) and
+\((x-\xi_j)_+^q\) for \(p-m_j+1\leq q\leq p\), with the
+degree-zero truncated power equal to \(\mathbf1_{[\xi_j,b]}\).
+At \(a\) and at an unrestricted junction the value is the right limit,
+and at \(b\) it is the left limit.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-SPLINE-SPACE}{}\argumentmark{AN13-C05-SPLINE-SPACE}\ignorespaces
+Start with the polynomial on the first interval. At \(\xi_j\) the
+difference between the right polynomial and the continuation of the
+left polynomial has vanishing Taylor coefficients through degree
+\(p-m_j\). Adding the corresponding truncated powers changes the
+polynomial only to the right of the junction. Induction over the
+junctions gives the representation, and each coefficient is forced
+by the successive polynomial differences. The degree-zero
+truncated power here is the indicator of the right half-interval.
+\end{proof}
+
+For the degree \(p\) space let \(m=p+1\) and \(n=m+\sum_jm_j\).
+Use a nondecreasing list \(t_1,\ldots,t_{n+m}\) containing \(m\) copies of each
+endpoint and \(m_j\) copies of \(\xi_j\). For degree \(0\leq r\leq p\)
+use this same list and the indices \(1\leq i\leq n+m-r-1\).
+For \(x<b\) define
+\[
+ \begin{split}
+  B_{i,0}(x)&=\mathbf1_{[t_i,t_{i+1})}(x),\\
+  B_{i,r}(x)&=\frac{x-t_i}{t_{i+r}-t_i}B_{i,r-1}(x)
+     +\frac{t_{i+r+1}-x}{t_{i+r+1}-t_{i+1}}B_{i+1,r-1}(x),
+                       \qquad 1\leq r\leq p .
+ \end{split}
+\]
+An entire term with zero denominator is assigned value zero.
+Use the left limits at \(b\).
+
+% MG|an13:c05-bspline-recursion|main|schumaker Ch 4 Sect 3, B-splines; deboor recursion and normalized B-splines|an13:c05-spline-space|-
+\goalhead{AN13-C05-BSPLINE-RECURSION}{Proof}
+\begin{theorem}[Support, partition of unity, and differentiation]
+\label{an13:c05-bspline-recursion}
+The \(B_{i,r}\) are nonnegative and sum to \(1\) on \([a,b]\).
+They vanish outside \([t_i,t_{i+r+1}]\) and are positive in its
+interior whenever the support has positive length. For a degree \(r\)
+function with \(t_i<t_{i+r+1}\) and with \(t_i\) of multiplicity
+\(\ell\) in its own knot list, its order of vanishing just to the
+right of \(t_i\) is \(r-\ell+1\). If \(\ell=r+1\) the right limit is \(1\).
+The analogous assertion holds on the right with the left limit.
+For \(r\geq1\), on open knot spans,
+\[
+ B_{i,r}'=r\left(
+      \frac{B_{i,r-1}}{t_{i+r}-t_i}
+      -\frac{B_{i+1,r-1}}{t_{i+r+1}-t_{i+1}}\right).
+\]
+At a knot of multiplicity \(h\leq r\) the degree-\(r\) functions
+are \(C^{r-h}\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-BSPLINE-RECURSION}{}\argumentmark{AN13-C05-BSPLINE-RECURSION}\ignorespaces
+The recursion gives support and nonnegativity, since each prefactor
+is nonnegative where its child is nonzero. Off the knots, every point
+strictly between the endpoints of a support is in the interior of a
+child support with positive prefactor. At a knot in the open support
+the same observation applies except when \(x=t_{i+1}=t_{i+r}\).
+In that case the second child starts with \(r\) copies of \(x\) and
+has right limit \(1\), which gives positivity by the endpoint
+calculation below. In the sum over \(i\), each positive-length
+degree-\((r-1)\) function is multiplied by the two prefactors
+\((x-t_i)/(t_{i+r}-t_i)\) and \((t_{i+r}-x)/(t_{i+r}-t_i)\).
+They add to \(1\). The clamping puts both terms inside the available
+index range for every child active on \([a,b)\). Start with the
+indicator functions and pass to left limits at \(b\).
+
+For the left endpoint assertion, put \(u=t_i\) and argue by
+induction on \(r\), starting with the degree-zero indicator on
+a positive-length span. The calculation at an interior knot above
+uses only the lower-degree endpoint assertion. When
+\(\ell\leq r\), the first child starts with
+\(\ell\) repetitions and the first prefactor contributes one
+power of \(x-u\). The second child either vanishes near \(u\), or
+starts with \(\ell-1\) repetitions and gives the same power.
+The positive leading coefficients cannot cancel. When
+\(\ell=r+1\), the first child is zero and the second prefactor and
+child both tend to \(1\). The right endpoint case follows by
+reversing the knot order and taking left limits.
+
+For distinct knot entries the derivative identity follows by
+differentiating the recursion and using induction. For clarity,
+write \(A=(t_{i+r}-t_i)^{-1}\), \(D=(t_{i+r+1}-t_{i+1})^{-1}\).
+When the derivative terms from the children are divided by \(r-1\)
+and expressed in degree \(r-2\), the two extreme coefficients are
+the ones of \(A B_{i,r-1}-D B_{i+1,r-1}\).
+For the middle coefficient, multiplication by \(t_{i+r}-t_{i+1}\)
+reduces the difference between the two expressions to
+\[
+ -A\big[(x-t_i)+(t_{i+r}-x)\big]
+ +D\big[(t_{i+r+1}-x)+(x-t_{i+1})\big]=0.
+\]
+The prefactor derivatives themselves contribute
+\(A B_{i,r-1}-D B_{i+1,r-1}\), giving the required factor \(r\).
+For \(r=1\) the children are constant on each span and only these
+prefactor derivatives occur. For repeated knots, approach the knot
+list by strictly increasing lists. On a compact subinterval of a
+fixed open span, every child whose support collapses is eventually
+zero. All remaining recursions have nonzero limiting denominators
+and converge there as polynomials, including their derivatives.
+This proves the identity also for repeated knots.
+
+Continuity across a knot of multiplicity \(h<r\) follows from the
+recursion and the continuity of the children. If \(h=r\), write
+\(t_c=\cdots=t_{c+r-1}=u\). The only degree-\((r-1)\) functions
+with possibly different left and right limits are
+\(B_{c-1,r-1}\), with limit \(1\) on the left, and
+\(B_{c,r-1}\), with limit \(1\) on the right.
+The recurrence ties these values to the two sides of \(B_{c-1,r}\)
+with prefactors tending to \(1\). In all other parents the
+prefactor of a jumping child tends to zero. Thus every degree-\(r\)
+function is continuous. Repeated differentiation off the knots
+expresses derivatives of order \(q\leq r-h\) as combinations of
+degree-\((r-q)\) functions, which are continuous by this argument.
+Matching the one-sided derivatives yields the stated smoothness.
+\end{proof}
+
+% MG|an13:c05-bspline-basis|main|schumaker Ch 4 Sect 3, B-spline basis and local linear independence|an13:c05-spline-space,an13:c05-bspline-recursion|-
+\goalhead{AN13-C05-BSPLINE-BASIS}{Proof}
+\begin{theorem}[Local independence and the clamped basis]
+\label{an13:c05-bspline-basis}
+On each nonempty open span \((t_k,t_{k+1})\), the \(r+1\)
+degree-\(r\) functions with indices \(k-r,\ldots,k\) are linearly
+independent there. The \(n\) functions of degree \(p\) form a
+basis of the space in Proposition~\ref{an13:c05-spline-space}.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-BSPLINE-BASIS}{}\argumentmark{AN13-C05-BSPLINE-BASIS}\ignorespaces
+The support assertion of Theorem~\ref{an13:c05-bspline-recursion}
+gives the active indices. For \(r=0\) the single active
+function is \(1\). If a combination of the degree-\(r\) active
+functions vanishes, differentiation gives the coefficients
+\[
+ \frac{r(c_i-c_{i-1})}{t_{i+r}-t_i}
+ \qquad (k-r+1\leq i\leq k)
+\]
+in the lower active basis. By induction they all vanish, so the
+coefficients are equal. Partition of unity then makes their
+common value zero. Every degree-\(p\) function is active on
+some nonempty span, so the global list is independent. Each
+function has the required smoothness and the list has length
+equal to the dimension.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Knot insertion and interpolation}
+
+% MG|an13:c05-knot-insertion|support|deboor pp 63--65, knot insertion and variation diminution|an13:c05-bspline-recursion|-
+\goalhead{AN13-C05-KNOT-INSERTION}{Proof}
+\begin{lemma}[Knot insertion is adjacent averaging]
+\label{an13:c05-knot-insertion}
+For the degree-\(r\) functions of a knot list clamped at both
+endpoints with at least \(r+1\) copies of each, insert
+\(y\in(a,b)\) just after the last index \(j\) with \(t_j\leq y\).
+In the refined list the same spline has coefficients
+\[
+ \widehat c_i=(1-\lambda_i)c_{i-1}+\lambda_i c_i,\qquad
+ \lambda_i=\begin{cases}
+ 1,&i\leq j-r,\\
+ (y-t_i)/(t_{i+r}-t_i),&j-r<i\leq j,\\
+ 0,&i>j .
+ \end{cases}
+\]
+In the first and last cases ignore the term of weight zero.
+For a finite real list let \(S^-\) be its number of sign changes
+after zeros are erased. The new coefficient list has no more
+sign changes than the old list. For any increasing list of
+points strictly inside open spans, the list of sampled values
+has no more sign changes than the spline coefficients.
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-KNOT-INSERTION}{}\argumentmark{AN13-C05-KNOT-INSERTION}\ignorespaces
+First suppose all knots are distinct. For a fixed argument \(x\)
+away from the knots, write \(F_r(u)=(u-x)_+^r\) for \(r>0\) and
+\(F_0(u)=\mathbf1_{(x,\infty)}(u)\).
+Denote divided differences by square brackets. The recursion gives
+\[
+ B_{i,r}(x)=(t_{i+r+1}-t_i)[t_i,\ldots,t_{i+r+1}]F_r .
+\]
+To see this, the formula for \(r=0\) is the difference of two
+indicators. For \(r>0\), split the divided difference by its first
+and last nodes and use \(F_r=(u-x)F_{r-1}\). For distinct nodes
+\([u_0,\ldots,u_r](u-x)F=(u_0-x)[u_0,\ldots,u_r]F+
+[u_1,\ldots,u_r]F\), and there is also the formula with the last
+node omitted and coefficient \(u_r-x\).
+These follow by expanding the divided differences in the Lagrange
+sum \(\sum_{\ell} F(u_\ell)/\prod_{h\ne\ell}(u_\ell-u_h)\).
+Use the last node for the right list and the first node for the
+left list. The shorter divided differences are identical and cancel,
+leaving the two prefactors in the recursion.
+
+For a basis function whose knot list has endpoints \(u,v\)
+and contains the insertion between them, write \(D_*,D_L,D_R\)
+for the divided differences of the old, refined left and
+refined right lists. If \(H\) is the divided difference of
+the full list including \(y\), symmetry and the divided-difference
+recursion give \(D_*-D_L=(v-y)H\) and \(D_R-D_*=(y-u)H\).
+Thus \((v-u)D_*=(y-u)D_L+(v-y)D_R\).
+In the case \(i\le j\le i+r\), the refined left list ends at
+\(\max(y,t_{i+r})\), the refined right one starts at
+\(\min(y,t_{i+1})\). Thus the multipliers on the two normalized
+refined basis functions are
+\[
+ \frac{y-u}{\max(y,t_{i+r})-u}=\lambda_i,\qquad
+ \frac{v-y}{v-\min(y,t_{i+1})}=1-\lambda_{i+1}.
+\]
+Collecting the contributions to each refined basis function gives
+the stated formula. If the insertion is outside a
+support, its basis function has the same knots, with its index
+shifted by one when the insertion is to the left.
+For repeated knots take strictly ordered perturbations preserving
+the insertion order. As in Theorem~\ref{an13:c05-bspline-recursion},
+the basis functions converge off the knots and collapsed
+terms vanish there. In the middle range the denominators
+stay positive since \(t_i\leq y<t_{j+1}\leq t_{i+r}\).
+Thus the identity passes to the limit and to the specified
+one-sided values. The proof also applies when the old list has
+zero-length basis supports.
+
+Every nonzero refined coefficient has the sign of at least
+one of its two contributing old coefficients. The chosen old
+indices are weakly increasing as the new index increases, so
+the refined list cannot have more sign changes.
+For finitely many sample points, insert each one until it has
+multiplicity \(r+1\). At that full knot the right limit equals
+the new coefficient of the unique basis function having right
+limit \(1\): no degree-\(r\) function crosses the knot, and
+exactly one list starting there starts with all \(r+1\) copies
+followed by the next larger knot. The values
+at the sample points therefore form a subsequence of the
+refined coefficients in their original order. This proves the
+sampling estimate.
+\end{proof}
+
+% MG|an13:c05-schoenberg-whitney|main|schumaker Sect 4.8, Theorems 4.61--4.63; deboor p 67, Theorem 131|an13:c05-bspline-recursion,an13:c05-bspline-basis,an13:c05-knot-insertion|-
+\goalhead{AN13-C05-SCHOENBERG-WHITNEY}{Proof}
+\begin{theorem}[The Schoenberg--Whitney interpolation criterion]
+\label{an13:c05-schoenberg-whitney}
+Let \(a\leq x_1<\cdots<x_n\leq b\) be distinct interpolation
+nodes for the clamped degree-\(p\) space. The interpolation matrix
+\((B_{i,p}(x_j))_{j,i=1}^n\) is invertible if and only if
+\(B_{i,p}(x_i)>0\) for all \(i\).
+For nodes off the knots this is \(t_i<x_i<t_{i+p+1}\).
+At the knots use the same right-limit convention as for the
+splines and use left limits at \(b\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-SCHOENBERG-WHITNEY}{}\argumentmark{AN13-C05-SCHOENBERG-WHITNEY}\ignorespaces
+If the \(i\)-th diagonal is zero and \(x_i\) is at or to the
+left of the left support endpoint, then all rows \(j\leq i\)
+have zero entries in columns \(s\geq i\). Indeed the left
+endpoints are ordered, and at a common left endpoint the
+number of repeated entries remaining in a later list cannot
+increase. If \(x_i\) is at or beyond the right endpoint instead,
+all rows \(j\geq i\) have zeros in columns \(s\leq i\).
+At \(b\) the only positive value belongs to the last clamped
+basis function, so these rank arguments include that case.
+The matrix is singular in either case.
+
+Assume all diagonal entries are positive. If the real
+matrix is singular, a nonzero real spline
+\(s=\sum_i c_iB_{i,p}\) vanishes at the nodes.
+For \(p=0\), each node belongs to its own interval
+indicator and gives its coefficient, a contradiction. For
+\(p\geq1\), take a connected component \((u,v)\) of the union of
+the open supports of the nonzero coefficients.
+The endpoints of the supports are ordered in both coordinates.
+Consequently the nonzero coefficients in a component form a
+consecutive block in the list after zero coefficients are erased.
+Indeed any intervening positive-length open support is contained
+in the interval spanned by the component and thus meets it.
+Its extremes are \(u=t_\ell\) and \(v=t_{r+p+1}\), where
+\(\ell,r\) are the first and last nonzero coefficient indices of
+the component, and let \(N=r-\ell+1\).
+On this component the spline agrees with the combination of
+indices \(\ell,\ldots,r\). It vanishes identically on no open
+span in the component by local independence. A knot having
+multiplicity \(p+1\) is crossed by no open support, so the
+spline is continuous within this component. Use the one-sided
+values at \(u,v\) to extend it continuously to \([u,v]\).
+Integrating the derivative on each knot span and adding shows
+that this extension is absolutely continuous on \([u,v]\).
+
+If the one-sided value at \(u\) is not zero, the first
+support must start with \(p+1\) repeats, and its value
+there is exactly \(c_\ell\). Otherwise that endpoint has value
+zero. At \(v\) the analogous assertion holds with \(c_r\) and
+left limits. Let \(b_0\) count the zero endpoint values.
+Differentiate off the knots after setting coefficients outside
+the block to zero. There are at most \(N+1\) possible derivative
+coefficients. If the left endpoint is nonzero the coefficient
+with index \(\ell\) is absent because \(t_{\ell+p}=t_\ell\).
+Likewise, if the right endpoint is nonzero the one with index
+\(r+1\) is absent because \(t_{r+p+1}=t_{r+1}\).
+Thus there are at most \(N-1+b_0\) nonzero derivative
+coefficients. More explicitly the coefficient at index \(i\) of
+degree \(p-1\) is \(p(c_i-c_{i-1})/(t_{i+p}-t_i)\) if the
+denominator is positive, and may be set to zero on collapsed supports.
+Only \(\ell\le i\le r+1\) can contribute.
+By Lemma~\ref{an13:c05-knot-insertion}, the derivative's sampled
+values off the knots can have at most \(N-2+b_0\) sign changes
+if the derivative is nonzero. The derivative spline is understood
+on the whole interval for the coefficient block extended by zero.
+If its derivative is identically zero, the component is a nonzero
+constant and has no interior zeros.
+
+Let \(q\) be the number of interior zeros of \(s\) on \((u,v)\).
+There are finitely many since no polynomial piece is zero.
+Between successive zeros, counting the \(b_0\) zero endpoints,
+the continuous spline is nonzero somewhere and returns to zero.
+It has one positive and one negative derivative value in this
+open interval, off the knots. Indeed the function is absolutely
+continuous on the closed interval between these zeros, so its
+increases and decreases from a nonzero intermediate value require
+both signs in its piecewise derivative. Listing the two values in
+order in each of the successive open intervals gives at least
+\(q+b_0-1\) sign changes. Hence \(q\leq N-1\), also true in
+the constant case.
+
+Positivity on the diagonal puts \(x_\ell,\ldots,x_r\) in
+\([u,v]\) since the support endpoints are ordered. Equality at the
+left can only occur when the spline there has value \(c_\ell\ne0\).
+Equality at the right, with positive diagonal, can occur only
+at the clamped endpoint \(b\), with value \(c_r\ne0\).
+Thus all these nodes must be interior, giving \(N\) distinct
+zeros and contradicting the count. The criterion follows.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Stable positive approximants}
+
+% MG|an13:c05-schoenberg|main|schumaker Ch 6, Schoenberg operator; deboor pp 63--65 and pp 85--86|an13:c05-bspline-recursion|-
+\goalhead{AN13-C05-SCHOENBERG}{Proof}
+\begin{theorem}[Greville sampling and local error]
+\label{an13:c05-schoenberg}
+For \(p\geq1\) set \(g_i=(t_{i+1}+\cdots+t_{i+p})/p\) and
+\(Qf=\sum_i f(g_i)B_{i,p}\) for \(f\in C[a,b]\).
+This operator on \(C[a,b]\) is positive,
+has uniform norm \(1\), and reproduces all affine functions.
+At \(x\), let \(\delta_x\) be the maximum length of the supports
+with \(B_{i,p}(x)>0\). Then
+\[
+ |Qf(x)-f(x)|\leq \omega(f,\delta_x),\qquad
+ |Qf(x)-f(x)|\leq \delta_x\,\omega(f',\delta_x)\quad (f\in C^1).
+\]
+For \(f\in C^2\) the latter bound can be replaced by
+\(\delta_x^2\|f''\|_\infty/2\).
+Here \(\omega\) is the ordinary uniform interval modulus.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-SCHOENBERG}{}\argumentmark{AN13-C05-SCHOENBERG}\ignorespaces
+At knots of multiplicity at most \(p\), continuity of \(Qf\)
+follows from that of every \(B_{i,p}\). At a full junction the
+only nonzero one-sided basis values come from the functions
+with \(p+1\) repeated end knots on the corresponding side.
+Both Greville averages then equal the junction, so the two
+limits of \(Qf\) coincide with its value there. Nonnegativity
+and partition of unity give the norm bound and constant
+reproduction. The derivative of \(\sum_i g_i B_{i,p}\)
+on open spans has each active lower coefficient
+\(p(g_i-g_{i-1})/(t_{i+p}-t_i)=1\).
+It is therefore \(1\) on each span. The value at \(a\) is \(a\)
+by the left endpoint formula, and continuity makes the slope-one
+function equal to \(x\) on the whole interval.
+Whenever \(B_{i,p}(x)>0\), both \(x\) and \(g_i\) lie in its support.
+Averaging the corresponding differences gives the first bound.
+For a differentiable function subtract the affine Taylor polynomial
+at \(x\), which \(Q\) reproduces. Its error at \(g_i\) is bounded
+by \(|g_i-x|\omega(f',|g_i-x|)\) by integration of \(f'\).
+If \(f''\) is bounded, Taylor's integral remainder gives the
+quadratic bound. Averaging the remainders proves both assertions.
+\end{proof}
+
+% MG|an13:c05-korovkin|main|altomare Sect 3 Theorem 3.1 and Sect 4, algebraic and periodic test functions; devore-lorentz Ch 1|-|-
+\goalhead{AN13-C05-KOROVKIN}{Proof}
+\begin{theorem}[Finite Korovkin test sets]
+\label{an13:c05-korovkin}
+Let \(K\) be compact and \(\Phi=(\phi_1,\ldots,\phi_d)\)
+a continuous injective map from \(K\) to \(\mathbb R^d\).
+If positive linear operators \(L_n:C(K;\mathbb R)\to C(K;\mathbb R)\)
+converge uniformly to the identity on \(1,\phi_1,\ldots,\phi_d\)
+and \(|\Phi|^2\), they converge uniformly to the identity
+on every continuous function. In particular the interval tests
+are \(1,x,x^2\), and the circle tests are
+\(1,\cos x,\sin x\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-KOROVKIN}{}\argumentmark{AN13-C05-KOROVKIN}\ignorespaces
+A continuous injection from a compact space into a Hausdorff
+space is a homeomorphism onto its image. Consequently for each
+\(\epsilon>0\) there is \(\eta>0\) such that
+\(|f(y)-f(x)|<\epsilon\) whenever
+\(|\Phi(y)-\Phi(x)|<\eta\). For all \(x,y\),
+\[
+ |f(y)-f(x)|\leq\epsilon+
+   \frac{2\|f\|_\infty}{\eta^2}|\Phi(y)-\Phi(x)|^2 .
+\]
+Apply the positive functional \(g\mapsto (L_ng)(x)\) to this
+inequality. By positivity the result bounds
+\(|(L_nf)(x)-f(x)(L_n1)(x)|\). For the squared distance one gets
+\[
+ (L_n|\Phi|^2)(x)-2\sum_j\phi_j(x)(L_n\phi_j)(x)
+           +|\Phi(x)|^2(L_n1)(x).
+\]
+By convergence on the test functions,
+this tends to zero uniformly in \(x\), since all coefficients
+of that expansion are bounded independently of \(x\).
+Also \(|f(x)(L_n1(x)-1)|\) tends uniformly to zero and
+\(\|L_n1\|_\infty\) is bounded. Taking the limit superior and then
+letting \(\epsilon\) tend to zero proves the theorem.
+For the circle, \(\Phi=(\cos x,\sin x)\) has squared norm \(1\).
+\end{proof}
+
+% MG|an13:c05-bernstein|main|devore-lorentz Ch 10 Sects 2--4, Bernstein polynomials and shape; altomare Theorem 3.6|-|p102:bernstein-polynomials
+\goalhead{AN13-C05-BERNSTEIN}{Proof}
+\begin{theorem}[Error and shape for Bernstein polynomials]
+\label{an13:c05-bernstein}
+For continuous real- or complex-valued \(f\) on \([0,1]\), put
+\[
+ B_nf(x)=\sum_{j=0}^n f(j/n)\binom nj x^j(1-x)^{n-j},\quad n\geq1.
+\]
+Then \(\|B_nf-f\|_\infty\leq \tfrac32\omega(f,n^{-1/2})\).
+If \(f\in C^2[0,1]\), the pointwise error is bounded by
+\(\|f''\|_\infty x(1-x)/(2n)\).
+For real-valued input the operator preserves monotonicity and convexity.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C05-BERNSTEIN}{}\argumentmark{AN13-C05-BERNSTEIN}\ignorespaces
+If \(X\) is binomial with parameters \(n,x\), then
+\(B_nf(x)=\mathbb E f(X/n)\), \(\mathbb E(X/n)=x\), and
+\(\mathbb E[(X/n-x)^2]=x(1-x)/n\). Indeed the first two
+derivatives of \((1-x+xz)^n\) at \(z=1\) give
+\(\mathbb E X=nx\) and \(\mathbb E[X(X-1)]=n(n-1)x^2\).
+Subdividing any interval into pieces of length at most \(\delta\)
+gives \(|f(y)-f(x)|\leq(1+|y-x|/\delta)\omega(f,\delta)\).
+The mean displacement is bounded by the standard deviation.
+Taking \(\delta=n^{-1/2}\) proves the modulus bound.
+Taylor's remainder and the zero mean of \(X/n-x\) give the
+second derivative estimate. Differentiating the binomial
+basis and shifting the indices shows
+\[
+ (B_nf)'=n\sum_{j=0}^{n-1}
+   [f((j+1)/n)-f(j/n)]\binom{n-1}jx^j(1-x)^{n-1-j}.
+\]
+First differences of either weak sign give the corresponding
+monotonicity. Applying the same
+identity to its coefficient list gives the second derivative as
+\(n(n-1)\) times the binomial average of second differences,
+which are nonnegative for a convex function. The degree-one
+case is already affine.
+\end{proof}

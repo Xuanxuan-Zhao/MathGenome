@@ -1,0 +1,130 @@
+﻿Volume	Unit	Goal ID	Use in D04	Prior source	Prior result specification	Representative declaration	Lean file	Line
+D05	022	03.rank_nullity	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:561-569; K05.03.rank_nullity (Rank and nullity)	"Let all spaces be vector spaces over the same field K. No dimension restriction is implicit; use only the finite-dimensional hypotheses explicitly stated in the assertions.
+
+If $\dim V=n<\infty$ and $T:V\to W$ is linear, then
+\[\dim V=\dim\ker T+\dim\im T.\]
+The space $W$ itself need not be finite-dimensional.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+Choose a basis $u_1,\ldots,u_k$ of the kernel and extend it by $v_1,\ldots,v_r$ to a basis of $V$. The vectors $T(v_j)$ span the image, since the $u_i$ map to zero. If $\sum_j a_jT(v_j)=0$, then $\sum_j a_jv_j$ belongs to the kernel and is a combination of the $u_i$. Independence of the combined basis forces all $a_j=0$. Thus $T(v_1),\ldots,T(v_r)$ are an image basis. Since $n=k+r$, the identity follows.
+End argument context.
+Reusable draft: /workspace/input-materials/lean/D05/Seeds.lean, D05.Seed.rankNullity. Adapt the useful proof into the assigned module and recheck it against the independent Specs; the input module is not an accepted upstream import."	D05.M03.RankNullity.rank_nullity	MathGenome/Internal/D05/M03/RankNullity.lean	12
+D05	103	12.cauchy_schwarz	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:1902-1913; K05.12.cauchy_schwarz (Cauchy--Schwarz, including equality)	"Let F be R or C, with first-slot-linear inner product h(u,v)=inner_F(v,u) in Mathlib notation. The ambient inner-product space may be infinite dimensional unless a finite-dimensional hypothesis is explicitly stated. All displayed sums are finite.
+
+For $u,v\in V$, $|\ip{u}{v}|\le\norm{u}\norm{v}$. Equality holds exactly when the two-vector list $(u,v)$ is linearly dependent.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+If $v=0$, both sides vanish and the list is dependent. If $v\ne0$, put
+$a=\ip{u}{v}/\norm{v}^2$ and $r=u-av$. Direct calculation gives $\ip{r}{v}=0$ and
+\[
+0\le\norm{r}^2=\norm{u}^2-\frac{|\ip{u}{v}|^2}{\norm{v}^2}.
+\]
+Multiplication by the positive number $\norm{v}^2$ and nonnegative square roots give the inequality. Equality holds exactly when $\norm r=0$, equivalently $u=av$. With $v\ne0$, this is precisely linear dependence: in a nontrivial relation $bu+cv=0$, the coefficient $b$ cannot vanish, so $u=-c b^{-1}v$. Conversely, scalar multiples give equality by absolute homogeneity.
+End argument context."	D05.M12.CauchySchwarz.cauchy_schwarz	MathGenome/Internal/D05/M12/CauchySchwarz.lean	38
+D05	106	12.gram_schmidt	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:1967-1979; K05.12.gram_schmidt (Gram--Schmidt with preservation of initial spans)	"Let F be R or C, with first-slot-linear inner product h(u,v)=inner_F(v,u) in Mathlib notation. The ambient inner-product space may be infinite dimensional unless a finite-dimensional hypothesis is explicitly stated. All displayed sums are finite.
+
+For an independent finite list $v_1,\ldots,v_m$, define recursively
+\[
+w_j=v_j-\sum_{i<j}\ip{v_j}{e_i}e_i,\qquad e_j=w_j/\norm{w_j}.
+\]
+All denominators are positive. The list $(e_j)$ is orthonormal and
+$\Span(e_1,\ldots,e_j)=\Span(v_1,\ldots,v_j)$ for every $j$.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+At $j=1$, independence gives $v_1\ne0$, so the assertions hold. Suppose they hold through $j-1$. Then
+$\ip{w_j}{e_k}=\ip{v_j}{e_k}-\sum_{i<j}\ip{v_j}{e_i}\delta_{ik}=0$ for $k<j$. If $w_j=0$, then $v_j$ lies in the span of the earlier $e_i$, hence in the span of the earlier $v_i$, contradicting independence. Thus normalization is valid. The formula for $w_j$ places $e_j$ in the old initial span extended by $v_j$, while the rearranged formula places $v_j$ in the span of $e_1,\ldots,e_j$. Together with the induction hypothesis, these give equality of the two initial spans. This completes the induction. For a dependent input list a zero residual is instead omitted if only a basis of its span is desired; it must never be divided by.
+End argument context."	D05.M12.GramSchmidt.vectors	MathGenome/Internal/D05/M12/GramSchmidt.lean	13
+D05	223	11.inertia	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:1699-1708; K05.11.inertia (Sylvester's law over the real field)	"Forms are on finite-dimensional spaces unless the excerpt explicitly allows an arbitrary ambient space. Bilinear forms use a field K; Hermitian/sesquilinear forms use C (or the stated real specialization) and are linear in the first slot. Diagonal values need not be positive. Preserve left and right distinctions.
+
+A real symmetric form has matrix $\diag(I_p,-I_q,0_r)$ in some basis, and the three integers $p,q,r$ are unique.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+Diagonalize by the preceding theorem. Divide each vector with nonzero diagonal value $d$ by $\sqrt{\abs d}$ to change that value to $1$ or $-1$. Reorder the basis. The radical has dimension $r$, so $r$ is intrinsic. In this normal form let $V_+$ be the first $p$ coordinates and $V_{-0}$ the last $q+r$. Every nonzero vector in $V_+$ has positive diagonal value. If a subspace $U$ has dimension greater than $p$, then
+\[\dim U+\dim V_{-0}>n,
+\]
+so $U\cap V_{-0}\ne0$ by the dimension formula. A vector in this intersection has nonpositive diagonal value. Thus $p$ is the largest possible dimension of a subspace on which the form is positive definite; this characterization is independent of basis. Repeating the argument with the negative of the form makes $q$ intrinsic. These invariants also prove that two normal forms with different triples cannot be congruent. Signature $p-q$ alone omits the radical and does not classify general degenerate forms.
+End argument context."	D05.M11.Inertia.normal_form_exists	MathGenome/Internal/D05/M11/Inertia.lean	71
+D05	269	13.real_spectral	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:2217-2225; K05.13.real_spectral (The real spectral theorem)	"Let V,W be finite-dimensional inner-product spaces over F=R or C, unless this excerpt is explicitly algebraic over another field. Use h(u,v)=inner_F(v,u), dagger for adjoint, and plus for pseudoinverse. Include zero domain and codomain.
+
+A real endomorphism has an orthonormal eigenbasis if and only if it is self-adjoint.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+A real diagonal matrix is its own transpose, proving necessity. For sufficiency, represent a self-adjoint $T$ in a real orthonormal basis by a real symmetric matrix $A$. Regard the same matrix as an operator on $\mathbb C^n$ with its standard inner product. Its conjugate transpose is still $A$, so it is complex self-adjoint. If $n>0$, it has a complex eigenpair $Az=\lambda z$ by \kref{09.existence}, and \kref{13.self_adjoint_eigenvalues} makes $\lambda$ real. Write $z=x+iy$ with real vectors $x,y$. Equality of real and imaginary parts yields $Ax=\lambda x$ and $Ay=\lambda y$; at least one of $x,y$ is nonzero. Hence $T$ has a real eigenvector, which can be normalized to $e$.
+
+The real subspace $e^\perp$ is invariant, because $\ip{Tx}{e}=\ip x{Te}=\lambda\ip xe=0$. The restriction is self-adjoint. Induction on dimension, with the empty basis at dimension zero, now supplies an orthonormal eigenbasis of $e^\perp$, and adjoining $e$ completes the proof. The rotation in \kref{13.self_adjoint} shows why real normality alone is insufficient.
+End argument context."	D05.M13.RealSpectral.exists_orthonormal_eigenbasis	MathGenome/Internal/D05/M13/RealSpectral.lean	13
+D05	346	15.determinant_line.cauchy_binet	Rank, inner products, Gram--Schmidt, inertia, the real spectral theorem and determinants.	paper.tex:2966-2985; K05.15.determinant_line (The determinant line)	"Let K be a field. Tensor, exterior and symmetric constructions are algebraic and may have arbitrary-dimensional inputs except where finite dimension is stated. Degree zero and nullary tensors use K and unit 1. Averaging or divided powers require the factorial or characteristic hypothesis explicitly stated; quotients do not.
+
+Cauchy--Binet and the generalized Lagrange identity.
+Let $A\in\K^{m\times n}$, $B\in\K^{n\times r}$, and choose increasing index sets $I\subseteq\{1,\ldots,m\}$ and $J\subseteq\{1,\ldots,r\}$ of size $k$. Write $A[I,S]$ for the submatrix on the indicated ordered rows and columns. Then
+\[
+ \det(AB)[I,J]
+ =\sum_{\substack{S\subseteq\{1,\ldots,n\}\\|S|=k}}
+       \det A[I,S]\,\det B[S,J].
+\]
+Here $\det(AB)[I,J]$ means $\det((AB)[I,J])$. To prove the formula, expand $\Lambda^k A$ on the increasing wedge basis. In the image of $e_{s_1}\wedge\cdots\wedge e_{s_k}$, the coefficient of $e_{i_1}\wedge\cdots\wedge e_{i_k}$ is the signed sum over all ways to assign the $k$ chosen rows to the $k$ columns, precisely $\det A[I,S]$. The same statement holds for $B$. The coefficient of $e_I$ in $(\Lambda^kA)(\Lambda^kB)e_J$ is consequently the sum on the right. Exterior functoriality identifies this composite with $\Lambda^k(AB)$, proving the left side. This proof is valid over every field. If $n<k$, the intermediate exterior power is zero and the sum is empty. If $k=0$, every relevant minor is the empty determinant $1$ and the sum has one term.
+
+Taking $X,Y\in\K^{n\times k}$, $A=X^t$ and $B=Y$ gives the generalized Lagrange identity
+\[
+ \det(X^tY)=\sum_{|S|=k}\det X[S,:]\,\det Y[S,:].
+\]
+Transpose does not change a determinant, which justifies the first minor. Over $\C$ use $A=\overline X^{\,t}$ instead, obtaining
+\[
+ \det(\overline X^{\,t}Y)=\sum_{|S|=k}\overline{\det X[S,:]}\,\det Y[S,:].
+\]
+In particular, for $Y=X$ the determinant is the sum of the squared absolute values of all $k$-by-$k$ row minors. Our first-slot-linear Gram matrix is the transpose of $\overline X^{\,t}X$, so its determinant is the same. The real Gram formula is the real specialization. These statements include $k>n$ (both sides zero) and $k=0$ (both sides one), and distinguish an algebraic transpose from a Hermitian conjugate."	D05.M15.DeterminantLine.CauchyBinet.cauchy_binet	MathGenome/Internal/D05/M15/DeterminantLine/CauchyBinet.lean	17
+D03	030	d03_01_bolzano	Scalar subsequences, integration and one-variable differentiation.	paper.tex:271, chapters/M03.01.tex, K03.01.bolzano	Every bounded real sequence has a convergent subsequence; the same holds for bounded complex sequences. The subsequence index map must be strictly increasing and the limit belongs to the canonical scalar field.	SingleVariableAnalysis.real_bolzano_weierstrass	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch01/Bolzano.lean	23
+D03	054	d03_08_tagged_forward	Scalar subsequences, integration and one-variable differentiation.	paper.tex:1967, chapters/M03.08.tex, K03.08.tagged_equivalence	For bounded real f Darboux integrable with value I and a<b, prove ∀ε>0 ∃δ>0 every tagging of every partition Q with mesh<δ has |S(f;Q,ξ)−I|<ε. Control cells crossing a fixed comparison partition; do not restrict Q to refinements.	SingleVariableAnalysis.Riemann.tagged_forward	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch08/TaggedForward.lean	167
+D03	144	d03_05_rolle	Scalar subsequences, integration and one-variable differentiation.	paper.tex:807, chapters/M03.05.tex, K03.05.rolle	For a<b and real f continuous on [a,b], differentiable on (a,b), f(a)=f(b), prove ∃c∈(a,b), f′(c)=0; include constant f.	SingleVariableAnalysis.rolle_hasDerivAt	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch05/Rolle.lean	21
+D03	162	d03_05_lagrange	Scalar subsequences, integration and one-variable differentiation.	paper.tex:815, chapters/M03.05.tex, K03.05.lagrange	For a<b and real f continuous on [a,b], differentiable inside, prove ∃c∈(a,b), f(b)−f(a)=f′(c)(b−a). The exact equality is only real-valued; its complex counterexample is a later separate application.	SingleVariableAnalysis.lagrange_deriv	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch05/Lagrange.lean	20
+D03	176	d03_06_lagrange	Scalar subsequences, integration and one-variable differentiation.	paper.tex:2781, chapters/M03.06.tex, K03.06.lagrange	For real f∈C^n on the closed segment joining a≠x, n≥0, with interior derivative of order n+1 existing, prove ∃ξ strictly between a,x, R_n(f,a)(x)=f^(n+1)(ξ)(x−a)^(n+1)/(n+1)!. Coefficients use continuous one-sided endpoint derivatives. Include x<a and n=0; no highest-derivative continuity or complex equality is added.	SingleVariableAnalysis.endpointTaylor_eq_within	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch06/Lagrange.lean	39
+D03	191	d03_09_ftc_first	Scalar subsequences, integration and one-variable differentiation.	paper.tex:2379, chapters/M03.09.tex, K03.09.ftc_first	For integrable scalar f on [a,b], accumulation F(x)=∫_a^x f has derivative f(x) at every interior continuity point x of f. At a relatively continuous endpoint, the available one-sided derivative equals its value, for nondegenerate intervals; no two-sided endpoint claim.	SingleVariableAnalysis.Riemann.real_accumulation_exists	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch09/FtcFirst.lean	129
+D03	192	d03_09_ftc_second	Scalar subsequences, integration and one-variable differentiation.	paper.tex:2396, chapters/M03.09.tex, K03.09.ftc_second	For scalar F continuous on [a,b] and differentiable on (a,b), if its derivative has any finite endpoint extensions which are bounded and Riemann integrable, prove ∫_a^b F′=F(b)−F(a). Handle complex functions componentwise rather than with an exact complex mean-value tag; include degenerate intervals.	SingleVariableAnalysis.Riemann.real_ftc_second	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch09/FtcSecond.lean	47
+D03	193	d03_09_monotone_substitution	Scalar subsequences, integration and one-variable differentiation.	paper.tex:2464, chapters/M03.09.tex, K03.09.monotone_substitution	For monotone real φ∈C¹([a,b]) and bounded scalar f Riemann integrable on the interval between φ(a),φ(b), prove (f∘φ)φ′ Riemann integrable and ∫_a^b(f∘φ)φ′=∫_(φ(a))^(φ(b)) f. Include flat portions, constant φ and nonincreasing orientation; do not add transformed integrability as a hypothesis.	SingleVariableAnalysis.Riemann.real_monotone_substitution	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch09/MonotoneSubstitution.lean	384
+D11	022	d11_03_lebesgue_measures	The measure interface for the Lebesgue comparison, including convergence under the integral.	paper.tex:844 \label{d11:03:lebesgue-measure} (D11.03.lebesgue_measure); paper.tex:867 \label{d11:03:null-countable} (D11.03.null_countable)	"Throughout, d is a positive integer, the metric and norm on R^d are Euclidean, λ_d is completed Lebesgue measure and λ_d^B is its Borel restriction. The Lebesgue measures:
+Every Borel set is Caratheodory measurable for $\lambda_d^*$. Let $\LL_d$ be
+the full Caratheodory sigma-algebra. The restrictions $\lambda_d^B$ to
+$\BB(\R^d)$ and $\lambda_d$ to $\LL_d$ are sigma-finite measures assigning
+box volume; $\lambda_d$ is complete.
+
+Countable null sets:
+Singletons and countable subsets of $\R^d$ have outer measure zero. Every
+subset of a Lebesgue-null set is Lebesgue measurable and null.
+
+Own L_d, λ_d and λ_d^B once. Any native volume reuse must establish agreement with the covering outer measure and distinguish the Borel measurable structure from the completed one. No regularity or completion identification may be assumed here."	D11.Ch03.LebesgueMeasures.lebesgueSpace	MathGenome/Internal/RealAnalysis/D11/Ch03/LebesgueMeasures.lean	15
+D11	054	d11_05_monotone_series	The measure interface for the Lebesgue comparison, including convergence under the integral.	paper.tex:1594 \label{d11:05:monotone-convergence} (D11.05.monotone_convergence); paper.tex:1620 \label{d11:05:beppo-levi} (D11.05.beppo_levi)	"On an arbitrary positive measure space (X,Σ,μ), without finiteness, sigma-finiteness or completeness assumptions, use nonnegative extended arithmetic with 0·∞=∞·0=0. Monotone convergence:
+Let $f_n,f:X\to\Eplus$ be measurable. If, outside one measurable null
+set, $f_n\leq f_{n+1}$ for every $n$ and $f_n\to f$, then
+\[
+ \int f\,d\mu=\lim_n\int f_n\,d\mu=\sup_n\int f_n\,d\mu.
+\]
+
+Nonnegative series:
+For any measurable $f_n:X\to\Eplus$,
+\[
+ \int\sum_{n=1}^\infty f_n\,d\mu
+   =\sum_{n=1}^\infty\int f_n\,d\mu.
+\]
+Consequently, if $E_n$ are pairwise disjoint measurable sets, then
+$\int_{\bigcup_nE_n}f\,d\mu=\sum_n\int_{E_n}f\,d\mu$ for every
+nonnegative measurable $f$.
+
+Prove the complete a.e. monotone-convergence statement first and retain the nonnegative-series and disjoint-domain additivity conclusions as direct consequences, including infinite integrals."	D11.Ch05.MonotoneSeries.monotone_convergence	MathGenome/Internal/RealAnalysis/D11/Ch05/MonotoneSeries.lean	22
+D11	064	d11_06_dominated_convergence	The measure interface for the Lebesgue comparison, including convergence under the integral.	paper.tex:1903 \label{d11:06:dominated-convergence} (D11.06.dominated_convergence); paper.tex:1935 \label{d11:06:bounded-convergence} (D11.06.bounded_convergence)	"On an arbitrary positive measure space, scalar functions are measurable and finite real or complex valued unless an extended-real version is expressly stated; scalar integration requires finite absolute integral. Dominated convergence:
+Let measurable $f_n,f:X\to\R$ or $\C$ satisfy $f_n\to f$ almost
+everywhere. Suppose $g\geq0$ is integrable and $|f_n|\leq g$ almost
+everywhere for every $n$. Then $f_n,f$ are integrable and
+\[
+ \int|f_n-f|\,d\mu\longrightarrow0,
+ \qquad \int f_n\,d\mu\longrightarrow\int f\,d\mu.
+\]
+No finiteness, completeness or sigma-finiteness assumption on $\mu$ is needed.
+
+Bounded convergence on a fixed finite domain:
+If $\mu(X)<\infty$, scalar $f_n,f$ are measurable, $f_n\to f$ almost everywhere, and
+$|f_n|\leq M$ almost everywhere for one finite $M$, then
+$\int|f_n-f|\to0$ and $\int f_n\to\int f$. The same conclusion holds
+when the $f_n$ are all supported in one fixed measurable finite-measure set,
+with the same measurable limit and the same uniform almost-everywhere bound.
+
+The bounded-convergence assertions are direct specializations to a fixed finite-measure domain/support. The complete DCT target must include integrability of every f_n and f, L1 convergence, and scalar-integral convergence over arbitrary positive measures."	D11.Ch06.DominatedConvergence.dominated_convergence	MathGenome/Internal/RealAnalysis/D11/Ch06/DominatedConvergence.lean	19

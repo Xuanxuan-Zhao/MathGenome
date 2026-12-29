@@ -1,0 +1,805 @@
+\chapter{Polynomial methods and arithmetic applications}\label{chap:M07.19}
+
+% Symmetric polynomials
+\KEntry{K07.19.symmetric_functions}{Elementary symmetric polynomials}{\mgFlag{351}}
+Let $R$ be a commutative unital ring. In $R[X_1,\ldots,X_n]$ put
+\[
+ e_j=\sum_{1\le i_1<\cdots<i_j\le n}X_{i_1}\cdots X_{i_j}
+ \quad(1\le j\le n),\qquad e_0=1.
+\]
+\mgWork{351}For $j>n$ put $e_j=0$, the sum over the empty family.
+The substitution $\pi_*:X_i\mapsto X_{\pi(i)}$ sends an exponent
+vector $d$ to $d\circ\pi^{-1}$ with its coefficient unchanged.
+This bijection respects addition of exponent vectors, hence multiplication
+of polynomials in the finite coefficient expansion of \mgSee{204}.
+Checking on the variables gives $\pi_*\tau_*=(\pi\tau)_*$ and
+$(\pi^{-1})_*\pi_*=\id$, so each substitution is an $R$-algebra
+automorphism.
+A polynomial is symmetric if all these
+automorphisms fix it. The fixed polynomials form a subring, since the
+automorphisms fix all constants and preserve addition, subtraction, negation and multiplication. In particular the fixed subring contains $0$ and $1$.
+Each $e_j$ is symmetric because every permutation bijects the
+$j$-element subsets of $\{1,\ldots,n\}$.
+Expansion by choosing either $T$ or $-X_i$ in each factor gives
+\begin{equation}\label{eq:symmetric-vieta}
+ \prod_{i=1}^n(T-X_i)=\sum_{j=0}^n(-1)^j e_jT^{n-j}.
+\end{equation}
+This is a formal polynomial identity over every $R$, not an assertion
+about polynomial functions. The empty case has product $1$.
+
+\KEntry{K07.19.symmetric_polynomial_theorem}{The fundamental symmetric-polynomial theorem}{\mgFlag{410}}
+\mgRoute{\mgFlag{409}\mgRule Weighted homogeneity in the elementary symmetric functions}
+\begin{theorem}\label{thm:symmetric-polynomials}
+For every symmetric $f\in R[X_1,\ldots,X_n]$ there is a unique
+$G\in R[T_1,\ldots,T_n]$ with $f=G(e_1,\ldots,e_n)$.
+Equivalently the substitution homomorphism identifies the polynomial
+ring on $n$ symbols with the symmetric subring. No characteristic
+restriction or division by $n!$ is required.
+\end{theorem}
+\begin{proof}\mgWork{410}
+The zero ring and $n=0$ give the assertion directly, so assume $R$
+nontrivial and $n>0$. Order exponent tuples lexicographically, with
+$X_1$ first. For nonzero symmetric $f$, let $cX_1^{a_1}\cdots X_n^{a_n}$
+be its largest monomial. Then $a_1\ge\cdots\ge a_n$:
+if $a_i<a_j$ with $i<j$, swapping those variables gives a larger
+monomial with the same nonzero coefficient, a contradiction.
+The leading monomial of $e_j$ is $X_1\cdots X_j$, with coefficient
+one. A product of polynomials with such leading coefficients has
+the product leading monomial: lexicographic order respects addition
+of tuples, and the maximal term has no competing contribution.
+Consequently
+\[
+ E=e_1^{a_1-a_2}e_2^{a_2-a_3}\cdots e_{n-1}^{a_{n-1}-a_n}e_n^{a_n}
+\]
+has leading monomial $X_1^{a_1}\cdots X_n^{a_n}$ with coefficient
+one. Subtract $cE$. The result remains symmetric, its leading
+monomial decreases unless the result is zero, and no monomial of total degree above $\deg f$
+has been introduced: $E$ is homogeneous of degree $\sum a_i$.
+There are finitely many tuples with total degree at most that bound.
+Repeating therefore terminates and expresses $f$ as a polynomial
+in the $e_j$.
+
+For uniqueness, a monomial $T_1^{b_1}\cdots T_n^{b_n}$ maps to a
+polynomial with leading exponent tuple
+\[
+ (b_1+\cdots+b_n,\ b_2+\cdots+b_n,\ \ldots,\ b_n)
+\]
+and leading coefficient one. Distinct $b$ give distinct tuples,
+since adjacent differences recover $b$. In a nonzero finite sum
+$G$, choose the image-leading tuple largest among its nonzero
+terms. All other images have smaller leading tuples, so cannot
+cancel its nonzero coefficient. Thus $G(e_1,\ldots,e_n)\ne0$,
+proving injectivity and uniqueness, even when $R$ has zero divisors.
+\end{proof}
+\mgWork{409}Give $T_j$ weight $j$ and write $G_{[d]}$ for the sum of terms of
+weight $\sum_j jb_j=d$, so $G=\sum_d G_{[d]}$. Since $e_j$ is homogeneous of degree $j$,
+$G_{[d]}(e_1,\ldots,e_n)$ is precisely the total-degree-$d$ component
+of $G(e_1,\ldots,e_n)$. Injectivity shows that each component vanishes
+exactly when its source component does. Thus $G$ is weighted homogeneous
+of weight $d$ if and only if its image is homogeneous of degree $d$,
+including the zero polynomial, which is homogeneous in every degree.
+Over the zero ring this is the only polynomial, and with no variables
+only constants occur. This theorem concerns invariants under variable
+%
+%
+%
+permutations. The symmetric powers and symmetric multilinear forms
+of D05, including \textsf{D05~348} and
+\textsf{D05~379}, are different constructions.
+
+\KEntry{K07.19.symmetric_root_expressions}{Symmetric expressions in roots}{\mgFlag{411}}
+\mgWork{411}Let $F$ be a field and let the monic polynomial $f\in F[T]$ of
+degree $n$ split in a fixed extension $L/F$. Listing the linear
+factors with repetition gives $n$ roots $\alpha_i$ counted with
+multiplicity, the empty list when $f=1$. Comparing coefficients in
+\eqref{eq:symmetric-vieta} in $L[T]$ gives
+$e_j(\alpha_1,\ldots,\alpha_n)=(-1)^j[T^{n-j}]f$ for $0\le j\le n$.
+%
+%
+%
+Every symmetric polynomial over $F$ in these roots therefore belongs
+to $F$: apply Theorem~\ref{thm:symmetric-polynomials} and substitute
+the coefficients into $G$. Separability is unnecessary.
+The theorem does not say that an arbitrary expression in the roots,
+or an arbitrary rational expression with a vanishing denominator,
+belongs to $F$. In characteristic zero, applying
+\textsf{D05~155} to the diagonal matrix with entries
+$\alpha_i$ identifies power traces with the power sums
+$p_k=\sum_i\alpha_i^k$. The undivided identities hold in any
+characteristic. To compare the coefficient of $U^j$ for $j\ge1$,
+work modulo $U^{j+1}$ after taking the polynomial derivative. Write
+$E(U)=\prod_i(1+\alpha_i U)=\sum_j e_j U^j$.
+The inverse of $1+\alpha_i U$ modulo $U^{j+1}$ is the finite sum
+$\sum_{t=0}^j(-\alpha_i U)^t$, as multiplication verifies.
+The product rule therefore gives, in this quotient,
+\[
+ U E'(U)= E(U)\sum_i\frac{\alpha_i U}{1+\alpha_i U}
+         = E(U)\sum_{k=1}^j(-1)^{k-1}p_k U^k .
+\]
+Compare coefficients of $U^j$ to obtain
+$j e_j=\sum_{k=1}^j(-1)^{k-1}p_k e_{j-k}$.
+Solving this identity for $e_j$ by division requires $j$ to be a unit.
+%
+%
+
+% A fixed convention for resultants
+\KEntry{K07.19.resultant_definition}{The Sylvester determinant}{\mgFlag{412}}
+\mgWork{412}Work over a commutative unital ring $R$, with $\deg 0=-\infty$.
+For $n,m\ge0$ and arbitrary $f,g\in R[X]$, define $\operatorname{Res}_{n,m}(f,g)$ as follows.
+Form the square matrix with $m$ rows the descending coefficient
+vectors of $X^{m-1}f,\ldots,f$, followed by $n$ rows those of
+$X^{n-1}g,\ldots,g$, in the columns
+$X^{n+m-1},\ldots,1$, retaining just these coefficients.
+Its determinant is the fixed-size resultant.
+An empty block has no rows and the empty determinant is $1$.
+The ordinary resultant of two nonzero polynomials uses their
+actual degrees. Bounds will be displayed when coefficients may
+specialize or the derivative may lose degree.
+
+From now on assume $\deg f\le n$ and $\deg g\le m$.
+The transpose of this matrix represents
+\[
+ R[X]_{<m}\oplus R[X]_{<n}\longrightarrow R[X]_{<n+m},
+ \qquad(A,B)\longmapsto Af+Bg
+\]
+in descending monomial bases. This follows by expanding each input
+coefficient. Here $R[X]_{<d}$ is free on $1,\ldots,X^{d-1}$,
+and is zero for $d=0$. Put $N=n+m$ and let $T$ have columns
+$g,Xg,\ldots,X^{n-1}g,f,Xf,\ldots,X^{m-1}f$ in increasing powers of
+$X$, omitting empty blocks. In the column of $X^k h$, entry $t$
+is the coefficient $h_{t-k}$, interpreted as zero outside the range.
+With indices starting at zero, the matrix $S$ above therefore has
+$S_{ij}=T_{N-1-j,N-1-i}$. Transposing preserves the determinant
+and the two reversal signs cancel. The two conventions agree for
+the same fixed bounds, which must be chosen before specialization.
+Swapping just
+the two row blocks in our matrix makes $nm$ crossings and proves
+$\operatorname{Res}_{m,n}(g,f)=(-1)^{nm}\operatorname{Res}_{n,m}(f,g)$.
+If $g=c\ne0$ is constant and $f$ has degree $n$, the actual-degree
+resultant is $c^n$; this follows from its diagonal matrix.
+
+\KEntry{K07.19.resultant_common_root}{The common-root criterion}{\mgFlag{413}}
+\begin{theorem}\label{thm:resultant-common-root}
+For nonzero polynomials $f,g$ of positive degrees $n,m$ over a field,
+their resultant is zero if and only if they have a common
+positive-degree divisor, equivalently a common root in an algebraic
+closure. It is also equivalent to a relation $Af+Bg=0$ with
+$\deg A<m$, $\deg B<n$, and $(A,B)\ne(0,0)$.
+\end{theorem}
+\begin{proof}\mgWork{413}
+The displayed square linear map is singular exactly when its
+determinant is zero, equivalently when it has such a nonzero kernel
+vector; these are the D05 determinant and injectivity criteria.
+If $h$ is a common nonconstant divisor, use
+$A=g/h$, $B=-f/h$. Conversely if $\gcd(f,g)=1$, Bezout gives
+$uf+vg=1$. From $Af=-Bg$ we obtain $f\mid Bg$, hence $f\mid B$:
+multiply the Bezout identity by $B$. The degree bound forces $B=0$,
+and then the domain property forces $A=0$, a contradiction.
+Finally a common nonconstant divisor has a root in a splitting
+field. A common root would contradict the evaluated Bezout
+identity if the gcd were one. This proves the last equivalence.
+\end{proof}
+The root is in an algebraic closure; it need not be in $F$.
+For example, two copies of $X^2+1$ over $\Q$ have zero resultant
+and no common rational root.
+
+\KEntry{K07.19.resultant_bezout}{A polynomial certificate}{\mgFlag{415}}
+\mgSet{\mgFlag{414}\mgRule The adjugate identity over a commutative ring}
+\begin{lemma}\label{lem:commutative-ring-adjugate}
+For a square matrix $A$ of positive size over any commutative unital
+ring, the cofactor adjugate satisfies
+$\operatorname{adj}(A)A=A\operatorname{adj}(A)=(\det A)I$.
+\end{lemma}
+\begin{proof}\mgWork{414}
+Define the determinant by its signed permutation sum and the
+cofactors by $C_{ij}=(-1)^{i+j}\det A_{\widehat i,\widehat j}$,
+deleting row $i$ and column $j$. Put $\operatorname{adj}(A)_{ij}=C_{ji}$.
+The determinant of the zero-size minor is one.
+%
+Group permutation terms by the row $i$ chosen in one fixed column $j$.
+Moving that row and column to the front uses $(i-1)+(j-1)$ adjacent
+swaps with one-based indices, giving sign $(-1)^{i+j}$. The remaining
+permutation sum is the minor determinant. This gives the cofactor
+expansion along that column. The $(i,j)$ entry of
+$\operatorname{adj}(A)A$ is
+$\sum_k C_{ki}A_{kj}$, the cofactor expansion of the determinant
+with column $i$ replaced by column $j$. For $i=j$ this is $\det A$.
+For $i\ne j$ the matrix has two equal columns; pair each permutation
+with the permutation obtained by interchanging those columns.
+Their products are equal by commutativity and their signs are
+opposite, so their terms sum to zero. The pairing has no fixed point,
+including in characteristic two. Thus every off-diagonal entry is
+zero. Row expansion proves the other identity in exactly the same
+way: the $(i,j)$ entry is the determinant with row $j$ replaced by
+row $i$, hence is $\det A$ if $i=j$ and zero otherwise.
+This proves the identities using no division or field hypothesis.
+\end{proof}
+This recovers the commutative-ring identities of \textsf{D05~075}.
+%
+\begin{proposition}\label{prop:resultant-bezout}
+Over any commutative unital coefficient ring, for the fixed bounds above with $n+m>0$
+there are polynomials $U,V$ with
+\[
+ \operatorname{Res}_{n,m}(f,g)=Uf+Vg,\qquad
+ \deg U<m,\quad \deg V<n,
+\]
+where $m=0$ forces $U=0$ and $n=0$ forces $V=0$.
+If $n+m=0$, instead the determinant is $1$ and this certificate
+is not asserted.
+\end{proposition}
+\begin{proof}\mgWork{415}
+Let $S$ be the Sylvester matrix and
+$z=(X^{n+m-1},\ldots,1)^t$. Then $Sz$ is the column of the row
+polynomials used to define $S$. The adjugate identity
+$\operatorname{adj}(S)Sz=(\det S)z$ holds over the commutative
+polynomial ring by Lemma~\ref{lem:commutative-ring-adjugate}.
+The last component, where $z$ has entry $1$, gives the displayed
+combination of $X^{m-1}f,\ldots,f,X^{n-1}g,\ldots,g$.
+Collecting coefficients gives $U,V$ and their bounds.
+\end{proof}
+Under a unital homomorphism $R\to S$ of commutative rings the same
+identity holds for the mapped polynomials. The degree bounds persist
+since zero coefficients stay zero, and the determinant commutes with
+the map by its permutation expansion. Evaluation at any common root in
+$S$ therefore kills the image of the resultant, even if degrees drop.
+%
+
+\KEntry{K07.19.resultant_product_discriminant}{Products over roots and discriminants}{\mgFlag{418}}
+\mgRoute{\mgFlag{416}\mgRule A root product with a padded degree\\*\mgFlag{417}\mgRule The universal discriminant}
+\begin{theorem}\label{thm:resultant-product}
+Let $f$ have degree $n\ge1$ and leading coefficient $a\ne0$ over
+a field $F$, and let $g\in F[X]$ have $\deg g\le m$. In any fixed
+extension $L/F$ where $f$ splits, write its roots as
+$\alpha_1,\ldots,\alpha_n$ with multiplicity. Then in $L$
+%
+\[
+ \operatorname{Res}_{n,m}(f,g)=a^m\prod_{i=1}^n g(\alpha_i).
+\]
+\end{theorem}
+\begin{proof}\mgWork{416}\mgWork{418}
+First assume $f$ is monic. In the target coefficient space of the
+Sylvester map use the basis
+$X^{m-1}f,\ldots,f,X^{n-1},\ldots,1$.
+Its matrix in descending monomials is triangular with diagonal
+ones, hence has determinant one. Monic division and quotient normal
+forms (\mgSee{174} and \mgSee{200}) show that the
+Sylvester map in this basis has blocks
+$\begin{pmatrix}I_m&*\\0&\mu_g\end{pmatrix}$,
+where $\mu_g$ is multiplication by $g$ on $F[X]/(f)$.
+Thus the resultant is $\det\mu_g$.
+Extend scalars to $L$. Determinants are
+preserved by mapping their finite coefficient formula.
+If $f=\prod_\alpha(X-\alpha)^{e_\alpha}$, CRT identifies the
+quotient with the product of the corresponding primary quotients.
+Indeed powers of different linear factors are pairwise coprime, so the
+finite Chinese remainder theorem (\mgSee{150}) applies.
+In the basis $1,(X-\alpha),\ldots,(X-\alpha)^{e_\alpha-1}$
+of one quotient, multiplication by $g$ is triangular with every
+diagonal entry $g(\alpha)$: write
+$g=g(\alpha)+(X-\alpha)q$. Taking block determinants gives the
+claimed product, with all multiplicities.
+The first $n$ powers of $X$ and of $X-\alpha$ differ by a triangular
+change of basis with diagonal one. The same argument with $n$ replaced
+by $e_\alpha$ justifies the basis used for each primary quotient.
+Over any commutative ring, replacing $f$ by $cf$ multiplies each
+of the first $m$ rows by $c$, hence the fixed determinant by $c^m$.
+Over $F$ apply this to $f=af_0$ with $f_0=a^{-1}f$ monic of degree
+$n$ and with the same roots and multiplicities. This also works for
+$m=0$ and for $g=0$.
+%
+\end{proof}
+
+\mgWork{417}For $f$ of degree $n\ge1$ define
+\[
+ \operatorname{Disc}(f)
+ =a^{2n-2}\prod_{i<j}(\alpha_i-\alpha_j)^2.
+\]
+Permuting the roots permutes unordered pairs, and reversing either
+difference has no effect after squaring. This invariance holds over
+every commutative ring. Here $L$ is a field and $a\ne0$, so the
+product vanishes precisely when two entries agree. The same vanishing
+test applies to any list over a field with nonzero $a$, including
+the empty list with exponent $\max(2n-2,0)$. For a complete list of
+roots, two equal entries mean that some root has multiplicity at least two. For a monic polynomial
+%
+Theorem~\ref{thm:symmetric-polynomials} makes it a polynomial in
+its coefficients. For general $f$ the precise resultant identity is
+\begin{equation}\label{eq:discriminant-resultant}
+ \operatorname{Disc}(f)=
+ (-1)^{n(n-1)/2}a^{-1}\operatorname{Res}_{n,n-1}(f,f').
+\end{equation}
+Indeed $f'(\alpha_i)=a\prod_{j\ne i}(\alpha_i-\alpha_j)$
+by differentiating the split product, even if a root repeats.
+Multiplying pairs gives
+$\prod_i f'(\alpha_i)=(-1)^{n(n-1)/2}a^n
+\prod_{i<j}(\alpha_i-\alpha_j)^2$; apply the product theorem
+with bound $n-1$. The derivative evaluation and its product over
+the list also apply to a split polynomial over $L$ itself. For a
+nonzero constant both products are empty. For the zero polynomial
+the root list is empty by convention, the pointwise assertion is
+vacuous, and both sides of the product identity are $1$ since $a^0=1$.
+
+The bound matters in positive characteristic. For $f'\ne0$ of
+degree $d$, the product formula applied twice gives
+\[
+ \operatorname{Res}_{n,n-1}(f,f')
+ =a^{n-1-d}\operatorname{Res}_{n,d}(f,f').
+\]
+For monic $f$ the correction is one. For example, over $\F_3$ take
+$f=2X^3+X^2+1$. Then $f'=2X$ and by the block swap and product
+formulas $\operatorname{Res}_{3,1}(f,2X)=-2^3 f(0)=1$ in $\F_3$.
+The padded determinant is $2$. Thus \eqref{eq:discriminant-resultant}
+gives discriminant $2$, while the uncorrected calculation gives $1$.
+Degree one gives discriminant one. For $n>1$ and $f'=0$, the
+zero second block gives zero determinant with either bound $n-1$
+or $0$, and the discriminant vanishes. To extend the adjustment
+formula to $f'=0$, take $d=0$ there and use the determinant with
+bounds $n,0$ for the actual-degree convention. Both sides are zero.
+%
+%
+%
+%
+%
+To avoid any division after specialization, work in
+$A=\Z[C_0,\ldots,C_n]$ with $n\ge1$ and $P=\sum_{i=0}^n C_iX^i$.
+In the fixed Sylvester matrix of $P,P'$ the entries in the first
+column are zero or multiples of $C_n$, even for $n=1$. Setting
+$C_n=0$ therefore kills the determinant. In $A$ we can write uniquely
+\[
+ \operatorname{Res}_{n,n-1}(P,P')
+    =(-1)^{n(n-1)/2} C_n D_n(C_0,\ldots,C_n).
+\]
+Indeed setting $C_n=0$ removes exactly the terms divisible by $C_n$,
+and $A$ is a domain. Equivalently, replace the first column by its
+quotient by $C_n$ before taking the determinant. This column consists
+of $1$ in the first $P$ row, if present, and $n$ in the first $P'$
+row, with zeros elsewhere. By column linearity, the determinant so
+obtained times $(-1)^{n(n-1)/2}$ is $D_n$. This description makes
+sense even when the specialized leading coefficient is a zero divisor.
+For a degree-$n$ polynomial over any commutative unital ring, evaluation
+of $D_n$ at its coefficients defines the coefficient discriminant.
+The displayed identity specializes because both differentiation and
+the determinant commute with coefficient maps. Over a field,
+\eqref{eq:discriminant-resultant} identifies this value with the root
+formula in every splitting extension. For monic polynomials set $C_n=1$
+to obtain one integer polynomial in the other $n$ coefficients. If
+specialization lowers the degree, $D_n$ still has a value but the
+discriminant at the new degree must be treated separately.
+For example, expanding the determinant gives
+$D_2(C_0,C_1,C_2)=C_1^2-4C_2 C_0$. Over $\Q$ we get
+$D_2(0,2,0)=4$, whereas $D_1(0,2)=1$ for $2X$.
+In degree zero set $D_0=1$ by the empty determinant convention.
+This also assigns value $1$ to the zero polynomial when its natural
+degree is taken to be zero.
+%
+%
+%
+%
+%
+%
+%
+
+\KEntry{K07.19.resultant_specialization}{What elimination does and does not show}{\mgFlag{419}}
+\mgWork{419}Fixed-bound resultants commute with coefficient homomorphisms,
+because determinants are finite integer polynomials in the entries.
+When $n+m>0$, if a specialization has a common root, the certificate in
+Proposition~\ref{prop:resultant-bezout} forces the specialized
+resultant to vanish. Conversely, for coefficients specialized into a
+field $K$, test for a common root in any extension $L/K$ in which
+one polynomial retaining its positive specified degree splits. For if
+%
+$n>0$, $\deg f=n$ and $f$ splits in $L$, Theorem~\ref{thm:resultant-product} expresses the
+resultant as a nonzero scalar times the product of the values of $g$
+at the roots of $f$, repeated with multiplicity. A zero product over
+$L$ has a zero factor, so some root of $f$ is also a root of $g$. This applies in
+particular to any algebraically closed extension of $K$.
+This also allows $g$ to become zero or constant. If instead $m>0$
+and $\deg g=m$ with $g$ split in $L$, interchange the two row blocks of the Sylvester matrix:
+this changes its determinant by $(-1)^{nm}$ and reduces to the same
+argument. If both bounds are zero, their fixed-bound resultant is
+$1$, even when both specialized polynomials are zero; this empty-matrix
+case is excluded from the necessary-elimination implication above.
+Without a degree guard the converse can fail. In $\Q[Y][X]$ take
+\[
+ f=YX+1,\qquad g=YX+2,\qquad
+ \operatorname{Res}_{1,1}(f,g)=
+ \det\begin{pmatrix}Y&1\\Y&2\end{pmatrix}=Y.
+\]
+At $Y=0$ the resultant vanishes but the constants $1,2$ have no
+common root in any extension of $\Q$, since $1$ stays nonzero.
+No claim that every projected algebraic point lifts,
+or that a projection equals its closure, follows from this
+necessary elimination equation. General elimination ideals and
+Groebner algorithms remain explicit advanced undergraduate D22 topics.
+
+% Additive normal forms for rational functions
+\KEntry{K07.19.partial_fractions}{Normalized partial fractions}{\mgFlag{420}}
+\begin{theorem}\label{thm:normalized-partial-fractions}
+Let $F$ be a field, $f\in F[X]$, and fix the monic
+denominator $q=\prod_{i=1}^r p_i^{e_i}$, where the $p_i$ are
+distinct monic irreducibles and $e_i\ge1$. There are unique
+$h\in F[X]$ and polynomials $a_{ij}$ with $\deg a_{ij}<\deg p_i$
+such that
+\[
+ \frac fq=h+\sum_{i=1}^r\sum_{j=1}^{e_i}\frac{a_{ij}}{p_i^j}.
+\]
+No reduction is required for existence or uniqueness. If $\gcd(f,q)=1$,
+then $a_{i,e_i}\ne0$ for every $i$.
+\end{theorem}
+\begin{proof}\mgWork{420}
+The product $q$ is monic and nonzero. Its degree $\sum_i e_i\deg p_i$
+is positive unless $r=0$, when $q=1$. These denominator facts do
+not require distinct factors. Division separates
+$f=hq+r_0$, $\deg r_0<\deg q$.
+Set $q_i=p_i^{e_i}$ and $Q_i=q/q_i$. Since $Q_i$ is coprime
+to $q_i$, Bezout makes it invertible modulo $q_i$.
+Choose the unique representative $A_i$ of
+$r_0Q_i^{-1}$ modulo $q_i$ with $\deg A_i<\deg q_i$.
+The polynomial $r_0-\sum_i A_iQ_i$ vanishes modulo every $q_i$,
+so CRT makes it divisible by $q$. Its degree is less than
+$\deg q$, forcing it to be zero. Thus the proper part is
+$\sum_i A_i/q_i$.
+
+Successive division of $A_i$ by the monic $p_i$ gives the unique
+expansion
+$A_i=\sum_{k=0}^{e_i-1}b_{ik}p_i^k$ with $\deg b_{ik}<\deg p_i$.
+The quotient degree decreases by $\deg p_i>0$ each time;
+the original bound makes the quotient after $e_i$ steps zero.
+Uniqueness follows by reducing modulo $p_i$, then subtracting
+the first digit and cancelling $p_i$ inductively.
+Put $a_{ij}=b_{i,e_i-j}$ to obtain the asserted expression.
+
+For uniqueness of the grouped expression, subtract two expressions
+and clear $q$. The sum $\sum_i(A_i-A_i')Q_i$ has degree less
+than $\deg q$, whereas a nonzero $(h-h')q$ has degree at least
+$\deg q$. Hence $h=h'$. Reducing the remaining sum modulo $q_i$
+and cancelling the unit $Q_i$ gives $A_i=A_i'$ by their degree
+bounds. Digit uniqueness gives every $a_{ij}=a_{ij}'$.
+Now assume $\gcd(f,q)=1$. If $a_{i,e_i}=b_{i0}$ were zero, $A_i$ would be divisible by
+$p_i$, and the congruence $A_iQ_i\equiv f\pmod {q_i}$
+would give $p_i\mid f$, contradicting reduction.
+\end{proof}
+When $q=1$ the sum is empty and $h=f$. When $f=0$, the all-zero
+choice works for every allowed denominator and is unique.
+Monicity and the numerator degree bounds remove unit and polynomial
+ambiguities. If a denominator has already been factored into real
+linear or irreducible quadratic factors, or into complex linear factors, the same theorem
+specializes directly; existence of those factorization patterns uses
+the separately proved fundamental theorem of algebra (\mgSee{337}).
+
+% Exact counting of real roots
+\KEntry{K07.19.cauchy_root_bound}{A finite bound for roots}{\mgFlag{421}}
+For $f=a_nX^n+\cdots+a_0\in\C[X]$, $a_n\ne0$, $n\ge1$, put
+$M=\max_{0\le i<n}|a_i/a_n|$, attained since the list is finite
+and nonempty. Every complex root satisfies
+\begin{equation}\label{eq:cauchy-root-bound}
+ |z|<1+M.
+\end{equation}
+\mgWork{421}If $M=0$, then $f=a_nX^n$ and every root is zero. Otherwise a
+hypothetical root with $t=|z|\ge1+M>1$ would satisfy, by moving
+the leading term of $f(z)/a_n$ to one side and using the triangle inequality,
+%
+\[
+ t^n\le M\sum_{i=0}^{n-1}t^i
+ =M\frac{t^n-1}{t-1}\le t^n-1,
+\]
+a contradiction. This is a bound on any root, not an appeal to
+existence of complex roots or to FTA.
+
+\KEntry{K07.19.sturm_chain}{Squarefree reduction and the Sturm chain}{\mgFlag{423}}
+\mgRoute{\mgFlag{422}\mgRule Passing to a square-free polynomial}
+For nonconstant $f\in\R[X]$, let $d$ be a monic gcd of $f,f'$ and
+put $s=f/d$. Then $s$ has exactly the distinct real roots of $f$
+and is squarefree, with $\gcd(s,s')=1$.
+\mgWork{422}Here is a verification without complex factorization.
+Factor $f=c\prod_i p_i^{e_i}$ in $\R[X]$ with distinct monic
+irreducibles $p_i$ and $e_i\ge1$, using \mgSee{176} and \mgSee{168}.
+Each irreducible $p_i$ has $p_i'\ne0$ and $\deg p_i'<\deg p_i$
+in characteristic zero, so $p_i\nmid p_i'$.
+Writing $f=p_i^{e_i}h$ with $p_i\nmid h$ gives
+$f'=p_i^{e_i-1}(e_i p_i'h+p_i h')$.
+The parenthesis is nonzero modulo $(p_i)$, since $\R[X]/(p_i)$
+is a field and $e_i\ne0$ there. Thus the monic product
+$d=\prod_i p_i^{e_i-1}$ divides $f,f'$ and every common divisor
+divides $d$. Any monic gcd equals this one by mutual divisibility.
+Consequently $s=c\prod_i p_i$ is nonconstant, is divisible by no
+square of an irreducible, and retains each real root exactly once.
+The same derivative calculation with all exponents one gives
+$\gcd(s,s')=1$.
+%
+%
+
+\mgWork{423}For this squarefree $s$, form
+$f_0=s,f_1=s'$ and
+$f_{i+1}=-\operatorname{rem}(f_{i-1},f_i)$,
+stopping before a zero remainder. Since $s$ has positive degree in
+characteristic zero, $s'\ne0$ and $\deg s'=\deg s-1$.
+Division strictly decreases
+nonzero remainder degree, so terminates with a pair whose remainder
+is zero. For any pair $p,q$ with $q\ne0$ write
+$r=-\operatorname{rem}(p,q)$. Then $p=Qq-r$, so the common divisors of
+$p,q$ are exactly those of $q,r$. Hence every adjacent pair has monic gcd
+$\gcd(s,s')=1$. At the last pair the second term divides the first,
+so it is a nonzero constant. Only positive degree and coprimality
+with the derivative were needed here.
+%
+%
+Consecutive members have no common real zero: a common zero
+propagates through
+\[
+ f_{i-1}=q_i f_i-f_{i+1}
+\]
+to the nonzero final constant, which is impossible.
+For arbitrary starting polynomials $p,q$, use the empty list if
+$p=0$ and the singleton $(p)$ if $p\ne0$ and $q=0$. Otherwise
+use the same rule, ending at a pair with zero remainder. Every
+consecutive triple satisfies the displayed identity. If one puts
+$\operatorname{rem}(p,0)=p$, the gcd identity also holds at $q=0$,
+since $\gcd(0,-p)=\gcd(p,0)$, taking $\gcd(0,0)=0$.
+
+\KEntry{K07.19.sturm_theorem}{Sturm's theorem with endpoint conventions}{\mgFlag{425}}
+\mgRoute{\mgFlag{424}\mgRule The local change in sign variations}
+\begin{theorem}\label{thm:sturm}
+Let $f\in\R[X]$ be nonconstant and use the chain just constructed
+from its squarefree reduction $s$. At a real $x$, delete zero entries from
+$f_0(x),\ldots,f_\ell(x)$ and let $V(x)$ be the number of
+changes of sign in the remaining list. If $a<b$ and
+$s(a)s(b)\ne0$, the number of distinct roots of $f$ in $(a,b)$ is
+$V(a)-V(b)$.
+\end{theorem}
+\begin{proof}\mgWork{425}
+\mgWork{424}All chain polynomials are nonzero, so their real zero sets are
+finite by the root-count bound of \mgSee{192}.
+Away from their union all
+signs are locally constant. On a subinterval containing none
+of these zeros each sign is constant: a change of sign of a
+continuous nonvanishing real polynomial would contradict IVT.
+
+At a zero $c$ of an internal member $f_i$, its neighbors are
+nonzero and satisfy $f_{i-1}(c)=-f_{i+1}(c)$.
+Near $c$ their signs stay opposite. Whether $f_i$ is positive,
+negative or deleted at $c$, the two edges across this triple
+contribute exactly one variation. Thus this zero changes no
+total variation. If several internal members vanish at $c$,
+their positions are nonadjacent. The pairs of adjacent edges
+just considered are disjoint, so the same conclusion holds
+simultaneously for all of them.
+This also proves local constancy of the variation of any suffix whose
+first member is nonzero at $c$. The last member is constant, so all
+vanishing entries in that suffix are internal.
+
+At a root $c$ of $s$, squarefreeness gives $s'(c)\ne0$.
+Write $s=(X-c)u$; differentiating gives $u(c)=s'(c)$.
+Near $c$, $u$ and $f_1=s'$ therefore have the same fixed sign.
+Immediately to the left, $f_0=s$ has the opposite sign to
+$f_1$; immediately to the right their signs agree.
+The first edge loses exactly one variation. Any internal
+zeros at this same point contribute no change by the previous
+paragraph, and do not use this first edge.
+At $c$ itself, deletion of $f_0(c)=0$ gives the variation of the
+suffix beginning with $f_1$. Thus $V(c^-)=V(c)+1$ and
+$V(c^+)=V(c)$, with these values constant sufficiently close on
+the respective sides.
+Consequently $V$ drops exactly one at every root of $s$ and
+never elsewhere.
+
+Partition $[a,b]$ at the finitely many chain zeros in it.
+Because neither endpoint is a zero of $f_0$, deleting internal
+zero entries there has the same value as its nearby interior
+variation: the opposite-neighbor argument still applies.
+Adding all changes shows that $V(a)$ equals $V(b)$ plus the
+number of roots in $(a,b)$, so subtraction cannot truncate. The roots of $s$ are the distinct roots of $f$.
+The argument applies to every chain obeying the stated signed
+division and stopping rules with a squarefree first polynomial
+$s$ of positive degree followed by $s'$. It counts the distinct
+roots of any nonzero polynomial with the same real zero set.
+\end{proof}
+For a nonzero constant polynomial the root count is zero without
+a chain. The zero polynomial is excluded. If $a<b$ are arbitrary,
+choose nonroot endpoints just inside the interval, close enough
+that the two omitted open pieces contain no roots. This is possible
+because the root set is finite. By \mgSee{424}, the two variations
+there are $V(a^+)$ and $V(b^-)$, respectively. Applying the proved
+count to this smaller interval gives $V(a^+)-V(b^-)$ for $(a,b)$.
+Add one for each included endpoint that is a root.
+At $+\infty$ a member's sign is its
+%
+%
+%
+leading-coefficient sign, and at $-\infty$ it is that sign
+times $(-1)^{\deg f_i}$. For any nonempty finite list of nonzero
+polynomials $p$ use a common threshold
+$B=1+\max_p\sum_{j<\deg p}|p_j/\operatorname{lc}(p)|$.
+For $|x|>B$ and $d=\deg p>0$ the lower terms have absolute sum at
+most $|\operatorname{lc}(p)|\,|x|^{d-1}(B-1)$, strictly below the
+leading term in magnitude. Constants have fixed sign everywhere.
+These sign lists thus give the variation
+limits. For an empty list both variations are identically zero.
+For a Sturm chain take nonroot endpoints beyond the threshold and
+beyond every real root. The interval formula shows that the variation
+at $-\infty$ equals the variation at $+\infty$ plus the number of
+distinct real roots.
+Alternatively apply \eqref{eq:cauchy-root-bound} to $f$ over $\C$.
+Its strict inequality allows any $a\le -(1+M)$ and $b\ge1+M$,
+including equality, since neither endpoint can be a root.
+No real-closed-field generalization
+%
+%
+%
+%
+is assumed in this proof.
+
+% Gaussian arithmetic
+\KEntry{K07.19.gaussian_euclidean}{Euclidean division in the Gaussian integers}{\mgFlag{426}}
+\mgWork{426}The map $(a,b)\mapsto a+bi$ embeds the integer-coordinate ring
+with $i^2=-1$ into $\C$, by uniqueness of real and imaginary parts
+and the complex product rule. Its image is $\Z[i]$. Conjugation
+gives $N(z)=z\bar z=|z|^2$, so $N(zw)=N(z)N(w)$ and
+$N(a+bi)=a^2+b^2$ is a positive integer for nonzero elements.
+%
+A unit must have norm one; these elements are exactly
+$1,-1,i,-i$, and their conjugates give their inverses.
+For $z,w\in\Z[i]$, $w\ne0$, choose integers nearest to the real
+and imaginary coordinates of $z/w$, and let $q$ be their
+Gaussian combination, using $u\mapsto\lfloor u+1/2\rfloor$
+for each coordinate. Each coordinate error is at most $1/2$,
+including ties, so the squared distance is at most $2(1/2)^2$.
+Then $r=z-qw$ satisfies
+$N(r)=N(w)|z/w-q|^2\le N(w)/2<N(w)$.
+A zero remainder is allowed. The natural-valued norm gives a
+well-founded strict order, and $N(zw)\ge N(z)$ for $w\ne0$.
+One may set the quotient by zero to zero and the corresponding
+remainder to $z$ when specifying total functions. Taking $z/0=0$
+also in $\C$ makes the rounding rule and its two coordinate error
+bounds valid in this case, with both errors zero. This proves the
+Euclidean property, so the earlier Euclidean--PID--UFD theorems
+%
+apply to this concrete ring by \mgSee{160} and \mgSee{168}. No unproved ideal-arithmetic
+classification is needed.
+
+\KEntry{K07.19.gaussian_primes_two_squares}{Gaussian primes and two squares}{\mgFlag{428}}
+\mgRoute{\mgFlag{427}\mgRule A criterion for a prime to be a sum of two squares}
+\begin{theorem}\label{thm:prime-two-squares}
+A positive integer prime $p$ is a sum of two integer squares
+if and only if $p=2$ or $p\equiv1\pmod4$.
+Up to units the Gaussian primes are $1+i$, rational primes
+$q\equiv3\pmod4$, and Gaussian integers of norm a rational
+prime $p\equiv1\pmod4$.
+\end{theorem}
+\begin{proof}\mgWork{427}
+For an odd prime, a sum of two squares, each zero or one modulo
+four, can only be one modulo four; $2=1^2+1^2$.
+For any prime $p$, inverse-pairing in the field $\Z/p\Z$
+gives Wilson's congruence $(p-1)!\equiv-1$: the only
+self-inverse nonzero residues are $1,-1$, by
+$(x-1)(x+1)=0$, and all others pair to one. For $p=2$ the two
+residues coincide and the product is $1=-1$. For any odd positive
+modulus $p$, pairing $k$ with $p-k$ for $1\le k\le(p-1)/2$ gives
+%
+\[
+ (p-1)!\equiv(-1)^{(p-1)/2}
+ \left(((p-1)/2)!\right)^2\pmod p.
+\]
+Thus if $p$ is prime and $p\equiv1\pmod4$, the exponent $(p-1)/2$
+is even and $x=((p-1)/2)!$ satisfies $x^2\equiv-1\pmod p$.
+More generally let $p$ be any positive integer prime and $x$ any
+integer with $p\mid x^2+1$. In $\Z[i]$, $p\mid(x+i)(x-i)$ but
+$p$ divides neither factor,
+as their imaginary coefficients are $1,-1$. Therefore $p$
+is not Gaussian prime. In this UFD it is not irreducible by \mgSee{169},
+so $p=uv$ with both factors nonunits. The following norm argument
+applies whenever a rational prime is reducible in $\Z[i]$. Their positive norms
+multiply to $p^2$ and both exceed one, forcing both to equal
+$p$. This supplies $p=a^2+b^2$.
+
+\mgWork{428}Every Gaussian integer of rational-prime norm is irreducible:
+in a proper factorization the norms would be integers greater
+than one multiplying to that prime. The element $1+i$ has
+norm two, and $2=-i(1+i)^2$. The solutions of $a^2+b^2=2$ have
+$a,b\in\{1,-1\}$ independently, giving precisely the unit multiples
+of $1+i$.
+For a rational prime $q\equiv3\pmod4$, a Gaussian proper
+factorization would force a factor of norm $q$ as above,
+contradicting the modulo-four obstruction. Thus $q$ is a
+Gaussian prime.
+
+Conversely let $\pi$ be a Gaussian irreducible, hence prime.
+It divides the positive integer $N(\pi)=\pi\bar\pi$, and hence
+some rational prime $p$ in its integer factorization.
+If $p=\pi\beta$, then $N(\pi)N(\beta)=p^2$.
+The nonunit norm $N(\pi)$ is $p$ or $p^2$.
+In the first case $\pi$ has prime norm, and modulo four
+forces $p=2$ or $p\equiv1\pmod4$; norm two elements are
+associates of $1+i$. In the second case $\beta$ is a unit,
+so $\pi$ is associate to $p$. The cases $p=2$ and
+$p\equiv1\pmod4$ were just shown reducible, leaving precisely
+$p\equiv3\pmod4$. This proves exhaustion.
+\end{proof}
+This is a prime representation theorem. It does not silently
+assert the further all-integer two-square classification or
+unique ideal factorization in arbitrary quadratic rings.
+
+% A corrected polynomial Fermat application
+\KEntry{K07.19.mason_stothers}{Polynomial abc in characteristic zero}{\mgFlag{429}}
+For nonzero $u\in F[X]$, let $\operatorname{rad}(u)$ be the
+product of its distinct monic irreducible factors; a nonzero
+constant has radical one by the empty product convention. This
+finite set of factors is well defined by unique factorization and
+the choice of monic associates.
+%
+%
+\begin{theorem}\label{thm:mason-stothers}
+Over a characteristic-zero field, if nonzero pairwise-coprime
+$a,b,c$ satisfy $a+b=c$ and are not all constant, then
+\[
+ \max(\deg a,\deg b,\deg c)\le
+ \deg\operatorname{rad}(abc)-1.
+\]
+\end{theorem}
+\begin{proof}\mgWork{429}
+Put $W=a'b-ab'$. It is nonzero. Otherwise coprimality of $a,b$
+would give $a\mid a'$; a nonconstant $a$ cannot divide its
+nonzero smaller-degree derivative. Thus $a$ would be constant;
+then $W=0$ gives $b'=0$, and characteristic zero makes $b$
+and $c$ constant too, a contradiction.
+If $p^e$ exactly divides $a$, differentiation shows
+$p^{e-1}\mid a'$, hence $p^{e-1}\mid W$.
+The same holds for a factor of $b$.
+Since $c=a+b$, we also have $W=a'c-ac'$, giving the same
+divisibility for a factor of $c$. Pairwise coprimality and
+unique factorization therefore give
+$abc/\operatorname{rad}(abc)\mid W$, up to a unit.
+Taking degrees yields
+\[
+ \deg a+\deg b+\deg c-\deg\operatorname{rad}(abc)
+ \le\deg W\le\deg a+\deg b-1.
+\]
+This bounds $\deg c$. Apply the identical argument to
+$c+(-b)=a$ and to $c+(-a)=b$; nonzero constants and units
+do not affect coprimality or radical degree. All three bounds
+follow.
+\end{proof}
+
+\KEntry{K07.19.primitive_fermat}{Primitive polynomial Fermat}{\mgFlag{431}}
+\mgRoute{\mgFlag{430}\mgRule Classifying the common factor in polynomial Fermat identities}
+\begin{corollary}\label{cor:primitive-polynomial-fermat}
+Let $F$ be a field of characteristic zero and $n\ge3$ an integer.
+For nonzero pairwise-coprime $f,g,h\in F[X]$,
+$f^n+g^n=h^n$ forces all three to be constant.
+\end{corollary}
+\begin{proof}\mgWork{431}
+If $D=\max(\deg f,\deg g,\deg h)>0$, apply the theorem to
+$f^n,g^n,h^n$. These powers remain pairwise coprime, since an
+irreducible dividing a power divides its base. Their product has
+the same distinct irreducible factors as $fgh$, so its radical has degree at most
+$\deg f+\deg g+\deg h\le3D$, so $nD\le3D-1$, impossible
+for $n\ge3$. Thus $D=0$.
+\end{proof}
+\mgWork{430}Without coprimality the unqualified statement is false. Over $\C$,
+choose $c$ with $c^n=2$, for instance the positive real root.
+Then $f=g=X$ and $h=cX$ are nonconstant and satisfy the equation,
+but $X$ divides all three.
+
+For any solution with $f,g,h$ individually nonzero under the same
+field and exponent hypotheses, let $d$ be the monic gcd of $f,g$.
+We have $d^n\mid h^n$ by the equation, hence $d\mid h$ by comparing
+each irreducible exponent. This $d$ is a gcd of all three. Cancel
+$d^n\ne0$ to obtain a solution $(f/d,g/d,h/d)$. Its first two
+entries are coprime, and a prime dividing any two entries would
+divide the third by the equation. Thus the reduced triple is pairwise
+coprime. By the corollary it consists of nonzero constants $a,b,c\in F$
+with $a^n+b^n=c^n$. Conversely $(da,db,dc)$ is a solution for any
+such constants and any nonzero $d\in F[X]$. In characteristic $p>0$
+the pairwise coprime triple $X,1,X+1$ satisfies the equation for
+$n=p^k\ge3$ by iterated Frobenius, so the characteristic hypothesis matters.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%

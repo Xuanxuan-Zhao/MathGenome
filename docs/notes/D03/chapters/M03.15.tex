@@ -1,0 +1,520 @@
+\chapter{Bounded variation and the refinement Stieltjes integral}
+\SourceRef{Apostol, Chapters 6--7, especially Definition 7.1 (PDF 154--155). Rudin, Chapter 6.}
+A small mesh need not force a partition to include a jump point.
+We shall see how requiring refinements of a fixed partition can
+change the answer.
+
+\KEntry{K03.15.variation}{Total variation}{\mgFlag{019}\mgRule}
+\begin{definition}\mgWork{019}
+For $f:[a,b]\to\K$, $a<b$, put
+\[\Var_{[a,b]}f=\sup_{a=x_0<\cdots<x_m=b}\sum_{i=1}^m\abs{f(x_i)-f(x_{i-1})}\in[0,\infty].\]
+Set $\Var_{[a,a]}f=0$ (the empty sum). Bounded variation, or BV,
+means that this extended supremum is finite. Only then do we use it as a real number. Each individual sum is
+finite, so the variation is at most $v$ precisely when every sum is.
+Only values on the interval enter. Formally if $a>b$ the supremum over
+the empty partition family is zero, with no reversal intended. All variation bounds and estimates using
+nonnegative increments below take $a\le b$. For a reversed integral
+apply these estimates on the ordered interval, both for variation and
+for the supremum of the integrand, and reverse only the sign of the
+integral. The same definition works in a normed abelian
+group with the norm in place of the absolute value.
+
+We may equally take the supremum over all finite nondecreasing
+lists of points in the interval. Removing repetitions leaves the sum
+unchanged and adding missing endpoints can only increase it. Conversely
+every strict partition is such a list. On a singleton all sums vanish.
+In particular the two finiteness tests agree.
+
+If $f$ vanishes except for the value $z$ at an interior point $c$,
+a partition missing $c$ gives zero. A partition containing $c$ has
+increments $z,-z$ next to $c$ and zero elsewhere. Thus
+$\Var f=2|z|$, in particular $2$ for a unit spike.
+\end{definition}
+
+\KEntry{K03.15.variation_rules}{Variation rules and boundedness}{\mgFlag{029}\mgRule}
+\begin{theorem}
+For $a\leq c\leq b$, variation is additive:
+\[\Var_{[a,b]}f=\Var_{[a,c]}f+\Var_{[c,b]}f.\]
+Also $\Var(f+g)\le\Var f+\Var g$ and
+$\Var(\lambda f)=|\lambda|\Var f$ for $\lambda\ne0$.
+The zero multiple always has variation zero. A BV function satisfies
+$|f(x)|\le |f(a)|+\Var f$.
+\end{theorem}
+\begin{proof}\mgWork{029}
+The sum and interval statements work for maps into a normed abelian
+group, and the scaling statements for normed spaces over a normed field,
+using the scalar norm and $0\cdot\infty=0$ in $[0,\infty]$.
+Inserting $c$ cannot decrease a partition sum by the triangle
+inequality. Splitting there gives the upper bound for additivity.
+Conversely join partitions approaching the two suprema. If either
+side has infinite variation, join a partition giving an arbitrarily
+large sum there to any partition on the other side. At an endpoint
+one summand is zero.
+
+Each sum for $f+g$ is bounded by the sum of the two corresponding
+sums, which proves subadditivity even for infinite variation.
+A nonzero scalar multiplies every sum by $|\lambda|$, preserving
+unboundedness. A zero scalar gives only zero increments.
+Finally, inserting $x$ bounds $|f(x)-f(a)|$ by the total variation,
+so the triangle inequality proves boundedness in the finite case.
+\end{proof}
+
+\KEntry{K03.15.monotone}{Monotone functions have bounded variation}{\mgFlag{043}\mgRule}
+\begin{theorem}
+For real monotone $f$, $\Var f=\abs{f(b)-f(a)}$. Finite linear combinations of BV functions remain BV in any
+normed space over a normed field, in particular over $\R$ or $\C$.
+\end{theorem}
+\begin{proof}\mgWork{043}
+For nondecreasing $f$ each increment is nonnegative, so every partition sum telescopes to $f(b)-f(a)$. For a nonincreasing function apply this to $-f$. The assertion about linear combinations follows repeatedly from the preceding sum and scalar bounds.
+\end{proof}
+
+\KEntry{K03.15.jordan}{Jordan decomposition of real BV functions}{\mgFlag{055}\mgRule}
+\begin{theorem}
+A real function $f$ on $[a,b]$ is BV if and only if it is the difference of two nondecreasing real functions. One choice is
+\[V(x)=\Var_{[a,x]}f,\qquad p(x)=\tfrac12(V(x)+f(x)-f(a)),\quad q(x)=\tfrac12(V(x)-f(x)+f(a)),\]
+so $f=f(a)+p-q$.
+\end{theorem}
+\begin{proof}\mgWork{055}
+For $y>x$, $V(y)-V(x)=\Var_{[x,y]}f\geq\abs{f(y)-f(x)}$. Both $p(y)-p(x)$ and $q(y)-q(x)$ are therefore nonnegative. Conversely the difference of two bounded monotone functions has finite variation by the preceding entries. This is a decomposition of functions; it does not invoke signed measures or their Jordan decomposition.
+\end{proof}
+
+\KEntry{K03.15.one_sided}{One-sided limits and discontinuities of BV functions}{\mgFlag{073}\mgRule}
+\begin{theorem}
+A real BV function has finite left and right limits at every appropriate interior or endpoint approach and has at most countably many discontinuities.
+\end{theorem}
+\begin{proof}\mgWork{073}
+For bounded nondecreasing $h$, $h(c-)=\sup_{x<c}h(x)$ and $h(c+)=\inf_{x>c}h(x)$ give the finite one-sided limits by the defining supremum and infimum properties. At an interior discontinuity, the interval $(h(c-),h(c+))$ has positive length, since $h(c-)\leq h(c)\leq h(c+)$. For distinct $c$ these open intervals are disjoint. Use in each interval the first rational in a fixed enumeration of $\Q$; disjointness makes this an injection into $\Q$, hence there are at most countably many discontinuities. Endpoints add at most two. Apply the two conclusions to the monotone functions in Jordan decomposition: their difference has one-sided limits, and can be discontinuous only in the union of their discontinuity sets.
+\end{proof}
+
+\KEntry{K03.15.regulated}{Regulated functions and step approximation}{}
+\mgRoute{\mgFlag{117}\mgRule Step approximation from one-sided limits\\*\mgFlag{201}\mgRule Regulated functions as uniform limits of steps}
+\begin{theorem}
+Suppose a scalar $f$ on $[a,b]$ has finite left limits at every point of $(a,b]$ and finite right limits at every point of $[a,b)$. Then for every $\eps>0$ there is a finite partition and a function $s$ constant on each open partition interval, with $s(x_i)=f(x_i)$ at the nodes, such that $\sup\abs{f-s}<\eps$. In particular $f$ is bounded and Riemann integrable.
+\end{theorem}
+\begin{proof}
+\mgWork{117}On a singleton simply match the node. Otherwise use the cover of all relatively open neighborhoods
+with a marked center $c$ on whose two sides $f$ differs from
+its respective one-sided limit by less than $\eps/4$, using only the
+available sides. On each side separately the oscillation is at most
+$\eps/2$. Choose a finite subcover with centers $c_1,\ldots,c_r$.
+Some $\delta>0$ makes every subset of diameter $<\delta$ lie in one
+member. Indeed, otherwise take counterexamples of diameter $<1/n$,
+choosing one point in each. A convergent subsequence has its limit in
+an open member, which then contains the corresponding small sets,
+a contradiction.
+
+Choose a partition of mesh $<\delta$ containing all $c_i$. Each
+open cell lies in one chosen neighborhood and on one side of its
+center, since every center is a node. Use any value of $f$ on
+that open cell for the constant there. At each node put $s=f$.
+Then $\sup|f-s|\le\eps/2<\eps$. One such finite-valued $s$
+already shows $f$ is bounded.
+
+\mgWork{201}For integrability alone, a step function may have arbitrary finite
+values at the nodes, by \mgSee{172} and \mgSee{114}. For complex
+steps apply this to the real and imaginary components separately.
+Take the approximations just constructed with errors $<1/(n+1)$.
+Uniform stability (\mgSee{135}) gives Riemann integrability of $f$
+without any hypothesis on its variation.
+\end{proof}
+
+\KEntry{K03.15.bv_riemann}{BV functions are Riemann integrable}{\mgFlag{224}\mgRule}
+\begin{theorem}
+Every real BV function on $[a,b]$ is bounded, regulated, and Riemann integrable. The same holds for complex BV functions.
+\end{theorem}
+\begin{proof}\mgWork{224}
+For real functions combine \mgSee{073} and \mgSee{201}.
+For complex $f$, projection to either component is $1$-Lipschitz.
+Thus every partition sum for either component is bounded by that
+for $f$, so each component has variation at most $\Var f$.
+The two real results give boundedness, one-sided limits and
+Riemann integrability, using a common refinement for simultaneous
+step approximations. Relative continuity is equivalent to continuity
+of both components. The discontinuity set is therefore the union of
+two at most countable sets, including possible endpoints.
+Stieltjes integrability requires separate consideration.
+\end{proof}
+
+\KEntry{K03.15.cantor_function}{The Cantor staircase}{}
+\mgRoute{\mgFlag{178}\mgRule The staircase as a uniform limit\\*\mgFlag{202}\mgRule The Cantor function}
+\begin{construction}
+There exists a continuous nondecreasing $C:[0,1]\to[0,1]$ with $C(0)=0$, $C(1)=1$, constant on every complementary interval of the middle-thirds Cantor set $D$. The set $D$ has length zero and $C'(x)=0$ for every $x\notin D$, although $C$ is not constant.
+\end{construction}
+\begin{proof}
+\mgWork{178}Start with $C_0(x)=x$. On continuous functions $h$ with endpoint values $0,1$ define
+\[(Th)(x)=\begin{cases}\tfrac12h(3x),&0\leq x\leq1/3,\\1/2,&1/3\leq x\leq2/3,\\\tfrac12+\tfrac12h(3x-2),&2/3\leq x\leq1.\end{cases}\]
+The pieces agree at their joins, and $T$ preserves continuity, the endpoint values, and nondecreasingness. Put $C_n=T^nC_0$. Since $\norm{Th-Tg}_\infty\leq\frac12\norm{h-g}_\infty$, we have $\norm{C_{n+1}-C_n}_\infty\leq2^{-n}\norm{C_1-C_0}_\infty$. The geometric bound makes $C_n$ uniformly Cauchy. Its uniform limit $C$ is continuous, nondecreasing, and has the endpoint values. Passing to the limit in $C_{n+1}=TC_n$ gives $C=TC$.
+
+\mgWork{202}At stage $m$, delete the open middle thirds from each of the $2^{m-1}$ surviving intervals. The equation $C=TC$, iterated along the left or right affine branch, shows that $C$ is constant on each interval deleted at any finite stage: the branch reaches the middle interval, where its value is fixed. The remaining Cantor set $D$ is contained in $2^m$ closed intervals of length $3^{-m}$. Their total length is $(2/3)^m\to0$. Slightly enlarge this finite collection to open intervals with any prescribed additional total length, obtaining arbitrarily short covers; equivalently one may choose such covers with total length $<\eps$ to meet the length-zero definition in \KRef{K03.08.zero_covers}. A connected subset of the complement lies in a single deleted interval, since crossing to another would force it to contain an endpoint belonging to $D$. Every point outside $D$ is in an open deleted interval, so $C$ is constant in a neighborhood of that point and its derivative there is zero. The differing endpoint values show that it is not constant; its variation is $1$. This construction needs no measure differentiation theorem.
+\end{proof}
+
+\KEntry{K03.15.continuous_variation}{Continuity of the variation function}{\mgFlag{074}\mgRule}
+\begin{theorem}
+If a scalar $f$ is continuous and BV on $[a,b]$, its variation
+function $V(x)=\Var_{[a,x]}f$ is continuous. More precisely, for
+BV maps into a normed abelian group, continuity from either side
+implies continuity of $V$ from that side. A continuous real BV
+function has continuous monotone Jordan components.
+\end{theorem}
+\begin{proof}\mgWork{074}
+Write $|\cdot|$ for the norm. Fix $c<b$ and $\eta>0$. Choose a partition $c=t_0<t_1<\cdots<t_m=b$ whose variation sum exceeds $\Var_{[c,b]}f-\eta$. For $c<x<t_1$, using the partition $x,t_1,\ldots,t_m$ on $[x,b]$ gives
+\[\begin{split}\Var_{[c,x]}f&=\Var_{[c,b]}f-\Var_{[x,b]}f\\
+&\leq\eta+\abs{f(t_1)-f(c)}-\abs{f(t_1)-f(x)}\leq\eta+\abs{f(x)-f(c)}.
+\end{split}\]
+Right continuity of $f$ makes the limsup as $x\downarrow c$ at
+most $\eta$, hence zero. On the left, for $a<c$ choose a partition
+$a=t_0<\cdots<t_m=c$ within $\eta$ of $\Var_{[a,c]}f$. Replace its
+last point by $x$ with $t_{m-1}<x<c$. By additivity,
+\[
+ \begin{aligned}
+ V(c)-V(x)&=\Var_{[x,c]}f\\
+ &\le\eta+|f(c)-f(t_{m-1})|-|f(x)-f(t_{m-1})|\\
+ &\le\eta+|f(c)-f(x)|.
+ \end{aligned}
+\]
+Left continuity suffices here. The unavailable side at an endpoint
+reduces to a singleton. Thus continuity gives continuous $V$ and,
+for real $f$, continuous $p,q$ in \mgSee{055}.
+
+For $H=\mathbf1_{[0,\infty)}$ restricted to $[-1,1]$,
+\mgSee{043} gives $V(x)=H(x)-H(-1)=H(x)$. Both functions are
+right-continuous, but both have left limit zero and value one at zero.
+\end{proof}
+
+\KEntry{K03.15.c1_variation}{Variation of a continuously differentiable scalar path}{\mgFlag{225}\mgRule}
+\begin{theorem}
+Let $a\le b$ and $f$ be a continuous path in a real normed space,
+including $\R$ or $\C$. Suppose its interior derivative extends
+continuously to $g$ on $[a,b]$. Then
+\[
+ \Var_{[a,b]}f=\int_a^b\norm{g(t)}\dd t.
+\]
+%
+\end{theorem}
+\begin{proof}\mgWork{225}
+The speed $\norm g$ is continuous and Riemann integrable. On
+a singleton both sides are zero. For $a<b$ we first prove a chord
+bound that requires no completeness of the target space.
+
+Let $h$ be continuous on $[u,v]$, $u<v$, with derivative of norm at
+most $M$ in the interior. For $\eps>0$ put
+\[
+ H(s)=\norm{h(s)-h(u)}-(M+\eps)(s-u).
+\]
+For $u<s<v$ and all sufficiently small $k>0$, differentiability
+gives $\norm{h(s+k)-h(s)}<(M+\eps)k$. By the triangle inequality
+$H(s+k)<H(s)$. On any $[u',v]$ with $u<u'<v$ the minimum must
+therefore occur at $v$. Let $u'\downarrow u$ in $H(v)\le H(u')$,
+then let $\eps\downarrow0$. This proves
+$\norm{h(v)-h(u)}\le M(v-u)$.
+
+In particular, at either endpoint $c$ apply this bound on a short
+segment from $c$ to $x$ to $s\mapsto f(s)-s g(c)$. The difference
+quotient error is at most $\sup_{s\text{ between }c,x}\|g(s)-g(c)\|$,
+which tends to zero. Thus the derivative equation also holds in the
+restricted sense on the entire segment.
+Conversely, a derivative relative to the segment at every point
+implies continuity there and gives the ordinary derivative in the
+interior. At a singleton every candidate derivative works in the
+relative sense, since there are no other points to test.
+Write $\omega_g(r)=\sup_{|s-t|\le r}\norm{g(s)-g(t)}$ on $[a,b]$.
+It tends to zero as $r\downarrow0$ by uniform continuity. On each
+cell $[u,v]$ of a partition $P$ with tag $\xi$, apply the chord
+bound to $h(s)=f(s)-s g(\xi)$. The reverse triangle inequality gives
+\[
+ \left|\norm{f(v)-f(u)}-(v-u)\norm{g(\xi)}\right|
+ \le \omega_g(\norm P)(v-u).
+\]
+Hence chord sums differ from tagged sums of the speed by at most
+$(b-a)\omega_g(\norm P)$ and converge to the integral as the mesh
+tends to zero. The supremum is at least this limit. Each fixed
+partition has arbitrarily fine refinements whose chord sums can
+only increase. Its sum is therefore at most the same integral.
+%
+%
+\end{proof}
+
+\KEntry{K03.15.rectifiable}{Rectifiable continuous paths}{\mgFlag{238}\mgRule}
+\begin{definition}\mgWork{238}
+For a continuous path $\gamma:[a,b]\to E$, $a\le b$, in a normed
+abelian group $E$, define its length by
+\[
+ L(\gamma)=\sup_P\sum_i\norm{\gamma(x_i)-\gamma(x_{i-1})}.
+\]
+This is precisely $\Var\gamma$, including length zero on a singleton.
+A rectifiable path is a continuous path of finite length. Thus a map
+is rectifiable exactly when it is continuous and BV. A discontinuous
+BV map fails the path condition. In a real normed space a $C^1$ path
+is rectifiable with length the integral of its speed by \mgSee{225}.
+\end{definition}
+
+\KEntry{K03.15.rs_sums}{The refinement Stieltjes definition}{\mgFlag{075}\mgRule}
+\begin{definition}
+Throughout, the scalar $f$ and real $\alpha$ are bounded on $[\min(a,b),\max(a,b)]$. First take $a\le b$. For $P=(x_0,\ldots,x_m)$ and arbitrary tags $t_i\in[x_{i-1},x_i]$, set
+\[S(P,t;f,\alpha)=\sum_{i=1}^mf(t_i)(\alpha(x_i)-\alpha(x_{i-1})).\]
+The refinement integral $\int_a^b f\dd\alpha=I$ exists when for every $\eps>0$ there is a fixed partition $P_\eps$ such that for every refinement $P\supset P_\eps$ and every choice of tags, $\abs{S(P,t;f,\alpha)-I}<\eps$. Set the degenerate integral to zero and reverse orientation by a minus sign. Endpoint values are retained. This is Apostol's Definition 7.1, not an unrestricted small-mesh definition.
+\end{definition}
+\begin{lemma}
+The sum itself makes sense for any abelian group with a real module
+structure, using $\Delta\alpha_i$ acting on $f(t_i)$. The limit and
+Cauchy tests, uniqueness, singleton and orientation statements make sense
+for a normed abelian group with this action. Boundedness of both functions
+is part of the oriented integral and Cauchy conditions.
+This integral is unique. For scalar values it exists if and only if for each $\eps>0$ there is $P_\eps$ such that any two tagged sums whose partitions refine $P_\eps$ differ by $<\eps$.
+\end{lemma}
+\begin{proof}\mgWork{075}
+Two proposed limits are compared using a tagged sum on the union of their controlling partitions; their distance is $<2\eps$. Existence implies the Cauchy condition by the triangle inequality. Conversely choose controlling partitions for errors $2^{-n}$, replace them by their successive unions to make them nested, and choose one tagged sum $S_n$ on each. They are scalar Cauchy and have a limit $I$. Every tagged sum on a refinement of the $n$th partition differs from $S_m$ by $<2^{-n}$ for $m\geq n$; let $m\to\infty$ to bound its distance to $I$ by $2^{-n}$. This is the required refinement limit.
+\end{proof}
+
+\KEntry{K03.15.rs_darboux}{Monotone integrators: the Darboux bridge}{\mgFlag{096}\mgRule}
+\begin{theorem}
+For bounded real $f$ and nondecreasing $\alpha$, put
+\[U_\alpha(f,P)=\sum_i\sup_{[x_{i-1},x_i]}f\,\Delta\alpha_i,\qquad
+L_\alpha(f,P)=\sum_i\inf_{[x_{i-1},x_i]}f\,\Delta\alpha_i.\]
+The refinement integral exists if and only if $\inf_P U_\alpha(f,P)=\sup_P L_\alpha(f,P)$, equivalently for every $\eps>0$ some $P$ satisfies $U_\alpha-L_\alpha<\eps$. Its value is the common number. No continuity of $\alpha$ is required.
+\end{theorem}
+\begin{proof}\mgWork{096}
+Refinement decreases upper sums and increases lower sums because the weights are nonnegative and additive. A common refinement therefore shows every lower sum is at most every upper sum. Their infimum and supremum are finite. If they agree, choose partitions with upper and lower sums within $\eps/2$ of the common value and take their union. All tags on all refinements are squeezed between those bounds.
+
+Conversely, suppose the refinement limit is $I$. On its controlling partition every tagged sum lies within $\eta$ of $I$. The supremum and infimum over tags on that fixed partition are exactly $U_\alpha$ and $L_\alpha$: approximate each interval supremum and infimum separately; finiteness of the partition and nonnegative weights allow arbitrary accuracy in their weighted sums (zero weights need no approximation). Thus $U_\alpha-L_\alpha\leq2\eta$. Since $\eta$ is arbitrary, the epsilon criterion follows, and that criterion forces equality of the upper and lower integrals by their ordering. This proves the precise equivalence with Rudin's monotone Darboux formulation.
+\end{proof}
+
+\KEntry{K03.15.rs_existence}{Continuous integrands and BV integrators}{\mgFlag{140}\mgRule}
+\begin{theorem}
+If $f:[a,b]\to\K$ is continuous and real $\alpha$ is BV, the refinement integral exists and
+\[\abs{\int_a^b f\dd\alpha}\leq\norm f_\infty\Var\alpha.\]
+The tagged sums also converge to this integral as the mesh tends
+to zero, even when $\alpha$ has jumps.
+\end{theorem}
+\begin{proof}\mgWork{140}
+For a partition $P$ of mesh $<\delta$ and a refinement $Q$, distribute each increment $\Delta\alpha$ of $P$ into its subinterval increments in $Q$. The original tag and each new tag lie in the same original interval, so
+\[\abs{S(P,t)-S(Q,u)}\leq\omega_f(\delta)\sum_{J\in Q}\abs{\Delta\alpha_J}\leq\omega_f(\delta)\Var\alpha,\]
+where $\omega_f(\delta)$ is the supremum of $|f(x)-f(y)|$ for
+$|x-y|\le\delta$ on $[a,b]$. It tends to zero by uniform continuity.
+Two refinements of one fixed partition of mesh $<\delta$ can be
+compared through their union, so their sums differ by at most
+$2\omega_f(\delta)\Var\alpha$. The refinement Cauchy criterion
+gives existence. All sums have modulus at most
+$\norm f_\infty\Var\alpha$, so the same bound holds for the integral
+$I$. When $\Var\alpha=0$ every increment vanishes.
+
+Fix a partition $P_0$ controlling the refinement error at $\eps/2$.
+Choose $\delta>0$ so that $\omega_f(\delta)\Var\alpha<\eps/2$.
+For any $P$ of mesh $<\delta$ take $Q=P\cup P_0$ with any tags $u$.
+For every choice of tags $t$ on $P$,
+\[
+ |S(P,t)-I|\le\omega_f(\delta)\Var\alpha+|S(Q,u)-I|<\eps .
+\]
+\end{proof}
+
+\KEntry{K03.15.rs_algebra}{Linearity and interval additivity}{\mgFlag{097}\mgRule}
+\begin{theorem}
+Where the indicated integrals exist, the refinement integral is scalar linear in $f$ and real linear in its real integrator. For $c$ between $a$ and $b$, including the endpoints, existence on the oriented segment from $a$ to $b$ is equivalent to existence on both parts, and
+\[\int_a^b f\dd\alpha=\int_a^c f\dd\alpha+\int_c^b f\dd\alpha.\]
+\end{theorem}
+\begin{proof}\mgWork{097}
+The finite tagged sums are linear in both slots separately. Take the union of controlling partitions for finitely many integrals and apply the triangle inequality, with the scalar coefficients multiplying their error bounds, to pass these identities to their limits.
+
+First let $a<c<b$. If both subinterval integrals exist, take the union of their controlling partitions, including $c$. Every refinement splits into the two subinterval sums, and the errors add; this proves whole-interval integrability and its value. Conversely take a whole-interval Cauchy-controlling partition and insert $c$. Two arbitrary tagged sums on refinements of its left restriction can be extended using identical right partitions and tags. Their difference is the difference of the whole sums, hence is small. The Cauchy criterion gives the left integral; the identical argument gives the right one. The already proved implication identifies their sum with the whole integral. Shared endpoint tags are permitted throughout and no endpoint values have been removed.
+
+For $c=a$ or $c=b$, the singleton integral exists and is zero.
+If $b<c<a$, apply the equivalence in the order $b,c,a$ and
+negate all three integrals. This preserves existence and gives
+the stated signs.
+\end{proof}
+
+\KEntry{K03.15.rs_ordinary}{Reduction to ordinary Riemann integration}{\mgFlag{118}\mgRule}
+\begin{theorem}
+For $\alpha(x)=x$ and bounded scalar $f$, the refinement Stieltjes integral exists exactly when the ordinary Riemann integral exists, and their values agree.
+\end{theorem}
+\begin{proof}\mgWork{118}
+For any real integrator, real and imaginary parts commute with
+each tagged sum. Either component error is at most the modulus of
+the complex error. Conversely, take the union of the two partitions
+controlling component errors at $\eps/2$. The triangle inequality
+gives complex error $<\eps$ on every tagged refinement.
+
+For $\alpha(x)=x$ the real weighted Darboux sums of \mgSee{096}
+are the ordinary ones since $\Delta\alpha_i=\Delta x_i$. The real
+criterion gives the same existence and value, and the preceding
+argument proves the complex case. Both integrals vanish on a
+singleton and both change sign under reversal. The ordinary mesh
+interpretation follows from \KRef{K03.08.tagged_equivalence}.
+\end{proof}
+
+\KEntry{K03.15.rs_density}{A smooth integrator}{\mgFlag{239}\mgRule}
+\begin{theorem}
+For $a\le b$, continuous scalar $f$ and $\alpha\in C^1([a,b],\R)$,
+\[\int_a^b f\dd\alpha=\int_a^bf(x)\alpha'(x)\dd x.\]
+\end{theorem}
+\begin{proof}\mgWork{239}
+Let $g$ be the continuous derivative representative of $\alpha$.
+For $r\ge0$ put
+\[
+ \omega_g(r)=\sup\{|g(s)-g(t)|:s,t\in[a,b],\ |s-t|\le r\}.
+\]
+Compactness and uniform continuity give finiteness and
+$\omega_g(r)\to0$ as $r\downarrow0$. On each cell the real
+mean value theorem yields
+$|\Delta\alpha_i-g(t_i)\Delta x_i|\le\omega_g(\norm P)\Delta x_i$.
+Thus for any bounded $f$ with values in a real normed space,
+multiplication by $\norm{f(t_i)}$ and summation give
+\[
+ \left\|\sum_i\Delta\alpha_i f(t_i)
+       -\sum_i g(t_i)\Delta x_i f(t_i)\right\|
+ \le\norm f_\infty\,\omega_g(\norm P)(b-a).
+\]
+On a singleton both sums are empty. For continuous scalar $f$,
+$\alpha$ is BV by \mgSee{225}, so the first sums tend to the
+refinement integral even in the mesh sense by \mgSee{140}.
+The second sums converge to the ordinary integral of the continuous
+product. Letting the mesh tend to zero proves equality.
+%
+%
+\end{proof}
+
+\KEntry{K03.15.rs_parts}{Stieltjes integration by parts}{\mgFlag{159}\mgRule}
+\begin{theorem}
+If real $f$ and $\alpha$ are continuous BV functions on $[a,b]$, then
+\[\int_a^bf\dd\alpha+\int_a^b\alpha\dd f=f(b)\alpha(b)-f(a)\alpha(a).\]
+\end{theorem}
+\begin{proof}\mgWork{159}
+Both integrals exist by \KRef{K03.15.rs_existence}. For every partition, finite multiplication and telescoping give
+\[\sum_i f(x_{i-1})\Delta\alpha_i+\sum_i\alpha(x_i)\Delta f_i=f(b)\alpha(b)-f(a)\alpha(a).\]
+The first and second sums are permitted tagged sums for the two integrals, respectively. Choose a common refinement of their controlling partitions for any given accuracy and use these left and right tags. Each sum differs from its integral by an arbitrarily small amount, so the finite identity proves the integral identity. No jump correction formula is being assumed.
+\end{proof}
+
+\KEntry{K03.15.rs_jump}{Step integrators and endpoint atoms}{}
+\mgRoute{\mgFlag{098}\mgRule An obstruction at a jump of the integrator\\*\mgFlag{119}\mgRule Step integrators and endpoint atoms}
+\begin{theorem}
+Let $a<b$ and $\alpha$ be a real step function with finite set $N$ of interior nodes, allowing arbitrary values at the nodes and endpoints. Let bounded $f$ be continuous at every node where either $\alpha(c)-\alpha(c-)$ or $\alpha(c+)-\alpha(c)$ is nonzero, and at any endpoint carrying a jump. Then
+\[
+ \begin{aligned}
+ \int_a^b f\dd\alpha
+ &=f(a)\bigl(\alpha(a+)-\alpha(a)\bigr)\\
+ &\quad+\sum_{c\in N}f(c)\bigl(\alpha(c+)-\alpha(c-)\bigr)\\
+ &\quad+f(b)\bigl(\alpha(b)-\alpha(b-)\bigr).
+ \end{aligned}
+\]
+%
+%
+Zero net weights may be omitted from the displayed numerical sum, but do not remove the continuity requirement if the separate one-sided increments are nonzero. Only a node where both increments vanish carries no such requirement.
+\end{theorem}
+\begin{proof}
+\mgWork{119}The adjacent open cells give the one-sided limits. Start with the
+constant $\alpha(a)$ and add the following steps with their indicated
+coefficients. For each interior node $c$ use
+\[
+ \begin{array}{ll}
+ H_c^-=\mathbf1_{[c,b]}, & \alpha(c)-\alpha(c-),\\
+ H_c^+=\mathbf1_{(c,b]}, & \alpha(c+)-\alpha(c).
+ \end{array}
+\]
+Use only $H_a^+$ at $a$ and $H_b^-$ at $b$, with the corresponding
+one-sided coefficients. This reconstructs $\alpha$ at every node
+and on every open cell. The constant contributes zero. Discard all
+zero coefficients before considering integrability of the remaining
+steps, so that $f$ is continuous at each point used below.
+
+For $H_c^-$ the only nonzero increment on a partition containing $c$ is the interval immediately to its left; for $H_c^+$ it is the interval immediately to its right. Insert nodes on the appropriate side sufficiently close to $c$. All tags in the resulting nonzero interval have $f$-value within $\eps$ of $f(c)$ by continuity; the same remains true for every refinement. Each elementary integral is therefore $f(c)$. The same argument gives $f(a)$ and $f(b)$ for the endpoint terms. Linearity proves the formula; the two interior coefficients add to the full jump. In particular a right-continuous step $\mathbf1_{[c,b]}$ gives an atom at an interior $c$ or at $b$, while its value already present at $a$ contributes no atom at $a$. On a singleton the integral is zero directly, without evaluating any one-sided limits.
+\end{proof}
+
+\begin{remark}
+\mgWork{098}A zero net jump can still conceal an obstruction. Set $\alpha(c)=f(c)=1$ at one interior node $c$, and set both functions equal to zero elsewhere. By \mgSee{019} the bounded spike has variation two.
+Both one-sided limits of $\alpha$ are zero, but the adjacent increments on a partition containing $c$ are $+1$ and $-1$. Independently choosing a tag at $c$ or away from it in the two adjacent intervals produces sums $-1,0,1$ on every such refinement. Every proposed controlling partition can be refined to include $c$, so there is no refinement integral. This proves why cancellation of the displayed net weight does not justify dropping continuity at that node.
+\end{remark}
+
+\KEntry{K03.15.rs_common_jumps}{Same-sided jumps can obstruct existence}{\mgFlag{120}\mgRule}
+\begin{proposition}
+Let $\alpha$ be nondecreasing. Use $a\le c<b$ for the right-hand test and $a<c\le b$ for the left-hand test. If $\alpha(c+)-\alpha(c)>0$ and $f$ is not right-continuous at $c$ in the sense that $\limsup_{x\downarrow c}\abs{f(x)-f(c)}>0$, for bounded real $f$, then the refinement integral does not exist. The analogous assertion holds for positive left jump $\alpha(c)-\alpha(c-)$ and failure of left continuity of $f$. In particular common nonzero jumps on the same side obstruct existence; opposite-sided discontinuities need not.
+\end{proposition}
+\begin{proof}\mgWork{120}
+For $a\le c<b$ put
+\[
+ J=\inf_{c<x\le b}\alpha(x)-\alpha(c)=\alpha(c+)-\alpha(c),
+ \qquad
+ L=\inf_{\delta>0}\ \sup_{\substack{c<x\le b\\ x<c+\delta}}
+ |f(x)-f(c)|.
+\]
+Here $L$ is the indicated limsup. If $J,L>0$, fix $0<\eta<L$.
+Every such right neighborhood contains a point with deviation
+$>\eta$. In a partition containing $c$, the adjacent cell $[c,u]$
+therefore has oscillation at least $\eta$ and weight at least $J$.
+Thus $U_\alpha-L_\alpha\ge\eta J$. Inserting $c$ only decreases
+the gap, so this lower bound holds for every partition. Apply
+\mgSee{096}.
+
+For $a<c\le b$ take $J=\alpha(c)-\sup_{a\le x<c}\alpha(x)
+=\alpha(c)-\alpha(c-)$, and use $a\le x<c$, $x>c-\delta$ in
+the supremum defining $L$. The cell ending at $c$ has the same
+lower bound when $J,L>0$. If the relevant one-sided limit $l$ of
+$f$ exists then $L=|l-f(c)|$, but the argument needs no such limit.
+\end{proof}
+
+\KEntry{K03.15.rs_mesh_bridge}{The mesh bridge for continuous monotone integrators}{\mgFlag{141}\mgRule}
+\begin{theorem}
+For bounded scalar $f$ and continuous nondecreasing $\alpha$, refinement integrability is equivalent to existence of the unrestricted tagged mesh limit: there is $I$ such that every tagged sum with sufficiently small $\norm P$ lies near $I$. Their values agree.
+\end{theorem}
+\begin{proof}\mgWork{141}
+For the following elementary mesh statements no boundedness is needed.
+For constant $\alpha$ the sums vanish, and for $f=z$ constant they
+telescope to $z(\alpha(b)-\alpha(a))$. A singleton has mesh zero
+and only the empty sum, with unique limit zero. These constant and singleton calculations apply in every normed
+abelian group with a real module structure as in \mgSee{075}.
+For complex $f$, mesh convergence is equivalent to convergence of both components.
+Project in one direction, and in the other take the smaller of the
+two thresholds for errors $<\eps/2$. The refinement counterpart is
+proved in \mgSee{118}.
+
+A mesh limit gives the refinement limit by choosing a controlling
+partition below the mesh threshold. Conversely take real $f$,
+$|f|\le M$. Fix $Q$ with $U_\alpha(f,Q)-L_\alpha(f,Q)<\eps/2$ by
+\mgSee{096}. For any $P$ form $T=P\cup Q$. Split a cell only when
+its open interior contains a node of $Q$. Keep the same tags on
+all unsplit cells, including those merely touching a node of $Q$.
+On each split cell nonnegativity and additivity of the weights
+bound the change by $2M\Delta\alpha$.
+
+At most $r$ cells split, where $r$ is the number of interior nodes
+of $Q$. Put $\omega_\alpha(s)=\sup_{|x-y|\le s}|\alpha(x)-\alpha(y)|$
+on $[a,b]$. Uniform continuity gives $\omega_\alpha(s)\to0$ as
+$s\downarrow0$, so
+\[\abs{S(P,t)-S(T,u)}\leq2Mr\omega_\alpha(\norm P)\longrightarrow0.\]
+Every sum on $T$ and the refinement integral lie between the lower
+and upper sums for $Q$, hence within $\eps/2$ of each other. Now
+choose the mesh so that the displayed bound is $<\eps/2$. It is
+already zero if $r=0$ or $M=0$. Adding the errors proves the mesh
+claim. The next example shows the role of continuity of $\alpha$.
+\end{proof}
+
+\KEntry{K03.15.rs_mesh_counterexample}{Opposite-sided jumps separate the definitions}{\mgFlag{099}\mgRule}
+\begin{example}\mgWork{099}
+On $[-1,1]$ set $\alpha(x)=0$ for $x\leq0$, $\alpha(x)=1$ for $x>0$, and $f(x)=0$ for $x<0$, $f(x)=1$ for $x\geq0$. Every refinement of the partition $(-1,0,1)$ has exactly one nonzero $\alpha$-increment, namely $1$ on the first interval to the right of zero. All its tags have $f=1$. Hence every such sum is $1$, and the refinement integral is $1$.
+
+For any $\delta>0$, take a partition of mesh $<\delta$ with an interval $[-h,h]$, $0<h<\min(1,\delta/2)$, crossing zero and with no node at zero; fill both remaining sides with intervals of length $<\delta$. Its only nonzero increment is the crossing interval. A negative tag gives sum $0$, while tag zero or any positive tag gives sum $1$. These choices persist at arbitrarily small mesh. The mesh limit therefore does not exist. This is an explicit opposite-sided-jump witness, consistent with both Apostol's refinement definition and Rudin's Darboux criterion.
+\end{example}
+
+\KEntry{K03.15.rs_uniform}{Uniform stability for a fixed BV integrator}{\mgFlag{121}\mgRule}
+\begin{theorem}
+For fixed real BV $\alpha$, if bounded $f_n$ are refinement integrable and $f_n\to f$ uniformly, then $f$ is bounded and refinement integrable and
+\[\abs{\int f\dd\alpha-\int f_n\dd\alpha}\leq\norm{f-f_n}_\infty\Var\alpha\longrightarrow0.\]
+\end{theorem}
+\begin{proof}\mgWork{121}
+Choose $N$ so that $|f-f_N|\le1$ everywhere. Then
+$|f|\le1+\norm{f_N}_\infty$ and every $\norm{f-f_n}_\infty$
+is finite. This also proves boundedness when $\Var\alpha=0$.
+Every tagged sum for a bounded $h$ has magnitude at most $\norm h_\infty\Var\alpha$. If $h$ is integrable, pass to the limit to obtain the same integral bound. By linearity the integral values $I_n$ therefore satisfy $\abs{I_n-I_m}\leq\norm{f_n-f_m}_\infty\Var\alpha$; they have a scalar limit $I$. Given $\eps>0$, choose $n$ making both $\norm{f-f_n}_\infty\Var\alpha$ and $\abs{I_n-I}$ less than $\eps/3$, then a controlling partition for $f_n$ with error $<\eps/3$. On every refinement,
+\[\abs{S(f)-I}\leq\abs{S(f)-S(f_n)}+\abs{S(f_n)-I_n}+\abs{I_n-I}<\eps.\]
+Thus $f$ is integrable with value $I$. Apply the integral bound to $f-f_n$ for the stated estimate. If $\Var\alpha=0$, all sums are zero and the assertions are immediate.
+\end{proof}
+
+\KEntry{K03.15.stieltjes_measure_bridge}{Outgoing interface to Lebesgue--Stieltjes measures}{}
+\begin{remark}
+For a right-continuous nondecreasing $\alpha$, the measure
+construction in D11 starts from
+$\mu_\alpha((u,v])=\alpha(v)-\alpha(u)$. The half-open interval
+$(a,b]$ fits \KRef{K03.15.rs_jump}. Right continuity eliminates
+the increment leaving $a$, while an atom at $b$ is included.
+Construction of the measure and comparison with the refinement
+integral for continuous $f$ are separate questions for D11.
+\end{remark}

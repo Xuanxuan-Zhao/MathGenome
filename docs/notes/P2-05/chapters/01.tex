@@ -1,0 +1,222 @@
+\chapter{Extremal Graphs}
+
+All graphs in this chapter are finite, simple, and undirected. A copy
+means a subgraph copy, so it may have extra edges in the ambient graph.
+Write \(e(G)\) for the number of edges of \(G\).
+
+\section{Clique extremal numbers}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Mantel and Tur\'an]\label{p205:W01}\mgFlag{001}\mgRule
+For integers \(n\ge 0\) and \(r\ge 1\), let \(T_r(n)\) be the complete
+\(r\)-partite graph on \(n\) vertices with part sizes differing by at
+most one. Parts may be empty. Use the canonical model on
+\(\{0,\ldots,n-1\}\), with two vertices adjacent precisely when
+their residues modulo \(r\) differ. Every \(K_{r+1}\)-free graph on \(n\)
+vertices has at most \(e(T_r(n))\) edges. Equality holds exactly for
+graphs isomorphic to \(T_r(n)\). For \(n=qr+b\) with \(0\le b<r\),
+\[
+ e(T_r(n))=\binom n2-(r-b)\binom q2-b\binom{q+1}2.
+\]
+In particular, a triangle-free \(n\)-vertex graph has at most
+\(\lfloor n^2/4\rfloor\) edges.
+\end{theorem}
+\begin{proof}\mgWork{001}
+The case \(n=0\) is immediate. Choose a \(K_{r+1}\)-free graph with the
+maximum number of edges. If \(u,v\) are distinct nonadjacent vertices,
+replace the neighborhood of \(u\) by that of \(v\). This creates no
+\(K_{r+1}\). Such a clique through \(u\) cannot use \(v\), and substituting
+\(v\) for \(u\) would give a clique in the old graph. The edge change is
+\(\deg(v)-\deg(u)\). Reversing the roles of \(u,v\) shows that
+\(\deg(u)=\deg(v)\).
+
+Suppose \(u,w\) are adjacent and each is nonadjacent to a third vertex
+\(v\). Their degrees both equal \(\deg(v)\). Delete their incident
+edges, and connect each of \(u,w\) to the old neighborhood of \(v\).
+The two replaced vertices are nonadjacent and neither is adjacent to
+\(v\). Any clique through either can therefore again be transferred
+to an old clique through \(v\). The edge gain is
+\(2\deg(v)-(\deg(u)+\deg(w)-1)=1\), a contradiction. Thus the relation
+of equality or nonadjacency is transitive and is an equivalence
+relation. Its classes are the parts of a complete multipartite graph.
+There are at most \(r\) nonempty parts because one point from each part
+forms a clique.
+
+Pad the list of part sizes to \(r\) with zeros. For part sizes \(a\ge b+2\),
+moving one point from the larger to the smaller reduces the missing
+edge count by
+\(\binom a2+\binom b2-\binom{a-1}2-\binom{b+1}2=a-b-1>0\).
+The resulting graph is still \(K_{r+1}\)-free, so all sizes in a
+maximizer differ by at most one. Such a graph exists and is
+\(K_{r+1}\)-free, and its part sizes are uniquely specified up to
+permutation. In the residue model each of the \(q\) complete blocks
+of length \(r\) supplies one point to each part. The last \(b\)
+points supply one more to each residue \(i<b\), so the parts have
+sizes \(q+\mathbf 1_{\{i<b\}}\) for \(0\le i<r\). This also describes
+the empty graph on no vertices, the single part for \(r=1\), and
+the singleton and empty parts for \(r>n\). Matching equal-sized
+parts by bijections gives the required isomorphism. Subtracting
+the within-part pairs proves the formula.
+For \(r=2\), the two sizes are \(\lfloor n/2\rfloor,\lceil n/2\rceil\),
+with product \(\lfloor n^2/4\rfloor\).
+\end{proof}
+
+\section{Forbidden complete bipartite graphs}
+
+\mgSet{\mgFlag{002}\mgRule Counting stars by their leaves\\*\mgFlag{003}\mgRule The K\H{o}v\'ari--S\'os--Tur\'an bound}
+\begin{theorem}[K\H{o}v\'ari--S\'os--Tur\'an]\label{p205:W02}
+Let \(1\le s\le t\) be integers. If \(G\) has \(n\) vertices and no
+copy of \(K_{s,t}\), then
+\[
+  2e(G)\le (s-1)n+(t-1)^{1/s}n^{\,2-1/s}.
+\]
+The powers are real, with \(0^\alpha=0\) for \(\alpha>0\).
+Let \(\operatorname{ex}(n,K_{s,t})\) be the maximum edge count
+over all \(K_{s,t}\)-free graphs on a fixed set of \(n\) labels.
+For fixed \(s,t\), it is \(O(n^{\,2-1/s})\).
+\end{theorem}
+\begin{proof}\mgWork{003}
+\mgWork{002}For any vertex set \(S\), its common neighbors lie outside it,
+since a common neighbor in \(S\) would have a loop. When
+\(|S|=s\), choosing \(t\) distinct common neighbors would give
+a forbidden copy, irrespective of edges within the two parts.
+Thus each \(s\)-set has at most \(t-1\) common neighbors.
+Count pairs \((v,S)\) with \(S\) an \(s\)-subset of the neighbors
+of \(v\), first by \(v\) and then by \(S\). We obtain
+%
+%
+%
+%
+%
+\[
+  \sum_v\binom{\deg(v)}s\le(t-1)\binom ns.
+\]
+Both counts vanish for \(n<s\). The desired edge bound holds
+immediately for \(n=0\), and for \(s=1\) each degree is at most
+\(t-1\), including the case \(t=1\). Assume now \(n\ge1,\ s\ge2\).
+For a nonnegative integer \(d\) one has
+\(s!\binom ds\ge \max\{d-s+1,0\}^s\). For \(d\ge s\) use the \(s\)
+factors of the falling factorial, and for \(d<s\) both sides are
+zero. Set \(y_v=\max\{\deg(v)-s+1,0\}\) and
+\(\bar y=n^{-1}\sum_v y_v\). For \(x\ge0\) the inequality
+\(x^s\ge \bar y^s+s\bar y^{s-1}(x-\bar y)\) follows by integrating
+the monotone derivative of \(x^s\) between \(x\) and \(\bar y\).
+Summing at \(x=y_v\) gives
+\[
+ n\bar y^s\le\sum_v y_v^s\le s!(t-1)\binom ns\le (t-1)n^s.
+\]
+Since \(2e(G)-(s-1)n\le \sum_v y_v=n\bar y\), taking the
+nonnegative \(s\)-th root gives the stated bound. The maximum
+exists on a fixed labelled vertex set because the collection of
+eligible graphs is finite and contains the edgeless graph.
+The same bound applies to a maximizer, and \(n\le n^{2-1/s}\)
+for \(n\ge1\), proving the asymptotic assertion.
+%
+\end{proof}
+
+\section{Dense graphs and multipartite subgraphs}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{004}.}\enspace \par\nobreak
+For \(r,t\ge1\), write \(K_r(t)\) for the complete \(r\)-partite
+graph with \(t\) vertices in every part.
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Dense families of transversal tuples]\label{p205:transversal-density}\mgFlag{004}\mgRule
+Let \(r,t\ge1\) and \(0<c\le1\) be fixed. For all sufficiently large
+\(n\), suppose \(V_1,\dots,V_r\) are finite sets of size at most \(n\)
+and \(\mathcal E\subseteq V_1\times\cdots\times V_r\) has at least
+\(cn^r\) tuples. There exist \(t\)-subsets \(T_i\subseteq V_i\)
+such that \(T_1\times\cdots\times T_r\subseteq\mathcal E\).
+\end{lemma}
+\begin{proof}\mgWork{004}
+When \(r=1\), choose \(t\) elements among the at least \(cn\) allowed
+points. Suppose \(r>1\), and for a prefix \(u\) of length \(r-1\)
+let \(N(u)\subseteq V_r\) be the set of its extensions. Prefixes with
+\(|N(u)|<cn/2\) contribute at most \(cn^r/2\) tuples in total. Since
+each prefix contributes at most \(n\), at least \(cn^{r-1}/2\)
+prefixes have \(|N(u)|\ge cn/2\). For large enough \(n\), say \(cn/2\ge2t\),
+each such prefix has at least \((cn/4)^t/t!\) distinct \(t\)-subsets
+of \(N(u)\), by the falling factorial formula. Count pairs of a
+prefix and such a subset. There are at most \(n^t/t!\) subsets on
+the last part, so one \(t\)-set \(T_r\) extends at least
+\((c/2)(c/4)^t n^{r-1}\) prefixes. Apply the induction hypothesis
+to the family of these prefixes. The resulting product can be
+extended by every point of \(T_r\).
+\end{proof}
+
+\mgSet{\mgFlag{005}\mgRule Supersaturation above the clique threshold\\*\mgFlag{006}\mgRule Complete multipartite subgraphs from cliques}
+\begin{theorem}[Clique blow-ups above the Tur\'an threshold]\label{p205:W03}
+Fix integers \(r\ge2,\ t\ge1\) and \(\varepsilon>0\). For all
+sufficiently large \(n\), every \(n\)-vertex graph \(G\) with
+\[
+  e(G)\ge \left(1-\frac1{r-1}+\varepsilon\right)\binom n2
+\]
+contains \(K_r(t)\).
+\end{theorem}
+\begin{proof}
+If \(1-1/(r-1)+\varepsilon>1\), the hypothesis is impossible for
+\(n\ge2\). Otherwise put \(d=1-1/(r-1)\). Choose a fixed integer
+\(m\ge r\) large enough that \(d/(m-1)\le\varepsilon/2\).
+For every partition into \(r-1\) parts with sizes \(a_i\), the number
+of crossing pairs is \((m^2-\sum_i a_i^2)/2\). The inequality
+\(\sum_i(a_i-m/(r-1))^2\ge0\) gives the bound \(d m^2/2\).
+Consequently Theorem~\ref{p205:W01} gives
+\[
+  e(T_{r-1}(m))\le(d+\varepsilon/2)\binom m2.
+\]
+
+\mgWork{005}For \(n\ge m\), choose an \(m\)-set uniformly. Each edge is included
+with probability \(\binom m2/\binom n2\), so the expected number of
+sampled edges is at least \((d+\varepsilon)\binom m2\). Write \(q\)
+for the proportion of samples containing an \(r\)-clique. A sample
+outside this proportion has at most \((d+\varepsilon/2)\binom m2\)
+edges, and every sample has at most \(\binom m2\). Hence the
+expected number is at most \((d+\varepsilon/2+q)\binom m2\) and
+\(q\ge\varepsilon/2\). Each \(r\)-clique lies in
+\(\binom{n-r}{m-r}\) samples, so the number of \(r\)-cliques is at
+least
+\[
+  \frac{\varepsilon}{2}\frac{\binom nm}{\binom{n-r}{m-r}}
+    =\frac{\varepsilon}{2}\frac{\binom nr}{\binom mr}.
+\]
+For \(n\ge2r\), the last expression is at least a fixed positive
+multiple of \(n^r\).
+
+\mgWork{006}Independently label each vertex uniformly by one of \(r\) labels.
+A given \(r\)-clique has all labels distinct with probability
+\(r!/r^r\). By averaging there is a partition into the label classes
+with at least this proportion of the cliques crossing all classes.
+They give transversal tuples in the product of the classes, so
+Lemma~\ref{p205:transversal-density} supplies \(t\) points in each
+class all of whose transversal tuples are cliques. Any two points
+from different chosen classes can be completed to a transversal tuple,
+and therefore are adjacent. They give the required subgraph.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Erd\H{o}s--Stone--Simonovits]\label{p205:W04}\mgFlag{007}\mgRule
+Let \(H\) be a finite simple graph with at least one edge, and
+write \(\operatorname{ex}(n,H)\) for the largest number of edges
+in an \(n\)-vertex \(H\)-free graph. Then
+\[
+ \lim_{n\to\infty}\frac{\operatorname{ex}(n,H)}{\binom n2}
+   =1-\frac1{\chi(H)-1}.
+\]
+In particular, the limiting density for bipartite \(H\) is zero.
+\end{theorem}
+\begin{proof}\mgWork{007}
+Set \(r=\chi(H)\ge2\). The graph \(T_{r-1}(n)\) is \((r-1)\)-colorable,
+so it contains no copy of \(H\). If its part sizes are \(a_i\), then
+\(a_i/n\to1/(r-1)\) for every \(i\). Its edge count is
+\((n^2-\sum_i a_i^2)/2\), giving the required limit inferior.
+In a proper \(r\)-coloring of \(H\), every color class has at most
+\(t=|V(H)|\) vertices. Map each color class injectively into its
+part of \(K_r(t)\) to embed \(H\). For each fixed \(\varepsilon>0\),
+Theorem~\ref{p205:W03} then rules out the threshold density
+\(1-1/(r-1)+\varepsilon\) for all sufficiently large \(H\)-free
+graphs. Letting \(\varepsilon\) tend to zero gives the limit superior.
+\end{proof}
+
+The clique bounds and the general density theorem are treated in
+\cite[Section~7.1]{diestel} and \cite[Sections~1.3 and~1.5]{zhao}.
+The bipartite bound is the classical estimate of \cite{kst}.

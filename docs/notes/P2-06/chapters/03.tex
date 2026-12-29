@@ -1,0 +1,181 @@
+\chapter{Stability, Consistency, and Convergence}
+
+\section{Finite-horizon definitions}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{024}.}\enspace \par\nobreak
+Let \(X\) be a Banach space. For every \(h>0\) let \(C_h\) be
+a bounded linear operator on \(X\). Let \(T(t)\), \(t\ge0\), be a
+strongly continuous semigroup of bounded linear operators, so
+\(T(0)=I\), \(T(s+t)=T(s)T(t)\), and \(t\mapsto T(t)x\) is
+continuous for every \(x\in X\). Thus \(C_h^n\) and \(T(nh)\)
+act on the same space. Write \(T_0>0\) for a fixed horizon.
+The field is real or complex, all mesh indices \(j,n\) are
+nonnegative integers, and the step-size limits are as \(h\downarrow0\).
+The distinctions below specialize the consistency and stability
+framework in \cite[Section 4.2]{trefpde}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Stability, defects and convergence]\label{p206:W16}\mgFlag{024}\mgRule \mgWork{024}
+Finite-horizon small-step stability means that for this \(T_0\)
+there are \(h_0>0\) and \(0\le M<\infty\) with
+\[
+ \|C_h^n\|\le M\quad\text{for all }0<h\le h_0,\quad
+                        n\ge0,\quad nh\le T_0.
+\]
+Pointwise local consistency at \(x\) means
+\(h^{-1}\|(C_h-T(h))x\|\to0\).
+Uniform orbit consistency for \(x\) on this horizon means
+\[
+ \tau_h(x):=\max_{\substack{j\ge0\\(j+1)h\le T_0}}
+      h^{-1}\|(C_h-T(h))T(jh)x\|\longrightarrow0,
+\]
+where a maximum over no steps is zero.
+Strong convergence, uniform in mesh times on this horizon, means
+\[
+ E_h(x):=\max_{\substack{n\ge0\\nh\le T_0}}
+                    \|C_h^n x-T(nh)x\|\longrightarrow0
+              \quad\text{for each }x\in X.
+\]
+For statements on all finite horizons the bounds may depend on \(T_0\).
+The stability predicate alone needs only a normed space and makes
+sense for any real \(T_0\), with no tests when \(T_0<0\). The maps
+may be extended by arbitrary bounded operators at unused arguments
+(\(h\le0\) for \(C\), \(t<0\) for \(T\)).
+\end{definition}
+The generator domain consists of the \(x\) for which the norm limit
+\(Ax=\lim_{h\downarrow0}(T(h)-I)x/h\) exists. For each such \(x\),
+\[
+ \left\|\frac{(C_h-I)x}{h}-\frac{(T(h)-I)x}{h}\right\|
+ =h^{-1}\|(C_h-T(h))x\|.
+\]
+Since the second quotient converges to \(Ax\), the triangle
+inequality in both directions makes pointwise local consistency
+equivalent to \((C_h-I)x/h\to Ax\). Uniform control along an
+orbit requires a separate argument.
+%
+%
+%
+%
+The positive convergence theorem below uses the stronger control
+along the trajectory, or assumes that this control has been
+verified on a dense class.
+
+\section{Error propagation and stability}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A finite-time error recurrence]\label{p206:W17}\mgFlag{025}\mgRule
+Let \(L,\tau_h\ge0\), \(h>0\), and let nonnegative errors satisfy
+\[
+ e_{j+1}\le(1+Lh)e_j+h\tau_h
+                 \quad\text{whenever }(j+1)h\le T_0.
+\]
+For every \(nh\le T_0\),
+\[
+ e_n\le e^{LT_0}e_0+T_0e^{LT_0}\tau_h .
+\]
+If \(e_0,\tau_h\to0\) as \(h\downarrow0\), the maximum of \(e_n\)
+on the horizon tends to zero. More generally, a nonnegative
+\(\tau_{h,j}\) in the recurrence contributes
+\(\sum_{j=0}^{n-1}h(1+Lh)^{n-1-j}\tau_{h,j}\).
+\end{theorem}
+\begin{proof}\mgWork{025}
+Successive substitution, or induction on \(n\), gives the weighted
+sum and the initial term \((1+Lh)^n e_0\).
+Because \(1+Lh\le e^{Lh}\) and \(nh\le T_0\), every weight
+without its factor \(h\) is at most \(e^{LT_0}\).
+The sum of the \(n\) factors \(h\) is at most \(T_0\).
+This proof includes \(L=0\) and \(n=0\).
+For any real sequence, even without the recurrence or positivity,
+the admissible mesh values have an attained maximum since the
+index set is exactly \(0,\ldots,\lfloor T_0/h\rfloor\).
+Under the recurrence with uniform defect that maximum obeys the
+same bound and hence tends to zero under the stated limits.
+\end{proof}
+
+\mgSet{\mgFlag{026}\mgRule A semigroup on a compact time interval}
+We use the following form of uniform boundedness. If a family of
+bounded linear maps on a Banach space is bounded at each \(x\),
+then its operator norms are uniformly bounded. For completeness,
+the sets \(F_m=\{x:\sup_i\|S_i x\|\le m\}\) are closed and cover
+the space. By the Baire category theorem one contains an open
+ball. If a ball of radius \(r\) about \(x_0\) lies in \(F_m\),
+then \(\|S_i v\|\le2m\) for \(\|v\|\le r/2\) by subtracting
+the values at \(x_0+v\) and \(x_0\). Scaling yields the common
+bound \(4m/r\). Baire and the uniform-boundedness theorem are
+available in the fixed Mathlib \cite{mathlib}. See also \cite[unit 061]{d16} for the operator bound.
+\mgWork{026}In particular, strong continuity on \([0,T_0]\) bounds each
+orbit, so
+\[
+                   K_{T_0}:=\sup_{0\le t\le T_0}\|T(t)\|<\infty.
+\]
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Convergence implies small-step stability]\label{p206:W18}\mgFlag{027}\mgRule
+%
+Strong convergence uniform in mesh times on \([0,T_0]\) for
+every initial vector implies finite-horizon small-step stability
+on \([0,T_0]\).
+\end{theorem}
+\begin{proof}\mgWork{027}
+Suppose there is no common operator bound on any sufficiently
+small step range. For every \(j\ge1\) choose \(0<h_j\le 1/j\)
+and \(n_jh_j\le T_0\) with \(\|C_{h_j}^{n_j}\|>j\).
+For every \(x\in X\), the difference between \(C_{h_j}^{n_j}x\)
+and \(T(n_jh_j)x\) tends to zero. Since the exact orbit is bounded,
+the family \(C_{h_j}^{n_j}\) is bounded at each \(x\).
+Uniform boundedness gives a common operator norm bound, a
+contradiction.
+\end{proof}
+
+\mgSet{\mgFlag{028}\mgRule Convergence without a large-step bound}
+\mgWork{028}\begin{example}[The step restriction]
+On \(X=\mathbb R\) take \(T(t)=I\) and \(T_0=1\).
+For all \(h\le1/2\), let \(C_h=I\), also fixing the unused values. For \(h>1/2\) with
+\(h\ne3/4\), let \(C_h\) be scalar multiplication by
+\(1/|h-3/4|\). Define \(C_{3/4}=I\).
+All operators are individually bounded. For \(0<h\le1/2\)
+every mesh power is \(I\), so convergence is exact with stability
+bound \(1\). But for \(h_j=3/4+1/(4j)\), \(j\ge1\), the single
+step \(n=1\) lies in the horizon and
+\(\|C_{h_j}\|=4j\), precluding a common bound on the full range.
+%
+%
+\end{example}
+
+\mgSet{\mgFlag{029}\mgRule Error along an exact orbit\\*\mgFlag{030}\mgRule Convergence from a dense family}
+\begin{theorem}[Stability and uniform orbit consistency imply convergence]\label{p206:W19}
+%
+Under finite-horizon small-step stability, for every \(x\)
+and \(0<h\le h_0\),
+\[
+               E_h(x)\le MT_0\tau_h(x).
+\]
+If \(\tau_h(x)\to0\) on a dense class of \(x\), then
+\(E_h(x)\to0\) for all \(x\in X\).
+\end{theorem}
+\begin{proof}\mgWork{029}\mgWork{030}
+For \(n\ge1\) the identity
+\[
+ C_h^nx-T(nh)x
+     =\sum_{j=0}^{n-1}C_h^{n-1-j}(C_h-T(h))T(jh)x
+\]
+follows by telescoping consecutive terms
+\(C_h^{n-j}T(jh)x\). It uses the semigroup property and requires
+no commutation between \(C_h\) and \(T(h)\).
+This identity holds for every \(h>0\) without stability or time
+restrictions, and at \(n=0\) both sides vanish. For \(h>T_0\)
+both maxima are zero since only time zero is possible and no step
+fits. This last assertion also holds for \(T_0\le0\), \(h>0\),
+taking both empty maxima as zero.
+When \(nh\le T_0\), each norm is bounded by \(Mh\tau_h(x)\).
+Summing and including \(n=0\) proves the estimate.
+For any \(x,y\in X\), the triangle inequality and the two operator
+bounds give, for each step in the same range,
+\[
+  E_h(x)\le E_h(y)+(M+K_{T_0})\|x-y\|.
+\]
+Any common upper bound on the exact operator norms may replace
+\(K_{T_0}\) here. Approximate \(x\) by \(y\) from the dense class.
+First let \(h\downarrow0\) for this fixed \(y\), then
+let \(\|x-y\|\) tend to zero.
+\end{proof}

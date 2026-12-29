@@ -1,0 +1,556 @@
+\chapter{Hausdorff measure and elementary dimension}\label{ch:d11-22}
+
+All covering sets in this chapter may be arbitrary subsets.
+The resulting outer measures apply before any measurability
+test. We use diameter powers with coefficient one. We will see
+how this choice affects counting, Euclidean normalization and
+the exact mass of the Cantor set.
+
+\section{Covers, metric outer measures, and zero dimension}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Diameter-cover content at scale delta]\family{D11.22.hausdorff_scale_content}\label{d11:22:hausdorff-scale-content}\mgFlag{311}\mgRule
+In a metric space $(X,d)$ let
+$\diam U=\sup\{d(x,y):x,y\in U\}$ in $[0,\infty]$.
+An unbounded set has infinite diameter and
+$\diam\varnothing=0$. For a real exponent $s\ge0$ define
+\[
+ c_s(U)=
+ \begin{cases}
+ 0,&U=\varnothing,\\
+ 1,&U\ne\varnothing,\ s=0,\\
+ (\diam U)^s,&U\ne\varnothing,\ s>0.
+ \end{cases}
+\]
+For $E\subset X$ and finite $\delta\ge0$ put
+\[
+ H^s_\delta(E)=\inf\left\{\sum_j c_s(U_j):
+ E\subset\bigcup_j U_j,\quad \diam U_j\le\delta\ \text{for all }j
+ \right\}.
+\]
+Here $U_j\subset X$ and the covers are at most countable.
+Padding with empty sets gives a sequence without changing
+the cost. The infimum over no admissible covers is infinity.
+The scale formula includes $\delta=0$, but only positive
+scales enter the small-scale limit.
+%
+%
+\mgWork{311}The empty cover gives $H^s_\delta(\varnothing)=0$. Every
+cover of $\{x\}$ needs a nonempty member and the singleton
+itself has diameter zero. Thus $H^0_\delta(\{x\})=1$ and
+$H^s_\delta(\{x\})=0$ for $s>0$, including at scale zero.
+\end{definition}
+\source{FOL 11.2 Hausdorff definition and zero-dimensional exercise; STE Chapter7 §1 definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Hausdorff outer measure as the small-scale limit]\family{D11.22.hausdorff_outer_measure}\label{d11:22:hausdorff-outer-measure}\mgFlag{313}\mgRule
+The contents increase as $\delta$ decreases. Their supremum
+\[
+ H^s(E)=\sup_{0<\delta<\infty}H^s_\delta(E)
+       =\lim_{\delta\downarrow0}H^s_\delta(E)
+\]
+is a metric outer measure. This means it is an outer measure
+with $H^s(A\cup B)=H^s(A)+H^s(B)$ whenever some $r>0$
+satisfies $d(x,y)\ge r$ for all $x\in A$, $y\in B$.
+An extended positive lower bound may be decreased to a finite
+positive one and conversely a finite bound embeds directly.
+This includes an empty factor.
+\end{theorem}
+\begin{proof}\mgWork{313}
+A smaller diameter bound permits fewer covers, giving the
+monotonicity in scale. At fixed scale a cover of a set covers
+each subset. The empty set has value zero. If
+$\sum_{i\ge1}H^s_\delta(E_i)<\infty$, choose a cover of each
+$E_i$ with cost below $H^s_\delta(E_i)+2^{-i}\eps$.
+Enumerate the resulting countable family of sets together to
+cover $\bigcup_i E_i$ and let $\eps\downarrow0$. With an
+infinite sum the bound is automatic. Thus
+\[
+ H^s_\delta\Big(\bigcup_i E_i\Big)
+ \le\sum_i H^s_\delta(E_i)\le\sum_i H^s(E_i).
+\]
+Taking the supremum proves countable subadditivity of $H^s$,
+which also inherits monotonicity and the value zero at
+$\varnothing$. With $A,B$ separated as in the statement and
+$0<\delta<r$, no admissible cover member meets both. Grouping
+those meeting $A$ and those meeting $B$ gives
+\[
+ H^s_\delta(A\cup B)\ge H^s_\delta(A)+H^s_\delta(B).
+\]
+This includes an empty admissible family. Take the increasing
+limits at the same scales tending to zero on both sides.
+Nonnegative extended limits add, and subadditivity gives the
+reverse bound. The separation condition is vacuous if one
+set is empty, when the equality also holds.
+
+To identify this construction with the general metric
+outer-measure construction, allow a scale $r\in(0,\infty]$
+and take the infimum over all countable covers, using the cost
+\[
+ c_{s,r}(U)=
+ \begin{cases}
+ 0,&U=\varnothing,\\
+ \infty,&U\ne\varnothing,\ \diam U>r,\\
+ c_s(U),&U\ne\varnothing,\ \diam U\le r.
+ \end{cases}
+\]
+At finite $r$ a cover violating the bound contributes infinity,
+so this infimum is exactly $H^s_r(E)$ of \mgSee{311}.
+In particular nonempty singletons retain their cost at $s=0$.
+For each positive extended scale there is a smaller positive
+finite scale. Its infimum is at least as large, so the supremum
+over all positive extended scales gives the same $H^s$.
+The general result \mgSee{312} below gives both measure
+restrictions.
+\end{proof}
+\source{FOL 11.2 Proposition11.17; STE Chapter7 §1 Properties1-3}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Metric outer measures make Borel sets measurable]\family{D11.22.metric_outer_borel}\label{d11:22:metric-outer-borel}\mgFlag{312}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{313}.}\enspace
+Every outer measure $m^*$ on a metric space that is additive
+on positively separated sets makes all Borel sets
+Carath\'eodory measurable. Thus the Borel restriction and the
+restriction to the full Carath\'eodory sigma-algebra are
+measures, each taking the value $m^*(E)$ on its domain.
+The latter is complete. In particular this applies to $H^s$.
+\end{theorem}
+\begin{proof}\mgWork{312}
+It suffices to prove each closed $F$ measurable. The case
+$F=\varnothing$ is immediate, so assume it nonempty. The
+function $x\mapsto d(x,F)$ is $1$-Lipschitz by taking infima
+in the triangle inequality. Test a set $A$ with
+$m^*(A)<\infty$, since on infinite-mass test sets the needed
+lower bound is automatic. Put
+\[
+ A_n=\{x\in A:d(x,F)\ge1/n\},\qquad
+ C_n=A_{n+1}\setminus A_n\quad(n\ge1).
+\]
+The sets $A_n$ increase to $A\setminus F$ by closedness.
+On $C_n$ the distance to $F$ lies in $[1/(n+1),1/n)$.
+For indices differing by at least two these distance intervals
+have a positive gap, giving a positive lower bound on the
+distance between the two corresponding sets. Within a finite
+collection of at least two indices of one parity, take the
+minimum of the finitely many gaps. Separated additivity and
+monotonicity therefore bound each
+parity's partial sums of $m^*(C_n)$ by $m^*(A)$. The two
+series converge and their tails tend to zero. Since
+$A\setminus F=A_n\cup\bigcup_{k\ge n}C_k$,
+subadditivity gives
+$m^*(A\setminus F)\le m^*(A_n)+\sum_{k\ge n}m^*(C_k)$.
+The separation of $A_n$ from $A\cap F$ by $1/n$ gives
+$m^*(A)\ge m^*(A_n)+m^*(A\cap F)$. Combining these
+inequalities and letting $n\to\infty$ proves
+\[
+ m^*(A)\ge m^*(A\cap F)+m^*(A\setminus F).
+\]
+The other direction is subadditivity. By \mgSee{013} the
+splitting sets form a sigma-algebra, now containing the closed
+sets and hence every Borel set, and carry the asserted complete
+measure.
+\end{proof}
+\source{FOL 11.2 Proposition11.16; STE Chapter7 §1 Borel restriction}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Zero-dimensional Hausdorff measure counts points]\family{D11.22.zero_dimension_counting}\label{d11:22:zero-dimension-counting}\mgFlag{314}\mgRule
+With the stated convention, $H^0(E)$ is the number of points when $E$ is finite and is infinity when $E$ is infinite.
+\end{theorem}
+\begin{proof}\mgWork{314}
+The empty set has mass zero and a singleton has mass one at
+every scale by \mgSee{311}. For $N\ge2$ distinct points of
+$E$ the finitely many distances between different points have
+a positive minimum. At a positive scale strictly below this
+minimum every covering set contains at most one selected
+point. Thus every cover has at least $N$ nonempty members and
+$H^0(E)\ge N$. If $E$ is finite, choosing all its points gives
+the lower bound and the singleton cover gives equality. If
+$E$ is infinite, $N$ can be arbitrarily large.
+\end{proof}
+\source{FOL 11.2 Exercise13; STE Chapter7 §1 Property6}
+
+\section{Images and the critical exponent}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Isometry invariance and similarity scaling]\family{D11.22.isometry_similarity}\label{d11:22:isometry-similarity}\mgFlag{315}\mgRule
+An isometry preserves every $H^s$. A similarity with distance multiplier $r>0$ satisfies $H^s(f(E))=r^sH^s(E)$, including $s=0$.
+\end{theorem}
+\begin{proof}\mgWork{315}
+Intersect an ambient cover of $E$ with $E$, discard empty
+pieces and apply $f$. Each resulting diameter is at most
+$r$ times the original one, with each surviving nonempty
+piece still costing one at exponent zero. Thus
+$H^s_{r\delta}(f(E))\le r^s H^s_\delta(E)$. Because $r>0$,
+$f$ has an inverse on its image with distance multiplier
+$1/r$. Intersect a target cover with $f(E)$ and apply this
+inverse to obtain the reverse bound. Taking small-scale
+limits proves the formula, with the case $r=1$ giving
+isometry invariance for embeddings as well as bijections.
+\end{proof}
+\source{FOL 11.2 Proposition11.18; STE Chapter7 §1 Property5}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The s=0 and zero-Lipschitz cases]\family{D11.22.lipschitz_zero_cases}\label{d11:22:lipschitz-zero-cases}\mgFlag{316}\mgRule
+If $f:E\to Y$ is $L$-Lipschitz with $L>0$, then $H^s(f(A))\le L^sH^s(A)$ for every $A\subset E$ and $s\ge0$. If $L=0$, all nonempty images are singletons: they have zero $H^s$ for $s>0$ and $H^0$ equal to one; the empty image has all masses zero.
+\end{proposition}
+\begin{proof}\mgWork{316}
+For $L>0$ intersect each member of a $\delta$-cover of
+$A$ with $A$ and take its image. The resulting sets cover
+$f(A)$ and their diameters are at most $L$ times the old
+ones. For $s=0$ the number of nonempty sets does not
+increase. Hence
+$H^s_{L\delta}(f(A))\le L^s H^s_\delta(A)$, and taking the
+limit gives the claim. If $L=0$, the distance between any
+two images is zero. For nonempty $A$ this gives
+$f(A)=\{f(a)\}$ for any $a\in A$, so \mgSee{311} gives
+the desired masses directly. For any map, even without a Lipschitz bound, the image of the empty set
+is empty.
+\end{proof}
+\source{FOL 11.2 Proposition11.18 and Exercise13; STE Chapter7 Property6}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Holder maps bound Hausdorff measures and dimension]\family{D11.22.holder_image_bound}\label{d11:22:holder-image-bound}\mgFlag{319}\mgRule
+Let $f:X\to Y$ be a map between metric spaces and $E\subset X$. If $0<\alpha\le1$, $C>0$, and $d(f(x),f(y))\le C d(x,y)^\alpha$ on $E$, then, for $s>0$,
+\[H^{s/\alpha}(f(E))\le C^{s/\alpha}H^s(E),\qquad
+\dim_H f(E)\le\dim_H E/\alpha.
+\]
+\end{theorem}
+\begin{proof}\mgWork{319}
+Intersect a $\delta$-cover with $E$ and take the images.
+Each diameter $D$ contributes an image diameter at most
+$CD^\alpha$. Thus
+\[
+ H^{s/\alpha}_{C\delta^\alpha}(f(E))
+ \le C^{s/\alpha}H^s_\delta(E)
+\]
+by taking infima. As $\delta\downarrow0$ the new scale also
+tends to zero. This proves the outer-measure inequality for
+arbitrary $E$. If $f$ is given only on $E$, take $E$ with its induced metric as domain. Its inclusion into $X$ preserves all masses by \mgSee{315}. For $t>\dim_H E/\alpha$, the threshold in
+\mgSee{317} and \mgSee{318} below gives $H^{\alpha t}(E)=0$.
+Apply the inequality with $s=\alpha t$ to get $H^t(f(E))=0$.
+Taking infima gives the dimension bound. For infinite
+original dimension the bound is automatic, and for the
+empty set both dimensions are zero.
+\end{proof}
+\source{STE Chapter7 §2.1 Lemma2.2; FOL 11.2 Proposition11.18 Lipschitz case}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Hausdorff measure has a critical exponent]\family{D11.22.exponent_threshold}\label{d11:22:exponent-threshold}\mgFlag{317}\mgRule
+If $H^s(E)<\infty$ and $t>s\ge0$, then $H^t(E)=0$. Equivalently $H^t(E)>0$ forces $H^s(E)=\infty$ for $s<t$.
+\end{theorem}
+\begin{proof}\mgWork{317}
+For each member of a $\delta$-cover, $0<\delta<\infty$,
+$c_t(U)\le\delta^{t-s}c_s(U)$. This holds also for empty
+members and for $s=0$, when each nonempty set costs one.
+Summing and taking infima gives
+\[
+ H^t_\delta(E)\le\delta^{t-s}H^s_\delta(E)
+                 \le\delta^{t-s}H^s(E).
+\]
+The right side tends to zero as $\delta\downarrow0$ if
+$H^s(E)$ is finite. The second assertion is the contrapositive.
+\end{proof}
+\source{FOL 11.2 Proposition11.19; STE Chapter7 §1 Property8}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Hausdorff dimension and endpoint conventions]\family{D11.22.dimension_definition}\label{d11:22:dimension-definition}\mgFlag{318}\mgRule
+For nonempty $E$, define $\dim_HE=\inf\{s\ge0:H^s(E)=0\}$ with infimum infinity for the empty set of exponents, and define $\dim_H\varnothing=0$. Above this critical value all masses vanish; below it they are infinite. At dimension zero there is no lower nonnegative exponent.
+\end{definition}
+\begin{proof}\mgWork{318}
+All exponents give zero mass on $\varnothing$, so the same
+infimum formula also gives dimension zero there. If no
+exponent gives zero mass the infimum is infinity, and
+conversely any zero mass at $s$ gives $\dim_H E\le s$.
+For $t>\dim_H E$, choose a zero-mass exponent $s<t$ and
+apply \mgSee{317}. If $s<\dim_H E$ and $H^s(E)$ were finite,
+choose $t$ strictly between $s$ and $\dim_H E$. Then
+$H^t(E)=0$ by the same result, a contradiction. This also
+proves that every finite exponent gives infinite mass when
+the dimension is infinite. The threshold gives no value for
+the mass at the critical exponent itself.
+\end{proof}
+\source{FOL 11.2 dimension discussion; STE Chapter7 §2 definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Countable stability of Hausdorff dimension]\family{D11.22.countable_stability}\label{d11:22:countable-stability}\mgFlag{320}\mgRule
+For a countable family, $\dim_H(\bigcup_nE_n)=\sup_n\dim_HE_n$, with the empty-family supremum zero. Dimension is monotone, and every countable set has dimension zero.
+\end{theorem}
+\begin{proof}\mgWork{320}
+Monotonicity of outer measure shows that every zero-mass
+exponent for a larger set works also for its subsets.
+This gives monotonicity of dimension by \mgSee{318}, hence
+the lower bound for a union. If $s$ exceeds the supremum of
+the dimensions, $H^s(E_n)=0$ for every $n$. Countable
+subadditivity \mgSee{313} gives $H^s(\bigcup_nE_n)=0$.
+Let $s$ decrease to the supremum. If it is infinite the
+lower bound already proves equality. Each singleton has
+zero mass at all positive exponents by \mgSee{311}, so its
+dimension is zero. Countable stability gives the assertion
+for countable sets, with the empty union covered by the
+convention $\dim_H\varnothing=0$.
+\end{proof}
+\source{FOL 11.2 Exercise14; STE Chapter7 Exercise6}
+
+\section{Euclidean normalization without an unsupported constant}
+
+\mgSet{\mgFlag{321}\mgRule Bounds on the Euclidean unit cube\\*\mgFlag{322}\mgRule Normalization by Lebesgue measure}
+\begin{theorem}[Euclidean n-dimensional measure agrees up to a positive constant]\family{D11.22.euclidean_lebesgue_normalization}\label{d11:22:euclidean-lebesgue-normalization}
+For each integer $n\ge1$ the unit cube $Q=[0,1]^n$ with
+Euclidean distance satisfies
+\[
+ 1\le H^n(Q)\le n^{n/2}.
+\]
+In particular $H^1([0,1])=1$. Write $m_n=\lambda_n^B$ for
+Borel Lebesgue measure. There is a finite $c_n>0$ such that
+$m_n(E)=c_n H^n(E)$ for all Borel $E\subset\R^n$, with $c_1=1$.
+\end{theorem}
+\begin{proof}\mgWork{321}
+\emph{The unit cube.} Consider any countable cover $(U_j)$
+of $Q$. Discard the empty sets. If some member is unbounded,
+the sum of the $n$th powers of the diameters is infinite
+and the desired lower bound is immediate. Otherwise, for any
+nonempty member $U$ of diameter $D<\infty$, let
+\[
+ a_i=\inf_{x\in U}x_i,\qquad b_i=\sup_{x\in U}x_i
+       \quad(1\le i\le n).
+\]
+These numbers are finite. For all $x,y\in U$ we have
+$x_i-y_i\le\|x-y\|_2\le D$, so $b_i-a_i\le D$. The closed
+box $\prod_i[a_i,b_i]$ contains $U$ even when the extreme
+coordinates are not attained. By the box formula \mgSee{021}
+its volume is at most $D^n$. Hence countable subadditivity
+of Lebesgue outer measure gives
+\[
+ 1=m_n(Q)\le\sum_j m_n^*(U_j)\le\sum_j(\diam U_j)^n.
+\]
+Taking infima yields the lower bound at every positive scale.
+
+For the upper bound cover $Q$ by the $k^n$ closed cubes of
+a regular grid of side $1/k$. Each diameter is $\sqrt n/k$,
+attained at opposite corners. The cost is
+$k^n(\sqrt n/k)^n=n^{n/2}$. For any positive scale, $k$
+can be chosen large enough to meet it. Thus $H^n(Q)$ has
+the stated bounds, which agree for $n=1$.
+\par
+\mgWork{322}\emph{Normalization.} By \mgSee{312} the Borel restriction
+of $H^n$ is a measure. By \mgSee{315} it is translation
+invariant. It is nonzero by the lower bound and finite on
+bounded Borel sets since finitely many translates of $Q$ cover
+any bounded set. The volume uniqueness theorem \mgSee{031}
+gives $H^n=b_nm_n$ on Borel sets, where $0<b_n<\infty$.
+Evaluation on $Q$ gives $b_n=H^n(Q)$, so $c_n=1/b_n$ and
+$c_1=1$.
+\end{proof}
+\source{FOL 11.2 Proposition11.20 and normalization warning; STE Chapter7 §1 Properties6-7prime}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Ambient Euclidean dimension bounds]\family{D11.22.euclidean_dimension}\label{d11:22:euclidean-dimension}\mgFlag{323}\mgRule
+For an integer $n\ge1$, every $E\subset\R^n$ has dimension
+at most $n$ and $H^s(\R^n)=0$ for $s>n$. Every nonempty open
+set has dimension $n$ and infinite $H^s$ for $0\le s<n$.
+If $1\le k\le n$, $r>0$ and $f:[0,r]^k\to\R^n$ is an
+isometric embedding of the cube with its induced metric,
+then its image has dimension $k$ and positive finite $H^k$.
+A zero-dimensional cube is a singleton. Every singleton in $\R^n$, including for $n=0$, has dimension zero
+and $H^0$ mass one.
+\end{theorem}
+\begin{proof}\mgWork{323}
+Every bounded cube has finite $H^n$ by \mgSee{322}, so it
+has zero $H^s$ for $s>n$ by \mgSee{317}. Countably many
+bounded cubes cover $\R^n$. Countable subadditivity gives
+$H^s(\R^n)=0$ for each such $s$, and monotonicity gives
+$\dim_H E\le n$ for every subset. Any nonempty open set,
+bounded or otherwise, contains a closed cube of some positive
+side length. That cube has positive finite $H^n$ by
+\mgSee{322}, so every $0\le s<n$ gives infinite mass on
+the cube and on the open set. This proves the dimension claim.
+
+In $\R^k$ the cube of side $r>0$ has $H^k$ equal to $r^k$
+times the positive finite unit-cube mass by \mgSee{315}.
+Apply the same invariance to the inclusion of the metric
+cube into $\R^k$ and to $f$ into $\R^n$. Both images have
+the same masses at every exponent, so \mgSee{317} and
+\mgSee{318} give dimension $k$ for the latter image.
+Only the map on the cube was needed. For a singleton the
+claims follow from \mgSee{314} and \mgSee{320}.
+\end{proof}
+\source{STE Chapter7 §1 observations and §2; FOL 11.2 Proposition11.20}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Lower-dimensional Hausdorff measures need not be sigma-finite]\family{D11.22.hausdorff_nonsigmafinite}\label{d11:22:hausdorff-nonsigmafinite}\mgFlag{324}\mgRule
+For $0\le s<n$, the Borel measure $H^s$ on $\R^n$ is not sigma-finite.
+\end{example}
+\begin{proof}\mgWork{324}
+Suppose a Borel measure agrees with $H^s$ on all Borel sets.
+Each Borel set of finite mass for this measure has zero
+$H^n$ by \mgSee{317}, hence zero Lebesgue measure by
+\mgSee{322}. Countably many such sets cannot cover the unit
+cube, of Lebesgue measure one. This rules out sigma-finiteness
+for every such measure, including the Borel restriction of
+$H^s$.
+\end{proof}
+\source{STE Chapter7 Exercise1}
+
+\section{The Cantor lower estimate, including exact mass}
+
+\mgSet{\mgFlag{325}\mgRule A surjection from the Cantor set\\*\mgFlag{326}\mgRule The sharp H\"older estimate}
+\begin{lemma}[The Cantor digit map is onto and has exact Holder constant one]\family{D11.22.cantor_holder_surjection}\label{d11:22:cantor-holder-surjection}
+Let $C$ be the middle-thirds set of \mgSee{032} and
+$F=\Gamma|_C$ the restriction of the Cantor function of
+\mgSee{037}. Set $\alpha=\log 2/\log 3$. Each $x\in C$ has
+a unique expansion by the allowed digits, and
+\[
+ x=\sum_{n\ge1}2a_n3^{-n},\qquad
+ F(x)=\sum_{n\ge1}a_n2^{-n},\qquad a_n\in\{0,1\}.
+\]
+The map is onto $[0,1]$ and satisfies
+$|F(y)-F(x)|\le|y-x|^\alpha$ for $x,y\in C$, with best
+constant one.
+\end{lemma}
+\begin{proof}\mgWork{325}
+\emph{Digits and range.} We have $0<\alpha<1$ and
+$3^\alpha=2$ by the logarithm laws. Each $x\in C$ lies in
+one interval at each stage of the construction. Record the
+successive left or right choices by $a_n=0$ or $1$. The
+stage-$k$ interval has left endpoint
+$p_k=\sum_{n=1}^k2a_n3^{-n}$ and length $3^{-k}$, so the
+partial sums converge to $x$. Conversely, for every allowed
+sequence the tail after $k$ is between zero and
+$\sum_{n>k}2\cdot3^{-n}=3^{-k}$. Thus its sum belongs to all
+the corresponding construction intervals and hence to $C$.
+A first difference at $j$ changes the ternary sum by at least
+$2\cdot3^{-j}-3^{-j}=3^{-j}$ in the direction of the larger
+digit. This proves uniqueness.
+
+By the definition of $\Gamma$ the binary sum gives $F(x)$.
+It lies in $[0,1]$, with the all-zero and all-one sequences
+giving $F(0)=0$ and $F(1)=1$. For any $z\in[0,1]$, successively
+choose a closed half of the current binary interval containing
+$z$, choosing either at a common endpoint. Its length after
+$k$ steps is $2^{-k}$ and its left endpoint is the partial
+binary sum. Thus the digits give $z$ and the corresponding
+ternary sum is a preimage. In particular the distinct points
+$1/3=(0.0222\ldots)_3$ and $2/3=(0.2000\ldots)_3$ both map
+to $1/2$.
+
+\mgWork{326}\emph{Endpoint estimates.} First prove $F(t)\le t^\alpha$
+on $C$. The left-branch formulas $t=u/3$, $F(t)=F(u)/2$
+preserve this inequality because $3^\alpha=2$. For the right
+branch $t=(2+u)/3$, $F(t)=(1+F(u))/2$, it suffices to have
+$1+u^\alpha\le(2+u)^\alpha$ for $0\le u\le1$.
+The difference $(2+u)^\alpha-1-u^\alpha$ has negative
+derivative on $(0,1]$, is continuous on $[0,1]$ and equals
+zero at $1$. Starting with the all-zero sequence and
+prepending digits proves the estimate for all terminating
+expansions. Truncation gives convergence of both series,
+so the estimate holds on $C$. Complementing the digits
+gives $1-u\in C$ and $1-F(u)=F(1-u)\le(1-u)^\alpha$.
+
+\emph{Two points.} Let $x<y$ have a common prefix of length
+$k$ and first difference at $j=k+1$. By the ternary estimate,
+the differing digits of $x,y$ are $0,2$ respectively.
+The binary difference is at least
+$2^{-j}-\sum_{n>j}2^{-n}=0$. Removing the prefix leaves
+points $x',y'\in C$ with
+\[
+ y-x=3^{-k}(y'-x'),\qquad
+ F(y)-F(x)=2^{-k}\big(F(y')-F(x')\big).
+\]
+Since $2^{-k}=(3^{-k})^\alpha$, we can relabel $x',y'$ as
+$x,y$ and assume $x=u/3$, $y=(2+v)/3$ with $u,v\in C$.
+Put $a=1-u$, $b=v$ and $t=a+b\in[0,2]$. Then
+$y-x=(1+t)/3$ and
+$F(y)-F(x)=(1-F(u)+F(v))/2$. The endpoint estimates and
+concavity of the power $\alpha$ give
+\[F(y)-F(x)\le\frac{a^\alpha+b^\alpha}{2}
+\le\frac{2^{1-\alpha}t^\alpha}{2}
+\le\frac{(1+t)^\alpha}{2}=|y-x|^\alpha.
+\]
+For the third inequality take $\alpha$-th roots. It reduces
+to $2^{(1-\alpha)/\alpha}t\le1+t$, or $3t/2\le1+t$, since
+$2^{1/\alpha}=3$ and $t\le2$. Nonnegativity of the binary
+difference now gives the absolute-value estimate, with the
+opposite order obtained by symmetry. Equal points are
+immediate. Equality at $0,1$ proves optimality.
+\end{proof}
+\source{STE Chapter7 Lemmas2.2-2.3 and Exercise7}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Elementary middle-thirds Cantor dimension]\family{D11.22.cantor_dimension}\label{d11:22:cantor-dimension}\mgFlag{327}\mgRule
+For the middle-thirds set, $0<H^\alpha(C)\le1$, $\dim_HC=\alpha$, and $m_1(C)=0$.
+\end{theorem}
+\begin{proof}\mgWork{327}
+For every $\delta>0$, take $k$ with $3^{-k}\le\delta$.
+The $2^k$ stage intervals give a cover of $\alpha$-cost
+$2^k3^{-k\alpha}=1$. For the lower bound use the isometric
+identification of the real line with one-dimensional Euclidean
+space. By \mgSee{321}, \mgSee{325}, \mgSee{326} and the
+image inequality \mgSee{319},
+\[
+ 1=H^1([0,1])=H^1(F(C))\le H^\alpha(C).
+\]
+Thus the mass is positive and finite, giving dimension
+$\alpha$ by \mgSee{317} and \mgSee{318}. The stage covers
+have total length $(2/3)^k\to0$, so Lebesgue outer measure
+is zero. The set $C$ is closed, hence Borel and measurable
+also for completed Lebesgue measure.
+\end{proof}
+\source{STE Chapter7 §2.1 Theorem2.1 and Lemmas2.2-2.3}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Exact critical mass of the middle-thirds Cantor set]\family{D11.22.cantor_exact_mass}\label{d11:22:cantor-exact-mass}\mgFlag{328}\mgRule
+In this coefficient-one diameter normalization, $H^\alpha(C)=1$.
+\end{theorem}
+\begin{proof}\mgWork{328}
+A direct covering argument gives the lower bound at each
+scale. Given any countable cover $C\subset\bigcup_j E_j$,
+discard members disjoint from $C$. The images
+$A_j=F(E_j\cap C)$ cover $[0,1]$ by \mgSee{325}. Each lies
+in $[\inf A_j,\sup A_j]$. The length of this closed interval
+equals $\diam A_j$, at most $(\diam E_j)^\alpha$ by
+\mgSee{326}. By subadditivity of Lebesgue outer measure,
+\[
+ 1\le\sum_j(\sup A_j-\inf A_j)
+   \le\sum_j(\diam E_j)^\alpha.
+\]
+No measurability of $A_j$ is required. Taking the infimum
+over $\delta$-covers gives $H^\alpha_\delta(C)\ge1$, and
+the stage covers of \mgSee{327} give the opposite bound
+for each $\delta>0$. The supremum is one.
+\end{proof}
+\source{STE Chapter7 Exercise7}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Large-scale content is not Hausdorff measure]\family{D11.22.content_not_measure}\label{d11:22:content-not-measure}\mgFlag{329}\mgRule
+For each $s\ge0$ the unrestricted diameter content is
+\[
+ H^s_\infty(E)=\inf\left\{\sum_j c_s(U_j):
+                     E\subset\bigcup_j U_j\right\},
+\]
+using the same at most countable covers and costs as
+\mgSee{311}, with no diameter bound and zero cost for empty
+members. For $Q=[0,1]^2$ one has $H^1_\infty(Q)\le\sqrt2$
+while $H^1(Q)=\infty$.
+\end{example}
+\begin{proof}\mgWork{329}
+Every coordinate difference in $Q$ has absolute value at
+most one, so distances are at most $\sqrt2$. Opposite corners
+attain this value. Taking $Q$ itself as one cover member gives
+$H^1_\infty(Q)\le\sqrt2$. By \mgSee{321}, $Q$ has positive
+finite $H^2$ mass, so \mgSee{317} forces $H^1(Q)=\infty$.
+
+The comparison above concerns the two values on $Q$.
+A further consequence of the covering estimate is that
+$H^1_\infty$ fails finite additivity even on disjoint
+compact sets. Each of the top and bottom edges has content
+one. The edge itself gives the upper bound, and projecting
+any cover onto the first coordinate gives a cover of $[0,1]$
+whose summed diameters are at least one by \mgSee{321} and
+at most the original cost. Yet the union of the two edges
+has content at most $\sqrt2<2$ by the same one-set cover.
+\end{proof}
+\source{FOL 11.2 small-diameter discussion; STE Chapter7 §1 observations}
+
+%
+
+
+%

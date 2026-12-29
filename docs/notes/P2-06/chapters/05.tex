@@ -1,0 +1,455 @@
+\chapter{Spectral Perturbation and Low-Rank Approximation}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{031}.}\enspace \par\nobreak
+We work over \(\mathbb C\), with the real versions obtained when the
+data and the asserted decompositions are real. The Euclidean
+operator norm is \(\|\cdot\|_2\) and the Frobenius norm is
+\(\|\cdot\|_F\). We use the orthonormal spectral theorem for
+Hermitian and normal matrices and the finite singular value
+decomposition, as proved in \cite[units 268, 269 and 292]{d05}.
+A rectangular matrix \(A:\mathbb K^n\to\mathbb K^m\) has an
+orthonormal basis of right singular vectors, obtained from
+\(A^*A\). Let \(\sigma_i\) for \(i\ge1\) be the square roots
+of its eigenvalues, counted with multiplicity in nonincreasing
+order, with zeros appended beyond \(n\). Their positive count
+is \(\operatorname{rank}A\), since
+\(\langle x,A^*Ax\rangle=\|Ax\|_2^2\) gives
+\(\ker(A^*A)=\ker A\). An SVD truncation at \(k\) uses the
+first \(\min(k,\operatorname{rank}A)\) terms of the chosen SVD.
+
+For a Hermitian matrix we order the real eigenvalues
+\(\lambda_1\le\cdots\le\lambda_n\) and the corresponding
+orthonormal eigenvectors together. The real Rayleigh value
+\(\operatorname{Re}(x^*Ax)\) is simply \(x^*Ax\) in this case.
+A set of eigenvalues selects the sum of their entire eigenspaces,
+and its spectral projection \(P\) retains exactly those
+eigenbasis coordinates. Thus \(Px\) belongs to the selected sum
+and \(x-Px\) is orthogonal to it, characterizing \(P\)
+independently of basis choices. These conventions include the empty basis and zero
+projection.
+%
+%
+
+\section{Hermitian eigenvalues and residuals}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Courant--Fischer]\label{p206:W36}\mgFlag{057}\mgRule
+For Hermitian \(A\) of size \(n\) write \(R_A(x)=x^*Ax\)
+on unit vectors. For \(1\le i\le n\),
+\[
+ \lambda_i(A)
+  = \min_{\dim S=i}\ \max_{\substack{x\in S\\\|x\|_2=1}}R_A(x)
+  = \max_{\dim S=n-i+1}\ \min_{\substack{x\in S\\\|x\|_2=1}}R_A(x).
+\]
+\end{theorem}
+\begin{proof}\mgWork{057}
+Choose an orthonormal eigenbasis \(v_1,\ldots,v_n\) in that order.
+On the span of the first \(i\) basis vectors the maximum Rayleigh
+quotient is \(\lambda_i\). Every \(i\)-dimensional subspace
+intersects \(\operatorname{span}(v_i,\ldots,v_n)\) nontrivially
+because the dimensions sum to \(n+1\). A unit vector in that
+intersection has Rayleigh quotient at least \(\lambda_i\).
+This proves the first formula. Interchanging the two spans and
+inequalities gives the second. The extreme values on a positive-dimensional subspace
+are attained by compactness of its unit sphere. Repeated eigenvalues
+require no choice of a particular eigenbasis within their spaces.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Weyl's Hermitian perturbation bound]\label{p206:W37}\mgFlag{058}\mgRule
+If \(A,E\) are Hermitian of the same size, then for every
+eigenvalue index,
+\[
+                |\lambda_i(A+E)-\lambda_i(A)|\le\|E\|_2 .
+\]
+\end{theorem}
+\begin{proof}\mgWork{058}
+On a unit vector, the Rayleigh quotients differ by
+\(x^*Ex\), of modulus at most \(\|E\|_2\) by Cauchy--Schwarz.
+The same bound therefore holds after taking the maximum in each
+fixed subspace and then the minimum over all subspaces of
+dimension \(i\) in Theorem~\ref{p206:W36}.
+\end{proof}
+
+\mgSet{\mgFlag{059}\mgRule Gershgorin disks\\*\mgFlag{060}\mgRule A residual and a spectral gap}
+\begin{theorem}[Gershgorin and a Hermitian residual certificate]\label{p206:W38}
+%
+Every eigenvalue of a complex square matrix belongs to one of the
+row disks with centers \(a_{ii}\) and radii
+\(\sum_{j\ne i}|a_{ij}|\). The same conclusion holds for column
+disks. If \(A\) is Hermitian, \(v\) is a unit vector and
+\(\mu\in\mathbb R\), then
+\[
+ \operatorname{dist}(\mu,\sigma(A))\le\|(A-\mu I)v\|_2 .
+\]
+For the second estimate let \(v\) be arbitrary and let \(P\)
+be the spectral projection of \(A\) for a set of eigenvalues.
+If every unselected eigenvalue has distance at least \(\delta>0\)
+from \(\mu\), then
+%
+%
+\(\|(I-P)v\|_2\le\|(A-\mu I)v\|_2/\delta\).
+\end{theorem}
+\begin{proof}\mgWork{059}
+In dimension zero there is no nonzero vector and hence no eigenvalue.
+In an eigenvector choose a coordinate \(i\) of maximum modulus.
+It is nonzero, and the \(i\)-th row equation gives
+\(|\lambda-a_{ii}|\le\sum_{j\ne i}|a_{ij}|\) after division by
+that modulus. The transposed matrix has the same characteristic
+polynomial and its row disks are the column disks of \(A\).
+\mgWork{060}For the Hermitian assertions write \(v=\sum_j c_j v_j\) in an
+orthonormal eigenbasis. Then
+\[
+ \|(A-\mu I)v\|_2^2=\sum_j|\lambda_j-\mu|^2|c_j|^2,
+ \qquad\sum_j|c_j|^2=\|v\|_2^2 .
+\]
+A unit vector ensures a nonempty finite spectrum, so the minimum
+spectral distance exists. Bounding every distance in the sum
+below by this minimum gives the first assertion.
+For arbitrary \(v\) retain only unselected terms and bound
+their distances below by \(\delta\). The sum of their
+\(|c_j|^2\) is exactly \(\|(I-P)v\|_2^2\), also for the empty
+or full selection.
+%
+%
+\end{proof}
+These comparisons are developed in \cite[Sections 7.2 and 8.1--8.2]{golub}.
+The row disk theorem also has a fixed Mathlib and MathGenome
+implementation \cite{mathlib,d05}.
+
+\section{Diagonalizable perturbations}
+
+\mgSet{\mgFlag{061}\mgRule Bauer--Fike in resolvent form\\*\mgFlag{062}\mgRule A diagonal operator in a coordinate norm\\*\mgFlag{063}\mgRule Distance to the original spectrum}
+\begin{theorem}[Bauer--Fike with a specified subordinate norm]\label{p206:W39}
+%
+Let \(A=V\Lambda V^{-1}\) with \(\Lambda\) diagonal, and let
+\(\mu\) be an eigenvalue of \(A+E\).
+Use one fixed norm for vectors in all the coordinate spaces
+of this similarity and its subordinate matrix norm throughout.
+For \(\mu\notin\sigma(A)\),
+\[
+ 1\le\|(\mu I-\Lambda)^{-1}\|\ \|V^{-1}EV\|.
+\]
+If the norm of a diagonal matrix is the maximum modulus of its
+diagonal entries, then
+\[
+      \min_i|\mu-\lambda_i|\le\|V\|\,\|V^{-1}\|\,\|E\|.
+\]
+This hypothesis holds for the subordinate \(\ell_p\) norms,
+\(1\le p\le\infty\).
+\end{theorem}
+\begin{proof}\mgWork{061}\mgWork{063}
+For a nonzero eigenvector \(x\) put \(z=V^{-1}x\).
+If \(\mu\) is outside the spectrum of \(A\), its equation
+gives \(z=(\mu I-\Lambda)^{-1}V^{-1}EVz\).
+Take norms and divide by \(\|z\|>0\).
+\mgWork{062}For \(D=\operatorname{diag}(d_i)\) let \(M=\max_i|d_i|\).
+For \(1\le p<\infty\), sum
+\(|d_i x_i|^p\le M^p|x_i|^p\) and take \(p\)-th roots.
+For \(p=\infty\) take maxima of \(|d_i x_i|\le M|x_i|\).
+A maximizing coordinate vector gives equality in positive
+dimension. In dimension zero both norms and the empty maximum
+are zero. The stated diagonal norm
+%
+%
+property turns the inverse norm into
+\(1/\min_i|\mu-\lambda_i|\). Submultiplicativity finishes the
+estimate. When \(\mu\) is already an eigenvalue of \(A\),
+the left side of the spectral-distance assertion is zero.
+\end{proof}
+The subordinate \(p\)-norm statement is \cite[Theorem 7.2.2]{golub}.
+\mgSet{\mgFlag{064}\mgRule Failure for a general subordinate norm}
+An arbitrary subordinate norm need not have the diagonal property.
+For a concrete failure, take
+\[
+ A=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad
+ S=\begin{pmatrix}1&M\\0&1\end{pmatrix},\quad
+ SES^{-1}=\begin{pmatrix}0&0\\1/M&0\end{pmatrix},\qquad M>2.
+\]
+\mgWork{064}Since \(S\) is invertible, \(\|x\|=\|Sx\|_\infty\) is a norm.
+Equivalently, take the columns of \(S\) as a basis in
+\(\mathbb C^2\) with its usual maximum norm. The vector with
+coordinates \(x\) then has standard coordinates \(Sx\).
+Changing variables \(z=Sx\) in the unit ball gives
+\(\|E\|=\|SES^{-1}\|_\infty=1/M\). Indeed the transformed
+operator sends \(z\) to \((0,z_1/M)\) and attains the bound
+at \(e_1\). The diagonalization of \(A\) may use \(V=I\),
+whose condition number is one. The rows of \(S(A+E)S^{-1}\)
+are \((0,M)\) and \((1/M,1)\). Its characteristic polynomial
+is \(t^2-t-1\), so its eigenvalues are \((1\pm\sqrt5)/2\).
+Both are at distance \((\sqrt5-1)/2>1/2>1/M\) from
+\(\{0,1\}\). The resolvent inequality still holds.
+%
+%
+%
+%
+%
+%
+
+\section{Singular values and optimal approximation}
+
+\mgSet{\mgFlag{065}\mgRule Minimax for singular values\\*\mgFlag{066}\mgRule Perturbation of singular values}
+\begin{theorem}[Singular-value perturbations]\label{p206:W40}
+For same-size real or complex matrices \(A,A+E\), with
+singular values ordered and padded as above,
+\[
+                |\sigma_i(A+E)-\sigma_i(A)|\le\|E\|_2 .
+\]
+\end{theorem}
+\begin{proof}\mgWork{065}\mgWork{066}
+On the \(n\)-dimensional right-hand space of \(A\), for
+\(1\le i\le n\),
+\[
+ \sigma_i(A)
+     =\min_{\dim S=n-i+1}\ \max_{\substack{x\in S\\\|x\|_2=1}}\|Ax\|_2 .
+\]
+Each such subspace has positive dimension and compact unit sphere,
+so the maximum exists. On the span of the last \(n-i+1\) right
+singular vectors it is \(\sigma_i\), attained at \(v_i\).
+Every subspace of that dimension intersects
+%
+the span of the first \(i\) right singular vectors, and a unit
+vector in the intersection gives the lower bound. This uses
+the SVD formula for \(\|Ax\|_2^2\), including all its zero
+directions. Since \(\|Ax\|_2\) and \(\|(A+E)x\|_2\) differ
+by at most \(\|E\|_2\) on any unit vector, compare the
+two subspace extrema. Indices beyond \(n\) contribute zero;
+when the right space has dimension zero the result is immediate.
+The index \(0\), if used, repeats the estimate at index \(1\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Best rank-\(k\) approximation in operator norm]\label{p206:W41}\mgFlag{067}\mgRule
+%
+For an integer \(k\ge0\), truncating an SVD after its first
+\(k\) singular terms gives a minimizer over all matrices of
+rank at most \(k\). The minimum of \(\|A-B\|_2\) is
+\(\sigma_{k+1}(A)\).
+\end{theorem}
+\begin{proof}\mgWork{067}
+For any chosen SVD the truncation has range in the span of at
+most \(k\) retained left singular vectors. If
+\(k\ge\operatorname{rank}A\), it is \(A\), and both the
+minimum and \(\sigma_{k+1}\) are zero.
+%
+%
+%
+Otherwise the residual acts on the omitted orthonormal directions
+with coefficients at most \(\sigma_{k+1}\), attaining this value
+on \(v_{k+1}\). Thus its operator norm is \(\sigma_{k+1}\).
+The kernel \(\ker B\) has dimension at least \(n-k\) for any
+competitor \(B\), and intersects the span of the first \(k+1\)
+right singular vectors. On a unit vector \(x\) there,
+\((A-B)x=Ax\) has norm at least \(\sigma_{k+1}\).
+The lower bound follows.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Best rank-\(k\) approximation in Frobenius norm]\label{p206:W42}\mgFlag{068}\mgRule
+%
+The same SVD truncation minimizes \(\|A-B\|_F\) over matrices
+of rank at most \(k\), with squared minimum
+\(\sum_{i>k}\sigma_i(A)^2\).
+\end{theorem}
+\begin{proof}\mgWork{068}
+For \(k\ge\operatorname{rank} A\) the claim holds by taking \(B=A\).
+For \(k<\operatorname{rank} A\), choose an orthonormal basis
+\(y_1,\ldots,y_{n-k}\) of an \((n-k)\)-dimensional subspace of
+\(\ker B\). Extend it to an orthonormal basis of the right space.
+By the Frobenius sum formula,
+\[
+ \|A-B\|_F^2
+    \ge\sum_{j=1}^{n-k}\|Ay_j\|_2^2
+    =\sum_{i=1}^n\sigma_i^2 w_i,\qquad
+       w_i=\sum_{j=1}^{n-k}|v_i^*y_j|^2 .
+\]
+Here \(v_i\) are the right singular vectors. By orthogonal
+projection, \(0\le w_i\le1\), and summing the Parseval identity
+for each \(y_j\) gives \(\sum_i w_i=n-k\).
+The difference from \(\sum_{i>k}\sigma_i^2\) is
+\(\sum_{i\le k}\sigma_i^2w_i-\sum_{i>k}\sigma_i^2(1-w_i)\).
+The weights in the two sums have equal total, and the first
+set of coefficients is at least the second set, so the difference
+is nonnegative. For \(k=0\), all weights equal one.
+Compute the truncated residual on the right singular basis.
+The squared image norms vanish on retained directions and equal
+\(\sigma_i^2\) on the omitted ones. Their sum is the squared
+Frobenius norm by the basis formula, so the bound is attained.
+Taking nonnegative square roots preserves the minimum.
+\end{proof}
+The SVD constructions and norm identities used here are in
+\cite[units 292 and 303--306]{d05}; see also \cite[Section 2.4]{golub}.
+
+\mgSet{\mgFlag{069}\mgRule Hoffman--Wielandt for normal matrices\\*\mgFlag{070}\mgRule Ordered Hermitian eigenvalues\\*\mgFlag{071}\mgRule A Hermitian dilation\\*\mgFlag{072}\mgRule Mirsky's Frobenius bound}
+\begin{theorem}[Hoffman--Wielandt and a Frobenius singular-value bound]\label{p206:W43}
+%
+For normal \(n\times n\) matrices \(A,B\) with eigenvalues
+\(\lambda_i,\mu_i\), there is a permutation \(\pi\) with
+\[
+        \sum_i|\lambda_i-\mu_{\pi(i)}|^2\le\|A-B\|_F^2 .
+\]
+For Hermitian matrices one may match the eigenvalues in increasing
+order. For rectangular matrices \(A,B\) of the same size,
+\[
+        \sum_{i\ge1}\bigl(\sigma_i(A)-\sigma_i(B)\bigr)^2\le\|A-B\|_F^2 .
+\]
+\end{theorem}
+\begin{proof}\mgWork{069}
+Use orthonormal eigenbases \(u_i,v_j\) for the normal matrices.
+The mixed-basis entry of \(A-B\) is
+\(u_i^*(A-B)v_j=(\lambda_i-\mu_j)u_i^*v_j\).
+Indeed \(u_i^*A=\lambda_i u_i^*\) by the orthonormal
+diagonalization, and \(Bv_j=\mu_jv_j\).
+Frobenius norm is unchanged by orthonormal changes on either side,
+so
+\[
+  \|A-B\|_F^2=\sum_{i,j}|\lambda_i-\mu_j|^2\,|u_i^*v_j|^2.
+\]
+The matrix \(P_{ij}=|u_i^*v_j|^2\) has row and column sums one
+by Parseval. The Birkhoff--von Neumann decomposition proved
+in \cite[unit 081]{p205} writes \(P\) as a convex
+combination of permutation matrices. The displayed cost is
+linear in \(P\), so one permutation has cost at most its average.
+\mgWork{070}For Hermitian matrices the eigenvalues are real. If
+\(a\le b\) and \(c\le d\), swapping the crossed pairing
+\((a,d),(b,c)\) to \((a,c),(b,d)\) decreases the squared cost by
+\(2(b-a)(d-c)\ge0\). Repeated removal of inversions shows that
+the sorted pairing is optimal, including ties.
+
+\mgWork{071}\mgWork{072}For rectangular \(A\), use the Hermitian matrix on the direct sum
+of the left and right spaces given by
+\[
+                  H(A)=\begin{pmatrix}0&A\\A^*&0\end{pmatrix}.
+\]
+For each positive singular pair \(Av=\sigma u\),
+\(A^*u=\sigma v\) in an SVD, block multiplication gives
+eigenvectors \((u,v)/\sqrt2\) and \((u,-v)/\sqrt2\)
+with eigenvalues \(\sigma\) and \(-\sigma\).
+These vectors are orthonormal. Complete them by orthonormal
+bases of \(\ker A^*\) in the first block and \(\ker A\) in
+the second. This supplies \(m+n-2\operatorname{rank}A\)
+zero eigenvalues and accounts for all multiplicities.
+With \(q=\min(m,n)\) the increasing list
+%
+%
+%
+is \(-\sigma_1,\ldots,-\sigma_q\), followed by \(|m-n|\) zeros,
+followed by \(\sigma_q,\ldots,\sigma_1\).
+Matching these lists for \(H(A)\) and \(H(B)\), the first and
+last \(q\) positions each contribute
+\(\sum_{i=1}^q(\sigma_i(A)-\sigma_i(B))^2\) and the middle
+zeros contribute nothing. The two off-diagonal blocks of
+\(H(A)-H(B)\) are adjoints, so
+\(\|H(A)-H(B)\|_F^2=2\|A-B\|_F^2\).
+Divide the Hermitian bound by two. The sum is unchanged
+with any upper index at least \(q\), since both sequences
+then have only zero terms to add.
+%
+%
+%
+%
+\end{proof}
+See \cite{hoffman,mirsky} for the classical spectral and
+singular-value inequalities.
+
+%
+\section{Power and inverse iterations}
+
+Over a given field, diagonalizability means that the
+eigenspaces span. To see that distinct eigenspaces form a
+direct sum, in a finite relation \(\sum_\lambda p_\lambda=0\) apply
+\(\prod_{\mu\ne\lambda}(A-\mu I)\) over the other eigenvalues
+in the relation to isolate a nonzero scalar multiple of
+\(p_\lambda\). Thus each spectral component is the unique
+summand in its entire eigenspace and depends linearly on
+the vector. These projections can be oblique. The union of
+bases of the nonzero eigenspaces is an eigenbasis because
+the sum is direct and spans. Conversely an eigenbasis makes
+the eigenspaces span.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The dominant direction of power iteration]\label{p206:W44}\mgFlag{073}\mgRule
+%
+Let \(A\) be diagonalizable and let its nonzero eigenvalue
+\(\lambda_1\) have modulus strictly larger than that of every
+other distinct eigenvalue. Let \(p_1\) be the spectral component
+of \(x_0\) in the \(\lambda_1\) eigenspace and assume \(p_1\ne0\).
+Then the unit directions \(z_j=A^jx_0/\|A^jx_0\|_2\),
+after multiplication by \((|\lambda_1|/\lambda_1)^j\),
+converge to \(p_1/\|p_1\|_2\) with error \(O(r^j)\), where
+\(r=\max_{\lambda\ne\lambda_1}|\lambda/\lambda_1|<1\)
+and the maximum of the empty set is zero.
+\end{theorem}
+\begin{proof}\mgWork{073}
+Decompose \(x_0=p_1+\sum_{\lambda\ne\lambda_1}p_\lambda\)
+in the direct sum of eigenspaces. Since the \(\lambda_1\) component
+of \(A^jx_0\) is nonzero, all directions are defined.
+Put \(y_j=\lambda_1^{-j}A^jx_0\). For \(j\ge1\),
+\(\|y_j-p_1\|_2\le r^j\sum_{\lambda\ne\lambda_1}\|p_\lambda\|_2\).
+For any nonzero \(y,p\) one has
+\[
+ \left\|\frac{y}{\|y\|_2}-\frac{p}{\|p\|_2}\right\|_2
+  \le \frac{\|y-p\|_2+|\|y\|_2-\|p\|_2|}{\|p\|_2}
+  \le \frac{2\|y-p\|_2}{\|p\|_2}.
+\]
+Apply this to \(y_j,p_1\). Normalizing \(y_j\) gives the
+stated phase correction, with error bounded for \(j\ge1\) by
+\[
+ \frac{2\sum_{\lambda\ne\lambda_1}\|p_\lambda\|_2}{\|p_1\|_2}\,r^j.
+\]
+With a single distinct eigenvalue the corrected direction is
+exact even at \(j=0\). If all other eigenvalues are zero, then \(r=0\) and
+every iterate from the first onward has the exact corrected
+direction. In the real case the
+phase correction is a sign. Multiplicity of the dominant
+eigenvalue within its eigenspace does not affect this proof.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Fixed-shift inverse iteration]\label{p206:W45}\mgFlag{074}\mgRule
+Let \(A\) be diagonalizable and \(\mu\notin\sigma(A)\).
+Suppose one distinct eigenvalue \(\lambda_1\) uniquely minimizes
+\(|\lambda-\mu|\), with a nonzero initial component in its
+eigenspace. The exact iteration that solves
+\((A-\mu I)y=x\) and normalizes \(y\) converges in direction
+to that component, with the phase convention of
+Theorem~\ref{p206:W44} and geometric factor
+\[
+       \max_{\lambda\ne\lambda_1}
+                    \frac{|\lambda_1-\mu|}{|\lambda-\mu|}.
+\]
+With a single distinct eigenvalue the directions are already exact
+up to phase.
+\end{corollary}
+\begin{proof}\mgWork{074}
+The operator \((A-\mu I)^{-1}\) has the same eigenspaces and
+eigenvalues \((\lambda-\mu)^{-1}\). The closest eigenvalue
+of \(A\) gives the uniquely largest modulus for this operator.
+Put \(B=(A-\mu I)^{-1}\) and
+\(\theta=(\lambda_1-\mu)^{-1}\). Starting with
+\(z_0=x_0/\|x_0\|_2\), we have
+\[
+ z_{j+1}=\frac{Bz_j}{\|Bz_j\|_2}
+        =\frac{B^{j+1}x_0}{\|B^{j+1}x_0\|_2}
+\]
+by induction, since each positive normalizing factor cancels
+and \(B\) is invertible. Theorem~\ref{p206:W44} applied to
+\(B\) gives the result with correction \((|\theta|/\theta)^j\)
+and empty maximum zero. The same bound holds at \(j=0\).
+Indeed \(x_0-p_1=\sum_{\lambda\ne\lambda_1}p_\lambda\), so the
+normalization inequality of \mgSee{073} bounds the initial error
+by \(2\sum_{\lambda\ne\lambda_1}\|p_\lambda\|_2/\|p_1\|_2\), and
+the zeroth power of the ratio is \(1\) even for ratio zero.
+The following single-solve estimate needs only
+\(\mu\notin\sigma(A)\), independently of diagonalizability
+or a nearest-eigenvalue condition. For any approximate solve
+with \(r=x-(A-\mu I)\hat y\),
+Theorem~\ref{p206:W14} gives
+\(\|\hat y-Bx\|_2\le\|B\|_2\|r\|_2\).
+Propagation through later normalizations requires further bounds.
+%
+%
+%
+%
+%
+\end{proof}

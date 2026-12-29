@@ -1,0 +1,260 @@
+\chapter[Elementary Probabilistic Method]{The Elementary Probabilistic Method}
+\label{p205:probabilistic}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{024}.}\enspace \par\nobreak
+A probability argument can find a combinatorial object by studying the
+distribution of a sample that encodes it. The witness is an outcome whose
+decoded object has the desired property. We develop avoidance, alteration,
+and a deterministic selection rule on finite experiments. Alon and Spencer
+give the classical starting points for these methods \cite{alon}.
+
+\section{Positive probability and finite avoidance}
+
+\mgSet{\mgFlag{024}\mgRule Building finite probability spaces}
+\mgWork{024}Write \((\Omega,\mathcal F,\mathbb P)\) for a probability space. In a finite
+weighted experiment we take \(\mathcal F=2^\Omega\) and give each outcome
+\(\omega\) a weight \(p_\omega\ge 0\), with
+\(\sum_{\omega\in\Omega}p_\omega=1\).
+Then \(\mathbb P(A)=\sum_{\omega\in A}p_\omega\). The positive support is
+\(\{\omega\in\Omega:p_\omega>0\}\). If \(Z:\Omega\to\mathbb R\) is a real
+quantity in such an experiment, its expectation is
+\(\mathbb E Z=\sum_{\omega\in\Omega}p_\omega Z(\omega)\).
+For an event \(A\), the indicator \(\mathbf 1_A\) equals \(1\) on \(A\) and
+\(0\) on its complement, so \(\mathbb E\mathbf 1_A=\mathbb P(A)\). The sum
+formula makes expectation linear even if the summed quantities are
+dependent.
+Normalization forces at least one positive weight. Equivalently
+the probability measure is the finite sum
+\(\sum_\omega p_\omega\delta_\omega\) of weighted point masses.
+Its mass on each measurable event is the displayed nonnegative
+sum and its total mass is one, even if one takes a smaller
+\(\sigma\)-algebra on the outcomes. When all singletons are measurable, every subset is a
+finite union of them. Every real function on this finite space
+is then an integrable simple function, and integrating its expansion
+\(\sum_\omega Z(\omega)\mathbf 1_{\{\omega\}}\) gives exactly the
+expectation above. Distributing multiplication and interchanging
+finite sums gives linearity for all finite linear combinations.
+
+For finite experiments on \(\Omega_i\) indexed by a finite set \(I\),
+give \(\omega\in\prod_i\Omega_i\) the weight
+\(\prod_i p^{(i)}_{\omega_i}\). For any \(A_i\subseteq\Omega_i\)
+the distributive law gives
+\[
+ \sum_{\omega\in\prod_i A_i}\prod_i p^{(i)}_{\omega_i}
+ =\prod_i\sum_{a\in A_i}p^{(i)}_a
+ =\prod_i\mathbb P_i(A_i).
+\]
+Taking all \(A_i=\Omega_i\) proves normalization. This rectangle
+formula identifies the product measure, since rectangles include
+singletons. Leaving any coordinates unrestricted gives the
+specified marginal laws and joint independence. For \(I=\varnothing\)
+the unique empty tuple has weight one.
+For a product indexed by pairs of vertices see \mgSee{039}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Existence from positive probability]\label{p205:W14}\mgFlag{025}\mgRule
+%
+Let \(A\in\mathcal F\) satisfy \(\mathbb P(A)>0\). Then \(A\) is nonempty.
+In a finite weighted experiment, \(A\) contains a positive-weight
+outcome. In particular, if \(f\) sends outcomes to combinatorial objects
+and the event \(A\) consists of outcomes whose images under \(f\) have a
+specified property, that property is realized by an object \(f(\omega)\).
+\end{proposition}
+
+\begin{proof}\mgWork{025}
+The empty set has probability zero, so \(A\) contains an outcome.
+In the finite case, a positive sum of nonnegative weights has a positive
+summand. Apply \(f\) to the chosen outcome.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Union bound and simultaneous avoidance]\label{p205:W15}\mgFlag{026}\mgRule
+%
+For measurable events \(A_i\), indexed by a finite set \(I\), one has
+\[
+  \mathbb P\!\left(\bigcup_{i\in I} A_i\right)
+       \le \sum_{i\in I}\mathbb P(A_i).
+\]
+Consequently
+\[
+ \mathbb P\!\left(\bigcap_{i\in I}A_i^c\right)
+       \ge 1-\sum_{i\in I}\mathbb P(A_i).
+\]
+If the sum of the bad-event probabilities is strictly less than \(1\), then
+\(\mathbb P(\bigcap_{i\in I} A_i^c)>0\).
+\end{proposition}
+
+\begin{proof}\mgWork{026}
+Enumerate \(I\) as \(i_1,\ldots,i_m\) and define
+\[
+ B_j=A_{i_j}\setminus\bigcup_{\ell<j}A_{i_\ell}.
+\]
+These measurable sets are pairwise disjoint, have the same union as the
+\(A_i\), and satisfy \(B_j\subseteq A_{i_j}\).
+Finite additivity and monotonicity give
+the inequality. Taking complements shows that the probability of
+simultaneous avoidance is at least \(1-\sum_i\mathbb P(A_i)\).
+When the sum is less than \(1\), this is positive, so by
+Proposition~\ref{p205:W14} some outcome avoids all the events.
+For \(I=\varnothing\) the bad union is empty and the good intersection
+is \(\Omega\), with probability \(1\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A random-coloring lower bound for Ramsey numbers]\label{p205:W16}\mgFlag{027}\mgRule
+%
+For integers \(n\ge 0\) and \(k\ge 2\), if
+\[
+  \binom nk\,2^{\,1-\binom k2}<1,
+\]
+then \(R(k,k)>n\). In particular \(R(k,k)>2^{k/2}\) for \(k\ge3\).
+\end{theorem}
+
+\begin{proof}\mgWork{027}
+Color each edge of \(K_n\) red or blue independently with probability
+\(1/2\) for either color. For any vertex set of size \(k\) and
+a specified color \(d\), the probability that every induced edge
+has color \(d\) is \((1/2)^{\binom{k}{2}}\), by independence of
+the \(\binom{k}{2}\) edge choices. For \(k=0,1\) this is one
+and the two color events coincide. In the theorem \(k\ge2\),
+so those events are disjoint and their union has probability
+%
+%
+\(2^{1-\binom k2}\). By Proposition~\ref{p205:W15}, a coloring exists
+that has no monochromatic \(K_k\). If the Ramsey number were at most
+\(n\), restricting that coloring to \(R(k,k)\) vertices would give a
+contradiction. When \(n<k\), the family of bad events is empty and the
+same conclusion holds.
+
+Take \(n=\lfloor 2^{k/2}\rfloor\). Since \(\binom nk\le n^k/k!\), the
+left side of the criterion is at most \(2^{1+k/2}/k!\). This is strictly
+less than \(1\) at \(k=3\), since \(2^{5/2}<6\). Increasing \(k\) to
+\(k+1\) multiplies the bound by \(\sqrt{2}/(k+1)<1\). Therefore
+\(R(k,k)\ge \lfloor 2^{k/2}\rfloor+1>2^{k/2}\).
+\end{proof}
+
+\section{Alteration and deterministic choices}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The finite alteration principle]\label{p205:W17}\mgFlag{028}\mgRule
+%
+For each outcome of a finite weighted experiment, suppose a finite
+object has integer size \(S\ge0\) and an associated nonnegative integer defect
+count \(D\). Suppose a specified deterministic repair on the positive
+support clears the defects and returns an object of size at least
+\(S-D\), where subtraction is in \(\mathbb R\). Then some
+positive-weight outcome has a repaired object of size at least
+\(\mathbb E(S-D)\). In particular, the size hypothesis holds
+for a finite set repaired by deleting at most \(D\) items.
+%
+%
+%
+%
+\end{theorem}
+
+\begin{proof}\mgWork{028}
+For any real objective \(Z\), its maximum on the nonempty
+positive support bounds its weighted mean, since the weights
+there sum to \(1\). Apply this to \(Z=S-D\) and repair a
+maximizer. For a sampled finite set \(A\) and repaired subset
+\(A'\) the estimate follows from
+\(|A'|=|A|-|A\setminus A'|\). If the defects are nonempty
+forbidden subsets and deletion cannot create new defects, fix
+orders of the defects and of the items. Process each original
+defect in turn and, if it survives, delete its first item.
+At most one deletion is
+%
+%
+%
+%
+%
+charged to each original defect, and every remaining defect would
+have been among the original ones and would have been hit at its
+turn. An application with different defect data must establish its
+own repair property.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[An independence bound by deletion]\label{p205:W18}\mgFlag{029}\mgRule
+%
+Let \(G\) be a finite simple graph with \(n\) vertices and \(m\) edges.
+For each real \(p\in[0,1]\), its independence number satisfies
+\[
+  \alpha(G)\ge pn-p^2m .
+\]
+\end{corollary}
+
+\begin{proof}\mgWork{029}
+Independently keep each vertex with probability \(p\). Let \(S\) be
+the number of kept vertices and \(D\) the number of edges whose two
+endpoints are kept. Their expectations are \(pn\) and \(p^2m\), by
+the indicator sum and by independence of the two choices on each
+edge. Fix orders of the vertices and edges. Process the originally
+kept edges in order and remove the earlier endpoint
+whenever the edge still survives. The remaining vertices are
+independent and at most \(D\) vertices were deleted. Apply
+Theorem~\ref{p205:W17}. The experiment and deletion argument also
+apply at \(p=0\) and \(p=1\) and when the graph is empty.
+\end{proof}
+
+\mgSet{\mgFlag{030}\mgRule Successive choices by conditional means\\*\mgFlag{031}\mgRule A cut containing at least half the edges}
+\begin{theorem}[Method of conditional expectations]\label{p205:W19}
+%
+In a finite weighted experiment revealed in finitely many stages,
+there is a positive-weight outcome whose real objective is at
+least its initial expectation. One may choose such an outcome
+by selecting a positive-probability branch of nondecreasing
+conditional expectation at each stage.
+In particular a finite simple graph with \(m\) edges admits a
+cut of at least \(m/2\) edges, obtained by this rule on successive
+vertex choices.
+\end{theorem}
+
+\begin{proof}\mgWork{030}
+A finite staged experiment can be described by a sequence of
+successively refining partitions of its outcomes, starting at the
+trivial partition and ending at singletons. At a current cell \(C\)
+of positive probability define the conditional expectation to be
+\[
+  \mathbb E[Z\mid C]=
+     \frac{\sum_{\omega\in C}p_\omega Z(\omega)}{\mathbb P(C)}.
+\]
+A child of zero mass contributes zero to the numerator as all
+its weights vanish. If \(C_1,\ldots,C_s\) are the children of \(C\)
+of positive probability, their
+total probability is \(\mathbb P(C)\). The defining sum split among
+the children yields
+\[
+  \mathbb E[Z\mid C]
+     =\sum_{j=1}^{s}\frac{\mathbb P(C_j)}{\mathbb P(C)}
+                      \mathbb E[Z\mid C_j].
+\]
+At least one child's conditional expectation is at least the
+parent's. Choose such a child at every stage. At the terminal
+singleton the conditional expectation is the objective value.
+The first mean is \(\mathbb E Z\), and the final singleton has
+positive weight. If the initial partition is already terminal
+there are no choices to make.
+
+\mgWork{031}For the cut, color all vertices with independent fair bits and let
+\(Z\) count edges whose ends receive different bits. Each edge is cut
+with probability \(1/2\), so \(\mathbb E Z=m/2\). Reveal one bit at a
+time, in any fixed vertex order. A prescribed assignment on any
+set \(S\) of revealed vertices has probability \(2^{-|S|}>0\).
+An edge inside \(S\) contributes its known indicator to the
+conditional mean. For any other edge, flipping one unrevealed
+endpoint pairs equal-weight completions with opposite cut
+indicators, so its contribution is \(1/2\). The sum of these
+contributions is the conditional mean. For any next vertex the
+two child cells have equal mass, so this mean is the average
+of their means. Start with zero placeholders for unassigned
+bits and overwrite the next bit with a choice having the larger
+mean, breaking ties arbitrarily. At the end the mean is the
+actual cut size and is at least \(m/2\). For no vertices the
+empty assignment already gives the required cut.
+%
+%
+%
+%
+%
+\end{proof}

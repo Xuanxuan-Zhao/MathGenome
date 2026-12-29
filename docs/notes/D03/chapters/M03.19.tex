@@ -1,0 +1,744 @@
+\chapter{Classical Fourier series on an interval}
+\label{module:M03.19}
+\SourceRef{Zorich II, sections 18.1--18.2; Apostol, Fourier-series part of
+chapter 11; Rudin, section 8 and the Fejer exercise}
+
+\KEntry{K03.19.periodic_setup}{A fixed Fourier normalization}{\mgFlag{280}\mgRule}
+\noindent{\small See also \mgSee{294}.}\par\nobreak
+\begin{definition}\mgWork{280}
+Let $f$ be scalar and Riemann integrable on $[-\pi,\pi]$.
+For $n\in\Z$ and integers $N\ge0$ set
+%
+\[
+ c_n(f)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\dd x,
+ \qquad S_N(f)(x)=\sum_{n=-N}^Nc_n(f)e^{inx}.
+\]
+For real $f$, put
+$a_n=\pi^{-1}\int_{-\pi}^{\pi}f(x)\cos nx\dd x$ and
+$b_n=\pi^{-1}\int_{-\pi}^{\pi}f(x)\sin nx\dd x$ for $n\geq1$,
+and $a_0=\pi^{-1}\int_{-\pi}^{\pi} f(x)\dd x$. Then for $n\ge1$,
+$c_0=a_0/2$, $c_n=(a_n-ib_n)/2$, $c_{-n}=(a_n+ib_n)/2$.
+\end{definition}
+The inclusion $\R\to\C$ preserves modulus and integrability, since
+the imaginary component is zero. All coefficient integrals exist
+by multiplication by continuous weights (\mgSee{134}).
+Euler's identity gives the stated conversions. The coefficients
+themselves need only the reference interval, as will be useful for
+derivatives with unequal endpoint values.
+
+Hereafter a periodic function has period $2\pi$ unless specified
+otherwise. For such a function integrability on one period suffices
+by \mgSee{295} below. Finite changes per period leave the integrals
+unchanged by \mgSee{114}. To preserve periodicity one assigns the
+same value at all translates of each changed point. The one-sided
+limits at a seam come from both adjacent periods.
+%
+%
+%
+
+\KEntry{K03.19.orthogonality}{Trigonometric orthogonality}{\mgFlag{306}\mgRule}
+\begin{proposition}
+With $e_n(x)=e^{inx}$ and
+$\langle f,g\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}f\overline g$,
+we have $\langle e_n,e_m\rangle=\delta_{nm}$.
+The real sine/cosine orthogonality formulas follow from this identity.
+\end{proposition}
+\begin{proof}\mgWork{306}
+If $n=m$ the normalized integral is $1$. Otherwise a primitive of
+$e^{i(n-m)x}$ is $e^{i(n-m)x}/(i(n-m))$, whose endpoint values are equal
+because $n-m$ is an integer. Expanding sine and cosine as
+$(e_n-e_{-n})/(2i)$ and $(e_n+e_{-n})/2$ gives zero mixed means.
+For positive $n,m$ the cosine-cosine and sine-sine means are both
+$\delta_{nm}/2$. The mean of $\sin(nx)$ is zero for every integer $n$, and the
+mean of $\cos(nx)$ is one at frequency zero and zero otherwise,
+by evenness of cosine and oddness of sine in $n$. Products are integrable by \mgSee{134}.
+The pairing induces only a seminorm on actual integrable functions,
+since a change at one point is invisible to the integral.
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.finite_projection}{Finite projection and best approximation}{\mgFlag{327}\mgRule}
+\begin{theorem}
+For $f$ Riemann integrable on $[-\pi,\pi]$ and finite
+$E\subseteq\Z$ let $P_Ef=\sum_{n\in E}c_n(f)e_n$. Write
+$\|h\|_2^2=(2\pi)^{-1}\int_{-\pi}^\pi|h(x)|^2\dd x$.
+For every $p=\sum_{n\in E}d_ne_n$,
+\[
+ \|f-p\|_2^2=\|f-P_Ef\|_2^2+\sum_{n\in E}|c_n(f)-d_n|^2 .
+\]
+%
+%
+%
+%
+%
+\end{theorem}
+\begin{proof}\mgWork{327}
+Finite trigonometric sums are continuous. Their differences from
+$f$ and the squared moduli of these differences are integrable by
+linearity and continuous composition. For a real input the complex
+embedding preserves the squared modulus. For $E=\varnothing$, both
+$p$ and $P_E f$ are zero, giving the identity directly.
+For $n\in E$, linearity and orthogonality give
+$\langle f-P_Ef,e_n\rangle=c_n(f)-c_n(f)=0$.
+Expand $f-p=(f-P_Ef)+(P_Ef-p)$ and expand its squared absolute value
+inside the integral. Both cross terms vanish by those finite orthogonality
+relations, while the second square has integral
+$\sum_{n\in E}|c_n-d_n|^2$. This proves the identity and its minimizing
+property without any claim that the infinite trigonometric system is complete.
+\end{proof}
+
+\KEntry{K03.19.bessel}{Bessel's inequality}{\mgFlag{338}\mgRule}
+\begin{theorem}
+For scalar Riemann-integrable $f$ and every finite $E\subset\Z$,
+$\sum_{n\in E}|c_n(f)|^2\leq\|f\|_2^2$.
+Consequently $\sum_{n\in\Z}|c_n(f)|^2$ exists as a nonnegative sum and
+has that bound.
+\end{theorem}
+\begin{proof}\mgWork{338}
+Take $p=0$ in the finite projection identity to get
+$\|f\|_2^2=\|f-P_Ef\|_2^2+\sum_E|c_n|^2$.
+The first term is nonnegative. Thus the supremum of the sums over
+all finite $E$ is finite. It is the nonnegative sum over $\Z$,
+and also the limit of the increasing symmetric sums since every
+finite $E$ lies in $[-N,N]$ for some $N$. Integrability of $|f|^2$
+follows from \mgSee{134}, and periodicity is unnecessary.
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.riemann_lebesgue}{A Riemann--Lebesgue lemma with its needed extension}{}
+\mgRoute{\mgFlag{143}\mgRule Approximation in integral mean by step functions\\*\mgFlag{296}\mgRule Riemann--Lebesgue on a compact interval\\*\mgFlag{307}\mgRule Riemann--Lebesgue with absolutely integrable tails}
+\begin{theorem}
+For Riemann-integrable $f$ on $[a,b]$,
+$\int_a^b f(x)e^{i\lambda x}\dd x\to0$ as real $|\lambda|\to\infty$.
+In particular, if $f$ is Riemann integrable on $[-\pi,\pi]$,
+then $c_n(f)\to0$ as $|n|\to\infty$. The oscillatory integral
+conclusion also holds for locally Riemann-integrable functions on
+a bounded interval with independently absolutely convergent ends.
+%
+%
+\end{theorem}
+\begin{proof}
+\mgWork{143}First take real Riemann-integrable $f$ on $[a,b]$, $a\le b$.
+Given $\eps>0$ choose a partition $P$ with
+$U(f,P)-L(f,P)<\eps$. On each open cell let $s$ equal a tag value
+of $f$ in its closed cell. After making these choices, assign
+arbitrary finite values to $s$ at the nodes. Both $s$ and $|f-s|$
+are integrable by \mgSee{172}, linearity and \mgSee{134}.
+On the open cell the error is bounded by the closed-cell oscillation.
+Changing the error to zero at the nodes leaves its integral unchanged
+by \mgSee{114}, so
+\[
+ \int_a^b |f-s|\le\sum_{J\in P}\osc_J(f)|J|
+ =U(f,P)-L(f,P)<\eps .
+\]
+For complex $f$ take a common refinement of two partitions with
+component gaps below $\eps/2$. Choose the open-cell constants for
+each component there and use the sum of their errors to bound the
+modulus. On a singleton there are no open cells and the error
+integral is zero. This construction uses only integral error control.
+%
+%
+%
+%
+\mgWork{296}For each real $\lambda$ the continuous weight $e^{i\lambda x}$
+has modulus one, so the products are integrable. For $\lambda\ne0$
+its primitive $e^{i\lambda x}/(i\lambda)$ gives, on each step interval,
+\[
+ \left|\int_u^v e^{i\lambda x}\dd x\right|\leq2/|\lambda|,
+\]
+so $|\int s e^{i\lambda x}|\leq2\sum_j|s_j|/|\lambda|\to0$.
+The difference is bounded by $\int|f-s|<\eps$, uniformly in $\lambda$.
+First let $|\lambda|\to\infty$ and then $\eps\downarrow0$.
+On $[-\pi,\pi]$ take $\lambda=-n$ and divide by $2\pi$ for the
+coefficient conclusion.
+
+\mgWork{307}For a locally integrable function with absolutely convergent
+improper integral, multiplication by the same weight preserves
+local Riemann integrability and every absolute tail integral,
+for all real $\lambda$. Thus both ends converge absolutely.
+Choose regular truncations omitting less than $\eps$ in total
+absolute integral. The oscillatory integral on this fixed compact
+segment tends to zero by \mgSee{296}, and the omitted parts have
+total modulus at most $\eps$ independently of frequency.
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.dirichlet_kernel}{The Dirichlet kernel and convolution identity}{}
+\mgRoute{\mgFlag{295}\mgRule Independence of the period integral from its starting point\\*\mgFlag{328}\mgRule The Dirichlet kernel\\*\mgFlag{339}\mgRule Symmetric Fourier sums as convolutions}
+\begin{construction}
+Define $D_N(t)=\sum_{n=-N}^Ne^{int}$. The finite geometric identity gives
+\[
+ D_N(t)=\frac{\sin((N+1/2)t)}{\sin(t/2)}\quad(t\notin2\pi\Z),
+ \qquad D_N(2k\pi)=2N+1\quad(k\in\Z).
+\]
+It is even and real, and its integral mean on a period is $1$.
+\end{construction}
+\begin{proof}[Convolution formula]
+\mgWork{339}For periodic $f$ integrable on $[-\pi,\pi]$ and any $x\in\R$,
+insert the coefficient integrals into the finite sum. The product of
+$f$ and the continuous translated kernel is integrable, giving
+\[
+ S_N(f)(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(y)D_N(x-y)\dd y .
+\]
+To put the translation on $f$ we need the following facts.
+%
+%
+%
+%
+%
+\mgWork{295}For either scalar field, translating or reflecting a tagged
+partition preserves lengths and mesh, reversing cell order under
+reflection. The transformations are bijective on tagged partitions,
+so integrability on the image segment gives integrability of the
+transformed function and
+\[
+ \int_u^v f(t+c)\dd t=\int_{u+c}^{v+c}f(y)\dd y,\qquad
+ \int_u^v f(c-t)\dd t=\int_{c-v}^{c-u}f(y)\dd y.
+\]
+Let $T>0$ and suppose $f$ is $T$-periodic and integrable on
+$[b,b+T]$. Given $a\in\R$ put
+$r=a-T\lfloor(a-b)/T\rfloor\in[b,b+T)$. Split $[r,r+T]$ at
+$b+T$ and translate the second piece back to $[b,r]$. Thus
+both pieces are integrable and together give the original period
+integral. Translate by $a-r$, an integer multiple of $T$. This
+proves the assertion on $[a,a+T]$, also for $f(t+c)$ and $f(c-t)$
+by the displayed formulas. By \mgSee{114} a comparison function
+differing at finitely many points of the target period has the same
+integral there. If it too is $T$-periodic, finite differences on
+the original period suffice for equality on every period.
+%
+%
+\mgWork{328}Pairing opposite frequencies gives
+$D_N(t)=1+2\sum_{n=1}^N\cos(nt)$, a real, even, continuous
+periodic function. Multiplication by $e^{it/2}-e^{-it/2}$
+telescopes to $2i\sin((N+1/2)t)$, giving the sine quotient off
+$2\pi\Z$. At each $2k\pi$ every exponential in the sum is one.
+Continuity gives the same limit $2N+1$ for the punctured quotient.
+Only the constant term survives period integration, so
+$\int_{-\pi}^\pi D_N=2\pi$ and $\int_0^\pi D_N=\pi$.
+
+Now reflect by $t=x-y$ in the first convolution and translate
+the resulting period to $[-\pi,\pi]$. Reflect the negative half
+once more and use evenness. For all $x$ and $N\ge0$ this gives
+\[
+ \begin{aligned}
+ S_N(f)(x)&=\frac1{2\pi}\int_{-\pi}^\pi f(x-t)D_N(t)\dd t\\
+ &=\frac1{2\pi}\int_0^\pi\bigl(f(x+t)+f(x-t)\bigr)D_N(t)\dd t .
+ \end{aligned}
+\]
+Each translated or reflected factor is properly integrable, as is
+its product with $D_N$. No one-sided limits are needed for these
+identities. For real $f$ the integrals have zero imaginary part.
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.local_convergence}{Dini's local condition}{}
+\mgRoute{\mgFlag{349}\mgRule Dini's local convergence test\\*\mgFlag{358}\mgRule Convergence at a piecewise smooth point}
+\begin{theorem}
+Let $f$ be periodic Riemann integrable, with finite limits $L_-,L_+$ at
+$x$ from the two sides. If for some $0<\delta<\pi$,
+\[
+ \int_0^\delta
+ \frac{|f(x+t)+f(x-t)-L_+-L_-|}{t}\dd t<\infty,
+\]
+then $S_N(f)(x)\to(L_-+L_+)/2$.
+In particular the conclusion holds under piecewise $C^1$ regularity with
+finite one-sided derivative bounds near the point.
+\end{theorem}
+\begin{proof}\mgWork{349}
+Set $A(t)=f(x+t)+f(x-t)-L_+-L_-$ and $\nu=N+1/2$.
+By \mgSee{339} and $\int_0^\pi D_N=\pi$ the error is
+$(2\pi)^{-1}\int_0^\pi A(t)D_N(t)\dd t$.
+For $t>0$ up to $\pi$ put $Q(t)=A(t)/\sin(t/2)$. It is properly
+integrable on each $[\eta,\pi]$, $0<\eta<\pi$, by translation,
+reflection and multiplication by a continuous factor. Near zero,
+$t/\sin(t/2)\to2$, so the Dini condition gives absolute improper
+integrability of $Q$. Substitute the sine quotient on $[\eta,\pi]$
+and then let $\eta\downarrow0$. Thus
+\[
+ S_N(f)(x)-\frac{L_-+L_+}{2}
+ =\frac1{2\pi}\int_0^\pi Q(t)\sin(\nu t)\dd t.
+\]
+Even for complex $Q$ the identity
+$Q(t)\sin(\nu t)=(Q(t)e^{i\nu t}-Q(t)e^{-i\nu t})/(2i)$
+holds. Both terms have integrals tending to zero by \mgSee{307}
+at the two opposite frequencies.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\mgWork{358}The following local criterion needs no periodicity. On the two
+open sides of $x$ of radius $r>0$, suppose $f$ is $C^1$ with
+derivative bounds $M_\pm$ and finite one-sided limits $L_\pm$.
+For $0<s<t<r$ the norm mean value bound gives
+$|f(x\pm t)-f(x\pm s)|\le M_\pm(t-s)$.
+Letting $s\downarrow0$ gives $|f(x\pm t)-L_\pm|\le M_\pm t$.
+For $0<\delta<\min(r,\pi)$ the Dini integrand is continuous on
+$(0,\delta]$ and bounded by $M_++M_-$. Its improper integral
+converges by comparison. For a periodic Riemann-integrable $f$
+the conclusion about $S_N$ now follows, also at a seam using the
+two neighboring periods. The assigned value at $x$ does not enter.
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.jordan}{Dirichlet--Jordan convergence for BV functions}{}
+\mgRoute{\mgFlag{340}\mgRule A uniform bound on integrals of the Dirichlet kernel\\*\mgFlag{350}\mgRule The local estimate for bounded variation\\*\mgFlag{359}\mgRule Dirichlet--Jordan for bounded variation}
+\begin{theorem}
+If a periodic scalar function has bounded variation on a period, then at
+every $x$,
+$S_N(f)(x)\to(f(x-)+f(x+))/2$.
+\end{theorem}
+\begin{proof}
+\mgWork{340}We supply the oscillatory estimate needed when Dini's absolute condition
+is unavailable. The integrals of $D_N$ over arbitrary subintervals of
+$[0,\pi]$ have a common absolute bound $C$ independent of $N$.
+Indeed write
+\[
+ \frac1{\sin(t/2)}=\frac2t+r(t),
+\]
+For $0<t\le\pi$, $t-2\sin(t/2)=O(t^3)$ near zero and
+$t\sin(t/2)\sim t^2/2$. Thus $r(t)=O(t)$ and $r(0)=0$ gives a continuous extension, also
+two-sided by oddness. At zero, use the continuous extension
+of $\sin y/y$ with value one in the comparison integral.
+The $r$ contribution is bounded by $\int_0^\pi|r|$. The other contribution
+is $2\int_{\nu u}^{\nu v}\sin y/y\dd y$, $\nu=N+1/2$, whose absolute
+value is uniformly bounded. To see the latter directly, the integral on
+$[0,1]$ is bounded by $1$, and integration by parts on $[1,T]$ bounds
+it by the sum of the endpoint terms and $\int_1^\infty y^{-2}\dd y$.
+An interval integral is the difference of two such bounded primitives.
+
+\mgWork{350}Consider real BV $h$ on $[0,\delta_0]$, $\delta_0>0$, with $h(0)=0$
+and $h(t)\to0$ as $t\downarrow0$. Write $h=p-q$ by \mgSee{055}.
+The finite limits $p(0+),q(0+)$ agree. For $t>0$ put
+$u(t)=p(t)-p(0+)$ and $v(t)=q(t)-q(0+)$, and separately set
+$u(0)=v(0)=0$. Both functions are nonnegative and nondecreasing
+on the closed interval, tend to zero at the right of zero, and
+$h=u-v$ everywhere. Given $\eps>0$, choose
+$0<\delta\le\min(\delta_0,\pi)$ with $u(\delta),v(\delta)<\eps$.
+%
+%
+%
+%
+%
+%
+The second mean-value theorem \KRef{K03.09.second_mean_value}, reflected to a nondecreasing
+weight, gives
+\[
+ \int_0^\delta u(t)D_N(t)\dd t
+       =u(\delta)\int_\xi^\delta D_N(t)\dd t
+\]
+for some $\xi\in[0,\delta]$, and the same statement for $v$.
+Its hypotheses hold because the monotone weights are integrable and
+$D_N$ is continuous, including its removable value at zero. Thus
+$|\int_0^\delta hD_N|\leq2C\eps$ uniformly in $N$.
+Since $D_N$ is real, embedding the product into $\C$ preserves
+integrability and the same estimate.
+
+\mgWork{359}A periodic function of bounded variation on one period is BV on
+every compact interval. Split the interval into finitely many pieces
+of translated periods, use restriction and translation of partitions,
+then add the variations. Reflection also preserves variation, since
+it reverses the chord order. Changing a value by $z$ adds at most $2|z|$ to variation by
+\mgSee{019} and \mgSee{029}. At an endpoint the spike has only
+one adjacent increment, so the same bound holds. Hence finite
+changes on each period preserve BV. By \mgSee{224} both scalar cases
+give proper integrability and finite one-sided limits at every $x$,
+including the seams.
+
+For $0<t\le\pi$ apply the preceding argument to
+$h_\pm(t)=f(x\pm t)-f(x\pm)$, setting $h_\pm(0)=0$.
+Use the real and imaginary components in the complex case.
+One common $\delta$ works for both sides and both components,
+since decreasing it preserves the bounds on $u,v$. Each near
+integral is then bounded by $2C\eps$ per real component, for every
+$N$. On $[\delta,\pi]$ each quotient $h_\pm(t)/\sin(t/2)$ is
+properly integrable. Expressing the sine by opposite exponentials
+as in \mgSee{349}, \mgSee{296} gives zero limit for the far
+integrals. The half-interval formula now bounds the limsup of the
+error by $8C\eps/(2\pi)$. Let $\eps\downarrow0$.
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.coefficient_decay}{Differentiation and Fourier coefficients}{\mgFlag{308}\mgRule}
+\begin{theorem}
+Suppose $f\in C^k([-\pi,\pi],\C)$, $k\geq1$, and
+$f^{(j)}(-\pi)=f^{(j)}(\pi)$ for $0\leq j<k$. Then
+\[
+ \begin{aligned}
+ c_n(f^{(k)})&=(in)^k c_n(f) &&(n\in\Z),\\
+ |c_n(f)|&\le\frac1{2\pi |n|^k}\int_{-\pi}^{\pi}|f^{(k)}(x)|\dd x
+ &&(n\ne0).
+ \end{aligned}
+\]
+%
+%
+%
+%
+In fact $c_n(f)=o(|n|^{-k})$.
+\end{theorem}
+\begin{proof}\mgWork{308}
+For one derivative integrate $f'e^{-inx}$ by parts. The boundary term
+$[f(x)e^{-inx}]_{-\pi}^{\pi}$ is zero, because the values of $f$ match
+and $e^{in\pi}=e^{-in\pi}=(-1)^n$. Hence $c_n(f')=in c_n(f)$.
+Iterate, using the stated lower-derivative endpoint equalities at each
+step. This includes $n=0$, where the boundary difference is zero.
+For $n\ne0$ divide by $(in)^k$ and use the integral norm bound.
+The last derivative need only be integrable on the reference interval,
+with no endpoint matching. Hence \mgSee{296} gives
+$c_n(f^{(k)})\to0$, proving $c_n(f)=o(|n|^{-k})$.
+%
+%
+\end{proof}
+
+\KEntry{K03.19.c1_uniform}{Absolute convergence under first-derivative control}{}
+\mgRoute{\mgFlag{351}\mgRule Absolute summability from one derivative\\*\mgFlag{375}\mgRule Uniform convergence for periodic $C^1$ data\\*\mgFlag{376}\mgRule Uniform convergence under piecewise $C^1$ control}
+\begin{theorem}
+For $f\in C^1([-\pi,\pi],\C)$ with $f(-\pi)=f(\pi)$,
+the Fourier series converges absolutely and uniformly to the continuous
+periodic extension of $f$.
+\end{theorem}
+\begin{proof}
+\mgWork{351}For $n\ne0$, $|c_n(f)|=|c_n(f')|/|n|$. Finite Cauchy--Schwarz gives
+\[
+ \sum_{1\leq|n|\leq N}|c_n(f)|
+ \leq\left(\sum_{1\leq|n|\leq N}|c_n(f')|^2\right)^{1/2}
+      \left(\sum_{n\ne0}\frac1{n^2}\right)^{1/2}.
+\]
+The first factor is bounded by $\|f'\|_2$ by Bessel and the second is
+finite by the $p$-series test. Increasing partial sums therefore show
+\mgWork{375}$\sum_{n\in\Z}|c_n(f)|<\infty$. Since $|e^{inx}|=1$, the partial
+sums of moduli are independent of $x$ and converge uniformly to this
+number. The M-test gives a continuous periodic uniform sum $g$.
+The same tail bound applies to arbitrary finite subsets of omitted
+indices, so the sum at each $x$ is independent of ordering.
+
+For $x\in\R$ set
+\[
+ F(x)=f\left(x-2\pi\left\lfloor\frac{x+\pi}{2\pi}\right\rfloor\right).
+\]
+This chooses the representative in $[-\pi,\pi)$ and has period
+$2\pi$. Matching endpoint values make $F$ continuous at every seam
+and equal to $f$ on the whole closed interval. For each fixed $n$,
+multiply by $e^{-inx}$ and integrate the uniformly convergent series
+termwise. Orthogonality gives $c_n(g)=c_n(f)=c_n(F)$.
+By the uniqueness theorem \mgSee{370}, proved below using only
+Fej\'er means and independent of the present theorem, $g=F$.
+%
+%
+%
+%
+
+\mgWork{376}The result also holds for $f$ continuous on $[-\pi,\pi]$ with
+matching endpoints, $C^1$ on the open cells of a finite partition,
+and with finite one-sided derivative limits at the ends of each cell.
+
+Indeed, let $u,v$ be continuous on $[a,b]$, differentiable in the
+open cells of a partition, with Riemann-integrable representatives
+$U,V$ of the respective derivatives. Both $uV$ and $Uv$ are
+integrable by \mgSee{134}. Apply \mgSee{212} to each cell and add.
+At an interior node the two boundary terms cancel by continuity
+of $u,v$, giving
+\[
+ \int_a^b uV=[uv]_a^b-\int_a^b Uv.
+\]
+For the stated piecewise $C^1$ function, extend the derivative
+continuously to the ends of each individual cell by its one-sided
+limits. These extensions need not coincide at a shared node. Any
+finite choice there gives a properly integrable function $d_f$
+by \mgSee{172} and \mgSee{114}. Set $u=f$, $v(x)=e^{-inx}$.
+The outer boundary terms cancel as well, giving
+$c_n(d_f)=in c_n(f)$ for every integer $n$.
+
+Apply the preceding Bessel and Cauchy--Schwarz estimates to $d_f$.
+They again give absolute summability, uniform convergence of the
+series and of its moduli, and the same identification of the sum
+with $F$. For an already periodic input $F=f$ everywhere. Real
+functions are included by the complex embedding.
+%
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.fejer_kernel}{Fejer means and a positive kernel}{}
+\mgRoute{\mgFlag{352}\mgRule The positive Fej\'er kernel\\*\mgFlag{360}\mgRule Concentration of the Fej\'er kernels}
+\begin{construction}
+Put
+\[
+ \sigma_N(f)=\frac1{N+1}\sum_{k=0}^N S_k(f),\qquad
+ F_N(t)=\frac1{N+1}\sum_{k=0}^ND_k(t).
+\]
+Then
+\[
+ F_N(t)=\frac1{N+1}\left|\sum_{j=0}^Ne^{ijt}\right|^2
+       =\frac{\sin^2((N+1)t/2)}{(N+1)\sin^2(t/2)}
+\]
+away from $2\pi\Z$, with value $N+1$ there. It is nonnegative and has
+integral mean $1$. For $0<\delta<\pi$ its normalized integral over
+$\delta\le|t|\le\pi$ tends to zero.
+%
+\end{construction}
+\begin{proof}
+\mgWork{352}Expand the squared finite sum. The coefficient of $e^{int}$ is
+$(N+1-|n|)/(N+1)$ for $|n|\leq N$, exactly its coefficient in the average
+of the $D_k$. The geometric-sum identity gives the sine quotient.
+Orthogonality computes the integral mean as its constant coefficient $1$.
+\mgWork{360}For $0<\delta\le |t|\le\pi$ we have $\sin(|t|/2)\ge\sin(\delta/2)>0$, so
+\[
+ 0\leq F_N(t)\leq\frac1{(N+1)\sin^2(\delta/2)},
+\]
+and the normalized integral has the same bound since the two outer
+intervals have total length at most $2\pi$.
+Finite averaging of the convolution identities yields
+$\sigma_N(f)(x)=(2\pi)^{-1}\int_{-\pi}^\pi f(x-t)F_N(t)\dd t$
+for each periodic scalar $f$ integrable on a period.
+\end{proof}
+
+\KEntry{K03.19.fejer}{Uniform Fejer convergence}{\mgFlag{364}\mgRule}
+\begin{theorem}
+For continuous $2\pi$-periodic scalar $f$, $\sigma_N(f)\to f$ uniformly
+on $\R$. In particular trigonometric polynomials are uniformly dense in
+continuous periodic functions.
+\end{theorem}
+\begin{proof}\mgWork{364}
+Such an $f$ is bounded, say $|f|\leq M$, and uniformly continuous on
+$\R$: reduce one point by a period into $[-\pi,\pi]$, put the other
+nearby point in $[-\pi-1,\pi+1]$, and use uniform continuity on this
+compact interval. Choose $0<\delta<\pi$ so $|f(x-t)-f(x)|<\eps$ for
+$|t|<\delta$, for all $x$. Positivity and normalization of the kernel give
+\[
+ |\sigma_N(f)(x)-f(x)|
+ \leq\eps+\frac{2M}{(N+1)\sin^2(\delta/2)}.
+\]
+First let $N\to\infty$ and then $\eps\downarrow0$. Every $\sigma_N$ is a trigonometric polynomial of degree at most $N$
+by its finite definition. This last fact only requires existence of
+the weighted integrals in the coefficients.
+For real $f$ take the real part, since a term $z_ne^{inx}$ contributes
+$(\RePart z_n)\cos(nx)-(\ImPart z_n)\sin(nx)$ and taking real parts
+cannot increase the approximation error. This gives density for both
+scalar fields.
+%
+\end{proof}
+
+\KEntry{K03.19.uniqueness}{Uniqueness of coefficients for continuous functions}{\mgFlag{370}\mgRule}
+\begin{corollary}
+A continuous periodic function whose Fourier coefficients all vanish is zero.
+Two continuous periodic functions with the same coefficients are equal.
+\end{corollary}
+\begin{proof}\mgWork{370}
+All $S_N$, hence all $\sigma_N$, of the zero-coefficient function are
+zero. Uniform Fejer convergence identifies their limit with the function.
+Apply this to the difference of two functions for the second assertion.
+For an example without continuity, change the zero function to one
+on $x_0+2\pi\Z$ only. The function remains periodic and integrable
+on a period, with every coefficient still zero by \mgSee{114}, yet
+its value at $x_0$ has changed.
+%
+\end{proof}
+
+\KEntry{K03.19.parseval}{Parseval for continuous periodic functions}{\mgFlag{371}\mgRule}
+\begin{theorem}
+For continuous periodic $f$,
+\[
+ \sum_{n\in\Z}|c_n(f)|^2=\frac1{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\dd x.
+\]
+\end{theorem}
+\begin{proof}\mgWork{371}
+The Fejer polynomial $\sigma_N$ lies in the span of $e_n$ for $|n|\leq N$.
+Finite best approximation therefore gives
+$\|f-S_N(f)\|_2^2\leq\|f-\sigma_N(f)\|_2^2$.
+The upper bound is at most $\|f-\sigma_N(f)\|_\infty^2\to0$,
+so $\|f-S_N(f)\|_2\to0$ as well.
+The finite orthogonal identity gives
+\[
+ \|f\|_2^2=\sum_{|n|\leq N}|c_n(f)|^2+\|f-S_N(f)\|_2^2.
+\]
+Pass to the limit of the nonnegative coefficient sums. This proves the
+formula in the stated Riemann/continuous setting, without assuming a
+completed Hilbert space or Plancherel theorem.
+\end{proof}
+
+\KEntry{K03.19.examples}{Three Fourier examples and justified numerical sums}{}
+\mgRoute{\mgFlag{365}\mgRule The sawtooth, the square wave and Leibniz's series\\*\mgFlag{377}\mgRule Fourier expansion of the periodic quadratic\\*\mgFlag{378}\mgRule The sum of the reciprocal fourth powers}
+\begin{example}
+For the periodic sawtooth $f(x)=x$ on $(-\pi,\pi)$, assigned value $0$
+at the seams, integration by parts gives
+\[
+ f(x)=2\sum_{n=1}^\infty\frac{(-1)^{n+1}}n\sin nx.
+\]
+For the square wave $g(x)=\operatorname{sgn}(\sin x)$, with value zero at
+its jumps, integration over $(0,\pi)$ gives
+\[
+ g(x)=\frac4\pi\sum_{j=0}^\infty\frac{\sin((2j+1)x)}{2j+1}.
+\]
+Both identities use ordinary partial sums at every point, including
+the stated values at jumps. In particular
+$\sum_{j\ge0}(-1)^j/(2j+1)=\pi/4$.
+%
+%
+%
+\end{example}
+\begin{proof}[Coefficient computations and a polynomial example]
+\mgWork{365}On $[-\pi,\pi]$ the sawtooth is the identity with both endpoint
+values replaced by zero. The increments within the open interval
+sum in modulus to at most $2\pi$ and the two endpoint increments
+have modulus at most $\pi$ each. Thus $\Var f\le4\pi$. The square
+wave takes values $-1$ and $1$ respectively on $(-\pi,0)$ and
+$(0,\pi)$, and zero at $-\pi,0,\pi$. Inserting zero in a partition
+can only increase its variation sum, and on either half the sum is
+at most two. Thus $\Var g\le4$.
+
+Oddness gives zero constant and cosine coefficients in both cases.
+For the integrations, restore the one-sided endpoint values on each
+open piece by \mgSee{114}, which permits ordinary integration by parts
+there despite the assigned jump values.
+For the sawtooth, integration by parts gives
+$\int_0^\pi x\sin(nx)\dd x=-\pi(-1)^n/n$, hence
+$b_n=2(-1)^{n+1}/n$. For the square wave,
+$b_n=(2/\pi)\int_0^\pi\sin(nx)\dd x=2(1-(-1)^n)/(\pi n)$.
+This vanishes for even $n$ and equals $4/(\pi n)$ for odd $n$.
+By \mgSee{359} the sums equal the functions at continuity points,
+and zero at the jumps since the two limits there are opposite.
+In particular $S_{2N}(g)$ contains precisely the first $N$ odd
+frequencies. At $x=\pi/2$ their sines are
+$\sin((2j+1)\pi/2)=(-1)^j$, and $g(\pi/2)=1$. Thus the ordinary
+partial sums of $\sum_{j\ge0}(-1)^j/(2j+1)$ tend to $\pi/4$.
+%
+%
+%
+%
+%
+
+\mgWork{377}The periodic extension of $h(x)=x^2$ on $[-\pi,\pi]$ is continuous
+and piecewise $C^1$. Direct integration gives $a_0/2=\pi^2/3$, $b_n=0$.
+Twice integrating $x^2\cos nx$ by parts gives
+$a_n=4(-1)^n/n^2$. Thus
+\[
+ x^2=\frac{\pi^2}3+4\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos nx
+ \quad(-\pi\leq x\leq\pi).
+\]
+The bound $4|\cos(nx)|/n^2\le4/n^2$ gives uniform convergence
+of the series and of the series of moduli. Identification with the
+continuous periodic extension follows from \mgSee{375}. At $x=\pi$
+we obtain $\sum_{n\ge1}n^{-2}=\pi^2/6$.
+\mgWork{378}For Parseval, $\int_{-\pi}^\pi|h|^2=2\int_0^\pi x^4\dd x=2\pi^5/5$.
+The coefficients are $c_0=\pi^2/3$ and
+$c_{\pm n}=2(-1)^n/n^2$ for $n\ge1$. Each opposite pair contributes
+$8/n^4$ to the nonnegative sum. Thus \mgSee{371} gives
+%
+%
+\[
+ \frac{\pi^4}{5}=\frac{\pi^4}{9}
+                 +8\sum_{n=1}^\infty\frac1{n^4},
+\]
+hence $\sum_{n\ge1} n^{-4}=\pi^4/90$.
+%
+\end{proof}
+
+\KEntry{K03.19.normalization_bridge}{Periods and real/complex representations}{}
+\mgRoute{\mgFlag{294}\mgRule Real and complex Fourier coefficients\\*\mgFlag{309}\mgRule Normalization for a general period}
+\noindent{\small See also \mgSee{295}.}\par\nobreak
+\begin{proposition}
+Let $T>0$ and let the scalar function $f$ be $T$-periodic and
+Riemann integrable on some period. For $n\in\Z$ and integers $N\ge0$
+put $e_{T,n}(x)=e^{2\pi inx/T}$ and
+\[
+ \widehat f_T(n)=\frac1T\int_a^{a+T}f(x)e_{T,-n}(x)\dd x,\qquad
+ S_{T,N}(f)(x)=\sum_{|n|\le N}\widehat f_T(n)e_{T,n}(x).
+\]
+The coefficients are independent of $a$. For $g(t)=f(Tt/(2\pi))$,
+$c_n(g)=\widehat f_T(n)$. Translating the function by setting
+$f_c(x)=f(x+c)$ gives $\widehat{f_c}_T(n)=e_{T,n}(c)\widehat f_T(n)$.
+%
+%
+%
+\end{proposition}
+\begin{proof}
+\mgWork{309}The real embedding preserves periodicity and integrability.
+Each mode is continuous and $T$-periodic since $n$ is an integer.
+The weighted product is therefore integrable over every period and
+has the same integral on each by \mgSee{295}. In the coefficient
+of $f_c$ set $y=x+c$. Then
+$e_{T,-n}(y-c)=e_{T,n}(c)e_{T,-n}(y)$, yielding the asserted phase.
+
+The function $g$ is $2\pi$-periodic. The increasing linear
+substitution $x=Tt/(2\pi)$ carries tagged partitions of $[-\pi,\pi]$
+to those of $[-T/2,T/2]$, multiplying all lengths and the mesh by
+$T/(2\pi)$. This proves integrability of $g$ and, with the weight,
+$c_n(g)=\widehat f_T(n)$ for any origin of the period integral.
+The modes match at corresponding arguments, hence
+\[
+ S_N(g)(t)=S_{T,N}(f)(Tt/(2\pi)).
+\]
+At corresponding points the two sequences therefore converge to
+any given $L$ simultaneously. The substitution is a bijection of
+$\R$, so for every target $H$ the left side converges uniformly
+on $\R$ to $H(Tt/(2\pi))$ if and only if $S_{T,N}(f)$ converges
+uniformly on $\R$ to $H$.
+%
+%
+%
+%
+\mgWork{294}For real data in the $2\pi$ normalization,
+$e^{-inx}=\cos(nx)-i\sin(nx)$ gives
+$c_n=(a_n-i b_n)/2$ and $c_{-n}=(a_n+i b_n)/2$ for $n\ge1$,
+while $c_0=a_0/2$. Pairing the frequencies gives, for every real
+$x$ and integer $N\ge0$,
+\[
+ S_N(f)(x)=\frac{a_0}{2}
+ +\sum_{n=1}^N\bigl(a_n\cos(nx)+b_n\sin(nx)\bigr).
+\]
+For $N=0$ the sum is empty. These are finite identities. A change
+at finitely many points in a period preserves integrability of
+$f$ and every weighted product by \mgSee{114}, hence preserves
+all real and complex coefficients. For periodic functions repeat
+each assignment on its entire congruence class. Applying these
+identities to $g$ gives the corresponding period-$T$ formulas.
+%
+%
+%
+\end{proof}
+
+\KEntry{K03.19.fourier_boundary}{The boundary with general Fourier analysis}{}
+\begin{remark}
+Continuity guarantees uniform convergence of the Fej\'er means.
+For raw partial sums we have proved separate conclusions under
+derivative control, Dini's condition or bounded variation.
+General Fourier transforms, Plancherel, $L^p$ convergence,
+distributions and quantitative Gibbs estimates belong to D11 and D24.
+%
+%
+%
+%
+%
+%
+%
+\end{remark}

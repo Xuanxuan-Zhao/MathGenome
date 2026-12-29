@@ -1,0 +1,604 @@
+\chapter{Transforms and Gaussian Laws}
+\label{chap:transforms}
+
+\section{Characteristic functions and moments}
+\label{p07-01}
+
+\mgSet{\mgFlag{102}\mgRule Fourier and Laplace transforms}
+\mgWork{102}For a probability law \(\mu\) on \(\R^d\), write
+\[
+ \phi_\mu(t)=\int_{\R^d} e^{i\langle t,x\rangle}\,\mu(dx).
+\]
+The probability convention has a plus sign and no \(2\pi\) in the exponent.
+For the convention \(e^{-2\pi i\langle \xi,x\rangle}\), set
+\(\xi=-t/(2\pi)\). See \cite[Section 3.3]{Durrett} and
+\cite[Lemmas 6.1 and 6.9]{Kallenberg}.
+The two kernels coincide pointwise under this substitution,
+so this is the Fourier integral of the constant function one
+against \(\mu\). We allow \(d=0\), when the space is a singleton
+with unit Lebesgue mass. The characteristic integral, convolution
+by pushing a product measure through addition, and the Laplace
+integral below can also be written for arbitrary measures, with
+a nonintegrable real or complex integral assigned zero. For
+example an infinite measure has identically zero characteristic
+integral in this convention because the integrand has modulus
+one.
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{prop:cf-basic}\mgFlag{103}\mgRule
+The function \(\phi_\mu\) is uniformly continuous, \(\phi_\mu(0)=1\),
+\(\phi_\mu(-t)=\overline{\phi_\mu(t)}\), and \(|\phi_\mu|\le 1\).
+It is positive definite, in the sense that
+\(\sum_{j,k}c_j\overline{c_k}\phi_\mu(t_j-t_k)\)
+is real and nonnegative for all finite choices of
+\(c_j\in\C,\ t_j\in\R^d\). We use this as the definition of
+positive definiteness for complex functions on \(\R^d\).
+%
+For probability laws \(\mu,\nu\),
+\(\phi_{\mu*\nu}=\phi_\mu\phi_\nu\).
+\end{proposition}
+
+\begin{proof}\mgWork{103}
+The modulus bound, normalization, and symmetry follow from the integrand.
+The absolute difference between the values at \(t+h\) and \(t\) is at most
+\(\int |e^{i\langle h,x\rangle}-1|\,d\mu(x)\), which tends to zero by
+dominated convergence, uniformly in \(t\). The quadratic form equals
+\(\int|\sum_j c_j e^{i\langle t_j,x\rangle}|^2\,d\mu(x)\).
+The convolution is the pushforward of \(\mu\otimes\nu\) by addition.
+Fubini factors its exponential integral. The joint law of independent
+random vectors is the product of their laws, so this also gives the
+characteristic function of their sum. More generally, for any
+finite subfamily of a mutually independent family, exponentiation turns the sum
+into a product of bounded measurable factors. Thus
+\(\phi_{\sum_j X_j}(t)=\prod_j\phi_{X_j}(t)\) by
+Corollary~\ref{thm:prob-factorization}. The empty sum has
+characteristic function one.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{prop:cf-moment}\mgFlag{104}\mgRule
+If \(\E\|X\|^m<\infty\) for an integer \(m\ge 1\), then \(\phi_X\)
+has continuous partial derivatives through order \(m\), and
+\[
+ \partial^\alpha\phi_X(t)
+   =\E\big[(iX)^\alpha e^{i\langle t,X\rangle}\big],
+ \qquad |\alpha|\le m .
+\]
+In particular, when \(m\ge2\),
+\begin{equation}\label{eq:cf-second}
+ \phi_X(t)=1+i\langle t,\E X\rangle
+     -\tfrac12\E\langle t,X\rangle^2+o(\|t\|^2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}\mgWork{104}
+For a derivative in coordinate \(j\), the exponential difference quotient
+has modulus at most \(|X_j|\). With \(|\alpha|\) factors already present,
+the product bound is \(\|X\|^{|\alpha|+1}\), integrable up to order
+\(m\) since \(\|X\|^k\le1+\|X\|^m\) for \(0\le k\le m\).
+Dominated convergence proves the formula inductively and gives continuity.
+Here \((iX)^\alpha=\prod_j(iX_j)^{\alpha_j}\).
+These continuous partials give real \(C^m\) regularity in finite
+dimensions. Expanding in coordinate directions yields the real
+Fr\'echet derivatives
+\[
+ D^k\phi_X(t)[v_1,\ldots,v_k]
+ =\E\!\left[e^{i\langle t,X\rangle}
+       \prod_{\ell=1}^k i\langle v_\ell,X\rangle\right],
+ \qquad 0\le k\le m.
+\]
+At order zero this is the original function by the empty product
+convention. Repeating the \(j\)th coordinate direction
+\(\alpha_j\) times in any order recovers the indicated partials.
+%
+For the expansion, the function
+\(e^{iu}-1-iu+u^2/2\) is \(o(u^2)\) and has modulus at most \(u^2\),
+since integrating the derivative of \(e^{iu}-1\) twice bounds
+\(|e^{iu}-1-iu|\) by \(u^2/2\). With \(u=\langle t,X\rangle\), division
+by \(\|t\|^2\) gives a bound by \(\|X\|^2\) and pointwise convergence
+to zero. Dominated convergence proves \eqref{eq:cf-second}.
+\end{proof}
+
+\mgSet{\mgFlag{105}\mgRule A derivative without a first moment}
+The first-moment hypothesis here is a sufficient condition for
+differentiation. For instance, choose the law of \(|X|\) with tail
+\(\Prob(|X|>r)=1/(r\log r)\) for \(r\ge e\) and \(1/e\) for
+\(0\le r<e\), and give it an independent fair sign.
+%
+\mgWork{105}Indeed, if
+\(H\) is the specified tail then \(1-H(r)\) for \(r\ge0\), extended
+by zero below zero, is nondecreasing, right-continuous and has limits
+zero and one. Theorem~\ref{thm:prob-cdf} gives a magnitude law with
+mass \(1-1/e\) at zero. Use a product space for the independent sign.
+Specifically, take the first marginal to be
+\((\delta_{-1}+\delta_1)/2\) and the second this nonnegative
+magnitude law. Under their product the two projections have
+these laws and are independent. Their product \(X\) recovers
+the second coordinate in absolute value almost surely.
+The resulting law is symmetric, with
+\(\phi_X(t)=\E\cos(t|X|)\) real, and \(\E|X|=\infty\) since
+\(\int_e^R dr/(r\log r)=\log\log R\). For \(h=|t|>0\), split at
+\(|X|=1/h\) and use \(0\le 1-\cos u\le\min(u^2/2,2)\) to get
+%
+\[
+ 0\le \frac{1-\phi_X(t)}{h}
+ \le \frac{h}{2}\E[|X|^2\ind_{\{|X|\le 1/h\}}]
+        +\frac{2}{h}\Prob(|X|>1/h)\longrightarrow 0 .
+\]
+The two inequalities before the limit apply to any real law
+if \(\phi_X(t)\) is replaced by its real part, since this part
+always equals the expected cosine.
+Indeed \(r\Prob(|X|>r)\to0\), so the truncated second moment divided by
+\(R\) tends to zero by
+\(\E[|X|^2\ind_{\{|X|\le R\}}]\le 2\int_0^R r\Prob(|X|>r)\,dr\).
+After division by \(R\) the right side is twice the average on
+\([0,R]\) of a bounded function tending to zero. Splitting at a fixed
+large threshold proves convergence to zero. Taking \(R=1/h\) also
+makes \(2R\Prob(|X|>R)\to0\).
+Thus \(\phi_X'(0)=0\) in this example.
+
+\section{Inversion and uniqueness}
+\label{p07-02}
+
+\mgSet{\mgFlag{106}\mgRule Gaussian transform and inversion}
+For \(\sigma>0\) put
+\(g_\sigma(x)=(2\pi\sigma^2)^{-d/2}\exp(-\|x\|^2/(2\sigma^2))\).
+As a formula this can be evaluated for any real parameter,
+using division by zero equal to zero and \(0^a=0\) for
+\(a\ne0\), \(0^0=1\). We assert density and transform properties
+only for \(\sigma>0\).
+Its Fourier transform and its inverse satisfy
+\begin{equation}\label{eq:gaussian-transform}
+ \int_{\R^d}e^{i\langle t,x\rangle}g_\sigma(x)\,dx
+       =e^{-\sigma^2\|t\|^2/2},
+ \qquad
+ g_\sigma(x)=(2\pi)^{-d}\int_{\R^d}
+        e^{-i\langle t,x\rangle}e^{-\sigma^2\|t\|^2/2}\,dt .
+\end{equation}
+\mgWork{106}In dimension one the first transform is differentiable by the first
+absolute moment. Integration by parts using \(xg_\sigma=-\sigma^2g'_\sigma\)
+gives \(F'(t)=-\sigma^2tF(t)\). For normalization, square
+\(\int_{\R}e^{-x^2/2}\,dx\) by Tonelli and use polar coordinates in
+the plane. The square is
+\(2\pi\int_0^\infty r e^{-r^2/2}\,dr=2\pi\), so \(F(0)=1\).
+Multiplying the one-dimensional identities gives the first formula in all
+dimensions, and rescaling it gives the second.
+In detail the density is nonnegative, and Tonelli for the
+one-dimensional factors gives integral one, hence integrability.
+The first absolute moment in dimension one is finite by
+substituting \(v=x^2/(2\sigma^2)\) on each half-line, and the
+boundary terms vanish by Gaussian decay. For the inverse formula
+use the first with parameter \(1/\sigma\) and argument \(-x\).
+In dimension zero all products are empty and both sides are one.
+
+\mgSet{\mgFlag{107}\mgRule Uniqueness by Gaussian smoothing\\*\mgFlag{108}\mgRule A density by Fourier inversion\\*\mgFlag{109}\mgRule Interval inversion and half masses}
+\begin{theorem}\label{thm:cf-inversion}
+Let \(\mu\) be a probability on \(\R^d\).
+Its characteristic function determines \(\mu\).
+If \(\phi_\mu\in L^1(\R^d)\), then \(\mu\) has a bounded continuous
+density
+\begin{equation}\label{eq:cf-inverse-density}
+ f(x)=(2\pi)^{-d}\int_{\R^d}e^{-i\langle t,x\rangle}\phi_\mu(t)\,dt.
+\end{equation}
+In dimension one, for every \(a<b\),
+\begin{equation}\label{eq:interval-inversion}
+ \lim_{T\to\infty}\frac1{2\pi}
+ \int_{-T}^{T}\frac{e^{-ita}-e^{-itb}}{it}\phi_\mu(t)\,dt
+ =\mu((a,b))+\tfrac12\mu(\{a\})+\tfrac12\mu(\{b\}).
+\end{equation}
+The quotient at zero has the continuous value \(b-a\).
+\end{theorem}
+
+\begin{proof}\mgWork{107}
+By \eqref{eq:gaussian-transform} and Fubini, the convolution
+\(\mu*g_\sigma\) has density
+\[
+ f_\sigma(x)=(2\pi)^{-d}\int
+  e^{-i\langle t,x\rangle}\phi_\mu(t)e^{-\sigma^2\|t\|^2/2}\,dt .
+\]
+The interchange is justified by the integrable Gaussian in frequency
+and \(\mu(\R^d)=1\). On a product space the convolution is the law of
+\(X+\sigma Z\) with \(Z\) standard Gaussian independent of \(X\).
+As \(\sigma\downarrow0\), bounded continuous tests converge to their
+\(\mu\)-integrals by dominated convergence. Equal characteristic functions
+therefore give equal bounded continuous integrals and equal laws
+\mgWork{108}(Section~\ref{p06-01}). If \(\phi_\mu\) is integrable, the inverse
+integral in \eqref{eq:cf-inverse-density} is absolutely convergent
+at every \(x\), with \(|f(x)|\le(2\pi)^{-d}\|\phi_\mu\|_1\).
+Conjugation followed by \(t\mapsto-t\) gives the same integral,
+so \(f\) is real. Dominated convergence gives continuity and
+\[
+ \|f_\sigma-f\|_\infty
+ \le (2\pi)^{-d}\int |\phi_\mu(t)|
+                (1-e^{-\sigma^2\|t\|^2/2})\,dt\longrightarrow0 .
+\]
+Thus \(f\ge0\) everywhere. For every compactly supported continuous \(u\),
+uniform convergence and the weak limit give
+%
+%
+%
+\(\int uf\,dx=\int u\,d\mu\).
+Taking compactly supported cutoffs increasing to \(1\) gives \(\int f=1\).
+Multiplying bounded continuous tests by those cutoffs and passing to
+the limit proves equality of the two laws. In particular
+\(\mu(A)=\int_A f(x)\,dx\) for every Borel set \(A\).
+The analytic assertions about the inverse integral require less.
+For any measure with integrable characteristic integral, absolute
+convergence and continuity follow from the same domination.
+For arbitrary measures the imaginary part vanishes and the
+modulus is bounded by \((2\pi)^{-d}\int|\phi_\mu(t)|\,dt\)
+with the real and complex zero conventions above. Indeed a
+nonintegrable inverse integrand gives zero on the left, and
+otherwise its norm is exactly \(|\phi_\mu|\), so the integral
+bound and conjugation argument apply. Conjugate symmetry holds
+for every finite measure by conjugating the integrand and for
+infinite measures by the zero convention.
+
+\mgWork{109}For \eqref{eq:interval-inversion} the quotient is
+\(\int_a^b e^{-itu}\,du\), by direct integration for \(t\ne0\)
+and with value \(b-a\) at zero. For arbitrary real endpoints
+this oriented integral is continuous in \(t\) by dominated
+convergence and bounded in modulus by \(|b-a|\). Thus the product with the exponential in the characteristic
+function is integrable against \(dt\,\mu(dx)\) on every finite
+frequency interval.
+This includes the oriented integral from \(-T\) to \(T\) for
+any real \(T\). Now take \(a<b\) and \(T>0\). By Fubini, pairing \(t\) and \(-t\) and changing
+variables, the normalized integral is the \(\mu\)-average of
+%
+\[
+ \frac1\pi\left(
+ \int_0^{T(x-a)}\frac{\sin v}{v}\,dv
+ -
+ \int_0^{T(x-b)}\frac{\sin v}{v}\,dv\right).
+\]
+The oriented integrals are uniformly bounded and tend to
+\(\frac{\pi}{2}\operatorname{sgn}(x-a)\) and
+\(\frac{\pi}{2}\operatorname{sgn}(x-b)\), respectively.
+For \(1\le A\le B\), integration by parts gives
+\[
+ \left|\int_A^B e^{-\eta v}\frac{\sin v}{v}\,dv\right|\le3/A
+ \qquad(\eta\ge0).
+\]
+Indeed \(e^{-\eta v}/v\) decreases, so both boundary terms and
+the integral of the absolute derivative are each at most \(1/A\).
+For \(\eta>0\),
+%
+%
+%
+\[
+ \int_0^\infty e^{-\eta v}\frac{\sin v}{v}\,dv
+  =\int_0^1\int_0^\infty e^{-\eta v}\cos(sv)\,dv\,ds
+  =\int_0^1\frac{\eta}{\eta^2+s^2}\,ds
+  =\arctan(1/\eta).
+\]
+The interchange is absolutely integrable for each \(\eta\).
+The uniform tail estimate permits \(\eta\downarrow0\), giving
+\(\pi/2\) for the improper integral on the positive half-line.
+The primitive from zero is odd, with value zero at zero.
+Dominated convergence against \(\mu\) now gives the interval mass and
+the two half masses. See \cite[Theorems 3.3.11 and 3.3.14]{Durrett}.
+\end{proof}
+
+\section{The continuity theorem}
+\label{p07-03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[L\'evy continuity theorem]\label{thm:levy-cont}\mgFlag{110}\mgRule
+For probability laws \(\mu_n\) on \(\R^d\), suppose
+\(\phi_{\mu_n}(t)\to \phi(t)\) for every \(t\), and \(\phi\) is
+continuous at \(0\). Then there is a unique probability law \(\mu\)
+with characteristic function \(\phi\), and \(\mu_n\weakto\mu\).
+Conversely, weak convergence implies pointwise convergence of the
+characteristic functions to that of the limit.
+\end{theorem}
+
+\begin{proof}\mgWork{110}
+The converse is immediate by testing real and imaginary parts.
+For the forward direction, if \(e_j\) is a coordinate vector and \(a>0\),
+\[
+ \frac{1}{2a}\int_{-a}^{a}(1-\Re\phi_{\mu_n}(ue_j))\,du
+ =\int\left(1-\frac{\sin(a x_j)}{a x_j}\right)\mu_n(dx)
+ \ge \tfrac12\mu_n\{|x_j|\ge 2/a\}.
+\]
+Use the continuous value at \(x_j=0\). The left side tends to the same
+average for \(\phi\), by bounded convergence. Since \(\phi(0)=1\) and
+\(\phi\) is continuous there, these limit averages tend to zero as
+\(a\downarrow0\). Applying the bound in each coordinate gives tightness
+for all sufficiently late laws, and a larger compact cube handles the
+finitely many earlier laws. By Section~\ref{p06-05} every subsequence
+has a weakly convergent further subsequence. Every such limit has
+transform \(\phi\), hence all those limits coincide by
+Theorem~\ref{thm:cf-inversion}. For each bounded continuous test, if its
+integrals did not converge to the unique limit integral, a subsequence
+separated from it would contradict the further subsequence conclusion.
+\end{proof}
+
+\mgSet{\mgFlag{111}\mgRule Laplace uniqueness\\*\mgFlag{112}\mgRule Continuity for Laplace transforms}
+\begin{corollary}[Laplace continuity on the positive orthant]\label{cor:laplace-cont} {\small\sffamily\color{MGgreen}\mgSee{102}.}\enspace
+%
+The orthant \([0,\infty)^d\) is closed as the intersection of
+the coordinate closed half-spaces. We use its trace Borel sets.
+For laws on \([0,\infty)^d\) the same statement holds for
+\(L_\mu(t)=\int e^{-\langle t,x\rangle}\,d\mu(x)\),
+\(t\in[0,\infty)^d\), using continuity at zero within that orthant.
+\end{corollary}
+
+\begin{proof}\mgWork{112}
+For \(a>0\),
+\((1-e^{-1})\mu_n\{x_j\ge 1/a\}\le 1-L_{\mu_n}(a e_j)\),
+which gives tightness as above. Weak limits have the stipulated Laplace
+\mgWork{111}values. For uniqueness, push the law into \([0,1]^d\) by
+\(x\mapsto(e^{-x_1},\ldots,e^{-x_d})\). The Laplace values at nonnegative
+integer vectors determine all the monomial integrals of the image law.
+For a continuous test \(u\) on the cube its multivariate Bernstein
+polynomial at \(z\) is \(\E u(Z)\), where the independent \(mZ_j\)
+have binomial laws with parameters \(m,z_j\). This is a polynomial
+by the finite binomial sums. Since \(\E Z_j=z_j\) and
+\(\Var(Z_j)\le1/(4m)\), the probability that
+\(\max_j|Z_j-z_j|>\delta\) is at most \(d/(4m\delta^2)\).
+Choose \(\delta\) for oscillation at most \(\epsilon\) of \(u\)
+in the maximum metric. The uniform error is then at most
+\(\epsilon+2\|u\|_\infty d/(4m\delta^2)\), proving uniform approximation.
+Thus the image laws agree on all continuous tests. The exact image
+is the Borel set \((0,1]^d\), where \(z\mapsto(-\log z_j)_j\) is a
+continuous inverse. Extending it by zero elsewhere gives a Borel map
+recovering the original laws. In dimension zero uniqueness is immediate.
+%
+%
+%
+%
+%
+%
+The subsequence argument and the converse follow as for characteristic
+functions. See \cite[Theorems 6.3 and 6.23]{Kallenberg}.
+\end{proof}
+
+\section{Projections and Gaussian vectors}
+\label{p07-04}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Cram\'er--Wold]\label{thm:cramer-wold}\mgFlag{113}\mgRule
+Two laws on \(\R^d\) coincide if all their real one-dimensional linear
+images agree. Also \(\mu_n\weakto\mu\) if and only if each of those images
+converges weakly to the corresponding image of \(\mu\).
+\end{theorem}
+\begin{proof}\mgWork{113}
+For each \(t\), the characteristic function at \(t\) is the characteristic
+function of the \(t\)-projection at \(1\). Apply
+Theorems~\ref{thm:cf-inversion} and \ref{thm:levy-cont}.
+The forward implication in the weak statement is composition with
+a continuous projection. See \cite[Corollary 6.5]{Kallenberg}.
+\end{proof}
+
+\mgSet{\mgFlag{114}\mgRule Gaussian laws and covariance\\*\mgFlag{115}\mgRule Gaussian projections\\*\mgFlag{116}\mgRule Affine images of Gaussian laws\\*\mgFlag{117}\mgRule Independence of Gaussian blocks}
+In one dimension, let \(Z_0\) have density \(g_1\), and define
+\(N(a,v)\), \(v\ge0\), as the law of \(a+\sqrt v\,Z_0\).
+This includes \(N(a,0)=\delta_a\). Its characteristic function at
+\(u\) is \(e^{iua-vu^2/2}\) by \eqref{eq:gaussian-transform}.
+In dimension \(d\), call a law Gaussian with parameters \(m,\Sigma\)
+if it has the transform below for a vector \(m\) and a symmetric
+positive semidefinite matrix \(\Sigma\). A random vector is Gaussian
+when its law is Gaussian.
+The vector and projection tests use respectively the pushforward
+law and the pushforwards by \(\omega\mapsto\langle t,X(\omega)\rangle\)
+for every \(t\), the latter with arbitrary real means and nonnegative
+variances. They can be written for any measure and map, as can
+the mean \(\int X\,dP\) and the covariance matrix with entries
+\(\int(X_i-\int X_i\,dP)(X_j-\int X_j\,dP)\,dP\), using the
+usual zero conventions for undefined integrals or pushforwards
+without an almost everywhere measurable representative. The
+criterion below concerns measurable vectors under a probability.
+
+\begin{theorem}[Gaussian vectors]\label{thm:gaussian-vector}
+For \(m\in\R^d\) and a symmetric positive semidefinite matrix \(\Sigma\)
+there is a unique Gaussian law \(N(m,\Sigma)\), with characteristic
+function
+\[
+ \exp\big(i\langle t,m\rangle-\tfrac12 t^\mathsf{T}\Sigma t\big).
+\]
+A vector is Gaussian exactly when all real linear projections are
+univariate Gaussian, where zero variance means a point mass.
+An affine image \(AX+b\) of \(X\sim N(m,\Sigma)\) has law
+\(N(Am+b,A\Sigma A^\mathsf{T})\) for every real \(r\times d\)
+matrix \(A\) and \(b\in\R^r\). Any two disjoint coordinate blocks
+of a jointly Gaussian vector are independent exactly when their
+cross-covariance block is zero. They may omit coordinates or be empty.
+%
+%
+\end{theorem}
+
+\begin{proof}\mgWork{114}
+Let \(Z\) have independent \(N(0,1)\) coordinates and take
+\(X=m+\Sigma^{1/2}Z\). The square root exists by the real spectral theorem
+even when \(\Sigma\) is singular. Formula~\eqref{eq:gaussian-transform}
+gives the asserted transform by independence. The even density \(g_1\)
+gives \(\E Z_0=0\), and integration by parts using \(g'_1(x)=-xg_1(x)\)
+gives \(\E Z_0^2=1\). Independence therefore gives
+\(\E Z=0\), \(\E[ZZ^\mathsf{T}]=I\). Writing \(H=\Sigma^{1/2}\)
+we obtain
+\[
+ \begin{aligned}
+ \E X&=m,\qquad \E[(X-m)(X-m)^\mathsf{T}]=HH^\mathsf{T}=\Sigma,\\
+ \E\|X\|^2&=\|m\|^2+\operatorname{tr}\Sigma<\infty.
+ \end{aligned}
+\]
+The transform determines the law by Theorem~\ref{thm:cf-inversion},
+so these are its actual moments. For \(\Sigma=0\) the law is
+\(\delta_m\).
+More generally, using any real matrix \(H\) in \(m+HZ\)
+gives a Gaussian probability with mean \(m\), covariance
+\(HH^\mathsf T\), and finite second moment, by the same calculation.
+In particular the vector is integrable and in \(L^2\). This also
+explains the scope of the construction with a matrix argument
+outside the positive semidefinite cone. Applying the matrix
+square-root operation as a total function still supplies a matrix
+\(H\) for this construction. We identify the input matrix with
+the covariance only on that cone.
+%
+%
+\mgWork{115}Substituting \(ut\) shows that \(\langle t,X\rangle\) has law
+\(N(\langle t,m\rangle,t^\mathsf{T}\Sigma t)\), including zero
+variance. In particular coordinate \(j\) has law
+\(N(m_j,\Sigma_{jj})\), which agrees in dimension one with the
+definition using \(Z_0\). Conversely, if every projection is normal
+then the coordinate
+second moments are finite and so is their sum. For the actual mean \(m\)
+and covariance matrix \(\Sigma=(\Cov(X_i,X_j))_{i,j}\), linearity
+and expansion of the square give the projected mean \(\langle t,m\rangle\)
+and variance \(t^\mathsf{T}\Sigma t\ge0\). Thus \(\Sigma\) is symmetric
+positive semidefinite. The projected laws agree with those of
+\(N(m,\Sigma)\), so Cram\'er--Wold gives the vector law.
+%
+%
+%
+%
+%
+\mgWork{116}For an affine image the transform is
+\(e^{i\langle t,b\rangle}\phi_X(A^\mathsf{T}t)\).
+Substitution gives the claimed parameters, since \(A\Sigma A^\mathsf{T}\)
+is symmetric and its quadratic form at \(t\) is that of \(\Sigma\)
+at \(A^\mathsf{T}t\), hence nonnegative. This includes zero dimensions.
+This gives both the pushforward of the Gaussian measure and
+the law for any measurable \(X\) with that measure as its law,
+since evaluating the first pushforward on the whole space
+already forces \(P(\Omega)=1\).
+%
+\mgWork{117}For two disjoint blocks set all omitted frequencies to zero. If all
+cross-covariances vanish, the quadratic form splits and the joint
+transform is the product of the two marginal transforms. Uniqueness
+gives independence. Conversely independence factors every cross
+moment, which exists by Cauchy--Schwarz, so the cross-covariances
+vanish. An empty block is constant and has no cross entries.
+In fact all centered coordinate products, even with equal
+indices, are integrable by the same inequality and have
+integrals \(\Sigma_{ij}\) by transfer. The block criterion in
+terms of actual covariances also holds for an almost everywhere
+measurable vector with Gaussian law. Pass to a measurable
+representative. The moments are unchanged, as are the joint
+and marginal probabilities in each independence test since the
+preimages change only on a null set.
+See \cite[Section 3.10]{Durrett}.
+%
+%
+\end{proof}
+
+\section{Positive definite functions}
+\label{p07-05}
+
+\mgSet{\mgFlag{118}\mgRule Gaussian regularization\\*\mgFlag{119}\mgRule Bochner's theorem}
+\begin{theorem}[Euclidean Bochner theorem, probability form]\label{thm:bochner}
+%
+A continuous positive definite function \(\phi\) on \(\R^d\) with
+\(\phi(0)=1\) is the characteristic function of a unique probability
+law.
+\end{theorem}
+
+\begin{proof}\mgWork{118}
+For points \(t,0\) and coefficients \(1,z\), the quadratic form
+\(1+|z|^2+\bar z\phi(t)+z\phi(-t)\) is real and nonnegative.
+Reality for \(z=1,i\) gives \(\phi(-t)=\overline{\phi(t)}\).
+Taking \(z=-\phi(t)\) now gives \(1-|\phi(t)|^2\ge0\).
+%
+Put \(\psi(t)=\phi(t)e^{-\epsilon\|t\|^2/2}\) for \(\epsilon>0\).
+This function is integrable and positive definite. To see positivity,
+write the Gaussian factor as an integral by \eqref{eq:gaussian-transform}
+and insert \(c_j e^{i\langle t_j,z\rangle}\) in the quadratic form for
+\(\phi\), then average over \(z\).
+
+Let \(f(x)=(2\pi)^{-d}\int e^{-i\langle t,x\rangle}\psi(t)\,dt\).
+The formulas for \(\psi\) and this complex inverse can be written
+for any function \(\phi\) and real \(\epsilon\), with the same
+integral convention as above. Use the real part of the inverse
+as the candidate density and its positive part as the weight
+against Lebesgue measure. We show under the stated assumptions
+that the inverse is already real and nonnegative.
+For \(Q_L=[-L,L]^d\), the quantity
+\[
+ \frac1{|Q_L|}\int_{Q_L}\int_{Q_L}
+       e^{-i\langle s-t,x\rangle}\psi(s-t)\,ds\,dt
+\]
+is real and nonnegative. Indeed, use the same partition and tags
+\(u_j\) in both variables. For cell volumes \(v_j\) the Riemann
+sum is the positive definite form with coefficients
+\(v_j e^{-i\langle u_j,x\rangle}/\sqrt{|Q_L|}\). Continuity gives
+convergence as the mesh tends to zero. Changing variables in the
+integral yields the formula defining \((2\pi)^df(x)\)
+%
+with extra factor \(|Q_L\cap(Q_L-u)|/|Q_L|\) at frequency \(u=s-t\).
+That factor is bounded by one and tends to one at every fixed \(u\).
+Dominated convergence proves \(f(x)\ge0\). It also follows directly
+from the inverse integral that \(f\) is bounded and continuous.
+
+For \(\delta>0\) and \(s\in\R^d\), Gaussian integration and Fubini give
+\begin{equation}\label{eq:bochner-pair}
+ \int f(x)e^{i\langle s,x\rangle}e^{-\delta\|x\|^2/2}\,dx
+ =\int\psi(u)g_{\sqrt{\delta}}(s-u)\,du .
+\end{equation}
+Here \(\int|\psi|<\infty\) and the Gaussian in \(x\) is integrable.
+The right side tends to \(\psi(s)\) by continuity and boundedness,
+by writing it as the expectation of \(\psi(s+\sqrt\delta Z)\).
+At \(s=0\), monotone convergence on the left gives \(\int f=1\).
+\mgWork{119}Now dominated convergence in \eqref{eq:bochner-pair} gives
+\(\phi_{f\,dx}=\psi\). Taking \(\epsilon\downarrow0\) through a sequence
+and using Theorem~\ref{thm:levy-cont} proves existence. Uniqueness is
+Theorem~\ref{thm:cf-inversion}. This argument uses only the Euclidean
+Gaussian transform and the continuity theorem
+\cite[Theorem 6.23]{Kallenberg}.
+\end{proof}
+
+\section{From Gaussian marginals to Wiener measure}
+\label{p07-06}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{thm:wiener}\mgFlag{120}\mgRule
+For \(T>0\) there is a unique Borel probability on \(C([0,T],\R)\)
+under which the coordinate process starts at zero, is centered Gaussian
+with covariance \(\min(s,t)\), and has independent normal increments of
+variance equal to the length of each increment interval.
+\end{theorem}
+
+\begin{proof}\mgWork{120}
+For a finite sorted list \(0\le t_1<\cdots<t_m\le T\), let
+\(t_0=0\) and take partial sums of independent centered normals with
+variances \(t_j-t_{j-1}\). A zero time increment is identically zero.
+The increment vector is Gaussian by the product of the univariate
+transforms, and the partial sums are its linear image. Their means are
+zero and their covariance at \(j,k\) is the sum of shared increment
+variances, \(\min(t_j,t_k)\). For any finite time list, first sort
+the distinct times and then select, reorder and repeat coordinates
+by a linear map. This gives the same covariance rule, also for
+repeated times. Use the unique point law for the empty list.
+The marginals are the laws prescribed for the corresponding sublists, since Gaussian
+%
+laws are determined by their means and covariances by
+Theorem~\ref{thm:gaussian-vector}. Section~\ref{p05-02} gives a
+probability law for all the coordinates on the product sigma-field.
+For the resulting process, every \(B_t-B_s\) is
+\(N(0,|t-s|)\), with
+\(\E|B_t-B_s|^4=3|t-s|^2\). The factor \(3\) follows from Gaussian
+integration by parts, which gives the fourth standard normal moment
+as three times its second. Section~\ref{p05-04}, with \(p=4\),
+\(\beta=1\) and \(C=3\), gives a continuous modification on the same
+space, with every positive H\"older exponent below \(1/4\).
+Values at time zero and all fixed finite time lists
+%
+%
+keep their original laws. Conversely, for any law with the stated
+properties, each finite coordinate vector is centered Gaussian with
+covariance matrix \((\min(t_i,t_j))_{i,j}\). Its law is therefore
+the one constructed above, including when the matrix is singular.
+The path map is measurable and the path
+law is uniquely determined by those lists by Section~\ref{p05-05}.
+For any \(0\le t_0\le\cdots\le t_m\le T\), the increments are sums
+over disjoint blocks of the independent increments on the distinct
+sorted times with zero adjoined. They are therefore mutually independent,
+each of law \(N(0,t_j-t_{j-1})\), with zero for an empty block.
+The time-zero law is \(\delta_0\). On the path space these statements
+concern the measurable evaluations \(B_t(f)=f(t)\).
+Each evaluation is integrable with mean zero by its Gaussian
+law. The product of any two is integrable by Cauchy--Schwarz
+and has integral \(\min(s,t)\) by centering and their joint law.
+See \cite[Chapter 14]{Kallenberg} and
+%
+\cite[Section 8]{Billingsley}.
+\end{proof}

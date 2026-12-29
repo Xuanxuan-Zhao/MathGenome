@@ -1,0 +1,822 @@
+\chapter{Convex Geometry and Separation}
+
+This chapter develops the geometry used in convex duality and in the
+first-order analysis of constraints. In finite dimension the proofs may
+use any Euclidean coordinates. Indeed, in a Hausdorff real
+topological vector space of finite dimension the linear map from
+Euclidean coordinates given by a basis is continuous. Its inverse
+is continuous at zero since the image of the unit sphere is
+compact and excludes zero. Take an open zero neighborhood missing
+that image, then shrink it so all multiples by scalars in \([0,1]\)
+still miss the image (joint continuity and a finite subcover of
+\([0,1]\)). Its preimage is inside the unit ball by rescaling.
+Dilations give the same conclusion for every smaller ball. A prime denotes the continuous dual, and
+\(\langle y,x\rangle=y(x)\) for \(y\in X'\), \(x\in X\).
+
+\section{Affine hulls and relative interiors}\label{v01-01}
+
+\mgSet{\mgFlag{001}\mgRule Convex, conic and affine hulls}
+\begin{definition}
+An affine set contains every affine combination of its points, where
+the coefficients sum to one. A convex set contains all convex
+combinations, which are affine combinations with nonnegative
+coefficients. A convex cone contains zero and is closed under addition
+and nonnegative scalar multiplication. The affine hull, convex hull
+and conic hull are the smallest sets of the respective types containing
+a given set. A face of a convex set \(C\) is a convex subset \(F\)
+such that \(x,y\in C\) and \((1-t)x+ty\in F\) for some \(0<t<1\)
+imply \(x,y\in F\). An extreme point \(x\) is one for which \(\{x\}\)
+is a face. For any set \(C\), its relative interior \(\ri C\)
+consists of the points of \(C\) interior to it in the subspace
+topology of \(\operatorname{aff}C\). In particular
+\(\ri\varnothing=\varnothing\).
+%
+%
+\end{definition}
+
+\begin{lemma}[Hull descriptions and elementary operations]\label{lem:hull-descriptions} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+%
+The affine, convex and conic hulls are the sets of finite combinations
+of their respective types. Intersections, affine images, affine
+inverse images, Cartesian products and Minkowski sums preserve convexity.
+A linear image of a convex cone is a convex cone.
+\end{lemma}
+
+\begin{proof}\mgWork{001}
+These algebraic statements hold in any real vector space.
+The definitions of a face and extreme point by the same tests
+also apply to a nonconvex ambient set. For a singleton face the
+test simply says that both endpoints must equal its member.
+Relative interior here only requires the indicated subspace
+topology. A nonempty affine set translated by one of its points
+is linear, by taking weights \(a,b,1-a-b\). Conversely a
+translate of a linear space is closed under affine combinations,
+and the empty set is affine by convention. Closure under two-point
+convex combinations implies closure for finite ones by removing
+zero weights and normalizing the sum of the first terms before
+combining with the last. The cone axioms likewise allow every
+finite nonnegative sum, in particular every convex combination.
+The formal cone convention requires zero and allows lines.
+For a finite family of expressions
+\(y_i=\sum_j a_{ij}x_{ij}\), the combination
+\(\sum_i b_i y_i\) has coefficients \(b_i a_{ij}\).
+They sum to one in the affine and convex cases and are
+nonnegative in the convex and conic cases. Repeated generators
+can be merged by adding coefficients. A single generator
+has the expression with weight one. For the empty generating
+set the affine and convex hulls are empty, while the conic hull
+consists of the empty sum, zero.
+This proves closure under the defining operations. Every set
+%
+%
+%
+containing the generators and closed under those operations contains
+the displayed expressions. For intersections and inverse images,
+the defining membership conditions hold in every factor or every
+preimage. Images preserve affine combinations. Products and sums
+preserve convex combinations by taking the same two weights in
+each coordinate.
+This argument works for arbitrarily many product coordinates.
+A linear map commutes with every finite nonnegative sum,
+including the empty one, proving the cone assertion.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Relative interiors and half-open segments]\label{thm:relative-segment}\mgFlag{022}\mgRule
+%
+Every nonempty convex set \(C\) in finite dimension has nonempty
+relative interior. If \(a\in\operatorname{ri}C\) and
+\(b\in\overline C\), then \((1-t)a+tb\in\operatorname{ri}C\)
+for \(0\leq t<1\).
+\end{theorem}
+
+\begin{proof}\mgWork{022}
+If the affine hull \(H\) has dimension \(d\), choose \(d+1\)
+affinely independent points in \(C\). They exist by extending an
+affinely independent list until its affine span contains \(C\).
+Their simplex lies in \(C\), and its barycenter has strictly positive
+barycentric coordinates. By continuity of those coordinates a
+neighborhood of the barycenter in \(H\) lies in the simplex. In
+dimension zero the singleton is open in \(H\).
+
+For the segment assertion choose \(r>0\) such that the relative
+ball \(a+B_H(0,r)\) is in \(C\), where \(B_H(0,r)\) denotes a
+ball in the direction space of \(H\). Fix \(0<t<1\), and take
+\(b_0\in C\) with \(t\lVert b-b_0\rVert<(1-t)r/2\).
+For every direction-space vector \(h\) with
+\(\lVert h\rVert<(1-t)r/2\),
+\[
+ (1-t)a+tb+h
+  =(1-t)\left(a+\frac{t(b-b_0)+h}{1-t}\right)+t b_0 \in C.
+\]
+This gives a relative ball about the desired point. The endpoint
+\(t=0\) is the hypothesis.
+\end{proof}
+
+These conventions agree with \cite[\S\S1--3 and 6]{Rockafellar}
+and \cite[\S2.1]{Boyd}.
+
+\section{Relative interior calculus}\label{v01-02}
+
+\begin{lemma}[An extendible-segment test]\label{lem:ri-extendible} {\small\sffamily\color{MGgreen}\mgSee{022}.}\enspace
+For nonempty convex \(C\) in finite dimension and \(x\in C\),
+one has \(x\in\operatorname{ri}C\) exactly when for each \(y\in C\)
+there is an \(s>0\) such that \(x+s(x-y)\in C\).
+\end{lemma}
+
+\begin{proof}
+A relative ball at \(x\) gives the extension for sufficiently small
+\(s\). Conversely choose \(y\in\operatorname{ri}C\) by
+Theorem~\ref{thm:relative-segment}. The extension expresses \(x\)
+as a convex combination of \(y\) and \(x+s(x-y)\) in which the
+coefficient of \(y\) is positive. The segment theorem applies.
+\end{proof}
+
+\mgSet{\mgFlag{045}\mgRule Intersecting relative interiors\\*\mgFlag{068}\mgRule Relative interior and affine maps}
+\begin{theorem}[Relative interior identities]\label{thm:ri-calculus} {\small\sffamily\color{MGgreen}\mgSee{022}.}\enspace
+For a nonempty convex set \(C\) in finite dimension,
+\(\overline{\operatorname{ri}C}=\overline C\) and
+\(\operatorname{ri}\overline C=\operatorname{ri}C\).
+For a finite family of convex sets \(C_i\) with a common
+relative-interior point,
+\[
+ \operatorname{ri}\Big(\bigcap_i C_i\Big)=\bigcap_i\operatorname{ri}C_i,
+ \qquad
+ \overline{\bigcap_i C_i}=\bigcap_i\overline{C_i}.
+\]
+For an affine map \(A\) between finite-dimensional spaces,
+\(\operatorname{ri}(AC)=A(\operatorname{ri}C)\).
+If \(A(E)\) meets \(\operatorname{ri}D\), where \(D\) is convex,
+then \(\operatorname{ri}(A^{-1}D)=A^{-1}(\operatorname{ri}D)\).
+For nonempty convex \(C,D\) in the same space,
+\(\operatorname{ri}(C+D)=\operatorname{ri}C+\operatorname{ri}D\).
+\end{theorem}
+
+\begin{proof}
+Fix \(a\in\operatorname{ri}C\). Approaching any \(b\in\overline C\)
+along the half-open segment from \(a\) proves the first closure
+identity. The affine hull of \(\overline C\) is that of \(C\),
+since an affine subspace is closed in finite dimension. If
+\(x\in\operatorname{ri}\overline C\) and \(x\neq a\), a short extension
+\(x+s(x-a)\) lies in \(\overline C\). The segment theorem puts
+\(x\) in \(\operatorname{ri}C\). The other inclusion follows
+from the relative-ball definition.
+
+\mgWork{045}For an empty family both intersections are the entire space,
+which equals both its closure and its relative interior.
+For a nonempty finite family choose a common point \(a\) in all
+\(\operatorname{ri}C_i\). For \(x\) in all those relative interiors,
+extend the segment from any \(y\in\bigcap_i C_i\) beyond \(x\)
+in every \(C_i\). The minimum of the finitely many positive extension
+parameters works by convexity. If \(x\in\operatorname{ri}(\bigcap_i C_i)\),
+extend from \(a\) beyond \(x\) inside the intersection and use
+the half-open segment theorem in each \(C_i\). The closure identity
+follows by approaching any point of \(\bigcap_i\overline{C_i}\)
+on the segment from \(a\).
+
+\mgWork{068}The affine map \(A\) maps \(\operatorname{aff}C\) onto
+\(\operatorname{aff}(AC)\) and is open between those affine hulls.
+Indeed its linear part restricts to a linear isomorphism from a
+complement of the kernel onto the direction space of the image.
+This gives \(A(\operatorname{ri}C)\subset\operatorname{ri}(AC)\).
+If \(y\in\operatorname{ri}(AC)\) is not \(Aa\), extend the segment
+from \(Aa\) beyond \(y\) to \(y_1\in AC\). Lift \(y_1=Ab\) with
+\(b\in C\). The corresponding point strictly between \(a,b\) is
+in \(\operatorname{ri}C\) and maps to \(y\). The case \(y=Aa\) is
+immediate.
+
+For inverse images choose \(a\) with \(Aa\in\operatorname{ri}D\).
+If \(Ax\in\operatorname{ri}D\), extend from each \(Ay\in D\) beyond
+\(Ax\). By affinity this is an extension from \(y\) beyond \(x\)
+in \(A^{-1}D\), so Lemma~\ref{lem:ri-extendible} applies. Conversely
+an extension beyond \(x\) from \(a\) in the inverse image, followed
+by the half-open segment theorem in \(D\), shows \(Ax\in\operatorname{ri}D\).
+Finally the relative interior of a product is the product of the
+relative interiors, since the affine hull is the product of the
+affine hulls and relative product neighborhoods characterize
+interior. Apply the image identity to addition.
+\end{proof}
+
+For comparison see \cite[Theorems 6.3--6.7]{Rockafellar}. The image
+identity concerns relative interiors. Closedness of linear images is
+addressed in Section~\ref{v01-07}.
+
+\section{Finite convex hulls, extreme points, and Helly's theorem}\label{v01-03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Carath\'eodory]\label{thm:caratheodory}\mgFlag{023}\mgRule
+If \(S\) has affine dimension at most \(d\), each point of its convex
+hull is a convex combination of at most \(d+1\) points of \(S\).
+\end{theorem}
+
+\begin{proof}\mgWork{023}
+Start with a finite convex combination and discard zero weights.
+If its support is affinely dependent, choose numbers
+\(c_i\), not all zero, with \(\sum_i c_i x_i=0\) and \(\sum_i c_i=0\).
+Some \(c_i\) is positive. If the weights are \(\lambda_i\), set
+\(t=\min_{c_i>0}\lambda_i/c_i\). The new weights
+\(\lambda_i-tc_i\) remain nonnegative, sum to one and represent the
+same point. At least one is zero. Iteration leaves affinely
+independent support and therefore at most \(d+1\) points.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Relative boundary support in Euclidean space]\label{lem:euclidean-boundary-support}\mgFlag{046}\mgRule
+%
+Let \(C\) be a nonempty closed convex set in finite dimension.
+If \(x\in C\setminus\operatorname{ri}C\), a nonzero linear functional
+\(l\) on the direction space of \(\operatorname{aff}C\) satisfies
+\(l(y-x)\le0\) for every \(y\in C\), strictly for some such \(y\).
+%
+\end{lemma}
+
+\begin{proof}\mgWork{046}
+Choose exterior points \(z_j\) of \(C\) in its affine hull converging
+to \(x\). A closest \(c_j\in C\) to \(z_j\) exists, because
+a distance-minimizing sequence can be restricted to a closed bounded
+ball. For \(u\in C\), minimizing squared distance along
+\(c_j+t(u-c_j)\) for \(0\le t\le 1\) gives
+\((z_j-c_j)\cdot(u-c_j)\le0\) by the right derivative at zero.
+Also \(\lVert c_j-z_j\rVert\le \lVert x-z_j\rVert\), so \(c_j\to x\).
+A subsequence of the unit vectors in direction \(z_j-c_j\)
+converges to a unit vector \(n\) in the direction space of the
+affine hull. Thus \(n\cdot(u-x)\le0\) for all \(u\in C\).
+If equality held throughout \(C\), its affine hull would lie in
+a proper hyperplane with normal \(n\), which is impossible.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Extreme point representation]\label{thm:extreme-representation}\mgFlag{069}\mgRule
+%
+A nonempty compact convex set in finite dimension is the convex hull
+of its extreme points.
+\end{theorem}
+
+\begin{proof}\mgWork{069}
+Induct on affine dimension. A singleton is its own extreme point.
+If \(x\) lies on the relative boundary, the support functional in
+Lemma~\ref{lem:euclidean-boundary-support} cuts out a nonempty compact
+convex set of smaller affine dimension containing \(x\).
+The equality condition for a supporting linear inequality is
+preserved by decomposing a convex combination with strictly positive
+weights, so this set is a face of \(C\). Each of its extreme points
+is extreme in \(C\), and the induction hypothesis represents \(x\)
+using them. If \(x\) is in the relative interior and the affine
+dimension is positive, a line in the affine hull through \(x\)
+intersects \(C\) in a compact interval with distinct endpoints.
+The endpoints are on the relative boundary by maximality, and their
+convex combinations include \(x\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Radon's partition]\label{lem:radon-partition}\mgFlag{024}\mgRule
+Any \(d+2\) points in \(\mathbb R^d\), indexed with repetitions
+allowed, can be partitioned into two nonempty index sets whose
+convex hulls meet.
+\end{lemma}
+
+\begin{proof}\mgWork{024}
+The \(d+2\) columns \((x_i,1)\) in dimension \(d+1\)
+are linearly dependent, also for \(d=0\) or repeated points.
+Take the resulting nonzero affine dependence \(c\) of the points. Because the
+coefficients sum to zero, their positive and negative parts have the
+same strictly positive sum. The affine dependence gives equality
+of the two convex combinations obtained by normalizing those
+parts. Indices with zero coefficient may be put in either block.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Finite Helly]\label{thm:helly}\mgFlag{047}\mgRule
+Let \(C_1,\dots,C_m\) be convex subsets of \(\mathbb R^d\) with
+\(m\ge d+1\). If every subfamily of \(d+1\) members has nonempty
+intersection, then the whole family has nonempty intersection.
+\end{theorem}
+
+\begin{proof}\mgWork{047}
+Induct on \(m\), the case \(m=d+1\) being the hypothesis.
+For \(m>d+1\) the induction hypothesis supplies, for each
+\(i=1,\dots,d+2\), a point \(x_i\) in every \(C_j\) except
+possibly \(C_i\). Take a common point of the two convex hulls
+given by Lemma~\ref{lem:radon-partition}. For any \(j\), at least
+one block omits the index \(j\), and all the points of that block
+belong to \(C_j\). The common point is in \(C_j\) by convexity.
+\end{proof}
+
+See \cite[\S\S17, 18, and 21]{Rockafellar}.
+
+\section{Separation and supporting hyperplanes}\label{v01-04}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Open and compact--closed separation]\label{thm:geometric-separation}\mgFlag{025}\mgRule
+%
+Let \(A,B\) be disjoint nonempty convex subsets of a real
+Hausdorff locally convex topological vector space. If \(A\)
+is open there are a nonzero continuous linear functional \(l\)
+and \(\alpha\in\mathbb R\) with
+\(l(a)<\alpha\le l(b)\) for all \(a\in A,\ b\in B\).
+If \(A\) is compact and \(B\) is closed there is such a functional
+with \(\sup_A l<\inf_B l\).
+\end{theorem}
+
+\begin{proof}\mgWork{025}
+In the open case \(A-B\) is open, convex and excludes \(0\).
+Fix \(z_0\in A-B\) and let \(U=A-B-z_0\). This open convex set
+contains \(0\). Its gauge
+\[
+ p(v)=\inf\{t>0:v\in tU\}
+\]
+is finite since \(U\) is absorbing, and is nonnegative,
+positively homogeneous and subadditive. For subadditivity, add
+expressions \(v\in sU,\ w\in tU\), and use convexity to put
+\(v+w\) in \((s+t)U\) before taking infima. One has \(U=\{p<1\}\):
+membership in \(tU\) for \(t<1\) implies membership in \(U\)
+by convexity, while openness gives a slight dilation of any point
+of \(U\) that remains in \(U\). Since \(-z_0\notin U\),
+\(p(-z_0)\ge1\). Define a linear functional on the span of
+\(-z_0\) by \(l(t(-z_0))=t\,p(-z_0)\). For \(t\ge0\) this is
+dominated by \(p\) by homogeneity, and for \(t<0\) it is dominated
+by the nonnegative \(p\). The real Hahn--Banach extension theorem
+(D16, unit 045) extends it with \(l\le p\). It is continuous because on
+\(U\cap(-U)\) both \(l\) and \(-l\) are bounded by one.
+For \(z\in A-B\),
+\[
+ l(z)=l(z_0)+l(z-z_0)<-p(-z_0)+1\le0.
+\]
+Consequently \(l(a)<l(b)\) for all pairs, and
+\(\alpha=\sup_A l\) is finite and at most \(\inf_B l\).
+Because \(A\) is open and \(l\neq0\), each \(a\) has a nearby
+point in \(A\) of larger \(l\)-value, giving \(l(a)<\alpha\).
+
+In the compact--closed case \(A-B\) is closed. To see this,
+for \(z\notin A-B\), every \(a-z\) with \(a\in A\) lies outside
+\(B\). Continuity of subtraction gives neighborhoods of \(a\)
+and \(z\) whose differences avoid \(B\). A finite subcover
+of \(A\), and the intersection of the corresponding
+neighborhoods of \(z\), show \(z\) has a neighborhood outside
+\(A-B\). Choose an open convex neighborhood \(V\) of \(0\)
+such that \(-V\) avoids \(A-B\), using local convexity.
+Then \(A+V\) is open convex and disjoint from \(B\).
+The open case gives \(l\neq0\) with
+\(\sup_{A+V}l\le\inf_B l\). Choose \(v\in V\) with \(l(v)>0\).
+This gives \(\sup_A l+l(v)\le\inf_B l\), the required gap.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Finite-dimensional support and proper separation]\label{thm:proper-separation}\mgFlag{086}\mgRule
+%
+Every boundary point of a nonempty closed convex set in a
+positive-dimensional Euclidean space admits a supporting hyperplane.
+A relative boundary point admits one within the affine hull.
+Two nonempty convex sets \(C,D\) in finite dimension have disjoint
+relative interiors exactly when there exists a linear functional
+\(l\) with \(l(c)\le l(d)\) for all pairs, and strict inequality
+for at least one pair.
+\end{corollary}
+
+\begin{proof}\mgWork{086}
+For ambient support when the affine hull is full, use
+Lemma~\ref{lem:euclidean-boundary-support}. If the affine hull
+is proper, an ambient hyperplane containing it gives support,
+and the relative assertion is the lemma.
+
+For proper separation put \(Q=D-C\).
+Theorem~\ref{thm:ri-calculus} shows that the two relative
+interiors meet exactly when \(0\in\operatorname{ri}Q\).
+If \(0\notin\overline Q\), apply
+Theorem~\ref{thm:geometric-separation} to the singleton \(0\)
+and \(\overline Q\). If \(0\in\overline Q\setminus\operatorname{ri}Q\),
+then \(0\) is a relative boundary point of \(\overline Q\)
+by Theorem~\ref{thm:ri-calculus}. Reverse the sign of the
+support functional of the lemma to obtain \(l\ge0\) on
+\(\overline Q\) and a strict inequality at some point.
+Extend this functional from the direction space of
+\(\operatorname{aff}Q\) to the ambient space. Density of \(Q\)
+gives a point of strict inequality in \(Q\). These two cases
+give the asserted separation. Conversely, if \(0\in\operatorname{ri}Q\),
+a relative ball around \(0\) in \(Q\) forces any linear \(l\ge0\)
+on \(Q\) to vanish on the direction space of its affine hull.
+It cannot then give any strict inequality.
+\end{proof}
+
+See \cite[\S11]{Rockafellar}, \cite[Chapter I, \S1]{EkelandTemam}
+and \cite[\S1.2]{Brezis}. Proper separation concerns all pairs
+and at least one strict inequality. The compact--closed result
+provides a uniform gap.
+
+\section{Halfspaces, dual cones, and polars}\label{v01-05}
+
+\mgSet{\mgFlag{048}\mgRule Support functions, polars and bipolars}
+\begin{definition}
+For \(S\subset X\) define the support function
+\(\sigma_S(l)=\sup_{x\in S}\langle l,x\rangle\) on \(X'\).
+The supremum is extended real, with value \(-\infty\) for
+the empty set.
+The negative polar is \(S^\circ=\{l:\sigma_S(l)\le0\}\).
+For a cone \(K\) the positive dual cone is
+\(K^*=-K^\circ\). For a subset of \(X'\) its polar in \(X\)
+is defined by the same nonpositive pairing inequality.
+The positive dual on either side uses nonnegative pairings.
+For any subset of either space, negating the pairing shows
+that its positive dual is the negative of its polar.
+Write \(H(l,a)=\{x:l(x)\le a\}\) for \(a\in\R\).
+It is closed by continuity and convex by linearity.
+For \(x\in C\) the continuous normal cone
+\(N_C(x)=(C-x)^\circ\) thus consists of all \(l\in X'\)
+with \(l(y-x)\le0\) for every \(y\in C\).
+This translated polar formula defines the same inequality set
+even at points outside \(C\), where we use it only as notation.
+\end{definition}
+
+\begin{theorem}[Halfspace representation and cone bipolarity]\label{thm:cone-bipolar} {\small\sffamily\color{MGgreen}\mgSee{048}.}\enspace
+%
+A closed convex set in a real Hausdorff locally convex space
+is the intersection of the closed continuous-linear halfspaces
+containing it. For any subset \(S\) of that space,
+\(S^{\circ\circ}\) is its closed convex conic hull. In particular
+a closed convex cone is recovered by taking the positive dual
+cone twice, using the dual pairing.
+\end{theorem}
+
+\begin{proof}\mgWork{048}
+For a point \(x\) outside a nonempty closed convex set, separate
+the singleton \(x\) strictly from that set by
+Theorem~\ref{thm:geometric-separation}. Reversing the sign if
+necessary gives a closed halfspace containing the set and excluding
+\(x\). For the empty set one may use the empty halfspace
+\(0\le -1\).
+
+Let \(K\) be the closure of the conic hull of \(S\).
+Addition and nonnegative scaling preserve this closure by
+continuity, so it is the smallest closed convex cone containing
+\(S\), equal to \(\{0\}\) for \(S=\varnothing\). A continuous
+linear functional nonpositive on \(S\) is nonpositive on \(K\)
+by combination and closure, so \(K^\circ=S^\circ\). These hull
+properties hold in any Hausdorff real topological vector space.
+For \(x\notin K\), strict separation gives
+\(\sup_K l<l(x)\). Since \(K\) contains \(0\) and is a cone,
+finiteness of \(\sup_K l\) forces \(l\le0\) on \(K\) and
+\(\sup_K l=0\). Thus \(l\in S^\circ\) and \(l(x)>0\),
+excluding \(x\) from the bipolar. Every \(x\in K\) is
+in the bipolar by the definition of the polar. Negating the
+functional twice changes the polar convention to the positive
+dual convention.
+\end{proof}
+
+See \cite[Theorem 11.5 and \S\S13--15]{Rockafellar}
+and \cite[\S\S2.5--2.6]{Boyd}.
+
+\section{Recession directions and convex sublevels}\label{v01-06}
+
+\mgSet{\mgFlag{026}\mgRule Rays and the recession cone}
+\begin{definition}
+For nonempty closed convex \(C\) in a real Hausdorff locally
+convex space \(E\) define
+\[
+ \operatorname{rec}C
+   =\{d:x+td\in C\text{ for all }x\in C,\ t\ge0\}.
+\]
+Its lineality space is \(\operatorname{rec}C\cap(-\operatorname{rec}C)\).
+Both defining sets make sense for any subset of a real vector
+space, with both giving the whole space for the empty set.
+The proposition retains the standing hypotheses.
+\end{definition}
+
+\begin{proposition}[Rays, escape, and recession]\label{prop:rec-set} {\small\sffamily\color{MGgreen}\mgSee{026}.}\enspace
+The recession set is a closed convex cone. For a given \(d\), a
+ray \(x_0+[0,\infty)d\) in \(C\) from one point suffices for
+\(d\in\operatorname{rec}C\). In finite dimension a nonempty closed
+convex set is unbounded exactly when its recession cone contains
+a nonzero vector.
+\end{proposition}
+
+\begin{proof}\mgWork{026}
+A ray from \(x_0\) gives, for any \(x\in C\), \(t\ge0\),
+and \(s>t\), the point
+\[
+  (1-t/s)x+(t/s)(x_0+sd)=x+td+(t/s)(x_0-x)\in C.
+\]
+Let \(s\to\infty\) and use closedness. The defining conditions
+are closed in \(d\) and are preserved by addition and nonnegative
+scaling, giving the cone statement. In finite dimension
+boundedness in the sense of absorption by every zero neighborhood
+agrees with norm boundedness, by using balls at zero. For the
+unbounded case fix \(x_0\in C\) and take
+\(x_j\in C\) with \(0<r_j=\lVert x_j-x_0\rVert\to\infty\).
+A subsequence of \((x_j-x_0)/r_j\) converges to a unit vector \(d\).
+For fixed \(t\ge0\), the points \(x_0+t(x_j-x_0)/r_j\)
+are eventually in \(C\) by convexity. Closedness gives the ray
+from \(x_0\) in direction \(d\). Conversely such a nonzero ray
+is unbounded.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Recession of a function]\label{prop:rec-function}\mgFlag{049}\mgRule
+Let \(f:E\to(-\infty,+\infty]\) be proper, convex and lower
+semicontinuous on a real topological vector space.
+For \(x\) with \(f(x)<\infty\),
+\[
+ f^\infty(d)
+  :=\inf\{r\in\mathbb R:(d,r)\in\operatorname{rec}(\operatorname{epi} f)\}
+  =\sup_{t>0}\frac{f(x+td)-f(x)}{t}.
+\]
+The fiber definition, including \(+\infty\) for an empty
+fiber, makes sense for any such extended-real map on a real
+vector space, without convexity or topology. The quotients are
+nondecreasing in \(t\), and the supremum is independent of \(x\).
+For any nonempty sublevel \(C_\alpha=\{f\le\alpha\}\) with
+\(\alpha\in\mathbb R\),
+\(\operatorname{rec}C_\alpha=\{d:f^\infty(d)\le0\}\).
+\end{proposition}
+
+\begin{proof}\mgWork{049}
+The epigraph is nonempty, closed and convex by the epigraph
+criteria proved in the next chapter. The ray argument in
+Proposition~\ref{prop:rec-set} uses only closedness, convexity
+and continuity of vector operations. By
+Proposition~\ref{prop:rec-set}, membership of \((d,r)\) in
+its recession cone is equivalent to the ray from
+\((x,f(x))\) being in the epigraph, which says exactly that
+\(r\) bounds all the displayed quotients. Given \(0<s<t\),
+write \(x+sd=(1-s/t)x+(s/t)(x+td)\). Convexity gives
+\[
+ f(x+sd)-f(x)\le (s/t)\bigl(f(x+td)-f(x)\bigr),
+\]
+also when the right side is infinite. Division by \(s\)
+gives monotonicity, using only convexity and finiteness
+at the base point. The quotient at \(t=1\)
+%
+is real or \(+\infty\), so the supremum is never \(-\infty\).
+For \(d\in\operatorname{rec}C_\alpha\), start at \(x\in C_\alpha\)
+and bound the quotient by \((\alpha-f(x))/t\). Monotonicity
+and \(t\to\infty\) show \(f^\infty(d)\le0\).
+Conversely this last bound keeps the whole ray from each
+\(x\in C_\alpha\) in the sublevel.
+\end{proof}
+
+In finite-dimensional Hausdorff locally convex spaces,
+a nonempty sublevel is unbounded exactly when
+there is a nonzero \(d\) with \(f^\infty(d)\le0\), by
+Proposition~\ref{prop:rec-set}.
+
+See \cite[\S8, in particular Theorem 8.5]{Rockafellar}.
+
+\section{When linear images are closed}\label{v01-07}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A closed-image criterion]\label{thm:closed-image}\mgFlag{050}\mgRule
+Let \(C\) be nonempty closed convex and \(A:E\to F\) linear
+between finite-dimensional spaces. If
+\(\operatorname{rec}C\cap\ker A\) is contained in the lineality
+space of \(\operatorname{rec}C\), then \(AC\) is closed.
+\end{theorem}
+
+\begin{proof}\mgWork{050}
+Let \(L=\operatorname{rec}C\cap\ker A\). The hypothesis implies
+\(L=-L\), so it is a subspace and \(C+L=C\).
+For a convergent sequence \(Ax_j\) with \(x_j\in C\), replace
+\(x_j\) by its component in \(L^\perp\), which is still in \(C\)
+and has the same image. Fix \(x_0\in C\cap L^\perp\), which
+exists by the same replacement. If the replaced sequence is
+unbounded, pass to a subsequence and normalize \(x_j-x_0\)
+as in Proposition~\ref{prop:rec-set}. The unit limit belongs
+to \(\operatorname{rec}C\cap L^\perp\). Boundedness of
+\(A(x_j-x_0)\) gives \(Ad=0\) for this limit \(d\).
+Hence \(d\in L\cap L^\perp=\{0\}\), a contradiction.
+A bounded subsequence of representatives converges to some
+\(x\in C\), which maps to the original limit.
+\end{proof}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{097}.}\enspace \par\nobreak
+\mgSet{\mgFlag{027}\mgRule A nonclosed image of the matrix cone}
+\begin{example}[A nonclosed image of a closed cone]
+\mgWork{027}The cone of positive semidefinite \(2\)-by-\(2\) real symmetric
+matrices is closed, as it is the intersection of the closed
+inequalities \(u^{\mathsf T}Mu\ge0\).
+In the full matrix space also impose the closed linear
+equations \(M=M^{\mathsf T}\). Before imposing symmetry the
+form on \((s,t)\) expands to
+\(M_{11}s^2+(M_{12}+M_{21})st+M_{22}t^2\)
+and the projection reads the first row. For fixed \(u\) the quadratic
+form is linear in \(M\), so these conditions define a closed
+convex cone.
+Its linear image taking \(M=\left(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\right)\)
+to \((a,b)\) is
+\[
+ \{(a,b):a>0\}\cup\{(0,0)\}.
+\]
+Testing \((1,0)\) excludes \(a<0\). At \(a=0\), applying the quadratic
+form to \((t,1)\) for all real \(t\) gives \(b=0\).
+If \(a>0\), choose \(c=b^2/a\) and complete the square.
+The origin lifts to the zero matrix, and the image contains
+\((1/n,1)\) for every integer \(n\ge1\).
+Thus \((0,1)\) belongs to the closure of the image and not to the image.
+\end{example}
+
+See \cite[\S9, Theorem 9.1]{Rockafellar}.
+
+\section{Polyhedra and finite elimination}\label{v01-08}
+
+\mgSet{\mgFlag{028}\mgRule Polyhedra and elimination}
+\begin{definition}
+A polyhedron is an intersection of finitely many affine closed
+halfspaces in a finite-dimensional real space. An affine
+equality can be represented by two inequalities.
+Indeed \(l=b\) means \(l\le b\) and \(-l\le-b\).
+No rows give the whole space and \(0\le-1\) gives the empty
+set. An affine preimage is obtained by composing each row
+with the affine map. Each row is continuous in finite dimension.
+Algebraically the finite list of inequalities \(a_i(x)\le0\)
+with affine rows, the equality trick, and the preimage rule
+make sense in arbitrary real vector spaces. Elimination below
+needs finite dimension only for the variables being eliminated.
+Closedness and the general image assertion here are stated
+in finite dimension.
+\end{definition}
+
+\begin{theorem}[Fourier--Motzkin elimination]\label{thm:poly-image} {\small\sffamily\color{MGgreen}\mgSee{028}.}\enspace
+A coordinate projection of a polyhedron is a polyhedron.
+Every affine image of a polyhedron is therefore a polyhedron
+and is closed.
+\end{theorem}
+
+\begin{proof}\mgWork{028}
+To eliminate a scalar variable \(t\), normalize its nonzero
+coefficients so that each affected row is either
+\(t\ge L_i(x)\) or \(t\le U_j(x)\), with affine \(L_i,U_j\).
+The rows with zero coefficient constrain only \(x\).
+Given \(x\) satisfying those rows, an admissible \(t\) exists
+exactly when \(L_i(x)\le U_j(x)\) for all pairs. When both
+lists are nonempty, the largest lower bound is at most the
+smallest upper bound and either gives an admissible choice.
+When one list is empty, choose \(t\) at or beyond the extremal
+bound of the other list, or choose any \(t\) when both are
+empty. This gives finitely many affine inequalities in \(x\).
+Iterating proves the coordinate projection assertion.
+The graph over the polyhedron of any affine map is a
+polyhedron in the product space, with equalities specifying
+the graph. Projecting to the target proves the assertion.
+This includes coordinate selections with repetitions.
+Elimination of zero coordinates requires no step.
+Closedness follows by intersecting the resulting closed halfspaces.
+\end{proof}
+
+Compare \cite[\S\S19--20 and 22]{Rockafellar} and
+\cite[\S13.2]{NocedalWright}.
+
+\section{Finite cones and theorems of the alternative}\label{v01-09}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Finite generation gives closedness]\label{lem:finitely-generated-closed}\mgFlag{051}\mgRule
+%
+The cone generated by finitely many vectors in finite dimension is closed.
+\end{lemma}
+
+\begin{proof}\mgWork{051}
+For any finite family in a real vector space its generated cone
+consists of the sums \(\sum_i\lambda_i a_i\) with nonnegative
+coefficients. These form a cone containing the family, and any
+such cone contains every sum, including the empty sum.
+In a nonnegative expression \(\sum_i \lambda_i a_i\), discard zero
+weights. If the remaining vectors are dependent, choose a linear
+dependence \(c_i\) with at least one positive coefficient, reversing
+the sign of the dependence if necessary. Subtract \(t c_i\) from
+the weights, with \(t=\min_{c_i>0}\lambda_i/c_i\).
+All weights stay nonnegative and one vanishes, while the sum is
+unchanged. Iteration gives an independent support, possibly empty.
+For a convergent sequence of cone elements, choose such expressions.
+A subsequence uses the same support because there are finitely many
+supports. The span of that independent list is closed and its
+coordinate map has a continuous inverse on the span.
+The coefficients converge to nonnegative coefficients for the
+limit. If the support is empty the sequence on that subsequence is zero.
+\end{proof}
+
+\begin{theorem}[Farkas' alternative]\label{thm:farkas} {\small\sffamily\color{MGgreen}\mgSee{051}.}\enspace
+For a real matrix \(A\) and a real vector \(b\) exactly one
+of the following holds:
+\[
+  Ax=b \text{ for some }x\ge0,\qquad
+  A^{\mathsf T}y\ge0,\ b^{\mathsf T}y<0 \text{ for some }y.
+\]
+Inequalities on coordinate vectors are componentwise.
+\end{theorem}
+
+\begin{proof}
+The image of the nonnegative orthant is the closed cone
+generated by the columns of \(A\), by
+Lemma~\ref{lem:finitely-generated-closed}.
+If \(b\) is outside that cone, separate it strictly using
+Theorem~\ref{thm:geometric-separation}, with the singleton on
+the lower side. The separating linear functional is
+nonnegative on the cone, since otherwise scaling one vector
+makes the infimum \(-\infty\). The infimum is then zero.
+Its Euclidean coordinate vector \(y\) gives the stated inequalities.
+Both alternatives cannot hold, since
+\(b^{\mathsf T}y=x^{\mathsf T}A^{\mathsf T}y\ge0\) in the first.
+For vectors \(a_i,b\) in a finite-dimensional space take the
+columns of \(A\) and the right side to be their coordinates
+in one basis. Pulling \(y\) back by the coordinate map gives
+a functional nonnegative on each \(a_i\) and negative at \(b\).
+Repeated columns can be merged by adding their coefficients
+and split by assigning their full weight to one occurrence.
+With no columns the cone is \(\{0\}\), and with no rows the
+first system is always feasible.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Gordan's alternative]\label{thm:gordan}\mgFlag{052}\mgRule
+For a real matrix \(B\), exactly one of the following holds:
+\[
+  Bd<0\text{ for some }d,\qquad
+  B^{\mathsf T}\mu=0
+     \text{ for some }\mu\ge0,\ \mu\ne0 .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{052}
+If \(B\) has no rows, the strict system is vacuous and the
+second alternative is impossible. Otherwise, failure of the strict
+system means the image subspace of \(B\) is disjoint from the
+open negative orthant. Separate them by
+Theorem~\ref{thm:geometric-separation}, putting the orthant on
+the lower side. A linear functional bounded below on a subspace
+vanishes on it. The supremum on the negative orthant is at least
+zero by approaching the origin, so the functional is nonpositive
+there. By letting any one negative coordinate grow arbitrarily
+large in magnitude while keeping the others fixed, all its
+coefficients must be nonnegative. Nonzeroness of the separating
+functional gives the required \(\mu\).
+If both alternatives held, \(\mu^{\mathsf T}Bd\) would be
+zero and strictly negative, a contradiction.
+\end{proof}
+
+See \cite[\S22]{Rockafellar} and \cite[\S5.8.3]{Boyd}.
+Both results may be applied to a subspace of directions by
+choosing coordinates on that subspace.
+In Gordan's proof only the image subspace in the finite-dimensional
+row space matters. Thus for a linear map \(T\) into \(\R^k\)
+the second condition reads \(\mu\cdot T v=0\) for every allowed
+direction \(v\), with \(0\ne\mu\ge0\). For a finite basis
+\(e_j\) of those directions, \(B_{ij}=(T e_j)_i\) gives \(B[v]=Tv\) by linearity, where \([v]\) is the coordinate
+column. Testing the annihilation condition on that basis gives
+exactly \(B^{\mathsf T}\mu=0\).
+
+\section{Tangent and normal cones of polyhedra}\label{v01-10}
+
+\mgSet{\mgFlag{070}\mgRule Tangent and normal cones of a polyhedron}
+\begin{definition}
+For \(x\in C\) in a real normed space, the contingent tangent cone
+\(T_C(x)\) consists of all limits of \((x_k-x)/t_k\)
+with \(x_k\in C\) and \(t_k>0\) tending to zero.
+For convex \(C\), its normal cone at \(x\) is
+\(N_C(x)=\{l:\langle l,y-x\rangle\le0\ \forall y\in C\}\).
+\end{definition}
+For any convex \(C\) this gives \(N_C(x)=T_C(x)^\circ\).
+Indeed normal inequalities pass to limits of positive rescalings
+and \(y-x\) itself is tangent along the segment to each \(y\in C\).
+In Euclidean vector formulas we give the inverse image of this
+dual cone under \(z\mapsto(v\mapsto z\cdot v)\).
+Empty sums are zero.
+
+\begin{theorem}[Active linear constraints]\label{thm:poly-normal} {\small\sffamily\color{MGgreen}\mgSee{070}.}\enspace
+Let \(P=\{x:a_i\cdot x\le b_i,\ e_j\cdot x=d_j\}\)
+be a polyhedron and \(x\in P\). Write
+\(I(x)=\{i:a_i\cdot x=b_i\}\).
+Then
+\[
+\begin{split}
+ T_P(x)&=\{v:a_i\cdot v\le0\ (i\in I(x)),\ e_j\cdot v=0\ (\forall j)\},\\
+ N_P(x)&=\left\{\sum_{i\in I(x)}\lambda_i a_i+\sum_j\nu_j e_j:
+                   \lambda_i\ge0,\ \nu_j\in\mathbb R\right\}.
+\end{split}
+\]
+No strict feasibility condition is required.
+The tangent formula works in any real inner-product space
+with finitely many constraints. The vector normal formula
+here is finite dimensional. Applying the Riesz map to its
+right side gives the full continuous-dual normal cone.
+\end{theorem}
+
+\begin{proof}\mgWork{070}
+Each active inequality and equality gives the stated restrictions
+on contingent limits by dividing by \(t_k\) and taking the limit.
+Conversely, if \(v\) satisfies those restrictions, \(x+tv\)
+satisfies the active inequalities and the equalities for all
+\(t\ge0\). Each inactive inequality has a positive slack at
+\(t=0\), so finitely many such inequalities all hold for
+sufficiently small \(t>0\). This realizes \(v\) as a tangent.
+
+Apply the normal and tangent polarity just proved to \(P\).
+%
+%
+Let \(K\) be the cone generated by the active \(a_i\) and
+the vectors \(e_j,-e_j\). Then the formula for \(T_P(x)\)
+gives \(T_P(x)=K^\circ\). The cone \(K\) is closed by
+Lemma~\ref{lem:finitely-generated-closed}, and
+Theorem~\ref{thm:cone-bipolar} gives \(N_P(x)=K\).
+Regroup the coefficients of \(e_j,-e_j\) into the free \(\nu_j\).
+\end{proof}
+
+This exact normal formula is used below for polyhedral perturbations,
+LP and convex QP. See \cite[\S22]{Rockafellar} and
+\cite[\S\S12.3 and 13.2]{NocedalWright}.

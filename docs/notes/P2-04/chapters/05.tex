@@ -1,0 +1,232 @@
+\chapter[Group actions and Pólya counting]{Finite group actions and Pólya enumeration}
+\label{p204:ch05}
+
+\section{From fixed points to orbits}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{056}.}\enspace \par\nobreak
+Let \(G\) be a finite group acting on a finite set \(X\) on the left.
+Write \(\operatorname{Fix}_X(g)=\{x:gx=x\}\) and
+\(G_x=\{g:gx=x\}\). The orbit \(Gx=\{gx:g\in G\}\)
+is the class of \(x\) under the relation \(y=gx\) for some
+\(g\). The identity, inverses and multiplication give reflexivity,
+symmetry and transitivity. Thus even without finiteness the
+orbits cover \(X\) and any two are equal or disjoint.
+
+\mgSet{\mgFlag{056}\mgRule Orbit and stabilizer cardinalities\\*\mgFlag{057}\mgRule Averaging fixed point counts}
+\begin{theorem}[Burnside's fixed-point formula]\label{p204:W30}
+For any such action,
+\[
+ |G|\,|X/G|=\sum_{g\in G}|\operatorname{Fix}_X(g)|.
+\]
+There is no faithfulness requirement, and \(X\) may be empty.
+\end{theorem}
+\begin{proof}\mgWork{057}
+Count the pairs \((g,x)\) with \(gx=x\) by their two coordinates
+as in Proposition~\ref{p204:W03}. The count by \(x\) is
+\(\sum_x|G_x|\). Fix an orbit \(O\) and \(x\in O\).
+\mgWork{056}The map \(G\to O\), \(g\mapsto gx\), is onto. If \(gx=hx\),
+then \(h^{-1}g\in G_x\), so each fiber is a left coset of
+\(G_x\) and has \(|G_x|\) elements. Thus \(|O||G_x|=|G|\).
+Stabilizers along the orbit have the same size by conjugation,
+or by the same fiber count at each point. Summing over \(O\)
+therefore contributes \(|G|\). Summing over the orbits proves the
+identity. This also proves the orbit--stabilizer count used below.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Cycle index, including fixed points]\label{p204:W31}\mgFlag{058}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{008}.}\enspace
+For \(g\in G\), let \(c_k(g)\) be the number of length-\(k\)
+cycles of the permutation \(x\mapsto gx\) of \(X\).
+The cycle index is the polynomial
+\[
+ Z_{G,X}(s_1,\ldots,s_{|X|})
+  =\frac1{|G|}\sum_{g\in G}\prod_{k=1}^{|X|}s_k^{c_k(g)}
+  \ \in\ \mathbb Q[s_1,\ldots,s_{|X|}].
+\]
+The cycles are the orbits of the permutation, as defined
+before Theorem~\ref{p204:W05}, and
+\(\sum_{k=1}^{|X|} k c_k(g)=|X|\). A fixed point is exactly
+a cycle of length one. When \(X=\varnothing\) all counts
+vanish, each monomial is one and so is the average.
+%
+\end{definition}
+
+\begin{proof}\mgWork{058}
+The action homomorphism \(G\to\operatorname{Sym}(X)\) and
+its image exist without any finiteness assumption. For the cycle
+counts of one element, only \(X\) needs to be finite.
+Iteration of a finite permutation returns each \(x\) to itself,
+because the iterates eventually repeat and the permutation is
+invertible. The least positive return time is the size of its
+cyclic orbit, and intersecting cyclic orbits are equal.
+This partitions \(X\) into the cycles counted by \(c_k(g)\),
+including length-one cycles. If \(H\) is the image of the action
+homomorphism in the permutation group, all fibers \(G\to H\)
+have size equal to the kernel size. Hence averaging over \(G\)
+or over \(H\) gives the same polynomial.
+\end{proof}
+
+\mgSet{\mgFlag{059}\mgRule Colorings fixed by a permutation\\*\mgFlag{060}\mgRule P\'olya enumeration}
+\begin{theorem}[Unweighted Pólya enumeration]\label{p204:W32}
+For a finite color set \(C\), write \(q=|C|\).
+The induced left action on the colorings \(f:X\to C\) is
+\((g\cdot f)(x)=f(g^{-1}x)\). The number of coloring orbits is
+\[
+ Z_{G,X}(q,\ldots,q).
+\]
+In particular the number of colorings fixed by \(g\) is
+\(q^{\sum_{k=1}^{|X|}c_k(g)}\).
+%
+\end{theorem}
+\begin{proof}\mgWork{060}
+The inverse in the definition ensures
+\(g\cdot(h\cdot f)=(gh)\cdot f\). A coloring is fixed by \(g\)
+if and only if \(f(gx)=f(x)\) for every \(x\). By iteration
+this is equivalent to constancy on each cycle.
+\mgWork{059}For any color set and finite \(X\), even for an infinite group,
+restriction to one color on each cycle is a bijection from
+fixed colorings to functions from the cycle set to \(C\).
+Burnside's formula now gives the stated average. If \(C\) is
+empty and \(X\ne\varnothing\), each cycle set is nonempty and
+there are no colorings. If \(X=\varnothing\), there is one
+empty coloring even for \(C=\varnothing\), in agreement with
+the empty-product convention.
+\end{proof}
+
+\mgSet{\mgFlag{061}\mgRule Weights of fixed colorings\\*\mgFlag{062}\mgRule Weighted cycle-index substitution}
+\begin{theorem}[Weighted cycle-index substitution]\label{p204:W33}
+Introduce commuting indeterminates \(w_c\) for \(c\in C\).
+The weight of a coloring is
+\(W(f)=\prod_{x\in X}w_{f(x)}\), which is constant on its orbit.
+Writing \(W(O)\) for the weight of an orbit, one has
+\[
+ \sum_{O\in C^X/G}W(O)
+ =Z_{G,X}\left(\sum_{c\in C}w_c,\ \sum_{c\in C}w_c^2,\
+                         \ldots,\ \sum_{c\in C}w_c^{|X|}\right).
+\]
+The right side, initially written over \(\mathbb Q\), has
+nonnegative integer coefficients. It specializes to arbitrary
+commuting weights in a commutative semiring via that integral
+polynomial.
+\end{theorem}
+\begin{proof}\mgWork{062}
+A group element permutes positions, so each multiplicity
+\(m_c(f)=|f^{-1}(\{c\})|\) is constant on orbits.
+Consequently \(W(f)=\prod_c w_c^{m_c(f)}\) depends only on
+the orbit. Form the orbit sum in \(\mathbb N[w_c:c\in C]\).
+The individual weights and multiplicities require only finite
+\(X\). For finite \(X,C\) the orbit sum and its evaluations make
+sense even for an infinite group, since there are finitely many
+colorings. The coefficient at a multiplicity vector \(m\) counts precisely
+the orbits with that vector. For the average take \(G\) finite.
+Count in the natural-coefficient polynomial semiring first.
+%
+The orbit--stabilizer fiber computation gives
+\[
+ \sum_{g\in G}\sum_{f:\,g\cdot f=f} W(f)
+  =\sum_{f\in C^X}|G_f| W(f)
+  =|G|\sum_{O\in C^X/G} W(O).
+\]
+\mgWork{061}For fixed \(g\), a \(k\)-cycle has one independently chosen
+color and contributes \(w_c^k\). Distributivity yields
+\(\prod_k(\sum_{c\in C}w_c^k)^{c_k(g)}\) for the inner sum.
+Dividing the integer polynomial identity by \(|G|\) over
+\(\mathbb Q\) proves the displayed formula. Its coefficients
+are the numbers of orbits with each color multiplicity, so
+they are nonnegative integers. Evaluation of that polynomial
+uses only addition and multiplication of weights. In a semiring
+where \(|G|\) is not a unit, this last evaluation does not
+require any division. The argument also covers empty color
+sets and empty position sets.
+\end{proof}
+
+\section{Necklaces and bracelets}
+
+\mgSet{\mgFlag{063}\mgRule Cycle lengths of a rotation\\*\mgFlag{064}\mgRule The necklace cycle index\\*\mgFlag{065}\mgRule Fixed positions of a reflection\\*\mgFlag{066}\mgRule The bracelet cycle index}
+\begin{proposition}[The rotation and reflection cycle indices]\label{p204:W34}
+%
+For \(n\ge1\), take the positions \(\mathbb Z/n\mathbb Z\).
+The rotations give the necklace cycle index
+\[
+ Z_{\mathrm{rot},n}
+ =\frac1n\sum_{d\mid n}\varphi(d)s_d^{\,n/d},
+\]
+where \(\varphi(d)\) counts residues modulo \(d\) coprime to \(d\).
+Allowing reflections as well gives the bracelet cycle index
+\[
+ Z_{\mathrm{dih},n}
+ =\frac12 Z_{\mathrm{rot},n}
+  +\begin{cases}
+     \frac12s_1s_2^{(n-1)/2},& n\ \text{odd},\\[2pt]
+     \frac14\left(s_1^2s_2^{(n-2)/2}+s_2^{n/2}\right),
+       & n\ \text{even}.
+   \end{cases}
+\]
+A necklace is a coloring modulo rotations, and a bracelet a
+coloring modulo rotations and reflections. Colorings \(f,h\) give
+the same necklace precisely when \(h(x)=f(x+a)\) for some fixed
+\(a\) and every \(x\). For bracelets the test is
+\(h(x)=f(a+\varepsilon x)\) with a single pair \(a,\varepsilon\),
+where \(\varepsilon=\pm1\). Indeed the inverses used in the
+coloring action run through the same group.
+Factors with exponent zero are omitted, including in the \(n=1\)
+formula. Substitution as in Theorem~\ref{p204:W32} or
+Theorem~\ref{p204:W33} gives the unweighted counts or the weight
+polynomials for these orbits. At \(n=0\) we use the empty-position
+action and there is one empty object in either case. Its
+weight and the cycle index are both one even with no colors.
+For positive \(n\) and no colors both counts and both weight
+polynomials vanish. For any colors the coefficient for a
+given multiplicity vector counts the orbits with that vector,
+and the polynomial can be evaluated in any commutative semiring
+as in Theorem~\ref{p204:W33}.
+\end{proposition}
+\begin{proof}\mgWork{063}\mgWork{064}
+Number the length variables by \(1,\ldots,n\), so index
+\(i\) in a zero-based list denotes \(s_{i+1}\). Set \(s_d=1\)
+for indices outside this range. Set \(d_0=\gcd(n,a)\) for the rotation \(x\mapsto x+a\).
+Use the least nonnegative representative of \(a\). Adding
+a multiple of \(n\) does not change the common divisors.
+Its least positive return time is \(n/d_0\). Indeed the equation
+\(n\mid ma\) reduces to \(n/d_0\mid m\) after cancelling the
+coprime factor \(a/d_0\). This return time \(d\) is the same
+for every position, so the monomial is \(s_d^{n/d}\).
+There are \(\varphi(d)\) choices of \(a\) with return time \(d\),
+since \(a\) is \(n/d\) times a residue coprime to \(d\) modulo \(d\).
+This includes the identity at \(d=1\). The rotation formula follows.
+
+\mgWork{065}\mgWork{066}The single-reflection monomials below are products and hold
+for \(s_k\) in any commutative monoid. Use the abstract dihedral group of pairs
+\((a,\varepsilon)\), \(a\in\mathbb Z/n\mathbb Z\),
+\(\varepsilon\in\{1,-1\}\), with multiplication
+\((a,\varepsilon)(b,\eta)=(a+\varepsilon b,\varepsilon\eta)\).
+Both ways of multiplying three pairs give first coordinate
+\(a+\varepsilon b+\varepsilon\eta c\) and the product of their
+signs as second coordinate. The identity is \((0,1)\) and the
+inverse is \((-\varepsilon a,\varepsilon)\). Thus the group
+has \(2n\) elements, keeping the two signs formally distinct.
+Composition of the maps \(x\mapsto a+\varepsilon x\) gives
+the displayed law. This action is allowed to have
+a kernel for small \(n\); by Definition~\ref{p204:W31} this does
+not change its cycle index. The \(n\) elements with
+\(\varepsilon=-1\) square to the identity. Their fixed points solve
+\(2x=a\) modulo \(n\). If \(n\) is odd, multiplication by two
+is a bijection, so there is one fixed point and the rest form
+\((n-1)/2\) two-cycles. If \(n\) is even, the kernel is
+\(\{0,n/2\}\) and the image consists of the even residues.
+The \(n/2\) reflections with even offset have two fixed
+points and \((n-2)/2\) two-cycles. The other \(n/2\) have
+no fixed points and \(n/2\) two-cycles each, since the
+nonfixed points are paired in every case.
+Averaging these monomials with the rotation half of
+%
+%
+%
+the group gives the formula. For \(n=1,2\) it still averages
+the abstract group, including repetitions of the same permutation.
+In particular \(Z_{\mathrm{dih},1}=s_1\) and
+\(Z_{\mathrm{dih},2}=(s_1^2+s_2)/2\).
+\end{proof}
+
+For the group-theoretic enumeration background and applications,
+see \cite{Polya}.

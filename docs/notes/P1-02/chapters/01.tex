@@ -1,0 +1,936 @@
+\chapter[Orthogonal expansions]
+{Orthogonal expansions, periodic Fourier series, and approximation}
+\label{p102:u1}
+
+For this chapter, the complex inner product is linear in its first variable.
+Thus $\langle x,y\rangle$ is the inner product with arguments $y,x$
+in a convention linear in the second argument.
+For a family of nonnegative numbers indexed by a set $I$, its sum means the
+supremum of the sums over finite subsets of $I$. A vector sum over $I$
+means a limit over the directed set of finite subsets ordered by inclusion.
+
+\section{Orthogonal expansion in a Hilbert space}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Bessel, reconstruction, and Parseval]\label{p102:AN-13-C04-R01}\mgFlag{001}\mgRule
+%
+Let $H$ be a real or complex Hilbert space, and let $(u_i)_{i\in I}$ be an
+orthonormal family. For $x\in H$,
+\[
+  \sum_{i\in I} |\langle x,u_i\rangle|^2\le \|x\|^2.
+\]
+The map $a\mapsto\sum_{i\in I}a_i u_i$ is an isometric isomorphism from
+$\ell^2(I)$ onto the closed linear span $M$ of the family. If $M=H$, its
+inverse is $x\mapsto(\langle x,u_i\rangle)_{i\in I}$. In particular,
+\[
+ x=\sum_i\langle x,u_i\rangle u_i,\qquad
+ \langle x,y\rangle
+ =\sum_i\langle x,u_i\rangle\,\overline{\langle y,u_i\rangle},
+ \qquad
+ \|x\|^2=\sum_i|\langle x,u_i\rangle|^2.
+\]
+The middle series is absolutely summable. These assertions include
+arbitrary index sets and the zero Hilbert space.
+\end{theorem}
+
+\begin{proof}\mgWork{001}
+For finite $F\subset I$, $s_F=\sum_{i\in F}\langle x,u_i\rangle u_i$
+satisfies $\langle x-s_F,u_i\rangle=0$ for $i\in F$. Hence
+$\|x\|^2=\|x-s_F\|^2+\sum_{i\in F}|\langle x,u_i\rangle|^2$.
+Taking the supremum gives Bessel's inequality.
+
+For $a\in\ell^2(I)$ and $\epsilon>0$, choose finite $F_0$ whose sum of
+$|a_i|^2$ is within $\epsilon^2$ of the total. Every finite sum of
+$|a_i|^2$ outside $F_0$ is at most $\epsilon^2$. If $F,G\supset F_0$, the
+norm squared of the difference of the corresponding vector sums equals
+the sum over $F\mathbin{\triangle} G$, so the net is Cauchy. Completeness
+gives the sum and continuity of the norm gives the isometry. Its image
+contains the finite span. A convergent sequence of image points has
+Cauchy coefficients in $\ell^2(I)$, hence coefficients with a limit there,
+so the image is closed. Completeness of $\ell^2(I)$ follows by taking coordinate
+limits of a Cauchy sequence and applying the Cauchy bound to each finite
+sum before taking the supremum. Thus the image is $M$. Continuity of the
+inner product gives the claimed inverse, and applying the inner product
+to two finite expansions and passing to the limit gives the middle
+identity. Finite Cauchy--Schwarz gives absolute summability. Each vector
+of coefficients has countable support since
+$\{i:|a_i|\ge 1/k\}$ is finite for every positive integer $k$.
+Linearity of synthesis follows by taking limits in the finite sums.
+In fact, whenever a net of finite sums converges to $z$, an enumeration
+without repetition of the support of the coefficients gives the same
+limit, also if some vectors with nonzero coefficients happen to vanish.
+Given a finite threshold set for an error $\epsilon$, each sufficiently
+long initial segment contains its intersection with that support.
+Adjoining the remaining zero terms of the threshold set changes no
+sum and gives the required error bound. For finite support every finite
+superset already gives $z$, including the empty sum for zero data.
+%
+\end{proof}
+
+For the Hilbert-space statements see \cite[Section~5.5, Theorem~5.27 and
+Proposition~5.30]{folland} and \cite[Sections~11.2--11.6]{apostol}.
+The Fourier conventions below use the same inner-product convention.
+
+\section{The circle and its positive summability kernels}
+
+\mgSet{\mgFlag{002}\mgRule Fourier data and changes of period}
+Fix $T>0$. Write $\mathbb T_T=\mathbb R/T\mathbb Z$ and use the probability
+measure $dm_T(t)=dt/T$ on any fundamental interval. A change of variables
+and periodicity show that this measure is translation invariant. It is
+therefore normalized Haar measure. Put
+\begin{align*}
+ e_k(t)&=\exp(2\pi i k t/T),&
+ \widehat f(k)&=\int_{\mathbb T_T} f(t)\overline{e_k(t)}\,dm_T(t),\\
+ (f*g)(t)&=\int_{\mathbb T_T} f(t-s)g(s)\,dm_T(s).
+\end{align*}
+Precisely, reduction modulo $T$ maps $(a,a+T]$ with measure
+$dt/T$ bijectively onto the circle. Its inverse is Borel since the
+map on the open interval is a homeomorphism onto the punctured
+circle. Thus the integral formula, with the zero convention below,
+also holds for arbitrary representatives. At a specified point $t$,
+existence of the convolution means integrability of
+$s\mapsto f(t-s)g(s)$, including measurability up to a null set.
+The coefficient integral uses any length-$T$ interval and depends only
+on the $L^1$ class. The substitution $v=2\pi t/T$ transports Haar measure
+to $dv/(2\pi)$ and transports $e_k$ to $\exp(ikv)$. We may consequently
+prove kernel estimates in angular coordinates and transport them to
+\mgWork{002}every $T$.
+
+For any other period $U>0$ the map $t\mapsto Ut/T$ modulo $U$ is
+well defined, with inverse given by interchanging $U,T$. It preserves
+the probability measures since $d(Ut/T)/U=dt/T$. Pullback takes each
+mode to the mode with the same index, preserves every Fourier coefficient
+and commutes with convolution wherever the integral is absolutely
+convergent, by the same substitution. For two $L^1$ factors this holds
+almost everywhere by Tonelli. In particular the Dirichlet, Fej\'er and
+Poisson kernels below, and the corresponding sums and means, transform
+by pullback since their mode weights are independent of the period.
+These transport identities also apply to the formal definitions on
+arbitrary inputs when a nonintegrable scalar integral or a nonsummable
+family is assigned zero. Indeed the measure-preserving bijection and
+its inverse preserve integrability, and the transformed series have
+identical terms. The rational Poisson formula depends only on $r$ and
+the angle, so the same transport holds for real $r$ under the convention
+of zero at an undefined quotient. The convergence and recovery results
+below use $0\le r<1$.
+
+For finitely supported $a:\mathbb Z\to\mathbb C$ put
+$P_a=\sum_k a(k)e_k$. The integral of $e_j\overline{e_k}$ is
+$\mathbf1_{j=k}$ by integration over a period, so $\widehat P_a(k)=a(k)$.
+The sums supported in $[-n,n]$ form the space of trigonometric
+polynomials of degree at most $n$, preserved by the period change.
+Conjugating and reindexing gives the coefficients
+$\overline{a(-k)}$ of $\overline{P_a}$. Thus $P_a$ is real precisely
+when $a(-k)=\overline{a(k)}$ for every $k$, including $k=0$.
+The real synthesis map on arbitrary coefficients is
+$a\mapsto\operatorname{Re}P_a$. Its image on the symmetric subspace,
+with the same degree restriction when specified, is exactly the real
+polynomial space. Both synthesis maps commute with period changes
+term by term. Applying the inverse substitution shows that membership
+in either polynomial space, with or without a fixed degree bound, is
+equivalent before and after pullback.
+
+We use the density of continuous functions in $L^p(\mathbb T_T)$ for
+$1\le p<\infty$. Here is the measure argument. For a measurable set $A$
+and $\eta>0$, regularity of Lebesgue measure on the circle supplies a
+compact $K\subset A$ and an open $O\supset A$ with $m_T(O\setminus K)<\eta$
+up to a null modification. The function
+$d(t,O^c)/(d(t,O^c)+d(t,K))$, with the empty-set cases handled by constant
+functions, is continuous, equals one on $K$, and vanishes on $O^c$.
+Its $L^p$ distance from $\mathbf 1_A$ is at most $\eta^{1/p}$.
+Approximation by simple functions proves density. This argument also
+applies to completed Haar measure because completion changes representatives
+only on null sets.
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Dirichlet kernel and localization]\label{p102:U1-01}\mgFlag{028}\mgRule
+%
+For $f\in L^1$ the integrals against the bounded kernel below
+converge absolutely at every point, and the symmetric Fourier
+sum $S_N f$ equals $f*D_N$, where
+\[
+ D_N(v)=\sum_{k=-N}^{N}e^{ikv}
+       =\frac{\sin((N+1/2)v)}{\sin(v/2)} .
+\]
+Use $-\pi\le v\le\pi$ and the quotient for $v\ne0$.
+The finite sum is continuous and gives the limiting value $2N+1$
+at $v=0$. If $f,g\in L^1$
+agree almost everywhere in a neighborhood of $x$, then
+$S_N f(x)-S_N g(x)\to0$.
+\end{proposition}
+
+\begin{proof}\leavevmode\mgWork{028}\ignorespaces 
+By definition $S_N f$ sums $\widehat f(k)e_k$ over $-N\le k\le N$.
+Expansion of the finite sum and translation invariance prove the
+convolution identity. The geometric sum proves the quotient formula.
+For localization, write the convolution at $x$ using $f-g$. Its
+integrand vanishes almost everywhere for $|v|<\delta$ for some
+$\delta>0$. The remaining function
+$(f-g)(x-Tv/(2\pi))/\sin(v/2)$ is $L^1$ on $[-\pi,\pi]$.
+\mgSet{\mgFlag{015}\mgRule Oscillatory decay on intervals and circles}
+\mgWork{015}More generally, for $q\in L^1([a,b])$ on any bounded interval,
+$\int_{[a,b]} q(v)e^{i\lambda v}\,dv\to0$ as $|\lambda|\to\infty$.
+For an interval indicator the integral has modulus at most
+$2/|\lambda|$ by direct integration for $\lambda\ne0$. Finite
+interval step functions are dense by regularity, and the error for a
+step function $q_0$ is at most $\|q-q_0\|_1$ uniformly in $\lambda$.
+An empty or singleton interval gives zero. Apply this to the preceding quotient
+with $\lambda=\pm(N+1/2)$. Taking $\lambda=-2\pi k/T$ on a
+period gives $\widehat f(k)\to0$ as $|k|\to\infty$, both for
+integrable representatives and for their classes. See
+%
+%
+%
+%
+%
+\cite[Section~3.1.3]{grafakos} and
+\cite[Chapters~2--3]{stein-shakarchi}.
+\end{proof}
+
+\begin{theorem}[Fej\'er means]\label{p102:AN-06-C01-S02} {\small\sffamily\color{MGgreen}\mgSee{037}.}\enspace
+%
+For $f\in L^1$ and $N\ge0$, the Ces\`aro mean
+$\sigma_N f=(N+1)^{-1}\sum_{j=0}^N S_j f$ equals $f*F_N$, where
+\[
+ F_N(v)=\frac1{N+1}\left|\sum_{j=0}^N e^{ijv}\right|^2
+       =\sum_{|k|\le N}\left(1-\frac{|k|}{N+1}\right)e^{ikv}.
+\]
+The kernels are nonnegative, have mass one, and their mass outside
+each neighborhood of zero tends to zero. The means converge uniformly
+to $f$ for continuous $f$, and converge in $L^p$ for $f\in L^p$ and
+$1\le p<\infty$.
+\end{theorem}
+
+\begin{proof}\mgWork{037}
+For $f\in L^1$, averaging the finite convolution formulas for
+$S_j f$ is justified at every point by boundedness of the kernels.
+Counting pairs $(j,\ell)$ with $j-\ell=k$ proves the kernel expansion.
+The mode $k$ with $|k|\le N$ occurs in exactly $N+1-|k|$
+of $D_0,\ldots,D_N$, so their arithmetic mean is the same $F_N$.
+The constant coefficient proves mass one. For $0<\delta\le |v|\le\pi$,
+the geometric sum bounds $F_N(v)$ by
+$((N+1)\sin^2(\delta/2))^{-1}$. For continuous $f$, split
+\[
+ \sigma_N f(x)-f(x)
+    =\int_{\mathbb T_T}(f(x-y)-f(x))F_N(y)\,dm_T(y)
+\]
+into small $y$, where uniform continuity bounds the difference
+uniformly in $x$, and the complement, where it is bounded by
+$2\|f\|_\infty$ and the kernel mass tends to zero. For finite $p$,
+Jensen's inequality for the probability measure $F_N\,dm_T$ and
+Tonelli give $\|\sigma_N g\|_p\le\|g\|_p$. Approximate $f$ by a
+continuous $g$ and use
+$\|\sigma_N f-f\|_p\le 2\|f-g\|_p+\|\sigma_N g-g\|_p$.
+The estimate includes $p=1$.
+For either norm in the theorem and each $\epsilon>0$, all sufficiently
+large $N$ thus give an error below $\epsilon$ with a polynomial of
+degree at most $N$. For real data the coefficients at opposite
+frequencies are conjugate and the zero coefficient is real, so this
+approximation also takes place in the real space.
+\end{proof}
+
+The theorem proves density of trigonometric polynomials in the uniform
+norm and in each finite $L^p$ norm. It gives another proof of the
+periodic Riemann--Lebesgue lemma since
+$|\widehat f(k)-\widehat P(k)|\le\|f-P\|_1$ and $\widehat P$ has finite
+support. It also shows that if all coefficients of an $L^1$ class
+vanish, that class is zero. If its coefficients are absolutely
+summable, their uniformly convergent Fourier series is a continuous
+representative. Integrating the series termwise and using uniqueness
+proves equality almost everywhere. At a continuity point of any given
+representative it agrees with that representative, because points
+where the two agree are dense in each neighborhood. See
+\cite[Sections~1.2.4 and 3.1.3]{grafakos} and
+\cite[Sections~11.14--11.15]{apostol}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The Fourier Hilbert basis of $\mathbb T_T$]\label{p102:AN-06-C01-R03}\mgFlag{048}\mgRule
+%
+The characters $(e_k)_{k\in\mathbb Z}$ form a Hilbert basis of
+$L^2(\mathbb T_T;\mathbb C)$. For every $a\in\mathbb R$,
+\begin{align*}
+ \widehat f(k)&=\frac1T\int_a^{a+T} f(t)e^{-2\pi i k t/T}\,dt,\\
+ S_N f&\longrightarrow f\ \text{in }L^2,\qquad
+ \|f\|_2^2=\sum_{k\in\mathbb Z}|\widehat f(k)|^2.
+\end{align*}
+For real $f$, the real basis is
+$1,\sqrt 2\cos(2\pi k t/T),\sqrt 2\sin(2\pi k t/T)$, $k\ge1$.
+\end{theorem}
+
+\begin{proof}\mgWork{048}
+Direct integration gives $\langle e_j,e_k\rangle=\mathbf 1_{j=k}$.
+Fej\'er density gives closed span equal to $L^2$, so the abstract
+Hilbert theorem applies. The intervals $[-N,N]\cap\mathbb Z$ are
+cofinal among finite frequency sets. The finite sum of classes is
+represented almost everywhere by the continuous $S_N f$, since
+only finitely many null sets occur for each $N$. If $f$ is real, then
+$\widehat f(-k)=\overline{\widehat f(k)}$. The real coefficients of
+the normalized cosine and sine are respectively
+$\sqrt 2\,\operatorname{Re}\widehat f(k)$ and
+$-\sqrt 2\,\operatorname{Im}\widehat f(k)$. Indeed
+$e_k=\cos(2\pi k t/T)+i\sin(2\pi k t/T)$, so the paired terms are
+$2\operatorname{Re}\widehat f(k)\cos(2\pi k t/T)
+ -2\operatorname{Im}\widehat f(k)\sin(2\pi k t/T)$.
+Orthogonality follows from the same change of basis, and the
+expansions give completeness in real $L^2$. The coefficient of
+$1$ is $\operatorname{Re}\widehat f(0)$. Thus, writing $c_j$ for
+these real coefficients and $w_j$ for the corresponding waves,
+\mgSee{001} gives $\sum_j c_j w_j=f$ in real $L^2$ and
+$\sum_j c_j^2=\|f\|_2^2$, over all finite subsets as before.
+\end{proof}
+
+For the Fourier basis and Parseval see \cite[Section~8.3, Theorem~8.20]{folland}
+and \cite[Section~3.2, Propositions~3.2.6--3.2.7]{grafakos}.
+
+\mgSet{\mgFlag{016}\mgRule Norm convergence of Poisson means\\*\mgFlag{029}\mgRule Poisson recovery at a Lebesgue point}
+\begin{theorem}[Abel means and Poisson recovery]\label{p102:U1-04}
+%
+For $0\le r<1$, the Abel sum
+$A_r f=\sum_{k\in\mathbb Z}r^{|k|}\widehat f(k)e_k$
+of $f\in L^1(\mathbb T_T)$ converges absolutely and uniformly in the
+space variable. It equals convolution with
+\[
+ P_r(v)=\frac{1-r^2}{1-2r\cos v+r^2}.
+\]
+As $r\uparrow1$, the means converge uniformly for continuous $f$ and
+in norm for $f\in L^p$, $1\le p<\infty$. They converge to the
+Lebesgue value at every Lebesgue point of an $L^1$ class.
+\end{theorem}
+
+\begin{proof}
+\mgWork{016}Summing the two geometric series gives $P_r$ and its uniformly
+convergent expansion $\sum_k r^{|k|}e_k$. For fixed $r$, the
+summable majorants $r^{|k|}$ and $\|f\|_1r^{|k|}$ bound the terms
+of the kernel and Abel series, respectively. Thus both series and
+the series of their absolute values converge uniformly over the
+net of finite frequency sets. At every point the convolution exists
+by boundedness of $P_r$, and the majorant permits termwise integration.
+The means are continuous, hence in every finite $L^p$. They are
+real for real inputs by the convolution formula. The kernel has constant coefficient
+one, is nonnegative, is even, and is nonincreasing on $[0,\pi]$.
+Off any neighborhood of zero, $1-\cos v$ is bounded below
+by a positive constant, so the denominator
+$(1-r)^2+2r(1-\cos v)$ stays bounded away from zero near $r=1$.
+The kernel thus tends uniformly to zero there. The
+uniform and $L^p$ convergence proofs for Fej\'er kernels therefore
+apply verbatim with $P_r$.
+
+\mgWork{029}For recovery at a Lebesgue point $x$ with value $L$, use angular
+coordinates and write
+$H(s)=\int_{-s}^{s}|f(x-Tv/(2\pi))-L|\,dv$.
+Here a Lebesgue value means $H(s)/(2s)\to0$ as $s\downarrow0$.
+Changing $f$ on a null set changes neither $H$ nor any of the
+Abel sums at $x$. Indeed for $0<s\le\pi$ the angular substitution
+and translation pull null sets back to null sets. Thus even for
+arbitrary representatives with the zero conventions of \mgSee{002},
+the angular limit condition is unchanged, and equality of coefficients
+gives equality of the defined Abel expressions for every real $r$.
+Recovery itself uses integrable data and $0\le r<1$. The value assigned to $f(x)$ need not equal $L$.
+Given $\eta>0$, choose $\delta>0$ with $H(s)\le\eta s$ for
+$0\le s\le\delta$. Since $H$ is absolutely continuous and $H(0)=0$,
+\[
+ \int_0^\delta P_r(s)\,dH(s)
+ =P_r(\delta)H(\delta)-\int_0^\delta P_r'(s)H(s)\,ds
+ \le\eta\int_0^\delta P_r(s)\,ds\le\eta\pi.
+\]
+Outside that interval in radius, use the uniform kernel bound and
+integrability of $f(x-Tv/(2\pi))-L$. Divide by $2\pi$, take the upper
+limit in $r$, and then let $\eta$ tend to zero.
+\end{proof}
+
+See \cite[Chapter~2, Section~5.3]{stein-shakarchi} and
+\cite[Section~8.4]{folland} for Abel summation.
+
+\section{Pointwise convergence and a counterexample}
+
+\mgSet{\mgFlag{038}\mgRule Dini convergence\\*\mgFlag{049}\mgRule Jordan convergence}
+\begin{theorem}[Dini and Dirichlet--Jordan]\label{p102:U1-02}
+%
+Let $f\in L^1(\mathbb T_T)$ and fix a point $x$. In angular
+coordinates set $f_\pm(v)=f(x\pm Tv/(2\pi))$ for $v>0$.
+Each of the following separate conditions implies $S_N f(x)\to L$.
+\begin{enumerate}
+\item For some $\delta>0$, the symmetric Dini condition holds
+  \[
+   \int_0^\delta\frac{|f_+(v)+f_-(v)-2L|}{v}\,dv<\infty .
+  \]
+  In particular, the separate Dini conditions
+  $\int_0^\delta |f_\pm(v)-a_\pm|\,dv/v<\infty$ suffice with
+  $L=(a_++a_-)/2$.
+\item On $(0,\delta)$ both $f_\pm$ have representatives of bounded
+  variation with right limits $a_\pm$ at zero, and $L=(a_++a_-)/2$.
+\end{enumerate}
+Under the symmetric condition, if both one-sided limits exist then
+their average is $L$.
+\end{theorem}
+
+\begin{proof}
+\mgWork{038}Subtract the constant $L$ and pair $v$ with $-v$.
+The resulting integral is $(2\pi)^{-1}$ times
+\[
+ \int_0^\pi
+   \bigl(f_+(v)+f_-(v)-2L\bigr)
+      \frac{\sin((N+1/2)v)}{\sin(v/2)}\,dv .
+\]
+For the separate conditions, take the smaller radius if two
+different ones are given. The triangle inequality yields the
+symmetric condition with the stated average.
+We may always decrease $\delta$ to be less than $\pi$. On the
+remaining interval $[\delta,\pi]$ integrability follows from $f\in L^1$
+since the sine denominator stays positive. Near zero under the
+Dini condition the amplitude divided by $\sin(v/2)$ is
+integrable on $(0,\delta)$, by $\sin(v/2)\ge v/\pi$ there. The
+oscillatory integral tends to zero by Riemann--Lebesgue. If both
+one-sided limits exist and their average differs from $L$, the
+symmetric residual is bounded away from zero near zero, which
+contradicts the Dini integrability.
+
+\leavevmode\mgWork{049}For the bounded-variation condition, the contribution away from a
+small neighborhood of zero tends to zero by the same lemma.
+On the small neighborhood, $1/\sin(v/2)-2/v$ extends continuously
+at zero with value zero. Its product with the residual is integrable,
+so its contribution also tends to zero. For either one-sided residual
+first choose the assumed bounded-variation version of $f_\pm$,
+which may change the original function on a null set. Now replace
+this version by its right limits, changing at most countably many
+points by the decomposition into differences of monotone functions
+on each real component. Its limit at zero is unchanged.
+Write $h(v)=f_\pm(v)-a_\pm$ for the resulting residual.
+Its Lebesgue--Stieltjes measure $\nu$ on $(0,\delta)$ has finite total
+%
+%
+variation and satisfies $h(v)=\nu((0,v])$. For a complex residual
+use the real and imaginary Stieltjes measures and combine them.
+The variation of each real component is bounded by that of $h$,
+and the sum of the variations of their measures bounds $|\nu|$.
+Conversely, given separate real and imaginary bounded-variation
+versions $u,v$, their combination $u+iv$ agrees outside the union
+of the two exceptional sets and has the required limit. Each
+partition sum of absolute increments is bounded by the sum of the
+two real variations, so the combination is itself of bounded
+variation.
+For $0<\eta<\delta$ and $\lambda=N+1/2$,
+\[
+ \int_0^\eta h(v)\frac{\sin(\lambda v)}{v}\,dv
+  =\int_{(0,\eta]}
+       \left(\int_s^\eta \frac{\sin(\lambda v)}v\,dv\right)d\nu(s).
+\]
+Fubini is valid for each fixed $\lambda$ since the integrand in
+$v$ is bounded by $\lambda$. The inner integral is bounded
+uniformly in its endpoints and $\lambda>0$. In the scaled variable,
+the portion below $1$ is bounded by $1$, and integration by parts
+above $1$ bounds every integral of $\sin u/u$ by $3$. Hence the
+displayed integral is bounded in modulus by $4|\nu|((0,\eta])$.
+Restoring $2/v$ and the normalization, the two residuals contribute
+at most $(4/\pi)\sum_{\pm}|\nu_\pm|((0,\eta])$ on this interval.
+For each fixed $\eta$ all other terms tend to zero as $N\to\infty$.
+Now let $\eta\downarrow0$ and use continuity from above of the
+finite variation measures. This proves the Jordan conclusion.
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Divergence for a continuous function]\label{p102:U1-03}\mgFlag{050}\mgRule
+%
+At any prescribed $x\in\mathbb T_T$ there is a real continuous
+function $f$ for which $(S_N f(x))_{N\ge0}$ is unbounded.
+\end{theorem}
+
+\begin{proof}\mgWork{050}
+\mgSet{\mgFlag{039}\mgRule The norm of the partial-sum functional}
+The linear functional $f\mapsto S_N f(x)$ on the real Banach space
+$C(\mathbb T_T)$ has norm $\|D_N\|_1$. The upper bound is the
+convolution estimate. For the lower bound use the continuous test
+function specified by
+\[
+ f(x-Tv/(2\pi))=\frac{D_N(v)}{|D_N(v)|+\eta}.
+\]
+\mgWork{039}Pass to the limit $\eta\downarrow0$ by dominated convergence. In angular
+coordinates, $\sin(v/2)\le v/2$ for $0<v\le\pi$, whence
+\[
+ \int_0^\pi |D_N(v)|\,dv\ge
+   2\int_0^{(N+1/2)\pi}\frac{|\sin u|}{u}\,du .
+\]
+Each full interval $[j\pi,(j+1)\pi]$, $j\ge1$, contributes at least
+$2/((j+1)\pi)$ to the latter integral before the factor $2$.
+The norms are thus unbounded. Uniform boundedness gives a single
+continuous $f$ on which the values are unbounded.
+\end{proof}
+
+For these two theorems compare \cite[Section~8.5]{folland},
+\cite[Section~3.4]{grafakos}, and \cite[Chapter~3, Section~2]{stein-shakarchi}.
+The pointwise counterexample is compatible with both the uniform
+convergence of Ces\`aro means and convergence in $L^2$ of ordinary sums.
+
+\section{Finite cyclic Fourier analysis}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Cyclic inversion, Parseval, and convolution]\label{p102:U1-05}\mgFlag{017}\mgRule
+%
+For $m\ge1$, write $G=\mathbb Z/m\mathbb Z$. Give each point
+measure $1/m$ and put $\chi_k(j)=\exp(2\pi i kj/m)$ for $j,k\in G$.
+With
+\[
+ a_k(f)=\frac1m\sum_{j\in G} f(j)\overline{\chi_k(j)},\qquad
+ (f*g)(j)=\frac1m\sum_{\ell\in G}f(j-\ell)g(\ell),
+\]
+one has
+\begin{align*}
+ f(j)&=\sum_{k\in G}a_k(f)\chi_k(j),&
+ a_k(f*g)&=a_k(f)a_k(g),\\
+ \frac1m\sum_{j\in G}|f(j)|^2&=\sum_{k\in G}|a_k(f)|^2.
+\end{align*}
+\end{theorem}
+
+\begin{proof}\mgWork{017}
+Changing either integer representative by a multiple of $m$
+does not change the character. For $k\ne\ell$, the ratio in
+$m^{-1}\sum_j\chi_{k-\ell}(j)$ is a nontrivial $m$th root of unity,
+so the sum is zero. For $k=\ell$ it is one. The $m$ orthonormal
+characters form a basis of the $m$-dimensional function space.
+Inversion and Parseval follow. For the convolution identity, interchange the
+finite sums and set $u=j-\ell$. Then
+$\overline{\chi_k(j)}=\overline{\chi_k(u)}\overline{\chi_k(\ell)}$,
+which factors the sum. When $m=1$ the character is the constant
+one, the sole coefficient equals $f(0)$, and convolution gives
+$f(0)g(0)$. Indeed integration is $m^{-1}\sum_j$ for every $m$,
+so the total mass is one.
+\end{proof}
+
+The embedding $j\mapsto Tj/m$ identifies $G$ with the corresponding
+subgroup of $\mathbb T_T$. It is additive and injective because
+$T(j-\ell)/m$ is a multiple of $T$ exactly when $j-\ell$ is a
+multiple of $m$. Restriction sends $e_k$ to $\chi_{k\bmod m}$.
+Thus sampled frequencies are residue classes, whereas the normalized
+continuous integral retains all integer frequencies. In each
+case the forward transform is an average and the inverse is a sum.
+See \cite[Chapter~7, Sections~1--2]{stein-shakarchi}.
+
+\section{Uniform density and rational approximation}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Bernstein polynomials]\label{p102:bernstein-polynomials}\mgFlag{051}\mgRule
+%
+If $f\in C([0,1];\mathbb R)$ or $C([0,1];\mathbb C)$, then
+\[
+ B_n f(x)=\sum_{k=0}^n f(k/n)\binom nk x^k(1-x)^{n-k} \qquad(n\ge1)
+\]
+converges to $f$ uniformly as $n\to\infty$.
+We set $B_0 f=f(0)$. In all degrees the corresponding formal
+polynomial over the field of $f$ is the same sum with $x$ replaced
+by $X$ and with the sole sample site for $n=0$ taken to be $0$.
+Evaluation at the image of $x$ in that field gives $B_n f(x)$
+term by term.
+\end{lemma}
+
+\begin{proof}\mgWork{051}
+For $n\ge1$, the weights are a probability distribution on $k$.
+The binomial identities give mean $x$ and variance $x(1-x)/n$
+for $k/n$, by applying the identities for $k$ and $k(k-1)$.
+For $\delta>0$, split the weighted difference at
+$|k/n-x|=\delta$. The small part is at most the modulus of
+continuity at $\delta$, and the other part is bounded by
+$2\|f\|_\infty/(4n\delta^2)$ by the variance estimate. The bounds
+are uniform in $x$. Choose $\delta$ first and then let $n$ increase.
+\end{proof}
+
+\begin{theorem}[Algebraic and trigonometric uniform approximation]\label{p102:AN-13-C02-R01} {\small\sffamily\color{MGgreen}\mgSee{051}.}\enspace
+%
+For a real compact interval, algebraic polynomials are uniformly
+dense in continuous real- or complex-valued functions. On every
+$\mathbb T_T$, trigonometric polynomials are uniformly dense in
+continuous real- or complex-valued functions.
+\end{theorem}
+
+\begin{proof}
+An affine change of variable reduces a nondegenerate interval to
+$[0,1]$, and on a singleton use the constant value. The interval
+statement follows from the preceding lemma. If $a>b$, the zero
+polynomial has zero error on the empty interval. In all cases, for
+each $\epsilon>0$ we obtain a polynomial over the scalar field of
+the data with uniform error less than $\epsilon$. Fej\'er approximation
+proves the circle statement. For real functions its real kernels
+give real-valued polynomials, which may be written in sines and
+cosines by pairing positive and negative frequencies.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Real and complex Stone--Weierstrass]\label{p102:AN-13-C03-R01}\mgFlag{004}\mgRule
+%
+Let $K$ be compact Hausdorff. A real subalgebra of $C(K;\mathbb R)$
+containing the constants and separating points is uniformly dense.
+For a complex subalgebra of $C(K;\mathbb C)$, the analogous conclusion
+holds if it is also closed under conjugation.
+In either case the closure is the whole continuous function space.
+Equivalently, for each $f$ in that space and $\epsilon>0$ the original
+algebra contains an $a$ with $\|f-a\|_\infty<\epsilon$, by the open
+ball characterization of closure.
+\end{theorem}
+
+\begin{proof}\mgWork{004}
+If $K$ is empty take $a=0$. Otherwise every continuous absolute
+error has a maximum, so a strict pointwise bound by a fixed
+$\epsilon$ gives the strict uniform bound.
+In the real case let $B$ be the uniform closure of the algebra.
+Continuity of addition and multiplication in the uniform norm shows
+that $B$ is again an algebra. For $b\in B$, the preceding polynomial
+approximation on $[-\|b\|_\infty,\|b\|_\infty]$ applied to absolute
+value shows $|b|\in B$. Thus $B$ is closed under pairwise maxima
+and minima by their formulas in terms of $b+c$ and $|b-c|$.
+
+Let $f\in C(K;\mathbb R)$ and $\epsilon>0$. For each $x,y\in K$
+choose $b_{x,y}\in B$ with values $f(x),f(y)$ at those points.
+Use an affine function of a separator, or a constant when $x=y$.
+For fixed $x$, the open sets on which $b_{x,y}>f-\epsilon$ cover
+$K$ as $y$ varies. Take finitely many and form the maximum $b_x$.
+Then $b_x>f-\epsilon$ everywhere and $b_x(x)=f(x)$. The open sets
+where $b_x<f+\epsilon$ cover $K$ as $x$ varies. A finite minimum
+of the corresponding $b_x$ lies between $f-\epsilon$ and
+$f+\epsilon$ on $K$. This proves $f\in B$. For empty $K$ the
+space has only the zero function.
+
+For the complex case, real and imaginary parts of each algebra
+element lie in the algebra by conjugation and complex scalar
+multiplication. Its real-valued elements form a real subalgebra
+that separates points, since a complex separator differs in
+at least one part. Approximate the two parts separately and add
+the approximations with the factor $i$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Runge approximation with specified spherical poles]\label{p102:AN-13-C02-R02}\mgFlag{005}\mgRule
+%
+Let $K\subset\mathbb C$ be compact and $f$ holomorphic on an open
+neighborhood $V$ of $K$. Suppose $A\subset\widehat{\mathbb C}\setminus K$
+meets every connected component of the spherical complement.
+Then for every $\epsilon>0$ there is a rational function $R$
+finite on $K$ whose spherical poles belong to $A$ and with
+$\sup_{z\in K}|f(z)-R(z)|<\epsilon$.
+\end{theorem}
+
+\begin{proof}\mgWork{005}
+For empty $K$ use $R=0$ and the zero uniform norm. Otherwise take
+a finite union $Q$ of closed grid squares with $K$ in its interior
+and $Q\subset V$. Such a union is obtained by first choosing
+$\rho>0$ with the closed $\rho$-neighborhood of $K$ in $V$, then
+choosing grid squares of diameter less than $\rho/4$ that meet the
+closed $\rho/2$-neighborhood. Every selected square lies in $V$,
+and the open $\rho/2$-neighborhood is inside the union. The oriented
+sum $\Gamma$ of square boundaries cancels all shared sides. Its
+remaining sides have positive distance from $K$. For points of
+the interior away from grid lines, Cauchy's formula in the square
+containing the point and Cauchy's theorem in the other squares
+give
+\[
+ f(z)=\frac{1}{2\pi i}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta .
+\]
+The right-hand side is continuous off $\Gamma$, so the identity
+extends to $K$ by taking limits from interior points off grid lines.
+Uniform continuity of the integrands on each side times $K$ makes
+Riemann sums uniformly convergent on $K$. Hence it suffices to
+approximate the restrictions of the simple kernels at poles
+$\zeta\notin K$ by permitted rational restrictions.
+
+Let $B$ be the closed subalgebra of $C(K;\mathbb C)$ generated by
+the restrictions of rational functions whose spherical poles lie in
+$A$. Those restrictions already form a unital algebra, so $B$ is
+their uniform closure. For finite $b\notin K$ write $r_b(z)=(z-b)^{-1}$.
+The set of such $b$ with $r_b\in B$ is relatively closed because
+$b\mapsto r_b$ is continuous in the uniform norm. It is relatively
+open since for $|c-b|<\operatorname{dist}(b,K)$ the series
+\[
+ r_c=\sum_{j=0}^{\infty}(c-b)^j r_b^{\,j+1}
+\]
+converges uniformly. Every component of the spherical complement
+is open and path connected, since open sets in the sphere are
+locally path connected. If a path passes through $\infty$, choose
+a coordinate disk around $\infty$ contained in that component and
+replace the portion between first entrance and last exit from a
+smaller disk by a path in its punctured neighborhood. Thus the
+finite part of a component is connected. A component containing
+a finite allowed pole supplies a point with $r_b\in B$. If the
+only chosen pole is $\infty$, then $B$ contains the polynomials,
+and for $|b|>\sup_{z\in K}|z|$ the uniformly convergent expansion
+$r_b(z)=-\sum_{j\ge0}z^j/b^{j+1}$ supplies the required point in
+the exterior component. Openness and closedness now give $r_b\in B$
+throughout the finite complement. The contour approximation puts
+$f|_K$ in $B$, yielding the required rational approximant.
+\end{proof}
+
+In this theorem a rational function means its meromorphic extension
+to the sphere. After a polynomial numerator and nonzero denominator
+are reduced by their common factor, a cancelled root contributes
+no pole. At infinity the reduced numerator degree must exceed the
+denominator degree to give a pole. Thus the pole condition includes
+infinity precisely when it is a permitted location and the function
+has an actual pole there. This is the convention in the published
+D12 spherical theorem, including disconnected $V$ and empty $K$.
+Complex differentiability on the open neighborhood and holomorphy
+there are equivalent descriptions of the same hypothesis. For this
+result compare \cite[Chapter~VIII, Section~1, Theorem~1.7]{conway}
+and \cite[Chapter~15]{d12}. For the density arguments see
+\cite[Section~4.7, Theorems~4.45 and 4.51]{folland},
+\cite[Sections~11.14--11.15]{apostol}, and
+\cite[Chapters~1 and 10]{devore-lorentz}.
+
+\section{Best approximation and error estimates}
+
+\mgSet{\mgFlag{006}\mgRule Existence of a best polynomial\\*\mgFlag{018}\mgRule Alternation and uniqueness of the minimizer}
+\begin{theorem}[Best polynomial approximation and alternation]\label{p102:U1-06}
+%
+For any $a,b\in\mathbb R$ and $n\ge0$ write
+$\mathcal P_n=\operatorname{span}_{\mathbb R}\{1,x,\ldots,x^n\}$
+inside $C([a,b];\mathbb R)$, the image of polynomials of degree at
+most $n$ under evaluation on the interval. This space is finite
+dimensional. Now assume $a<b$ and $f\in C([a,b];\mathbb R)$. Set
+\[
+ E_n(f)=\inf_{q\in\mathcal P_n}\|f-q\|_\infty.
+\]
+There is a unique such polynomial attaining this error.
+For any candidate $p\in\mathcal P_n$ with $E=\|f-p\|_\infty>0$,
+$p$ is a minimizer if and only if there are $n+2$ ordered points
+%
+%
+%
+$a\le x_0<\cdots<x_{n+1}\le b$ and $\sigma\in\{-1,1\}$ with
+$f(x_j)-p(x_j)=\sigma(-1)^j E$.
+\end{theorem}
+
+\begin{proof}\mgWork{006}
+For any interval, including a singleton or the empty interval,
+evaluation sends $\sum_{j=0}^n c_j X^j$ to the same linear
+combination of the monomials restricted to $[a,b]$. Conversely
+each such combination is the evaluation of that polynomial.
+A span of $n+1$ functions has dimension at most $n+1$.
+For the remainder assume $a<b$.
+For every continuous real $g$, $|g|$ attains its norm and is
+bounded by it, by continuity on a
+nonempty compact set. Taking $q=0$ shows $0\le E_n(f)\le\|f\|_\infty$.
+Evaluation is injective since a nonzero polynomial has only finitely
+many roots while $[a,b]$ is infinite.
+Choose a minimizing sequence. Its polynomial norms are bounded,
+and bounded sets in this finite-dimensional subspace of $C([a,b])$
+have compact closure. A convergent subsequence gives existence.
+If $E=0$, any minimizer agrees with $f$ on the interval and hence
+with the given polynomial. Suppose $E>0$ and let
+$E_\pm=\{x:f(x)-p(x)=\pm E\}$. If there are $n+2$ alternating
+extrema, a polynomial $p'$ with smaller error has $p'-p$ strictly
+positive at positive extrema and strictly negative at negative
+extrema. It then has at least $n+1$ distinct zeros, impossible.
+
+\mgWork{018}For necessity assume that there is no alternating sequence of
+$n+2$ points. The union of the two compact extreme sets is nonempty.
+Starting at its leftmost point, mark the leftmost later point of
+the opposite sign whenever one exists. The marked sequence has
+at most $n+1$ points. Between two consecutive marked points, all
+extrema before the next mark have the previous sign. The last
+extremum of that sign before the next mark exists and lies strictly
+to its left, since the two compact extreme sets are disjoint and
+positively separated when both are nonempty. Pick a separator in
+each resulting gap. A polynomial $q$ with exactly these simple
+roots and an appropriate leading sign has the sign of $f-p$ on
+the extreme sets and has degree at most $n$. In the one-sign
+case take a nonzero constant. Let $m>0$ be the minimum of $|q|$
+on the extreme sets and $M=\|q\|_\infty$. By compactness and
+continuity choose a neighborhood of the extreme sets on which
+$q$ and $f-p$ have the same sign, $|q|\ge m/2$, and
+$|f-p|\ge E/2$. The compact complement has a uniform slack
+$|f-p|\le E-\delta$ for some $\delta>0$ if it is nonempty.
+For sufficiently small $\tau>0$ with $\tau M<E/2$ and
+$\tau M<\delta$ in the nonempty case, the error of $p+\tau q$
+is at most $E-\tau m/2$ on the neighborhood and strictly less than
+$E$ uniformly on its complement. This contradicts minimality.
+
+If $p,p'$ are both minimizers, their midpoint is a minimizer by
+convexity of the norm. In the positive-error case apply necessity
+to the midpoint. At each of its alternating extreme points both
+errors must equal the same signed $E$, since each is in $[-E,E]$
+and their average is an endpoint. Thus $p-p'$ vanishes at $n+2$
+points and is identically zero.
+\end{proof}
+
+\mgSet{\mgFlag{019}\mgRule Bernstein's derivative bound\\*\mgFlag{030}\mgRule Markov's derivative bound}
+\begin{theorem}[Bernstein and Markov derivative estimates]\label{p102:U1-07}
+%
+For a trigonometric polynomial $P$ of degree at most $n$ on
+$\mathbb T_T$ and an algebraic polynomial $p$ of degree at most $n$,
+\[
+ \|P'\|_\infty\le (2\pi/T)n\|P\|_\infty,\qquad
+ \|p'\|_{C([a,b])}\le \frac{2n^2}{b-a}\|p\|_{C([a,b])}\quad(a<b).
+\]
+Both estimates hold for real or complex coefficients.
+\end{theorem}
+
+\begin{proof}
+For $n=0$ both polynomials are constant, so assume $n\ge1$.
+Here $P'$ is the derivative of the periodic lift to $\mathbb R$.
+The finite exponential sum and its termwise derivative are continuous
+and periodic. Writing $P(t)=Q(2\pi t/T)$ leaves the supremum norm
+unchanged and gives $\|P'\|_\infty=(2\pi/T)\|Q'\|_\infty$.
+Reduce first to a real trigonometric polynomial with angular
+period $2\pi$ and $n\ge1$. Suppose $|P'(v_0)|>n\|P\|_\infty$.
+\mgWork{019}Choose $M>\|P\|_\infty$ with $nM<|P'(v_0)|$.
+There is $C(v)=M\cos(n(v-v_0)+\theta)$ with
+$C(v_0)=P(v_0)$ and $C'(v_0)$ having the sign of $P'(v_0)$.
+Indeed $|P(v_0)|<M$ permits the two phase choices with opposite
+nonzero sine. At the $2n$ consecutive extrema of $C$ on the
+circle, $P-C$ has alternating strict signs. Every gap contains a
+zero. In the gap containing $v_0$, the derivative of $P-C$ at
+$v_0$ has the sign of $C'(v_0)$, giving a local crossing opposite
+to the crossing required by the endpoint signs. The intermediate
+value theorem then gives a further zero on each side of $v_0$
+in that gap. Thus $P-C$ has at least $2n+2$ distinct zeros on
+the circle. A nonzero trigonometric polynomial of degree $n$
+has at most $2n$ such zeros because multiplication by $e^{inv}$
+gives an algebraic polynomial in $e^{iv}$ of degree at most $2n$.
+The strict endpoint signs rule out the zero polynomial. This
+proves Bernstein's bound.
+
+\mgWork{030}For Markov reduce to $[-1,1]$. Since
+$\cos v=(e^{iv}+e^{-iv})/2$, the powers through order $n$ only
+use frequencies between $-n$ and $n$. Applying Bernstein to
+$P(v)=p(\cos v)$
+gives $|p'(x)|\sqrt{1-x^2}\le n\|p\|_\infty$. Set
+$y=\cos(\pi/(2n))$. For $|x|\le y$ this already gives $n^2$,
+since $\sin(\pi/(2n))\ge1/n$. For $x\in[y,1]$ interpolate at
+$x_k=\cos(k\pi/n)$, $0\le k\le n$, and write $\ell_k$ for the
+fundamental Lagrange polynomials. We claim
+$(-1)^k\ell_k'(x)\ge0$ on this interval. For $k=0$ all factors
+of its numerator are positive there. For $k\ge1$ the denominator
+has sign $(-1)^k$, while the derivative of the numerator has
+the sign of
+\[
+ 1-(1-x)\sum_{\substack{1\le j\le n\\j\ne k}}\frac1{x-x_j}.
+\]
+The full sum, with all $1\le j\le n$, multiplied by $1-x$ is
+decreasing for $x\in[y,1)$. To bound it at $x=y$, write the node
+polynomial as a positive multiple of
+$w(x)=(x^2-1)U_{n-1}(x)
+     =-\sqrt{1-x^2}\sin(n\arccos x)$, where
+$U_{n-1}(\cos v)=\sin(nv)/\sin v$ is the polynomial obtained
+by the sine recurrence. At $y$ the polynomial is negative
+and $w'(y)=y/\sqrt{1-y^2}\ge0$. Its logarithmic derivative
+$w'/w=-(1-x)^{-1}+\sum_{j=1}^n(x-x_j)^{-1}$ is therefore
+nonpositive at $y$, proving the bound on the full sum. The
+claimed sign follows, with $x=1$ by continuity. The interpolant
+to the alternating node values is $T_n(x)=\cos(n\arccos x)$.
+Consequently
+\[
+ |p'(x)|\le\|p\|_\infty\sum_k|\ell_k'(x)|
+       =\|p\|_\infty T_n'(x)\le n^2\|p\|_\infty .
+\]
+The final inequality follows from
+$T_n'(\cos v)=n\sin(nv)/\sin v$ and
+$|\sin(nv)|\le n|\sin v|$, the latter by summing the geometric
+progression for $\sin(nv)/\sin v$. Reflection handles the left
+end. For $q(x)=p((a+b)/2+(b-a)x/2)$ the norm is unchanged and
+$\|q'\|_\infty=(b-a)\|p'\|_\infty/2$, giving the interval factor.
+For a polynomial with complex coefficients the real derivative
+along the interval is evaluation of its formal derivative, by
+the power rule. At a point where the
+%
+derivative is nonzero, multiply by a unimodular scalar that makes
+that derivative real and positive and take real parts. This
+preserves its magnitude at the point and does not increase the
+supremum norm, proving both complex inequalities.
+\end{proof}
+
+\mgSet{\mgFlag{020}\mgRule Jackson's positive kernels\\*\mgFlag{031}\mgRule Periodic approximation from the modulus of continuity\\*\mgFlag{040}\mgRule The inverse estimate for periodic approximation\\*\mgFlag{052}\mgRule Direct approximation on an interval}
+\begin{theorem}[Jackson estimates and the classical periodic inverse]\label{p102:U1-08}
+%
+For $f\in C(\mathbb T_T)$, let $E_n(f)$ denote best uniform approximation error by
+trigonometric polynomials of degree at most $n$ on $\mathbb T_T$.
+Thus $E_n(f)=\inf_P\|f-P\|_\infty$ in the indicated degree range,
+using real-valued polynomials for real data and complex ones for
+complex data. The same convention applies on intervals below.
+The constants in the two direct estimates can be chosen as one
+absolute constant, independent of the scalar field, period, interval,
+function and degree.
+Let $\omega(f,\delta)$ be the supremum of $|f(x)-f(y)|$ over
+points at arc distance at most $\delta$, where the distance of
+lifts $x,y$ is $\min_{j\in\mathbb Z}|x-y-jT|$. On either the circle
+or a compact interval the definition of the modulus works for
+continuous maps into any normed abelian group, with
+$\|f(x)-f(y)\|$ and the appropriate domain distance. Use zero
+for an empty supremum of increments (in particular for a negative
+step). The error on the empty interval is also zero. For $n\ge1$,
+\[
+ E_n(f)\le C\,\omega(f,T/n).
+\]
+For $0<\alpha<1$, the error satisfies $E_n(f)=O(n^{-\alpha})$
+if and only if $f$ is H\"older continuous of order $\alpha$.
+For $f\in C([a,b])$ on an interval $a<b$, with algebraic polynomials and the ordinary distance,
+the direct estimate is $E_n(f)\le C\,\omega(f,(b-a)/n)$.
+\end{theorem}
+
+\begin{proof}\mgWork{020}
+Work first in angular coordinates. For $m\ge1$ normalize
+\[
+ Q_m(v)=\left|\sum_{k=0}^{m-1}e^{ikv}\right|^4,\qquad
+ J_m=Q_m\left/\int_{\mathbb T_{2\pi}} Q_m\,dm_{2\pi}\right. .
+\]
+For $m=0$ the empty mode sum, its fourth power and its mass
+are zero. Assign the quotient zero there, using normalization
+only for $m\ge1$. In that range the mass is positive since
+$Q_m(0)=m^4$ and $Q_m$ is continuous. Thus $\int J_m\,dm_{2\pi}=1$.
+The kernel is nonnegative, even, and a trigonometric polynomial
+of degree at most $2m-2$. For $0<|v|\le\pi$ the geometric sum
+and the bound on the sum of $m$ unit vectors give
+$Q_m(v)\le C\min(m^4,|v|^{-4})$. For $|v|\le 1/m$,
+the sine quotient has magnitude at least $c m$, by the sine
+bounds near zero. Thus $\int Q_m\,dm_{2\pi}\ge c' m^3$.
+Integrating $|v|Q_m(v)$ separately below and above $1/m$
+gives $\int |v|J_m(v)\,dm_{2\pi}(v)\le C/m$.
+\mgWork{031}Subdivide an arc of length $|v|$ into at most $1+m|v|$
+pieces of length at most $1/m$. It follows that
+\[
+ \|f-f*J_m\|_\infty\le
+  \omega(f,1/m)\int(1+m|v|)J_m(v)\,dm_{2\pi}(v)
+  \le C'\omega(f,1/m).
+\]
+Choose $m=\lfloor n/2\rfloor+1$ and transport the estimate to
+$\mathbb T_T$. The arc length corresponding to $1/m$ is
+$T/(2\pi m)\le T/n$. The convolution is a polynomial of
+degree at most $n$. It is real when $f$ is real. For either field, a H\"older
+bound $|f(x)-f(y)|\le H\,d(x,y)^\alpha$ gives
+$E_n(f)\le CH(T/n)^\alpha$ by this direct estimate.
+
+\mgWork{040}Conversely choose polynomials $P_j$ of degree at most $2^j$
+with $\|P_j-f\|_\infty\le A2^{-\alpha j}$, increasing $A$
+to cover finitely many low frequencies and a choice within
+the infimum. Put $Q_j=P_j-P_{j-1}$ for $j\ge1$. Then
+$\|Q_j\|_\infty\le C_\alpha A2^{-\alpha j}$ and Bernstein gives
+$\|Q_j'\|_\infty\le C_{\alpha,T} A2^{(1-\alpha)j}$.
+For arc distance $0<h\le T/2$, choose $J\ge1$ with
+$T2^{-J-1}<h\le T2^{-J}$. Summing
+$h\|Q_j'\|_\infty$ for $1\le j\le J$ gives a bound
+$C_{\alpha,T}Ah^\alpha$, since the geometric sum has ratio
+$2^{1-\alpha}>1$. The high-frequency tail
+$2\|f-P_J\|_\infty$ has the same bound. The increment of $P_0$
+is bounded by $h\|P_0'\|_\infty$ and hence by a constant times
+$h^\alpha$. The entire increment is $O(h^\alpha)$.
+
+\mgWork{052}For $a<b$, let $c=(a+b)/2$, $d=(b-a)/2$, and put
+$F(v)=f(c+d\cos v)$. This is even and $2\pi$-periodic.
+Its modulus satisfies $\omega(F,s)\le\omega(f,ds)$ since
+cosine is $1$-Lipschitz with respect to circle distance.
+The even kernel $J_m$ gives an even approximant, hence a finite
+cosine sum. Each $\cos(kv)=T_k(\cos v)$ is a polynomial in
+$\cos v$ of degree $k$. Substitution gives an algebraic
+polynomial on $[a,b]$ with the same uniform error. Use the
+angular estimate with step $1/m$ and $d/m\le(b-a)/n$.
+On a singleton constant approximation is exact even at degree
+zero. Taking the larger of the two direct constants suffices for
+both estimates since the moduli are nonnegative.
+\end{proof}
+
+The alternation criterion is the one for real approximation on a
+real interval. The periodic inverse statement uses
+$0<\alpha<1$ because its derivative series involves the factor
+$2^{1-\alpha}$. The direct algebraic estimate only uses the
+cosine change of variable. The converse at algebraic endpoints
+requires different smoothness scales and is treated separately
+in the approximation literature. See \cite[Chapter~3, Sections~1--6,
+Chapter~4, Section~1, and Chapters~7--8]{devore-lorentz} and
+\cite[Section~3.11(i)]{dlmf}.

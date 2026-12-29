@@ -1,0 +1,398 @@
+\chapter[Formal series and recurrences]{Formal power series and linear recurrences}
+\label{p204:ch02}
+
+\section{Coefficient algebra}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Ordinary and exponential generating series]\label{p204:W10}\mgFlag{020}\mgRule \mgWork{020}
+%
+Over a commutative ring \(R\) with identity, a formal power series
+is a sequence of coefficients, written \(\sum_{n\ge0}a_nz^n\).
+Write \([z^n]A=a_n\). The ordinary generating function of
+\((a_n)\) is this formal series. When \(R\) is a commutative
+\(\mathbb Q\)-algebra, for example a field of characteristic zero,
+its exponential generating function is \(\sum_{n\ge0}a_nz^n/n!\).
+Equality means equality of coefficients.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Products and differentiation]\label{p204:W11}\mgFlag{021}\mgRule
+The Cauchy product and formal derivative satisfy
+\[
+ [z^n](AB)=\sum_{i=0}^n a_i b_{n-i},\qquad
+ [z^n]A'=(n+1)a_{n+1},\qquad (AB)'=A'B+AB'.
+\]
+Over a \(\mathbb Q\)-algebra the exponential series for two
+sequences multiply to give the exponential series for
+\(c_n=\sum_{i=0}^n\binom ni a_i b_{n-i}\).
+\end{proposition}
+\begin{proof}\mgWork{021}
+The coefficient of degree \(n\) in the distributive product uses
+exactly pairs of exponents totaling \(n\). Associativity follows
+because a triple product sums over all triples of nonnegative
+exponents totaling \(n\). Differentiation is defined on monomials
+by \((z^k)'=kz^{k-1}\), with derivative zero at \(k=0\).
+In the coefficient of degree \(n\) of the derivative of \(AB\),
+each pair of exponents totaling \(n+1\) receives the factor \(n+1\).
+In \(A'B+AB'\) the same pair receives the sum of its two exponents.
+For exponential series, multiply the Cauchy coefficient by \(n!\);
+the factor is \(n!/(i!(n-i)!)=\binom ni\).
+\end{proof}
+
+\mgSet{\mgFlag{022}\mgRule Substituting a series of order at least one\\*\mgFlag{023}\mgRule Multiplicative inversion of a series\\*\mgFlag{024}\mgRule Reversion under composition}
+\begin{theorem}[Substitution and the two kinds of inverse]\label{p204:W12}
+%
+If \(B(0)=0\), the composition \(A(B)=\sum_{j\ge0}a_jB^j\)
+is a formal series. A series \(A\) is multiplicatively invertible
+if and only if \(A(0)\) is a unit. Among zero-constant series,
+\(B\) is compositionally invertible if and only if \([z]B\)
+is a unit.
+\end{theorem}
+\begin{proof}\mgWork{022}
+Since \(B\in zR[[z]]\), its \(j\)-th power belongs to
+\(z^jR[[z]]\), so only \(j\le n\) contributes to degree \(n\).
+In particular
+\[
+ [z^n]A(B)=\sum_{j=0}^n a_j[z^n]B^j,\qquad [z^0]A(B)=a_0 .
+\]
+Thus \(A(z)=A\) under substitution of the identity series,
+\(z(B)=B\), and \(r(B)=r\) for a constant series \(r\).
+If \(C(0)=0\) as well, the identity
+\((A(B))(C)=A(B(C))\) follows by taking both sides modulo
+\(z^{n+1}\), where all substitutions reduce to polynomials
+and preserve the ideal \((z^{n+1})\). The same truncation
+argument gives
+\[
+ (A+D)(B)=A(B)+D(B),\quad
+ (AD)(B)=A(B)D(B),\quad
+ (A(B))'=A'(B)B'.
+\]
+For the latter, to determine the derivative through degree \(n\)
+truncate the original series through degree \(n+1\), apply the
+polynomial chain rule, and compare coefficients.
+
+\leavevmode\mgWork{023}\ignorespaces The constant coefficient of \(AA^{-1}\) must be one. If \(a_0\)
+is a unit, set \(c_0=a_0^{-1}\) and define
+\[
+ c_n=-a_0^{-1}\sum_{i=1}^n a_i c_{n-i}\quad(n\ge1).
+\]
+This gives \(AC=1\), and commutativity gives \(CA=1\).
+\mgWork{024}For the compositional assertion, write
+\(B=b_1z+b_2z^2+\cdots\). Even a right inverse with zero constant
+satisfies \(b_1 c_1=1\) by comparison in degree one.
+Thus \(b_1\) is a unit and \(c_1=b_1^{-1}\).
+Assume \(b_1\) is a unit. In the equation \(B(C)=z\), the
+coefficient of \(z^n\) is \(b_1 c_n\) plus a polynomial in
+\(c_1,\ldots,c_{n-1}\). Thus there is a unique zero-constant
+right inverse \(C\). Its linear term is a unit, so the same
+construction gives \(C(D)=z\). Associativity yields
+\(D=(B(C))(D)=B(C(D))=B\), showing that \(C\) is a left
+inverse also.
+\end{proof}
+
+\section{Recurrences and rationality}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Existence and uniqueness from initial data]\label{p204:W13}\mgFlag{025}\mgRule
+%
+Fix \(r\ge1\), \(c_0,\ldots,c_{r-1}\in R\), and \(r\) initial
+values \(a_0,\ldots,a_{r-1}\in R\). There is exactly one sequence
+satisfying
+\[
+ a_{n+r}=\sum_{j=0}^{r-1}c_j a_{n+j}\quad(n\ge0)
+\]
+with these initial values.
+The solution space for fixed \(c_j\) is an \(R\)-module,
+with characteristic polynomial
+\(\chi(t)=t^r-\sum_{j<r}c_jt^j\). Taking the first \(r\) entries
+gives a linear isomorphism onto \(R^r\).
+\end{proposition}
+\begin{proof}\mgWork{025}
+At step \(n\), the right side uses only entries with index
+less than \(n+r\). It defines the new entry from previously
+defined ones. Two sequences with the same first \(r\) entries
+then agree at every subsequent index by induction.
+The equations are homogeneous and linear, so their common
+solution set is a submodule, and taking initial values is linear.
+The recursion just proved gives the inverse. In particular the
+module is free of finite rank \(r\) over a nonzero ring and
+has dimension \(r\) over a field. With empty initial data the
+order-zero convention \(a_n=0\) gives the zero module and
+\(\chi=1\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The rational ordinary generating function]\label{p204:W14}\mgFlag{026}\mgRule
+%
+For a sequence as in Proposition~\ref{p204:W13}, let
+\[
+ Q(z)=1-\sum_{j=0}^{r-1}c_jz^{r-j},\qquad A(z)=\sum_{n\ge0}a_nz^n.
+\]
+Then \(QA=P\) where \(P\in R[z]\) has degree less than \(r\)
+and is determined by the \(r\) initial values.
+In particular \(A=P/Q\), with \(Q(0)=1\).
+\end{proposition}
+\begin{proof}\mgWork{026}
+The coefficient of \(z^{n+r}\) in \(QA\) is the left side
+of the recurrence minus its right side. It is zero for \(n\ge0\).
+The coefficients of degrees \(0,\ldots,r-1\) in \(QA\) use only
+the initial entries. Thus \(P=\sum_{i<r}([z^i]QA)z^i\)
+is the unique polynomial satisfying the identity, since equality
+as series determines all its coefficients. In order zero the
+corresponding truncation is zero and \(Q=1\).
+Theorem~\ref{p204:W12}
+makes division by \(Q\) well defined.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Distinct characteristic roots]\label{p204:W15}\mgFlag{027}\mgRule
+Let \(R=K\) be a field and suppose that
+\[
+ \chi(t)=t^r-\sum_{j=0}^{r-1}c_jt^j
+\]
+has \(r\) distinct roots \(\lambda_1,\ldots,\lambda_r\) in \(K\).
+Every solution in Proposition~\ref{p204:W13} is a unique linear
+combination of \((\lambda_i^n)_{n\ge0}\), with \(\lambda_i^0=1\)
+also when \(\lambda_i=0\).
+\end{theorem}
+\begin{proof}\mgWork{027}
+For each root, multiplying \(\chi(\lambda_i)=0\) by
+\(\lambda_i^n\) verifies the recurrence, including \(n=0\)
+when the root is zero. On the first \(r\) entries the \(r\)
+sequences form the columns of the Vandermonde matrix with rows
+indexed by exponents \(0,\ldots,r-1\).
+Evaluation of polynomials of degree below \(r\) at the roots is
+the transpose map. It is onto, since for each \(i\) the polynomial
+\(\prod_{j\ne i}(t-\lambda_j)/(\lambda_i-\lambda_j)\) has
+values one at \(i\) and zero at all other roots. The matrix is
+square and hence invertible. Each set of initial values is matched
+uniquely, and Proposition~\ref{p204:W13} extends equality to the
+full sequence.
+\end{proof}
+
+\mgSet{\mgFlag{028}\mgRule Rational series and eventual recurrence\\*\mgFlag{029}\mgRule Shift on a root sequence\\*\mgFlag{030}\mgRule Bases for recurrences with repeated roots\\*\mgFlag{031}\mgRule Exponential polynomials in characteristic zero}
+\begin{theorem}[Eventual recurrence and roots of arbitrary multiplicity]\label{p204:W16}
+%
+Over a field \(K\), an ordinary generating series is a quotient
+of polynomials with denominator of constant term one if and
+only if its sequence eventually satisfies a homogeneous
+constant-coefficient recurrence. If a recurrence starts at
+index \(0\) and its characteristic polynomial splits as
+\(\chi(t)=\prod_\lambda (t-\lambda)^{m_\lambda}\)
+over a finite set of distinct roots with \(m_\lambda>0\), a basis of
+the solution space is
+\[
+ b_{\lambda,j}(n)=[z^n]\frac{z^j}{(1-\lambda z)^{j+1}},
+ \qquad 0\le j<m_\lambda .
+\]
+For \(n\ge j\) this value is \(\binom nj\lambda^{n-j}\), with
+value zero for \(n<j\). Here the integer binomial coefficient
+is mapped into \(K\). When \(\lambda=0\), the series is \(z^j\).
+In characteristic zero and for \(\lambda\ne0\), the corresponding
+generalized root space within the solution space consists of
+sequences \(P(n)\lambda^n\) with \(\deg P<m_\lambda\),
+with \(P\in K[t]\) unique.
+%
+\end{theorem}
+\begin{proof}\mgWork{028}
+If \(QA=P\) with \(Q(0)=1\), let \(s=\deg Q\).
+For each index \(n\ge s\) above \(\deg P\), the coefficient
+identity reads \(a_n=-\sum_{i=1}^s [z^i]Q\,a_{n-i}\).
+If \(s=0\), the sequence is eventually zero and satisfies
+the order-one recurrence with zero coefficient there.
+Conversely an eventual recurrence gives a polynomial \(Q\)
+as in Proposition~\ref{p204:W14}, and \(QA\) has only finitely
+many potentially nonzero coefficients.
+
+\mgWork{029}For the root formula, expanding \((1-\lambda z)^{-(j+1)}\)
+as a product of geometric series gives the binomial coefficient.
+Indeed the coefficient of degree \(n-j\) counts decompositions
+of \(n-j\) into \(j+1\) ordered nonnegative parts, in bijection
+with placements of \(j\) separators among \(n\) positions.
+Let \(S\) denote the left shift \(Sa(n)=a(n+1)\).
+Pascal's identity gives
+\[
+ (S-\lambda)b_{\lambda,0}=0,\qquad
+ (S-\lambda)b_{\lambda,j}=b_{\lambda,j-1}\quad(j\ge1).
+\]
+This includes \(\lambda=0\), when a unit spike at \(j\) shifts
+to a spike at \(j-1\), or to zero when \(j=0\).
+\mgWork{030}In particular \((S-\lambda)^{j+1}b_{\lambda,j}=0\).
+The solution space is \(\ker\chi(S)\), since its defining
+recurrence is precisely the vanishing of each coordinate
+of \(\chi(S)a\). Thus each proposed vector is a solution.
+For fixed \(\lambda\) the sequences are independent because
+their first \(m_\lambda\) entries form a triangular matrix
+with diagonal entries one. On their span \(S=\lambda I+N\)
+where \(N\) is nilpotent. For another root \(\mu\ne\lambda\),
+\((S-\mu)\) on this span is invertible, by the finite geometric
+inverse of \((\lambda-\mu)I+N\).
+In a linear relation among the root spans, applying
+\(\prod_{\mu\ne\lambda}(S-\mu)^{m_\mu}\) kills all other
+spans and is invertible on the \(\lambda\)-span. Thus the spans
+are independent together. This independence argument works for
+any finite set of distinct scalars and any lengths of these chains,
+even before specifying a recurrence. In the split case comparison
+of degrees gives \(\sum_\lambda m_\lambda=r\), the solution
+dimension by Proposition~\ref{p204:W13}. The family therefore gives
+a unique expansion of every solution. Within this direct sum,
+the vectors killed by some power of \(S-\lambda\) are precisely
+the \(\lambda\)-span, since \(S-\lambda\) is invertible on each
+other summand.
+%
+\mgWork{031}If the characteristic is zero and \(\lambda\ne0\), each
+\(\lambda^{-j}\binom nj\) is a polynomial of degree \(j\) with
+nonzero leading coefficient, and those polynomials form a
+basis of degrees below \(m_\lambda\).
+They give the claimed description after multiplication by
+\(\lambda^n\), including \(n<j\) where the falling factorial
+vanishes. Equality of two such sequences implies equality of
+the polynomials on all nonnegative integers by division by
+\(\lambda^n\). These are infinitely many distinct field elements. This argument
+describes the span for any chain length \(m\), independently of the
+recurrence. For \(m=0\) the empty family spans zero and the only
+polynomial of degree less than zero is the zero polynomial.
+\end{proof}
+
+\mgSet{\mgFlag{032}\mgRule Directed walks with indexed arcs\\*\mgFlag{033}\mgRule A formal geometric series of matrices\\*\mgFlag{034}\mgRule Rationality via the adjugate\\*\mgFlag{035}\mgRule Transfer matrices count weighted walks}
+A finite directed graph has finite vertex and arc sets \(V,A\)
+with tail and head maps \(\tau,\eta:A\to V\). Distinct arcs
+can have identical or reversed endpoints, and loops are allowed.
+A walk from \(x\) to \(y\) of length \(n\) consists of vertices
+\(x=x_0,\ldots,x_n=y\) and original arcs \(a_1,\ldots,a_n\)
+such that \((\tau(a_i),\eta(a_i))=(x_{i-1},x_i)\).
+\mgWork{032}The arc list thus determines the consecutive pairs in the
+vertex list of length \(n+1\). A single arc gives a one-step
+walk. Concatenation at a shared endpoint joins the arc lists
+and the vertex lists, omitting the final vertex of the first
+list in the latter operation. The common endpoint thus occurs
+only once at the join, so the consecutive vertex pairs still
+agree with the concatenated list of arc endpoints. Lengths add. For weights in
+a commutative monoid the product along the arc list multiplies
+under concatenation, with weight one on the empty walk at \(x\).
+
+A vertex is reachable from \(x\) if a walk leads there.
+A path has no repeated vertices. A closed walk has equal
+endpoints, and a directed simple cycle is a positive-length
+closed walk with a chosen starting vertex and no repetitions
+after the last vertex is omitted. A loop is such a cycle.
+The empty walk is a path but is not a cycle. Acyclic means
+having no such cycle. For any real arc loads \(f_a\) write
+\[
+ \operatorname{div}_f(x)
+ =\sum_{\tau(a)=x}f_a-\sum_{\eta(a)=x}f_a .
+\]
+A loop occurs once in each sum.
+
+\begin{proposition}[Transfer matrices]\label{p204:W17}
+For a finite square matrix \(M\) over a commutative ring,
+\((I-zM)^{-1}=\sum_{n\ge0}M^n z^n\).
+Each entry is a rational series over a field. If \(M_{uv}\)
+is the total weight of arcs \(u\to v\) in a finite directed
+weighted graph, \((M^n)_{uv}\) is the sum of the products
+of weights of all \(n\)-step walks from \(u\) to \(v\).
+\end{proposition}
+\begin{proof}\mgWork{033}
+The entrywise operation \((zM)_{ij}=zM_{ij}\) makes sense for
+any index set. For a finite index set, multiplying the displayed series by \(I-zM\) on either side
+cancels every positive-degree coefficient and gives \(I\) in degree zero.
+\mgWork{034}The adjugate identity gives the same inverse
+as \(\operatorname{adj}(I-zM)/\det(I-zM)\), whose denominator
+has constant term one. The adjugate identity follows by
+cofactor expansion in the diagonal entries of the matrix
+product and expansion of a determinant with two equal rows or columns in the off-diagonal entries.
+\mgWork{035}For positive length the list of all walks
+is obtained by choosing the first arc and appending any shorter walk
+of the required remaining length from its head. Removing the first arc
+recovers this choice uniquely. The walk assertion follows from the matrix product by induction on \(n\),
+partitioning walks by their penultimate vertex and last arc.
+The power \(M^0=I\) represents the empty walks at the vertices.
+There is one such walk at \(u=v\) and none between distinct
+vertices. For fixed \(u,v,n\) the walk set is finite, since
+the \(n\)-letter arc word together with \(u\) fixes the walk.
+Parallel arcs give separate last-arc choices. Consequently the
+ordinary series of the sums of walk weights from \(u\) to \(v\)
+is exactly the \((u,v)\) entry of the inverse.
+The empty matrix case has no entries to assert.
+\end{proof}
+
+\section{Lagrange inversion}
+
+\mgSet{\mgFlag{036}\mgRule Solving an implicit formal equation\\*\mgFlag{037}\mgRule Change of variable for formal residues\\*\mgFlag{038}\mgRule Lagrange inversion}
+\begin{theorem}[Lagrange--Bürmann inversion]\label{p204:W18}
+Let \(R\) be a commutative \(\mathbb Q\)-algebra, and let
+\(\phi,H\in R[[z]]\) with \(\phi(0)\) a unit.
+There is a unique \(F\in zR[[z]]\) such that \(F=z\phi(F)\).
+For \(n\ge1\),
+\[
+ [z^n]H(F(z))=\frac{1}{n}[u^{n-1}]H'(u)\phi(u)^n .
+\]
+\end{theorem}
+\begin{proof}\mgWork{036}
+Define \(g(u)=u/\phi(u)\). Its linear coefficient is the inverse
+of \(\phi(0)\). By Theorem~\ref{p204:W12} it has a unique
+compositional inverse \(F\), and \(g(F(z))=z\) is equivalent
+to \(F=z\phi(F)\).
+
+\mgWork{037}First work over any commutative ring. A formal Laurent series
+\(L=\sum_{k\ge b}l_kz^k\) has an integer lower bound \(b\).
+Write \(\operatorname{res}_z L=l_{-1}\), taking omitted
+coefficients as zero. For \(g=uU(u)\) with \(U(0)\) a unit,
+\(U\) is a unit of the power series ring by Theorem~\ref{p204:W12}.
+For \(k\in\mathbb Z\) put \(g^k=u^k U^k\), using that unit
+for negative powers. Then \(g^0=1,\ g^1=g\) and
+\(g^i g^j=g^{i+j}\), so \(g^{-k}\) inverts \(g^k\).
+No term of \(g^k\) has degree below \(k\). Define
+\[
+ [u^n]L(g)=\sum_{b\le k\le n} l_k [u^n]g^k .
+\]
+This has lower bound \(b\), is independent of that bound, and
+depends only on the indicated finite range of coefficients
+of \(L\). It sends \(rz^j\) to \(rg^j\) and agrees with ordinary
+power series substitution. It preserves products, since for lower
+bounds \(b,d\) only finitely many pairs \(i\ge b,\ j\ge d\)
+with \(i+j\le n\) occur at degree \(n\), and their powers
+multiply by addition of exponents. In particular multiplying
+\(L\) by \(z^j\) multiplies \(L(g)\) by \(g^j\).
+
+The derivative has coefficient \((n+1)l_{n+1}\) at degree \(n\),
+hence zero residue. The finite pair computation in
+Proposition~\ref{p204:W11} still gives the product rule, so
+\((g^k)'=kg^{k-1}g'\) for positive \(k\), for zero, and then
+for negative \(k\) by differentiating \(g^k g^{-k}=1\).
+Return now to our \(\mathbb Q\)-algebra.
+%
+For any \(g=uU(u)\) with \(U(0)\) a unit, we have
+\[
+ \operatorname{res}_u L(g(u))g'(u)=\operatorname{res}_z L(z).
+\]
+To prove this, it suffices to check monomials \(L(z)=z^k\):
+only finitely many terms can contribute to the residue because
+the least possible exponent of \(g^k g'\) is at least \(k\).
+If \(k\ne-1\), \(g^k g'=(g^{k+1})'/(k+1)\) has zero residue.
+This division uses the image of \(1/(k+1)\) in \(R\).
+If \(k=-1\), then
+%
+%
+%
+%
+\(g'/g=u^{-1}+U'/U\) and \(U'/U\) is an ordinary power series.
+This proves the substitution identity.
+
+\mgWork{038}Differentiate \(H(F(z))\), then express the coefficient as a residue.
+The substitution identity gives
+\[
+\begin{aligned}
+ n[z^n]H(F(z))
+ &=\operatorname{res}_z z^{-n}H'(F(z))F'(z)\\
+ &=\operatorname{res}_u g(u)^{-n}H'(u)F'(g(u))g'(u)\\
+ &=\operatorname{res}_u u^{-n}H'(u)\phi(u)^n .
+\end{aligned}
+\]
+The last step uses \(F'(g(u))g'(u)=1\) and \(g=u/\phi\).
+Reading the coefficient and dividing by \(n\) proves the assertion.
+\end{proof}
+
+For comparison, see \cite[Chapter 7]{GKP},
+\cite[Sections 4.1, 4.3, and 4.7]{Stanley}, and
+\cite[Appendix A.6]{FS}.

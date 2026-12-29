@@ -1,0 +1,878 @@
+\chapter{Laplace's Equation and Potential Theory}
+\label{chap:pde-potential}
+
+Write \(\omega_{n-1}=|S^{n-1}|\) for surface measure of the
+unit sphere. The volume of \(B(0,r)\) is
+\(\omega_{n-1}r^n/n\). In one dimension the sphere consists of
+two endpoints, each with weight one. The notation \(\dashint\)
+is the integral divided by the measure of the set of integration.
+
+\section{Fundamental solutions and Newtonian potentials}
+\label{pde:L01}
+
+\mgSet{\mgFlag{017}\mgRule The fundamental solution for \(-\Delta\)\\*\mgFlag{018}\mgRule Newton potentials of smooth sources}
+\begin{theorem}[Normalized fundamental solutions]\label{thm:pde-laplace-fundamental}
+%
+The following locally integrable functions satisfy
+\(-\Delta\Phi=\delta_0\) in distributions:
+\[
+ \Phi(x)=
+ \begin{cases}
+  -|x|/2, & n=1,\\
+  -\dfrac1{2\pi}\log|x|, & n=2,\\[1mm]
+  \dfrac{|x|^{2-n}}{(n-2)\omega_{n-1}}, & n\ge3.
+ \end{cases}
+\]
+The value at the origin may be set to zero or any other
+real number without changing the distribution, since a point
+is null in every positive dimension. Here \(\delta_0(\varphi)=\varphi(0)\).
+If \(f\in C_c^\infty(\mathbb R^n)\), then \(u=\Phi*f\) is smooth
+and satisfies \(-\Delta u=f\). The distribution identity
+\(-\Delta(\Phi*F)=F\) also holds for a compactly supported
+distribution \(F\).
+\end{theorem}
+\begin{proof}\mgWork{017}
+In dimension one the slopes of \(-|x|/2\) are \(1/2\) and
+\(-1/2\) on the two sides of zero. Their jump is \(-1\);
+integration by parts on the two half-lines gives the assertion.
+For \(n\ge2\), direct differentiation of the radial functions
+gives \(\Delta\Phi=0\) off zero and
+\(\partial_r\Phi(r)=-1/(\omega_{n-1}r^{n-1})\).
+Hence the flux of \(\nabla\Phi\) out of every centered ball is
+\(-1\), also in dimension one where the two outward derivatives
+are both \(-1/2\).
+Local integrability follows in polar coordinates, including
+the logarithm at zero. Take a test \(\varphi\) supported inside
+a large ball and apply Green's identity on the annulus
+\(\epsilon<|x|<R\). The outer term is zero. On the inner sphere
+the outward normal of the annulus is \(-\partial_r\), hence
+\[
+ \int_{|x|>\epsilon}\Phi(-\Delta\varphi)\,dx
+ =\dashint_{|x|=\epsilon}\varphi\,dS
+      -\int_{|x|=\epsilon}\Phi\,\partial_\nu\varphi\,dS.
+\]
+The first term tends to \(\varphi(0)\). The second is
+\(O(\epsilon)\) in \(n\ge3\) and \(O(\epsilon|\log\epsilon|)\)
+in \(n=2\), and the omitted volume term tends to zero by local
+integrability. This proves the sign and normalization.
+
+\mgWork{018}For smooth compact \(f\), in
+\(\int\Phi(y)f(x-y)\,dy\) all derivatives can fall on \(f\).
+On any compact \(x\)-set the integrals are over one bounded
+\(y\)-set, and local integrability gives differentiation
+by dominated convergence. Testing the fundamental solution against
+\(y\mapsto f(x-y)\) now gives \(-\Delta u(x)=f(x)\).
+For compactly supported \(F\), let \(\eta\) be a smooth compact
+cutoff equal to one near \(\supp F\). Set
+\[
+ \langle\Phi*F,\varphi\rangle
+ =\left\langle T_\Phi(x),\
+    \left\langle F(y),\eta(y)\varphi(x+y)\right\rangle\right\rangle .
+\]
+The inner test in \(x\) is independent of the cutoff and supported
+in \(\supp\varphi-\supp F\). Differentiation in the test topology
+gives its smoothness. For each fixed test support the resulting
+seminorms are controlled by finitely many seminorms of \(\varphi\),
+so this is a distribution. A derivative transfers to either
+factor since the \(x\) and \(y\) derivatives of \(\varphi(x+y)\)
+coincide and derivatives of \(\eta\) vanish near \(\supp F\)
+\cite[units 087 and 091]{P102}.
+%
+%
+%
+Consequently \(-\Delta(\Phi*F)=\delta_0*F=F\).
+\end{proof}
+
+In particular the two-dimensional normalization has a logarithmic
+growth at infinity, and the identity is local in distributions.
+See \cite[Section 2.2.1]{Evans}, \cite[Section 4.1]{GT},
+and \cite[Section 4.3]{AG}.
+
+\section{Mean values and Weyl's lemma}
+\label{pde:L02}
+
+A function is harmonic on an open set if it is \(C^2\) and
+\(\Delta u=0\) there. All statements below are local on each
+connected component.
+
+\mgSet{\mgFlag{019}\mgRule Spherical and solid mean values\\*\mgFlag{020}\mgRule Weyl's lemma for distributions}
+\begin{theorem}[Mean values and distributional harmonicity]\label{thm:pde-mean-weyl}
+%
+For a harmonic function on a neighborhood of
+\(\overline B(a,r)\),
+\[
+ u(a)=\dashint_{\partial B(a,r)}u\,dS
+     =\dashint_{B(a,r)}u\,dx .
+\]
+Conversely a continuous function satisfying either mean-value
+identity whenever \(\overline B(a,r)\subset\Omega\) is harmonic.
+Every distribution \(U\) with \(\Delta U=0\) is represented
+by a smooth harmonic function.
+\end{theorem}
+\begin{proof}\mgWork{019}
+Set \(M(s)=\omega_{n-1}^{-1}\int_{S^{n-1}}u(a+s\theta)\,dS_\theta\).
+By the cone description, including the two atoms when \(n=1\),
+this uses the pushforward of polar surface measure. For
+\(s>0\) the dilation factor cancels in the normalized average
+and \(M(s)\) is the sphere average (in dimension one the
+arithmetic mean of the two endpoint values). This change
+of variables is invertible, so also preserves integrability
+in both directions. For \(u\) integrable on the ball, polar
+integration gives
+\[
+ \int_{B(a,r)}u=\omega_{n-1}\int_0^r s^{n-1}M(s)\,ds .
+\]
+For continuous \(u\) on the open set containing the closed
+ball, its radius derivative at \(r>0\) is the sphere integral.
+Both averages tend to \(u(a)\) as the radius shrinks, since
+their errors are bounded by the oscillation on the closed ball.
+Thus vanishing of all small ball integrals detects the zero
+function. For \(C^1\) data, differentiating the angular integral
+averages \(\nabla u(a+s\theta)\cdot\theta\), even at zero,
+where this average vanishes by reflection. Compactness permits
+differentiation, and for \(C^2\) data the divergence of the
+gradient is the trace of the Hessian. All these linear identities
+hold componentwise for complex functions.
+For \(s>0\), differentiation and the divergence theorem give
+\[
+ M'(s)=\frac{1}{\omega_{n-1}s^{n-1}}
+                 \int_{B(a,s)}\Delta u\,dx .
+\]
+This also holds for \(n=1\) by the ordinary fundamental theorem of
+calculus. If \(u\) is harmonic, \(M(s)\) is constant and its
+limit at zero is \(u(a)\). Integrating the spherical mean in
+the radial variable gives the ball mean.
+
+A continuous function with the ball identity has the sphere
+identity by differentiating the equality
+\(\int_{B(a,s)}u=|B(a,s)|u(a)\) in \(s>0\). Thus it suffices to
+start with sphere identities. Convolving with a smooth
+radial unit-mass kernel of sufficiently small support preserves
+the function locally, because the convolution is a radial
+weighted average of the sphere means. It follows that the function
+is smooth. Taylor expansion at each center shows that the
+spherical mean has increment
+\((s^2/(2n))\Delta u(a)+o(s^2)\): the linear and mixed
+terms average to zero and the average of \(\theta_i^2\) is \(1/n\).
+Hence \(\Delta u=0\).
+
+\mgWork{020}For a distribution, first mollify at scale \(\epsilon\) on
+relatively compact subregions. The functions \(U_\epsilon\)
+are smooth harmonic where the convolution is defined, since
+derivatives commute. This works with any compact smooth
+kernel on its convolution domain, by testing the distribution
+against translated reflected kernels. On a smaller subregion fix \(s>0\) such
+that all translations by a ball of radius \(2s\) stay inside
+the original region. A fixed smooth radial unit kernel \(\rho_s\)
+supported in the radius-\(s\) ball satisfies
+\(U_\epsilon*\rho_s=U_\epsilon\) there for \(\epsilon<s\).
+Pass to distributions, moving the convolution to test functions
+whose translated supports remain inside. Thus \(U=U*\rho_s\)
+on the smaller region. The convolution with this test kernel
+is smooth, as follows by differentiating the translated kernel
+in the distribution pairing. The local representatives agree on
+overlaps because they induce the same distribution. Their
+Laplacians vanish pointwise.
+\end{proof}
+
+This is Weyl's lemma in the form used below for harmonic remainders.
+Compare \cite[Sections 1.2--1.3]{AG}, \cite[Sections 2.2 and 2.7]{GT},
+and \cite[Section 2.2]{Evans}.
+
+\section{Derivative bounds, Liouville, and analyticity}
+\label{pde:L03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Interior derivative estimate and Liouville]\label{prop:pde-harmonic-derivatives}\mgFlag{021}\mgRule
+%
+For harmonic \(u\) on a neighborhood of \(\overline B(a,r)\),
+\[
+ |\partial^\alpha u(a)|
+ \le C_{n,\alpha}r^{-n-|\alpha|}
+                      \int_{B(a,r)}|u(y)|\,dy .
+\]
+A real harmonic function on all of \(\mathbb R^n\) bounded
+above or below is constant.
+\end{proposition}
+\begin{proof}\mgWork{021}
+Choose a fixed smooth radial unit kernel supported in the unit
+ball and scale it by \(r\). On a neighborhood of \(a\) the
+convolution represents \(u\) by the mean-value identity.
+Move the derivatives to the kernel, whose sup norm after
+\(\alpha\) derivatives is bounded by
+\(C_{n,\alpha}r^{-n-|\alpha|}\).
+For Liouville, if \(u\le M\) apply the estimate with
+\(|\alpha|=1\) to the nonnegative harmonic function \(M-u\).
+The integral of that function on \(B(a,r)\) is its value at
+\(a\) times the ball volume. Let \(r\to\infty\) to obtain
+zero gradient everywhere. Apply the upper-bound case to \(-u\)
+for a lower bound.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Analyticity and continuation]\label{cor:pde-harmonic-analytic}\mgFlag{025}\mgRule
+%
+Harmonic functions are real analytic. Two harmonic functions
+on a connected open set that agree on a nonempty open subset
+agree on the whole set.
+\end{corollary}
+\begin{proof}\mgWork{025}
+In dimension one a harmonic function is locally affine.
+For \(n\ge2\), use the Poisson representation proved in
+Section~\ref{pde:L05} on a sphere of radius \(r\) centered
+at any interior point \(a\). For \(h=x-a\), the denominator
+factor apart from \(r^n\) is
+\[
+ \bigl(1-2(\zeta-a)\cdot h/r^2+|h|^2/r^2\bigr)^{-n/2}.
+\]
+In a sufficiently small coordinate polydisc, the sum of the
+absolute values of the coefficients of the nonconstant
+polynomial inside the parentheses, evaluated at the radii,
+is bounded by \(2\|h\|_1/r+\|h\|_1^2/r^2<1\).
+The binomial series therefore converges absolutely as a
+power series in \(h\), uniformly in \(\zeta\) on the sphere
+on a smaller polydisc. Multiplying by the polynomial
+numerator and integrating term by term proves analyticity.
+For the continuation assertion consider the difference. The
+set of points where all its derivatives, including the function,
+are zero is relatively closed by continuity. It is open by
+the convergent local Taylor series, and contains the given open
+subset. Connectedness completes the proof.
+\end{proof}
+
+\section{Subharmonicity and the maximum principles}
+\label{pde:L04}
+
+\mgSet{\mgFlag{022}\mgRule Subharmonic functions and maxima}
+\begin{definition}
+For \(n\ge2\), a subharmonic function on \(\Omega\) is an upper
+semicontinuous \(u:\Omega\to[-\infty,\infty)\) which is not
+identically \(-\infty\) on any component and satisfies
+\[
+ u(a)\le \dashint_{\partial B(a,r)}u\,dS
+ \qquad(\overline B(a,r)\subset\Omega).
+\]
+The extended integral is defined since \(u\) is bounded above
+on each compact sphere.
+More explicitly, upper semicontinuity gives Borel measurability
+and, by a finite cover, a finite upper bound \(M\) on each compact subset, in particular on each closed
+interior ball. Thus the positive part has finite integral for
+either measure on the ball or its sphere. With either normalized measure \(\mu\) we take
+\(\int u\,d\mu=M-\int(M-u)\,d\mu\). This lies in
+\([-\infty,\infty)\), is independent of the bound, and agrees
+with the ordinary mean for integrable \(u\).
+Indeed the same expression is the integral of the positive
+part minus that of the negative part, by adding the finite
+positive part on both sides. For any integrable real function
+this difference is the ordinary integral, so scaling by the
+reciprocal total mass agrees in both conventions (set the
+factor to zero at zero or infinite mass).
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Comparison and maximum principles]\label{thm:pde-subharmonic-comparison}\mgFlag{024}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{022}.}\enspace
+%
+The sphere submean condition can equivalently be replaced by
+the ball submean condition on every such ball, or by the
+following comparison condition: a harmonic function in a ball
+\(D\Subset\Omega\), continuous on its closure, that dominates
+the interior boundary upper limits of \(u\), dominates \(u\)
+throughout \(D\).
+If a subharmonic function attains its finite maximum at an
+interior point of a component, it is constant on that component.
+If \(\Omega\) is bounded and
+\(\limsup_{x\to\zeta,\ x\in\Omega}u(x)\le M\) on \(\partial\Omega\),
+then \(u\le M\). For real \(C^2\) functions the submean condition
+is equivalent to \(\Delta u\ge0\).
+\end{theorem}
+\begin{proof}
+\mgWork{022}The sphere condition implies the ball condition by polar
+integration. On a compact ball, apply the nonnegative integral
+form of Fubini to a common upper bound minus \(u\);
+this justifies the assertion for extended values.
+Suppose the ball condition holds and \(u(a)=m\) is a finite
+maximum on a connected component. On every sufficiently
+small ball about \(a\) the integral of \(m-u\) is zero.
+If \(u<m\) somewhere on such a ball, upper semicontinuity
+would give an open set where \(m-u\) is bounded below by
+a positive constant. Thus the maximum set is open, and it is
+relatively closed by upper semicontinuity. It is the entire
+component.
+This argument for a finite maximum uses only upper semicontinuity,
+absence of \(+\infty\), and the ball inequality. Components on
+which the function is identically \(-\infty\) cause no difficulty.
+
+On a bounded domain with the stated boundary control, any
+value strictly greater than \(M\) would yield a finite interior
+maximum of this kind. To see this, extend \(u\) to the boundary
+using its upper limits, so the extension is upper semicontinuous
+on the compact closure and has no value \(+\infty\).
+An interior maximum would force constancy on its component,
+and approaching the boundary of that bounded component
+would contradict the boundary upper bound. The same
+argument applied to \(u-h\) gives ball comparison, since
+a harmonic \(h\) satisfies the mean-value equality.
+
+\mgWork{024}For the reverse, fix a compact sphere in \(\Omega\).
+Its upper semicontinuous values are decreasing limits of
+continuous majorants. For example on that compact metric
+sphere one can use
+\(\max(-j,\sup_\eta(u(\eta)-j|\zeta-\eta|))\).
+These functions are Lipschitz, decrease with \(j\), and
+converge pointwise to \(u\) by upper semicontinuity and
+the finite common upper bound. If all values on the sphere
+are \(-\infty\), use the constants \(-j\).
+Let \(h_j\) be the continuous-data Poisson solutions of
+Section~\ref{pde:L05}. Upper semicontinuity of \(u\) in the
+larger region gives the boundary upper-limit comparison with
+\(h_j\). At the center, \(u(a)\le h_j(a)\) is bounded by
+the sphere average of each majorant. Monotone convergence
+applied to a common upper bound minus the majorants
+gives the sphere condition.
+
+Finally, for \(u\in C^2\) the derivative formula for the
+spherical means used in Theorem~\ref{thm:pde-mean-weyl}
+shows that \(\Delta u\ge0\) implies the submean inequality.
+If \(\Delta u<0\) at a point, continuity gives strictly
+decreasing means for sufficiently small radii, a contradiction.
+Indeed integrating the strict spherical inequality against the
+positive radial density also gives a strict decrease from the
+center value for every sufficiently small ball mean.
+\end{proof}
+
+The extended-real formulation is useful for logarithmic
+potentials. It also makes explicit that the strong principle
+concerns a maximum on the component. See
+\cite[Chapter 3]{AG} and \cite[Section 2.8]{GT}.
+
+\section{The Poisson kernel and Harnack's inequalities}
+\label{pde:L05}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The ball Poisson problem]\label{thm:pde-ball-poisson}\mgFlag{023}\mgRule
+%
+Let \(n\ge2\), \(B=B(a,r)\), \(r>0\), and \(g\in C(\partial B)\).
+The kernel
+\[
+ P_B(x,\zeta)=\frac{r^2-|x-a|^2}
+                  {r\omega_{n-1}|x-\zeta|^n}
+ \qquad (x\in B,\ \zeta\in\partial B)
+\]
+is positive, harmonic in \(x\) and has surface integral \(1\)
+for every \(x\). Extend boundary data by zero off the sphere when integrating
+on ambient space. The Poisson integral
+\(Pg(x)=\int_{\partial B}P_B(x,\zeta)g(\zeta)\,dS_\zeta\)
+is the unique harmonic function in \(B\) continuous on
+\(\overline B\) with boundary value \(g\).
+Every harmonic function on a neighborhood of \(\overline B\)
+is given by this formula inside \(B\), using its trace, and the
+continuous extension agrees with it on \(\overline B\).
+\end{theorem}
+\begin{proof}\mgWork{023}
+Translate to \(a=0\). Write \(d=|x-\zeta|\).
+The Laplacian of \((r^2-|x|^2)d^{-n}\) is
+\[
+ 2n d^{-n-2}
+ \bigl(r^2-|x|^2+2x\cdot(x-\zeta)-|x-\zeta|^2\bigr)=0
+\]
+since \(|\zeta|=r\). The factor is positive in the ball.
+Differentiation under the surface integral is valid on every
+compact subball. The integral of the kernel is therefore
+a smooth rotationally invariant harmonic function. The
+sphere mean identity makes it constant, and evaluation at
+zero gives \(1\). For a boundary point \(\zeta_0\), the
+mass on the complement of any fixed cap around \(\zeta_0\)
+tends to zero as \(x\to\zeta_0\): the denominator there
+stays bounded below and \(r^2-|x|^2\to0\). Split the integral
+into that complement and the cap. On a small cap
+\(|g(\zeta)-g(\zeta_0)|\) is uniformly small, and the
+kernel has unit mass. This gives the boundary limit along
+every interior approach. For uniqueness a real harmonic
+difference with zero boundary values cannot have a positive
+maximum inside the ball: the sphere mean identity makes its
+maximizer set open, hence the difference would be constant.
+Apply this to both signs and to both real and imaginary parts
+as needed. The final representation follows by uniqueness.
+\end{proof}
+
+\mgSet{\mgFlag{026}\mgRule Harnack bounds on compact sets\\*\mgFlag{027}\mgRule Monotone harmonic limits}
+\begin{corollary}[Harnack bounds and monotone convergence]\label{cor:pde-harmonic-harnack}
+%
+Let \(u\ge0\) be harmonic on an open connected \(\Omega\).
+On a closed ball \(\overline B(a,r)\subset\Omega\), for
+\(|x-a|\le \rho r\), \(0\le\rho<1\), one has
+\[
+ \frac{1-\rho}{(1+\rho)^{n-1}}\,u(a)
+ \le u(x)\le
+ \frac{1+\rho}{(1-\rho)^{n-1}}\,u(a).
+\]
+On each compact \(K\subset\Omega\) its values are bounded above
+and below by positive constant multiples of \(u(a_0)\) for
+any fixed \(a_0\in\Omega\). An increasing sequence of real
+harmonic functions on \(\Omega\) either tends to \(+\infty\)
+everywhere or converges uniformly on compact sets to a harmonic
+function. The latter alternative holds if the sequence is
+bounded above at one point.
+\end{corollary}
+\begin{proof}\mgWork{026}
+The first bound only uses the given ball. In dimension one write
+\(u(x)=u(a)+b(x-a)\) there. Nonnegativity at both endpoints gives
+\(r|b|\le u(a)\), proving the stated factors \(1\pm\rho\).
+For \(n\ge2\) put \(s=|x-a|/r\). The ratio
+\(P_B(x,\zeta)/P_B(a,\zeta)\) lies between
+\((1-s^2)/(1+s)^n\) and \((1-s^2)/(1-s)^n\) by the
+triangle inequality. The lower expression is decreasing
+and the upper one increasing in \(s\). Integrating against
+the nonnegative boundary values gives the bounds.
+Any point of \(\Omega\) can be joined to \(a_0\) by
+a polygonal path in \(\Omega\). A finite chain of
+overlapping strictly interior balls along the path compares
+the value at \(a_0\) to values on a neighborhood of the
+point. Finitely many such neighborhoods cover \(K\);
+multiplying the constants along each chain gives the
+compact-set assertion.
+In detail, each compact path has positive clearance in the open
+set. Subdivide it so that consecutive points are in the half-radius
+ball about the preceding point for some common admissible radius.
+One further half-ball covers a neighborhood of the last point.
+Taking the smallest lower and largest upper product in the finite
+cover fixes both constants independently of \(u\).
+For the empty compact set one can take both constants equal to one.
+
+\mgWork{027}For an increasing sequence \(u_j\) the differences
+\(u_m-u_j\), \(m\ge j\), are nonnegative harmonic.
+If \(u_j(a_0)\) is bounded above, its scalar differences tend
+to zero, and the compact Harnack bound makes the sequence
+uniformly Cauchy on every compact set. The limit is continuous
+and retains all local mean values by uniform convergence on
+each closed ball. It is harmonic by
+Theorem~\ref{thm:pde-mean-weyl}. If instead the values
+at \(a_0\) diverge, apply the lower bound to \(u_j-u_1\)
+to obtain divergence at every point.
+\end{proof}
+
+The statements in one dimension follow directly for affine
+harmonic functions on intervals when needed.
+See \cite[Sections 1.3--1.5]{AG} and
+\cite[Sections 2.3 and 2.5]{GT}. The disk specialization
+is also treated in \cite[units 141 and 142]{D12}.
+
+\section{The ball Green kernel and the Poisson--Dirichlet problem}
+\label{pde:L06}
+
+\mgSet{\mgFlag{028}\mgRule The ball Green function\\*\mgFlag{029}\mgRule The Poisson problem on a ball}
+\begin{theorem}[Poisson--Dirichlet on a ball]\label{thm:pde-poisson-dirichlet-ball}
+%
+For \(n\ge2\), a ball \(B\), \(f\in C_c^\infty(B)\), and
+\(g\in C(\partial B)\), there is a unique
+\(u\in C^2(B)\cap C(\overline B)\) with
+\(-\Delta u=f\) and boundary data \(g\). For \(x\in B\) it has representation
+\[
+ u(x)=\int_B G_B(x,y)f(y)\,dy+
+                   \int_{\partial B}P_B(x,\zeta)g(\zeta)\,dS_\zeta ,
+\]
+where \(G_B\) is the Dirichlet Green kernel. In the second
+variable \(-\partial_\nu G_B(x,\zeta)=P_B(x,\zeta)\).
+\end{theorem}
+\begin{proof}\mgWork{028}
+Translate to the radius-\(r\) ball about zero. For \(x\ne0\) set
+\(x^*=r^2x/|x|^2\). For \(y\ne x,x^*\) the image formula is
+\[
+ G_B(x,y)=
+ \begin{cases}
+ \displaystyle\Phi(y-x)-(r/|x|)^{n-2}\Phi(y-x^*),
+       & n\ge3,\\[1mm]
+ \displaystyle\frac{1}{2\pi}
+       \log\frac{|x|\,|y-x^*|}{r\,|y-x|},& n=2 .
+ \end{cases}
+\]
+For \(x=0,\ y\ne0\) use \(\Phi(y)-\Phi(r)\), with \(\Phi(r)\)
+denoting the radial value. The image pole \(x^*\) lies
+outside the ball, so the correction is harmonic in \(y\)
+and \(-\Delta_yG_B(x,\cdot)=\delta_x\).
+The equality
+\(|\zeta-x^*|=(r/|x|)|\zeta-x|\) on the boundary gives
+zero boundary value in both dimensions. Symmetry follows from
+\[
+ |x|^2|y-x^*|^2
+    =r^4-2r^2 x\cdot y+|x|^2|y|^2 .
+\]
+The resulting formula in terms of this symmetric polynomial
+extends to \(x=0\) or \(y=0\) off the diagonal.
+Indeed with \(Q=r^4-2r^2x\cdot y+|x|^2|y|^2\), the correction
+subtracted from the fundamental kernel is precisely the radial
+profile at \(\sqrt Q/r\). The latter formula defines the selected
+kernel on the whole space, with the same totalized values of the
+profile and the fundamental kernel at zero as in their definitions.
+At \(x=0\) the correction is always the profile at \(r\), even
+on the diagonal. For \(x\ne0\) the identity \(Q=|x|^2|y-x^*|^2\)
+gives the image formula wherever its two distances are nonzero.
+The correction is jointly smooth on \(Q>0\), which includes
+the open ball times its closure since \(Q\ge(r^2-|x||y|)^2\).
+There the diagonal value affects no integral or distribution.
+For the derivative, use
+\(\nabla\Phi(v)=-v/(\omega_{n-1}|v|^n)\)
+for all \(n\ge2\). On the boundary the correction's
+normal derivative has the factor
+\[
+ (r/|x|)^{n-2}|\zeta-x^*|^{-n}
+      =(|x|^2/r^2)|\zeta-x|^{-n},
+\]
+with exponent \(n-2=0\) in dimension two. In the
+difference of the two fluxes the numerators
+\(r^2-\zeta\cdot x\) and \(|x|^2-\zeta\cdot x\)
+give \(r^2-|x|^2\). The sign of the outward derivative
+is negative, yielding the asserted Poisson kernel.
+At \(x=0\) it follows directly from the radial derivative.
+
+\mgWork{029}For \(y\) in the compact support of \(f\), the harmonic
+correction as a function of \(x\) is smooth up to the
+sphere with uniformly bounded derivatives there. Indeed
+the symmetric polynomial above is at least
+\((r^2-r|y|)^2>0\) on the closed ball, with uniform positive
+lower bound for such \(y\). Thus the volume integral
+is a Newton potential minus a smooth harmonic correction.
+It solves \(-\Delta u=f\) and has zero trace, the latter
+by the kernel's boundary identity and continuity near the
+sphere away from the source support. Adding the harmonic
+Poisson integral proves existence. Uniqueness is the
+maximum principle on the difference. The definition on the sphere
+itself is \(u=g\), using the continuous limit. Complex data are
+treated componentwise, including both applications of uniqueness.
+\end{proof}
+
+Compare \cite[Section 2.2.4]{Evans} and
+\cite[Sections 2.4--2.5 and 4.2]{GT}.
+
+\section{Regular domains, harmonic lifting, and Green representation}
+\label{pde:L07}
+
+\mgSet{\mgFlag{030}\mgRule Continuous harmonic lifting\\*\mgFlag{042}\mgRule A regular harmonic lift\\*\mgFlag{109}\mgRule Exterior tangent balls and barriers\\*\mgFlag{110}\mgRule The Perron family and harmonic replacement\\*\mgFlag{111}\mgRule Matching weak and continuous boundary data}
+\begin{lemma}[Continuous harmonic Dirichlet data on a regular domain]\label{lem:pde-harmonic-lift} {\small\sffamily\color{MGgreen}\mgSee{112}.}\enspace
+%
+Let \(\Omega\) be a bounded \(C^2\) open set, \(n\ge2\).
+Every \(g\in C(\partial\Omega)\) has a unique harmonic extension
+in \(C(\overline\Omega)\). For boundary data which are the trace
+of a smooth function \(G_0\) on \(\overline\Omega\), the extension
+agrees with the weak harmonic solution in
+\(G_0+H^1_0(\Omega)\) and lies in \(H^2(\Omega)\).
+\end{lemma}
+\begin{proof}
+\mgWork{109}For the empty set there is a unique empty solution.
+We first treat real data. At each \(z\in\partial\Omega\)
+there is an exterior tangent closed ball \(\overline B(y,r)\)
+meeting \(\overline\Omega\) only at \(z\). Locally, in graph
+coordinates, the \(C^2\) bound makes the graph lie on the
+interior side of a sufficiently small such sphere by the
+quadratic Taylor bound. Choosing its radius small makes the
+whole ball lie in that coordinate neighborhood, so the contact
+condition holds globally.
+Indeed after choosing the inward normal as the last coordinate
+and the contact point as the origin, the graph has value and
+gradient zero there and is bounded below by \(-C|x'|^2\).
+The top of the sphere centered at \(-r e_n\) has height
+\(-r+\sqrt{r^2-|x'|^2}\le-|x'|^2/(2r)\).
+Take \(2rC<1\) with the entire ball inside the chart.
+The harmonic function
+\[
+ b_z(x)=
+ \begin{cases}
+  r^{2-n}-|x-y|^{2-n},&n\ge3,\\
+  \log(|x-y|/r),&n=2
+ \end{cases}
+\]
+is continuous on \(\overline\Omega\), nonnegative there,
+and vanishes precisely at \(z\). For each \(\epsilon>0\),
+the harmonic functions
+\(g(z)-\epsilon-M b_z\) and \(g(z)+\epsilon+M b_z\)
+bound \(g\) on the boundary when \(M\) is large: close to
+\(z\) use continuity of \(g\), and on the compact rest of
+the boundary use the positive minimum of \(b_z\).
+
+\mgWork{110}For the existence argument take the supremum \(U\) of
+continuous real subharmonic functions on \(\overline\Omega\)
+whose boundary values are at most \(g\), with subharmonicity
+required only in \(\Omega\). The class contains a constant
+minorant, and all its members are bounded above by
+\(\max_{\partial\Omega}g\). The next two closure properties
+apply on every open set in dimension at least two with continuous
+real boundary data. They require no boundedness of the set or
+the data, no smoothness of its boundary and no constant bound
+on the family. It is closed under finite
+maxima, by harmonic comparison. It is also closed under
+harmonic replacement on any ball \(D\Subset\Omega\):
+use the Poisson solution with the function's boundary data
+on that ball. The replacement majorizes the old function
+and joins it continuously. For comparison on a test ball
+crossing \(\partial D\), compare the old function first
+throughout the test ball, then compare the replacement's
+harmonic part on its intersection with \(D\).
+The boundary inequalities on the two parts of that
+intersection follow respectively from the old function and
+the test boundary. The bounded-domain maximum principle
+gives comparison there as well, proving subharmonicity.
+In this formulation extend the new function by the original
+values everywhere outside the ball, including off the open set.
+Thus the majorization holds on the entire ambient space.
+
+\mgWork{030}The interior argument only needs a nonempty family bounded
+above at each point of \(\Omega\), closed under finite maxima and allowing a
+member of the same family above each given member everywhere
+and harmonic in the specified ball. This step needs no equality
+off the ball. The class may consist of arbitrary real functions
+on the ambient space satisfying those order and lifting requirements.
+Fix \(a\) in a ball \(D\Subset\Omega\). Take a sequence in
+the class whose values at \(a\) approach \(U(a)\).
+Successively take maxima with the previous member and then
+replace harmonically on \(D\). This gives an increasing
+sequence of class members harmonic on \(D\).
+Its limit \(h\) is harmonic on \(D\) by Harnack convergence,
+with \(h(a)=U(a)\) and \(h\le U\). For any other class
+member \(v\), replace harmonically the maximum of \(v\), the
+current sequence member and, from the second step on, the preceding
+new replacement. This keeps the new sequence increasing even
+without a separate order-preservation hypothesis. Its limit \(k\)
+is harmonic by pointwise upper boundedness and Harnack convergence,
+%
+satisfies \(k\ge h,v\) on \(D\), and \(k(a)=h(a)\).
+The nonnegative harmonic difference \(k-h\) vanishes at an
+interior point, so it is zero by the strong principle.
+This gives \(h\ge v\) for every member and therefore
+\(U=h\) on \(D\). Thus \(U\) is harmonic in \(\Omega\).
+The barrier minorants belong to the class, and the barrier
+majorants bound every member by comparison. Letting
+\(x\to z\) and then \(\epsilon\to0\) proves continuity with
+boundary value \(g\). Uniqueness follows by comparison on any bounded open set,
+regardless of boundary smoothness. The reduction to real data
+for existence alone works on any open set whenever the real
+problem is solvable there.
+For complex continuous boundary data, solve the real and imaginary
+Dirichlet problems separately and combine their solutions. Both
+components of a difference with zero trace vanish by comparison.
+\mgWork{112}On scalar changes, recall \mgSee{112}.
+On any open set take real and imaginary parts, or embed real values,
+on every \(L^2\) coordinate of the \(H^k\) graph. Testing the
+derivative identities against real tests and splitting complex
+tests into their two parts proves that these maps take values in
+the corresponding graphs. They are bounded real-linear maps of
+norm at most one, and on each coordinate
+\(u=\operatorname{Re}u+i\operatorname{Im}u\) after embedding the
+two real-valued components. For the real field the imaginary part is zero.
+The maps preserve \(H^1_0\) because they preserve compact smooth
+tests and their closures. For real \(a,b,v,w\), expanding
+\(\int\nabla(a+ib)\cdot\overline{\nabla(v+iw)}\) gives the real
+pairings of \(a,v\) and \(b,w\) plus \(i\) times the difference
+of the pairings of \(b,v\) and \(a,w\). Thus real weak harmonicity
+of both parts gives complex weak harmonicity, and testing with
+\(w=0\) proves the converse.
+\mgWork{042}Here a smooth lift is smooth on a neighborhood of the closure.
+First use real data.
+For the smooth-lift assertion, solve weakly for
+\(w\in H^1_0(\Omega)\) with
+\(\int\nabla w\cdot\nabla v=-\int\nabla G_0\cdot\nabla v\).
+\mgWork{111}The coercive Dirichlet theorem and the \(C^{1,1}\) boundary
+estimate of Sections~\ref{pde:E01} and \ref{pde:E06}
+apply, since \(C^2\) graph charts on a compact boundary
+are \(C^{1,1}\) on smaller patches and \(\Delta G_0\in L^2\).
+Thus \(\widetilde h=G_0+w\) belongs to \(H^2\) and is
+harmonic in the interior by Weyl's lemma.
+The same barrier bounds hold for \(\widetilde h\) by weak
+comparison in Section~\ref{pde:E04}: the positive part of
+the difference with a majorant has zero trace and is an
+admissible test, and the negative part treats the minorant.
+The bound is pointwise in the interior by harmonic
+continuity. Hence \(\widetilde h\) has the continuous
+boundary data, and uniqueness identifies the two lifts.
+The difference of two weak lifts belongs to \(H^1_0\) and testing
+with it gives zero gradient. The slab inequality then gives zero
+difference. Apply the argument to each real component and recombine
+in \(H^2\) by the preceding graph identities.
+\end{proof}
+
+\mgSet{\mgFlag{043}\mgRule Construction of the domain Green function\\*\mgFlag{044}\mgRule The Green representation formula\\*\mgFlag{116}\mgRule Green evaluation on compactly supported tests\\*\mgFlag{117}\mgRule Localization of the outer normal trace}
+\begin{theorem}[Green representation on bounded \(C^2\) open sets]\label{thm:pde-green-representation}
+%
+Let \(\Omega\) be a bounded \(C^2\) open set in dimension \(n\ge1\).
+For \(x\in\Omega\) let \(G(x,\cdot)\) be the Dirichlet Green
+function of \(-\Delta\), normalized by
+\(-\Delta_y G(x,y)=\delta_x(y)\). Such a function exists and is
+unique with continuous zero boundary values away from the pole.
+Uniqueness is distributional and pointwise for the continuous
+representative off the pole. No value at a singular pole is fixed.
+Off the diagonal it is symmetric and is positive for two
+points in the same component, with value zero across
+different components. For \(u\in C^2(\overline\Omega)\),
+\[
+ u(x)=\int_\Omega G(x,y)(-\Delta u(y))\,dy
+       -\int_{\partial\Omega}u(y)\,\partial_{\nu_y}G(x,y)\,dS_y.
+\]
+The outward derivative can be interpreted as the weak normal
+trace on a collar of the boundary.
+Here \(C^2(\overline\Omega)\) requires derivatives from
+within through order two extending continuously to the
+closure. No exterior extension is required. The volume
+integral converges absolutely. More locally, in any open
+set, a locally integrable row satisfying the displayed
+distributional normalization evaluates every compactly
+supported \(C^2\) test by the volume term alone.
+\end{theorem}
+\begin{proof}
+The difference of two such Green functions is distributionally
+harmonic across the pole. By Weyl's lemma it extends harmonically
+through the pole, and the maximum principle with zero boundary
+values makes it zero.
+\mgWork{043}Assume first \(n\ge2\).
+Fix \(x\) and take the harmonic lift \(h_x\) of
+\(\Phi(x-\cdot)\) from the boundary. A smooth lift
+of this data is obtained by multiplying the fundamental
+solution by a smooth cutoff zero near \(x\) and one
+near \(\partial\Omega\). The preceding lemma gives
+\(h_x\in H^2(\Omega)\). Set
+\(G(x,y)=\Phi(y-x)-h_x(y)\).
+This gives its distributional equation, harmonicity away
+from the pole, and zero continuous boundary value.
+\mgWork{117}On a boundary collar \(G\) has \(H^2\) regularity. Hence
+its normal trace agrees with the \(H^1\) trace of its
+gradient paired with the outward normal, by smooth
+approximation in the Green identity of
+Theorem~\ref{thm:pde-normal-trace}. It is thus possible
+to read the displayed integral either as a boundary
+integral of traces or as a trace duality.
+In detail, on \(C=\Omega\setminus\overline B(x,r)\) with
+\(\overline B(x,2r)\subset\Omega\), \(w=G(x,\cdot)|_C\) is in
+\(H^2(C)\) since the singular term is smooth there with bounded
+derivatives. The two separated parts of \(\partial C\) are
+\(\partial\Omega\) and \(\partial B(x,r)\), with the same local
+graphs as the exterior boundary of \(\Omega\) and the exterior
+of the ball, respectively. Thus \(C\) is Lipschitz. Approximate
+each \(v_i=\partial_i w\) in \(H^1(C)\) by smooth restrictions.
+The fields converge in \(L^2\), their divergences tend in \(L^2\)
+to \(\Delta w=0\), and their component traces converge in boundary
+\(L^2\). Theorem~\ref{thm:pde-normal-trace} gives, for every
+\(b\in H^{1/2}(\partial C)\),
+\[
+ \langle\tau,b\rangle=\int_{\partial C} b\sum_i(\Tr v_i)\nu_i\,dS,
+ \qquad \tau=\gamma_\nu\nabla w .
+\]
+Both factors are in \(L^2\). A continuous \(H^1\) function on the
+closure has its boundary values as trace. In a flattened patch,
+restriction to almost every vertical segment is absolutely
+continuous, and the \(L^2\) error between the slice at height \(h\)
+and its endpoint values is at most \(\sqrt h\) times the local
+\(L^2\) norm of the vertical derivative. The endpoint map is
+bounded by averaging this estimate in \(h\), so it agrees by
+density with the trace. Continuity identifies those endpoints.
+In particular \(\Tr w=0\) on the outer boundary.
+
+The fundamental solution diverges positively as \(y\to x\).
+Comparison on the punctured region and then shrinking
+the puncture gives nonnegativity. On the component of
+\(x\), deleting that one point leaves a connected open
+set for \(n\ge2\): polygonal paths can be detoured in a
+small ball around the point. The strong principle and
+the positive values near the pole give strict positivity
+there. On the other components the function is harmonic
+with zero continuous boundary and hence zero.
+
+\mgWork{044}Apply the weak second Green identity on
+\(\Omega\setminus\overline B(x,\epsilon)\), with
+\(\epsilon\) small enough that the closed ball lies in
+\(\Omega\). The functions are \(H^2\) there, so the
+identity applies; the derivative on the inner sphere is
+classical. Its volume side is
+\(\int G(x,y)(-\Delta u(y))\,dy\) on the punctured region.
+The outer contribution is
+\(\int_{\partial\Omega}u\,\partial_\nu G\) since \(G=0\)
+there. On the inner sphere, the outward normal of the
+punctured region points towards \(x\), so
+\(\partial_\nu\Phi=1/(\omega_{n-1}\epsilon^{n-1})\).
+The term \(u\,\partial_\nu G\) tends in integral to \(u(x)\);
+the derivative of the smooth harmonic correction contributes
+\(O(\epsilon^{n-1})\). The term \(G\,\partial_\nu u\)
+has integral tending to zero, of order \(O(\epsilon)\) or
+\(O(\epsilon|\log\epsilon|)\). Local integrability at the
+pole gives the asserted formula. For symmetry apply the same
+second identity to \(G(x,\cdot)\) and \(G(z,\cdot)\) with
+two small disjoint balls removed. Both are harmonic in
+the punctured domain and zero on the outer boundary.
+On the inner sphere at \(x\) the limiting contribution is
+\(-G(z,x)\), and on the one at \(z\) it is \(G(x,z)\),
+by the flux computation just made. Their sum is zero.
+
+In dimension one the component of \(x\) is an interval
+\((a,b)\). There set
+\[
+ G(x,y)=\frac{(\min(x,y)-a)(b-\max(x,y))}{b-a},
+\]
+and set the kernel equal to zero on other intervals.
+The function is symmetric, continuous, and piecewise affine
+in \(y\), with slope jump \(-1\) at \(x\) and zero endpoint
+values. It is strictly positive in the open interval.
+Integrating twice by parts on the two subintervals gives
+the representation, with \(\partial_\nu=-\partial_y\)
+at \(a\) and \(\partial_\nu=\partial_y\) at \(b\).
+This also verifies the normalization.
+In fact the slopes are \((b-x)/(b-a)\) and \(-(x-a)/(b-a)\).
+Removing a small closed interval about \(x\) leaves an \(H^2\)
+function. The negative outward flux term in the representation
+is \(\big((b-x)u(a)+(x-a)u(b)\big)/(b-a)\).
+\mgWork{116}Here is a localization of the representation valid in every
+dimension, with no assumption on \(u\) outside \(\overline\Omega\).
+First, on any open set, for a locally integrable Green row \(g\)
+and a compactly supported \(C^2\) test \(\varphi\) supported in
+the set, one has \(\int g(-\Delta\varphi)=\varphi(x)\).
+Mollify inside a fixed compact neighborhood of its support.
+Indeed, extend the test by zero across the boundary. For each
+derivative of order at most two its convolution error is bounded
+by the modulus of continuity of that derivative at the smoothing
+radius, since the smoothing kernels are nonnegative of mass one.
+Uniform convergence through order two and integrability of \(g\)
+on that neighborhood justify the assertion. In the bounded problem
+the row is in \(L^1(\Omega)\), by local integrability near the
+pole and continuity on the compact remainder of the closure.
+Thus the full volume integral is absolutely convergent.
+In fact multiplying such a row by any function continuous
+on the compact closure preserves integrability, without
+any boundary smoothness assumption. For compact smooth tests
+one may integrate on the whole space as the derivatives
+vanish outside the test support.
+
+Choose \(r>0\) as above and a smooth radial cutoff
+\(0\le\beta\le1\) about \(x\), equal to one
+on \(B(x,r_1)\) and supported in \(B(x,r_2)\), where
+\(r<r_1<r_2<2r\). Then \(\varphi=\beta u\), extended by zero,
+is globally \(C^2\), compactly supported inside \(\Omega\), and
+\(\varphi(x)=u(x)\). Put \(v=(1-\beta)u\). On the collar \(C\)
+the function \(v\) lies in \(H^2\) by boundedness of its
+interior derivatives through order two, with trace \(b\) equal to \(u\)
+on the outer boundary and zero on the inner one. Both \(v\)
+and its derivatives vanish near the removed ball. Thus
+\(g\Delta v\) is integrable by the collar \(L^2\) bound and
+Cauchy--Schwarz independently of the compact-test formula. The weak
+second identity, with \(w=g|_C\), gives
+\[
+ -\int_\Omega g\Delta v=-\int_C w\Delta v
+   =\langle\tau,b\rangle-\langle\gamma_\nu\nabla v,\Tr w\rangle
+   =\langle\tau,b\rangle .
+\]
+Indeed the last omitted pairing vanishes because \(\Tr w\) is
+zero on the outer boundary and \(\Tr\nabla v\) is zero on the inner sphere.
+Before canceling the omitted pairing, this second identity
+needs only a weak harmonic \(H^1\) function on the collar
+and the stated Sobolev data for \(v\). Extending the volume
+integral across the removed ball preserves integrability and
+the value, since \(\Delta v\) vanishes there. The same
+restriction argument on the boundary applies to any product
+with the data set to zero on the inner sphere.
+The outer part of \(dS_{\partial C}\) equals \(dS_{\partial\Omega}\)
+by restriction of the same Hausdorff measure. The normals agree
+there since the open sets coincide locally. Thus the pairing is
+exactly the outer integral of \(u\sum_i(\Tr v_i)\nu_i\), with
+endpoint counting in dimension one. Adding the compact-test
+identity gives the stated representation, also for complex \(u\)
+by linearity.
+\end{proof}
+
+For comparison see \cite[Sections 4.1, 6.6 and 6.8]{AG},
+\cite[Sections 2.8 and 4.2]{GT}, and the planar results
+of \cite[units 149--157]{D12}.

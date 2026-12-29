@@ -1,0 +1,368 @@
+\chapter{Quadrature as an approximation problem}
+\label{ch:an13-quadrature}
+
+Write \(I_\mu f=\int f\,d\mu\) for integration and
+\(Qf=\sum_{i=1}^{n}w_i f(x_i)\) for a finite quadrature rule. We take
+real measures and real weights. The classical Peano theorem uses
+real-valued functions. Unless otherwise stated, the support
+and the nodes lie in a compact interval \([a,b]\) with \(a<b\).
+We write \(M=\mu(\mathbb R)\) for the total mass of a positive
+measure and \(\mathcal P_m\) for the real polynomials of degree at most
+\(m\). Endpoint values always refer to a specified continuous
+representative. The proofs for the classical Gaussian rule and its
+Jacobi matrix are available in the verified numerical analysis notes.
+Here we use them to compare quadrature with best approximation and
+derive bounds that remain meaningful at low regularity.
+
+\par\Needspace{13\baselineskip}
+\section{Exactness, stability and low regularity}
+
+% MG|an13:d04-stability|main|stoer-bulirsch Secs. 3.1 and 3.6; p206-notes W58|-|-
+\goalhead{AN13-D04-STABILITY}{Proof}
+\begin{proposition}[Exactness gives an error bound by best approximation]
+\label{an13:d04-stability}
+Let \(\mu\) be finite and positive on \([a,b]\), of mass \(M\).
+If \(Q\) is exact on a linear space \(V\subseteq C[a,b]\), then
+for every \(f\in C[a,b]\),
+\[
+ |I_\mu f-Qf|\le
+ \left(M+\sum_i|w_i|\right)
+ \inf_{v\in V}\lVert f-v\rVert_\infty .
+\]
+If \(1\in V\) and all \(w_i\ge0\), the prefactor is \(2M\).
+If only the data values are perturbed, with error at most \(\delta\)
+per value, the resulting quadrature changes by at most
+\(\delta\sum_i|w_i|\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-STABILITY}{}\argumentmark{AN13-D04-STABILITY}\ignorespaces
+For every \(v\in V\) we have
+\((I_\mu-Q)f=(I_\mu-Q)(f-v)\), whose two terms have the indicated
+operator norm bounds. Take the infimum. Exactness on the constant
+function gives \(\sum_iw_i=M\). Finally the quadrature perturbation is
+the sum of the weights times the individual perturbations.
+\end{proof}
+
+% MG|an13:d04-peano|support|p206-notes W55; stoer-bulirsch Sec. 3.2 Theorem 3.2.3|-|p206:W55
+\goalhead{AN13-D04-PEANO}{Proof}
+\begin{theorem}[Classical Peano representation]
+\label{an13:d04-peano}
+For an integer \(r\ge2\), let \(L:C[a,b]\to\mathbb R\) be bounded
+and linear, with \(L=0\) on \(\mathcal P_{r-1}\). Then
+\[
+ K_r(t)=L\left(\frac{(\,\cdot-t)_+^{r-1}}{(r-1)!}\right)
+\]
+is continuous. For \(f\in C^r[a,b]\) one has
+\(L(f)=\int_a^b K_r(t)f^{(r)}(t)\,dt\). If the kernel has one sign,
+\(\lVert K_r\rVert_1=|L(x^r/r!)|\), where \(x^r/r!\) denotes the
+function of \(x\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-PEANO}{}\argumentmark{AN13-D04-PEANO}\ignorespaces
+We give the argument of \cite[Result \texttt{p206:W55}]{p206-notes}.
+Since \(r\ge2\), the function
+\(h(x,t)=(x-t)_+^{r-1}/(r-1)!\) is uniformly continuous on the compact
+square. Thus \(t\mapsto h(\cdot,t)\) is continuous in uniform norm,
+and so is \(K_r\) by boundedness of \(L\). Repeated integration of the
+fundamental theorem of calculus gives
+\[
+ f(x)=\sum_{j=0}^{r-1}\frac{f^{(j)}(a)}{j!}(x-a)^j
+      +\int_a^b h(x,t)f^{(r)}(t)\,dt.
+\]
+Riemann sums for the last integrand converge uniformly in \(x\) by
+uniform continuity. Applying \(L\) annihilates the polynomial and
+commutes with this limit, giving the representation. With
+\(f(x)=x^r/r!\) it gives \(L(f)=\int_a^b K_r\), whose modulus is
+the asserted norm when the kernel has one sign.
+\end{proof}
+
+% MG|an13:d04-sobolev|main|p206-notes W55 extended by integrable derivatives; stoer-bulirsch Sec. 3.2|an13:d04-peano,an13:c03-lp-density|d11:10:holder; d11:02:completion; d11:12:ac-ftc; d11:08:fubini
+\goalhead{AN13-D04-SOBOLEV}{Proof}
+\begin{theorem}[Peano kernels and sharp Sobolev bounds]
+\label{an13:d04-sobolev}
+Let \(\mu\) be a finite positive Borel measure on \([a,b]\) and let
+\(L=I_\mu-Q\) vanish on \(\mathcal P_{r-1}\), for an integer \(r\ge1\).
+For \(r=1\) set \(K_1(t)=L(\mathbf 1_{(t,b]})\), using
+the same integration and weighted evaluation formulas for the
+indicator. For \(r\ge2\) use the kernel of
+Theorem~\ref{an13:d04-peano}. Suppose \(f\in C^{r-1}[a,b]\),
+\(f^{(r-1)}\) is absolutely continuous, and its almost-everywhere
+derivative \(g\) lies in \(L^p[a,b]\), where \(1\le p\le\infty\)
+and this norm uses Lebesgue measure. Then
+\[
+ L(f)=\int_a^b K_r(t)g(t)\,dt,
+ \qquad
+ |L(f)|\le \lVert K_r\rVert_{p'}\lVert g\rVert_p,
+ \qquad
+ \frac1p+\frac1{p'}=1 .
+\]
+The least constant in the inequality over this class is
+\(\lVert K_r\rVert_{p'}\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-SOBOLEV}{}\argumentmark{AN13-D04-SOBOLEV}\ignorespaces
+Put \(h_1(x,t)=\mathbf 1_{\{t<x\}}\) and
+\(h_r(x,t)=(x-t)_+^{r-1}/(r-1)!\) for \(r\ge2\). The fundamental
+theorem for absolutely continuous functions
+\cite[\texttt{d11:12:ac-\allowbreak{}ftc}]{d11-notes} gives the formula for
+\(r=1\). Integrating it another \(r-1\) times gives, for each \(x\),
+\[
+ f(x)=\sum_{j=0}^{r-1}\frac{f^{(j)}(a)}{j!}(x-a)^j
+       +\int_a^b h_r(x,t)g(t)\,dt .
+\]
+Choose a Borel representative of \(g\) up to Lebesgue-null
+sets \cite[\texttt{d11:02:completion}]{d11-notes}, by replacing
+the level sets in a pointwise convergent sequence of simple
+approximants as in the proof of Corollary~\ref{an13:c03-lp-density}.
+The kernels
+are bounded Borel functions on the square. At each successive
+integration, Fubini \cite[\texttt{d11:08:fubini}]{d11-notes}
+applies on the Lebesgue square since \(g\in L^1\). The integral
+of \(h_j(y,t)\) in \(y\) from \(a\) to \(x\) is \(h_{j+1}(x,t)\).
+For the product of \(\mu\) and Lebesgue measure,
+\(M\|h_r\|_\infty\|g\|_1\) bounds the integral of
+\(|h_r(x,t)g(t)|\), so Fubini applies to the integral term
+of \(L\). The quadrature term commutes with
+integration by finiteness of the sum. The polynomial terms cancel,
+giving the formula. The kernels \(K_r\) are bounded and measurable.
+In order one this also follows directly from the monotone tail
+\(t\mapsto\mu((t,b])\) minus a finite weighted sum of indicators.
+Apply H\"older's inequality
+\cite[\texttt{d11:10:holder}]{d11-notes}, including its endpoint cases.
+
+Conversely every \(g\in L^p\) is the highest derivative of a
+function in the stated class by the same repeated integration,
+starting with zero initial values. The first primitive is absolutely
+continuous with derivative \(g\) almost everywhere, and every further
+primitive increases the classical differentiability by one.
+Thus the least constant is the
+norm of the map \(g\mapsto\int K_r g\). For \(1<p<\infty\) with
+\(K_r\ne0\) choose a normalized multiple of
+\(\operatorname{sgn}(K_r)|K_r|^{p'-1}\). For \(p=\infty\) use
+\(g=\operatorname{sgn}(K_r)\). For \(p=1\), take normalizations of
+\(\operatorname{sgn}(K_r)\) times the indicator of the set where
+\(|K_r|>\lVert K_r\rVert_\infty-\varepsilon\), which has positive
+measure when the norm is positive. Let \(\varepsilon\downarrow0\).
+The zero kernel has constant zero.
+\end{proof}
+
+% MG|an13:d04-lp-obstruction|main|p206-notes W55 contrast with continuous-function norm|-|-
+\goalhead{AN13-D04-LP-OBSTRUCTION}{Proof}
+\begin{proposition}[Point values require more than an integral norm]
+\label{an13:d04-lp-obstruction}
+Let \(\mu\) be a finite positive nonatomic Borel measure on \([a,b]\), and
+let \(1\le p<\infty\). If a finite weighted point rule has at least
+one nonzero weight after repeated nodes are combined, there is no
+bounded functional on \(L^p(\mu)\) agreeing with it on continuous
+functions.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-LP-OBSTRUCTION}{}\argumentmark{AN13-D04-LP-OBSTRUCTION}\ignorespaces
+Choose a node \(x_i\) with nonzero combined weight. For sufficiently
+small \(\varepsilon>0\), the continuous function
+\(f_\varepsilon(x)=\max(1-|x-x_i|/\varepsilon,0)\) is one at \(x_i\)
+and zero at the other nodes. Its \(L^p(\mu)\) norm tends to zero
+because the measure of the shrinking neighborhood tends to
+\(\mu(\{x_i\})=0\). Its quadrature remains the nonzero weight.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Gaussian quadrature and Christoffel weights}
+
+% MG|an13:d04-gauss|main|gautschi Sec. 4.1; p206-notes W58|an13:c02-lebesgue|p206:W58
+\goalhead{AN13-D04-GAUSS}{Proof}
+\begin{theorem}[Gaussian nodes, positivity and exactness]
+\label{an13:d04-gauss}
+Let \(n\ge1\) and let \(\mu\) be a finite positive Borel measure on
+\(\mathbb R\) with finite absolute moment of order \(2n\) and at
+least \(n+1\) points in its support. Its monic orthogonal polynomial
+\(\pi_n\) of degree \(n\) has \(n\) simple roots \(x_i\) between
+the support extremes. The Gaussian rule \(Q_n\) on these roots has
+positive weights and is exact on \(\mathcal P_{2n-1}\). No
+deterministic rule using at most \(n\) point evaluations is exact on
+\(\mathcal P_{2n}\), even with adaptive choice of nodes.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-GAUSS}{}\argumentmark{AN13-D04-GAUSS}\ignorespaces
+We spell out the argument of \cite[Result \texttt{p206:W58}]{p206-notes}.
+All polynomial moments through order \(2n\) exist since
+\(|x|^k\le1+|x|^{2n}\) in this range. Each nonzero \(P\in\mathcal P_n\)
+is nonzero at some support point and stays bounded away from zero
+on a neighborhood of positive measure. Hence \(\int P^2\,d\mu>0\).
+The Gram matrix is positive definite, so subtracting from \(x^n\)
+its projection onto \(\mathcal P_{n-1}\) gives the unique monic
+orthogonal polynomial \(\pi_n\).
+
+Let \(q\) be the product of the distinct linear factors at the
+sign-changing roots of \(\pi_n\) strictly between the infimum and
+supremum of the support, allowing infinite endpoints. An empty
+product means \(1\). Then \(\pi_n q\) has constant weak sign
+throughout that interval, including any finite endpoints by
+continuity. The complement of the support is null, being covered by
+the countable family of rational open intervals of measure zero.
+At a support point where \(\pi_n\ne0\), also \(q\ne0\).
+Thus \(\int\pi_n q\,d\mu\ne0\), forcing \(\deg q\ge n\).
+This gives \(n\) distinct simple interior roots.
+
+For those nodes let \(\ell_i\) be the cardinal polynomials from
+Theorem~\ref{an13:c02-lebesgue} and set \(w_i=\int\ell_i\,d\mu\).
+Interpolation gives exactness on \(\mathcal P_{n-1}\). Any
+\(P\in\mathcal P_{2n-1}\) is \(\pi_n A+B\) with \(A,B\in\mathcal P_{n-1}\)
+by division. The first term vanishes under both integration and
+sampling, giving exactness on the full stated space. Applying it
+to \(\ell_i^2\) yields \(w_i=\int\ell_i^2\,d\mu>0\).
+
+Finally run a deterministic procedure on zero data and record
+its at most \(n\) query points \(z_j\). The polynomial
+\(\prod_j(x-z_j)^2\) is of degree at most \(2n\) with strictly
+positive integral by the Gram argument. Inductively it gives the
+same answers, subsequent queries, termination and output as zero,
+so the rule cannot integrate both exactly.
+\end{proof}
+
+% MG|an13:d04-gauss-sobolev|main|gautschi Sec. 4.1; p206-notes W59 extended by the Peano norm|an13:d04-stability,an13:d04-peano,an13:d04-sobolev,an13:d04-gauss|p206:W59
+\goalhead{AN13-D04-GAUSS-SOBOLEV}{Proof}
+\begin{corollary}[Two complementary Gaussian error bounds]
+\label{an13:d04-gauss-sobolev}
+Under Theorem~\ref{an13:d04-gauss}, suppose the support lies in
+\([a,b]\). For every continuous \(f\),
+\[
+ |I_\mu f-Q_n f|\le 2M
+     \inf_{P\in\mathcal P_{2n-1}}\lVert f-P\rVert_\infty .
+\]
+The Peano kernel of order \(2n\) is nonnegative and has total
+mass \(\int\pi_n^2\,d\mu/(2n)!\). In particular, for
+\(f\in C^{2n-1}[a,b]\) with \(f^{(2n-1)}\) absolutely continuous
+and \(f^{(2n)}\in L^\infty\), the sharp derivative bound is
+\[
+ |I_\mu f-Q_n f|\le
+    \frac{\int \pi_n^2\,d\mu}{(2n)!}\,\lVert f^{(2n)}\rVert_\infty .
+\]
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-GAUSS-SOBOLEV}{}\argumentmark{AN13-D04-GAUSS-SOBOLEV}\ignorespaces
+Use Proposition~\ref{an13:d04-stability} and Gaussian exactness
+and positivity for the first bound. For any continuous \(g\ge0\),
+integrate \(g\) \(2n\) times to get \(f\in C^{2n}\) with
+\(f^{(2n)}=g\). We recall the sign argument underlying
+\cite[Result \texttt{p206:W59}]{p206-notes}. There is a unique
+\(H\in\mathcal P_{2n-1}\) matching \(f,f'\) at the \(n\) nodes.
+Indeed these \(2n\) constraints have trivial homogeneous kernel
+by divisibility by \(\pi_n^2\). For \(x\) off the nodes put
+\(c=(f(x)-H(x))/\pi_n(x)^2\). The function
+\(f-H-c\pi_n^2\) has the \(n\) double zeros and the additional
+zero at \(x\). Its derivative vanishes at the nodes and between
+each consecutive pair of distinct zeros, giving at least \(2n\)
+distinct zeros. Iterating Rolle's theorem gives
+\(0=g(\xi)-(2n)!\,c\) at some point \(\xi\). Thus \(f\ge H\)
+and \((I_\mu-Q_n)f=\int(f-H)\,d\mu\ge0\).
+By Theorem~\ref{an13:d04-peano} we have \(\int K_{2n}g\ge0\).
+Choosing \(g=\max(-K_{2n},0)\) and using continuity of the kernel
+proves \(K_{2n}\ge0\). Applying the representation to
+\(\pi_n^2/(2n)!\), the derivative is one and all nodal values
+vanish. This computes the mass. Theorem~\ref{an13:d04-sobolev}
+extends the estimate to the stated class. The same polynomial
+attains the bound.
+\end{proof}
+
+% MG|an13:d04-jacobi|main|gautschi Sec. 4.1; p206-notes W59|an13:d04-gauss|p206:W59
+\goalhead{AN13-D04-JACOBI}{Proof}
+\begin{theorem}[Jacobi computation and Christoffel weights]
+\label{an13:d04-jacobi}
+Under Theorem~\ref{an13:d04-gauss}, let \(p_0,\ldots,p_{n-1}\)
+be the real orthonormal polynomials with positive leading coefficients. The
+matrix of multiplication by \(x\) compressed to \(\mathcal P_{n-1}\)
+in the basis \((p_0,\dots,p_{n-1})\) is symmetric and tridiagonal
+with positive subdiagonal. Its eigenvalues are the nodes. For a
+unit eigenvector \(v_i\) at \(x_i\), and the weight \(w_i\),
+\[
+ w_i=M|(v_i)_0|^2
+    =\left(\sum_{j=0}^{n-1}|p_j(x_i)|^2\right)^{-1}
+    =\min_{P\in\mathcal P_{n-1},\ P(x_i)=1}\int |P|^2\,d\mu .
+\]
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-JACOBI}{}\argumentmark{AN13-D04-JACOBI}\ignorespaces
+Multiplication by \(x\) sends \(\mathcal P_{n-1}\) into
+\(\mathcal P_n\subset L^2(\mu)\) by the \(2n\)-th moment
+assumption. Write \(J_{jk}=\int xp_jp_k\,d\mu\). This is symmetric
+and vanishes for \(j>k+1\) by orthogonality. The coefficient of
+\(p_{k+1}\) in \(xp_k\) is the positive ratio of their leading
+coefficients, so every subdiagonal entry is positive.
+
+For the spectral calculation of \cite[Result \texttt{p206:W59}]{p206-notes},
+put \(U_{ji}=\sqrt{w_i}\,p_j(x_i)\). Gaussian exactness on
+\(p_jp_k\) and \(xp_jp_k\) gives
+\[
+ UU^{\mathsf T}=I,\qquad J=U\operatorname{diag}(x_i)U^{\mathsf T}.
+\]
+Thus \(U\) is orthogonal, and its columns are unit eigenvectors.
+The distinct nodes give simple eigenvalues, so the absolute values
+of the coordinates of any corresponding unit eigenvector agree
+with those of the column. Its first entry has squared modulus
+\(w_i/M\) since \(p_0=M^{-1/2}\).
+For \(P\in\mathcal P_{n-1}\), exactness gives
+\(\int |P|^2\,d\mu=\sum_k w_k|P(x_k)|^2\). If \(P(x_i)=1\)
+the sum is at least \(w_i\), with equality at the cardinal
+polynomial for \(x_i\). Alternatively write \(P=\sum_j c_jp_j\).
+The constraint \(\sum_j c_jp_j(x_i)=1\) and Cauchy--Schwarz
+give \(\sum_j|c_j|^2\ge (\sum_j|p_j(x_i)|^2)^{-1}\).
+Equality is obtained by choosing the coefficient vector proportional
+to \((p_j(x_i))_j\), which is nonzero since \(p_0\) is constant.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Periodic sampling and aliasing}
+
+% MG|an13:d04-periodic|main|stein-shakarchi-fourier Chs. 2 and 7 (Fourier coefficients and finite Fourier orthogonality)|an13:c04-fejer-modes|res:an06-c01-01
+\goalhead{AN13-D04-PERIODIC}{Proof}
+\begin{theorem}[Periodic trapezoidal error in Fourier coordinates]
+\label{an13:d04-periodic}
+For an integer \(n\ge1\), let a continuous \(2\pi\)-periodic function have an absolutely
+convergent Fourier series \(f(x)=\sum_{k\in\mathbb Z}a_k e^{ikx}\),
+and set \(Q_n f=n^{-1}\sum_{j=0}^{n-1} f(2\pi j/n)\). The
+quadrature error for the normalized integral is
+\[
+ Q_n f-\frac1{2\pi}\int_0^{2\pi} f(x)\,dx
+ =\sum_{\ell\in\mathbb Z\setminus\{0\}} a_{\ell n}.
+\]
+Writing \(\lVert f\rVert_{\dot H^s}^2=\sum_{k\ne0}|k|^{2s}|a_k|^2\)
+for \(s>1/2\), the error is bounded by
+\[
+ n^{-s}\left(2\sum_{\ell\ge1}\ell^{-2s}\right)^{1/2}
+       \lVert f\rVert_{\dot H^s} .
+\]
+The power \(n^{-s}\) is optimal uniformly on the unit ball of
+this seminorm. If \(f\) extends periodically and holomorphically to
+a neighborhood of the closed strip \(|\operatorname{Im}z|\le\rho\), \(\rho>0\),
+and \(|f|\le M_\rho\) on its two horizontal edges, its error is
+at most \(2M_\rho/(e^{\rho n}-1)\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D04-PERIODIC}{}\argumentmark{AN13-D04-PERIODIC}\ignorespaces
+On a single exponential the quadrature is the average of the
+corresponding \(n\)-th roots of unity. The geometric sum is one
+when \(n\) divides \(k\) and zero otherwise. The integral selects
+\(a_0\). Absolute convergence permits both operations term by
+term, proving the identity. Cauchy--Schwarz on the nonzero
+multiples of \(n\) proves the power estimate. The weighted square-summability
+assumption itself ensures absolute summability by
+Cauchy--Schwarz, so the result applies to the continuous
+Fourier representative of any such coefficient sequence.
+Taking \(f(x)=\sqrt2 n^{-s}\cos(nx)\) gives unit seminorm and
+error \(\sqrt2 n^{-s}\).
+
+For the strip estimate let \(a_k\) denote the Fourier coefficients
+of the real-axis restriction and consider
+\(J_k(y)=(2\pi)^{-1}\int_0^{2\pi}
+f(x+iy)e^{-ik(x+iy)}\,dx\) on \([-\rho,\rho]\).
+Holomorphy gives the \(y\) derivative of the integrand as
+\(i\) times its \(x\) derivative. For fixed \(k\) these derivatives
+are continuous on the compact rectangle, so the difference quotients
+in \(y\) converge uniformly in \(x\) at each interior height.
+The endpoint values agree
+by periodicity, so differentiation under the integral shows
+\(J_k(y)=J_k(0)=a_k\). Choosing \(y=-\rho\) for \(k>0\) and
+\(y=\rho\) for \(k<0\) gives
+\(|a_k|\le M_\rho e^{-\rho|k|}\). The coefficients thus
+converge absolutely, and represent the same function by
+uniqueness of Fourier coefficients for continuous functions,
+as in \cite[Result \texttt{res:an06-\allowbreak{}c01-\allowbreak{}01}]{an06-notes} after
+the substitution \(x=2\pi t\). Equivalently the continuous difference
+has zero Fourier coefficients, hence zero Fej\'er means, which
+converge uniformly to it by Theorem~\ref{an13:c04-fejer-modes}.
+Summing the geometric bounds over the multiples of \(n\)
+finishes the proof.
+\end{proof}

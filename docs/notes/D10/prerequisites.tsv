@@ -1,0 +1,39 @@
+﻿Volume	Unit	Goal ID	Use in D10	Prior source	Prior result specification	Representative declaration	Lean file	Line
+D03	003	d03_01_sup_inf	Order completeness, subsequences and the intermediate value property.	paper.tex:190, chapters/M03.01.tex, K03.01.sup_inf	Use real suprema for nonempty bounded-above sets and infima for nonempty bounded-below sets, with inf A=−sup(−A). For each such A and ε>0 find a∈A with sup A−ε<a≤sup A, and dually inf A≤a<inf A+ε. Identify extended-real conventions sup∅=−∞, inf∅=+∞ and infinite bounds of unbounded sets; do not assign a real supremum to ∅.	SingleVariableAnalysis.realSupremum	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch01/SupInf.lean	17
+D03	030	d03_01_bolzano	Order completeness, subsequences and the intermediate value property.	paper.tex:271, chapters/M03.01.tex, K03.01.bolzano	Every bounded real sequence has a convergent subsequence; the same holds for bounded complex sequences. The subsequence index map must be strictly increasing and the limit belongs to the canonical scalar field.	SingleVariableAnalysis.real_bolzano_weierstrass	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch01/Bolzano.lean	23
+D03	062	d03_03_intermediate_values	Order completeness, subsequences and the intermediate value property.	paper.tex:547, chapters/M03.03.tex, K03.03.intermediate_values	For real f continuous on [a,b] with a≤b, every value between f(a) and f(b) is f(c) for c∈[a,b]. Strictly intermediate values for a<b can be attained in (a,b); retain endpoint order reversal and a=b.	SingleVariableAnalysis.intermediate_value_closed	MathGenome/Internal/SingleVariableAnalysis/SingleVariableAnalysis/Ch03/IntermediateValues.lean	17
+D05	022	03.rank_nullity	Finite-dimensional rank, inner products and orthonormal bases.	paper.tex:561-569; K05.03.rank_nullity (Rank and nullity)	"Let all spaces be vector spaces over the same field K. No dimension restriction is implicit; use only the finite-dimensional hypotheses explicitly stated in the assertions.
+
+If $\dim V=n<\infty$ and $T:V\to W$ is linear, then
+\[\dim V=\dim\ker T+\dim\im T.\]
+The space $W$ itself need not be finite-dimensional.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+Choose a basis $u_1,\ldots,u_k$ of the kernel and extend it by $v_1,\ldots,v_r$ to a basis of $V$. The vectors $T(v_j)$ span the image, since the $u_i$ map to zero. If $\sum_j a_jT(v_j)=0$, then $\sum_j a_jv_j$ belongs to the kernel and is a combination of the $u_i$. Independence of the combined basis forces all $a_j=0$. Thus $T(v_1),\ldots,T(v_r)$ are an image basis. Since $n=k+r$, the identity follows.
+End argument context.
+Reusable draft: /workspace/input-materials/lean/D05/Seeds.lean, D05.Seed.rankNullity. Adapt the useful proof into the assigned module and recheck it against the independent Specs; the input module is not an accepted upstream import."	D05.M03.RankNullity.rank_nullity	MathGenome/Internal/D05/M03/RankNullity.lean	12
+D05	103	12.cauchy_schwarz	Finite-dimensional rank, inner products and orthonormal bases.	paper.tex:1902-1913; K05.12.cauchy_schwarz (Cauchy--Schwarz, including equality)	"Let F be R or C, with first-slot-linear inner product h(u,v)=inner_F(v,u) in Mathlib notation. The ambient inner-product space may be infinite dimensional unless a finite-dimensional hypothesis is explicitly stated. All displayed sums are finite.
+
+For $u,v\in V$, $|\ip{u}{v}|\le\norm{u}\norm{v}$. Equality holds exactly when the two-vector list $(u,v)$ is linearly dependent.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+If $v=0$, both sides vanish and the list is dependent. If $v\ne0$, put
+$a=\ip{u}{v}/\norm{v}^2$ and $r=u-av$. Direct calculation gives $\ip{r}{v}=0$ and
+\[
+0\le\norm{r}^2=\norm{u}^2-\frac{|\ip{u}{v}|^2}{\norm{v}^2}.
+\]
+Multiplication by the positive number $\norm{v}^2$ and nonnegative square roots give the inequality. Equality holds exactly when $\norm r=0$, equivalently $u=av$. With $v\ne0$, this is precisely linear dependence: in a nontrivial relation $bu+cv=0$, the coefficient $b$ cannot vanish, so $u=-c b^{-1}v$. Conversely, scalar multiples give equality by absolute homogeneity.
+End argument context."	D05.M12.CauchySchwarz.cauchy_schwarz	MathGenome/Internal/D05/M12/CauchySchwarz.lean	38
+D05	106	12.gram_schmidt	Finite-dimensional rank, inner products and orthonormal bases.	paper.tex:1967-1979; K05.12.gram_schmidt (Gram--Schmidt with preservation of initial spans)	"Let F be R or C, with first-slot-linear inner product h(u,v)=inner_F(v,u) in Mathlib notation. The ambient inner-product space may be infinite dimensional unless a finite-dimensional hypothesis is explicitly stated. All displayed sums are finite.
+
+For an independent finite list $v_1,\ldots,v_m$, define recursively
+\[
+w_j=v_j-\sum_{i<j}\ip{v_j}{e_i}e_i,\qquad e_j=w_j/\norm{w_j}.
+\]
+All denominators are positive. The list $(e_j)$ is orthonormal and
+$\Span(e_1,\ldots,e_j)=\Span(v_1,\ldots,v_j)$ for every $j$.
+
+Argument context (temporary case assumptions are not extra hypotheses of the conclusion):
+At $j=1$, independence gives $v_1\ne0$, so the assertions hold. Suppose they hold through $j-1$. Then
+$\ip{w_j}{e_k}=\ip{v_j}{e_k}-\sum_{i<j}\ip{v_j}{e_i}\delta_{ik}=0$ for $k<j$. If $w_j=0$, then $v_j$ lies in the span of the earlier $e_i$, hence in the span of the earlier $v_i$, contradicting independence. Thus normalization is valid. The formula for $w_j$ places $e_j$ in the old initial span extended by $v_j$, while the rearranged formula places $v_j$ in the span of $e_1,\ldots,e_j$. Together with the induction hypothesis, these give equality of the two initial spans. This completes the induction. For a dependent input list a zero residual is instead omitted if only a basis of its span is desired; it must never be divided by.
+End argument context."	D05.M12.GramSchmidt.vectors	MathGenome/Internal/D05/M12/GramSchmidt.lean	13

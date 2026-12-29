@@ -1,0 +1,161 @@
+\chapter{Weighted greedy selection and its converse}
+\label{p204:ch12}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{160}.}\enspace \par\nobreak
+For a weight function \(w:E\to\mathbb R\) put
+\(w(A)=\sum_{e\in A\cap E}w(e)\), so \(w(\varnothing)=0\).
+In an independence system a
+\emph{maximal} independent set means one maximal by inclusion.
+Its cardinality need not be the maximum possible cardinality
+unless the augmentation axiom holds.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Weighted greedy selection]\label{p204:W78}\mgFlag{160}\mgRule \mgWork{160}
+%
+Fix a total tie order on \(E\), and list the elements as
+\(e_1,\dots,e_n\) in nonincreasing weight, using that order
+when the weights agree. This orders every element exactly once,
+since the two comparisons together give a total order on the
+finite set. Write \(P_i\) for the first \(i\) elements, so
+\(P_0=\varnothing,\ P_n=E\). Put \(I_0=\varnothing\). At step
+\(i\), let \(I_i=I_{i-1}+e_i\) if this set is independent,
+and \(I_i=I_{i-1}\) otherwise. Return \(I_n\), which is empty
+for the empty ground. For \(i>n\) keep \(I_i=I_n,\ P_i=E\).
+The nonnegative restriction uses
+\(E_+=\{e\in E:w(e)\ge0\}\), the original independent sets
+contained in \(E_+\), and the restricted weights and tie order.
+The \emph{basis objective} maximizes weight over maximal
+independent sets. The \emph{independent-set objective}
+maximizes weight over all independent sets.
+\end{definition}
+
+\mgSet{\mgFlag{161}\mgRule Rank after each prefix}
+\begin{lemma}[The prefix invariant]
+At each step \(i\), the selected set \(I_i\) is maximal
+independent in the prefix \(P_i\), and \(I_n\cap P_i=I_i\).
+Thus \(I_n\) is maximal independent in \(E\). If the system
+is a matroid, the output is a basis and
+%
+\[
+ |I_n\cap P_i|=|I_i|=r(P_i).
+\]
+\end{lemma}
+
+\begin{proof}\mgWork{161}
+Every selected set is independent by its construction.
+If \(e_j\in P_i\setminus I_i\), then \(e_j\) was rejected
+at step \(j\), so \(I_{j-1}+e_j\) was dependent.
+Since \(I_{j-1}\subseteq I_i\), heredity excludes
+independence of \(I_i+e_j\). Thus \(I_i\) is maximal in
+the prefix. Every selected element stays selected, and later
+steps add no element of the prefix since none is listed twice.
+This proves the set equality and its final-prefix conclusion.
+In a matroid every maximal independent set of \(P_i\)
+has size \(r(P_i)\) by Theorem~\ref{p204:W64}.
+\end{proof}
+
+\mgSet{\mgFlag{162}\mgRule Maximum-weight bases\\*\mgFlag{163}\mgRule Maximum-weight independent sets}
+\begin{theorem}[The matroid greedy theorem]\label{p204:W79}
+%
+For every real weight function on a finite matroid, the
+algorithm of Definition~\ref{p204:W78} returns a
+maximum-weight basis, with any tie order.
+If all weights are nonnegative, its output also maximizes
+weight over independent sets. For arbitrary real weights,
+to maximize weight over independent sets, first delete all
+negative-weight elements and apply greedy to the restriction.
+\end{theorem}
+
+\begin{proof}\mgWork{162}
+If \(E\) is empty, its only basis and only independent
+set is the empty set. Otherwise write \(w_i=w(e_i)\).
+For any \(B\subseteq E\), summing the increments of
+\(|B\cap P_i|\) gives
+\[
+ w(B)
+ = w_n|B|+\sum_{i=1}^{n-1}
+     (w_i-w_{i+1})\,|B\cap P_i| .
+\]
+Indeed an element in position \(j\) contributes
+\(w_n+\sum_{i=j}^{n-1}(w_i-w_{i+1})=w_j\).
+All differences in the sum are nonnegative.
+For a basis \(B\), \(|B\cap P_i|\le r(P_i)\), and the
+prefix invariant attains equality for the greedy basis
+in every prefix. The last term \(w_n|B|\) is constant
+among bases since their sizes agree; its sign is
+irrelevant. Hence greedy attains at least the weight
+of every basis.
+
+\mgWork{163}For nonnegative weights an independent set may be
+extended to a basis without decreasing weight, so the
+same basis also optimizes over all independent sets.
+For arbitrary weights, deleting negative-weight elements
+from any independent set leaves it independent and cannot
+decrease its weight. The increase is strict if at least one
+element was removed. Thus the optimum is achieved on the
+restriction to \(E_+\), which is a matroid by deletion.
+Apply the preceding argument there, keeping all zero weights.
+If all weights are negative the restricted output is empty.
+For a single coloop of weight \(-1\), the unique basis is
+the singleton. Unrestricted greedy selects it, with weight
+\(-1\). Restricted greedy returns the empty independent
+set of weight zero, the better of the only two choices.
+%
+%
+%
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Greedy characterizes matroid augmentation]\label{p204:W80}\mgFlag{164}\mgRule
+%
+Let \(\mathcal I\) be a nonempty hereditary family on a
+finite ground set. The following are equivalent.
+\begin{enumerate}
+\item \(\mathcal I\) satisfies augmentation.
+\item For every nonnegative weight function, weighted
+greedy maximizes weight over maximal independent sets.
+\item For every nonnegative weight function, weighted
+greedy maximizes weight over all independent sets.
+\end{enumerate}
+In (2) and (3), the equivalence holds whether one fixes a
+tie order in advance or requires optimality for every tie
+order.
+\end{theorem}
+
+\begin{proof}\mgWork{164}
+A nonempty hereditary family contains \(\varnothing\).
+For nonnegative weights any independent set extends to
+a maximal independent set without loss of weight.
+The greedy output is maximal by the prefix invariant, so
+the two optimality statements are equivalent.
+Augmentation implies both by Theorem~\ref{p204:W79}.
+
+For the converse suppose that \(I,J\in\mathcal I\) have
+\(|I|<|J|\) but no element of \(J\setminus I\) augments
+\(I\). Choose \(\varepsilon=1/(|I|+1)\) and put
+\[
+ w(e)=
+ \begin{cases}
+  1+\varepsilon,& e\in I,\\
+  1,& e\in J\setminus I,\\
+  0,& \text{otherwise}.
+ \end{cases}
+\]
+Greedy first selects every element of \(I\), because each
+prefix of \(I\) is independent. It then rejects every
+element of \(J\setminus I\) by the failed augmentation.
+Further selections have weight zero. The returned weight
+is \((1+\varepsilon)|I|<|I|+1\le |J|\le w(J)\),
+so greedy is suboptimal. The strict priority of the
+three weight levels makes this argument independent of
+tie order. Thus optimality forces augmentation.
+\end{proof}
+
+The finite exchange and prefix-rank arguments explain why
+the basis and independent-set formulations must specify
+different conventions for negative weights.
+See \cite[Section 1.8]{Oxley} and \cite[Chapter 40]{Schrijver}
+for related formulations.
+

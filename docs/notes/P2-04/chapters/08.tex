@@ -1,0 +1,303 @@
+\chapter{Matchings, covers, and chain decompositions}
+\label{p204:ch08}
+
+\section{Matchings and augmenting paths}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Matchings and vertex covers]\label{p204:W49}\mgFlag{098}\mgRule
+In a finite simple graph, a matching is a set of edges no two of
+which share an endpoint. A vertex is saturated if it is incident
+with a matching edge. A matching is perfect if it saturates all
+vertices. A vertex cover is a set meeting each edge. In particular,
+the empty matching is perfect on the empty graph.
+For any edge set, form its support subgraph with exactly those
+edges and their endpoints. The edge set is a matching precisely
+when each vertex has at most one partner, equivalently when
+each vertex in this support subgraph has exactly one neighbor.
+Conversely a subgraph with exactly one neighbor at each of its
+vertices has no extra isolated vertices, so it is the support
+subgraph of its matching. It is perfect exactly when it spans.
+\end{definition}
+
+\mgWork{098}Every matching has size at most that of every vertex cover.
+For each matching edge choose a covered endpoint. Distinct
+matching edges give distinct chosen endpoints, so this is an
+injection into the cover.
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{098}.}\enspace \par\nobreak
+An augmenting path for a matching \(M\) has positive length
+and distinct vertices,
+starts and ends at unsaturated vertices, and alternates between
+edges outside and inside \(M\), starting and ending outside \(M\).
+Thus, numbering edges from zero, exactly those in odd positions
+belong to \(M\), and the last position is even.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Berge's augmenting-path criterion]\label{p204:W50}\mgFlag{099}\mgRule
+A matching \(M\) in a finite graph has maximum cardinality if and
+only if it has no augmenting path.
+\end{theorem}
+
+\begin{proof}\mgWork{099}
+For any walk, flipping means taking the symmetric difference
+of \(M\) with the set of traversed edges. A repeated edge enters
+that set just once. On an augmenting path, remove its \(M\)-edges and insert its other
+edges. At each interior vertex one matching edge is replaced by
+one, and at the two ends a new vertex is saturated. The result is
+a matching with one more edge.
+
+Conversely, suppose a matching \(N\) is larger than \(M\). In the
+graph with edges in \(M\mathbin{\triangle}N\), each vertex has
+degree at most two, and at a degree-two vertex one edge belongs
+to each matching. A finite connected graph of maximum degree at
+most two with edges is a path or a cycle: if it has a degree-one
+vertex, follow its edges starting there without retracing. The
+walk cannot enter a cycle, since the entry would require three
+incident edges or would return to the degree-one start. It
+ends at another degree-one vertex and exhausts the component.
+If every degree is two, following the edges instead closes a cycle
+and exhausts the component. Hence the nontrivial components of
+the symmetric difference are alternating paths and alternating
+even cycles. Some component has more \(N\)-edges than \(M\)-edges
+because the total difference of sizes is positive. It must be
+a path that begins and ends with an \(N\)-edge. Its endpoints
+are unsaturated in \(M\): an incident edge of \(M\setminus N\)
+would extend this component, and an incident common edge would
+give two \(N\)-edges at the endpoint. This path augments \(M\).
+\end{proof}
+
+\section{Bipartite matching and covering}
+
+In a bipartite graph let the vertex parts be the disjoint sets
+\(L\) and \(R\), and let \(N(S)\subseteq R\) denote the neighbors
+of a subset \(S\subseteq L\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Alternating reachability from unmatched left vertices]\label{p204:alternating-reach}\mgFlag{100}\mgRule
+%
+For a maximum matching \(M\), let \(U\subseteq L\) be the unmatched
+left vertices. Direct every nonmatching edge from left to right,
+and every matching edge from right to left. Let \(S\subseteq L\)
+and \(T\subseteq R\) be the vertices reachable in this digraph
+from \(U\), including \(U\) itself. Then
+\[
+ T=N(S),\qquad \text{matching partners give a bijection }T\simeq S\setminus U .
+\]
+\end{lemma}
+
+\begin{proof}\mgWork{100}
+A reached unmatched right vertex would give a directed path from
+\(U\) to it. Shorten a directed walk by removing repeated-vertex
+segments if necessary. Since the only directed right-to-left edges
+are matching edges, the path is augmenting, contrary to
+Theorem~\ref{p204:W50}. Thus every \(y\in T\) is matched, and its
+partner is in \(S\setminus U\) by the matching edge directed out
+of \(y\). Conversely a matched \(x\in S\) is not a root of the
+search. Any directed path to it has positive length and must end
+with the arc from its matching partner, so that partner lies in
+\(T\). This proves the bijection. Every \(y\in T\) was reached by
+an edge from some \(x\in S\), giving \(T\subseteq N(S)\).
+For \(x\in S\), each nonmatching edge leads directly to its right
+endpoint, and its matching edge, if present, leads in the undirected
+graph to the partner just proved to lie in \(T\). Thus \(N(S)\subseteq T\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Hall's marriage theorem]\label{p204:W51}\mgFlag{101}\mgRule
+A finite bipartite graph has a matching saturating \(L\) if and only
+if \(|N(X)|\geq |X|\) for every \(X\subseteq L\).
+\end{theorem}
+
+\begin{proof}\mgWork{101}
+A matching saturating \(L\) sends distinct vertices of \(X\) to
+distinct vertices of \(N(X)\). For sufficiency choose a maximum
+matching, which exists because the graph is finite. If its unmatched
+left set \(U\) is nonempty, Lemma~\ref{p204:alternating-reach} gives
+\[
+ |N(S)|=|T|=|S|-|U|<|S|,
+\]
+contradicting the hypothesis. Thus the matching saturates \(L\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[K\H{o}nig's matching--cover equality]\label{p204:W52}\mgFlag{102}\mgRule
+In a finite bipartite graph the largest matching size equals the
+smallest vertex cover size.
+\end{theorem}
+
+\begin{proof}\mgWork{102}
+For a maximum matching use the sets \(S,T,U\) from
+Lemma~\ref{p204:alternating-reach}. The set
+\((L\setminus S)\cup T\) covers all edges: an edge whose left
+endpoint lies in \(S\) has right endpoint in \(N(S)=T\).
+Its size is
+\[
+ |L|-|S|+|T|=|L|-|U|=|M|.
+\]
+The matching-to-cover injection following Definition~\ref{p204:W49}
+gives the reverse bound. This argument includes empty parts.
+\end{proof}
+
+\section{Perfect and maximum matchings in general graphs}
+
+For \(S\subseteq V\), write \(G-S\) for the induced graph on
+\(V\setminus S\), and \(o(G-S)\) for the number of its odd-order
+components.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Tutte's perfect-matching criterion]\label{p204:W53}\mgFlag{103}\mgRule
+A finite graph has a perfect matching if and only if
+\(o(G-S)\leq |S|\) for every \(S\subseteq V\).
+\end{theorem}
+
+\begin{proof}\mgWork{103}
+In a perfect matching each odd component of \(G-S\) has some
+vertex matched outside that component. Such an edge meets \(S\),
+and the vertices of \(S\) used by different components are distinct.
+This proves necessity.
+
+For sufficiency suppose the inequalities hold and there is no perfect
+matching. Adding edges cannot increase the number of odd components
+after any prescribed deletion: each new edge either has no effect
+or merges two components, and the parity of the union is the sum
+of their parities modulo two. We can therefore enlarge the graph
+on its fixed finite vertex set until it is edge-maximal without a
+perfect matching. Every missing edge added alone now creates a
+perfect matching, and the inequalities still hold.
+
+Let \(U\) be the vertices adjacent to all other vertices of this
+enlarged graph. We claim that every component of \(G-U\) is complete.
+If one is not, take a shortest path between two nonadjacent
+vertices in it. Its first three vertices \(x,y,z\) satisfy
+\(xy,yz\in E\) and \(xz\notin E\). The middle vertex \(y\) lies
+outside \(U\), so it has a distinct nonneighbor \(w\). This \(w\)
+is different from \(x,z\). By maximality there is a perfect matching
+\(M_1\) of \(G+xz\) containing \(xz\), and a perfect matching \(M_2\)
+of \(G+yw\) containing \(yw\). Their symmetric difference consists
+of alternating cycles, since all vertices are saturated in both
+matchings. If the two added edges are on different cycles,
+switch from \(M_1\) to \(M_2\) on the cycle containing \(xz\).
+This removes \(xz\) without using \(yw\), giving a perfect matching
+of \(G\), a contradiction.
+
+If both added edges lie on one cycle, remove them from that cycle.
+The two resulting paths each join an endpoint of \(xz\) to an
+endpoint of \(yw\). Each has even length, since the first edge
+after the removed \(M_1\)-edge belongs to \(M_2\), and the last
+edge before the removed \(M_2\)-edge belongs to \(M_1\).
+If \(y\) is paired by these paths with \(x\), use the real edge
+\(yz\) to match \(y\) and \(z\). If \(y\) is paired with \(z\),
+use \(yx\). In either case one endpoint is thereby removed from
+each even-length path. Each remaining path has an even number
+of vertices, which can be matched in consecutive pairs along its
+edges. Together with the chosen real edge this matches the entire
+cycle in \(G\). Use \(M_1\) off that cycle, where all of its edges
+are real. Again there is a perfect matching of \(G\). These
+contradictions prove the claim.
+
+By the inequality for \(S=U\), assign to each odd component of
+\(G-U\) a different vertex of \(U\). Match it to one vertex of
+that component, using its universal adjacency. The remaining
+vertices in every component of \(G-U\) have even size and can
+be paired within their complete component. The inequality for
+\(S=\varnothing\) ensures that all components of \(G\) have even
+size and hence \(|V|\) is even. The unused vertices of \(U\)
+therefore also have even size, and can be paired in the complete
+subgraph on \(U\). This final perfect matching is a contradiction.
+The original graph must have had a perfect matching.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The Tutte--Berge formula]\label{p204:W54}\mgFlag{104}\mgRule
+The least number of unmatched vertices in a matching of a finite
+graph \(G\) is
+\[
+ d=\max_{S\subseteq V}\bigl(o(G-S)-|S|\bigr).
+\]
+Equivalently the maximum matching size is \((|V|-d)/2\).
+\end{theorem}
+
+\begin{proof}\mgWork{104}
+Take the differences in the maximum in \(\mathbb Z\).
+The matching family is finite and contains the empty matching.
+A matching \(M\) leaves exactly \(|V|-2|M|\) vertices unmatched,
+so minimizing that number maximizes its size.
+For a matching and a fixed \(S\), at most \(|S|\) odd components
+of \(G-S\) have a matching edge to \(S\). Each other odd component
+has an unmatched vertex. Thus at least \(d\) vertices must remain
+unmatched. The maximum defining \(d\) exists and \(d\geq0\) by the
+choice \(S=\varnothing\). Also \(o(G-S)\equiv |V|-|S|\pmod 2\),
+because even components contribute zero modulo two to the order.
+Every term in the maximum, and hence \(d\), has parity \(|V|\).
+
+Adjoin a set \(D\) of \(d\) new vertices, each adjacent to every
+other vertex, to form \(H\). For a deletion set \(X\subseteq V(H)\)
+that contains \(D\), the definition of \(d\) gives
+\[
+ o(H-X)=o\bigl(G-(X\cap V)\bigr)\leq |X\cap V|+d=|X|.
+\]
+If some new vertex remains, the remaining graph is connected and
+has at most one odd component. This gives the inequality for
+nonempty \(X\). For \(X=\varnothing\) its order \(|V|+d\) is even,
+so the inequality also holds. By Theorem~\ref{p204:W53}, \(H\)
+has a perfect matching. Delete its new vertices and the matching
+edges incident with them. At most \(d\) original vertices lose
+their partners. The lower bound already proved is therefore
+attained, and the size formula follows. On the empty graph
+the only deletion and the only matching are empty, and all
+three extrema are zero.
+\end{proof}
+
+\section{Chains and antichains}
+
+A chain in a poset is a subset whose elements are pairwise comparable,
+and an antichain is a subset with no two distinct comparable elements.
+The width is the maximum size of an antichain and the height is the
+maximum size of a chain. Both are zero for the empty poset.
+Decompositions below are partitions into nonempty parts.
+
+\mgSet{\mgFlag{105}\mgRule Dilworth's chain decomposition\\*\mgFlag{106}\mgRule Mirsky's antichain decomposition}
+\begin{theorem}[Dilworth's and Mirsky's equalities]\label{p204:W55}
+For a finite poset \(P\), the minimum number of chains in a chain
+decomposition equals the width. The minimum number of antichains
+in an antichain decomposition equals the height.
+\end{theorem}
+
+\begin{proof}\mgWork{105}
+Put \(n=|P|\) and form the bipartite graph with left and right
+copies of \(P\), joining \(x_L\) to \(y_R\) if \(x<y\).
+Let \(m\) be its maximum matching size. Read a matching as
+arrows \(x\to y\) on \(P\). Each vertex has at most one incoming
+and one outgoing arrow. Every arrow is strictly increasing,
+so there is no directed cycle. The arrows therefore give
+vertex-disjoint directed paths, including isolated vertices.
+Indeed, following predecessors must stop at a vertex with no
+predecessor, after which following successors exhausts the path.
+Transitivity makes the vertices on each path a chain. A matching
+of size \(m\) thus gives \(n-m\) chains, since a path on \(k\)
+vertices has \(k-1\) arrows. Conversely a partition into \(b\)
+chains supplies a matching of size \(n-b\) by joining successive
+vertices in each chain from the left to the right copy. This
+proves that the minimum chain count is \(n-m\).
+
+By Theorem~\ref{p204:W52} this bipartite graph has a vertex cover
+of size \(m\). Take all elements of \(P\) neither of whose copies
+is in the cover. At most \(m\) elements are excluded, and no
+two retained elements satisfy \(x<y\), since that would leave
+\(x_Ly_R\) uncovered. Thus there is an antichain of size at least
+\(n-m\). Every antichain meets each part of any chain decomposition
+in at most one element, proving the opposite bound on width.
+
+\mgWork{106}For the second assertion let \(h\) be the height. A chain of
+size \(h\) meets each antichain in at most one element, giving
+a lower bound of \(h\) on the antichain count. For each \(x\),
+define \(\ell(x)\) to be the largest size of a chain with largest
+element \(x\). If \(x<y\), a longest such chain at \(x\) can be
+extended by \(y\), so \(\ell(y)>\ell(x)\). Hence each level of
+\(\ell\) is an antichain. The nonempty levels partition \(P\)
+into at most \(h\) antichains. The empty poset uses the empty
+partition in both statements.
+\end{proof}
+
+For the classical matching and decomposition statements, see
+\cite[Chapter 16]{BM} and \cite[Sections 14.2, 16.2, and 24.1]{Schrijver}.

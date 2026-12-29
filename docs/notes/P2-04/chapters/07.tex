@@ -1,0 +1,400 @@
+\chapter{Network flows, integrality, and Menger's theorem}
+\label{p204:ch07}
+
+\section{Finite networks and the cut inequality}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Capacitated directed network]\label{p204:W44}\mgFlag{086}\mgRule
+A finite network consists of a finite vertex set \(V\), a finite arc
+set \(A\), tail and head maps \(\tau,\eta:A\to V\), finite capacities
+\(c_a\in[0,\infty)\), and distinct vertices \(s,t\in V\).
+Parallel and oppositely directed arcs are allowed. They retain their
+arc identities. A flow assigns numbers \(f_a\) with \(0\leq f_a\leq c_a\)
+and with divergence
+\[
+  \operatorname{div}_f(v)
+     = \sum_{\tau(a)=v} f_a-\sum_{\eta(a)=v}f_a
+     =0 \qquad (v\notin\{s,t\}).
+\]
+The value is \(|f|=\operatorname{div}_f(s)\). Here \(|f|\) denotes the
+signed value, rather than its absolute value. An \(s\)--\(t\) cut is a
+set \(S\subseteq V\) containing \(s\) and excluding \(t\). Write
+\[
+ A^+(S)=\{a:\tau(a)\in S,\ \eta(a)\notin S\},\qquad
+ A^-(S)=\{a:\tau(a)\notin S,\ \eta(a)\in S\}.
+\]
+Its capacity is \(c(S)=\sum_{a\in A^+(S)}c_a\).
+\end{definition}
+
+\mgWork{086}Every arc contributes zero to the sum of the divergences over \(V\),
+so \(\operatorname{div}_f(t)=-|f|\). A loop makes no contribution to any
+divergence or cut. One can remove loops for the optimization problem
+and extend flows back by zero on the removed arcs. We allow loops in
+circulation decompositions.
+Indeed, restrict a load to the original nonloop arcs with
+their original capacities. Conversely extend such a load by
+zero on loops. Restricting the extension returns the given
+load. Both operations preserve divergences and the signed value,
+and deleting loops preserves every cut capacity. Restriction
+takes feasible loads to feasible loads, and an extension by zero
+is feasible exactly when the load being extended is feasible,
+since \(0\le c_a\). The two networks therefore have the same
+set of attainable values. A feasible load is maximum precisely
+when its restriction is maximum, and a load on the smaller
+network is maximum precisely when its zero extension is.
+In either network the zero load is feasible of value zero.
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Weak flow--cut duality]\label{p204:W45}\mgFlag{087}\mgRule
+For every feasible flow \(f\) and \(s\)--\(t\) cut \(S\),
+\[
+ |f|=\sum_{a\in A^+(S)}f_a-\sum_{a\in A^-(S)}f_a\ \leq\ c(S).
+\]
+Equality holds exactly when every outgoing cut arc is saturated
+and every incoming cut arc has zero flow.
+\end{proposition}
+
+\begin{proof}\mgWork{087}
+Sum the divergence over vertices in \(S\). An arc with both endpoints
+in \(S\) contributes once with each sign, so it cancels. The only
+nonzero divergence in \(S\) can occur at \(s\). The difference
+\(c(S)-|f|\) is now a sum of outgoing slacks \(c_a-f_a\) and incoming
+flows \(f_a\), all nonnegative. It is zero precisely when each term
+is zero.
+\end{proof}
+
+\section{Residual paths and real capacities}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{088}.}\enspace \par\nobreak
+For a feasible \(f\), give each original arc \(a:u\to v\) two possible
+residual arcs. Its forward copy is \(u\to v\) with residual capacity
+\(c_a-f_a\), and its backward copy is \(v\to u\) with residual capacity
+\(f_a\). Use only positive residual capacities when defining the
+residual digraph. The copies are tagged by \(a\) and by the direction
+of modification, so even when endpoints coincide they remain separate.
+The same formulas define residual data for any real load.
+For any residual walk and real step \(\varepsilon\), its adjusted
+load adds \(\varepsilon\) for every forward occurrence and
+subtracts it for every backward occurrence of the corresponding
+original arc. Feasibility below uses the specified path and step.
+
+\mgSet{\mgFlag{088}\mgRule Residual arcs and augmentation\\*\mgFlag{089}\mgRule Reachability and a saturating cut}
+\begin{lemma}[Augmentation and the reachable cut]\label{p204:residual-path}
+%
+If there is a directed residual walk from \(s\) to \(t\), the value
+can be increased. Otherwise the vertices reachable from \(s\) in the
+residual digraph give a cut of capacity equal to the flow value.
+\end{lemma}
+
+\begin{proof}\mgWork{088}
+Shorten the walk to one with distinct vertices by removing segments
+between repeated vertices, retaining the direction of every remaining
+arc. Let \(\varepsilon>0\) be the minimum residual capacity on this
+path. Increase \(f_a\) by \(\varepsilon\) for each forward copy used
+and decrease it by \(\varepsilon\) for each backward copy used. A
+path with distinct vertices uses at most one copy of any original
+arc: use of both would revisit an endpoint, and a loop cannot occur.
+The bounds on every original arc are therefore preserved by the
+choice of \(\varepsilon\). Each residual arc increases divergence by
+\(\varepsilon\) at its tail and decreases it by \(\varepsilon\) at its
+head, even when it is a backward copy. The changes cancel at every
+interior vertex of the path and increase the value by \(\varepsilon\).
+
+\mgWork{089}If no such walk exists, the reachable set \(S\) contains \(s\) and
+excludes \(t\). A positive forward residual copy of an arc in \(A^+(S)\)
+would leave \(S\), so every such original arc is saturated. A positive
+backward copy of an arc in \(A^-(S)\) would also leave \(S\), so every
+such original arc has zero flow. Proposition~\ref{p204:W45} gives the
+claimed equality.
+\end{proof}
+
+\mgSet{\mgFlag{090}\mgRule Attainment with real capacities\\*\mgFlag{091}\mgRule Maximum flow and minimum cut}
+\begin{theorem}[Maximum flow and minimum cut for real capacities]\label{p204:W46}
+%
+Every finite network has a maximum-value real flow and a minimum
+\(s\)--\(t\) cut. Their values are equal.
+\end{theorem}
+
+\begin{proof}\mgWork{090}
+The coordinate box \(\prod_{a\in A}[0,c_a]\) is compact as a
+finite product of compact intervals. Each divergence is a
+finite linear combination of coordinate projections, hence
+continuous. In particular the value is continuous and the
+conservation equations define a closed set. Its intersection
+with the box is closed and compact. We give the attainment
+argument explicitly.
+The feasible set is nonempty because it contains zero. Every flow
+value is bounded above by the sum of capacities of the arcs out of
+\(s\). Choose feasible flows whose values converge to the supremum.
+For each arc in turn, take a subsequence on which the flow coordinate
+converges in its closed bounded interval \([0,c_a]\). The needed
+one-dimensional fact follows by repeatedly bisecting a bounded
+interval, retaining a closed half with infinitely many terms, and
+choosing successively later terms in the nested retained halves.
+Their lengths tend to zero, giving a convergent subsequence by
+completeness of the reals. Since there are finitely many arcs, the
+last subsequence converges on all coordinates. The limit remains
+feasible by the closed bounds and the finite linear conservation
+equalities. Its value is the supremum by the finite value sum.
+The case of no arcs uses just the zero flow.
+
+\mgWork{091}The residual graph of a maximizing flow has no \(s\)-to-\(t\)
+walk by Lemma~\ref{p204:residual-path}. The reachable cut has capacity
+equal to its value, and Proposition~\ref{p204:W45} shows that this cut
+is minimum. This argument uses attainment in the finite-dimensional
+feasible set, without assuming termination of arbitrary real
+augmentations.
+\end{proof}
+
+\mgSet{\mgFlag{092}\mgRule Decomposing a circulation\\*\mgFlag{093}\mgRule Path and cycle decomposition}
+\begin{theorem}[Residual optimality and path--cycle decomposition]\label{p204:W47} {\small\sffamily\color{MGgreen}\mgSee{089}.}\enspace
+%
+A feasible flow is maximum exactly when it has no \(s\)-to-\(t\)
+residual path. A nonnegative circulation on a finite directed
+multigraph is a nonnegative sum of directed simple cycles, allowing
+a loop as a one-arc cycle. A feasible flow of positive value is
+a sum of such cycles and simple directed \(s\)-to-\(t\) paths, with
+path weights summing to its value. At value zero only cycles are
+needed, and negative value gives paths in the opposite direction
+of total weight equal to the opposite of the value. Each decomposition
+preserves every original arc load. If the loads are integers, the
+summands can be taken with positive integer weights.
+\end{theorem}
+
+\begin{proof}
+A residual path strictly improves the value by
+Lemma~\ref{p204:residual-path}. In its absence the cut from the lemma
+and the weak dual bound certify optimality.
+
+\mgWork{092}A circulation is a nonnegative assignment with zero divergence at all
+vertices. If its positive support has any arc, follow positive arcs.
+At each head reached there is a positive outgoing arc by conservation.
+Since there are finitely many vertices, the first repetition gives
+a directed cycle with distinct vertices apart from its closure.
+Subtract the minimum load on its arcs along the cycle. This preserves
+nonnegativity and conservation, and removes at least one arc from the
+positive support. Iteration stops after finitely many subtractions.
+Adding them back gives the cycle decomposition. All subtractions
+are integral when the initial loads are.
+
+\mgWork{093}For a flow of positive value \(v\), add a new distinguished arc
+\(t\to s\) of load \(v\). The enlarged assignment is a circulation.
+Every cycle using the new arc gives, on deleting that arc, a simple
+directed \(s\)-to-\(t\) path. Other cycles are kept as they were.
+The sum of path weights is the total load \(v\) on the new arc.
+The original arc loads are unchanged in the resulting decomposition.
+For value zero the flow is already a circulation. For negative value
+interchange \(s\) and \(t\) and apply the positive case.
+\end{proof}
+\mgSet{\mgFlag{166}\mgRule Path packing using unit arcs}
+Here is a useful consequence for extracting paths. Let \(B\)
+be any set of original arcs of capacity one meeting every
+simple directed \(s\)-to-\(t\) path. If \(f\) is any feasible
+flow of nonnegative value with integer loads, there is a set
+of exactly \(|f|\) simple directed \(s\)-to-\(t\) paths in which
+no arc of \(B\) occurs on two different paths. No integrality
+of the other capacities is needed.
+
+\mgWork{166}For zero value take the empty set. For positive value use the
+integer decomposition of Theorem~\ref{p204:W47}. For each
+\(a\in B\) it gives the exact identity
+\[
+ f_a=\sum_{i:\,a\in P_i}m_i+\sum_{j:\,a\in C_j}n_j\le1,
+\]
+where \(m_i,n_j\) are the positive integer weights of path
+and cycle occurrences. Since each path meets \(B\), its weight
+must be one. Two path occurrences sharing any arc of \(B\)
+would contribute at least two there. This also rules out
+repeated paths. We may now discard the cycles and take the
+remaining paths as a set, whose size is the sum of the path
+weights, namely \(|f|\).
+\section{Integral flows and disjoint paths}
+
+\mgSet{\mgFlag{094}\mgRule Integrality of a maximum flow\\*\mgFlag{095}\mgRule Edge-disjoint paths\\*\mgFlag{096}\mgRule Internally vertex-disjoint paths\\*\mgFlag{165}\mgRule Transporting cuts through vertex splitting}
+\begin{theorem}[Integrality and both finite Menger equalities]\label{p204:W48} {\small\sffamily\color{MGgreen}\mgSee{166}.}\enspace
+%
+If all capacities are nonnegative integers, some maximum flow has
+integer arc loads. For distinct vertices \(s,t\) of a finite simple
+undirected graph \(G\), the maximum number of pairwise edge-disjoint
+\(s\)-to-\(t\) paths equals the minimum size of an edge set whose
+deletion separates \(s\) and \(t\). If \(s,t\) are also nonadjacent,
+the maximum number of pairwise internally vertex-disjoint
+\(s\)-to-\(t\) paths equals the minimum size of a set of vertices
+in \(V\setminus\{s,t\}\) whose deletion separates them.
+\end{theorem}
+
+\begin{proof}\mgWork{094}
+Begin with the zero flow. At each step use any residual path and
+augment by its minimum positive residual capacity. The flow remains
+integral, and its value grows by at least one. Since the sum of
+capacities out of \(s\) is a finite upper bound, after finitely many
+steps no residual path remains. Theorem~\ref{p204:W47} then gives
+an integral maximum. Its reachable cut has the same value
+by Lemma~\ref{p204:residual-path}. Thus it dominates every
+feasible real flow and the cut is minimum by weak duality.
+
+\mgWork{095}For either separation assertion, deletion separates the
+endpoints exactly when the deleted set meets every simple path.
+Indeed a surviving walk shortens to a surviving path, and
+a path avoiding the set remains after deletion. In the vertex
+case neither endpoint may be deleted. Choosing one such
+intersection on each path injects any disjoint family into
+any separator, using internal vertices in the vertex case.
+Thus a family and a separator of equal size attain both extrema.
+These deletion and comparison arguments work on any simple graph
+for finite separators and finite families, using a list of paths
+for edge disjointness and a set of paths for internal disjointness.
+Even when the endpoints coincide, the deletion test holds, since
+the zero-length path survives. We now return to the stated finite
+graph and distinct endpoints.
+When \(s,t\) are already disconnected, the empty family and
+empty separator do this. Otherwise the candidate families
+and separators are finite in number. The empty family is
+allowed, and deleting all edges, or all internal vertices in
+the nonadjacent case, supplies a separator.
+
+For the edge statement, replace each undirected edge by two opposite
+arcs of capacity one. For an \(s\)--\(t\) cut \(S\), its capacity is
+exactly the size of \(\delta(S)\) in the undirected graph. Such
+an edge cut separates \(s,t\). Conversely, if an edge set separates
+them, take \(S\) to be the vertices reachable from \(s\) after that
+deletion. Then \(\delta(S)\) is contained in the deleted set.
+Thus the minimum cut capacity equals the minimum separator size.
+
+Undirected edge-disjoint paths, oriented from \(s\) to \(t\), give
+an integral flow of their number. Conversely, take an integral
+maximum and, for each undirected edge, subtract the smaller of its
+two opposite loads from both. This preserves divergence and all
+capacity bounds and leaves at most one positive load on that edge.
+Decompose the result as in Theorem~\ref{p204:W47}. Every path uses at
+least one arc and all arc loads are at most one, so every path has
+weight one. No two paths can use the same undirected edge, since
+it now carries load at most one in total. At value zero the empty
+path family suffices. The real flow--cut equality therefore gives
+the edge statement with integer path counts.
+
+\mgWork{096}\mgWork{165}For the vertex statement, write \(n=|V|\). Split every internal vertex
+\(v\) into \(v^{\mathrm{in}},v^{\mathrm{out}}\), with an arc
+\(v^{\mathrm{in}}\to v^{\mathrm{out}}\) of capacity one. Do not split
+\(s,t\). For every undirected edge \(uv\) put a transit arc from
+\(u^{\mathrm{out}}\) to \(v^{\mathrm{in}}\) and one from
+\(v^{\mathrm{out}}\) to \(u^{\mathrm{in}}\), each of capacity \(n\),
+using the unsplit vertex at an endpoint. Thus the original
+arcs are indexed separately by the internal vertices and the
+ordered adjacent pairs, with integer capacities. Let \(B\)
+be the set of all split arcs. The capacity assignment alone makes
+sense even with coincident endpoint labels by using two distinct
+terminal nodes and routing an endpoint label to the source if it
+matches both. The transport arguments use distinct, nonadjacent
+endpoints throughout.
+
+Lift an undirected simple path from \(s\) to \(t\) by using
+its ordered steps as transit arcs, inserting the split arc
+of each internal vertex between arrival and departure. No
+vertex is repeated in this lift. Conversely, the only exit from
+an input is its split arc, and this is the only entrance to
+the corresponding output. A simple directed path cannot
+revisit \(s\) or visit \(t\) early. Dropping the split steps
+therefore gives in order precisely the adjacent pairs of an
+undirected walk from \(s\) to \(t\). Its vertex list, with
+internal vertices replaced by their output copies, is a sublist
+of the original directed vertex list. Hence it is simple.
+This projection undoes the lift, and an internal vertex occurs
+on the projected path exactly when its split arc occurs on the
+directed one. Since \(s,t\) are nonadjacent, every directed
+path in question meets \(B\).
+%
+%
+%
+%
+%
+
+Deleting the split arcs of a vertex separator prevents all directed
+\(s\)-to-\(t\) paths, so the resulting reachable cut in the original
+network has outgoing arcs among those split arcs. Its capacity
+is at most the separator size. In particular, the cut consisting
+of \(s\) and \emph{all} internal inputs has exactly \(B\) as its
+outgoing set. Every transit from \(s\) ends at such an input,
+by nonadjacency, and no transit starts at an input. The cut
+has capacity \(n-2\), also when \(n=2\).
+
+For \emph{any} cut \(U\) of capacity at most \(n-2\), no
+transit arc can leave \(U\), since a single one would cost
+\(n\). Thus
+\[
+ S_U=\{v\in V\setminus\{s,t\}:
+ v^{\mathrm{in}}\in U,\ v^{\mathrm{out}}\notin U\}
+\]
+indexes exactly the outgoing split arcs. Its cardinality is
+the cut capacity, and every undirected path meets it because
+its lift crosses the cut. Applying this to a minimum cut proves
+that the minimum cut capacity equals the minimum separator size.
+%
+%
+%
+%
+%
+%
+
+Internally disjoint undirected paths give a feasible lifted integral
+flow: the unit split arcs are not shared, and there are at most
+\(n-2\) paths because each contains an internal vertex. Conversely
+an integral maximum has nonnegative value, since zero is
+feasible. Apply the extraction argument after
+Theorem~\ref{p204:W47} with the set \(B\) of split arcs.
+Its paths project to internally disjoint paths by the
+occurrence equivalence. The projections are distinct because
+each has a nonempty interior. Their number is the capacity
+of the minimum cut, and hence the size of the separator just
+constructed. This proves the vertex equality.
+%
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[The three connectivity bounds]\label{p204:whitney}\mgFlag{097}\mgRule
+%
+Let \(G\) be a finite simple graph on \(n\geq2\) vertices. Let
+\(\kappa\) be the least number of vertices whose removal either
+disconnects the remaining graph or leaves one vertex, and let
+\(\lambda\) be the least number of edges whose removal disconnects
+the graph. Set both to zero for an initially disconnected graph.
+If \(\delta\) is the minimum degree, then
+\[
+  \kappa\leq\lambda\leq\delta.
+\]
+For a complete graph, \(\kappa=n-1\).
+\end{corollary}
+
+\begin{proof}\mgWork{097}
+More generally define the three parameters by infima in the
+natural numbers, with the empty infimum taken as zero. The
+empty graph is not connected, so the empty deletion gives both
+connectivities zero there as well.
+For \(n\ge2\), all three minima are attained. The finite candidate sets
+are nonempty since one can retain just one vertex, remove
+all edges, or take any vertex for the degree minimum.
+Removing all edges at a minimum-degree vertex gives the upper
+bound on \(\lambda\). In a connected graph take a minimum edge
+cut and a partition \(S,V\setminus S\) induced by a component
+after the cut is removed. Both sides are nonempty and every edge
+between them was removed. By minimality these crossing edges
+form a cut of size \(\lambda\). If every cross-pair is adjacent,
+its size is \(|S|(n-|S|)\geq n-1\), since the two positive side
+sizes \(a,b\) satisfy \(ab-a-b+1=(a-1)(b-1)\geq0\). The bound
+\(\kappa\leq n-1\) follows by retaining just one vertex. Otherwise
+choose nonadjacent \(u,v\) on opposite sides. Choose one endpoint
+different from \(u,v\) of each crossing edge, possible because
+\(uv\) is absent. Deleting the chosen vertices removes all crossing
+edges and leaves both \(u\) and \(v\), so it disconnects the graph.
+At most \(\lambda\) vertices have been chosen. In an initially
+disconnected graph the empty deletion realizes both minima.
+In a complete graph every induced graph on at least two
+vertices is connected, so at least \(n-1\) deletions are
+necessary and retaining just one vertex suffices.
+%
+\end{proof}
+
+For historical and textbook comparison, see \cite[Chapters 7 and 9]{BM}
+and \cite[Chapters 10 and 15]{Schrijver}.

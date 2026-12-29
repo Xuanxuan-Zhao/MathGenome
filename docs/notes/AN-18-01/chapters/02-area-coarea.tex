@@ -1,0 +1,326 @@
+\chapter{Lipschitz differentiation, area, and coarea}
+
+The two formulas in this chapter count different objects. When the
+target has dimension at least that of the source, the area formula
+counts inverse images with multiplicity. When the source has the
+larger dimension, the coarea formula integrates the Hausdorff measures
+of entire fibers. We use positive-dimensional Hausdorff measures
+with the Euclidean normalization of
+Theorem~\ref{an18:c01-lebesgue-normalization}.
+
+\par\Needspace{12\baselineskip}
+\section{Differentiability and affine behavior on pieces}
+
+\goalhead{AN18-C02-LIPSCHITZ-JACOBIANS}{Argument}
+\begin{theorem}[Differentiability and the two linear Jacobians]
+\label{an18:c02-lipschitz-jacobians}
+A locally Lipschitz map on an open Euclidean set is Fr\'echet
+differentiable almost everywhere. The derivative agrees with its
+matrix of weak partial derivatives, and its operator norm is
+bounded by the local Lipschitz constant.
+
+For a linear map \(A:\mathbb R^m\to\mathbb R^n\) with \(m\leq n\),
+write \(J_m(A)=\sqrt{\det(A^*A)}\). If \(A\) is injective, it
+multiplies \(m\)-dimensional Lebesgue measure on the source by
+this factor to obtain \(m\)-dimensional measure on its image.
+If \(\operatorname{rank}A<m\), its image has zero \(\mathcal H^m\).
+For \(A:\mathbb R^n\to\mathbb R^m\) with \(m\leq n\), put
+\(J_m(A)=\sqrt{\det(AA^*)}\). For every Lebesgue measurable
+\(E\subset\mathbb R^n\),
+\[
+ \int_{\mathbb R^m}\mathcal H^{n-m}(E\cap A^{-1}\{y\})\,dy
+       = J_m(A)\mathcal L^n(E),
+\]
+with the right side interpreted as the integral of the constant
+\(J_m(A)\) over \(E\).
+\end{theorem}
+\proofhead{AN18-C02-LIPSCHITZ-JACOBIANS}
+\begin{proof}
+Differentiability and the weak derivative assertion are
+\cite[\texttt{p102:u4-\allowbreak{}rademacher}]{mg-p102}.
+Use orthonormal coordinates on the image plane to apply the
+linear change-of-variables theorem
+\cite[\texttt{d11:09:linear-\allowbreak{}jacobian}]{mg-d11} to an injective
+\(A\). The absolute determinant in those coordinates is the
+product of its singular values, hence the stated square root.
+A plane of dimension less than \(m\) has zero \(\mathcal H^m\):
+cover bounded cubes in the plane by grids at mesh \(r\) and let
+\(r\downarrow0\) using the excess power of \(r\). For the second
+assertion split \(\mathbb R^n=(\ker A)^\perp\oplus\ker A\)
+when \(A\) is surjective. Tonelli in these orthonormal coordinates
+\cite[\texttt{d11:08:tonelli}]{mg-d11} and linear change of
+variables on \((\ker A)^\perp\) give the identity and measurability
+for Borel indicators, including those of infinite volume.
+For a completed Lebesgue set \(E\), take a Borel representative
+and cover their symmetric difference by a Borel Lebesgue-null set.
+The same calculation gives null sections of that cover for almost
+every target, so completion gives the formula for \(E\).
+The determinant is the nonzero singular-value product.
+When \(A\) is not surjective, the fiber integrand vanishes outside
+a Lebesgue-null plane, and the completed integral is zero.
+\end{proof}
+
+\goalhead{AN18-C02-AFFINE-PIECES}{Argument}
+\begin{lemma}[Countable affine control]
+\label{an18:c02-affine-pieces}
+Suppose \(f:U\to\mathbb R^q\) is locally Lipschitz on the open
+set \(U\subset\mathbb R^d\). On its differentiability set one
+can partition into countably many Borel pieces with a fixed
+linear map \(A\) on each such piece and
+\[
+  \|Df(x)-A\|\leq\varepsilon,\qquad
+  |f(x)-f(y)-A(x-y)|\leq\varepsilon |x-y|.
+\]
+The positive tolerances can be different for different \(A\)'s
+as long as the open balls of half those radii around them cover the
+derivatives under consideration. The partition can be applied
+to any Borel stratum of that set.
+In particular, on the full-column-rank stratum and for any
+\(\lambda>1\), the pieces may be chosen so that
+\[
+ \lambda^{-1}|Av|\leq|Df(x)v|\leq\lambda|Av|,
+ \qquad
+ \lambda^{-1}|A(x-y)|\leq |f(x)-f(y)|\leq\lambda |A(x-y)|.
+\]
+\end{lemma}
+\proofhead{AN18-C02-AFFINE-PIECES}
+\begin{proof}
+The reference balls admit a countable subcover by second countability of the matrix space. For the
+last assertion use full-column-rank maps in a countable dense
+set. At each reference map take the tolerance smaller than its
+least singular value times
+\(\min(1-\lambda^{-1},\,\lambda-1)\); the radii can be chosen
+proportional to the least singular value, so the resulting
+balls cover this open stratum.
+First approximate \(Df(x)\) by a reference matrix within half
+its tolerance. Then require
+\[
+ |f(x+h)-f(x)-Df(x)h|\leq \tfrac12\varepsilon |h|
+ \qquad(0<|h|<1/j,\ x+h\in U)
+\]
+for some integer \(j\). Split further by a countable grid of
+sets of diameter \(<1/j\). Differentiability and its matrix are
+Borel, since the limits of coordinate difference quotients
+determine the only candidate matrix and the displayed tests can
+be performed at countably many rational increments, by continuity
+in the increment away from zero.
+The tests cover all differentiability points. Taking each
+point's first admissible piece makes the partition disjoint.
+Applying the estimate with \(h=y-x\) gives the asserted control.
+\end{proof}
+
+\goalhead{AN18-C02-AREA}{Argument}
+\begin{theorem}[Area with multiplicity]
+\label{an18:c02-area}
+Let \(1\leq m\leq n\), \(U\subset\mathbb R^m\) be open, and
+\(f:U\to\mathbb R^n\) be locally Lipschitz. For a nonnegative
+Lebesgue measurable \(g\) on \(U\),
+\[
+ \int_U g(x)J_m(Df(x))\,dx
+   =\int_{\mathbb R^n}\sum_{\substack{x\in U\\ f(x)=y}}
+       g(x)\,d\mathcal H^m(y).
+\]
+On a null set of nondifferentiability take \(J_m(Df)=0\).
+The sum is the supremum of finite subsums. With \(g=1_E\)
+the sum is the number of points of \(E\) in the fiber.
+The image of the differentiable rank-deficient set has
+\(\mathcal H^m\)-measure zero. Integrable signed weights may be
+used when \(|g|J_m(Df)\) is integrable.
+\end{theorem}
+\proofhead{AN18-C02-AREA}
+\begin{proof}
+Work on a countable partition by bounded pieces on each of
+which \(f\) is Lipschitz, and prove the assertion for \(1_E\)
+on each piece. Lebesgue-null sets map to \(\mathcal H^m\)-null
+sets by Theorem~\ref{an18:c01-hausdorff}. Any finite-volume
+measurable \(E\) is a countable union of compact subsets
+up to a null subset. Its image is therefore measurable for
+the completed Hausdorff measure.
+
+First suppose \(Df\) has full column rank on \(E\). For the
+pieces \(E_i\) of Lemma~\ref{an18:c02-affine-pieces}, the
+bijection \(A_i x\mapsto f(x)\) from \(A_i E_i\) to \(f(E_i)\)
+and its inverse have Lipschitz constant at most \(\lambda\).
+The linear formula and the Lipschitz image estimate give
+\[
+ \lambda^{-m}J_m(A_i)|E_i|
+  \leq\mathcal H^m(f(E_i))\leq\lambda^m J_m(A_i)|E_i|.
+\]
+The inequality between \(|Df(x)v|\) and \(|A_i v|\) similarly
+bounds their volume factors: apply the singular-value bounds to
+\(Df(x)\circ A_i^{-1}\) on \(\operatorname{im}A_i\).
+Consequently \(\int_{E_i}J_m(Df)\) and
+\(\mathcal H^m(f(E_i))\) lie within a factor \(\lambda^{2m}\).
+Each piece is injective, so the fiber count is
+\(\sum_i 1_{f(E_i)}\). Sum the bounds and let \(\lambda\downarrow1\).
+
+If \(Df\) is rank deficient on \(E\), apply the full-rank part
+to the one-to-one map \(x\mapsto(f(x),\varepsilon x)\).
+Its squared area factor is
+\(\det(Df^*Df+\varepsilon^2 I)\), which tends pointwise to zero
+and is uniformly bounded on the bounded pieces with a common
+Lipschitz constant. Projection to the first factor is
+\(1\)-Lipschitz. Dominated convergence gives \(\mathcal H^m(f(E))=0\).
+The nondifferentiability set also has null image. Thus the
+indicator identity, including measurable multiplicity, holds
+for all the pieces and hence for all of \(U\).
+Increasing simple approximation proves the nonnegative formula,
+and the absolute integrability hypothesis permits subtraction.
+\end{proof}
+
+\par\Needspace{12\baselineskip}
+\section{Coarea, including rank loss}
+
+\goalhead{AN18-C02-SLICING-BOUND}{Argument}
+\begin{lemma}[An outer-integral bound for slices]
+\label{an18:c02-slicing-bound}
+Suppose \(f:E\to\mathbb R^k\) is \(L\)-Lipschitz, where
+\(E\) is any subset of Euclidean space, \(k\geq1\), and \(l\geq0\)
+is an integer. Then
+\[
+ \int_{\mathbb R^k}^{*}\mathcal H^{l}(E\cap f^{-1}\{y\})\,dy
+ \leq \frac{\omega_k\omega_l}{\omega_{k+l}}\,
+       L^k\,\mathcal H^{k+l}(E).
+\]
+Here the upper integral is the infimum of integrals of
+nonnegative measurable majorants. If \(L=0\), it is zero.
+\end{lemma}
+\proofhead{AN18-C02-SLICING-BOUND}
+\begin{proof}
+Assume \(L>0\) and finite right side. Cover \(E\) by subsets
+\(E_{ji}\subset E\) of diameters \(d_{ji}\leq 1/j\), with total
+\((k+l)\)-cost at most \(\mathcal H^{k+l}(E)+1/j\).
+For each \(j\), the \(l\)-content of the fiber at scale \(1/j\)
+is bounded by the measurable function
+\[
+  \sum_i c_l d_{ji}^{\,l}\,1_{\overline{f(E_{ji})}}(y)
+\]
+with the counting convention at \(l=0\). Each image closure has
+Lebesgue measure at most \(c_k L^k d_{ji}^{\,k}\) by the
+isodiametric bound. The liminf of the functions majorizes the
+limiting fiber measure. Fatou's lemma applied to this majorant
+proves the estimate. When \(L=0\), all fibers are empty except
+possibly over one point, which has Lebesgue measure zero.
+\end{proof}
+
+\goalhead{AN18-C02-FIBER-MEASURABILITY}{Argument}
+\begin{lemma}[Measurable fiber masses]
+\label{an18:c02-fiber-measurability}
+For a locally Lipschitz map \(f:U\subset\mathbb R^n\to\mathbb R^k\),
+\(1\leq k\leq n\), and a Lebesgue measurable \(E\subset U\), the
+piece \(E\cap f^{-1}\{y\}\) is \(\mathcal H^{n-k}\)-measurable
+for Lebesgue-almost every \(y\), with measurable fiber mass.
+\end{lemma}
+\proofhead{AN18-C02-FIBER-MEASURABILITY}
+\begin{proof}
+For compact \(K\subset U\), use finite open covers of its fiber
+to define upper contents with diameters \(<\delta\).
+They are upper semicontinuous in \(y\): for an open cover
+\(O\) of a single fiber, the image of the compact
+\(K\setminus O\) is closed and avoids \(y\), so the same
+cover is valid in a neighborhood of \(y\).
+Their limits as \(\delta\downarrow0\) equal the usual fiber
+Hausdorff measure. Indeed a cover at scale \(\delta/2\)
+can be enlarged to open sets of diameter \(<\delta\) with
+arbitrarily small extra total cost and then reduced to a finite
+subcover by compactness. For counting cost the enlargement
+keeps the cost unchanged. In the opposite direction finite open
+covers are allowable Hausdorff covers. This proves measurability
+for compact sets. Decompose \(E\) into an increasing union of
+compact subsets and a Lebesgue-null remainder. The latter has
+null fiber measure for almost all \(y\) by
+Lemma~\ref{an18:c02-slicing-bound} on countably many Lipschitz
+neighborhoods. Continuity from below and completion give both
+assertions.
+\end{proof}
+
+\goalhead{AN18-C02-COAREA}{Argument}
+\begin{theorem}[Coarea and the geometry of almost every fiber]
+\label{an18:c02-coarea}
+Let \(f:U\subset\mathbb R^n\to\mathbb R^k\) be locally
+Lipschitz, \(U\) open, and \(1\leq k\leq n\). Then for every
+nonnegative Lebesgue measurable \(g\) on \(U\),
+\[
+ \int_U g(x)J_k(Df(x))\,dx
+  =\int_{\mathbb R^k}\int_{U\cap f^{-1}\{y\}}
+       g(x)\,d\mathcal H^{n-k}(x)\,dy .
+\]
+For Lebesgue-almost every \(y\), all but an
+\(\mathcal H^{n-k}\)-null subset of the fiber is covered by
+countably many Lipschitz images of subsets of \(\mathbb R^{n-k}\).
+The same identity holds for weights absolutely integrable on
+the left with respect to \(J_k(Df)\mathcal L^n\).
+\end{theorem}
+\proofhead{AN18-C02-COAREA}
+\begin{proof}
+It suffices to prove the identity for \(g=1_E\), then apply
+Lemma~\ref{an18:c02-fiber-measurability} to the countable
+indicators in simple approximation. Work first with bounded
+pieces having a common Lipschitz bound \(L\).
+
+For full rank one can also take a right inverse \(B\) of a surjective reference matrix \(A\) and put \(h(x)=x+B(f(x)-Ax)\). Then \(Ah=f\), and the secant error from the identity is bounded by \(\|B\|\) times the affine error of \(f\). In coordinates, choose a projection
+\(p:\mathbb R^n\to\mathbb R^{n-k}\) so
+\(u=(f,p)\) has invertible \(Du\); finitely many choices
+of \(p\) suffice by selecting a nonzero \(k\)-minor of \(Df\).
+For \(\lambda>1\), apply Lemma~\ref{an18:c02-affine-pieces}
+to \(u\) on each such stratum, with an invertible reference
+matrix \(T\). Use tolerances small enough that
+\(h=T^{-1}u\) and its inverse on the image piece have
+Lipschitz constants at most \(\lambda\), and \(Dh\) and
+\((Dh)^{-1}\) have operator norms bounded by \(\lambda\).
+Indeed if \(\eta\) bounds \(\|T^{-1}\|\) times the affine error,
+then \(Dh\) and the distances under \(h\) have lower and upper
+bounds \(1-\eta\) and \(1+\eta\). Choose \(\eta<1\) so that
+\((1-\eta)^{-1}\leq\lambda\) and \(1+\eta\leq\lambda\).
+With \(q\) denoting projection onto the first \(k\) coordinates,
+write \(f=A h\), where \(A=qT\). Let \(P\) be one of these pieces.
+On \(P\) the factor \(J_k(Df)\) lies between
+\(\lambda^{-k}J_k(A)\) and \(\lambda^k J_k(A)\), by applying
+\(Dh^*\) to the \(k\)-dimensional image of \(A^*\).
+Also the volumes of \(P\) and \(h(P)\) lie within a
+factor \(\lambda^n\), and for each fiber the two
+\(\mathcal H^{n-k}\) masses on \(P\) and \(h(P)\) lie
+within a factor \(\lambda^{n-k}\).
+For Borel \(P\), \(h(P)\) is Lebesgue measurable by compact
+approximation and the Lipschitz image estimate, and the same
+holds for any Lebesgue measurable \(P\).
+The linear fiber formula in
+Theorem~\ref{an18:c02-lipschitz-jacobians} now gives comparability
+of the two desired integrals on \(P\) within
+\(\lambda^{k+n+n-k}=\lambda^{2n}\).
+Summing over disjoint pieces and taking \(\lambda\downarrow1\)
+proves equality on the full-rank stratum.
+It also gives the described parametrizations on this stratum:
+restrict \(h^{-1}\) to \(h(P)\cap A^{-1}\{y\}\), a subset
+of an affine \((n-k)\)-plane.
+
+It remains to show that the critical and nondifferentiability
+parts have null slices almost everywhere. For the latter use
+Lemma~\ref{an18:c02-slicing-bound} directly.
+For critical points, fix \(0<\eta<1\). Their derivatives have a
+nontrivial left null vector. Choose a countable dense set of
+unit vectors in \(\mathbb R^k\); at each point select one \(w\)
+with \(|Df(x)^*w|\leq\eta/2\).
+Using the uniform remainder test in
+Lemma~\ref{an18:c02-affine-pieces} with error \(\eta/2\)
+for nearby pairs, partition the critical set into Borel pieces
+\(P_i\) with a fixed \(w_i\) and
+\[
+ |w_i\cdot(f(x)-f(z))|\leq\eta|x-z|\qquad(x,z\in P_i).
+\]
+
+Stretch only the \(w_i\)-coordinate of the target by \(\eta^{-1}\).
+The new map on \(P_i\) has Lipschitz constant at most
+\((L^2+1)^{1/2}\) and the same fibers, with different labels. The
+linear label change preserves measurability from
+Lemma~\ref{an18:c02-fiber-measurability} and has determinant
+\(\eta^{-1}\). The slicing bound gives an original fiber-mass
+integral at most
+\[
+ \eta\,\frac{\omega_k\omega_{n-k}}{\omega_n}
+           (L^2+1)^{k/2}\mathcal L^n(P_i).
+\]
+Sum over the fixed bounded critical part and let \(\eta\downarrow0\).
+Exhaust \(U\) to get the indicator formula, then use monotone
+convergence for nonnegative weights and subtraction for signed weights.
+\end{proof}

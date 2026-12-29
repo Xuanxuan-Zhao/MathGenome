@@ -1,0 +1,547 @@
+\chapter{Probability Spaces, Laws, and Integrals}
+\label{chap:probability-foundations}
+
+\mgSet{\mgFlag{001}\mgRule Probability spaces and random elements}
+We take the probability space as part of the data. On a measurable space we
+use the specified sigma-algebra, and on a metric space we use the Borel
+sigma-algebra unless another one is specified. We use the usual construction
+of the Lebesgue integral and Tonelli's theorem for sigma-finite factors. The
+integral convergence and completion facts used in this chapter are collected in
+Section~\ref{p01-06}. This chapter draws on
+\cite[Chapter 1 and Theorem 2.14]{Kallenberg} and
+\cite[Sections 1.1--1.7]{Durrett}.
+
+\section{Probability spaces and monotone events}
+\label{p01-01}
+
+\begin{definition}\mgWork{001}
+A probability space is a triple \((\Omega,\mathcal F,P)\), where
+\(\mathcal F\) is a sigma-algebra on \(\Omega\) and \(P\) is a countably
+additive nonnegative measure with \(P(\Omega)=1\). An event is a member of
+\(\mathcal F\). A random element in a measurable space
+\((S,\mathcal S)\) is an \(\mathcal F/\mathcal S\)-measurable map. A real
+random variable is a random element in \((\mathbb R,\mathcal B(\mathbb R))\).
+We write \(\mathbb E X=\int X\,dP\) for an integrable real or complex
+variable, and allow \(+\infty\) for a nonnegative variable. In particular,
+\(\mathbb E\mathbf 1_A=P(A)\). A property holds almost surely if it holds
+on a measurable event of probability one.
+For real and complex variables the integrable expectation is the
+usual Bochner integral, agreeing with scalar integration.
+No completeness of the given sigma-algebra is assumed. For any
+measure the same formulas can be read as operations on arbitrary
+inputs. Use zero for a Bochner integral when the input is not
+integrable, and the supremum of the integrals of measurable
+nonnegative simple minorants for the nonnegative integral.
+The zero convention alone never certifies integrability.
+For any measure, almost everywhere means outside a measurable
+null set, equivalently outside a set of outer measure zero by
+taking a measurable null cover.
+The failure set need only be contained in a measurable null set, by
+taking complements. For \(A\in\mathcal F\), the indicator above is a
+bounded simple function. Its nonnegative, real and complex integrals
+all equal \(P(A)\), with the usual inclusion of real numbers in \(\C\).
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Continuity of probability]\label{thm:prob-continuity}\mgFlag{002}\mgRule
+%
+For any countable family of events \(A_n\), \(P(\bigcup_n A_n)\le
+\sum_nP(A_n)\). If \(A_n\uparrow A\), then \(P(A_n)\uparrow P(A)\).
+If \(A_n\downarrow A\), then \(P(A_n)\downarrow P(A)\). For a general
+measure, the last conclusion holds whenever some member of the decreasing
+sequence has finite measure.
+\end{proposition}
+\begin{proof}\mgWork{002}
+Replace \(A_n\) by the disjoint sets \(A_n\setminus\bigcup_{j<n}A_j\).
+Their union is unchanged and each is contained in \(A_n\). This proves the
+union bound by countable additivity.
+This argument works for arbitrary measures. For an increasing sequence the
+disjoint differences give \(P(A_n)\) as the \(n\)-th partial sum and
+\(P(A)\) as the full sum. For a decreasing sequence, subtract the
+increasing measures of \(A_m\setminus A_n\), \(n\ge m\), from the
+finite measure of \(A_m\). The same argument works for every finite
+measure, while the increasing argument works without a finiteness condition.
+\end{proof}
+
+\begin{example}
+Under counting measure on \(\mathbb N\), the sets
+\(\{n,n+1,\ldots\}\) decrease to the empty set and all have infinite
+measure. Continuity from above uses finiteness exactly at the subtraction
+step of the proof.
+\end{example}
+
+\section{Laws, projections, and transfer of integrals}
+\label{p01-02}
+
+\mgSet{\mgFlag{003}\mgRule Laws and transport of integrals}
+\begin{definition}
+If \(X\colon\Omega\to S\) is measurable, its law
+\(\operatorname{Law}(X)=X_\#P\) is the measure
+\((X_\#P)(B)=P(X^{-1}B)\) for \(B\in\mathcal S\). For random elements
+\(X_i\colon\Omega\to S_i\), \(i\in I\), the joint law is the law of
+\(X=(X_i)_{i\in I}\) with values in the product equipped with its
+product sigma-algebra. The law on any subfamily of coordinates is the
+corresponding marginal.
+Joint maps and coordinate restrictions are defined by evaluation
+even before specifying sigma-algebras. For any measure the
+pushforward notation extends to maps admitting a measurable
+version almost everywhere, using that version. The choice makes
+no difference on any measurable target set. Assign the zero
+measure when no such version exists. This convention applies
+also to the joint law. The following transport and reindexing
+statements use measurable maps and hold for general measures,
+with probability normalization when the original measure is a
+probability.
+\end{definition}
+
+\begin{proposition}[Functoriality and transfer]\label{thm:prob-transfer} {\small\sffamily\color{MGgreen}\mgSee{003}.}\enspace
+%
+Joint maps to the product sigma-algebra are measurable. Their marginals
+are obtained by pushing forward the joint law under coordinate
+projections. For a measurable \(g\colon S\to T\),
+\[
+ (g\circ X)_\#P=g_\#(X_\#P).
+\]
+For a measurable real or complex \(f\), integrability under \(X_\#P\)
+is equivalent to integrability of \(f\circ X\) under \(P\).
+Under these conditions, and also for any measurable
+\(f\colon S\to[0,\infty]\) without a finiteness condition, we have
+%
+\[
+ \int_S f\,d(X_\#P)=\int_\Omega f(X(\omega))\,dP(\omega).
+\]
+The identity also holds for real or complex \(f\) admitting an
+integrable measurable representative under \(X_\#P\).
+%
+\end{proposition}
+\begin{proof}\mgWork{003}
+The inverse images of the generating coordinate sets of the product are
+measurable. Preimages commute with complements and countable unions, so
+this verifies joint measurability for every index set \(I\). The defining
+formula for a pushforward gives a probability measure by countable
+additivity on preimages of disjoint sets. Composition follows by
+composing preimages. The marginal statement follows by applying
+composition to a coordinate restriction. Indeed, for any \(r\colon J\to I\)
+the map \(x\mapsto(x_{r(j)})_{j\in J}\) is measurable by the same
+coordinate test. Its composition with \(X\) gives the reindexed family,
+even with repetitions or an empty index set. The integral identity first
+holds for indicators by definition and for simple nonnegative functions
+by finite summation. Apply monotone convergence to approximating simple
+functions. Applying the resulting identity to \(\lvert f\rvert\) gives
+the integrability equivalence. Splitting real and imaginary parts into
+positive and negative parts gives the remaining identity.
+A measurable \(X_\#P\)-null set containing the exceptional set of a
+representative pulls back to a measurable \(P\)-null set. Thus passage
+to this representative preserves both integrals.
+\end{proof}
+
+\section{Determining classes and distribution functions}
+\label{p01-03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Determining classes]\label{lem:prob-pi-lambda}\mgFlag{004}\mgRule
+%
+Let \(\mathcal C\) be a collection of subsets of \(S\) closed under
+intersections of nonempty finite subfamilies. Finite measures of equal total mass on
+\(\sigma(\mathcal C)\) are equal if they agree on \(\mathcal C\).
+Consequently they give the same integrals to every nonnegative
+measurable function, and to every integrable function.
+\end{lemma}
+\begin{proof}\mgWork{004}
+A Dynkin system contains \(S\), is closed under complements in \(S\),
+and is closed under countable disjoint unions. It is also closed under
+differences \(B\setminus A\) when \(A\subset B\) are members, by taking
+the complement of \(A\cup B^c\). The smallest Dynkin system
+\(\mathcal D\) containing \(\mathcal C\) is a sigma-algebra. In fact,
+for fixed \(C\in\mathcal C\), the members \(D\in\mathcal D\) such that
+\(D\cap C\in\mathcal D\) form a Dynkin system containing \(\mathcal C\),
+so the intersection property holds for all \(D\). With such a \(D\)
+now fixed, the members \(D'\in\mathcal D\) such that
+\(D'\cap D\in\mathcal D\) again form a Dynkin system containing
+\(\mathcal C\). Thus \(\mathcal D\) is closed under finite intersections.
+Closure under arbitrary countable unions follows by replacing a
+sequence by its successive disjoint differences. The sets on which
+the two measures agree form a Dynkin system, using equality of finite
+total masses for complements. This proves equality on
+\(\sigma(\mathcal C)\). The integral assertion follows from the
+simple-function argument of Proposition~\ref{thm:prob-transfer}.
+For real or complex inputs, integrability under either measure suffices by equality.
+\end{proof}
+
+\mgSet{\mgFlag{005}\mgRule Real distribution functions\\*\mgFlag{006}\mgRule Joint distribution functions}
+\begin{theorem}[Real and joint distribution functions]\label{thm:prob-cdf}
+%
+For a real probability law \(\mu\), the function
+\(F(x)=\mu((-\infty,x])\) is nondecreasing and right-continuous with limits
+\(0\) at \(-\infty\) and \(1\) at \(+\infty\). Every such \(F\) gives a
+unique probability law. For \(a\le b\) its mass on \((a,b]\) is \(F(b)-F(a)\), and
+its mass at \(a\) is \(F(a)-F(a-)\), where
+\(F(a-)=\lim_{t\uparrow a}F(t)\). On \(\mathbb R^d\) the masses of
+\(\prod_{j=1}^{d}(-\infty,x_j]\) determine the joint law.
+\end{theorem}
+\begin{proof}\mgWork{005}
+For any measure on the line one can first form the real value
+of the closed half-line mass, assigning zero to an infinite mass.
+For a probability this exceptional convention never enters.
+Monotonicity and the limits follow from
+Proposition~\ref{thm:prob-continuity}. For \(x_n\downarrow x\), use
+\((-\infty,x_n]\downarrow(-\infty,x]\). Similarly, increasing thresholds
+strictly below \(a\) give the mass of \((-\infty,a)\). Differences give
+the two stated formulas.
+
+For the converse, use Lebesgue probability on \((0,1)\) and put
+\(Q(u)=\inf\{t\in\mathbb R:F(t)\ge u\}\). For \(0<u<1\) the set in
+the infimum is nonempty and bounded below. Monotonicity and
+right-continuity give
+\[
+ Q(u)\le x \quad\Longleftrightarrow\quad u\le F(x).
+\]
+For the boundary implication when \(Q(u)=x\), choose thresholds in the
+defining set below \(x+1/n\). This gives \(F(x+1/n)\ge u\), and let
+\(n\to\infty\). The equivalence proves measurability of \(Q\) and shows
+that \(Q_\#\operatorname{Leb}\) has distribution function \(F\).
+Its half-open interval masses are the Lebesgue--Stieltjes increments
+\(F(b)-F(a)\) for \(a\le b\), including zero for \(a=b\). Uniqueness follows from
+Lemma~\ref{lem:prob-pi-lambda} applied to the generating half-lines.
+\mgWork{006}In dimension \(d\), the lower orthants form an intersection-closed
+family and generate the Borel sigma-algebra. To see generation, exhaust
+all coordinates except one by increasing upper endpoints and recover
+the coordinate half-lines. Differences and finite intersections give
+half-open boxes. For \(a<b\), the union of \((a,b-1/n]\) over all
+sufficiently large \(n\) is \((a,b)\). Thus the generated sigma-algebra
+contains the countable basis of rational open boxes for the Euclidean
+topology, which is the finite product topology.
+Indeed the maximum and Euclidean norms differ by at most
+a factor \(\sqrt d\) in positive dimension. The coordinate
+identification therefore pulls the product Borel sigma-algebra
+back to the Euclidean Borel sigma-algebra and takes the lower
+orthants to the corresponding lower orthants. The determining-class
+lemma proves uniqueness. The empty product has a single point and a
+unique probability law, the unit mass at zero.
+%
+%
+\end{proof}
+
+\section{Tail integrals and probability bounds}
+\label{p01-04}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Tail and truncated moments]\label{thm:prob-tail}\mgFlag{007}\mgRule
+%
+For a measurable \(Y\) taking values in \([0,\infty]\), \(p>0\),
+and \(a>0\), use \(0\cdot\infty=0\). Then
+\begin{align*}
+ \mathbb E Y^p &= p\int_0^\infty t^{p-1}P(Y>t)\,dt,\\
+ \mathbb E[Y^p\mathbf 1_{\{Y\le a\}}]
+   &=p\int_0^a t^{p-1}P(Y>t)\,dt-a^pP(Y>a),\\
+ \mathbb E[Y^p\mathbf 1_{\{Y>a\}}]
+   &=a^pP(Y>a)+p\int_a^\infty t^{p-1}P(Y>t)\,dt.
+\end{align*}
+The integrals on the right are unchanged if \(>\) in their integrands
+is replaced by \(\ge\), even on restriction to any measurable subset
+of \((0,\infty)\). In either truncated expectation the version including
+\(Y=a\) equals the version excluding it plus \(a^pP(Y=a)\).
+%
+%
+\end{theorem}
+\begin{proof}\mgWork{007}
+For each \(y\ge0\), including \(y=+\infty\),
+\(y^p=\int_0^\infty p t^{p-1}\mathbf 1_{\{t<y\}}\,dt\). The joint
+indicator is measurable, so Tonelli proves the first identity. Apply
+the same identity to \(Y\wedge a\) and separate \(\{Y\le a\}\) from
+\(\{Y>a\}\) to obtain the second. The integral of the truncated
+power is at most \(a^p\), so the subtraction is finite.
+On \(\{Y>a\}\), integrate the
+pointwise identity \(Y^p=a^p+\int_a^\infty p t^{p-1}
+\mathbf 1_{\{Y>t\}}\,dt\). For each sample value the two interval
+indicators with \(>\) and \(\ge\) differ at at most one finite \(t\).
+Tonelli gives the same integral for each convention, also after
+restriction in \(t\). For the endpoint correction, split off
+\(\{Y=a\}\) as a disjoint event. This works even for an infinite upper tail.
+Conversely subtract the finite atom term \(a^pP(Y=a)\) on
+either side to recover the strict truncation. In particular
+infinity minus this finite term is still infinity.
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Markov, Chebyshev, and exponential Markov]\label{thm:prob-markov}\mgFlag{008}\mgRule
+%
+For \(a>0\) and nonnegative \(Y\), \(P(Y\ge a)\le \mathbb E Y/a\).
+In particular \(P(|X|\ge a)\le a^{-p}\mathbb E|X|^p\) for \(p>0\).
+For any real \(X\) of finite second moment,
+\[
+ P(\lvert X-\mathbb E X\rvert\ge a)
+ \le \frac{\operatorname{Var}(X)}{a^2},
+ \qquad \operatorname{Var}(X)=\mathbb E (X-\mathbb E X)^2 .
+\]
+For a real variable \(X\), \(x\in\mathbb R\), and \(\theta>0\),
+\(P(X\ge x)\le e^{-\theta x}\mathbb E e^{\theta X}\).
+Each inequality also holds for the strict upper-tail event.
+\end{corollary}
+\begin{proof}\mgWork{008}
+Here \(Y\) is measurable with values in \([0,\infty]\), and
+\(X\) is a real random variable. The moment and exponential bounds
+use nonnegative expectations, possibly infinite. The centered-square
+formula defines a real quantity by the integral convention for any
+measure and input. In the Chebyshev bound both integrals exist by
+Cauchy--Schwarz and the second-moment assumption.
+Integrate \(a\mathbf 1_{\{Y\ge a\}}\le Y\). Apply it to
+\(|X|^p\) at threshold \(a^p\) for the moment bound, and to
+\((X-\mathbb E X)^2\) at threshold \(a^2\) for Chebyshev.
+For the exponential bound apply it with \(e^{\theta X}\) and threshold
+\(e^{\theta x}\). Strict events are contained in their non-strict
+counterparts.
+\end{proof}
+
+For real square-integrable \(X,Y\), write
+\(\Cov(X,Y)=\E[(X-\E X)(Y-\E Y)]\).
+Cauchy--Schwarz gives integrability of the product and
+\(\Cov(X,X)=\Var(X)\).
+
+\section{Uniform integrability and the Vitali criterion}
+\label{p01-05}
+
+\mgSet{\mgFlag{011}\mgRule Uniform integrability}
+\mgWork{011}We work over a finite measure space \((S,\mathcal S,\mu)\) in this
+section. Write \(\|f\|_1=\int |f|\,d\mu\). For a family
+\(\mathcal H\subset L^1(\mu)\), uniform integrability means
+\[
+ \lim_{R\to\infty}\ \sup_{f\in\mathcal H}
+ \int_{\{|f|>R\}} |f|\,d\mu=0.
+\]
+Take measurable representatives of integrable functions. Changing
+them on null sets preserves every tail integral. Each integral is at
+most the corresponding finite norm, but the supremum is taken in
+\([0,\infty]\). It is zero for the empty family or the zero measure.
+A sequence \(f_n\) converges to \(f\) in measure if
+\(\mu(\{|f_n-f|>\varepsilon\})\to0\) for each \(\varepsilon>0\).
+On a probability space this is convergence in probability.
+These definitions work for functions into a normed abelian group,
+with \(|\cdot|\) denoting its norm, and for arbitrary measures.
+Integrability means almost everywhere strong measurability (agreement
+almost everywhere with a pointwise limit of measurable simple maps)
+and finite integral of the norm. For arbitrary inputs use the real
+integral convention for the integral of the norm, the nonnegative
+lower integral against the measure restricted to \(\{|f|>R\}\)
+for each real \(R\), and outer measures for exceptional sets. For
+integrable inputs the real norm integral is the finite value of the
+nonnegative integral, and conversely the tail is the embedding of
+its real integral. Uniform integrability includes integrability
+of each member. This is automatic for the empty family and, for
+any family, under the zero measure since all members then agree
+almost everywhere with zero. Both families are uniformly integrable.
+For \(D_n=|f_n-f|\) and \(\varepsilon>0\),
+\[
+ \{D_n>\varepsilon\}\subseteq\{D_n\ge\varepsilon\}
+ \subseteq\{D_n>\varepsilon/2\}.
+\]
+Thus non-strict thresholds give the same condition even for
+arbitrary measures. This is the usual formulation with the
+distance between the two values. For finite measures all event masses
+lie in the finite interval \([0,\mu(S)]\), so real and extended
+nonnegative measures give the same convergence to zero.
+
+\mgSet{\mgFlag{012}\mgRule Uniform control on small sets\\*\mgFlag{013}\mgRule The de la Vall\'ee Poussin criterion}
+\begin{theorem}[Uniform-integrability criteria]\label{thm:prob-ui}
+%
+The following conditions for \(\mathcal H\) are equivalent.
+\begin{enumerate}
+\item The family is uniformly integrable.
+\item The \(L^1\) norms are bounded, and for every \(\varepsilon>0\)
+there is a \(\delta>0\) such that
+for every \(A\in\mathcal S\), \(\mu(A)<\delta\) implies
+\(\sup_{f\in\mathcal H}\int_A|f|\,d\mu
+ <\varepsilon\).
+\item There is an increasing convex function
+\(\Phi\colon[0,\infty)\to[0,\infty)\) with \(\Phi(0)=0\),
+\(\Phi(t)/t\to\infty\), and
+\(\sup_{f\in\mathcal H}\int\Phi(|f|)\,d\mu<\infty\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}\mgWork{012}
+For condition 1, split
+\(\int_A |f|\le R\mu(A)+\int_{\{|f|>R\}}|f|\).
+Using \(A=S\) gives bounded norms after fixing a large \(R\). For a
+prescribed \(\varepsilon>0\), first make the supremum of the tails \(<\varepsilon/2\),
+then choose \(\delta\) with \(R\delta<\varepsilon/2\). Conversely,
+if the norms have common bound \(C\), Markov gives
+\(\mu(\{|f|>R\})\le C/R\). Choose the small-set parameter for
+\(\varepsilon/2\), then take \(R>0\) with \(C/R<\delta\).
+Each tail integral is below \(\varepsilon/2\), so their supremum
+is at most \(\varepsilon/2<\varepsilon\). Since
+\(\int_A|f|\,d\mu=\|\ind_A f\|_1\), condition 2 is exactly the
+boundedness and uniform small-set norm condition at exponent one.
+Bounds imposed separately on all \(f\) with the same \(\delta\)
+give the supremum form by the same halving argument.
+For arbitrary families include almost everywhere strong
+measurability and a common finite bound on the extended \(L^1\)
+sizes in the small-set condition. These imply integrability of
+every member. Non-strict tail truncations give the same criterion
+by comparing cutoffs \(R/2\) and \(R\) for \(R>0\).
+%
+
+\mgWork{013}Under condition 1, choose strictly increasing \(R_k\ge k\) with
+\(\sup_f\int_{\{|f|>R_k\}}|f|\le 2^{-k}\). Set
+\(\Phi(t)=\sum_{k\ge1}(t-R_k)_+\). This is a locally finite sum of
+increasing convex functions. For every fixed \(m\), \(t>2R_m\)
+gives \(\Phi(t)/t\ge m/2\). Monotone convergence gives
+\(\int\Phi(|f|)\le\sum_k2^{-k}\) uniformly. Conversely, for \(R\)
+large enough that \(\Phi(t)/t\ge M>0\) when \(t>R\),
+\(\int_{\{|f|>R\}}|f|\le M^{-1}\int\Phi(|f|)\).
+Let \(M\) grow to obtain condition 1. This is the de la Vall\'ee
+Poussin criterion.
+Increasing here means nondecreasing. Values on the negative
+half-line can be assigned arbitrarily, since all conditions are
+on nonnegative arguments or at positive infinity.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Vitali convergence on finite measure spaces]\label{thm:prob-vitali}\mgFlag{014}\mgRule
+%
+If \(f_n\in L^1(\mu)\) and \(f\) is a finite real or complex
+measurable function, then \(f_n\to f\) in \(L^1\) if and only if
+\(f_n\to f\) in measure and \(\{f_n:n\ge1\}\) is uniformly
+integrable. The latter conditions themselves imply \(f\in L^1\).
+\end{theorem}
+\begin{proof}\mgWork{014}
+The proof works for any second-countable normed abelian group
+with its Borel sigma-algebra. Borel measurable maps into this
+group are strongly measurable by choosing nearest points among
+the first \(n\) elements of a countable dense sequence, breaking
+ties by index. Replace each integrable input by a strongly
+measurable version. This leaves all assertions unchanged.
+From convergence in measure, choose increasing \(n_k\) with
+\(\mu(\{|f_{n_k}-f|>2^{-k}\})\le2^{-k}\). The union bound makes the
+measure of the union of these events for \(k\ge m\) tend to zero.
+Thus \(f_{n_k}\to f\) almost everywhere. Fatou and uniform boundedness
+of the \(L^1\) norms imply \(\int |f|\le\liminf_k\int|f_{n_k}|<\infty\).
+The integral of any fixed integrable function is absolutely continuous
+on small sets, since
+\(\int_A |f|\le R\mu(A)+\int_{\{|f|>R\}}|f|\) and the tail tends to
+zero by dominated convergence. For \(A_n=\{|f_n-f|>\eta\}\),
+\[
+ \int |f_n-f|\le \eta\mu(S)+\int_{A_n}(|f_n|+|f|).
+\]
+Uniform integrability, absolute continuity for \(f\), and
+\(\mu(A_n)\to0\) show that the limit superior is at most \(\eta\mu(S)\).
+Let \(\eta\downarrow0\).
+
+Conversely, \(L^1\) convergence implies convergence in measure by
+Markov, and the norms are bounded by the triangle inequality. Given
+\(\varepsilon>0\), take \(N\) with \(\|f_n-f\|_1<\varepsilon/3\)
+for \(n\ge N\). Use absolute continuity of the integrals of
+\(|f|,|f_1|,\ldots,|f_{N-1}|\) to choose one \(\delta\) on which
+each of those integrals is \(<\varepsilon/3\). Then
+\(\sup_n\int_A |f_n|\,d\mu\le 2\varepsilon/3<\varepsilon\)
+whenever \(\mu(A)<\delta\), so
+%
+Theorem~\ref{thm:prob-ui} applies.
+\end{proof}
+
+\section{Integral convergence and completion}
+\label{p01-06}
+
+See \cite[results 1.21--1.23 and 1.27--1.29]{Kallenberg}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Integral convergence]\label{thm:prob-integral-convergence}\mgFlag{009}\mgRule
+%
+For nonnegative measurable \(f_n\) and \(f\) on a measure space,
+increasing almost-everywhere convergence \(f_n\uparrow f\) gives
+\(\int f_n\uparrow\int f\). For arbitrary nonnegative measurable
+\(f_n\), Fatou's inequality is
+\(\int\liminf_n f_n\le\liminf_n\int f_n\).
+If measurable real or complex \(f_n\to f\) almost everywhere, with
+\(f\) measurable and \(|f_n|\le g\) almost everywhere for one
+measurable integrable \(g\ge0\), then
+\(f\) is integrable and \(\int |f_n-f|\to0\). In particular, bounded
+convergence holds for a common bound on a set of finite measure when
+all variables vanish almost everywhere outside that set.
+\end{proposition}
+\begin{proof}\mgWork{009}
+Remove the common measurable null exception, which leaves every
+integral unchanged. For monotone convergence, if \(s\) is a finite
+nonnegative simple function below \(f\) and \(0<c<1\), the sets
+\(\{s=0\}\cup\{f_n\ge c s\}\) increase to the whole space.
+Their integrals of \(s\) increase to \(\int s\) by continuity from
+below for measures on the disjoint level sets of \(s\). Hence
+\(\lim_n\int f_n\ge c\int s\). Take \(c\uparrow1\) and then the
+supremum over \(s\), and use \(f_n\le f\) for the reverse inequality.
+For Fatou use monotone convergence on \(h_n=\inf_{k\ge n} f_k\)
+and the bound \(\int h_n\le\inf_{k\ge n}\int f_k\).
+In the dominated case \(f\) satisfies \(|f|\le g\) almost
+everywhere. Apply Fatou to \(2g-|f_n-f|\ge0\). Its pointwise limit is
+\(2g\), and subtraction from the finite integral of \(2g\) gives
+\(\limsup_n\int |f_n-f|\le0\). A bound times the indicator of a set
+of finite measure is integrable, yielding bounded convergence.
+The same argument applies to a second-countable real normed
+space with its Borel sigma-algebra and norms in place of moduli.
+Both the limit and every term are integrable, by the simple-map
+approximation above and the common bound. The integrals converge
+as well, since the norm of their difference is at most the integral
+of the norm difference in a Banach target. For an incomplete target
+one can integrate in its completion for this estimate. Under the
+convention that integrals valued in an incomplete target are set
+to zero, convergence of those values is automatic. Almost everywhere
+nonnegativity of the dominating function suffices.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Measurable versions after completion]\label{thm:prob-completed-version}\mgFlag{010}\mgRule
+%
+Let \(\overline{\mathcal F}\) denote the \(P\)-completion of
+\(\mathcal F\). Every completed measurable real or extended-real
+variable has an \(\mathcal F\)-measurable version equal to it outside
+an \(\mathcal F\)-measurable null set. The same holds for random elements
+in any countably generated measurable space \(S\), in particular
+any separable metric space with its Borel sets. If \(X_0\) is such a
+version and \(\bar P\) the completed probability, then
+\(X_\#\bar P=(X_0)_\#P\). For measurable \(f\colon S\to[0,\infty]\), the
+nonnegative integrals of \(f(X)\) and \(f(X_0)\) agree under the
+respective measures. For measurable real or complex \(f\) the two compositions
+are integrable together and then have equal expectations.
+%
+\end{proposition}
+\begin{proof}\mgWork{010}
+The argument works for any measure \(P\), including for targets
+\([-\infty,\infty]\) and \([0,\infty]\). When a version is already
+given, the law and integral assertions require no countability
+condition on the target.
+Every completed measurable set differs from an original measurable
+set by a subset of an original null set. For a separable metric target
+\(S\), choose a countable cover by balls of radius \(2^{-n}\) for
+each \(n\), and take the disjoint first-hit partition of this cover.
+Associate to a point the center of its partition cell. This gives
+countably valued completed measurable maps \(X_n\) with
+\(d(X_n,X)<2^{-n}\). Replace each cell in \(\Omega\) by an original
+measurable set differing on an original null set. Take the union of
+the exceptions over the countable collection of all cells and \(n\).
+On its original measurable complement the replaced cells still form
+the same partitions. Define the countably valued approximants on the
+exceptional set to equal one fixed point of \(S\). The approximants are
+original measurable and converge pointwise in \(S\), including on
+the exceptional set. Write \(\widetilde X_n\) for the modified maps and
+\(X_0\) for their limit. For each nonempty closed \(C\subset S\), the
+measurable functions \(d(\widetilde X_n,C)\) converge to \(d(X_0,C)\), so
+\(\{X_0\in C\}=\{d(X_0,C)=0\}\) is measurable. Closed sets generate the Borel
+%
+%
+%
+sigma-algebra. Real and extended-real variables are covered by their
+usual separable metric models. More generally, replace the preimages
+of countably many generators of the target sigma-algebra by original
+measurable sets. Let \(N\) be the union of original null sets covering
+all the discrepancies. Use \(X\) off \(N\) and a fixed target point
+on \(N\). Each generator now has original measurable preimage, proving
+the claim. If an empty target admits a map, the domain is empty and
+the assertion about versions is immediate.
+
+For every measurable target set the two preimages agree off \(N\).
+Since \(\bar P\) extends \(P\), the laws agree. Apply
+Proposition~\ref{thm:prob-transfer} to the common law and the indicated
+tests, including \(|f|\) for the integrability assertion.
+%
+%
+%
+\end{proof}

@@ -1,0 +1,690 @@
+\chapter{Network Flows and Assignment}\label{p205:ch08}
+
+\section{Residual networks and shortest augmentation}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{102}, \mgSee{103}.}\enspace \par\nobreak
+\mgSet{\mgFlag{064}\mgRule Residual arcs with lower and upper bounds}
+A finite directed network here has a finite vertex set \(V\) and
+a finite set of labelled arcs \(E\), with a tail and a head for each arc.
+Parallel and oppositely oriented arcs can have different labels.
+A flow is a real vector indexed by arcs. Its net outflow at \(v\)
+is the sum on outgoing arcs minus the sum on incoming arcs.
+A loop contributes zero to net outflow. Write \(\delta^+(S)\) and
+\(\delta^-(S)\) for the arcs leaving and entering \(S\), respectively.
+For an arc vector \(a\) and an arc set \(F\), put
+\(a(F)=\sum_{e\in F}a_e\).
+With the net-outflow matrix \(B\), a flow of prescribed divergence
+\(b\) is feasible when \(Bf=b\) and \(\ell\le f\le u\). For any
+arc vector \(a\) and any vertex set \(S\),
+\[
+ \sum_{v\in S}(Ba)_v=a(\delta^+(S))-a(\delta^-(S)).
+\]
+Each internal arc contributes once with each sign, and only
+crossing arcs remain. Taking \(S=V\) gives total divergence zero.
+
+\mgWork{064}For bounds \(\ell\le f\le u\), the forward residual copy of an
+arc has capacity \(u_e-f_e\) and the backward copy has capacity
+\(f_e-\ell_e\), each present when its capacity is positive. These
+copies retain the original arc label and a direction sign.
+Encoding the forward sign by true and the backward sign by
+false, an arc cost \(w_e\) gives signed costs \(w_e,-w_e\)
+respectively. These capacities and signed costs can be
+computed for any arc vector, even before testing feasibility.
+The copy \((e,+)\) has the original endpoints in order and
+\((e,-)\) has them reversed. For a residual walk \(P\) from
+\(x\) to \(y\), let \(m_e^\pm\) count the occurrences of the
+respective copies. Augmenting by \(\epsilon\) means setting
+\[
+ f'_e=f_e+\epsilon(m_e^+-m_e^-),\qquad
+ Bf'=Bf+\epsilon(\mathbf 1_{\{x\}}-\mathbf 1_{\{y\}}).
+\]
+Indeed each step contributes \(+\epsilon\) at its residual tail
+and \(-\epsilon\) at its head, so interior contributions cancel.
+Paired opposite copies cancel in the update of their original
+label, even if other steps separate them.
+
+Every nonempty residual walk has a positive minimum capacity
+among its steps, called its bottleneck \(\delta\). On a simple
+path or a simple directed cycle each signed label occurs at
+most once, since its tail cannot repeat among the step tails.
+For \(0\le\epsilon\le\delta\), an unpaired forward step adds at
+most \(u_e-f_e\) and an unpaired backward step subtracts at most
+\(f_e-\ell_e\). Thus all bounds persist. A cycle also leaves
+divergence unchanged, including a loop taken as a one-step cycle.
+
+For zero lower bounds these are exactly the ordinary network's
+residual labels, with capacities \(u_e-f_e\) and \(f_e\).
+Keeping each label and sign gives inverse identifications in
+both directions, preserving endpoints, walks and the entire
+augmentation formula. In the source--sink problem conservation
+is required only away from the two terminals.
+%
+%
+%
+%
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Flow--cut optimality certificates]\label{p205:W36}\mgFlag{070}\mgRule
+Let \(s,t\) be distinct vertices and \(u_e\ge0\) be finite real
+capacities. Consider flows \(0\le f\le u\) conserving at vertices
+other than \(s,t\), with value equal to the net outflow at \(s\).
+A flow and a cut \(S\) with \(s\in S,\ t\notin S\) certify each
+other's optimality when the flow value equals \(u(\delta^+(S))\).
+There always exists a pair of equal value. If all capacities
+are integers, the flow in such a pair can be taken integral.
+\end{theorem}
+
+\begin{proof}\mgWork{070}
+Summing the net outflows over \(S\) gives
+\[
+     \operatorname{val}(f)=f(\delta^+(S))-f(\delta^-(S))
+                            \le u(\delta^+(S)).
+\]
+This proves the certificate. In fact take any feasible flow
+with no residual \(s\)--\(t\) path. There is no such walk either,
+since deleting portions between repeated vertices would give
+a simple path. The set of vertices reachable by residual walks
+contains \(s\) and excludes \(t\). Every outgoing arc is saturated
+and every incoming arc carries zero, for otherwise a positive
+forward or backward copy would extend the reachable set. Thus
+this cut has capacity equal to the flow value.
+
+With real capacities the flow polyhedron is closed, bounded and
+nonempty because it contains zero. A maximizing flow exists by
+compactness. A residual \(s\)--\(t\) path would increase its
+value by its positive bottleneck, so the preceding construction
+supplies an equal-value cut. This is the same real-capacity
+%
+%
+%
+%
+%
+%
+argument as in \cite[units 086--091]{p204}.
+
+For integral \(u\), choose an integral optimal vertex by
+Theorem~\ref{p205:W35}. To apply that theorem, adjoin an arc
+\(t\to s\) with bounds \([-M,M]\), where
+\(M=\sum_{e\in E}u_e\). Set its flow to the value of the
+original flow and impose zero net outflow at every vertex.
+This gives a bijective extension of the original feasible set
+because the value has absolute value at most \(M\). Maximizing
+the new arc coordinate gives an integral original maximizer.
+The reachable cut construction still applies.
+\end{proof}
+
+\mgSet{\mgFlag{071}\mgRule Monotonicity of shortest residual distances\\*\mgFlag{072}\mgRule How often can an arc become critical?\\*\mgFlag{073}\mgRule The Edmonds--Karp bound\\*\mgFlag{102}\mgRule Breadth-first search on residual arcs\\*\mgFlag{103}\mgRule Tracing and updating one augmenting path}
+\begin{theorem}[Shortest augmenting paths]\label{p205:W37}
+Starting from zero in the setting of Theorem~\ref{p205:W36},
+augment by the full residual bottleneck along a shortest
+\(s\)--\(t\) residual path as long as there is one. With real
+capacities and arbitrary ties, this returns a maximum flow after
+at most \(2|V||E|\) augmentations. A breadth-first search and
+update per iteration use \(O(|V|+|E|)\) elementary operations and
+residual-copy inspections. The final failed search has the same
+linear bound on inspections and operations.
+%
+%
+\end{theorem}
+
+\begin{proof}\mgWork{071}
+Loops can be ignored. Let \(d(v)\) and \(d'(v)\) be the distances
+from \(s\) before and after an augmentation, with distance
+\(\infty\) for an unreachable vertex. On the selected shortest
+path every edge goes from distance \(j\) to \(j+1\), because its
+prefixes are also shortest. Suppose some distance decreases, and
+follow a new shortest path to the first vertex \(v\) with
+\(d'(v)<d(v)\), reached by an arc \(u\to v\). Its predecessor
+satisfies \(d(u)\le d'(u)<\infty\). If the arc was present before
+the augmentation then \(d(v)\le d(u)+1\le d'(v)\), a contradiction.
+A newly available arc is the reverse copy of an arc \(v\to u\)
+on the selected path. In this case \(d(v)=d(u)-1<d'(v)\), again
+a contradiction. Hence distances never decrease.
+
+\mgWork{072}In each augmentation some residual copy is saturated and
+disappears. If the same labelled copy \(u\to v\) disappears
+by saturation again, its paired copy \(v\to u\) must have been
+used in between to restore its capacity. At the earlier
+saturation \(d(v)=d(u)+1\). At the intervening use of \(v\to u\),
+the then-current distance of \(u\) is the distance of \(v\) plus
+one, so it is at least the earlier distance of \(u\) plus two.
+\mgWork{073}Distances of reachable vertices on a simple path are bounded by
+\(|V|-1\). Charge each augmentation to one of its saturated
+signed labels and the distance of that label's tail just before
+the step. No such pair repeats. Write \(n=|V|\), \(m=|E|\).
+There are \(2m\) labels and at most \(n\) possible finite
+distances, giving the bound \(2nm\) for any legal prefix.
+Even for an arbitrary vector of real arc values one can either
+certify absence of a residual walk or choose one of minimum length
+by well-ordering, then take its bottleneck. A shortest walk is
+simple by deletion of repeated portions. Thus a correct search
+implements a legal choice at every step, by induction on the
+number of searches. From the feasible zero flow each full update
+preserves feasibility. Thus every sequence of shortest choices
+ends at a failed search, whose reachable cut certifies optimality
+by Theorem~\ref{p205:W36}.
+
+\smallskip
+\noindent\mgWork{102}\emph{Search and reconstruction.}
+Store both signed copies of every original label, including
+loops and copies of zero capacity. Start with empty adjacency
+lists and prepend each signed label to the list of its tail.
+Each occurs exactly once in that row, so the row lengths \(d_x\)
+sum to \(2m\). The rows can be used throughout the run. Their
+orders may be arbitrary.
+
+For a fixed feasible flow mark only \(s\), at depth zero
+with no predecessor.
+Initialize all other marks and predecessor entries to false and
+absent, respectively, and their depth entries to zero. Put \(s\)
+in a first-in, first-out queue. Store the queue in two lists,
+a front in removal order and a rear in reverse arrival order.
+Initially the front contains just \(s\) and the rear is empty.
+To enqueue, prepend to the rear. When the front is empty, reverse
+the nonempty rear into the front and clear the rear.
+
+Initially no row is active. With no active row, remove a front
+vertex \(x\) and start its row if the front is nonempty.
+Otherwise perform the reversal above, or halt if both lists
+are empty. Process an active row one label at a time, advancing
+the cursor. Close the row when exhausted. For a label of positive residual capacity
+with unseen head \(y\), mark \(y\), record that signed label as
+its predecessor, set its depth to the depth of \(x\) plus one
+and enqueue it. Other labels require no discovery. Continue to
+exhaustion even if \(t\) has been seen.
+
+Every marked vertex has a residual walk of the recorded length
+by following the discoveries from \(s\). Each vertex is enqueued
+at most once and each row scanned at most once. The queue processes
+vertices in layers. Indeed the initial layer consists of \(s\),
+and while a layer is being processed its discoveries have depth
+one greater and are put behind all remaining vertices of this
+layer. Inductively, every vertex at distance \(j+1\) has a
+predecessor at distance \(j\) on a shortest walk. It cannot be
+marked at depth less than \(j+1\), and by the end of layer \(j\)
+that predecessor's row has ensured it is marked. Thus the marks
+at exhaustion are exactly the reachable set and the depths
+are shortest distances. If \(t\) is unmarked, there is no residual
+walk to it. Otherwise follow its predecessor labels back to \(s\),
+prepending each to an initially empty list. Depth falls by one
+at each step, giving a simple shortest path in forward order.
+Thus a guard of \(n+1\) calls, including the final source
+test, always suffices. No partial path is copied during the search.
+
+\smallskip
+\noindent\mgWork{103}\emph{Operation count.}
+Use indexed vertex and arc tables with enumerations and sizes
+supplied. Count one operation for an indexed read or write, a
+cell allocation, a list test, read or prepend, an endpoint lookup,
+an exact addition, subtraction or comparison, an integer
+multiplication, a branch or a residual-copy inspection. An inspection also contributes one
+to a separate inspection count. Row cursors and queue pointers
+are kept in registers. List traversal and reversal are charged
+cell by cell.
+
+For termination allow arbitrary finite rows of actual lengths
+\(d_x\) and arbitrary real arc values. Set \(B=\sum_x(d_x+4)\).
+In any state count \(d_x+4\) for each unmarked \(x\), and
+independently \(d_x+4\) per rear occurrence and \(d_x+3\) per
+front occurrence of \(x\). Add \(a+1\) for an active row with
+\(a\) entries remaining, zero if none. This nonnegative integer
+starts at \(B-1\) since only the source is marked and queued.
+Scanning one label lowers it by one, since a newly discovered
+vertex transfers its weight to the rear. Closing a row lowers
+it by one and removing a front vertex to start its row lowers
+it by two. Reversing a rear of length \(r>0\) lowers it by \(r\).
+These decreases do not require a valid table or feasibility.
+Thus from initialization a budget of \(B\) transitions suffices
+even with a final stop test. For valid rows \(B=2m+4n\).
+The weights are used only in this proof.
+
+Allow five control operations per transition for the budget
+test, branch, decrement and two case distinctions. Scanning uses
+ten more to read and test the label and capacity and advance
+the cursor, at most four to check the head, and eight to mark,
+store the predecessor and depth, and enqueue. Closing and
+starting a row use three and six additional operations,
+respectively. A reversal uses at most \(11+5r\) operations
+including control, with a test, read, allocation, prepend and
+branch for each rear cell. The four bounds \(27,8,11,11+5r\) are at most thirty
+times the respective decreases, so every execution prefix costs
+at most \(120n+60m\le150(n+m)\) operations.
+
+For clarity, initializing the three tables and queue costs at
+most \(9n+7\). Computing the transition budget by traversing
+the rows costs at most \(7n+8m+1\), allowing seven operations
+per vertex and four per label, since we add four to each
+row length and sum. Allow eight for stopping and
+checking the sink. Tracing uses at most eleven per predecessor
+and at most \(11n+18\) in total, including its length guard
+and stopping tests, even if the guard cuts off the trace.
+Thus with valid rows, for any real arc vector, the search costs
+at most \(147n+68m+34\le 200(n+m)\) since \(n\ge2\).
+
+Now assume feasibility again. On success the returned list has length \(1\le h\le n-1\).
+Initialize a running minimum to the first residual capacity,
+then compare it with each remaining one. By induction the
+minimum is attained in every prefix, so the final amount is
+the positive bottleneck. In a second pass, add or subtract this
+amount at each indicated original arc. After every prefix the
+change at each coordinate is the signed sum over that prefix.
+Thus the sparse update agrees exactly with augmentation.
+Return the traced labels, the minimum and the updated feasible
+flow. The two passes use the original flow table in place.
+The minimum pass takes at most \(10h+2\) operations including
+\(h\) inspections, and the update takes at most \(7h+2\)
+for list access, an indexed read, sign choice, arithmetic,
+write and control. Allow nine more for branching and storing
+the result. Failure needs only a branch after the search.
+Either iteration costs at most \(300(n+m)\), also bounding
+inspections.
+
+Building the rows once costs at most \(5n+25m+3\le30(n+m)\).
+Allow five operations per vertex, seven per original arc to list
+its copies, nine per signed insertion and three final tests.
+Writing the zero flow takes \(5m+1\) more. Reading \(n,m\)
+and computing the outer budget \(2nm+1\) takes another five,
+giving at most \(5n+30m+9\le40(n+m)\) operations with no
+residual inspections. Allowing ten
+more control operations per iteration, a run of \(q\) searches
+uses at most \((40+310q)(n+m)\) operations and \(310q(n+m)\)
+inspections. If \(a\) updates succeed, \(q=a+1\le2nm+1\),
+since the first failed search ends the run. The budget therefore
+always permits this last search. Failure leaves the flow and
+its residual graph unchanged, so any formal continuation
+remains at this same flow.
+This includes \(m=0\), with only the failed search.
+%
+%
+%
+%
+%
+\end{proof}
+
+This is the Edmonds--Karp shortest-path rule in
+\cite[vol.~A, Section 10.5]{schrijver}. The operation bound
+counts exact residual operations, independently of the values
+of the capacities.
+
+\section{Bounded flows and minimum costs}
+
+\mgSet{\mgFlag{074}\mgRule Removing lower bounds by an auxiliary network\\*\mgFlag{075}\mgRule Hoffman's circulation criterion}
+\begin{theorem}[Hoffman circulation and fixed divergence]\label{p205:W38}
+Let \(\ell_e\le u_e\) be finite real arc bounds and let \(b\)
+be a real vertex vector with \(\sum_v b_v=0\). There is a flow
+within the bounds with net outflow \(b\) exactly when
+\[
+ b(S)\le u(\delta^+(S))-\ell(\delta^-(S))
+                       \qquad(S\subseteq V).
+\]
+Here \(b(S)=\sum_{v\in S}b_v\). If \(b,\ell,u\) are integral,
+there is an integral feasible flow whenever these conditions hold.
+The case \(b=0\) gives the circulation criterion.
+\end{theorem}
+
+\begin{proof}\mgWork{075}
+Summing the required net outflows over \(S\) gives necessity.
+For sufficiency, let \(B\) denote the net-outflow incidence
+matrix and write \(g=f-\ell\), \(c=u-\ell\),
+\(\beta=b-B\ell\). The maps \(f\mapsto f-\ell\) and
+\(g\mapsto g+\ell\) are inverse, and linearity of \(B\) gives
+the equivalent conditions \(0\le g\le c,\ Bg=\beta\).
+The divergence identity gives
+\[
+ \beta(S)=b(S)-\ell(\delta^+(S))+\ell(\delta^-(S)).
+\]
+Thus the cut tests are exactly \(\beta(S)\le c(\delta^+(S))\),
+and the displayed identity at \(S=V\) gives
+\(\sum_v\beta_v=\sum_v b_v=0\).
+%
+%
+
+\leavevmode\mgWork{074}Add a new source \(s_*\), a new sink \(t_*\), and arcs
+\(s_*\to v\) of capacity \(\beta_v\) for \(\beta_v>0\) and
+\(v\to t_*\) of capacity \(-\beta_v\) for \(\beta_v<0\).
+Let \(D=\sum_{\beta_v>0}\beta_v=\sum_{\beta_v<0}(-\beta_v)\).
+The new source has only outgoing arcs and the new sink only
+incoming arcs, with total capacities \(D\) at each. By conservation
+the flow value is both the source outflow and the sink inflow.
+Value \(D\) therefore forces every artificial arc to be saturated,
+since the unused capacities are nonnegative and sum to zero.
+At each original vertex \(v\) these arcs contribute
+\(-\beta_v\) to net outflow. Hence conservation there is
+equivalent to \(Bg=\beta\) for the restriction \(g\).
+Conversely extending such a \(g\) by the prescribed artificial
+loads gives a flow of value \(D\). The two operations are inverse.
+Every auxiliary cut is uniquely \(\{s_*\}\cup S\) with
+\(S\subseteq V\), and its
+%
+%
+%
+capacity is
+\[
+ c(\delta^+(S))
+     +\sum_{v\notin S,\ \beta_v>0}\beta_v
+     +\sum_{v\in S,\ \beta_v<0}(-\beta_v)
+       =D+c(\delta^+(S))-\beta(S).
+\]
+The capacity calculation itself only uses \(c\ge0\) and
+\(D=\sum_{\beta_v>0}\beta_v\), with no balance assumption.
+The shift and cut identities before adding the auxiliary arcs
+are algebraic and do not require consistency of the bounds.
+Thus all auxiliary cuts have capacity at least \(D\) exactly
+when the original inequalities hold. The cut \(\{s_*\}\)
+has capacity \(D\). Theorem~\ref{p205:W36} therefore gives a flow
+of value exactly \(D\). Restrict and add \(\ell\) back.
+For integral data, \(c,\beta,D\) and all artificial capacities
+are integral, so the same theorem gives an integral flow.
+Extension, restriction and both translations preserve integrality.
+These arguments include empty vertex or arc sets and \(D=0\).
+When \(b=0\) the test reduces to
+\(\ell(\delta^-(S))\le u(\delta^+(S))\) for every \(S\).
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{076}\mgRule Residual cycles and cost improvement\\*\mgFlag{077}\mgRule Potentials in the absence of negative cycles\\*\mgFlag{078}\mgRule Characterizing a minimum-cost flow}
+\begin{theorem}[Minimum-cost flow and potential certificates]\label{p205:W39}
+Let \(f\) be feasible for the bounded fixed-divergence problem of
+Theorem~\ref{p205:W38}. Give each arc a real cost \(w_e\), with
+residual costs \(w_e\) forward and \(-w_e\) backward. Then the
+following are equivalent.
+\begin{enumerate}
+\item The flow \(f\) minimizes \(\sum_e w_ef_e\).
+\item Its residual graph has no directed cycle of strictly negative
+total cost, with loops allowed as cycles.
+\item There is a real vertex function \(\pi\) such that every
+residual arc \(v\to z\) of cost \(w\) satisfies
+\(w+\pi(v)-\pi(z)\ge0\).
+\end{enumerate}
+For integral bounds and divergence, a nonempty feasible set admits
+an integral minimum-cost flow, also for real costs.
+\end{theorem}
+
+\begin{proof}\mgWork{076}\mgWork{078}
+Augmenting by \(\epsilon\) along a simple residual cycle changes
+the cost by \(\epsilon\) times the sum of its signed costs, by
+the update formula for each arc. Paired copies cancel, and a
+single loop is allowed. A negative cycle therefore gives a
+strictly improving feasible flow at its positive bottleneck.
+%
+%
+%
+This proves the first implication. For the reverse implication,
+compare \(f\) with another feasible \(h\). Put
+\(\max\{h_e-f_e,0\}\) on each forward copy and
+\(\max\{f_e-h_e,0\}\) on each backward copy. These quantities
+are bounded by \(u_e-f_e\) and \(f_e-\ell_e\), respectively, so
+absent copies would have zero load. Their signed difference
+at every original label is \(h_e-f_e\). The residual loads thus
+have divergence \(B(h-f)=0\) and cost
+\(\sum_e w_e(h_e-f_e)\). Decompose this nonnegative circulation
+into directed cycles
+%
+%
+%
+%
+with positive coefficients as in \cite[units 092--093]{p204}.
+Concretely, follow positive arcs until a vertex repeats, subtract
+the minimum load on the resulting cycle, and repeat. Conservation
+persists and the positive support shrinks each time. The cost
+difference is the same weighted sum of cycle costs, so it is
+nonnegative if there is no negative cycle.
+
+\leavevmode\mgWork{077}For any finite labelled digraph with real arc costs, a potential
+satisfying the inequalities in part 3 exists exactly when
+every simple directed cycle has nonnegative cost. Here a walk
+is a sequence of consecutive arcs and its cost counts each
+occurrence. A simple cycle is a nonempty closed walk with no
+repeated step tail. To prove the criterion, assume there is
+no negative simple cycle.
+To construct \(\pi\), add a new vertex with a zero-cost outgoing
+arc to each original vertex and no incoming arc. Let \(\pi(v)\)
+be the minimum cost of a path from the new vertex to \(v\).
+Every walk can have its closed subwalks removed without increasing
+its cost. Indeed, a closed walk decomposes into directed cycles
+by splitting at repeated vertices, and each has nonnegative cost.
+Thus the minimum over the finitely many simple paths exists
+and equals the infimum over walks. Appending an arc of cost
+\(w\) gives \(\pi(z)\le\pi(v)+w\), as claimed. Conversely,
+sum the reduced-cost inequalities around a cycle and cancel
+the potentials. On an empty graph the empty function suffices.
+Applying the criterion to the residual graph gives the equivalence
+of parts 2 and 3. The final integrality assertion is
+Theorem~\ref{p205:W35} applied to the cost objective.
+\end{proof}
+
+The feasible-flow and reduced-cost constructions follow the
+interfaces in \cite[vol.~A, Sections 11.2--11.4 and 12.1--12.2]{schrijver}.
+
+\section{Bipartite assignment and its dual}
+
+\mgSet{\mgFlag{065}\mgRule Bipartite allowed-edge sets}
+\mgWork{065}Let \(L\) and \(R\) be the two sides of a finite bipartite graph.
+For indicators, loads and the correspondence with subgraphs see
+\hyperref[p205:allowedpairs]{the allowed-pair model in Chapter~7}.
+An allowed edge \(ij\) joins \(i\in L\) to \(j\in R\), with
+real weight \(w_{ij}\). The incidence matrix on the allowed edges
+is denoted by \(A\), with rows indexed by all vertices. Write
+\(w^{\mathsf T}x=\sum_{ij\in E}w_{ij}x_{ij}\), so a matching
+\(M\) has weight \(w^{\mathsf T}\mathbf 1_M\).
+For any subgraph, reading its cross-part adjacencies and then
+taking the associated unordered pairs recovers its edge set.
+Building the subgraph from those pairs discards any isolated
+vertices of the supplied subgraph, so it recovers the whole
+subgraph in particular for a matching in the convention above.
+The potential sum is \(\sum_{i\in L}u_i+\sum_{j\in R}v_j\).
+A pair of free real potentials is feasible when every allowed
+edge has nonnegative slack \(u_i+v_j-w_{ij}\). A tight edge
+has slack zero. The nonnegative version also requires that
+every potential be nonnegative.
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Perfect assignment duality]\label{p205:W40}\mgFlag{079}\mgRule
+Assume that a perfect matching exists. Its maximum possible weight
+equals
+\[
+   \min\left\{\sum_{i\in L}u_i+\sum_{j\in R}v_j:
+          u_i+v_j\ge w_{ij}\ \text{for each allowed }ij\right\},
+\]
+where the potentials are free real numbers. The minimum is attained.
+For feasible potentials a perfect matching is jointly optimal with
+them exactly when all its edges are tight.
+\end{theorem}
+
+\begin{proof}\mgWork{079}
+The linear relaxation maximizes \(w^{\mathsf T}x\) under \(Ax=\mathbf
+1,\ x\ge0\). By Theorem~\ref{p205:W35} it has a perfect matching
+as an optimizer. Minimize \(-w^{\mathsf T}x\) instead and apply
+Theorem~\ref{p205:W31}. Negating the equality multiplier yields
+the displayed minimization with no sign restriction.
+Indeed the edge columns test \(-u_i-v_j\le-w_{ij}\), and the
+standard dual objective is minus the potential sum. The two
+objectives agree at a joint optimum. For arbitrary potentials the
+potential sum minus the weight of a perfect matching is the sum
+of its edge slacks, since every vertex occurs exactly once. For
+feasible potentials the slacks are nonnegative, so equality
+holds precisely when every matched edge is tight.
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Weighted bipartite matching duality]\label{p205:W41}\mgFlag{080}\mgRule
+Without a perfect matching requirement, the maximum matching weight
+equals the same minimum with \(u_i,v_j\ge0\). The empty matching is
+allowed and the minimum is attained. A matching and feasible
+potentials certify each other's optimality precisely when the
+matching uses tight edges and all its unmatched vertices have
+zero potential.
+\end{theorem}
+
+\begin{proof}\mgWork{080}
+The relaxation is now \(Ax+s=\mathbf 1,\ x,s\ge0\), with objective
+\(w^{\mathsf T}x\). Theorem~\ref{p205:W35} identifies an optimizer
+that is a matching. In fact \(s=\mathbf 1-Ax\) is forced,
+and this choice is nonnegative exactly when all loads are
+at most one. Apply Theorem~\ref{p205:W31} to the minimization
+of its negative. The slack columns have zero cost and the
+negated multipliers give dual objective minus the potential
+sum. The constraints on the slack columns give
+nonnegativity of the negated dual multipliers, and the edge columns
+give \(u_i+v_j\ge w_{ij}\). The difference of the objectives is
+the sum of edge slacks on the matching plus the potentials of the
+unmatched vertices. All these terms are nonnegative, which proves
+the certificate in both directions.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Birkhoff--von Neumann decomposition]\label{p205:W42}\mgFlag{081}\mgRule
+A finite square matrix with nonnegative entries and every row and
+column sum equal to one is a convex combination of permutation
+matrices. Its extreme points, in the set of all such matrices of the
+same size, are precisely the permutation matrices. If some positions
+are prescribed to be zero, all permutations in the decomposition
+can be chosen supported on the allowed positions. These permutation
+matrices are also precisely the extreme points of the restricted set.
+In particular the restricted set is the convex hull of all
+allowed permutation matrices, empty if there are none.
+\end{theorem}
+
+\begin{proof}\mgWork{081}
+The zero-size matrix is itself the empty permutation matrix.
+For positive size, build the bipartite graph of positive entries.
+For any set \(S\) of rows, its total mass \(\#S\) lies in its
+neighbor columns \(N(S)\), with each receiving at most one.
+Thus \(\#S\le\#N(S)\), and Hall's theorem
+\cite[unit 101]{p204} gives a matching saturating all
+rows. There are equally many columns, so it is perfect.
+Let \(P\) be its permutation matrix, and let \(\lambda>0\)
+be the smallest matrix entry on that matching. If \(\lambda=1\),
+all other entries vanish by the row sums. Otherwise \(X-\lambda P\)
+is nonnegative, has row and column sums \(1-\lambda\), and has
+strictly smaller positive support. Induct on support after dividing
+by \(1-\lambda\) and use
+\[
+             X=\lambda P+(1-\lambda)\frac{X-\lambda P}{1-\lambda}.
+\]
+All permutations so obtained respect the original positive support.
+More generally, if \(X=\sum_\sigma a_\sigma P_\sigma\) with
+\(a_\sigma\ge0\), then \(X_{ij}=0\) forces
+\((P_\sigma)_{ij}=0\) whenever \(a_\sigma>0\), by nonnegativity
+of every contribution at that position. Thus every nonnegative
+decomposition, after dropping zero coefficients, respects all
+prescribed zeros.
+Conversely the constraints are convex and contain all allowed
+permutation matrices, giving the asserted hull equality.
+If none are allowed, the restricted set, its hull and its set of
+extreme points are all empty.
+
+A permutation matrix is extreme since in a proper two-point
+convex decomposition every zero forces zeros in both summands
+and row sums then force the ones. If two distinct permutations
+occur with positive coefficients, isolate one and normalize
+the remaining terms. Their average is positive at a zero of
+the isolated permutation, giving a proper decomposition.
+This proves both descriptions of the extreme points.
+The unrestricted theorem is also
+%
+%
+%
+%
+%
+%
+available in the fixed Mathlib \cite{mathlib}.
+\end{proof}
+
+\mgSet{\mgFlag{082}\mgRule Updating the prices of tight edges\\*\mgFlag{083}\mgRule The Hungarian algorithm}
+\begin{theorem}[Hungarian method on allowed edges]\label{p205:W43}
+For a finite bipartite graph that has a perfect matching, the
+tight-edge Hungarian method terminates after finitely many
+potential updates and matching augmentations. It returns a
+maximum-weight perfect matching and an optimal feasible potential
+pair for Theorem~\ref{p205:W40}.
+\end{theorem}
+
+\begin{proof}\mgWork{082}\mgWork{083}
+The empty graph with empty sides is immediate. Otherwise both sides
+have the same cardinality, and each left vertex has an allowed
+neighbor. Start with \(v_j=0\) and
+\(u_i=\max_{j:ij\text{ allowed}}w_{ij}\), and an empty matching.
+The maximum exists in each nonempty finite row and dominates
+every weight there, so the potentials are feasible even for
+negative weights. The empty matching uses only tight edges
+vacuously.
+For total definitions take the maximum in an empty row and the
+minimum slack over an empty boundary both to be zero.
+The perfect matching hypothesis excludes empty rows, and the
+count below excludes an empty boundary when an update is needed.
+Maintain feasible potentials and a matching on tight edges.
+Fix an unmatched left vertex \(i_0\). Search from \(i_0\) along
+tight edges outside the matching from left to right, and along
+matched edges from right to left. If this reaches an unmatched
+right vertex, choose any simple directed path to such a vertex.
+One exists by deleting portions between repeated vertices. It starts
+and ends with an unmatched edge and alternates throughout.
+Flip membership of all its edges. Each internal vertex loses
+one matched edge and gains one, the two ends each gain one,
+and no other vertex is affected. Thus the matching grows by
+one and still uses only tight edges. Clear the root after this
+augmentation and choose any unmatched left vertex as the next
+root if one remains.
+%
+%
+
+Otherwise let \(S\) and \(T\) be the reached left and right vertices.
+Each reached right vertex is matched to a reached left vertex, and
+each reached left vertex other than \(i_0\) arrived by such a
+matched edge. Hence \(\#S=\#T+1\). A perfect matching in the allowed
+graph requires an allowed edge from \(S\) to \(R\setminus T\),
+since its edges from \(S\) have distinct right endpoints.
+No such edge is matched in the current matching and no such edge
+is tight, by the search. Take the minimum \(\delta>0\) of
+\(u_i+v_j-w_{ij}\) over these edges. Subtract \(\delta\) from
+\(u_i\) for \(i\in S\) and add it to \(v_j\) for \(j\in T\).
+Slacks on \(S\times(R\setminus T)\) decrease by at most their
+old value. Those on \((L\setminus S)\times T\) increase and all
+others stay fixed. Matched edges have both endpoints inside the
+reached sets or both outside, so they stay tight.
+Every old search arc out of a reached vertex has both endpoints
+in the reached sets, so it is still available. In particular
+all old search paths remain valid. At least one boundary edge
+attaining the minimum slack becomes tight and reaches a new
+right vertex. Keep the same root until augmentation. If \(T_0\)
+was its initial reached right set, after \(h\) consecutive
+updates we have \(h+|T_0|\le|R|\). A stalled search always
+admits the next update, so eventually augmentation is possible.
+
+Each augmentation increases the matching size by one and there
+are at most \(|L|\) augmentations. Every nonterminal state
+admits a root choice, update or augmentation as appropriate.
+All these steps preserve feasibility and tightness on the
+matching. For any choices, the pair
+\((|L|-|M|,r)\) decreases lexicographically. Here \(M\) is the
+matching, \(r=|R|+1\) without a root and \(r=|R|-|T|\) with
+one. Root choice and the positive slack update decrease the
+second component while augmentation decreases the first.
+If execution is continued by standing still when no successor
+exists, only a terminal state can repeat in this way and it
+then remains fixed. At
+termination all left vertices are covered, hence so are all
+right vertices by equality of the part sizes. The tight perfect
+matching and feasible potentials certify each other's optimality
+by Theorem~\ref{p205:W40}.
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+See Kuhn \cite{kuhn} and \cite[vol.~A, Sections 17.2--17.3]{schrijver}
+for the assignment method and its historical form.

@@ -1,0 +1,456 @@
+\chapter{Boundary layers and simple turning points}
+\label{chap:an15-boundary-turning}
+
+A reduced equation can describe the solution away from a special
+point even when its approximation fails near that point. A change
+of scale gives a local equation. For the boundary-value problems
+below a scalar comparison estimate turns composite residuals into
+uniform errors. At a simple turning point the local equation is
+Airy's equation, and the correction is controlled by its Green kernel.
+
+\par\Needspace{13\baselineskip}
+\section{Matching and the uniform error}
+
+% MG|an15:c05-comparison|support|hunter Sections 4.3--4.4; d13-notes d13:07:variation|-|d13:07:variation
+\goalhead{AN15-C05-COMPARISON}{Proof}
+\begin{lemma}[Scalar comparison and boundary-value solvability]
+\label{an15:c05-comparison}
+For \(L=\eta\,d^2/dx^2+a\,d/dx+b\) on \([0,1]\), let \(\eta>0\)
+and let \(a,b\) be continuous with \(b\le0\). Suppose there is
+\(\psi\in C^2[0,1]\) with \(\psi>0\) and \(L\psi<0\) throughout.
+If \(u\in C^2[0,1]\), \(Lu\ge0\), and \(u(0),u(1)\le0\), then \(u\le0\).
+Every continuous right-hand side and pair of endpoint values
+give a unique \(C^2\) solution. In particular, if \(v\) is
+an approximate \(C^2\) solution to \(Ly=f\) and \(w\in C^2[0,1]\)
+is nonnegative and satisfies
+\(-Lw\ge|Lv-f|\) and \(w\ge|v-y|\) at the endpoints, then
+\(|v-y|\le w\) throughout.
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-COMPARISON}{}\argumentmark{AN15-C05-COMPARISON}\ignorespaces
+Subtract \(\delta\psi\) from \(u\) for \(\delta>0\).
+The result has \(L(u-\delta\psi)>0\) and negative endpoint values.
+At an interior positive maximum its derivative is zero and its
+second derivative is nonpositive. Together with \(b\le0\) these
+give \(L(u-\delta\psi)\le0\), a contradiction. Let \(\delta\downarrow0\).
+For existence, solve the first-order system with the given left
+value and a chosen slope; the linear initial-value construction is
+\cite[\texttt{d13:07:variation}]{d13-notes}. The homogeneous solution
+starting at zero with slope one cannot vanish at the right endpoint:
+comparison applied to it and its negative would make it zero.
+Changing the initial slope therefore supplies the specified right
+value. The same comparison proves uniqueness. Finally apply the
+principle to \(v-y-w\) and \(y-v-w\), since both have nonnegative
+image under \(L\) and nonpositive endpoint values.
+\end{proof}
+
+% MG|an15:c05-composite-layer|main|hunter Sections 4.3.2--4.4; bender-orszag Sections 9.2--9.3|an15:c05-comparison|d13:02:linear
+\goalhead{AN15-C05-COMPOSITE-LAYER}{Proof}
+\begin{theorem}[An all-orders composite expansion with one endpoint layer]
+\label{an15:c05-composite-layer}
+Fix an integer \(N\ge0\). Let \(a,b,f\in C^{N+1}[0,1]\) be real, with
+\(a\ge a_*>0\) and \(b\le0\), and fix real \(\alpha,\beta\).
+For \(0<\varepsilon\le1\), consider
+\[
+ L_\varepsilon y=\varepsilon y''+a(x)y'+b(x)y=f(x),
+ \qquad y(0)=\alpha,\quad y(1)=\beta .
+\]
+Let \(v_0\) solve \(av_0'+bv_0=f\), \(v_0(1)=\beta\), and for
+\(1\le j\le N\) let \(v_j\) solve
+\(av_j'+bv_j=-v_{j-1}''\), \(v_j(1)=0\). There are explicit
+polynomial-exponential corrections \(U_j(s)=e^{-a(0)s}P_j(s)\) with
+\(U_0(s)=(\alpha-v_0(0))e^{-a(0)s}\) and
+\(U_j(0)=-v_j(0)\) for \(j\ge1\), for which
+\[
+ \left\|y_\varepsilon-
+       \sum_{j=0}^{N}\varepsilon^j
+                  \big(v_j(x)+U_j(x/\varepsilon)\big)
+ \right\|_{C[0,1]}\le C_N\varepsilon^{N+1}
+\]
+for all sufficiently small \(\varepsilon>0\). The right condition
+belongs to the reduced equation and the unmatched left condition
+enters the layer.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-COMPOSITE-LAYER}{}\argumentmark{AN15-C05-COMPOSITE-LAYER}\ignorespaces
+Lemma~\ref{an15:c05-comparison} applies with \(\psi=2-x\):
+\(L_\varepsilon\psi=-a+b(2-x)\le-a_*\).
+The successive scalar initial-value problems at \(x=1\) are solved
+by the integrating factor in
+\cite[\texttt{d13:02:linear}]{d13-notes}. The regularity assumption
+gives \(v_j\in C^{N+2-j}\) by induction. In the interior part of
+the composite residual only \(\varepsilon^{N+1}v_N''\) remains.
+
+Write \(s=x/\varepsilon\), and write \(a_k=a^{(k)}(0)/k!\) and
+\(b_k=b^{(k)}(0)/k!\). In the layer equation after multiplication
+by \(\varepsilon\), the operator is
+\(D_s^2+a(\varepsilon s)D_s+\varepsilon b(\varepsilon s)\).
+Set \(U_0\) as in the statement. To kill the subsequent
+coefficients through order \(N\), require
+\[
+ U_j''+a_0U_j'=
+  -\sum_{k=1}^{j}
+        \left(a_k s^k U_{j-k}'+b_{k-1}s^{k-1}U_{j-k}\right).
+\]
+The right side is \(e^{-a_0s}\) times a polynomial, say
+\(e^{-a_0s}Q_j\). Substituting \(U_j=e^{-a_0s}P_j\) gives
+\((D_s-a_0)P_j'=Q_j\), which has the polynomial solution
+\[
+ P_j'=-\sum_{\ell=0}^{\deg Q_j}a_0^{-\ell-1}D_s^\ell Q_j .
+\]
+When \(Q_j=0\) take \(P_j'=0\). Integration with the specified
+\(P_j(0)\) determines each decaying correction.
+
+Let \(v_{\rm comp}\) denote the composite sum and choose
+\(0<\kappa<\min(a_*,a_0)/2\). Taylor's formula for \(a(\varepsilon s)\)
+through degree \(N\) and for \(b(\varepsilon s)\) through degree \(N-1\)
+bounds the remainders by constants times
+\((\varepsilon s)^{N+1}\) and \((\varepsilon s)^N\), respectively.
+For \(N=0\) the second expression bounds \(b\) itself. The finite
+products left after cancellation, and these remainders, are
+bounded by \(\varepsilon^{N+1}\) times a fixed polynomial bound
+in \(s\) multiplied by \(e^{-a_0s}\). Dividing back by
+\(\varepsilon\) and absorbing those powers into the exponential
+gives
+\[
+ |L_\varepsilon v_{\rm comp}-f|
+ \le C_N\big(\varepsilon^{N+1}+\varepsilon^N e^{-\kappa x/\varepsilon}\big).
+\]
+The endpoint discrepancy of \(v_{\rm comp}\) is zero at zero.
+At one it is \(O(e^{-\kappa/\varepsilon})\) because every
+layer correction decays. In particular it is \(O(\varepsilon^{N+1})\).
+Now take
+\[
+ w(x)=C\varepsilon^{N+1}\big((2-x)+e^{-\kappa x/\varepsilon}\big).
+\]
+For this \(w\),
+\[
+ -L_\varepsilon w\ge C\bigl(
+     a_*\varepsilon^{N+1}
+     +\kappa(a_*-\kappa)\varepsilon^N e^{-\kappa x/\varepsilon}\bigr).
+\]
+Choose \(C\) large enough that \(-L_\varepsilon w\ge
+|L_\varepsilon v_{\rm comp}-f|\) and that \(w\) itself dominates
+the discrepancy at both endpoints. This is possible since
+\(w\ge C\varepsilon^{N+1}\) there. Lemma~\ref{an15:c05-comparison} proves the error claim.
+
+For the leading inner approximation the limiting profile is
+\(v_0(0)+(\alpha-v_0(0))e^{-a_0s}\). In the overlap \(x\to0\)
+and \(x/\varepsilon\to+\infty\), both it and the outer leading
+term tend to \(v_0(0)\). Adding the two approximations and
+subtracting that common value gives \(v_0+U_0\).
+\end{proof}
+
+% MG|an15:c05-two-layers|main|bender-orszag Sections 9.4--9.5; hunter Section 4.4|an15:c05-comparison|-
+\goalhead{AN15-C05-TWO-LAYERS}{Proof}
+\begin{proposition}[Two layers for a coercive reaction equation]
+\label{an15:c05-two-layers}
+Let \(q,f\in C^2[0,1]\) be real with \(q\ge q_*>0\), and fix
+real \(\alpha,\beta\). For the equation
+\(-\varepsilon^2 y''+q y=f\), \(y(0)=\alpha\), \(y(1)=\beta\), with
+\(\varepsilon>0\),
+put \(v=f/q\) and \(\gamma_j=\sqrt{q(j)}\) for \(j=0,1\). Then
+\[
+ y_\varepsilon(x)=v(x)+(\alpha-v(0))e^{-\gamma_0 x/\varepsilon}
+                +(\beta-v(1))e^{-\gamma_1(1-x)/\varepsilon}
+                +O(\varepsilon)
+\]
+uniformly in \(x\in[0,1]\) as \(\varepsilon\downarrow0\). The reduced equation specifies
+neither endpoint value.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-TWO-LAYERS}{}\argumentmark{AN15-C05-TWO-LAYERS}\ignorespaces
+Use Lemma~\ref{an15:c05-comparison} with
+\(L=\varepsilon^2 d^2/dx^2-q\) and \(\psi=1\).
+For the displayed approximate solution the two layer contributions
+to the residual have magnitudes bounded by constants times
+\(x e^{-\gamma_0 x/\varepsilon}\) and
+\((1-x)e^{-\gamma_1(1-x)/\varepsilon}\), respectively, because
+\(q\) is Lipschitz. Both suprema are \(O(\varepsilon)\).
+The residual from \(v\) is \(O(\varepsilon^2)\).
+The endpoint discrepancy from each layer at the opposite
+endpoint is exponentially small. With \(w=C\varepsilon\), one has
+\(-Lw=q C\varepsilon\ge q_*C\varepsilon\). For large enough \(C\),
+\(-Lw\) bounds the residual and \(w\) bounds both discrepancies.
+The comparison estimate now gives the uniform bound.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Airy normalization}
+
+% MG|an15:c05-airy|main|hunter Section 3.4; olver Ch. 4 Section 4 and Ch. 11 Section 1; bender-orszag Section 10.4|-|-
+\goalhead{AN15-C05-AIRY}{Proof}
+\begin{theorem}[Canonical Airy solutions and rotations]
+\label{an15:c05-airy}
+Let \(\Gamma\) run from infinity on \(\arg t=-\pi/3\) to \(0\)
+and then out along \(\arg t=\pi/3\), and set
+\[
+ \operatorname{Ai}(z)=\frac{1}{2\pi i}\int_\Gamma
+                       e^{t^3/3-zt}\,dt,\qquad \omega=e^{2\pi i/3}.
+\]
+This is an entire solution of \(w''=zw\), real on the real axis,
+with
+\[
+ \operatorname{Ai}(z)+\omega\operatorname{Ai}(\omega z)
+       +\omega^2\operatorname{Ai}(\omega^2z)=0 .
+\]
+The companion
+\[
+ \operatorname{Bi}(z)=e^{-i\pi/6}\operatorname{Ai}(\omega^2 z)
+                   +e^{i\pi/6}\operatorname{Ai}(\omega z)
+\]
+is also an entire solution and is real on the real axis.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-AIRY}{}\argumentmark{AN15-C05-AIRY}\ignorespaces
+On both rays \(\operatorname{Re}(t^3/3)=-|t|^3/3\).
+For \(|z|\le M\), the \(k\)-th \(z\)-derivative of the integrand
+is bounded in absolute value by
+\(|t|^k\exp(-|t|^3/3+M|t|)\), which is integrable on each ray.
+Differentiation under the integral gives entire functions, and
+\((d^2/dz^2-z)\operatorname{Ai}\) is the integral of the total
+\(t\)-derivative of the exponential. Its boundary terms at infinity
+vanish and the terms at \(t=0\) cancel. Complex conjugation
+reverses the two rays and sends the factor \(1/i\) to \(-1/i\),
+so the result is real on \(\mathbb R\).
+In \(\omega^j\operatorname{Ai}(\omega^j z)\) put
+\(u=\omega^j t\) for \(j=0,1,2\). Then \(u^3=t^3\)
+and \(du=\omega^jdt\), so all three integrands become
+\(e^{u^3/3-zu}\,du\). The contours are \(\omega^j\Gamma\).
+Each of the rays with angles \(-\pi/3,\pi/3,\pi\) occurs once
+inward and once outward. Adding the integrals proves the identity. The rotations solve the same equation because
+\(\omega^3=1\). Their prescribed combination is real on
+\(\mathbb R\) by conjugation.
+\end{proof}
+
+% MG|an15:c05-airy-asymptotics|main|olver Ch. 4 Sections 4.1--4.3 and Ch. 11 Sections 1 and 8; hunter Section 3.4; bender-orszag Sections 10.1 and 10.4|an15:c03-complex-gaussian,an15:c05-airy|-
+\goalhead{AN15-C05-AIRY-ASYMPTOTICS}{Proof}
+\begin{theorem}[Airy asymptotics and the connection constants]
+\label{an15:c05-airy-asymptotics}
+Use principal powers. Uniformly on \(|\arg z|\le\pi-\delta\) for
+any fixed \(\delta\in(0,\pi)\), as \(r=|z|\to\infty\),
+\begin{align*}
+ \operatorname{Ai}(z)
+   &=\frac{z^{-1/4}}{2\sqrt\pi}e^{-2z^{3/2}/3}
+       (1+O_\delta(r^{-3/2})),\\
+ \operatorname{Ai}'(z)
+   &=-\frac{z^{1/4}}{2\sqrt\pi}e^{-2z^{3/2}/3}
+       (1+O_\delta(r^{-3/2})).
+\end{align*}
+For real \(r>0\), write \(\xi=2r^{3/2}/3\) and
+\(\theta=\xi+\pi/4\). On the negative axis the scaled formulas are
+\begin{align*}
+ \sqrt\pi r^{1/4}\operatorname{Ai}(-r)&=\sin\theta+O(r^{-3/2}),&
+ \sqrt\pi r^{-1/4}\operatorname{Ai}'(-r)&=-\cos\theta+O(r^{-3/2}),\\
+ \sqrt\pi r^{1/4}\operatorname{Bi}(-r)&=\cos\theta+O(r^{-3/2}),&
+ \sqrt\pi r^{-1/4}\operatorname{Bi}'(-r)&=\sin\theta+O(r^{-3/2}).
+\end{align*}
+On the positive axis
+\(\operatorname{Bi}(r)=\pi^{-1/2}r^{-1/4}e^\xi(1+O(r^{-3/2}))\)
+and
+\(\operatorname{Bi}'(r)=\pi^{-1/2}r^{1/4}e^\xi(1+O(r^{-3/2}))\).
+Consequently \(\operatorname{Ai}\operatorname{Bi}'-
+\operatorname{Ai}'\operatorname{Bi}=1/\pi\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-AIRY-ASYMPTOTICS}{}\argumentmark{AN15-C05-AIRY-ASYMPTOTICS}\ignorespaces
+For \(z\) in the slit plane let \(a=z^{1/2}\) with
+\(\operatorname{Re}a>0\). Deform the rays to the vertical line
+\(t=a+is\), \(-\infty<s<\infty\), oriented upwards. To justify
+this, truncate the rays and the vertical line at imaginary
+parts \(\pm R\) and join the corresponding endpoints horizontally.
+On a join \(t=u\pm iR\) with
+\(\operatorname{Re}a\le u\le R/\sqrt{3}\) for large \(R\),
+\(\operatorname{Re}(t^3/3)=u^3/3-uR^2\le-8uR^2/9\).
+The \(-zt\) term grows at most linearly in \(R\) for each fixed \(z\),
+so the join integrals tend to zero. This remains true with the
+factor \(-t\) for the differentiated integral. The finite
+contour identity follows from the entire antiderivative of the
+integrand, obtained by integrating its power series termwise.
+On the line \(t=a+is\) the phase is
+\(-2a^3/3-as^2-is^3/3\). Since \(dt=i\,ds\), the resulting identity is
+\[
+ \operatorname{Ai}(z)=\frac{e^{-2z^{3/2}/3}}{2\pi}
+                    \int_{\mathbb R}e^{-as^2-is^3/3}\,ds .
+\]
+The derivative is given by the same expression with the factor
+\(-(a+is)\) in the integral. Indeed that factor was obtained
+before the contour shift.
+
+Lemma~\ref{an15:c03-complex-gaussian} at \(z=2a\), \(\xi=0\)
+gives \(\int_{\mathbb R}e^{-as^2}ds=\sqrt\pi\,a^{-1/2}\).
+In the sector of the statement,
+\(\operatorname{Re}a\ge c_\delta r^{1/2}\).
+The term linear in \(s^3\) integrates to zero by oddness.
+The inequality \(|e^{-iu}-1+iu|\le u^2/2\) for real \(u\)
+therefore gives an absolute error in the integral bounded by
+\(C\int_{\mathbb R}|s|^6e^{-c_\delta r^{1/2}s^2}ds
+=O_\delta(r^{-7/4})\).
+The Gaussian term has magnitude \(\sqrt\pi r^{-1/4}\), so this
+is the first relative error. For the derivative, the \(-a\)
+multiple inherits that estimate. The term with \(-is\) would
+integrate to zero against the Gaussian alone, and
+\(|e^{-is^3/3}-1|\le |s|^3/3\) bounds its error by
+\(C\int |s|^4 e^{-c_\delta r^{1/2}s^2}ds=O_\delta(r^{-5/4})\).
+The Gaussian derivative term is of size \(r^{1/4}\), proving
+the derivative estimate.
+
+At \(z=-r\), the arguments \(\omega z\) and \(\omega^2z\) are
+\(re^{-i\pi/3}\) and \(re^{i\pi/3}\).
+The leading exponentials there are \(e^{\pm i\xi}\), and
+the factors \(z^{-1/4}\) on those rays are
+\(r^{-1/4}e^{\pm i\pi/12}\).
+The rotation identity multiplies the first term by \(\omega\),
+whose argument \(2\pi/3\) gives the angle \(3\pi/4\) after
+adding \(\pi/12\). Thus the negative sum of the two leading
+terms is proportional to \(-\cos(\xi+3\pi/4)=\sin\theta\).
+The coefficients defining \(\operatorname{Bi}\) instead give
+\(\cos\theta\). For the derivative the rotation factors become
+\(\omega^2,\omega\) in the first formula and
+\(e^{\pm i\pi/6}\omega^{\pm1}\) in the second. Using the
+opposite quarter-power phases and the leading minus sign
+gives \(-\cos\theta\) and \(\sin\theta\), respectively.
+At \(z=r\) the rotated arguments have angles \(\pm2\pi/3\)
+so both leading exponentials are \(e^\xi\).
+The quarter-power phases cancel the factors \(e^{\pm i\pi/6}\)
+for \(\operatorname{Bi}\). In its derivative the extra
+\(\omega^{\pm1}\) makes the combined phase \(-1\), cancelling
+the derivative's minus sign. These computations give both
+positive-axis formulas. Errors on the negative axis are
+additive in the displayed scalings, even at the zeros.
+The Wronskian is constant by the equation \(w''=zw\).
+On the positive axis the two products \(AB'\) and \(A'B\),
+with \(A=\operatorname{Ai}\), \(B=\operatorname{Bi}\), tend to
+\(1/(2\pi)\) and \(-1/(2\pi)\), respectively. Their difference
+is \(1/\pi\).
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{The Airy approximation at a simple zero}
+
+% MG|an15:c05-turning-normal-form|main|olver Ch. 11 Section 3.1, real turning-point transformation; bender-orszag Section 10.4|-|-
+\goalhead{AN15-C05-TURNING-NORMAL-FORM}{Proof}
+\begin{proposition}[Liouville's coordinate at a simple turning point]
+\label{an15:c05-turning-normal-form}
+Let \(q\) be real and \(C^5\) on an interval about \(x_0\), with
+\(q(x_0)=0\) and \(q'(x_0)>0\). On a sufficiently small closed
+interval \([l,r]\) about \(x_0\) there is an increasing \(C^4\)
+coordinate \(\zeta\) with \(\zeta(x_0)=0\) and
+\(\zeta(\zeta')^2=q\), given by
+\[
+ \zeta(x)=\operatorname{sgn}(x-x_0)
+  \left(\frac32\left|\int_{x_0}^{x}|q(t)|^{1/2}\,dt\right|\right)^{2/3}.
+\]
+Set \(\mu=(\zeta')^{-1/2}\). For \(h>0\), the substitution
+\(u(x)=\mu(x)W(\zeta(x))\) in \(h^2 u''=q u\) gives
+\[
+ h^2 W_{\zeta\zeta}=(\zeta+h^2 R(\zeta))W,\qquad
+ R(\zeta(x))=-\frac{\mu''(x)}{\mu(x)\zeta'(x)^2}.
+\]
+In the scale \(s=\zeta/h^{2/3}\) this is
+\(w_{ss}=(s+h^{4/3}R(h^{2/3}s))w\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-TURNING-NORMAL-FORM}{}\argumentmark{AN15-C05-TURNING-NORMAL-FORM}\ignorespaces
+Write \(q(x_0+y)=y\,b(y)\) with
+\(b(y)=\int_0^1 q'(x_0+\tau y)\,d\tau\), which is \(C^4\)
+and positive on a smaller interval. Substitution in the integral
+gives
+\[
+ \zeta(x_0+y)=y\left(\frac32\int_0^1
+            \tau^{1/2}\sqrt{b(\tau y)}\,d\tau\right)^{2/3}.
+\]
+This proves regularity across \(y=0\), with positive derivative
+there. Differentiation away from zero gives
+\(\zeta(\zeta')^2=q\), which extends by continuity.
+Shrink the interval so \(\zeta'>0\) throughout. On differentiating
+\(\mu W(\zeta)\) twice, the coefficient of \(W_\zeta\) is
+\(2\mu'\zeta'+\mu\zeta''=0\).
+Divide the equation by \(\mu(\zeta')^2\) and use the identity.
+The coefficient \(R\) is continuous and bounded on the closed
+interval. Rescaling gives the last formula.
+\end{proof}
+
+% MG|an15:c05-turning-connect|main|olver Ch. 11 Sections 2--4 and Theorem 3.1; bender-orszag Section 10.4|an15:c05-airy,an15:c05-airy-asymptotics,an15:c05-turning-normal-form|-
+\goalhead{AN15-C05-TURNING-CONNECT}{Proof}
+\begin{theorem}[Uniform propagation and turning-point connection]
+\label{an15:c05-turning-connect}
+In the setting of Proposition~\ref{an15:c05-turning-normal-form},
+let \(w_A,w_B\) be the solutions in the \(s\)-coordinate with Airy
+initial data \( (\operatorname{Ai},\operatorname{Ai}')\) at
+\(s=\zeta(r)h^{-2/3}\) and \( (\operatorname{Bi},\operatorname{Bi}')\)
+at \(s=\zeta(l)h^{-2/3}\), respectively. Put
+\[
+ m(s)=(1+|s|)^{-1/4},\qquad
+ n(s)=(1+|s|)^{1/4},\qquad
+ E(s)=\exp\big(\tfrac23(s_+)^{3/2}\big).
+\]
+Uniformly across the whole scaled interval, the two errors
+satisfy
+\begin{align*}
+ |w_A-\operatorname{Ai}|&\le Ch\,m/E,&
+ |w_A'-\operatorname{Ai}'|&\le Ch\,n/E,\\
+ |w_B-\operatorname{Bi}|&\le Ch\,mE,&
+ |w_B'-\operatorname{Bi}'|&\le Ch\,nE .
+\end{align*}
+For small \(h>0\) these are a fundamental pair. To write the
+connection in \(x\), let
+\(S(x)=|\int_{x_0}^x\sqrt{|q(t)|}\,dt|\) and
+\(u_j(x)=\mu(x)w_j(\zeta(x)h^{-2/3})\) for \(j=A,B\).
+On closed subintervals strictly to the right of \(x_0\),
+\begin{align*}
+ u_A(x)&=\frac{h^{1/6}q(x)^{-1/4}}{2\sqrt\pi}\,e^{-S(x)/h}(1+O(h)),\\
+ u_B(x)&=\frac{h^{1/6}q(x)^{-1/4}}{\sqrt\pi}\,e^{S(x)/h}(1+O(h)).
+\end{align*}
+On closed subintervals strictly to the left of \(x_0\),
+\begin{align*}
+ u_A(x)&=\frac{h^{1/6}|q(x)|^{-1/4}}{\sqrt\pi}
+               \big(\sin(S(x)/h+\pi/4)+O(h)\big),\\
+ u_B(x)&=\frac{h^{1/6}|q(x)|^{-1/4}}{\sqrt\pi}
+               \big(\cos(S(x)/h+\pi/4)+O(h)\big).
+\end{align*}
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C05-TURNING-CONNECT}{}\argumentmark{AN15-C05-TURNING-CONNECT}\ignorespaces
+Write \(A=\operatorname{Ai}\) and \(B=\operatorname{Bi}\).
+The estimates of Theorem~\ref{an15:c05-airy-asymptotics}, and
+continuity on bounded intervals, give bounds \(C m/E,C m E\)
+for \(A,B\) and \(C n/E,C n E\) for \(A',B'\).
+Use the kernel
+\[
+ K(s,t)=\pi\big(B(s)A(t)-A(s)B(t)\big).
+\]
+It satisfies the homogeneous Airy equation in \(s\),
+\(K(t,t)=0\), and \(\partial_sK(t,t)=1\) by the Wronskian
+normalization. Thus the Volterra equation for \(w_j\) is
+\[
+ w_j(s)=F_j(s)+h^{4/3}\int_{s_j}^s
+           K(s,t)R(h^{2/3}t)w_j(t)\,dt ,
+\]
+where \(F_A=A,F_B=B\) and the lower limit \(s_j\) is the
+endpoint prescribed for that solution. Twice differentiating
+verifies the equation and the data.
+
+For \(w_A\) the integration is backward, so \(t\ge s\) and
+\(E(t)\ge E(s)\). The bound on
+\(|K(s,t)|m(t)/E(t)\) is \(C m(s)m(t)^2/E(s)\):
+in the term with \(B(s)A(t)\) the extra ratio is
+\(E(s)^2/E(t)^2\le1\). In the other term the exponentials
+at \(t\) cancel. For \(w_B\), integration is forward, and
+\(|K(s,t)|m(t)E(t)\le C m(s)E(s)m(t)^2\) by the same
+inequality with \(s,t\) reversed. The derivative kernels have
+identical estimates with \(n(s)\) in place of \(m(s)\).
+The total integral of \(m(t)^2\) is \(O(h^{-1/3})\), since
+each endpoint has absolute value \(O(h^{-2/3})\) and
+\(\int_0^A(1+t)^{-1/2}dt\le2\sqrt{1+A}\). Hence each
+integral operator has norm \(O(h)\) in the corresponding
+weighted sup norm. For small \(h\) it has norm less than \(1/2\).
+The convergent geometric series constructs \(w_j\), giving
+an \(O(h)\) error in that norm. Differentiating once introduces
+no boundary term and gives the claimed derivative errors.
+At \(s=0\) the pair and its derivatives are \(O(h)\)-close
+to the two Airy Cauchy data, whose Wronskian is \(1/\pi\).
+Their determinant is therefore nonzero for sufficiently
+small \(h\).
+
+On either fixed-side interval \(s\) has magnitude bounded
+below by a positive multiple of \(h^{-2/3}\).
+Thus the Airy error \(O(|s|^{-3/2})\) is \(O(h)\).
+Also \(\mu |s|^{-1/4}=h^{1/6}|q|^{-1/4}\) and
+\(2|s|^{3/2}/3=S/h\) by the definition of \(\zeta\).
+Substituting the two Airy formulas proves the connections,
+with additive errors on the oscillating side.
+\end{proof}

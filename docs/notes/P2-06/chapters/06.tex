@@ -1,0 +1,616 @@
+\chapter{Polynomial Interpolation and Approximation}
+\label{p206:ch06}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{076}.}\enspace \par\nobreak
+Let \(\mathcal P_n(K)\) denote the polynomials over \(K\) of degree at
+most \(n\), including the zero polynomial. When \(K=\mathbb R\) and an
+interval is specified, we also view these polynomials as functions on
+that interval. Distinctness of the nodes is essential for ordinary
+interpolation. Repeated nodes will encode higher-order data.
+Use \(\deg 0=-\infty\). Any nonempty finite set of distinct
+nodes may be indexed by \(0,\ldots,n\), where \(n+1\) is its
+cardinality. Thus the bound \(\deg p<n+1\) is equivalent to
+\(\deg p\le n\).
+
+For formulas evaluated on arbitrary indexed data, use
+\(0^{-1}=0\), so a quotient with zero denominator has
+formal value zero. For a finite index set \(S\), the product
+in \(\ell_i\) runs over \(S\setminus\{i\}\) even when an ambient
+index \(i\) outside \(S\) is supplied. The interpolation results
+below use distinct nodes in \(S\).
+
+\section{Lagrange, Newton, and barycentric forms}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Lagrange cardinal polynomials]\label{p206:W46}\mgFlag{076}\mgRule
+Let \(K\) be a field and \(x_0,\ldots,x_n\) pairwise distinct elements
+of \(K\). For prescribed values \(y_0,\ldots,y_n\), set
+\[
+ \ell_i(X)=\prod_{j\ne i}\frac{X-x_j}{x_i-x_j},
+ \qquad
+ p(X)=\sum_{i=0}^n y_i\ell_i(X).
+\]
+Then \(\ell_i\in\mathcal P_n(K)\), \(\ell_i(x_j)=\delta_{ij}\), and
+\(p(x_i)=y_i\) for each \(i\). The singleton case has
+\(\ell_0=1\). The empty sum constructs the zero polynomial for empty
+data.
+\end{proposition}
+
+\begin{proof}\mgWork{076}
+All denominators are nonzero. Each \(\ell_i\) is a product of \(n\)
+linear factors scaled by field elements. At \(x_i\) every factor is
+\(1\). At \(x_j\), \(j\ne i\), the factor with numerator \(X-x_j\)
+vanishes. Evaluation of the sum gives the claim.
+\end{proof}
+
+\begin{theorem}[Existence and uniqueness]\label{p206:W47} {\small\sffamily\color{MGgreen}\mgSee{076}.}\enspace
+Data at \(n+1\) distinct nodes determine a unique polynomial in
+\(\mathcal P_n(K)\). The \(\ell_i\) form the basis of this space dual
+to evaluation at the nodes.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{p206:W46} gives existence. The difference of two
+solutions is divisible by all \(X-x_i\), and hence by their product,
+since the linear factors are pairwise coprime. This product has
+degree \(n+1\), so the degree bound forces the difference to vanish.
+Applying the interpolation formula to the values of an arbitrary
+\(p\in\mathcal P_n(K)\) gives \(p=\sum_i p(x_i)\ell_i\).
+Evaluating any linear combination at \(x_j\) recovers its
+\(j\)-th coefficient, proving independence as well. For empty
+data both \(0\) and \(1\) meet every nonnegative degree bound.
+%
+%
+\end{proof}
+
+These formulas are the ordinary distinct-node interpolation of
+\cite[Section 2.1.1]{stoer}. The fixed Mathlib revision
+\cite{mathlib} provides the corresponding construction, evaluation
+and degree lemmas in \texttt{Mathlib/LinearAlgebra/Lagrange.lean}.
+
+\mgSet{\mgFlag{077}\mgRule Recursion for divided differences\\*\mgFlag{078}\mgRule Newton form of the interpolant}
+\begin{theorem}[Newton divided differences]\label{p206:W48}
+For pairwise distinct nodes in a field, define divided differences
+for any nonempty ordered sublist by \(f[x_i]=y_i\) and,
+for \(i<j\) in its own indexing,
+\[
+ f[x_i,\ldots,x_j]
+ =\frac{f[x_{i+1},\ldots,x_j]-f[x_i,\ldots,x_{j-1}]}{x_j-x_i}.
+\]
+The divided difference on a list equals the coefficient of the
+highest allowed degree in its interpolation polynomial, and is
+invariant under permutations of the node-value pairs. In
+particular the interpolant on the original list is
+\[
+ p(X)=\sum_{k=0}^n c_k\prod_{j=0}^{k-1}(X-x_j),
+ \qquad c_k=f[x_0,\ldots,x_k].
+\]
+To evaluate it at \(x\), start with \(r=c_n\) and replace
+\(r\) by \(c_k+(x-x_k)r\) for \(k=n-1,\ldots,0\).
+\end{theorem}
+
+\begin{proof}\mgWork{077}
+Write \(p_{i,j}\) for the degree-\(\le j-i\) interpolant on
+\(x_i,\ldots,x_j\). For \(i<j\) the polynomial
+\[
+ \frac{(X-x_i)p_{i+1,j}(X)-(X-x_j)p_{i,j-1}(X)}{x_j-x_i}
+\]
+takes the prescribed value at both end nodes and at every
+interior node. For an interior node both polynomials have the
+same data value, and the difference of the two linear factors
+is \(x_j-x_i\). Its degree is at most \(j-i\), so it equals
+\(p_{i,j}\). Comparing the coefficients of \(X^{j-i}\)
+gives the recursion from the respective coefficients of
+\(X^{j-i-1}\). The singleton case starts the induction.
+Uniqueness makes that coefficient independent of node order.
+In particular it is zero whenever the actual degree is less
+than \(j-i\). The empty list may be assigned divided difference
+zero as a convention.
+The recursive expression, including its singleton and endpoint
+rules, makes sense for every list under the formal quotient
+convention. For the polynomial associated to a list, apply
+the cardinal sum to the set of its node-value pairs, removing
+duplicate pairs. The coefficient and permutation arguments
+above require distinct nodes.
+
+\mgWork{078}Start with \(p_{0,0}=c_0\), using the empty product \(1\).
+For \(1\le k\le n\), \(p_{0,k}-p_{0,k-1}\) has degree at most \(k\) and
+vanishes at the first \(k\) nodes. It is \(c_k\) times their
+monic nodal product, by its coefficient of \(X^k\).
+Summing gives the representation. The tail
+\[
+ r_k=\sum_{i=k}^n c_i\prod_{j=k}^{i-1}(x-x_j)
+\]
+has \(r_n=c_n\) and \(r_k=c_k+(x-x_k)r_{k+1}\) for \(k<n\)
+by factoring the terms with \(i>k\). Thus the recursion
+returns \(r_0=p(x)\) even for a singleton. For an empty list
+both the polynomial and the empty accumulator are zero.
+For arbitrary lists the same prefix sums define the Newton
+polynomial, with prefixes clipped at the list length. The
+accumulator is zero at or beyond the length. Its final value
+\(r_n=c_n\) on a nonempty list and the backward recursion
+are purely algebraic, even when nodes repeat.
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Barycentric identities]\label{p206:W49}\mgFlag{079}\mgRule
+For \(n+1\) distinct nodes in a field set
+\[
+ \omega(X)=\prod_j(X-x_j),\qquad
+ w_i=\frac{1}{\prod_{j\ne i}(x_i-x_j)}.
+\]
+At a non-node \(x\), the exact interpolant satisfies
+\[
+ p(x)=\omega(x)\sum_{i=0}^n\frac{w_i y_i}{x-x_i}
+     =\frac{\displaystyle\sum_{i=0}^n w_i y_i/(x-x_i)}
+             {\displaystyle\sum_{i=0}^n w_i/(x-x_i)}.
+\]
+The denominator of the second expression is nonzero.
+At \(x=x_i\), evaluation is the prescribed \(y_i\).
+\end{proposition}
+
+\begin{proof}\mgWork{079}
+The first formula follows by factoring \(\ell_i(x)\) as
+\(\omega(x)w_i/(x-x_i)\).
+In fact the nodal product is monic even for repeated
+nodes or an empty product. With the formal quotient convention
+and the weight product over the indices other than \(i\),
+the factorization and first sum hold for any finite family
+at a non-node, since only \(x-x_i\) is canceled. To justify
+the quotient formula, return to nonempty distinct data. Apply it to the constant data \(y_i=1\).
+Their interpolant is \(1\), by uniqueness. Thus the denominator
+in the quotient is \(1/\omega(x)\), which is nonzero, and the
+second formula follows. A floating-point analysis additionally
+needs error bounds for the computed nodes and weights.
+See \cite[Section 2]{berrut} for the barycentric forms.
+\end{proof}
+
+\section{Interpolation remainders and repeated nodes}
+
+\mgSet{\mgFlag{075}\mgRule Derivatives on a closed interval}
+\mgWork{075}We use Rolle's theorem in its interval form from
+\cite[unit 144]{d03}. For \(a\le b\) and integer
+\(r\ge0\), write \(f\in C^r[a,b]\) when there are continuous
+functions \(D_0,\ldots,D_r\) on \([a,b]\), with \(D_0=f\) there,
+such that for every \(j<r\) and \(t\in[a,b]\),
+\[
+ D_j(s)-D_j(t)=D_{j+1}(t)(s-t)+o(|s-t|)
+ \quad(s\to t,\ s\in[a,b]).
+\]
+Order zero is continuity. Restricting these data to a closed
+subinterval, truncating the list or changing \(f\) outside
+the interval preserves the corresponding conditions.
+The same data conditions can be read on \([a,b]=\varnothing\)
+for \(a>b\), when they are vacuous. This includes restrictions
+to empty subintervals.
+For \(a<b\) the difference quotients determine each next
+function uniquely, by a right limit at \(a\), a left limit at
+\(b\), and an ordinary limit in the interior. Induction therefore
+identifies \(D_j=f^{(j)}\) with the \(j\)-fold derivative within
+the interval. This also proves equivalence with continuous
+differentiability through order \(r\) there, by successively
+taking the continuous derivative of each lower order. Equivalently,
+extend to the left of \(a\) by the polynomial
+\(\sum_{j=0}^r D_j(a)(X-a)^j/j!\) and to the right of \(b\)
+by its counterpart at \(b\). At each join the derivatives
+agree through order \(r\), so induction on the order gives
+a \(C^r\) extension. Conversely, restriction of such an
+extension supplies the data, independently of its values off
+the interval.
+For \(a=b\) only \(D_0(a)=f(a)\) is required. Higher values
+may be supplied arbitrarily since there are no distinct
+approaching points. A constant extension already shows
+smoothness on the singleton. Whenever interval data are specified,
+\(f^{(j)}\) for \(j\le r\) denotes the supplied \(D_j\). In particular,
+on a singleton these symbols need not be the values of the
+iterated derivative within the interval. Derivatives of the interpolating
+polynomial itself always denote ordinary polynomial derivatives.
+For example, at a double node at zero, prescribing value zero
+and first datum zero or one gives respective residues zero or
+\(X\) modulo \(X^2\). The iterated derivative within the interval,
+using a fixed choice depending only on the interval germ
+when a unique derivative is unavailable, respects equality at
+every order. Indeed the values and all within difference
+quotients agree for two functions equal there, so the derivatives
+agree wherever uniquely determined and the same choice applies
+elsewhere. For example one may choose zero on a singleton. Iterate this argument starting at order zero.
+\mgSet{\mgFlag{081}\mgRule Taylor formulas on an interval}
+Let \(r\ge1\) and \(c,x\in[a,b]\). With the preceding data set
+(using the corresponding empty sum \(0\) for a Taylor sum
+of length zero)
+\[
+ R=f(x)-\sum_{k=0}^{r-1}\frac{D_k(c)}{k!}(x-c)^k .
+\]
+\mgWork{081}For fixed \(x\), differentiate
+\(\sum_{k<r}D_k(t)(x-t)^k/k!\) along the interval.
+Consecutive terms cancel except for
+\(D_r(t)(x-t)^{r-1}/(r-1)!\). The fundamental theorem of
+calculus and the substitution \(t=c+s(x-c)\) give
+\[
+ \begin{aligned}
+ R&=\int_c^x D_r(t)\frac{(x-t)^{r-1}}{(r-1)!}\,dt\\
+  &=\frac{(x-c)^r}{r!}
+     \int_0^1 r(1-s)^{r-1}D_r(c+s(x-c))\,ds .
+ \end{aligned}
+\]
+The first integral is oriented, so the formula also covers
+\(x<c\). The nonnegative weight in the last integral has mass
+one. Continuity puts its average between the extreme values of
+\(D_r\) on the segment, hence equal to \(D_r(\xi)\) for a point
+\(\xi\) there. Thus \(R=D_r(\xi)(x-c)^r/r!\) and
+\(|R|\le M|x-c|^r/r!\) when \(|D_r|\le M\) on the segment.
+For \(x=c\) take \(\xi=c\) directly. When \(r\ge2\) and \(c=a\),
+replacing \((x-t)^{r-1}\) by \(\max(x-t,0)^{r-1}\) allows
+integration over \([a,b]\), since the new integrand vanishes
+for \(t>x\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Rolle's theorem with repeated zeros]\label{p206:repeated-rolle}\mgFlag{080}\mgRule
+Let \(N,s\ge1\) and \(g\in C^{N-1}[a,b]\). Suppose the
+marked points \(a\le t_1<\cdots<t_s\le b\) have positive
+integer multiplicities \(m_i\) summing to \(N\), and
+\(g^{(j)}(t_i)=0\) for \(0\le j<m_i\).
+%
+%
+Then \(g^{(N-1)}\) vanishes at some point of \([t_1,t_s]\).
+\end{lemma}
+
+\begin{proof}\mgWork{080}
+For a single marked point, including \(N=1\), the last
+required vanishing is already a hypothesis. This also deals
+with a singleton interval. Otherwise, at each \(t_i\)
+with \(m_i\ge2\), the derivative \(g'\) has the specified vanishing
+of order \(m_i-1\). Also, between each pair \(t_i,t_{i+1}\), Rolle's
+theorem supplies an interior zero of \(g'\). The new points
+are distinct from one another and from the old ones.
+Thus \(g'\) has a list of marked zeros of total multiplicity
+\(\sum_i(m_i-1)+(s-1)=N-1\). Induction inside the same
+closed hull proves the result.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Lagrange remainder]\label{p206:W50}\mgFlag{082}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{075}.}\enspace
+Let \(x_0,\ldots,x_n\) be distinct nodes of a real interval and \(x\)
+another point of that interval, possibly a node. Suppose \(f\) is
+\(C^{n+1}\) there and let \(p\in\mathcal P_n(\mathbb R)\)
+interpolate the \(f(x_i)\).
+There is a \(\xi\) in the closed convex hull of \(x,x_0,\ldots,x_n\)
+such that
+\[
+ f(x)-p(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}
+                   \prod_{i=0}^n(x-x_i).
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{082}
+At a node take \(\xi=x\), since both sides vanish. Otherwise put
+\(c=(f(x)-p(x))/\omega(x)\), with \(\omega\) the monic nodal product.
+Then \(g=f-p-c\omega\) vanishes at the \(n+1\) nodes and at \(x\).
+Apply Lemma~\ref{p206:repeated-rolle} with \(N=n+2\) to this
+list of distinct zeros. Since \(p^{(n+1)}=0\) and
+\(\omega^{(n+1)}=(n+1)!\), the zero of \(g^{(n+1)}\)
+gives \(c=f^{(n+1)}(\xi)/(n+1)!\).
+\end{proof}
+
+\mgSet{\mgFlag{083}\mgRule Hermite data and polynomial congruences\\*\mgFlag{084}\mgRule The Hermite remainder}
+\begin{theorem}[Hermite interpolation and remainder]\label{p206:W51}
+Let \(s\ge1\), let \(x_1,\ldots,x_s\) be pairwise distinct nodes of a field,
+and \(m_i\ge1\) integers with \(N=\sum_i m_i\).
+For each node prescribe a residue class modulo \((X-x_i)^{m_i}\).
+There is a unique representative \(p\) of degree less than \(N\)
+meeting all the residues.
+
+For real nodes in an interval and \(f\in C^N\) on that interval,
+take the residues to be the Taylor polynomials at \(x_i\) through
+degree \(m_i-1\). Then \(p^{(j)}(x_i)=f^{(j)}(x_i)\) for
+\(0\le j<m_i\). At each point \(x\) of the interval,
+\[
+ f(x)-p(x)=\frac{f^{(N)}(\xi)}{N!}
+                \prod_{i=1}^s(x-x_i)^{m_i}
+\]
+for some \(\xi\) in the closed hull of the nodes and \(x\).
+\end{theorem}
+
+\begin{proof}\mgWork{083}
+Let \(q_i=(X-x_i)^{m_i}\), \(q=\prod_iq_i\), and
+\(Q_i=\prod_{j\ne i}q_j\). Since \(Q_i\) and \(q_i\) are
+coprime, the polynomial Euclidean algorithm gives \(u_i,v_i\)
+with \(u_iQ_i+v_iq_i=1\). If \(a_i\) represents the requested
+class, \(\sum_i a_i u_i Q_i\) has the correct residues.
+Its remainder on division by the monic polynomial \(q\)
+has degree less than \(N\) and the same residues.
+The difference of two solutions of degree less than \(N\)
+is divisible by \(q\), so vanishes. This is the polynomial
+construction underlying the finite Chinese remainder theorem
+\cite[unit 150]{d07}.
+In arbitrary characteristic the residues are the data.
+\mgWork{084}Over \(\mathbb R\), differentiating each power in the expansion
+about \(x_i\) agrees with formal polynomial differentiation at
+every order. At \(x_i\) the \(j\)-th derivative is \(j!\) times
+the coefficient of \((X-x_i)^j\). Hence for arbitrary real data
+\(d_{ij}\), prescribing \(p^{(j)}(x_i)=d_{ij}\) for \(j<m_i\)
+is equivalent to prescribing the residue
+\[
+ \sum_{j=0}^{m_i-1}\frac{d_{ij}}{j!}(X-x_i)^j
+ \pmod{(X-x_i)^{m_i}}.
+\]
+The single-node equivalence also holds with \(m_i=0\), since
+there are no derivative conditions and divisibility by \(1\)
+is automatic.
+Use \(d_{ij}=f^{(j)}(x_i)\) for the given function.
+%
+%
+
+At a node the error is zero and we can take \(\xi=x\). Otherwise set
+\(c=(f(x)-p(x))/q(x)\) and \(g=f-p-cq\).
+At \(x_i\), this has a marked zero of multiplicity \(m_i\),
+because \(q\) and its first \(m_i-1\) derivatives vanish
+there. There is also the new zero \(x\), giving total
+multiplicity \(N+1\). Lemma~\ref{p206:repeated-rolle} gives
+\(g^{(N)}(\xi)=0\). As \(p^{(N)}=0\) and \(q^{(N)}=N!\),
+the desired identity follows.
+\end{proof}
+
+\section{Lebesgue constants and node geometry}
+
+\mgSet{\mgFlag{085}\mgRule The norm of interpolation\\*\mgFlag{086}\mgRule Comparison with best approximation}
+\begin{theorem}[Interpolation norm and near-best error]\label{p206:W52}
+Let \(a<b\) and choose \(n+1\) distinct nodes in \([a,b]\).
+Let \(I_n:C[a,b]\to\mathcal P_n(\mathbb R)\) be interpolation
+with the uniform norm on both spaces. Then
+\[
+ \lVert I_n\rVert=\Lambda_n
+   :=\max_{x\in[a,b]}\sum_{i=0}^n|\ell_i(x)|,
+ \qquad
+ \lVert f-I_nf\rVert_\infty
+ \le(1+\Lambda_n)\inf_{p\in\mathcal P_n(\mathbb R)}
+                   \lVert f-p\rVert_\infty .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{085}\mgWork{086}
+The map \(I_nf=\sum_i f(x_i)\ell_i\) is bounded and linear
+on \(C[a,b]\) since point evaluation has norm at most one.
+The finite formula and the continuous sum of absolute cardinal
+values are defined even for repeated nodes under the formal
+inverse convention. Compactness still gives a maximum equal
+to the uniform norm of that sum. For distinct nodes the
+operator matches the data, takes values in the polynomial
+subspace and reproduces it, even for the one-node case on
+a singleton interval.
+These facts follow from Theorem~\ref{p206:W47}.
+Identifying polynomials
+with their restrictions is injective since \(a<b\), and using
+the same uniform norm on this range leaves the operator norm
+unchanged.
+The sum defining \(\Lambda_n\) is continuous, so it attains its
+maximum at some \(x_*\). The interpolation formula gives the upper
+norm bound. Prescribe at each node the sign of \(\ell_i(x_*)\),
+choosing \(0\) when \(\ell_i(x_*)=0\). Connect these values by
+linear interpolation between adjacent nodes in increasing order,
+and extend constantly up to the two interval ends. This gives a
+continuous function of uniform norm at most \(1\) with interpolant
+equal to \(\Lambda_n\) at \(x_*\). Hence the norm is exactly
+\(\Lambda_n\). For any polynomial \(p\in\mathcal P_n(\mathbb R)\),
+uniqueness gives \(I_np=p\). Thus \(f-I_nf=(1-I_n)(f-p)\).
+Take norms and then the infimum.
+The infimum over all such polynomial restrictions is defined
+also on a singleton or an empty interval and then equals zero. See \cite[Chapter 15]{trefapprox}.
+\end{proof}
+
+\mgSet{\mgFlag{087}\mgRule The monic Chebyshev minimizer\\*\mgFlag{088}\mgRule Growth of the Lebesgue constant\\*\mgFlag{089}\mgRule A Bernstein estimate for H\"older data\\*\mgFlag{090}\mgRule Convergence at Chebyshev nodes}
+\begin{theorem}[Chebyshev nodes and a uniform approximation rate]\label{p206:W53}
+For \(m\ge1\), let \(T_m(\cos\theta)=\cos(m\theta)\), and let
+\(\theta_j=(j+\tfrac12)\pi/m\), \(0\le j<m\). On \([-1,1]\) the
+unique monic polynomial of degree \(m\) of least uniform norm is
+\(2^{1-m}T_m\), whose roots are \(\cos\theta_j\).
+Interpolation at these \(m=n+1\) roots has
+\(\Lambda_n=O(1+\log(n+1))\), with an absolute constant.
+The affine images of the nodes give the corresponding minimax
+monic nodal polynomial and the same Lebesgue bound on any fixed
+nondegenerate compact interval \([a,b]\). If \(L\ge0\),
+\(0<\alpha\le1\) and \(|f(t)-f(s)|\le L|t-s|^\alpha\)
+on that interval, then for this H\"older continuous \(f\)
+the interpolants converge uniformly, with
+\[
+ \|f-I_nf\|_\infty\le
+ (1+\Lambda_n)L(b-a)^\alpha(4n)^{-\alpha/2}\qquad(n\ge1).
+\]
+%
+\end{theorem}
+
+\begin{proof}\mgWork{087}
+The cosine addition formula gives \(T_0=1\), \(T_1=X\) and
+\(T_{j+1}=2XT_j-T_{j-1}\). In particular \(T_m\) has
+degree \(m\) and leading coefficient \(2^{m-1}\). Its uniform
+norm is \(1\) and its \(m\) distinct roots are as stated.
+At \(m=0\), \(T_0=1\) has degree zero, leading coefficient
+and norm one and an empty root list. In the formal normalization
+\(1/2^{\max(m-1,0)}\), it is unchanged. The node formula is used only
+for \(j<m\).
+The fixed Mathlib revision has these facts and extremal statements
+in the \texttt{Polynomial.Chebyshev} namespace \cite{mathlib}.
+
+For minimax uniqueness, use the \(m+1\) decreasing points
+\(z_i=\cos(i\pi/m)\), \(0\le i\le m\), and write
+\(v_i=\prod_{j\ne i}(z_i-z_j)^{-1}\). Their signs are \((-1)^i\).
+The coefficient of \(X^m\) in a degree-\(\le m\) polynomial \(q\)
+is \(\sum_i v_i q(z_i)\) by Lagrange interpolation.
+Since \(T_m(z_i)=(-1)^i\), the sum of the \(|v_i|\) is
+\(2^{m-1}\). For a monic \(q\) of degree \(m\),
+\[
+  1\le \sum_i |v_i|\lVert q\rVert_\infty
+    =2^{m-1}\lVert q\rVert_\infty .
+\]
+Equality forces every \(q(z_i)=2^{1-m}(-1)^i\), since each
+term must attain its signed upper bound. Uniqueness of interpolation
+then gives \(q=2^{1-m}T_m\).
+
+\mgWork{088}For the Lebesgue estimate put \(x=\cos\theta\) with
+\(0\le\theta\le\pi\). At a non-node, the \(j\)-th cardinal
+polynomial satisfies
+\[
+ |\ell_j(\cos\theta)|
+  =\frac{|\cos(m\theta)|\sin\theta_j}
+         {m|\cos\theta-\cos\theta_j|}
+  \le \frac{\pi\,|\cos(m\theta)|}{m|\theta-\theta_j|}.
+\]
+Indeed, differentiating the cosine identity gives
+\(|T_m'(\cos\theta_j)|=m/\sin\theta_j\), and the quotient
+\(T_m(X)/((X-\cos\theta_j)T_m'(\cos\theta_j))\)
+is the cardinal polynomial by its values at the nodes.
+Factor the cosine difference as twice the product of the
+sines of the half-sum and half-difference, in absolute value.
+For fixed \(\theta_j\) the sine of the half-sum on the range
+\(0\le\theta\le\pi\) is at least
+\(\min(\sin(\theta_j/2),\cos(\theta_j/2))\),
+so \(\sin\theta_j\le2\sin((\theta+\theta_j)/2)\).
+Also \(|\sin((\theta-\theta_j)/2)|\ge|\theta-\theta_j|/\pi\).
+These inequalities give the displayed bound.
+
+Choose the closest angular node \(\theta_{j_*}\), with distance
+at most \(\pi/(2m)\). The mean value theorem gives
+\(|\cos(m\theta)|\le m|\theta-\theta_{j_*}|\), so the closest
+term contributes at most \(\pi\). For each \(k\ge1\) there
+are at most two indices with \(|j-j_*|=k\), and their angular
+distance is at least \((k-\tfrac12)\pi/m\). Hence at every non-node
+the sum is at most
+\[
+ \pi+2\sum_{k=1}^{m-1}\frac{1}{k-\tfrac12}
+ \le \pi+4\sum_{k=1}^{m-1}\frac1k
+ \le(\pi+4)(1+\log m),
+\]
+using \(k-\tfrac12\ge k/2\) and integral comparison for the
+harmonic sum. At a node the sum is \(1\), and for \(m=1\) it
+is identically \(1\). Put \(c=(a+b)/2\), \(h=(b-a)/2>0\).
+The map \(t\mapsto c+ht\) preserves distinctness and multiplies
+both differences in each cardinal factor by \(h\). It therefore
+preserves the whole Lebesgue function at corresponding points
+and, by bijectivity, the interpolation norm. Thus the same absolute constant
+\(\pi+4\), or the larger \(8\pi\), bounds both the Lebesgue
+constant and the operator norm after division by \(1+\log m\),
+simultaneously for all \(a<b\) and \(m\ge1\).
+%
+It also gives the minimax monic polynomial on \([a,b]\), since
+for every monic \(q\) of degree \(m\) on that interval the map
+\[
+ t\longmapsto
+ \left(\frac{2}{b-a}\right)^m q\!\left(\frac{a+b}{2}
+                              +\frac{b-a}{2}t\right)
+\]
+is monic and scales all uniform norms by the same factor.
+Inverting this change gives the unique monic minimizer
+\(h^m2^{1-m}T_m((X-c)/h)\) with minimum \(h^m2^{1-m}\).
+Its \(m\) distinct roots are the transported nodes, so it is
+their monic nodal product.
+
+\mgWork{089}\mgWork{090}To bound the best polynomial error, first let \(g\) on \([0,1]\)
+satisfy the same continuity estimate with constant \(L_0\).
+For \(n\ge1\) set
+\[
+ w_k(t)=\binom nk t^k(1-t)^{n-k},\qquad
+ B_ng(t)=\sum_{k=0}^n w_k(t)g(k/n).
+\]
+This polynomial has degree at most \(n\), and we may set
+\(B_0g=g(0)\). The weights for fixed \(t\in[0,1]\) are
+nonnegative. Evaluating
+\(\sum_k w_k(t)z^k=(1-t+tz)^n\) and its first two derivatives
+at \(z=1\) gives mass one and moments
+\(\sum k w_k=nt\), \(\sum k(k-1)w_k=n(n-1)t^2\).
+Consequently \(\sum w_k(k/n-t)^2=t(1-t)/n\).
+For any finite probability weights \(w_k\) and real \(d_k\),
+\(\sum w_k|d_k|^\alpha\le(\sum w_kd_k^2)^{\alpha/2}\).
+Indeed \(u^{\alpha/2}\) has nonpositive second derivative
+on the positive axis and is continuous at zero. Iterate the
+two-point concavity inequality, discarding zero weights and
+normalizing each partial sum by its mass. Thus
+\[
+ \begin{aligned}
+ |B_ng(t)-g(t)|
+ &\le L_0\sum_k w_k |k/n-t|^\alpha\\
+ &\le L_0\left(\sum_k w_k(k/n-t)^2\right)^{\alpha/2}
+ \le L_0(4n)^{-\alpha/2}.
+ \end{aligned}
+\]
+See also \cite[unit 204]{d03}.
+Now \(g(t)=f(a+(b-a)t)\) has constant \(L_0=L(b-a)^\alpha\).
+The change of constant alone holds for any real exponent and
+coefficient for which the input bound holds, by factoring the
+positive scale out of the real power (using the same convention
+at zero on both sides). Evaluation and the degree bound need
+only the sampled values.
+Composing \(B_ng\) with \(x\mapsto(x-a)/(b-a)\) preserves
+the degree bound and transports this uniform error to \([a,b]\).
+Use the resulting polynomial in Theorem~\ref{p206:W52} to obtain
+the asserted estimate. On a fixed interval for fixed data it is
+\(O((1+\log(n+1))n^{-\alpha/2})\), tending to zero since every
+positive power dominates the logarithm.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{091}\mgRule A lower bound at equally spaced nodes\\*\mgFlag{092}\mgRule A continuous function with divergent errors}
+\begin{theorem}[Failure of equispaced interpolation for continuous functions]\label{p206:W54}
+For \(n+1\) equally spaced nodes including both endpoints of a
+fixed nondegenerate interval, and \(n\ge2\),
+\[
+  \Lambda_n\ge\frac{2^n}{2n(n+1)^2}.
+\]
+In particular there exists a single continuous real function
+on the interval whose equispaced interpolation polynomials
+have unbounded uniform norm.
+\end{theorem}
+
+\begin{proof}\mgWork{091}
+For every \(n\ge1\), the nodes \(a+(b-a)i/n\), \(0\le i\le n\),
+are distinct by their positive spacing.
+Rescale the nodes for a fixed \(n\) to \(0,1,\ldots,n\) and
+evaluate at \(x=1/2\). The product over all nodes satisfies
+\[
+ \prod_{k=0}^n|x-k|
+   =\frac{n!}{2}\prod_{k=1}^n\left(1-\frac{1}{2k}\right)
+   \ge\frac{n!}{2(n+1)},
+\]
+since \(1-1/(2k)\ge k/(k+1)\). Choose a central index \(j\)
+maximizing \(\binom nj\). The maximum is at least
+\(2^n/(n+1)\), by summing all binomial coefficients.
+Also \(|j-1/2|\le n\) and
+\(\prod_{k\ne j}|j-k|=j!(n-j)!\). Thus the single term
+\(|\ell_j(1/2)|\) is at least the stated lower bound.
+
+\mgWork{092}Return to the fixed interval. Each \(I_n\) is a bounded linear
+operator on \(C[a,b]\), a Banach space, and its norm is
+\(\Lambda_n\) by Theorem~\ref{p206:W52}. If every continuous
+\(f\) had \(\sup_n\lVert I_nf\rVert_\infty<\infty\), uniform
+boundedness would give \(\sup_n\lVert I_n\rVert<\infty\),
+contrary to the lower bound. Indeed, the ratio of consecutive
+lower bounds is \(2n(n+1)/(n+2)^2\), which tends to \(2\)
+and is eventually at least \(3/2\). Use the family indexed by \(n\ge2\) and the uniform
+boundedness principle of D16, unit 061. Completeness here follows
+by taking pointwise limits of uniformly Cauchy sequences, passing
+to the limit in their uniform Cauchy estimates, and using continuity
+of uniform limits. The corresponding Mathlib theorem is
+\texttt{banach\_steinhaus} \cite{mathlib}. In its Baire argument
+the closed sets \(\{f:\sup_n\lVert I_nf\rVert_\infty\le k\}\)
+would cover the Banach space. A ball of radius \(r>0\) in one
+of them then gives \(\lVert I_n g\rVert_\infty\le2k\) for
+every \(\lVert g\rVert_\infty<r\), by subtracting the value
+at its center. This yields a uniform operator norm bound.
+Hence for some fixed \(f\), also the errors are unbounded by
+\(\|f-I_n f\|_\infty\ge\|I_n f\|_\infty-\|f\|_\infty\).
+\end{proof}

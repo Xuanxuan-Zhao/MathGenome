@@ -1,0 +1,902 @@
+\chapter{Polynomials, factorization, and algebraic constructions}\label{chap:M07.11}
+
+% Topic grouping: Formal coefficients and universal evaluation
+\KEntry{K07.11.polynomial_definition}{Formal polynomials}{\mgFlag{141}}
+\mgWork{141}A polynomial over a unital ring $R$ is a sequence $(a_i)_{i\in\N}$
+with finite support: only finitely many $a_i$ are nonzero. Its
+coefficient of index $i$ is $a_i$. Equality of polynomials means equality
+of every coefficient. The constant polynomial $C(a)$ has coefficient
+$a$ at index zero and zero elsewhere; $X$ has coefficient $1$ at index
+one and zero elsewhere. For every $n$ bounding the support from above,
+\[
+ f=\sum_{i=0}^n C(a_i)X^i
+\]
+is a formal expression for its coefficient sequence, independent of
+trailing zero coefficients. The map $C$ is injective because its
+coefficient of index zero is its argument. A formal polynomial has not
+yet been identified with any function on $R$.
+The zero sequence gives the zero polynomial. Appending any number of zero coefficients leaves every coordinate unchanged. In particular the sums through $n$ and through $m\ge n$ coincide whenever $a_i=0$ for $n<i\le m$, regardless of any later coefficients. The monomial interpretation follows from the shift calculation below.
+
+\KEntry{K07.11.polynomial_arithmetic}{The polynomial ring}{\mgFlag{142}}
+\mgWork{142}Define addition coefficientwise, additive inverse coefficientwise, and
+multiplication by convolution:
+\[
+ (f+g)_n=f_n+g_n,\qquad (fg)_n=\sum_{i+j=n}f_i g_j.
+\]
+These sequences still have finite support: supports of sums lie in
+unions, and the support of a product lies in the set of pairwise sums
+of support indices. The additive abelian-group laws follow coefficient
+by coefficient. Both coefficients of $(fg)h=f(gh)$ are
+$\sum_{i+j+k=n}f_i g_j h_k$, with the same order of factors, so
+associativity in $R$ proves associativity here. Distributivity follows
+by distributing each finite coefficient sum. The sequence $C(1)$ is
+an identity, since only its coefficient of index zero contributes.
+Consequently these operations make $R[X]$ a ring, and $C$ a unital
+ring homomorphism. If $R$ is commutative, interchanging $i,j$ in the
+product sum proves commutativity. Even if $R$ is not commutative,
+$X C(a)=C(a)X$, since both have their sole possible nonzero
+coefficient $a$ at index one; distributing gives $Xf=fX$ for all $f$.
+Indeed $\operatorname{supp}(-f)=\operatorname{supp}(f)$.
+For constants the sum and convolution vanish at positive indices
+and have values $a+b$ and $ab$ at zero, while $C(1)$ is the unit.
+The convolution with $X$ shifts a sequence up one place. Thus
+$C(a)X^i$ has value $a$ at $i$ and zero elsewhere, proving the
+finite expansion and uniqueness of its coefficients by evaluation
+at each index.
+
+\KEntry{K07.11.degree_conventions}{Degree and the zero polynomial}{\mgFlag{161}}
+\mgWork{161}For $f\ne0$ its degree is the largest index with nonzero coefficient,
+and its leading coefficient $\operatorname{lc}(f)$ is that coefficient.
+Set $\deg0=-\infty$ and $\operatorname{lc}(0)=0$; use $-\infty+n=n+(-\infty)=-\infty$ also for $n=-\infty$. The natural degree agrees with the degree of a
+nonzero polynomial, but is assigned the value zero at the zero
+polynomial. Thus a statement about natural degrees of nonzero products
+needs the stated nonvanishing hypotheses. Mathlib represents degree by
+$\operatorname{WithBot}(\N)$ and calls the separate natural-valued
+operation $\operatorname{natDegree}$.
+
+A polynomial is monic if its leading coefficient is $1$. In a
+nontrivial ring a monic polynomial is nonzero. In the zero ring the
+zero polynomial is monic because $0=1$; this is why the division
+theorems below explicitly require a nontrivial coefficient ring.
+The constant polynomial $C(a)$ with $a\ne0$ has degree zero, including
+when $a$ is a nonunit.
+
+\KEntry{K07.11.degree_arithmetic}{Degree calculations}{\mgFlag{162}}
+\begin{proposition}\label{prop:polynomial-degree}
+For polynomials over a commutative ring,
+\[
+ \deg(f+g)\le\max(\deg f,\deg g),\qquad
+ \deg(fg)\le\deg f+\deg g.
+\]
+If $f,g\ne0$ and $\operatorname{lc}(f)\operatorname{lc}(g)\ne0$,
+then $fg\ne0$, its degree is $\deg f+\deg g$, and its leading
+coefficient is the product of the leading coefficients.
+In particular a polynomial ring over a domain is a domain.
+\end{proposition}
+\begin{proof}\mgWork{162}
+Above the maximum of the two support bounds both summands vanish.
+If either factor is zero the product bound follows from the
+convention for $-\infty$. Otherwise,
+if $m=\deg f$ and $n=\deg g$, every coefficient of $fg$ above $m+n$
+vanishes, because in each summand either $i>m$ or $j>n$. At index
+$m+n$, the only possibly nonzero summand has $i=m,j=n$ and is
+$\operatorname{lc}(f)\operatorname{lc}(g)$. Its nonvanishing gives
+the equality assertion. In a domain two nonzero leading
+%
+coefficients have nonzero product, so two nonzero polynomials cannot
+have zero product.
+\end{proof}
+For two nonzero polynomials a unit leading coefficient on either
+side suffices, since multiplying the product by its inverse on
+that side recovers the other nonzero coefficient. Without the
+nonzero hypotheses, $f=1,g=0$ over $\Z$ already has zero product.
+With zero divisors the product degree can drop: in $(\Z/4\Z)[X]$,
+$(2X)^2=0$, although both factors have degree one.
+
+\KEntry{K07.11.evaluation_universal}{The universal property of evaluation}{\mgFlag{143}}
+\begin{theorem}\label{thm:polynomial-evaluation}
+Let $\varphi:R\to S$ be a unital ring homomorphism, and let $s\in S$
+commute with every $\varphi(a)$, $a\in R$. There is exactly one
+unital ring homomorphism $\Phi:R[X]\to S$ such that
+$\Phi(C(a))=\varphi(a)$ and $\Phi(X)=s$. It is
+\[
+ \Phi\left(\sum_i C(a_i)X^i\right)=\sum_i\varphi(a_i)s^i.
+\]
+\end{theorem}
+\begin{proof}\mgWork{143}
+Take the sum over the support, or use any finite set of indices for a displayed finite expression, since omitted terms in that expression have coefficient zero. The finite sum defines a function of the coefficient sequence and
+preserves addition and one. Its value on a product is
+$\sum_{i,j}\varphi(a_i)\varphi(b_j)s^{i+j}$.
+Since $s^i$ commutes with $\varphi(b_j)$, this is
+$\sum_{i,j}(\varphi(a_i)s^i)(\varphi(b_j)s^j)$, the product
+of the two evaluations. The required images of constants and $X$
+follow directly. Any homomorphism with those images must send the
+finite expression for a polynomial to the displayed sum, proving
+uniqueness.
+\end{proof}
+For commutative $S$ the commuting condition is automatic. It cannot be
+discarded for a noncommutative target, because $XC(a)=C(a)X$ would
+force it. Ordinary evaluation $f(a)$ uses $\varphi=\id_R$ in a
+commutative ring. Substitution $f(g)$ uses target $R[X]$,
+$\varphi=C$, $s=g$. Thus the unique homomorphism
+$f\mapsto\sum_i C(f_i)g^i$ exists precisely when $g$ commutes
+with each $C(a)$. This is automatic for commutative $R$.
+
+\KEntry{K07.11.coefficient_map}{Changing the coefficient ring}{\mgFlag{172}}
+\mgWork{172}A unital homomorphism $\varphi:R\to S$ induces a unital homomorphism
+$\varphi_*:R[X]\to S[X]$ by applying $\varphi$ to every coefficient.
+Indeed convolution and finite sums commute with $\varphi$; alternatively
+apply Theorem~\ref{thm:polynomial-evaluation} to $C\varphi$ and $X$.
+The prescribed coefficients determine the map uniquely. It sends $C(a)$ to $C(\varphi(a))$ and fixes $X$.
+If $\varphi$ is injective, a coefficient is zero precisely when its
+image is zero, so $\varphi_*$ is injective and preserves degree and natural degree, including at zero, and sends the leading coefficient to its image under $\varphi$. A noninjective map may kill a leading
+coefficient: $2X+1$ becomes $1$ on reducing modulo $2$.
+
+For an ideal $I$ of a commutative ring let
+$I[X]=\{f:\text{every coefficient of }f\text{ belongs to }I\}$.
+The coefficient formulas show that it is an ideal. The map
+$R[X]\to(R/I)[X]$ is onto: lift the finitely many coefficients of
+each target polynomial and set all others to zero. Its kernel is
+exactly $I[X]$. The first isomorphism theorem therefore gives
+\begin{equation}\label{eq:polynomial-coefficient-quotient}
+ R[X]/I[X]\ \cong\ (R/I)[X].
+\end{equation}
+In particular $I[X]$ is also the ideal generated by the constants
+$C(a)$ for $a\in I$: one inclusion follows from the ideal property,
+and the other follows by writing $f=\sum C(a_i)X^i$.
+
+\KEntry{K07.11.polynomial_units}{Units and nilpotent coefficients}{\mgFlag{180}}
+\mgRoute{\mgFlag{178}\mgRule An ideal generated by finitely many nilpotents}
+\begin{proposition}\label{prop:polynomial-units}
+Over a commutative domain, the units of $R[X]$ are precisely the
+polynomials $C(a)$ with $a$ a unit of $R$.
+Over any commutative ring, $f=\sum a_iX^i$ is a unit if and only if
+$a_0$ is a unit and every $a_i$ with $i>0$ is nilpotent.
+\end{proposition}
+\begin{proof}\mgWork{180}
+In a domain $fg=1$ gives $\deg f+\deg g=0$, so both degrees are zero;
+the constant coefficients multiply to one. Conversely a unit constant
+has its constant inverse.
+
+In general, if $fg=1$, evaluation at zero gives $a_0g(0)=1$.
+For each prime ideal $P$, the image of $f$ in $(R/P)[X]$ is a unit
+over a domain, so all its positive-degree coefficients vanish.
+Thus each $a_i$, $i>0$, belongs to every prime ideal, and
+Lemma~\ref{lem:nilpotent-prime-separation} makes it nilpotent.
+This implication also holds in the zero ring, whose elements are
+all nilpotent.
+
+\mgWork{178}Conversely suppose $a_0$ is a unit and choose exponents
+$e_i\ge1$ with $a_i^{e_i}=0$ for the finite family of nonzero
+coefficients with $i>0$. Set $J=(a_i:i>0)$ and
+$N=1+\sum_i(e_i-1)$, summing over this family. The next argument holds for any finite indexed family of elements
+annihilated by the indicated positive powers, including repeated or
+zero generators. Expanding the ideal products expresses each element of $J^N$ as a linear combination
+of products of $N$ generators. Some generator in each product occurs at
+least $e_i$ times, so $J^N=0$. For the empty family $J=0$ and $N=1$.
+Put $h=C(a_0^{-1})f-1$. Each coefficient lies in $J$. For any ideal $J$ and any polynomial $h$ with all coefficients in $J$, inductively $(h^n)_k\in J^n$ for every $k$: start with $J^0=R$ and use convolution
+with $h$ to pass from $n$ to $n+1$. Thus $h^N=0$. Multiplying
+$f=C(a_0)(1+h)$ by $\bigl(\sum_{j=0}^{N-1}(-h)^j\bigr)C(a_0^{-1})$
+gives $1$ by telescoping, including in the zero ring.
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+For example $1+2X$ is a nonconstant unit in $(\Z/4\Z)[X]$,
+with inverse $1-2X$. The domain hypothesis in the first assertion
+is therefore substantial.
+
+% Topic grouping: Division, roots, and multiplicities
+\KEntry{K07.11.monic_division}{Division by a monic polynomial}{\mgFlag{174}}
+\begin{theorem}\label{thm:monic-polynomial-division}
+Let $R$ be a nontrivial commutative ring and $g\in R[X]$ monic.
+Every $f$ has unique $q,r$ such that
+\[
+ f=qg+r,\qquad \deg r<\deg g.
+\]
+The same conclusion holds when the leading coefficient of $g$ is a
+unit.
+\end{theorem}
+\begin{proof}\mgWork{174}
+First assume $g$ monic, of degree $m$. If $f=0$ or $\deg f<m$,
+take $q=0,r=f$. Otherwise write $n=\deg f$ and $a=\operatorname{lc}(f)$.
+The polynomial $f-C(a)X^{n-m}g$ has degree less than $n$: terms
+above $n$ are zero and the coefficient of index $n$ cancels.
+Inducting on the nonnegative degree produces its quotient and
+remainder; adding $C(a)X^{n-m}$ to the quotient gives the required
+identity for $f$. This induction terminates because a strictly
+decreasing sequence of natural numbers terminates.
+
+If $qg+r=q'g+r'$ and $q-q'\ne0$, the monic leading coefficient
+gives
+$\deg((q-q')g)=\deg(q-q')+m\ge m$ by
+Proposition~\ref{prop:polynomial-degree}. But
+$(q-q')g=r'-r$ has degree less than $m$, a contradiction.
+Thus $q=q'$ and then $r=r'$.
+For unit leading coefficient $u$, divide by the monic polynomial
+$u^{-1}g$ and absorb $u^{-1}$ into the quotient.
+\end{proof}
+This scaling preserves the degree and bijects the possible quotients. When $g=1$ the remainder must be zero and $q=f$. Over $\Z$, division of $X$
+by the constant polynomial $2$ with remainder degree less than zero
+would require $X=2q$, impossible at its coefficient of index one.
+Thus nonzero divisors alone do not suffice over a coefficient ring.
+
+\KEntry{K07.11.field_division}{Division over a field}{\mgFlag{175}}
+\begin{corollary}\label{thm:polynomial-division}
+For a field $F$, a nonzero $g\in F[X]$, and any $f\in F[X]$,
+there are unique $q,r$ with $f=qg+r$ and
+$r=0$ or $\deg r<\deg g$.
+\end{corollary}
+\begin{proof}\mgWork{175}
+The nonzero leading coefficient of $g$ is a unit, so apply the preceding
+theorem. Its degree condition includes $r=0$ through $\deg0=-\infty$.
+\end{proof}
+Start with $p=f$ and $q=0$. While $p\ne0$ and $\deg p\ge\deg g$,
+use $t=C(\operatorname{lc}(p)/\operatorname{lc}(g))X^{\deg p-\deg g}$.
+Replace $(p,q)$ by $(p-tg,q+t)$. The leading term cancels and the
+invariant $f=qg+p$ persists. The decreasing degrees force termination.
+For $g=C(a)$ with $a\ne0$ the answer is $q=fC(a^{-1})$, $p=0$.
+%
+%
+
+\KEntry{K07.11.field_polynomial_pid}{Polynomial rings over fields}{\mgFlag{176}}
+\begin{theorem}\label{thm:field-polynomial-pid}
+For a field $F$, $F[X]$ is Euclidean with degree as the decreasing
+quantity for nonzero remainders. Consequently it is a PID and a UFD.
+Conversely, if $R$ is a commutative ring and $R[X]$ is a PID in the
+domain sense, then $R$ is a field.
+\end{theorem}
+\begin{proof}\mgWork{176}
+The polynomial ring is a domain by Proposition~\ref{prop:polynomial-degree},
+and division with remainder supplies the Euclidean condition. Strict comparison of degrees is well founded, since the bottom degree precedes all natural numbers.
+Theorems~\ref{thm:euclidean-implies-pid} and~\ref{thm:pid-implies-ufd}
+give the two consequences.
+
+For the converse, the injective constants map embeds $R$ in the
+domain $R[X]$, so $R$ is a domain. Evaluation at zero is onto with
+kernel $(X)$: a polynomial has zero constant coefficient precisely
+when it is $X$ times the polynomial formed by shifting its other
+coefficients down by one. Hence $R[X]/(X)\cong R$ is a domain,
+so $(X)$ is prime. It is a nonzero proper ideal, since $X\ne0$
+and evaluation at zero sends it to zero but sends $1$ to $1$.
+In a PID every nonzero prime ideal is maximal by
+Proposition~\ref{prop:pid-primes}. Thus its quotient $R$ is a field
+by Proposition~\ref{prop:maximal-quotient}.
+\end{proof}
+
+\KEntry{K07.11.factor_remainder}{The factor and remainder theorems}{\mgFlag{191}}
+\begin{proposition}\label{prop:factor-remainder}
+Let $R$ be commutative and $a\in R$. For a nontrivial $R$, division
+of $f$ by $X-C(a)$ has remainder $C(f(a))$. In the zero ring take
+the remainder to be zero by convention, without a strict degree bound.
+In every case $f(a)=0$ if and only if $X-C(a)$ divides $f$.
+%
+%
+If $R$ is a domain, $X-C(a)$ is prime and irreducible.
+\end{proposition}
+\begin{proof}\mgWork{191}
+In a nontrivial ring the divisor is monic of degree one, so the remainder
+is a constant $C(b)$. Evaluation of
+$f=q(X-C(a))+C(b)$ at $a$ gives $b=f(a)$. The factor equivalence
+follows, in one direction by this formula and in the other by evaluating
+a product. In the zero ring every assertion of equality and divisibility
+here holds directly; no division theorem is needed.
+
+For a domain evaluation $R[X]\to R$ is onto and has kernel
+$(X-C(a))$ by the factor equivalence. The quotient is the domain $R$,
+so the generated ideal is prime. The generator is nonzero and nonunit
+by its degree, and the prime-ideal test makes it a prime element.
+Proposition~\ref{prop:prime-implies-irreducible} proves irreducibility.
+\end{proof}
+
+\KEntry{K07.11.root_bound}{The number of roots}{\mgFlag{192}}
+\begin{theorem}\label{thm:polynomial-root-bound}
+A nonzero polynomial of degree $n$ over a domain has at most $n$
+distinct roots. More strongly the sum of its root multiplicities is
+at most $n$.
+\end{theorem}
+\begin{proof}\mgWork{192}
+If $a$ is a root, write $f=(X-a)g$ by the factor theorem.
+Then $g\ne0$ and $\deg g=n-1$ by the degree formula.
+If $b\ne a$ is another root, $0=f(b)=(b-a)g(b)$ and cancellation
+gives $g(b)=0$. Thus repeatedly removing distinct roots decreases
+degree each time and cannot remove more than $n$ factors.
+This argument also proves finiteness: if more than $n$ distinct roots
+existed, choose $n+1$ of them and obtain a negative degree for a
+nonzero quotient.
+
+For $f\ne0$ over any domain define the multiplicity of $a$ to be
+the largest $m$ with $(X-a)^m\mid f$. The allowable exponents include
+zero, contain every smaller nonnegative exponent, and are bounded by
+$\deg f$ by degree additivity. The multiset of roots lists each $a$
+exactly $m$ times. Remove $X-a$ as often as possible at each root.
+Each removal lowers degree by one, so the process stops. Removing a
+%
+factor at $a$ leaves the multiplicity at a different $b$ unchanged.
+Indeed $X-b$ is prime by Proposition~\ref{prop:factor-remainder} and
+does not divide $X-a$, since its value at $b$ is $b-a\ne0$.
+Repeated prime cancellation therefore says
+$(X-b)^k\mid(X-a)g$ if and only if $(X-b)^k\mid g$.
+The total number of removed linear factors is consequently the sum
+of the original multiplicities, and degree bounds it by $n$.
+\end{proof}
+The zero polynomial is excluded: it vanishes at every element, and
+every power of every linear polynomial divides it. A library convention
+may give the root multiset of zero or a numerical zero multiplicity a
+default value; that convention is not this finite-root theorem.
+
+\KEntry{K07.11.multiplicity_derivative}{Formal derivatives and repeated roots}{\mgFlag{193}}
+\mgWork{193}For a nonzero polynomial over a field the multiplicity of $a$ is the
+largest $m\ge0$ for which $(X-a)^m\mid f$. This maximum exists by
+the degree bound on such divisors. Thus
+$f=(X-a)^m g$ with $g(a)\ne0$: otherwise the factor theorem would
+increase $m$.
+
+Over any associative unital coefficient ring the formal derivative has
+$n$th coefficient $(n+1)a_{n+1}$, using repeated addition. Thus the derivative of $C(a)X^i$ is
+$C(ia)X^{i-1}$, interpreted as zero for $i=0$ (take the exponent
+to be zero there). Summing this formula over the support gives
+$f'=\sum_{i\in\operatorname{supp} f} C(ia_i)X^{i-1}$ by the
+coefficient rule. The operation is additive.
+In differentiating $(bX^i)(cX^j)$ with $i+j>0$, the coefficient of
+$X^{i+j-1}$ is $(i+j)bc=i(bc)+j(bc)$ in this order, precisely the sum
+from differentiating the two factors. If $i=j=0$ all derivatives
+involved vanish. Distributing over finite sums proves
+$(fg)'=f'g+fg'$. Returning to a commutative ring and a factorization
+$f=(X-a)^m g$, induction using $(X-a)'=1$ gives
+%
+%
+%
+%
+%
+%
+\[
+ f'=m(X-a)^{m-1}g+(X-a)^m g'\qquad(m\ge1).
+\]
+Over the field with $g(a)\ne0$, evaluation of $f'$ at $a$ gives $g(a)$
+if $m=1$ and zero if $m\ge2$. The latter conclusion needs no condition on $g(a)$ since both powers in the derivative then have positive exponent.
+Therefore a root has multiplicity greater than one exactly when
+$f(a)=f'(a)=0$. If $f(a)\ne0$, the multiplicity is zero, so the
+same pair of equalities characterizes multiplicity at least two.
+This uses no analytic limiting operation. Over a field of prime characteristic $p$,
+$(X^p)'=pX^{p-1}=0$ although $X^p$ is nonconstant. The zero
+polynomial has no largest multiplicity and is excluded.
+
+\KEntry{K07.11.low_degree_irreducible}{Small degrees}{\mgFlag{194}}
+\mgWork{194}Every degree-one polynomial over a field is irreducible: a factorization
+has degrees summing to one, so one factor has degree zero and is a unit.
+For degree two or three, a reducible polynomial is a product of two
+positive-degree polynomials, and their degrees force one to have degree
+one. Such a factor is a nonzero scalar multiple of $X-a$ for some
+field element $a$, giving a root. Conversely a root gives a linear
+factor and a quotient of positive degree, so gives reducibility.
+Hence in these two degrees irreducibility is equivalent to having no
+root. In higher degrees this test fails: $(X^2+1)^2$ has no rational
+root, since a rational square is nonnegative, but it is reducible in
+$\Q[X]$.
+
+\KEntry{K07.11.rational_root}{The rational root test}{\mgFlag{195}}
+\mgWork{195}Let $0\ne f=a_nX^n+\cdots+a_0\in\Z[X]$, $a_n\ne0$.
+If $r/s$ is a root, with $\gcd(r,s)=1$ and $s\ne0$, then
+$r\mid a_0$ and $s\mid a_n$.
+There is no root if $n=0$. For $n\ge1$, multiply the root equation
+by $s^n$:
+\[
+ a_nr^n+a_{n-1}r^{n-1}s+\cdots+a_0s^n=0.
+\]
+It follows that $r\mid a_0s^n$ and $s\mid a_nr^n$.
+Coprimality gives $\gcd(r,s^n)=\gcd(s,r^n)=1$:
+a prime dividing one of those gcds would divide both $r$ and $s$,
+using prime divisibility of a power. Bezout's identity then cancels
+the respective coprime factor, proving both divisibilities.
+If $r=0$, reduced form forces $s=\pm1$, the equation says $a_0=0$,
+and the same conclusions hold, including $0\mid0$.
+For a monic polynomial $s\mid1$, so every rational root is an integer.
+
+% Topic grouping: Content, Gauss's lemma, and irreducibility tests
+\KEntry{K07.11.content_primitive}{Content and primitive polynomials}{\mgFlag{173}}
+\mgWork{173}Assume $R$ is a UFD. The content $c(f)$ is a gcd of all coefficients
+of $f$, up to a unit. Every element divides each zero coefficient,
+so it suffices to use the finite support. Its empty case gives $c(0)=0$:
+every element divides zero. A nonzero polynomial is primitive if its coefficients
+%
+%
+have unit gcd, or equivalently no prime element divides all its
+coefficients. Indeed a nonunit common divisor has a prime factor,
+and a common prime is itself a nonunit common divisor.
+For $f\ne0$, divide all coefficients by $c(f)$ to obtain
+\[
+ f=C(c(f))f_0.
+\]
+This $f_0$ is primitive. To see this precisely, for a prime $p$ write
+$v_p(a)$ for its exponent in a nonzero element and $v_p(0)=+\infty$.
+The exponent of $p$ in the gcd of a finite collection not all zero is
+the minimum of its coefficient exponents. Division by their gcd
+subtracts that minimum, leaving minimum zero for every prime.
+For $a\ne0$, uniqueness of factorization makes $v_p(a)$ the
+unique $k$ such that $p^k\mid a$ but $p^{k+1}\nmid a$.
+Take one prime per associate class. Only primes dividing one fixed nonzero coefficient can contribute
+positive exponents, so the product defining this gcd is finite.
+For empty support the minimum in the extended exponents is $+\infty$.
+Any two contents divide each other, and every associate of a content
+is another content. A zero content forces all coefficients to be
+zero. For any $f=C(c)g$, convolution gives $f_i=cg_i$, so when
+$f\ne0$ and $c$ is a content, $v_p(g_i)=v_p(f_i)-v_p(c)$,
+including zero coefficients since infinity minus a finite number is
+infinity. With fixed nonzero content the quotient is unique by cancellation.
+More generally $C(c)g=C(cu)h\ne0$ implies $g=C(u)h$ for a unit $u$
+by the same cancellation.
+Replacing $c(f)$ by $u c(f)$ replaces $f_0$ by $C(u^{-1})f_0$ for
+a unit $u$.
+%
+No primitive part of zero is needed in these arguments; conventions
+that assign a value there do not make zero primitive.
+Every monic polynomial is primitive because a divisor of all
+coefficients must divide its leading coefficient $1$.
+
+\KEntry{K07.11.gauss_content}{Products and content}{\mgFlag{177}}
+\begin{theorem}\label{thm:gauss-content}
+Over a UFD the product of two primitive polynomials is primitive.
+For arbitrary polynomials,
+\[
+ c(fg)\ \text{is associated to}\ c(f)c(g).
+\]
+\end{theorem}
+\begin{proof}\mgWork{177}
+Suppose primitive $f,g$ had nonprimitive product. A prime $p$ would
+divide all coefficients of $fg$. In $(R/(p))[X]$ their images would
+have zero product. The coefficient ring $R/(p)$ is a domain, since
+$p$ is prime; its polynomial ring is a domain. Therefore one image
+is zero, meaning $p$ divides all coefficients of one factor,
+contrary to primitivity.
+
+For nonzero $f,g$ write $f=C(a)f_0$, $g=C(b)g_0$ with
+$a=c(f),b=c(g)$ and primitive $f_0,g_0$. Their product $h=f_0g_0$
+is primitive. For each prime $p$ the minimum exponent among the
+coefficients of $C(ab)h$ equals
+$v_p(a)+v_p(b)+0$. Thus its content has exactly the prime
+exponents of $ab$, proving association by unique factorization.
+If one factor is zero, both compared contents are zero and the
+assertion holds directly. Association preserves both defining
+divisibility properties of a gcd, so the product of any two content
+representatives is itself a content of the product polynomial.
+\end{proof}
+For a multiplicative normalization, two associated normalized elements
+coincide and a product of normalized elements is normalized. Thus
+the normalized content of $fg$ equals the product of the normalized
+contents. For example take nonnegative integer gcds over $\Z$, or
+monic representatives for nonzero gcds in a polynomial ring over a
+field. In contrast,
+an arbitrary selection need not work. Taking the negative gcd for every
+nonzero integer polynomial gives $c(1\cdot1)=-1$ and $c(1)c(1)=1$.
+
+\KEntry{K07.11.gauss_fraction_irreducible}{Gauss's lemma over the fraction field}{\mgFlag{182}}
+\mgSet{\mgFlag{181}\mgRule A scalar relating two primitive polynomials}
+\begin{lemma}\label{lem:primitive-scalar}
+Let $K$ be any model of $\Frac(R)$ for a UFD $R$, identifying $R$ with its embedded image. Every nonzero $A\in K[X]$ has
+the form $uA_0$, where $u\in K^\times$ and $A_0\in R[X]$ is
+primitive. If $h\in R[X]$ is primitive and $t\in K^\times$
+satisfies $th\in R[X]$, then $t\in R$. If $th$ is primitive
+as well, $t$ is a unit of $R$.
+\end{lemma}
+\begin{proof}\mgWork{181}
+Only finitely many coefficients of $A$ are nonzero. Multiplying their
+nonzero denominators gives $d\ne0$ with $dA\in R[X]$.
+Extracting its content gives $dA=cA_0$, hence $A=(c/d)A_0$.
+
+Write $t=r/s$ with $r,s\ne0$ and with their common prime factors
+cancelled, so $\gcd(r,s)$ is a unit. Integrality of each coefficient
+$r h_i/s$ says $s\mid rh_i$. If a prime $p$ divided $s$, its
+full exponent in $s$ would have to occur in $h_i$, since it does
+not occur in $r$. In particular $p$ would divide every $h_i$,
+contrary to primitivity. Thus $s$ is a unit and $t\in R$.
+The content of $th$ is then associated to $t$, by the coefficient
+exponent calculation above. If $th$ is primitive, this makes $t$
+a unit.
+\end{proof}
+
+\begin{theorem}\label{thm:gauss-fraction}
+A primitive polynomial in $R[X]$, for $R$ a UFD, is irreducible
+over $R$ if and only if its image in $\Frac(R)[X]$ is irreducible.
+More generally, any factorization of a nonzero $f\in R[X]$ into two
+positive-degree factors over the fraction field can be rescaled into
+such a factorization over $R$.
+\end{theorem}
+\begin{proof}\mgWork{182}
+For a factorization $f=AB$ over $K$, write $A=uA_0$, $B=vB_0$
+as in the lemma. The product $A_0B_0$ is primitive, and
+$f=(uv)A_0B_0$ is integral. The lemma gives $uv\in R$, so
+$f=((uv)A_0)B_0$ is the required integral factorization.
+The two new factors in $K[X]$ are $vA$ and $v^{-1}B$, respectively. Nonzero scalar rescaling preserves both degrees.
+If $f$ is primitive, the same lemma says $uv$ is a unit of $R$.
+
+For a primitive polynomial of positive degree, a nonunit constant
+factor over $R$ would divide all coefficients, which is impossible.
+Thus reducibility over $R$ is equivalent to a factorization into
+two positive-degree factors. The same equivalence holds over the
+field $K$, by the description of its polynomial units.
+The rescaling result proves one direction; the coefficient embedding
+and degree preservation prove the other. A primitive constant is
+a unit in both rings, so is irreducible in neither. These cases
+exhaust primitive polynomials.
+\end{proof}
+In particular the theorem applies to monic polynomials. Without
+primitivity it fails: $2X+2$ is reducible over $\Z$ as $2(X+1)$ has two nonunit factors there. Over $\Q$ it has degree one, so in every factorization a factor is a nonzero constant and hence a unit.
+
+\KEntry{K07.11.polynomial_ufd}{Unique factorization is inherited}{\mgFlag{184}}
+\mgRoute{\mgFlag{183}\mgRule Divisibility by a primitive polynomial over the fraction field}
+\begin{theorem}\label{thm:polynomial-ufd}
+For a commutative domain $R$, the ring $R$ is a UFD if and only if
+$R[X]$ is a UFD. Hence a polynomial ring in finitely many variables
+over a UFD is a UFD.
+\end{theorem}
+\begin{proof}\mgWork{184}
+First suppose $R$ is a UFD and put $K=\Frac(R)$.
+Factor a nonzero $f\in R[X]$ as its content times a primitive
+polynomial $f_0$. The content factors into primes in $R$.
+The field polynomial ring $K[X]$ is a UFD by
+Theorem~\ref{thm:field-polynomial-pid}. Factor $f_0$ there, and
+rescale each positive-degree irreducible factor to a primitive
+polynomial in $R[X]$ using Lemma~\ref{lem:primitive-scalar}.
+Their product is primitive, so its scalar multiplier in $f_0$ is a
+unit of $R$, again by that lemma. Each rescaled factor is irreducible
+in $R[X]$ by Theorem~\ref{thm:gauss-fraction}. If $f_0$ is constant,
+it is already a unit. We have proved factorization existence in all
+cases.
+
+We next show all factors just used are prime in $R[X]$, which will
+give uniqueness. A constant prime $p$ remains prime, since
+$R[X]/(C(p))\cong(R/(p))[X]$ by
+\eqref{eq:polynomial-coefficient-quotient}; here $(C(p))=(p)[X]$
+by the finite coefficient expression. The quotient is a domain.
+
+\mgWork{183}Divisibility descends for any primitive $h\in R[X]$ of positive
+degree. Suppose $a\in R[X]$ and $a=hQ$ in $K[X]$.
+If $a=0$, divisibility in $R[X]$ is immediate.
+%
+%
+%
+Otherwise write $Q=tQ_0$ with $Q_0$ primitive. The product
+$hQ_0$ is primitive and $a=t(hQ_0)$ is integral, so the scalar
+lemma gives $t\in R$. Thus $a=h(tQ_0)$ in $R[X]$.
+Suppose now that the image of $h$ in $K[X]$ is irreducible. It
+is prime there since $K[X]$ is a PID. Thus $h\mid ab$ in $R[X]$
+implies that the image divides $a$ or $b$ in $K[X]$, hence $h$
+divides that factor in $R[X]$ by descent. Its positive degree
+excludes zero and units, so $h$ is prime.
+All irreducible factors in our existence factorization are therefore
+prime. Apply this existence result to an arbitrary irreducible. Its
+prime list cannot be empty, and two or more primes would give a split
+into nonunits. Thus it too is prime, being associated to its one prime.
+Cancellation of a prime from two factorizations, followed by
+induction, proves uniqueness up to units and permutation exactly as
+in Lemma~\ref{lem:prime-factorization-unique}.
+
+Conversely suppose $R[X]$ is a UFD. A nonzero constant $a$ factors
+there into irreducibles. Degree additivity in a domain forces all
+factors to be constants. A constant is a polynomial unit exactly
+when its coefficient is a unit of $R$; and a factorization of a
+nonzero constant in $R[X]$ must have constant factors. Consequently
+a constant is irreducible in $R[X]$ exactly when its coefficient
+is irreducible in $R$. Existence and uniqueness for the polynomial
+factorization of $C(a)$ give existence and uniqueness in $R$.
+For finitely many variables start with $R$ in zero variables. Group
+monomials by the exponent of the last variable. This gives a polynomial
+over the preceding polynomial ring with inverse obtained by expansion.
+Addition is termwise and product coefficients obey convolution in
+that exponent, giving a ring isomorphism. Iterate the one-variable result.
+%
+\end{proof}
+
+\KEntry{K07.11.reduction_irreducibility}{Reduction modulo a prime}{\mgFlag{196}}
+\begin{proposition}\label{prop:irreducible-reduction}
+Let $\varphi:R\to S$ be a unital homomorphism between domains.
+If $f\in R[X]$ is monic and $\varphi_*(f)$ is irreducible in
+$S[X]$, then $f$ is irreducible in $R[X]$.
+In particular a monic integer polynomial with irreducible reduction
+modulo a prime $p$ is irreducible over both $\Z$ and $\Q$.
+\end{proposition}
+\begin{proof}\mgWork{196}
+A constant monic image would be $1$, so the irreducible monic image
+is a nonunit of positive degree. The same holds for the
+monic $f$. If $f=gh$ with both factors nonunits, their nonzero
+leading coefficients multiply to $1$. They are therefore units.
+A factor of degree zero would then be a unit, so both degrees are
+positive. If $u=\operatorname{lc}(g)$, replace the factors by
+$u^{-1}g$ and $uh$ to make both monic. Their images under
+$\varphi_*$ remain monic of the same positive degrees, contradicting
+irreducibility of $\varphi_*(f)$.
+For reduction modulo $p$, take $S=\F_p$ and use Gauss's lemma for
+the monic, hence primitive, integer polynomial.
+\end{proof}
+Outside the monic case both primitivity and degree preservation matter:
+$2X+2$ reduces to the degree-one irreducible $2X+2$ modulo $3$,
+but is reducible over $\Z$ because it is not primitive. Over a domain
+call $f\ne0$ primitive when all common divisors of its coefficients are
+units. This excludes any constant nonunit factor. For any product $f=gh$, if the leading coefficient of $f$ survives then $f\ne0$ and that coefficient is the product of the two leading coefficients. Thus each survives and the individual degrees and natural degrees are unchanged,
+so any proper factorization retains two positive degrees in the target
+domain. Since a unit would still be a unit in the target, an irreducible image then proves irreducibility, also over the
+fraction field of a UFD by Gauss's lemma. Without degree preservation,
+the primitive $(3X+1)(X+1)$ reduces to $X+1$ modulo $3$. Conversely,
+$X^2+1$ is irreducible over $\Q$ by absence of roots, hence also over $\Z$ by monicity, yet reduces
+to $(X+1)^2$ modulo $2$.
+%
+%
+%
+%
+%
+
+\KEntry{K07.11.eisenstein}{Eisenstein's criterion}{\mgFlag{197}}
+\begin{theorem}\label{thm:eisenstein}
+Let $R$ be a domain, $P$ a prime ideal, and $f\in R[X]$ monic
+of positive degree $n$. Suppose every nonleading coefficient belongs
+to $P$ and the constant coefficient does not belong to $P^2$.
+Then $f$ is irreducible in $R[X]$.
+If $R$ is a UFD, the same holds for any primitive $f$ of positive degree, even nonmonic,
+whose leading coefficient is outside $P$. In either case, when
+$R$ is a UFD, $f$ is also irreducible over $\Frac(R)$.
+\end{theorem}
+\begin{proof}\mgWork{197}
+Suppose first $f$ is monic and has a factorization into nonunits.
+As in the reduction proposition, the factors may be made monic
+and have positive degrees, say $f=gh$. Reduce coefficients modulo
+$P$ to the domain $D=R/P$. We obtain
+$\bar g\bar h=X^n$, with degrees preserved. Embed $D$ in its
+fraction field $L$. In the UFD $L[X]$, the polynomial $X$ is
+prime and the only irreducible factor of $X^n$. Thus the monic
+positive-degree factors are $\bar g=X^i$, $\bar h=X^j$ with
+$i,j>0$. To justify this use of uniqueness, factor either factor
+in $L[X]$ and compare its irreducible factors with the product of
+$n$ copies of $X$; its scalar factor is $1$ by monicity.
+Both constant coefficients are consequently zero in $D$, so the
+constant coefficients of $g,h$ belong to $P$. Their product,
+the constant coefficient of $f$, belongs to $P^2$, a contradiction.
+
+In the nonmonic case primitivity rules out any nonunit constant factor.
+The leading coefficient outside $P$ means that in a proper
+positive-degree factorization both leading coefficients are outside
+$P$, since $P$ is prime. Degrees again survive reduction, and over
+$L$ the product is a nonzero scalar times $X^n$. Unique
+factorization makes each positive-degree factor a scalar times a
+positive power of $X$. The identical constant-coefficient argument
+gives the contradiction. Finally Gauss's lemma applies to the
+primitive polynomial, including the monic case.
+\end{proof}
+Translating membership in $(p)$ and $(p)^2$ to divisibility by $p$ and $p^2$ works for any nonnegative integer $p$, since principal ideals multiply by multiplying generators. For $R=\Z$, $p$ a positive prime, $P=(p)$ and $P^2=(p^2)$,
+this says that $p$ divides all nonleading
+coefficients, $p$ does not divide the leading coefficient, and $p^2$
+does not divide the constant coefficient, together with primitivity
+if the leading coefficient is not $1$. For instance $X^n-p$ is
+irreducible over $\Z$ and $\Q$ for every $n\ge1$, since $p^2\nmid -p$.
+
+\KEntry{K07.11.shift_irreducibility}{A change of variable}{\mgFlag{198}}
+\mgWork{198}Here irreducibility in any commutative ring means that the element is
+nonzero, is a nonunit and in every factorization has a unit factor.
+The zero ring has no such element.
+For a commutative ring, $a\in R$, and $u\in R^\times$, substitution
+$X\mapsto uX+a$ defines a ring automorphism fixing constants.
+Its inverse substitutes $u^{-1}(X-a)$: either composite fixes
+constants and sends $X$ to $X$, and is therefore the identity by
+Theorem~\ref{thm:polynomial-evaluation}. An automorphism preserves
+units and all factorizations, so preserves irreducibility in both
+directions. In particular shifts $X\mapsto X+a$ preserve it.
+In any commutative ring the binomial expansion gives \[ (X+1)^4+1=X^4+4X^3+6X^2+4X+2. \]
+Over $\Z$ the resulting polynomial is monic of degree four and Eisenstein at $2$, since all lower coefficients are even and the constant coefficient is not divisible by $4$. It is irreducible in $\Q[X]$, so the inverse shift proves
+$X^4+1$ irreducible there. A successful shift can make a criterion
+applicable without changing the factorization question.
+
+% Topic grouping: Quotients, functions, and the boundary of the chapter
+\KEntry{K07.11.irreducible_quotient}{Adjoining a root by a quotient}{\mgFlag{199}}
+\begin{theorem}\label{thm:irreducible-polynomial-quotient}
+For a field $F$ and a nonconstant $f\in F[X]$, the quotient
+$F[X]/(f)$ is a field if and only if $f$ is irreducible.
+For any $f$, including constants, the class $\alpha$ of $X$ in
+$F[X]/(f)$ satisfies $f(\alpha)=0$,
+where the coefficients are mapped to their constant classes.
+\end{theorem}
+\begin{proof}\mgWork{199}
+In the PID $F[X]$, a nonzero nonunit $f$ is irreducible exactly
+when $(f)$ is maximal by Proposition~\ref{prop:pid-primes}.
+The maximal-quotient criterion proves the equivalence.
+The quotient map agrees with evaluation at $\alpha$ on constants
+and on $X$, hence everywhere by the universal property; its value
+at $f$ is zero because $f\in(f)$.
+
+One can see the obstruction for a reducible $f$ explicitly.
+Write $f=gh$ with both factors of positive degree less than $\deg f$.
+Neither class is zero: if $g=af$ with $a\ne0$, degree additivity
+would give $\deg g\ge\deg f$, and $a=0$ would give $g=0$.
+The same applies to $h$. Their classes are nonzero and have zero
+product, so the quotient has zero divisors.
+\end{proof}
+The restrictions distinguish two boundary cases. If $f=0$, the
+quotient is $F[X]$, which is a domain but not a field because $X$
+is a nonunit. If $f$ is a nonzero constant, it is a unit and its
+quotient is the zero ring, which is not a field under our convention.
+For example evaluation at $i$ induces an $\R$-algebra homomorphism
+$\R[X]/(X^2+1)\to\C$. Division gives representatives $a+bX$, unique since a nonzero multiple of $X^2+1$ has degree at least two.
+The image $a+bi$ vanishes only for $a=b=0$ by its real and imaginary
+parts, and every complex number occurs. This is an isomorphism onto
+a field, with the class of $X$ squaring to $-1$.
+%
+%
+%
+%
+
+\KEntry{K07.11.quotient_normal_form}{Normal forms and dimension}{\mgFlag{200}}
+\begin{theorem}\label{thm:polynomial-quotient-basis}
+Let $F$ be a field and $0\ne f\in F[X]$ have degree $n$.
+Every class in $F[X]/(f)$
+has a unique representative of degree less than $n$.
+The classes of $1,X,\ldots,X^{n-1}$ form an $F$-basis, interpreted
+as the empty basis if $n=0$. Thus the quotient has dimension $n$;
+if $|F|=q$, it has $q^n$ elements.
+\end{theorem}
+\begin{proof}\mgWork{200}
+Divide a representative $g$ by $f$ to get $g=af+r$ with
+$\deg r<n$. Thus $g$ and $r$ represent the same class.
+If two such remainders differ by $bf$, their difference has
+degree less than $n$. A nonzero $b$ would make the product have
+degree at least $n$, so $b=0$ and the remainders are equal.
+For every $f$, including $f=0$, scalar action on the quotient is multiplication by constant classes, and the vector-space identities follow from ring
+distributivity and the constants homomorphism. Each normal form
+is a unique sum $\sum_{i=0}^{n-1}a_iX^i$, proving spanning
+and independence of the asserted classes. Coordinate uniqueness
+identifies the underlying set with $F^n$, proving both dimension
+and the finite cardinality formula. For $n=0$ the only remainder
+is zero, so the quotient is a one-element vector space and
+$q^0=1$ is consistent.
+\end{proof}
+If $f=0$, the map $[g]\mapsto g$ is an $F$-algebra isomorphism by \mgSee{131}, since it fixes the constants. In this case no finite degree $n$ can be assigned by this theorem,
+and coefficient comparison gives the infinite basis $1,X,X^2,\ldots$.
+The degrees in a finite span are bounded by those of its generators,
+so no finite set can span the quotient. If $f$ is irreducible, every
+nonzero constant has smaller degree and represents a nonzero class.
+This embeds $F$, giving a field extension of degree $\deg f$.
+%
+Irreducibility is unnecessary for the vector-space and counting
+assertions.
+
+\KEntry{K07.11.polynomial_function}{A polynomial and its function}{\mgFlag{201}}
+\mgWork{201}In any field $F$, multiplying by $a\ne0$ permutes the nonzero elements:
+multiplication by $a^{-1}$ gives the inverse. Now suppose $|F|=q$
+is finite. There are $q-1$ nonzero elements.
+%
+The product $P$ of these elements is nonzero, and comparison of
+the products before and after the permutation gives
+$P=a^{q-1}P$. Cancellation yields $a^{q-1}=1$.
+It follows also at $a=0$ that $a^q-a=0$ for all $a\in F$.
+However $X^q-X$ is a nonzero formal polynomial: $q\ge2$, and its
+coefficient of index $q$ is $1$ while its coefficient of index one
+is $-1$. Hence evaluation to the ring of functions $F\to F$ is
+not injective. This proof uses only the field axioms and the finite
+set of nonzero elements, and does not presuppose finite-field
+classification.
+
+Over an infinite domain, evaluation on all elements is injective.
+If $f,g$ define the same function, $f-g$ vanishes everywhere.
+A nonzero $f-g$ has at most $\deg(f-g)$ roots by
+Theorem~\ref{thm:polynomial-root-bound}, contradicting infinitude.
+Thus $f=g$. The distinction is between formal coefficient equality
+and equality of a particular evaluation function; even where these
+coincide they are different definitions.
+
+\KEntry{K07.11.multivariate_boundary}{Several indeterminates}{\mgFlag{204}}
+\mgRoute{\mgFlag{202}\mgRule A two-variable ideal that is not principal\\*\mgFlag{203}\mgRule Dependence of a division remainder on the divisors}
+\mgWork{204}A polynomial in $m$ commuting indeterminates over a commutative ring
+has finite support on exponent vectors $\N^m$. Its monomials are
+$X_1^{i_1}\cdots X_m^{i_m}$; coefficient addition and convolution
+give the same ring-law proofs as in one variable. Explicitly, a finite
+table extended by zero defines a polynomial, uniquely by its coefficient
+function. Negation preserves support, the support of a sum is contained
+in the union and that of a product in the pairwise sums of supports.
+Only such sums index potentially nonzero terms of the convolution.
+Every exponent vector automatically has finite support since there are only $m$ positions. Each term is its coefficient times the product of the indicated powers, so summing over the support recovers the polynomial. Setting one variable to zero is a surjective homomorphism onto the
+polynomials in the others. Its kernel consists precisely of multiples
+of that variable, since exactly the monomials of exponent zero in that
+variable survive. Thus quotienting by the variable gives the smaller ring.
+For two variables the correspondence
+\[
+ \sum_{i,j}a_{ij}X^iY^j
+ \longleftrightarrow
+ \sum_j\left(\sum_i a_{ij}X^i\right)Y^j
+\]
+is a ring isomorphism $R[X,Y]\cong(R[X])[Y]$.
+The variables $X,Y$ become respectively the constant inner variable and the outer variable. Scalars become iterated constants. An exponent pair $(i,j)$ belongs to the support precisely when the inner coefficient of index $i$ in the outer coefficient of index $j$ is nonzero. Thus the outer support is the projection to the $j$ coordinate. Finite support in one description is precisely finite support in the other, and both product coefficients are
+$\sum_{i+i'=k,\ j+j'=\ell}a_{ij}b_{i'j'}$.
+This verifies the isomorphism, rather than treating the symbols
+as an unexplained identification.
+Take the maximum on the support of the sum of exponents for total
+degree and of the chosen coordinate for partial degree. With natural
+values the empty supremum is zero, or it is $-\infty$ when a bottom
+element has been adjoined. In the zero ring all supports are empty.
+Over a nonzero ring, for $X+Y^2$ the total, $X$- and $Y$-degrees
+%
+are respectively $2,1,2$. A lexicographic leading monomial with
+$X>Y$ is $X$, and is not a total-degree assertion.
+
+\mgWork{202}By Theorem~\ref{thm:polynomial-ufd}, $F[X,Y]$ is a UFD for a field
+$F$, but it is not a PID. The ideal $(X,Y)$ is proper, because
+evaluation at $(0,0)$ kills it but not $1$.
+The elements $X,Y$ are prime: quotienting by $X$ gives the domain
+$F[Y]$, and quotienting by $Y$ gives $F[X]$.
+They are not associates, since $X$ does not divide $Y$, as is
+seen by setting $X=0$. If $(X,Y)=(h)$, the nonzero $h$ divides
+both $X$ and $Y$. Unique factorization and the primality of $X$
+force such a common divisor to be a unit. This would make the
+ideal the whole ring, a contradiction.
+
+\mgWork{203}Division by an arbitrary list has no unrestricted analogue of the
+unique univariate remainder. Order monomials lexicographically with
+$X>Y$, comparing $X$-exponents first. Divisibility instead compares both
+exponents coordinate by coordinate. At each step choose any divisor
+whose leading monomial divides the current leading monomial, stopping
+in this example with no divisible term anywhere in the remainder.
+No fixed priority is being prescribed. Take
+%
+$g_1=XY-1$, $g_2=Y^2-1$. Starting with $XY^2$, cancellation
+using $g_1$ gives
+$XY^2-Yg_1=Y$; cancellation using $g_2$ gives
+$XY^2-Xg_2=X$. Neither monomial $X$ nor $Y$ is divisible
+by the leading monomials $XY$ or $Y^2$, so both are terminal
+remainders under such a division rule, yet they differ.
+Indeed $X-Y=Yg_1-Xg_2$ lies in the ideal.
+Monomial orders, suitable generating sets, termination,
+and uniqueness in multivariable algorithms belong to the
+bounded transition toward D22; the one-variable division proof
+does not silently provide those assertions.
+
+\KEntry{K07.11.linear_algebra_bridge}{Operators and their polynomials}{\mgFlag{205}}
+\mgWork{205}Let $V$ be a vector space over a field $F$ and $T\in\End_F(V)$.
+The map $a\mapsto a\id_V$ is a unital homomorphism to
+$\End_F(V)$, with scalar maps commuting with $T$.
+Theorem~\ref{thm:polynomial-evaluation} therefore defines $f(T)$,
+with $(fg)(T)=f(T)g(T)$. Its kernel
+\[
+ I_T=\{f\in F[X]:f(T)=0\}
+\]
+is an ideal. It is nonzero exactly when $T$ satisfies a monic relation,
+since any nonzero relation can be divided by its leading coefficient.
+If $I_T\ne0$, its unique monic generator is the
+minimal polynomial $\mu_T$. Existence follows from the PID
+property and scaling a nonzero generator to be monic; uniqueness
+follows because generators differ by a unit, and two monic
+associates are equal. The generator property proves
+\[
+ f(T)=0\quad\Longleftrightarrow\quad \mu_T\mid f.
+\]
+In particular it proves minimality of degree among nonzero
+annihilating polynomials, since a nonzero multiple has at least
+the generator's degree.
+
+If $\dim_FV=d<\infty$, D05, result 031, gives
+$\dim_F\End_F(V)=d^2$, by the matrix units in a chosen basis.
+Thus $\id,T,\ldots,T^{d^2}$ are linearly dependent, giving
+a nonzero polynomial of degree at most $d^2$ in $I_T$ and hence existence of $\mu_T$.
+The characteristic polynomial is
+$\chi_T(X)=\det(XI-[T])$, independent of basis because
+$XI-P^{-1}[T]P=P^{-1}(XI-[T])P$ and determinants multiply.
+Only the diagonal choice of all $X$ terms contributes to degree $d$,
+with coefficient $1$ (also for the empty determinant). Thus $\chi_T$
+is monic of degree $d$ by D05, 041--044.
+We use the Cayley--Hamilton theorem of D05, 136, with its
+finite-dimensional hypothesis: $\chi_T(T)=0$.
+The generator property just proved then gives
+$\mu_T\mid\chi_T$ and $\deg\mu_T\le d$.
+These are applications of the canonical D05 determinant and
+Cayley--Hamilton results, not a second proof of them here.
+For $V=0$, $\End_F(V)$ is the zero ring, $I_T=F[X]$,
+and both polynomials are $1$ with degree zero.
+For an infinite-dimensional space a minimal polynomial need
+not exist. On $V=F[X]$ take $T$ to be multiplication by $X$.
+In the infinite monomial basis of \mgSee{200}, $T$ takes $X^i$ to $X^{i+1}$. Thus for every polynomial $f$ one has $f(T)1=\sum_i f_iX^i=f$, so $I_T=0$.
+%
+%
+Chapter~\ref{chap:M07.16} will express finite-dimensional operator
+classification through the same $F[X]$-action, using only these
+basic D05 facts and the PID structure theorem proved there.

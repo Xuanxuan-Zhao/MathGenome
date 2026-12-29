@@ -1,0 +1,471 @@
+\chapter{Normal Approximation and Rare Events}
+\label{chap:clt}
+
+\section{The independent identically distributed central limit theorem}
+\label{p09-01}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{thm:iid-clt}\mgFlag{135}\mgRule
+Let \(X_1,X_2,\ldots\) be i.i.d.\ random vectors in \(\R^d\) with
+finite second moment, mean \(m\), and covariance \(\Sigma\).
+Then
+\[
+ \Law\left(n^{-1/2}\sum_{k=1}^n(X_k-m)\right)\weakto N(0,\Sigma).
+\]
+In dimension one \(\Sigma\) is the variance. When it is zero the
+centered sums are zero almost surely.
+\end{theorem}
+
+\begin{proof}\mgWork{135}
+For a centered real variable \(Y\) with variance \(v<\infty\),
+\eqref{eq:cf-second} gives
+\(\phi_Y(t/\sqrt n)=1-vt^2/(2n)+o(1/n)\) for fixed \(t\).
+Independence raises this expression to the \(n\)-th power,
+whose limit is \(e^{-vt^2/2}\). To see the power limit,
+use the complex logarithm near one with \(\log 1=0\). For
+\(|z|\le1/2\) its power series gives
+\[
+ |\log(1+z)-z|\le\sum_{k\ge2}|z|^k\le2|z|^2.
+\]
+Here \(z=-vt^2/(2n)+o(1/n)\), so \(nz\to-vt^2/2\) and
+\(n|z|^2\to0\). Exponentiating gives the limit. If \(v=0\),
+the nonnegative centered square has expectation zero for each
+summand. On the countable intersection of the resulting
+full-probability events every centered summand and every centered
+partial sum is zero.
+This zero-variance assertion uses only identical laws. On the same
+event all normalized sums vanish too. Here and below, indexing from
+zero replaces \(X_k\) by \(X_{j+1}\), \(0\le j<n\), and we set the
+empty sum and its normalization equal to zero.
+%
+Theorem~\ref{thm:levy-cont} gives the scalar result. For vectors,
+apply the scalar result to each projection \(t^\mathsf{T}(X_k-m)\),
+with variance \(t^\mathsf{T}\Sigma t\), and use
+Theorems~\ref{thm:cramer-wold} and \ref{thm:gaussian-vector}.
+See \cite[Theorem 3.4.1 and Section 3.10]{Durrett}.
+\end{proof}
+
+\mgSet{\mgFlag{136}\mgRule Pairwise independence and normal limits}
+Pairwise independence alone is insufficient. On the countable
+product of fair bit laws let \(U_j\), \(j\ge1\), be the independent
+coordinates. For \(k\ge1\) write
+\(k=\sum_{j\ge1}v_j2^{j-1}\) in binary and put
+\(X_k=(-1)^{\sum_jv_jU_j}\). Thus the first \(2^m-1\) vectors
+are precisely the nonzero binary vectors on the first \(m\)
+coordinates. This includes the empty list for \(m=0\).
+Binary expansion enumerates every nonempty finite support exactly
+once. For any finite support \(A\), including the empty set,
+\(\prod_{j\in A}(-1)^{U_j}=(-1)^{\sum_{j\in A}U_j}\).
+The coordinates, signs, zero-prefix events and all normalized sums
+are measurable by their finite-coordinate descriptions. Each sign and
+its square are integrable by boundedness.
+\mgWork{136}Each nonzero binary linear form is uniform on
+\(\mathbb F_2\), since flipping a bit with coefficient one
+interchanges its values. For two distinct forms choose \(m\) large
+enough to contain both supports. Their coefficient vectors have
+rank two over \(\mathbb F_2\), so each output pair has
+\(2^{m-2}\) preimages among the \(2^m\) equiprobable inputs.
+The signs are pairwise independent and identically distributed,
+with mean zero and variance one.
+
+Include the zero vector temporarily in the sum over the first
+\(m\) bits. If all those bits vanish every sign is one. Otherwise
+choose a bit equal to one and pair coefficient vectors by flipping
+its coefficient. Each pair cancels. Removing the zero vector gives
+\[
+ S_{2^m-1}=
+ \begin{cases}
+  2^m-1,&U_1=\cdots=U_m=0,\\
+  -1,&\text{otherwise}.
+ \end{cases}
+\]
+The first event has probability \(2^{-m}\), and on its complement
+the normalized value is \(-1/\sqrt{2^m-1}\to0\). These normalized
+sums converge in probability to zero and hence in law to \(\delta_0\).
+If the full sequence converged in law to \(N(0,1)\), the same
+subsequence would have that distinct limit, contradicting uniqueness.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\section{Lindeberg's condition for independent rows}
+\label{p09-02}
+
+\mgSet{\mgFlag{137}\mgRule Independent rows and scaling}
+\mgWork{137}Row \(n\) consists of \(r_n\) mutually independent centered real
+variables \(X_{nj}\), \(1\le j\le r_n\), with finite second moments.
+The lengths \(r_n\) are nonnegative integers. The probability space may
+depend on the row. No independence across rows is required. For
+any finite real list use the maximum after adjoining zero. It is the
+least nonnegative upper bound of all entries, and equals zero on an
+empty or entirely negative list. Put \(s_n^2=\sum_j \E X_{nj}^2\ge0\)
+and take the nonnegative square root \(s_n\).
+Write \(Y_{nj}=X_{nj}/s_n\) (zero if \(s_n=0\)),
+\(v_{nj}=\E Y_{nj}^2\) and \(T_n=\sum_jY_{nj}\). Constant scaling
+preserves measurability, row independence, centering and square
+integrability (membership in \(L^2\) is exactly integrability of the
+square for a measurable real variable).
+The inequality \(|x|\le 1+x^2\) gives first integrability
+for both the original and scaled variables. Each squared tail
+term below is integrable by domination by \(Y_{nj}^2\).
+With the same division convention \(v_{nj}=\E X_{nj}^2/s_n^2\ge0\),
+so their maximum bounds each term and is nonnegative. For any real
+\(\epsilon\) define the nonnegative finite sum
+%
+%
+%
+%
+\[
+ L_n(\epsilon)=\sum_j\E[Y_{nj}^2\ind_{\{|Y_{nj}|>\epsilon\}}] .
+\]
+In the Lindeberg, Feller and Lyapunov limit theorems below we assume
+\(s_n^2>0\) for every row. Then \(s_n>0\), the row is nonempty,
+and the formula for \(v_{nj}\) gives \(\sum_jv_{nj}=1\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Lindeberg]\label{thm:lindeberg}\mgFlag{138}\mgRule
+If \(L_n(\epsilon)\to0\) for every \(\epsilon>0\), then
+\(\Law(T_n)\weakto N(0,1)\).
+\end{theorem}
+
+\begin{proof}\mgWork{138}
+Splitting the second moment at \(\epsilon>0\) gives
+\(v_{nj}\le\epsilon^2+L_n(\epsilon)\),
+so \(\max_jv_{nj}\to0\).
+For fixed \(t\) let \(z_{nj}=\E[e^{itY_{nj}}-1-itY_{nj}]\).
+Then \(|z_{nj}|\le t^2v_{nj}/2\), from the second-order bound on
+the exponential. For real \(u\), integrating the third derivative
+of \(e^{iu}\), of modulus one, with the quadratic Taylor weight gives
+\[
+ |e^{iu}-1-iu+u^2/2|\le |u|^3/6 .
+\]
+The second-order bound and the triangle inequality also give
+\(u^2\). For \(u=tY_{nj}\) use the cubic estimate when
+\(|Y_{nj}|\le\epsilon\), bounding \(|Y_{nj}|^3\) there by
+\(\epsilon Y_{nj}^2\), and the quadratic estimate on the remaining
+event. Summing and using \(\sum_jv_{nj}=1\) gives
+%
+%
+\[
+ \left|\sum_j z_{nj}+\tfrac12t^2\right|
+ \le |t|^3\epsilon/6+t^2 L_n(\epsilon).
+\]
+First let \(n\to\infty\), then \(\epsilon\downarrow0\).
+Also \(\sum_j |z_{nj}|^2\le(t^4/4)\max_jv_{nj}\to0\).
+By centering, \(\phi_{Y_{nj}}(t)=1+z_{nj}\). Since
+\(\max_j|z_{nj}|\le(t^2/2)\max_jv_{nj}\to0\), all these factors
+eventually lie within \(1/2\) of one. The preceding logarithm estimate
+bounds the difference between \(\sum_j\log(1+z_{nj})\) and
+\(\sum_jz_{nj}\) by \(2\sum_j|z_{nj}|^2\). Exponentiating gives
+\(\phi_{T_n}(t)=\prod_j(1+z_{nj})\to e^{-t^2/2}\) by row independence,
+%
+%
+%
+which gives the result by Theorem~\ref{thm:levy-cont}.
+See \cite[Theorem 3.4.10]{Durrett} and \cite[Theorem 6.13]{Kallenberg}.
+\end{proof}
+
+\section{The Feller converse and the Lyapunov criterion}
+\label{p09-03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Feller converse]\label{thm:feller}\mgFlag{139}\mgRule
+In the row setting above, if \(\Law(T_n)\weakto N(0,1)\) and
+\(\max_j v_{nj}\to0\), then \(L_n(\epsilon)\to0\) for every
+\(\epsilon>0\).
+\end{theorem}
+
+\begin{proof}\mgWork{139}
+Use the same \(z_{nj}\). The maximal-variance hypothesis gives
+\(\sum_j|z_{nj}|^2\to0\), so
+\[
+ \log|\phi_{T_n}(t)|=\sum_j\Re z_{nj}+o(1)
+ \longrightarrow -t^2/2 .
+\]
+The limit follows from weak convergence, since the limiting modulus is
+positive for fixed \(t\). The equality follows by taking real parts
+of the finite sum of logarithms near \(1\), whose exponential is
+\(\phi_{T_n}(t)\). With \(\sum_jv_{nj}=1\), this means
+\[
+ \sum_j \E\big[(tY_{nj})^2/2-(1-\cos(tY_{nj}))\big]\longrightarrow0 .
+\]
+For fixed \(t\ne0\), the expression \(h(y)=(ty)^2/2-(1-\cos(ty))\)
+is nonnegative and strictly positive for \(y\ne0\), because
+\(1-\cos u=2\sin^2(u/2)<u^2/2\) for \(u\ne0\).
+The ratio \(h(y)/y^2\) tends to \(t^2/2\) at infinity. On
+\(|y|\ge\epsilon\) it therefore has a strictly positive lower bound,
+by continuity on the bounded part. The preceding limit bounds
+that constant times \(L_n(\epsilon)\).
+See \cite[Theorem 6.13]{Kallenberg}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Lyapunov]\label{cor:lyapunov}\mgFlag{140}\mgRule
+If for some \(\delta>0\) all \((2+\delta)\)-moments are finite and
+\[
+ \frac{1}{s_n^{2+\delta}}\sum_j \E|X_{nj}|^{2+\delta}\longrightarrow0,
+\]
+then \(\Law(T_n)\weakto N(0,1)\).
+\end{corollary}
+\begin{proof}\mgWork{140}
+On \(|Y_{nj}|>\epsilon\),
+\(Y_{nj}^2\le \epsilon^{-\delta}|Y_{nj}|^{2+\delta}\).
+Thus for any single row with integrable \(|Y_{nj}|^{2+\delta}\),
+even one of zero variance, and \(\epsilon>0\),
+\(L_n(\epsilon)\le\epsilon^{-\delta}\sum_j\E|Y_{nj}|^{2+\delta}\).
+Under the hypotheses the sum on the right before multiplication
+equals the displayed moment ratio. Apply Theorem~\ref{thm:lindeberg}.
+See \cite[Exercise 3.4.12, p.\ 152]{Durrett}.
+\end{proof}
+
+\section{The Poisson limit for independent rare events}
+\label{p09-04}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{thm:rare-poisson}\mgFlag{141}\mgRule
+For each \(n\), let \(B_{nj}\) be a finite row of independent Bernoulli
+variables with success probabilities \(p_{nj}\in[0,1]\).
+The probability space may vary with \(n\). Regard both the Bernoulli
+variables and the limiting Poisson law as real-valued.
+If \(\max_j p_{nj}\to0\) and \(\sum_jp_{nj}\to\lambda\in[0,\infty)\),
+then \(\sum_jB_{nj}\) converges in law to the Poisson law of mean
+\(\lambda\). A row with no variables has sum and maximal parameter
+equal to zero.
+\end{theorem}
+\begin{proof}\mgWork{141}
+For fixed \(t\), the product of the characteristic functions is
+\(\prod_j[1+p_{nj}(e^{it}-1)]\).
+The summed log error is bounded by a constant times
+\(\sum_jp_{nj}^2\), which tends to zero by the maximum and sum
+hypotheses. The limiting product is
+\(\exp(\lambda(e^{it}-1))\).
+The power series of the exponential identifies this as the transform
+of the probability masses \(e^{-\lambda}\lambda^k/k!\) on
+\(k=0,1,\ldots\), and it is the transform of the point mass at zero
+when \(\lambda=0\). Apply Theorem~\ref{thm:levy-cont}.
+See \cite[Theorem 3.6.1]{Durrett} and \cite[Theorem 6.7]{Kallenberg}.
+\end{proof}
+
+\section{Berry--Esseen and smoothing}
+\label{p09-05}
+
+The normal approximation in Theorem~\ref{thm:iid-clt} becomes
+quantitative with a third absolute moment. We give the smoothing
+argument with its integrability hypotheses. The two laws may have
+different means. Finite first absolute moments suffice for the
+difference quotient used in the inversion step. Compare \cite{Durrett}.
+%
+%
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[A smoothing inequality]\label{lem:esseen-smoothing}\mgFlag{144}\mgRule
+Let \(F,G\) be distribution functions of laws on \(\R\) with finite
+first absolute moments and characteristic functions \(\phi_F,\phi_G\).
+Assume \(G\) is \(M\)-Lipschitz with \(M\ge0\). There is a positive
+numerical constant \(C\), independent of \(F,G,M,T\), such that
+for every \(T>0\),
+%
+\[
+ \sup_x |F(x)-G(x)|
+ \le C\left(\int_{-T}^{T}
+       \frac{|\phi_F(t)-\phi_G(t)|}{|t|}\,dt+\frac{M}{T}\right).
+\]
+\end{lemma}
+
+\begin{proof}\mgWork{144}
+\mgSet{\mgFlag{142}\mgRule A smoothing kernel}
+\mgWork{142}We fix once and for all a symmetric probability density \(J\) whose
+characteristic function \(\widehat J\) vanishes outside \([-1,1]\).
+Let \(U\) be uniform on \([-1/4,1/4]\) and write
+\(h(x)=(\sin(x/4)/(x/4))^4\), with \(h(0)=1\).
+For \(x\ne0\), integrating \(2e^{ixu}\) on \([-1/4,1/4]\)
+gives \(\sin(x/4)/(x/4)\), with continuous value one at zero.
+Thus \(h\) is the characteristic function of the sum of four
+independent copies of \(U\). It is continuous, nonnegative and even,
+and \(h(x)=O(|x|^{-4})\) at infinity gives integrability.
+%
+That sum has continuous density \(q\) by
+Theorem~\ref{thm:cf-inversion}, with
+\(q(t)=(2\pi)^{-1}\int e^{-ixt}h(x)\,dx\).
+The sum belongs to \([-1,1]\) almost surely. A positive value of
+the continuous density outside that interval would give positive
+mass to a neighborhood disjoint from it. Thus \(q\) vanishes outside
+\([-1,1]\). Since \(h(0)=1\) and \(h\) is continuous and nonnegative,
+\(q(0)=(2\pi)^{-1}\int h(x)\,dx>0\). Thus
+%
+\(J(x)=h(x)/(2\pi q(0))\) is a probability density and
+\(\widehat J(t)=q(t)/q(0)\), using evenness.
+In particular \(|\widehat J|\le1\).
+Also \(\int|x|J(x)\,dx<\infty\) by the \(O(|x|^{-4})\) bound.
+In particular \(J\) is bounded, continuous, nonnegative, even and
+of integral one. Its characteristic function is continuous and
+integrable by the cutoff and boundedness.
+
+Another choice starts with a smooth, nonnegative even \(b\), equal
+to one on \(|u|\le 1/(8\pi)\) and zero on \(|u|\ge1/(4\pi)\).
+For instance set \(a=1/(8\pi)\), \(r(v)=e^{-1/v}\) for \(v>0\)
+and zero otherwise, and take
+\(b(u)=r(4a^2-u^2)/(r(4a^2-u^2)+r(u^2-a^2))\).
+All right derivatives of \(r\) vanish at zero by exponential decay.
+Then \(g(x)=\int e^{-2\pi ixu}b(u)\,du\) is real and even, \(g(0)>0\),
+and two integrations by parts give \(g(x)=O(|x|^{-2})\).
+Normalize \(g^2\) to have integral one. Indeed
+\(g(x)^2/g(0)^2\) is the characteristic function of
+\(-2\pi(U_1+U_2)\) for independent \(U_j\) with density \(b/g(0)\).
+This sum after scaling lies in \([-1,1]\), so the preceding inversion
+argument applies unchanged and gives all the same kernel properties.
+
+\mgSet{\mgFlag{143}\mgRule Inversion for smoothed laws}
+\mgWork{143}For this step take any kernel with those properties, any
+\(T>0\) and any two laws with finite first absolute moments. No
+Lipschitz condition is needed yet. Convolve both original laws with the law of \(W/T\), where \(W\)
+has density \(J\). Write \(F_T,G_T\) for their new distribution
+functions. On a product space independence gives
+\(F_T(y)=\E F(y-W/T)\) and \(G_T(y)=\E G(y-W/T)\).
+Set
+\[
+ a(t)=(\phi_F(t)-\phi_G(t))\widehat J(t/T).
+\]
+The two convolved laws have integrable characteristic functions, so
+\(F_T-G_T\) has continuous derivative
+\((2\pi)^{-1}\int e^{-itx}a(t)\,dt\) by inversion.
+Write \(m_F,m_G\) for the two means. By the first-moment derivative
+formula, or dominated convergence with \(|e^{itx}-1|\le|tx|\),
+\[
+ \lim_{t\to0}\frac{\phi_F(t)-\phi_G(t)}{t}
+ =i(m_F-m_G)=\lim_{t\to0}\frac{a(t)}{t},
+\]
+since \(\widehat J(0)=1\). Thus the first quotient is integrable
+on \([-T,T]\), and the second extends continuously with support
+in that interval, hence belongs to \(L^1(\R)\). The absolute
+quotient in the inequality may be assigned any finite value at
+zero. The continuous function
+%
+%
+%
+\[
+ H(x)=\frac1{2\pi}\int e^{-itx}\frac{a(t)}{-it}\,dt
+\]
+uses the value \(m_G-m_F\) for \(a(t)/(-it)\) at zero.
+Indeed the integrand is \(i e^{-itx}\) times the continuous extension
+of \(a(t)/t\), and is integrable for every \(x\). Continuity in \(x\)
+follows by domination by the modulus of this extension. It has the
+same derivative as \(F_T-G_T\), since the difference quotients of
+the integrand in \(x\) are bounded in modulus by the integrable
+function \(|a(t)|\).
+It tends to zero as \(x\to-\infty\). Indeed, approximate the
+continuous quotient uniformly on \([-T,T]\) by finite linear
+combinations of interval indicators. Their exponential integrals
+tend to zero, and the integral of the approximation error is
+bounded by \(2T\) times the uniform error, independently of \(x\).
+Since \(F_T-G_T\) also tends to zero there, the two functions are equal.
+In particular
+\[
+ D_T=\|F_T-G_T\|_\infty
+ \le (2\pi)^{-1}\int_{-T}^T
+            |\phi_F(t)-\phi_G(t)|\,|t|^{-1}\,dt .
+\]
+
+To remove the smoothing, fix \(b>0\) with
+\(p=\Prob(|W|>b)<1/4\) and set \(d=\|F-G\|_\infty\).
+If \(|W|\le b\), then \(x\le x+b/T-W/T\le x+2b/T\).
+Monotonicity of \(F\) and the Lipschitz bound on \(G\) imply that
+\(F-G\) at that argument is at least \(F(x)-G(x)-2Mb/T\).
+On the complementary event it is at least \(-d\).
+Taking expectations gives
+\[
+ D_T\ge (1-p)(F(x)-G(x)-2Mb/T)-pd .
+\]
+Likewise \(x-2b/T\le x-b/T-W/T\le x\) on the good event,
+so \(G-F\) there is at least \(G(x)-F(x)-2Mb/T\), giving
+the corresponding reverse bound. Take the supremum over \(x\) and
+both signs to get
+\((1-2p)d\le D_T+2(1-p)Mb/T\).
+Substitution gives the asserted inequality with
+\(C=\max\{1/(2\pi),2(1-p)b\}/(1-2p)>0\), since the density \(J\)
+and a corresponding \(b\) were fixed independently of the two laws,
+\(M\), and \(T\).
+Even \(p\le1/4\) suffices. Then \(1-2p\ge1/2\), so
+\(2(1/(2\pi)+2b+1)\) also works as a common constant.
+\end{proof}
+
+\mgSet{\mgFlag{145}\mgRule A characteristic function estimate\\*\mgFlag{146}\mgRule The Berry--Esseen bound}
+\begin{theorem}[Berry--Esseen]\label{thm:berry-esseen}
+Let \(X_k\) be i.i.d.\ real variables with mean \(m\), variance
+\(\sigma^2>0\), and \(\E|X_1-m|^3<\infty\). Take \(\sigma\) to
+be the positive square root of the variance.
+For the standard normal distribution function \(\Phi\) there is a
+universal finite \(C\) such that, for every \(n\ge1\),
+\[
+ \sup_x\left|
+   \Prob\left(\frac{\sum_{k=1}^n(X_k-m)}{\sigma\sqrt n}\le x\right)
+        -\Phi(x)\right|
+ \le \frac{C}{\sqrt n}\frac{\E|X_1-m|^3}{\sigma^3}.
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{145}\mgWork{146}
+Standardize a summand to \(Y=(X_1-m)/\sigma\), so
+\(\E Y=0\), \(\E Y^2=1\), and \(\rho=\E|Y|^3=\E|X_1-m|^3/\sigma^3\)
+is finite. The following estimate applies to every real \(Y\) with
+mean zero, unit variance and finite third absolute moment. The first two absolute moments are finite by
+\(|y|^k\le1+|y|^3\) for \(k=1,2\). Jensen applied to \(Y^2\)
+with \(x\mapsto |x|^{3/2}\) gives \(\rho\ge(\E Y^2)^{3/2}=1\).
+Let \(\phi=\phi_Y\). The cubic Taylor bound used in
+Theorem~\ref{thm:lindeberg} has integrable majorant
+\(|u|^3|Y|^3/6\). Taking expectations gives
+%
+%
+\[
+ \phi(u)=1-u^2/2+R(u),\qquad |R(u)|\le\rho |u|^3/6 .
+\]
+Take \(c=1\). For \(|u|\le c/\rho\), the term
+\(1-u^2/2\) is nonnegative and
+\(|\phi(u)|\le 1-u^2/3\le e^{-u^2/3}\).
+Taylor's formula for \(e^{-v}\) on \(v\ge0\) gives an error at
+most \(v^2/2\) after \(1-v\). Consequently
+\[
+ |\phi(u)-e^{-u^2/2}|\le \rho|u|^3/6+u^4/8
+ \le C_0\rho|u|^3
+\]
+with \(C_0=1\), since \(|u|\le1\le\rho\).
+%
+%
+For \(n\ge2\) and \(|t|\le c\sqrt n/\rho\), set \(u=t/\sqrt n\).
+Use \(a^n-b^n=(a-b)\sum_{j=0}^{n-1}a^j b^{n-1-j}\)
+with \(a=\phi(u)\), \(b=e^{-u^2/2}\), and both moduli bounded by
+\(e^{-u^2/3}\). This yields
+\[
+ |\phi(t/\sqrt n)^n-e^{-t^2/2}|
+ \le \frac{C_0\rho}{\sqrt n}|t|^3 e^{-t^2/6},
+\]
+since the sum of the \(n\) products is bounded in modulus by
+\(n e^{-(n-1)u^2/3}\) and \((n-1)/n\ge1/2\).
+The same estimate holds on every smaller frequency range
+\(0<c\le1\), in particular for \(c=1/3\).
+
+The normalized sum of the original variables has characteristic
+function \(\phi(t/\sqrt n)^n\) by independence. It has a finite
+first absolute moment by the triangle inequality, as does the
+standard normal. The standard normal distribution function is
+\(1/\sqrt{2\pi}\)-Lipschitz by its density bound. Apply
+Lemma~\ref{lem:esseen-smoothing} with
+%
+%
+\(T=c\sqrt n/\rho\) to the distribution of the normalized sum and the
+standard normal. The integral of \(|t|^2 e^{-t^2/6}\) is finite,
+so the transform term and \(1/T\) are both bounded by constants
+times \(\rho/\sqrt n\). For \(n=1\), the left side is at most one
+and \(\rho\ge1\). Taking the larger of one and the common constant
+for \(n\ge2\) proves the claimed bound.
+See \cite[Theorem 3.4.17, pp.\ 157--160]{Durrett}.
+\end{proof}
+

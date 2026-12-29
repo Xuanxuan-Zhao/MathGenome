@@ -1,0 +1,514 @@
+\chapter{Countable Markov Chains and Recurrence}
+
+\section{Countable chains and transition powers}\label{p207:W05}
+
+\mgSet{\mgFlag{007}\mgRule Countable states and kernels}
+\mgWork{007}Let \(S\) be a nonempty countable set with its full sigma-algebra.
+For \(i,j\in S\), write \(\delta_{ij}=\mathbf{1}_{\{i=j\}}\).
+A stochastic matrix \(P=(P_{ij})_{i,j\in S}\) has nonnegative entries
+and \(\sum_j P_{ij}=1\) for every \(i\). For \(A\subseteq S\) and a
+nonnegative function \(f\) on \(S\), put
+\[
+ P(i,A)=\sum_{j\in A}P_{ij},
+ \qquad
+ (Pf)(i)=\sum_j P_{ij}f(j).
+\]
+In extended nonnegative sums we use \(0\cdot\infty=0\).
+Products of stochastic matrices are defined by
+\((PQ)_{ij}=\sum_xP_{ix}Q_{xj}\). Nonnegative summation shows that a
+product is stochastic and that this multiplication is associative.
+Indeed, the row sum is \(\sum_xP_{ix}\sum_j Q_{xj}=1\), and both
+associations of three factors give
+\(\sum_{x,y}P_{ix}Q_{xy}R_{yj}\) in entry \((i,j)\).
+The delta matrix selects one term on either side of a product.
+Let \(P^0=I=(\delta_{ij})\) and \(P^{m+1}=P^mP\). If \(\lambda\) is
+a probability on \(S\), the probability \(\lambda P^m\) has masses
+\((\lambda P^m)_j=\sum_i\lambda_i(P^m)_{ij}\).
+
+A probability mass function \(\lambda\) gives the measure
+\(A\mapsto\sum_{j\in A}\lambda_j\) by nonnegative summation.
+Taking singleton masses recovers \(\lambda\), and conversely a
+measure is recovered by countable additivity over these singletons.
+This applies to every row, so \((P\mathbf 1_A)(i)=P(i,A)\), with
+values \(1\) on the full event and \(P_{ij}\) on the event \(\{j\}\).
+The same summation gives \(\sum_j(\lambda P^m)_j=1\),
+\(\lambda P^0=\lambda\) and, using the power identity proved below,
+\((\lambda P^m)P^n=\lambda P^{m+n}\).
+
+Each entry lies in \([0,1]\), so regarding it as a real number
+and then as an extended nonnegative number leaves it unchanged.
+All row sums and product entries above are finite, hence agree
+with the ordinary real sums by passage through finite partial sums.
+For finite \(S\) this identifies products and the identity with the
+usual real matrices, and therefore identifies their powers by
+induction. Conversely a real matrix with nonnegative entries and
+row sums one gives these very probability rows, with both
+constructions inverse entry by entry.
+These algebraic formulas for probability masses, including the
+power and evolution identities, also work on an arbitrary index set.
+Use the supremum of finite subsums for extended nonnegative sums.
+A family of total mass one has countable support, since only finitely
+many entries can exceed \(1/k\) for each \(k\ge1\).
+Thus every row is just a probability mass function, and packaging
+the rows or reading off their entries are inverse operations.
+Products and evolutions reduce to countable sums by starting with
+one row and taking the union of the supports reachable in each
+finite number of steps. In particular \(P^1=P\).
+For any sigma-algebra the weighted sum of the point masses is a
+probability measure. If singletons are measurable, its outer measure
+on any set \(A\) is the sum over \(A\), equivalently the full sum
+with the indicator inserted. Indeed the intersection with the
+countable support is measurable, and the rest is covered by the
+null complement of the support. The converse construction for
+arbitrary probability measures above uses countability of \(S\).
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{007}.}\enspace \par\nobreak
+\begin{definition}
+A time-homogeneous \(P\)-Markov chain with initial law \(\lambda\)
+relative to \((\mathcal F_n)\) is an \(S\)-valued adapted process
+\((X_n)_{n\ge0}\) with \(\mathbb P(X_0=i)=\lambda_i\) and
+\[
+ \mathbb E[\mathbf{1}_{\{X_{n+1}=j\}}\mid\mathcal F_n]=P_{X_nj}
+ \quad\text{almost surely}
+\]
+for every \(n\ge0\) and \(j\in S\).
+The singleton equations at time zero give the entire initial
+pushforward law by countability.
+\end{definition}
+
+The natural filtration is \(\sigma(X_0,\ldots,X_n)\) at time \(n\).
+With a larger filtration the one-step property is an assumption
+on that filtration. All conditional identities below refer to the
+filtration with respect to which the chain is Markov.
+
+\mgSet{\mgFlag{008}\mgRule Transitions at deterministic times}
+\begin{theorem}[Transition probabilities at deterministic times]
+For \(m,n\ge0\) and \(A\subseteq S\),
+\[
+ \mathbb E[\mathbf{1}_{\{X_{n+m}\in A\}}\mid\mathcal F_n]
+     =P^m(X_n,A)\quad\text{almost surely}.
+\]
+In particular \(X_n\) has law \(\lambda P^n\).
+\end{theorem}
+\begin{proof}\mgWork{008}
+For a singleton \(A=\{j\}\), the case \(m=0\) follows from
+adaptedness. Suppose the result holds at \(m\). The tower property
+and the one-step identity express the conditional expectation at
+\(m+1\) as \(\mathbb E[P_{X_{n+m}j}\mid\mathcal F_n]\).
+Expand the random variable into the countable sum
+\(\sum_x P_{xj}\mathbf{1}_{\{X_{n+m}=x\}}\).
+Conditional monotone convergence and the induction hypothesis
+give \(\sum_x(P^m)_{X_nx}P_{xj}=(P^{m+1})_{X_nj}\).
+Sum over \(j\in A\) by the same monotone convergence argument.
+At \(n=0\), taking the expectation of the \(m\)-step formula
+gives the marginal law of \(X_m\).
+\end{proof}
+
+These conventions agree with \cite[Sections 1.1--1.2]{Norris}
+and \cite[Section 5.2]{Durrett}.
+
+\section{Path laws and Chapman--Kolmogorov}\label{p207:W06}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{009}.}\enspace \par\nobreak
+Let \(\mathbb P_\lambda\) denote the law on \(S^{\mathbb N_0}\) of a
+chain with initial law \(\lambda\) and transition matrix \(P\), as
+constructed below. We write \(\mathbb P_i\) and \(\mathbb E_i\) for
+probability and expectation when \(\lambda\) is the point mass at \(i\).
+The path space always carries its product sigma-algebra.
+For any set \(S\), write \(X_n(x)=x_n\) for the coordinate and
+\(\{x:x_k=i_k,\ 0\le k\le n\}\) for the prefix cylinder. The
+coordinate filtration makes sense on any measurable \(S\).
+For countable discrete \(S\) we use
+\(\mathbb E_i g=\int g\,d\mathbb P_i\) for real path functions
+(with value zero by convention outside the integrable domain).
+We specify extended nonnegative integrals separately.
+
+\mgSet{\mgFlag{009}\mgRule The canonical path law}
+\begin{theorem}[Canonical law]
+There is a unique probability on \(S^{\mathbb N_0}\) for which every
+atomic prefix cylinder has probability
+\[
+ \mathbb P_\lambda(X_0=i_0,\ldots,X_n=i_n)
+    =\lambda_{i_0}\prod_{k=0}^{n-1}P_{i_k i_{k+1}}.
+ \tag{*}
+\]
+The coordinate process is \(P\)-Markov relative to the natural
+filtration. Every \(P\)-Markov chain with initial law \(\lambda\) has
+this joint path law. The transition matrices satisfy
+\[
+ (P^{m+n})_{ij}=\sum_x(P^m)_{ix}(P^n)_{xj}
+ \qquad (m,n\ge0).
+\]
+\end{theorem}
+\begin{proof}\mgWork{009}
+For a history \(x_0,\ldots,x_n\), the probability kernel for the next
+coordinate is \(A\mapsto P(x_n,A)\). It is measurable in the history
+because the finite history space is countable and discrete.
+The Ionescu--Tulcea extension theorem \cite[unit 059]{P105}
+gives a probability on the product field from the initial law
+\(\lambda\) and this sequence of measurable probability kernels.
+Its successive prefix laws are obtained by integrating each
+next-coordinate kernel against the preceding prefix law.
+%
+%
+Integrating the indicator of an atomic prefix against the successive
+kernels multiplies the previous prefix probability by \(P_{i_n i_{n+1}}\).
+This proves \((*)\) by induction, with empty product one at \(n=0\).
+
+At fixed \(n\), the prefix atoms form a countable partition. On each
+atom \(B=\{X_0=i_0,\ldots,X_n=i_n\}\), equation \((*)\) gives
+\(\mathbb P_\lambda(B\cap\{X_{n+1}=j\})
+ =P_{i_nj}\mathbb P_\lambda(B)\). Adding these identities over the
+atoms in a natural-filtration event proves the conditional identity.
+Conversely, in any \(P\)-Markov chain, testing on \(B\in\mathcal F_n\)
+gives \(\mathbb P(B\cap\{X_{n+1}=j\})=\int_B P_{X_nj}\,d\mathbb P\).
+For a prefix atom the integrand is constant on \(B\), proving
+\((*)\) recursively. Two laws satisfying
+%
+\((*)\) thus agree on all finite prefix cylinders, by adding over
+prefix atoms. These cylinders form a generating \(\pi\)-system, so
+probability uniqueness gives equality on the product sigma-algebra.
+The map from a sample point to its entire trajectory is measurable
+coordinate by coordinate, so this identifies its pushforward law.
+For every measurable path event \(C\), the function
+\(i\mapsto\mathbb P_i(C)\) is measurable since \(S\) is discrete.
+Consequently \(i\mapsto\mathbb P_i\) is a probability kernel.
+
+For the last formula, associativity proved in
+Section~\ref{p207:W05} gives \(P^{m+n}=P^mP^n\) by induction on \(n\),
+including \(P^0=I\). Taking the \((i,j)\) entry proves the identity.
+\end{proof}
+
+For the classical countable-chain construction see
+\cite[Section 1.1]{Norris}.
+
+\section{The strong Markov property}\label{p207:W07}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{010}, \mgSee{011}.}\enspace \par\nobreak
+For bounded measurable \(g:S^{\mathbb N_0}\to\mathbb R\), let
+\(G(i)=\mathbb E_i[g(X_0,X_1,\ldots)]\). The function \(G\) is bounded
+and measurable on \(S\).
+More precisely, any pointwise bound \(|g|\le C\) gives
+\(|G|\le C\) by integration against a probability measure.
+The bound and measurability of \(G\) alone require no measurability
+of \(g\) with the preceding zero convention, since \(S\) is discrete.
+The conditional identities do require measurable \(g\).
+
+\mgSet{\mgFlag{010}\mgRule The conditional law of the future\\*\mgFlag{011}\mgRule The strong Markov property}
+\begin{theorem}[Conditional future law]
+Let \(\tau\) be an \(\mathbb N_0\cup\{\infty\}\)-valued stopping time of a
+\(P\)-Markov chain. For each \(A\in\mathcal F_\tau\),
+\[
+ \int_{A\cap\{\tau<\infty\}}g(X_\tau,X_{\tau+1},\ldots)\,d\mathbb P
+ =
+ \int_{A\cap\{\tau<\infty\}}G(X_\tau)\,d\mathbb P.
+ \tag{**}
+\]
+In particular, when \(\tau\) is finite almost surely, the conditional
+law given \(\mathcal F_\tau\) of the shifted path is the canonical law
+started from \(X_\tau\).
+\end{theorem}
+\begin{proof}\mgWork{010}
+First fix \(n\) and an atomic prefix cylinder of the future
+\(X_n,\ldots,X_{n+m}\). For \(m=0\) its indicator is already
+\(\mathcal F_n\)-measurable. For \(m>0\), conditioning first at time \(n+m-1\),
+%
+the indicator of \(\{X_n=i_0,\ldots,X_{n+m-1}=i_{m-1}\}\)
+is measurable there and the conditional factor for the last
+coordinate is \(P_{X_{n+m-1},i_m}\). On that prefix event the
+factor is \(P_{i_{m-1},i_m}\).
+Iterating gives the conditional probability given \(\mathcal F_n\)
+as \(\mathbf{1}_{\{X_n=i_0\}}\prod_{k<m}P_{i_ki_{k+1}}\),
+exactly the value of \(G(X_n)\) for this indicator. This also
+holds for an arbitrary prefix cylinder by summation over atoms.
+For each fixed \(B\in\mathcal F_n\), the integral of the shifted
+indicator over \(B\) and the integral over \(B\) of its canonical
+probability given \(X_n\) define two finite measures on the path
+space with the same total mass. They agree on prefix cylinders
+and hence on all measurable sets. Approximation by simple
+functions proves the fixed-time integral identity for bounded \(g\).
+
+\mgWork{011}For \(A\in\mathcal F_\tau\), put \(A_n=A\cap\{\tau=n\}\in\mathcal F_n\).
+Apply the fixed-time identity to \(A_n\), then sum over \(n\).
+The integrals are absolutely summable because the \(A_n\) are
+disjoint and \(g,G\) are bounded. This is \((**)\).
+Assign any fixed state and any fixed path, independently of one
+another, on \(\{\tau=\infty\}\). The stopped state is then
+\(\mathcal F_\tau\)-measurable by the layer test, since its inverse
+images are in \(\mathcal F_\infty\) and on layer \(n\) are tested
+using \(X_n\). Coordinate \(k\) of the shifted path equals \(X_{n+k}\)
+on that layer, hence is \(\mathcal F_\infty\)-measurable by countable
+pasting. This gives measurability of the whole path for the product
+field. Neither assignment affects \((**)\).
+In fact these two measurability statements need only adaptation
+and the stopping-time property. For any process and time map the
+two extensions are independent of their assigned values on the
+finite-time event, simply by their pointwise definitions.
+When \(\tau\) is almost surely finite, \((**)\) thus identifies the
+conditional expectation of the shifted \(g\) as \(G(X_\tau)\).
+Taking \(g=\mathbf 1_C\) for each measurable path event \(C\)
+identifies the conditional law as the kernel \(\mathbb P_{X_\tau}\).
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+For the finite-stopping-time formulation see
+\cite[Theorem 1.4.2 and Section 6.5]{Norris}.
+For nonnegative measurable \(g\), \((**)\) extends by truncation and
+monotone convergence, with integrals in the extended nonnegative reals.
+
+\section{First-hit equations and minimal solutions}\label{p207:W08}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{012}, \mgSee{013}.}\enspace \par\nobreak
+Let \(T_A=\inf\{n\ge0:X_n\in A\}\), with infimum \(\infty\) when
+the set is empty. Define
+\(h(i)=\mathbb P_i(T_A<\infty)\) and \(u(i)=\mathbb E_iT_A\).
+Here \(\{T_A\le n\}=\bigcup_{k=0}^n\{X_k\in A\}\in\mathcal F_n\).
+Thus \(T_A\) is a stopping time, finite exactly on paths that visit
+\(A\), and \(0\le h\le1\). As an extended nonnegative duration,
+\(T_A=\sum_{n\ge0}\mathbf 1_{\{n<T_A\}}\), since a finite hit at
+\(k\) contributes exactly \(k\) ones and a missing hit infinitely many.
+
+\mgSet{\mgFlag{012}\mgRule The least solution for hitting probabilities\\*\mgFlag{013}\mgRule Mean hitting times}
+\begin{theorem}[Minimal solutions]
+The function \(h\) is the smallest \([0,\infty]\)-valued solution of
+\[
+ h=1\ \text{on }A,\qquad h=Ph\ \text{on }S\setminus A.
+\]
+The function \(u\) is the smallest \([0,\infty]\)-valued solution of
+\[
+ u=0\ \text{on }A,\qquad u=1+Pu\ \text{on }S\setminus A.
+\]
+\end{theorem}
+\begin{proof}\mgWork{012}\mgWork{013}
+Put \(h_N(i)=\mathbb P_i(T_A\le N)\) and
+\(u_N(i)=\mathbb E_i(T_A\wedge N)\). At \(N=0\) these are
+\(\mathbf{1}_A\) and \(0\). On \(A\), they retain these values
+for all \(N\). Outside \(A\), first-step conditioning gives
+\(h_{N+1}=Ph_N\) and \(u_{N+1}=1+Pu_N\). In the second equality,
+the identity for the duration is
+\((1+T_A\text{ of the shifted path})\wedge(N+1)
+  =1+(T_A\text{ of the shifted path}\wedge N)\).
+Both sequences are increasing. Taking their limits and using
+monotone convergence under the first-step kernel proves the
+equations. Any nonnegative solution dominates the \(N=0\)
+function and, by the equations, dominates every later iterate.
+It therefore dominates the limit.
+\end{proof}
+
+For \(A=S\) the time is zero, so \(h=1\) and \(u=0\).
+This argument works also for \(A=\varnothing\), when \(h=0\) and
+\(u=\infty\). Compare \cite[Theorems 1.3.2 and 1.3.5]{Norris}.
+
+\section{Communication, return, and recurrence}\label{p207:W09}
+
+\mgSet{\mgFlag{014}\mgRule Return times, recurrence and period}
+\mgWork{014}State \(j\) is accessible from \(i\) if \((P^n)_{ij}>0\) for some
+\(n\ge0\). Two states communicate if each is accessible from the
+other. Zero steps give reflexivity, symmetry holds by definition,
+and transitivity follows by composing positive transitions
+using Chapman--Kolmogorov. Each equivalence class consists of all
+states communicating with a fixed representative. The chain
+%
+is irreducible when \(S\) is a single communicating class.
+A class is closed if no state in it has a positive one-step
+transition to its complement.
+More generally any subset is closed exactly when every entry
+from it to its complement is zero. The definitions and arguments
+for accessibility, communication, closedness and period use only
+matrix algebra and apply to any index set. Irreducibility means
+that every pair communicates, equivalent on a nonempty set to
+the single-class formulation.
+
+The first positive return to \(i\) is
+\(\tau_i^+=\inf\{n\ge1:X_n=i\}\). This is a stopping time, as
+\(\{\tau_i^+\le n\}\) is a finite union of state events at times
+\(1,\ldots,n\). The cutoff formula is pointwise for every process, and gives a
+stopping time for any adapted \(X\) with measurable singletons
+in its state space.
+The union of all cutoffs is the event of a finite positive return.
+Differences of cutoffs and the complementary infinite layer make
+the return time and its extended duration measurable.
+With \(r_i=\mathbb P_i(\tau_i^+<\infty)\in[0,1]\), state \(i\)
+is recurrent if \(r_i=1\) and transient if \(r_i<1\).
+In particular transience is equivalent to failure of recurrence.
+It is positive recurrent if \(\mathbb E_i\tau_i^+<\infty\).
+Finite extended expectation implies recurrence, since any positive
+mass at infinity makes the expectation infinite.
+A recurrent state with infinite mean return time is null recurrent.
+These definitions follow \cite[Sections 1.2, 1.5 and 1.7]{Norris}.
+The period is defined in the \hyperref[period-convention]{period convention}
+of \mgSee{018}, including the
+case of no positive return length.
+
+\section{The Green series and number of visits}\label{p207:W10}
+
+\mgSet{\mgFlag{015}\mgRule Visits and the Green criterion}
+\begin{theorem}[Green criterion]
+For a chain started at \(i\), let \(N_i\) be the number of visits
+to \(i\), including time zero. For every integer \(k\ge1\),
+\[
+ N_i=\sum_{n\ge0}\mathbf{1}_{\{X_n=i\}},\qquad
+ \mathbb P_i(N_i\ge k)=r_i^{\,k-1},
+\]
+where \(r_i^0=1\).
+In particular,
+\[
+ \sum_{n\ge0}(P^n)_{ii}=\mathbb E_iN_i
+ =\begin{cases}
+ (1-r_i)^{-1},& r_i<1,\\
+ \infty,& r_i=1.
+ \end{cases}
+\]
+A recurrent state is visited infinitely often almost surely when the
+chain starts there.
+\end{theorem}
+\begin{proof}\mgWork{015}
+Let \(R_0=0\) and \(R_{k+1}=\inf\{n>R_k:X_n=i\}\), with infinity
+absorbing. These are stopping times: for \(R_{k+1}=n<\infty\),
+partition by \(R_k=m<n\) and require no visit at times \(m+1,\ldots,n-1\)
+and a visit at \(n\). Each resulting event lies in \(\mathcal F_n\).
+On \(\{R_k<\infty\}\), the conditional probability of another visit
+is \(r_i\) by the strong Markov property. Thus
+\(\mathbb P_i(R_k<\infty)=r_i^k\) by induction.
+On \(\{X_0=i\}\), which has full \(\mathbb P_i\)-probability,
+\(N_i\ge k\) holds exactly when \(R_{k-1}<\infty\).
+Summing the tail probabilities gives the displayed expectation
+and \(\mathbb P_i(N_i=\infty)=\lim_k r_i^{k-1}\).
+The equality with the transition sum follows from Tonelli applied
+to the indicators defining \(N_i\).
+The count is measurable as an increasing limit of partial counts.
+It is infinite exactly when the set of visit times is infinite.
+Thus the Green series diverges precisely in the recurrent case
+and is finite precisely in the transient case. All count identities
+transfer to any chain started at \(i\) by equality of path laws.
+\end{proof}
+
+See \cite[Section 1.5]{Norris} and \cite[Section 5.3]{Durrett}.
+
+\section{First-return convolution and generating functions}\label{p207:W11}
+
+\mgSet{\mgFlag{016}\mgRule The first-return generating function}
+\begin{proposition}
+Fix \(i\), set \(p_n=(P^n)_{ii}\) for \(n\ge0\) and
+\(f_n=\mathbb P_i(\tau_i^+=n)\) for \(n\ge0\).
+Then \(f_0=0\) and \(\sum_{n\ge1}f_n=r_i\) by disjoint finite
+return layers. Also \(p_0=1\) and
+\(p_n=\sum_{k=1}^n f_kp_{n-k}\) for \(n\ge1\).
+For \(0\le z<1\), the generating functions
+\(G(z)=\sum_{n\ge0}p_nz^n\) and \(F(z)=\sum_{n\ge1}f_nz^n\) satisfy
+\[
+ G(z)=\frac{1}{1-F(z)},\qquad
+ \lim_{z\uparrow1}F(z)=r_i,\qquad
+ \lim_{z\uparrow1}G(z)=\sum_{n\ge0}p_n.
+\]
+\end{proposition}
+\begin{proof}\mgWork{016}
+The real series can be given values at all real \(z\) by assigning
+zero to a series if it is not summable. Only \(0\le z<1\) is used
+in the identities. We take the limits in the extended nonnegative
+reals, where divergence to infinity is allowed.
+On \(\{X_n=i\}\) for \(n\ge1\), the first positive return has some
+value \(k\le n\). Testing the strong Markov identity on
+\(\{\tau_i^+=k\}\) with the future event of being at \(i\) after
+\(n-k\) steps gives
+\(\mathbb P_i(\tau_i^+=k,X_n=i)=f_kp_{n-k}\), including zero-mass
+layers. Summing yields the recursion.
+%
+%
+Multiplying by \(z^n\), summing and using nonnegative summation
+gives \(G(z)=1+F(z)G(z)\). Here \(G(z)\le(1-z)^{-1}<\infty\)
+and \(F(z)\le z\sum_{n\ge1}f_n\le z<1\).
+The limits follow by monotone convergence. The resulting value
+of \(G(1-)\) agrees with the Green criterion in
+Section~\ref{p207:W10}, including divergence if \(r_i=1\).
+\end{proof}
+
+The first-return decomposition is the one used in
+\cite[Section 1.5]{Norris} and \cite[Section 5.3]{Durrett}.
+
+\section{Classes, periods, and recurrence}
+\label{p207:W12}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{014}, \mgSee{018}.}\enspace \par\nobreak
+\phantomsection\label{period-convention}Write \(d(i)=\gcd\{n\ge1:(P^n)_{ii}>0\}\), with \(d(i)=0\) if this
+set is empty. A state or class of period one is called aperiodic.
+For a nonempty set of positive lengths, successive finite gcds
+can only decrease finitely often, so they stabilize at a positive
+common divisor. Every common divisor divides the stabilized value.
+Thus a natural number divides the period exactly when it divides
+every positive return length. This remains true for the empty set,
+since every natural number divides zero.
+
+\mgSet{\mgFlag{017}\mgRule Recurrence within a class\\*\mgFlag{018}\mgRule Period within a class\\*\mgFlag{019}\mgRule Closure and hitting in a recurrent class\\*\mgFlag{020}\mgRule Finite irreducible chains and positive recurrence}
+\begin{theorem}
+Communicating states have the same recurrence classification
+(recurrent or transient) and the same period. A communicating class
+containing a recurrent state is closed. Within a recurrent
+communicating class the first hit of any specified state is finite
+almost surely, from every start in the class. Every finite
+irreducible chain is positive recurrent.
+\end{theorem}
+\begin{proof}\mgWork{017}
+If \(i,j\) communicate, choose lengths \(a,b\ge0\) with positive
+transition probabilities from \(i\) to \(j\) and from \(j\) to \(i\),
+respectively. Chapman--Kolmogorov gives
+\[
+ (P^{a+n+b})_{ii}\ \ge\ (P^a)_{ij}(P^n)_{jj}(P^b)_{ji}.
+\]
+By the Green criterion, recurrence at \(j\) implies recurrence at
+\(i\). The symmetric inequality gives the converse.
+\mgWork{018}For distinct communicating states, \(a+b>0\), and this length is
+a return length at both states. If \(n\) is a return length at \(j\),
+the displayed inequality makes \(a+n+b\) a return length at \(i\).
+Their difference shows that \(d(i)\) divides \(n\). Thus \(d(i)\)
+divides \(d(j)\) and conversely. For equal states the assertion
+holds by definition. This also covers the empty return-set
+convention, since distinct communicating states have a common
+positive return length.
+
+\mgWork{019}Positive probability of a finite transition is equivalent to the
+existence of a path of that length whose step probabilities are all
+positive, by expanding the finite matrix power as a countable sum
+of nonnegative products. If \(i\) is recurrent and \(j\ne i\) is
+accessible from \(i\), take a shortest positive-probability path
+from \(i\) to \(j\). It has no intermediate visit to \(i\).
+If \(i\) were inaccessible from \(j\), a chain started at \(j\)
+would have probability zero of ever visiting \(i\), by summing the
+probabilities at deterministic times. Following the chosen path
+from \(i\) would then give positive probability of no return to \(i\),
+a contradiction. Thus all states accessible from \(i\) communicate
+with \(i\). Any state reached by one step from a state in its class
+is accessible from \(i\), proving closedness.
+
+If \(i\ne j\) lie in that class, the same shortest-path argument
+gives \(\theta=\mathbb P_i(T_{\{j\}}<\tau_i^+)>0\).
+All successive return times to \(i\) are finite almost surely.
+At each return, the strong Markov property gives probability
+\(\theta\) of a visit to \(j\) before the next return, conditional
+on the stopped past. The event of having missed \(j\) in earlier
+excursions is measurable in that past, as is seen by splitting
+at the finite return times. Inductively the probability of missing
+\(j\) through \(k\) excursions is \((1-\theta)^k\), which tends
+to zero. For \(i=j\) the first hit includes time zero.
+
+\mgWork{020}Finally suppose \(S\) is finite and the chain is irreducible.
+Fix \(j\). For every starting state choose a positive-probability
+path to \(j\), of length zero if already at \(j\). Let \(K\ge1\)
+bound the lengths and let \(\epsilon>0\) be the minimum of their
+path probabilities. Then \(\mathbb P_i(T_{\{j\}}\le K)\ge\epsilon\)
+uniformly in \(i\). Conditioning at successive deterministic times
+\(kK\), the probability of having missed \(j\) by \(kK\) is at
+most \((1-\epsilon)^k\). The expectation of \(T_{\{j\}}\) is
+therefore bounded by \(K/\epsilon\). Starting at \(j\) and taking
+one step first gives \(\mathbb E_j\tau_j^+\le 1+K/\epsilon\).
+Since \(j\) was arbitrary, every state is positive recurrent.
+\end{proof}
+
+See \cite[Sections 1.2, 1.5 and 1.7--1.8]{Norris}.

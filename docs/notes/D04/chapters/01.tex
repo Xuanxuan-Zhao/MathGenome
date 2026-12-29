@@ -1,0 +1,420 @@
+\chapter{Euclidean limits, continuity, and local geometry}
+\label{ch:d04-01}
+
+\section{Coordinates and neighborhoods}
+\family{K04.01.01}\family{K04.01.02}\family{K04.01.03}\family{K04.01.10}
+
+\par\Needspace{5\baselineskip}
+\begin{definition}[The ambient spaces]\label{d04:01:euclidean}\mgFlag{001}\mgRule \mgWork{001}
+For an integer $n\geq0$, $\R^n$ is the space of functions on
+$\{1,\ldots,n\}$, written as columns. Its standard basis is $(e_j)_{j=1}^n$,
+its inner product is $\ip{x}{y}=\sum_jx_jy_j$, and
+$\norm{x}=\sqrt{\ip{x}{x}}$, $\norm{x}_\infty=\max_j\abs{x_j}$.
+When $n=0$, there is one vector, denoted $0$, and both norms are zero;
+the maximum in this particular definition is assigned the value zero.
+An empty matrix represents the unique linear map of the indicated dimensions.
+Complex coordinates, when used, mean pairs of real coordinates unless a
+complex-linear assertion is expressly made. The real coordinates of $z$ are
+$(\Re z,\Im z)$, with inverse $(x,y)\mapsto x+iy$. A real scalar is also
+identified with its single coordinate in $\R^1$. In zero-based indexing,
+coordinate $j$ here has index $j-1$.
+Explicitly $e_j(i)=\delta_{ij}$, hence $x=\sum_jx_je_j$ by
+coordinates. For a linear map $A$, $(Ax)_i=\sum_j(Ae_j)_ix_j$.
+Taking columns and acting by the resulting matrix are therefore
+inverse operations. Substitution into this finite sum gives the
+matrix product for composition, also for empty coordinate sets.
+\end{definition}
+
+\mgSet{\mgFlag{002}\mgRule Coordinate estimates and completeness\\*\mgFlag{003}\mgRule A subsequence converging in every coordinate}
+\begin{proposition}[Coordinate estimates]\label{d04:01:coordinate-estimates}
+For $n\geq1$,
+\[
+ \norm{x}_\infty\leq\norm{x}\leq\sqrt n\norm{x}_\infty.
+\]
+The Euclidean norm satisfies the triangle inequality, and
+$\abs{\norm{x}-\norm{y}}\leq\norm{x-y}$. A sequence in $\R^n$
+converges, or is Cauchy, exactly when each coordinate does. In particular
+$\R^n$ is complete, and every bounded sequence has a convergent subsequence.
+\end{proposition}
+\begin{proof}\mgWork{002}
+The displayed inequalities follow by comparing each squared coordinate with
+the sum and with the largest squared coordinate. Cauchy--Schwarz from
+\cref{base:linear} gives
+$\norm{x+y}^2\leq(\norm{x}+\norm{y})^2$; applying the triangle
+inequality twice gives the reverse triangle inequality. The coordinate
+estimates prove the two sequential equivalences. Coordinatewise scalar
+\mgWork{003}completeness supplies a limit for a Cauchy sequence. Repeatedly take a
+convergent subsequence of the first, second, and subsequent coordinates of a
+bounded sequence, using scalar Bolzano--Weierstrass from \cref{base:scalar}.
+There are only finitely many coordinates, so the final subsequence converges
+in norm. The assertions for $n=0$ are immediate.
+\end{proof}
+
+\begin{definition}[Ambient and relative topology]\label{d04:01:topology} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+Write $B(a,\rho)=\{x:\norm{x-a}<\rho\}$ for $\rho>0$ (the same formula gives the empty ball when $\rho\le0$).
+Each ball is open by the triangle inequality, using the remaining radius.
+A set $U$ is open if each of its points has such a ball in $U$; $F$ is closed
+if its complement is open. For $A\subset\R^n$, $\Int A$ consists of the
+points with a ball in $A$, $\cl A$ of the points every ball about which meets
+$A$, and $\partial A=\cl A\setminus\Int A$. A relative neighborhood of
+$a\in A$ contains $A\cap B(a,\rho)$ for some $\rho>0$; a subset of $A$
+is relatively open if it is the intersection of $A$ with an ambient open set.
+Equivalently every $u$ of the subset $U$ has $r_u>0$ with
+$A\cap B(u,r_u)\subset U$. Use openness for the forward implication
+and take the union of all admissible balls for the reverse one.
+An accumulation point of $A$ is a point whose every punctured ball meets $A$.
+This ambient boundary is distinct from the manifold boundary introduced in
+\cref{ch:d04-14}.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Basic topological tests]\label{d04:01:closure-tests}\mgFlag{004}\mgRule
+Arbitrary unions and finite intersections of open sets are open. A set is
+closed exactly when it contains the limits of its convergent sequences.
+Moreover, $a\in\cl A$ exactly when some sequence in $A$ converges to $a$;
+$a$ is an accumulation point exactly when that sequence can be chosen in
+$A\setminus\{a\}$. Thus $\cl A$ is closed, $\Int A$ is open, and
+$\partial A=\cl A\cap\cl(\R^n\setminus A)$ is closed.
+\end{proposition}
+\begin{proof}\mgWork{004}
+At a point in a union choose one of its constituent sets. For a finite
+intersection take the least of the finitely many ball radii. If every ball
+about $a$ meets $A$, choose $a_k\in A\cap B(a,1/k)$; the converse follows
+from convergence. The same construction with punctured balls proves the
+accumulation statement. If $F$ is closed and a sequence in $F$ converges to
+$a\notin F$, a ball about $a$ in its open complement gives a contradiction.
+Conversely, if a point outside $F$ has no ball disjoint from $F$, the sequence
+construction contradicts sequential closedness. If $a\notin\cl A$, some ball
+about $a$ misses $A$, and a smaller ball about every sufficiently close point
+also misses $A$; hence $\cl A$ is closed. The union of all balls contained
+in $A$ is $\Int A$. Finally a point fails to be interior to $A$ precisely
+when every ball meets its complement, proving the boundary formula.
+\end{proof}
+
+\section{Limits and continuity on specified domains}
+\family{K04.01.04}\family{K04.01.05}
+
+\begin{definition}[Relative limits and continuity]\label{d04:01:limits} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+For $f:A\to\R^m$ and an accumulation point $a$ of $A$, the assertion
+$\lim_{x\to a,\ x\in A}f(x)=b$ means that for every $\eps>0$ there is
+$\delta>0$ such that $x\in A$ and $0<\norm{x-a}<\delta$ imply
+$\norm{f(x)-b}<\eps$. The map is continuous at $a\in A$ when the same
+condition, with $\norm{x-a}<\delta$ and $b=f(a)$, holds. It is uniformly
+continuous on $A$ when $\delta$ can be chosen independently of $a\in A$.
+At an isolated point $a\in A$ some relative ball is $\{a\}$,
+so continuity is automatic. A punctured limit there
+would be vacuous, which is why accumulation was required in its definition.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Sequential and coordinate criteria]\label{d04:01:sequential-continuity}\mgFlag{005}\mgRule
+A relative limit holds exactly when $f(x_k)\to b$ for every sequence
+$x_k\in A\setminus\{a\}$ with $x_k\to a$. A map is continuous at $a$
+exactly when it preserves every sequence in $A$ converging to $a$. Limits are
+unique. A limit or continuity assertion for a finite-dimensional vector target
+is equivalent to the corresponding assertion for every coordinate.
+\end{theorem}
+\begin{proof}\mgWork{005}
+The epsilon--delta condition implies the sequential condition by applying its
+$\delta$ to a tail of the sequence. If it fails, choose a fixed
+$\eps_0>0$ and, for each $k$, a violating point at distance less than $1/k$.
+These points give a sequence violating the sequential condition. This also
+proves the continuity version, without puncturing. If $b\ne c$ were two
+limits, choose $\eps=\norm{b-c}/3$ and a domain point in the smaller of
+the two punctured balls; the triangle inequality is impossible. Existence of
+that point uses accumulation. The coordinate assertions follow from
+\cref{d04:01:coordinate-estimates}, choosing the minimum of finitely many
+deltas in the reverse implication.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Continuous operations]\label{d04:01:continuous-operations}\mgFlag{006}\mgRule
+Continuous maps compose, and a map is continuous exactly when preimages of
+open sets are relatively open. Sums, scalar multiples, inner products and
+finite matrix products of continuous maps are continuous. A scalar quotient
+is continuous wherever its denominator is nonzero.
+\end{proposition}
+\begin{proof}\mgWork{006}
+For composition first choose a target tolerance for the outer map, then a
+source tolerance for the inner map. Equivalently use the sequential criterion.
+If $f$ is continuous and $f(a)\in O$ with $O$ open, choose a ball about
+$f(a)$ in $O$ and pull it back using continuity at $a$. Conversely apply
+the preimage condition to each ball about $f(a)$. Coordinate sums and products
+are continuous by scalar limit algebra; inner and matrix products are finite sums of these.
+A matrix field is continuous exactly when each row is, by the coordinate
+criterion. For a chain of compatible matrices, start with the identity
+and multiply on the right by each successive factor. Induction gives
+continuity, including for an empty chain. If $q(a)\ne0$, continuity gives
+$\abs{q(x)}\geq\abs{q(a)}/2$ nearby, and
+$\abs{q(x)^{-1}-q(a)^{-1}}\leq2\abs{q(x)-q(a)}/\abs{q(a)}^2$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Approach sets matter]\label{d04:01:path-tests}\mgFlag{007}\mgRule \mgWork{007}
+On $\R^2\setminus\{0\}$ set
+$f(x,y)=x^2y/(x^4+y^2)$. Along a line $y=mx$, its value $mx/(x^2+m^2)$ tends to zero
+as $(x,y)\to0$ (and on the vertical axis it is zero). Along $y=x^2$
+it equals $1/2$. Consequently all straight-line tests do not establish a
+two-dimensional limit. On the relative domain $\{(x,x^2):x>0\}$ the limit
+is $1/2$; on the horizontal axis it is zero. The same formula thus has
+different limits on different approach domains, without any contradiction.
+\end{example}
+
+\section{Compactness and its quantitative consequences}
+\family{K04.01.06}\family{K04.01.07}
+
+\begin{definition}[Compactness]\label{d04:01:compact-definition} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+A subset $K$ of a Euclidean space is compact if every cover of it by ambient
+open sets has a finite subcover. It is sequentially compact if every sequence
+in $K$ has a subsequence converging to a point of $K$.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Finite-dimensional compactness]\label{d04:01:compactness}\mgFlag{008}\mgRule
+For a Euclidean subset $K$, compactness, sequential compactness, and being
+closed and bounded are equivalent. The empty set and the one-point space
+$\R^0$ obey these assertions.
+\end{theorem}
+\begin{proof}\mgWork{008}
+A compact set is bounded because the balls $B(0,j)$, $j\geq1$, cover it.
+It is closed: for $a\notin K$, the balls
+$B(x,\norm{x-a}/3)$, $x\in K$, cover $K$; finitely many suffice, and
+the minimum of their positive radii is a radius of a ball about $a$ missing
+all those balls. A closed bounded set is sequentially compact by
+\cref{d04:01:coordinate-estimates,d04:01:closure-tests}.
+
+Suppose now $K$ is sequentially compact. For each $\eta>0$ it has a finite
+$\eta$-net: otherwise there are finite lists of every length with pairwise
+distances at least $\eta$, by finite induction. Choose one such list per
+length and concatenate them. Recursively retain the first later term at
+distance at least $\eta/3$ from all retained terms. Each retained term
+excludes at most one entry of any later list, so this works indefinitely
+and contradicts the existence of a convergent subsequence. Let $\mathcal U$ be an open cover. There is a
+$\delta>0$ such that each $K\cap B(x,\delta)$, $x\in K$, is contained
+in one member of $\mathcal U$. If no such $\delta$ existed, choose $x_j\in K$
+for which the assertion fails at $1/j$. A convergent subsequence tends to
+$x\in K$; some cover member contains $B(x,2\rho)$. For large indices
+$\norm{x_j-x}<\rho$ and $1/j<\rho$, making the purported failure
+impossible. Choose a finite $\delta/2$-net with centers in $K$, and for each
+center choose the cover member containing its $\delta$-ball in $K$. These
+finitely many members cover $K$. The empty cases require no choices.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{lemma}[Lebesgue number]\label{d04:01:lebesgue-number}\mgFlag{009}\mgRule
+If a compact set $K$ is covered by relatively open sets $U_\alpha$, there
+is a $\delta>0$ such that each nonempty subset $S\subset K$ with $\diam S=\sup_{x,y\in S}\norm{x-y}<\delta$ lies in one $U_\alpha$. In particular each sufficiently
+small ball in $K$ lies in one cover member.
+\end{lemma}
+\begin{proof}\mgWork{009}
+The sequential argument in \cref{d04:01:compactness}, applied directly to relative balls and the relative opens, supplies $\eta>0$ for which
+$K\cap B(x,\eta)$ lies in a cover member for every $x\in K$. Take
+$\delta=\eta$. Choosing $x\in S$ gives $S\subset K\cap B(x,\eta)$.
+For the final assertion take balls of radius less than $\eta/2$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Continuous maps on compact sets]\label{d04:01:compact-continuity}\mgFlag{010}\mgRule
+If $f:K\to\R^m$ is continuous and $K$ is compact, then $f(K)$ is compact,
+$f$ is bounded, and $f$ is uniformly continuous. If $m=1$ and $K\ne\varnothing$,
+$f$ attains its minimum and maximum.
+\end{theorem}
+\begin{proof}\mgWork{010}
+Pull back any open cover of $f(K)$ and take a finite subcover of $K$.
+Boundedness follows from \cref{d04:01:compactness}. If uniform continuity
+failed, there would be $x_j,y_j\in K$ with
+$\norm{x_j-y_j}<1/j$ and $\norm{f(x_j)-f(y_j)}\geq\eps_0>0$.
+Take a subsequence $x_j\to x\in K$. Then $y_j\to x$, contradicting
+continuity. For a nonempty scalar image, boundedness gives its supremum and
+infimum by \cref{base:real}; sequences approaching them have their limits
+in the closed image. Hence both are image values.
+\end{proof}
+
+\mgSet{\mgFlag{011}\mgRule Distance from a nonempty set\\*\mgFlag{012}\mgRule Separating a compact set from a closed one}
+\begin{proposition}[Distance and separation]\label{d04:01:distance}
+For nonempty $A\subset\R^n$ define
+$\dist(x,A)=\inf_{a\in A}\norm{x-a}$. This function is $1$-Lipschitz,
+and it vanishes exactly on $\cl A$. If $K$ is nonempty compact and $F$ is
+nonempty closed with $K\cap F=\varnothing$, then $\dist(K,F)=\inf_{x\in K,y\in F}\norm{x-y}>0$.
+For every nonempty compact $K\subset U$ with $U$ open there is a $\rho>0$ such that
+$\{x:\dist(x,K)\leq\rho\}\subset U$; this neighborhood is compact.
+\end{proposition}
+\begin{proof}\mgWork{011}
+The triangle inequality gives
+$\dist(x,A)\leq\norm{x-y}+\dist(y,A)$ by taking the infimum over
+$A$; interchange $x,y$. The zero-set assertion follows directly from the
+\mgWork{012}ball definition of closure. On $K$ the positive continuous function
+$\dist(\cdot,F)$ attains a positive minimum by
+\cref{d04:01:compact-continuity}. Apply this to $F=\R^n\setminus U$
+and choose $\rho$ less than that minimum. In fact the displayed sublevel set is compact for any real $\rho$.
+It is closed by continuity and bounded since
+$\dist(x,K)\ge\norm{x}-\max_{y\in K}\norm y$. If $U=\R^n$, take any $\rho>0$;
+no distance to an empty complement is needed. Empty compact sets can be
+handled separately by taking their thickening to be empty; the notation
+$\dist(x,K)$ above is used only for nonempty $K$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Equivalence of norms]\label{d04:01:norm-equivalence}\mgFlag{013}\mgRule
+If $N$ is any norm on $\R^n$, there are constants $c,C>0$ with
+$c\norm{x}\leq N(x)\leq C\norm{x}$ for all $x$. Thus all norms on
+a fixed finite-dimensional real space give the same limits, topology,
+compact sets, and differentiability remainders.
+\end{theorem}
+\begin{proof}\mgWork{013}
+For $n>0$, the triangle inequality gives
+$N(x)\leq\sum_j\abs{x_j}N(e_j)\leq C\norm{x}$ with
+$C=\sum_jN(e_j)>0$. Therefore
+$\abs{N(x)-N(y)}\leq C\norm{x-y}$, so $N$ is Euclidean-continuous.
+The Euclidean unit sphere is compact. Its positive $N$-values have a positive
+minimum $c$. Homogeneity proves the lower bound, and the upper bound was
+already obtained. Each ball for either norm contains a suitable ball for the
+other; the stated consequences follow. In dimension zero take $c=C=1$.
+To see the remainder assertion, let $c\norm h\le N(h)\le C\norm h$
+and $d\norm y\le M(y)\le D\norm y$, with positive constants.
+On any approach set, $\norm{r(h)}\le\eps\norm h^k$ gives
+$M(r(h))\le D c^{-k}\eps N(h)^k$.
+In reverse the factor is $C^k/d$. Shrink balls by the same norm
+comparisons and rescale $\eps$. The same estimates work for any filter, that is, any collection of
+eventual sets containing the whole index set and closed under supersets
+and finite intersections. A limit means eventual membership in every
+neighborhood. This preserves little-oh for every integer $k\ge0$ and preserves the linear part of a derivative.
+The inequalities require no division by a possibly zero increment.
+\end{proof}
+
+\section{Connected domains and linear estimates}
+\family{K04.01.08}\family{K04.01.09}
+
+\begin{definition}[Connectedness and paths]\label{d04:01:connected-definition} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+Here a topological space has a family of open sets containing
+the empty and whole sets, closed under arbitrary unions and finite
+intersections. Use intersections for relative opens and open
+preimages for continuity. A space is connected if it is not the union of two disjoint, nonempty
+relatively open sets. A path in $A$ is a continuous map $[0,1]\to A$;
+the space is path connected if every pair of its points can be joined by a
+path. A polygonal path is a finite concatenation of line segments. A set is
+convex if it contains every segment with endpoints in it. A path connected
+space is simply connected if each loop can be continuously contracted to a
+point within the space while keeping its basepoint fixed. For a loop
+$\gamma$ based at $a$, this means a continuous $H:[0,1]^2\to A$
+with $H(0,t)=\gamma(t)$ and $H(1,t)=H(s,0)=H(s,1)=a$ for all $s,t$.
+The empty set has no separation and its pairwise path condition is
+vacuous. For a list of $m>0$ consecutive segments interpolate affinely
+on each successive subinterval of length $1/m$. The shared endpoint
+values give continuity. A list with one vertex gives a constant path.
+%
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Connectedness in Euclidean domains]\label{d04:01:connectedness}\mgFlag{014}\mgRule
+Continuous images of connected spaces are connected. Intervals in $\R$ are
+connected. A path connected space is connected. An open connected subset of
+$\R^n$ is polygonally connected. In particular convex sets are path connected.
+A continuous real-valued map on a connected space has the intermediate value
+property.
+\end{theorem}
+\begin{proof}\mgWork{014}
+A separation of an image pulls back to a separation. If an interval had a
+separation and $a<b$ lay in the two pieces, take the supremum of the points
+of the first piece in $[a,b]$; relative openness of whichever piece contains
+that supremum contradicts its defining property. A path joining points in
+different pieces of a separation would separate $[0,1]$ by preimages, so
+path connected implies connected. For open $U$, fix $a\in U$ and let $P$
+be the points polygonally reachable from $a$. A small ball about a point of
+$P$ lies in $P$ because balls are convex. A small ball about a point outside
+$P$ also stays outside $P$, since a segment from a reachable point of that
+ball would make its center reachable. Thus $P$ and its complement are
+relatively open; connectedness gives $P=U$. Convexity supplies a single
+segment. Finally a subset of $\R$ omitting a value between two of its points
+is separated by the two open half-lines at that value.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Connected components of an open set]\label{d04:01:components}\mgFlag{015}\mgRule
+For a point $a$ in a space $U$, let $C_a$ be the union of all connected
+subsets of $U$ containing $a$. This is the unique maximal connected subset
+containing $a$, called its connected component. The components partition $U$. For ambient $a\notin U$ the defining
+union is empty, hence open and polygonally connected in Euclidean space.
+Only points in $U$ index the partition. If $U\subset\R^n$ is open, every component is open and polygonally
+connected.
+\end{corollary}
+\begin{proof}\mgWork{015}
+The union of connected sets having a common point is connected: in a
+purported separation of the union, each constituent lies wholly in the
+piece containing that common point, leaving the other piece empty. Thus
+$C_a$ is connected and is maximal by its definition. If two components
+meet, their union is connected by the same argument with an intersection
+point; maximality makes them equal. Since every singleton is connected,
+the components cover $U$ and form a partition. Now suppose $U$ is open
+and $x\in C_a$. A sufficiently small ball about $x$ lies in $U$ and is
+connected by convexity. Its union with $C_a$ is connected, so maximality
+puts the whole ball in $C_a$. Thus $C_a$ is open, and
+\cref{d04:01:connectedness} makes it polygonally connected. Empty $U$
+has no components; the proof also covers the one-point space $\R^0$.
+\end{proof}
+\par\Needspace{33\baselineskip}
+\begin{definition}[Operator norm]\label{d04:01:operator-norm} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+For a linear map $A:\R^n\to\R^m$, set
+$\norm{A}=\sup_{\norm{v}\leq1}\norm{Av}$. If $n=0$ this is zero.
+For a $k$-linear map $T$ use the supremum of $\norm{T(v_1,\ldots,v_k)}$
+over $\norm{v_i}\leq1$; for $k=0$ this means the norm of its value.
+For $k>0$ in source dimension zero each slot is zero, so the
+multilinear map vanishes. For $k=0$ the empty tuple remains.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Linear and multilinear coordinate bridges]\label{d04:01:operator-estimates}\mgFlag{016}\mgRule
+All finite-dimensional linear and multilinear maps are continuous and have
+finite operator norm. For linear maps
+\[
+ \norm{Av}\leq\norm{A}\norm{v},\qquad
+ \norm{BA}\leq\norm{B}\norm{A}.
+\]
+For a $k$-linear map $T$,
+\[
+ \norm{T(v_1,\ldots,v_k)}\le \norm T\prod_{j=1}^k\norm{v_j}.
+\]
+If $A=(a_{ij})$, assigning zero to empty maxima, then
+\[
+ \max_{i,j}\abs{a_{ij}}\leq\norm{A}
+ \leq\Big(\sum_{i,j}a_{ij}^2\Big)^{1/2}
+ \leq\sqrt{mn}\max_{i,j}\abs{a_{ij}}.
+\]
+Consequently convergence and continuity in operator norm are equivalent to
+coordinate convergence and continuity. Analogous coordinate statements hold
+for each fixed multilinear order.
+\end{proposition}
+\begin{proof}\mgWork{016}
+Expanding in basis vectors expresses each output coordinate of a multilinear
+map as a finite sum of products of input coordinates; it is continuous by
+\cref{d04:01:continuous-operations}. Compactness of a product of finitely many
+unit balls (it is closed and bounded in its coordinate space) makes its norm
+bounded and its supremum attained. If all inputs are nonzero, divide
+each by its norm, apply the unit-ball bound and extract the product
+of norms by multilinearity. A zero input gives zero on both sides.
+For $k=0$ the empty product is one and the norm is the norm of
+the single value, so the estimate is equality.
+%
+The composition estimate follows by applying the linear estimate twice.
+For matrices, $\abs{a_{ij}}=\abs{(Ae_j)_i}\leq\norm{A}$;
+Cauchy--Schwarz applied separately to every row gives
+$\norm{Av}^2\leq\sum_{i,j}a_{ij}^2\norm{v}^2$. The final bound is a
+finite-sum comparison. For a multilinear map the same expansion bounds its
+norm by the sum of absolute coordinate coefficients, while each coefficient
+is bounded by its operator norm. Apply these bounds to differences. Finitely many coordinate
+conditions hold simultaneously on an eventual set, for any filter,
+so the convergence test works also for neighborhood filters, giving
+continuity for maps from any topological space. This proves the last assertions, including the zero-dimensional cases with empty coefficients.
+\end{proof}
+
+\source{Original finite-dimensional proofs; comparison passages checked:
+HUB 1.6, printed pp. 104--106 (PDF pp. 121--123), and Appendix A.3,
+printed pp. 713--714 (PDF pp. 730--731), including its finite-cover proof.
+HUB initially defines nonempty compact sets as closed and bounded; here
+the open-cover definition is used and the equivalence, including the empty
+case, is proved. FLE Chapters 1--2 were checked at contents level only.
+No general metric-space compactness theorem is admitted here.}
+
+%
+
+

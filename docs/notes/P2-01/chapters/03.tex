@@ -1,0 +1,2335 @@
+\chapter{Linear Elliptic Equations}\label{pde:elliptic-chapter}
+
+Except in the spectral sections, the functions and coefficients in this
+chapter are real. For a matrix field \(A\), ellipticity with constant
+\(\lambda>0\) means
+\[
+ \xi^{\mathsf T}A(x)\xi\geq \lambda|\xi|^2
+ \qquad(\xi\in\mathbb R^n)
+\]
+at almost every \(x\) for measurable coefficients, and at every \(x\)
+for continuous coefficients. In particular the antisymmetric part does
+not enter this inequality. The positive sign convention for a
+divergence-form realization is \(-\operatorname{div}(A\nabla)\). The
+classical maximum principle below uses a nondivergence operator with
+positive second-order coefficients and the opposite sign convention.
+
+\section{Coercive weak Dirichlet problems}\label{pde:E01}
+
+Write \(H^{-1}(\Omega)=(H_0^1(\Omega))'\), with duality denoted by
+\(\langle f,v\rangle\). The norm on \(H_0^1\) is the full \(H^1\) norm
+unless otherwise specified.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Coercive Dirichlet problem]\label{pde:elliptic-weak-dirichlet}\mgFlag{031}\mgRule
+Let \(\Omega\subset\mathbb R^n\) be bounded and open, \(n\geq1\).
+Let \(A\in L^\infty(\Omega;\mathbb R^{n\times n})\) be elliptic
+with constant \(\lambda>0\). For \(f\in H^{-1}(\Omega)\) there is
+exactly one \(u\in H_0^1(\Omega)\) satisfying
+\[
+ a(u,v):=\int_\Omega A\nabla u\cdot\nabla v
+       =\langle f,v\rangle \qquad(v\in H_0^1(\Omega)).
+\]
+It satisfies \(\|u\|_{H^1}\leq C_\Omega\lambda^{-1}
+\|f\|_{H^{-1}}\). If \(\Omega\) is Lipschitz and
+\(g\in H^{1/2}(\partial\Omega)\), there is exactly one \(H^1\)
+solution of the same equation with trace \(g\), and its \(H^1\)
+norm is bounded by
+\[
+ C_\Omega\bigl(\lambda^{-1}\|f\|_{H^{-1}}+
+ (1+\lambda^{-1}\|A\|_\infty)\|g\|_{H^{1/2}(\partial\Omega)}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{031}
+Take a slab \(a<x_1<b\) containing \(\Omega\). Extend a compactly
+supported smooth \(v\) by zero to the slab. On each coordinate line
+\(v(x_1,x')=\int_a^{x_1}\partial_1v(s,x')\,ds\).
+Cauchy--Schwarz followed by integration gives
+\(\|v\|_2\leq(b-a)\|\partial_1v\|_2\), hence the gradient norm is
+equivalent to the full norm on the closure of the tests.
+Completeness is inherited from the closed subspace \(H_0^1\) of
+\(H^1\). Here \(\|A\|_\infty\) uses the pointwise operator norm.
+Even without ellipticity, Cauchy--Schwarz bounds the form
+on \(H^1\times H^1\) by \(\|A\|_\infty\) times the two full
+norms. If the slab estimate bounds the full norm on \(H_0^1\)
+by \(C\ge1\) times the gradient norm, the full norm coercivity
+constant is at least \(\lambda/C^2\).
+In the gradient Hilbert norm the form has bound
+\(\|A\|_\infty\) and coercivity constant \(\lambda\).
+The nonsymmetric Lax--Milgram theorem gives the solution. Testing
+with \(u\) proves the estimate after applying the norm equivalence.
+
+On a Lipschitz domain the trace map has a bounded right inverse and
+kernel \(H_0^1\). If \(w\) lifts \(g\), solve
+\(a(z,v)=\langle f,v\rangle-a(w,v)\) for \(z\in H_0^1\) and put
+\(u=w+z\). The last bound follows from the bound for the homogeneous
+problem and that for the lift. Two choices of lift give solutions
+whose difference has zero trace and solves the homogeneous equation,
+so that difference vanishes.
+\end{proof}
+
+The trace and lifting theorems are the results in units 118 and 122 of
+\cite{P102}. The Hilbert theorem and the zero-boundary compactness
+framework use \cite[unit 074]{P106} and \cite[units 067, 099]{P102}. Compare
+\cite[Sections 6.2.1--6.2.2]{Evans},
+\cite[Sections 9.2.2--9.2.4]{RR}, and \cite[Section 8.2]{GT}.
+For symmetric \(A\) take any bounded open set and any
+\(w\in H^1(\Omega)\). On \(w+H^1_0(\Omega)\) the preceding
+zero-boundary argument applied to \(f-a(w,\cdot)\) gives
+a unique solution. In the trace setting take \(w\) to be
+the chosen lift. The functional is
+%
+%
+\[
+ J(w+z)=\tfrac12a(w+z,w+z)-\langle f,z\rangle,
+                  \qquad z\in H_0^1 .
+\]
+This pairing is defined even when \(f\) acts only on \(H_0^1\).
+Replacing \(w\) by \(w+q\), \(q\in H^1_0\), replaces \(z\)
+by \(z-q\) at the same point, so the new energy is the old one
+plus \(\langle f,q\rangle\). For any variation
+\(v\in H_0^1\), its increment at the solution is
+\(\tfrac12a(v,v)\) by the variational equation, so the solution is
+its unique minimizer. For nonsymmetric \(A\) the quadratic
+derivative uses the symmetric part of \(A\), so we use the
+variational equation directly.
+
+\section{Weak Neumann data and constants}\label{pde:E02}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Neumann compatibility]\label{pde:elliptic-neumann}\mgFlag{032}\mgRule
+Let \(\Omega\) be a nonempty bounded connected Lipschitz open subset
+of \(\mathbb R^n\), let \(f\in L^2(\Omega)\), and let
+\(g\in H^{-1/2}(\partial\Omega)\). A weak solution of
+\(-\Delta u=f,\ \partial_\nu u=g\) means \(u\in H^1(\Omega)\) with
+\[
+ \int_\Omega\nabla u\cdot\nabla v
+  =\int_\Omega fv+\langle g,\gamma v\rangle
+   \qquad(v\in H^1(\Omega)),
+\]
+where \(\gamma\) is the trace. A solution exists exactly when
+\(\int_\Omega f+\langle g,1\rangle=0\).
+It is unique modulo constants and its representative of mean zero
+satisfies
+\[
+ \|u\|_{H^1}\leq C_\Omega
+ \bigl(\|f\|_{2}+\|g\|_{H^{-1/2}(\partial\Omega)}\bigr).
+\]
+For the quotient norm on \(H^1/\mathbb R\) the same estimate holds.
+\end{theorem}
+
+\begin{proof}\mgWork{032}
+The constant test \(v=1\) proves necessity. On the closed mean-zero
+subspace of \(H^1\), the gradient norm is equivalent to the full
+norm. Indeed, otherwise there would be a sequence of mean zero,
+unit \(L^2\) norm, and gradients tending to zero. Rellich compactness
+gives a strongly \(L^2\) convergent subsequence. Its limit has mean
+zero and norm one, and its distributional gradient is zero.
+A function with zero distributional gradient is constant on a
+connected open set: it is constant on each ball after local
+mollification, and overlapping balls identify the constants.
+Indeed on a fixed smaller ball the mollifications are constants
+converging in \(L^1\), so their limit is a constant there.
+A chain of overlapping balls identifies the local constants
+and a countable subcover gives the a.e. assertion.
+This contradicts the two conditions on the limit.
+The trace bound and Cauchy--Schwarz make the displayed right-hand
+side a bounded functional on the mean-zero Hilbert space.
+Lax--Milgram supplies a unique solution in that space and the
+estimate. Subtracting the mean from any \(v\in H^1\) changes
+neither side by compatibility, giving the full test class. The
+difference of any two solutions has gradient zero by testing with
+itself and is constant.
+There is just one mean-zero representative since
+\(0<|\Omega|<\infty\). Its norm bounds the quotient norm
+\(\inf_{c\in\mathbb R}\|u-c\|_{H^1}\), in fact with equality
+by orthogonality to the constants in the full inner product.
+
+The flux identification for a given solution does not require
+connectedness. Compactly supported tests give \(\operatorname{div}\nabla u=-f\).
+The weak normal trace in Section~\ref{pde:C02}, applied to
+\(\nabla u\), is the functional on traces given by
+\(\int_\Omega\nabla u\cdot\nabla v-\int_\Omega fv\).
+Surjectivity of the trace then identifies that functional with \(g\).
+\end{proof}
+
+Connectedness is used to identify the zero-gradient space.
+On a finite disjoint union of nonempty bounded connected
+Lipschitz open sets \(\Omega_i\) take separate traces and data
+\(g_i\). Restriction identifies \(H^1\) with the finite Hilbert
+sum of the component spaces. Indeed compact interior tests split
+into compact interior tests on the components, so weak derivatives
+glue, and the squared norms add. This includes touching closures.
+Testing by one on \(\Omega_i\) and zero elsewhere gives the
+necessary conditions \(\int_{\Omega_i}f+\langle g_i,1\rangle=0\).
+Conversely solve on each component and sum the test identities.
+All solutions then differ by one independent constant per component.
+See \cite[Section 9.4.1]{RR},
+%
+%
+%
+\cite[Chapter 5, Section 7]{TaylorI}, and the mean-zero Poincaré
+and trace theorems in units 118, 119, 122 and 123 of \cite{P102}.
+
+\section{The classical maximum and Hopf principles}\label{pde:E03}
+
+\mgSet{\mgFlag{033}\mgRule Propagation of an interior maximum\\*\mgFlag{034}\mgRule Weak maximum and comparison principles}
+\begin{theorem}[Classical comparison]\label{pde:elliptic-max}
+Let \(\Omega\) be a bounded connected open set and
+\[
+ Lu=a^{ij}u_{ij}+b^iu_i+cu ,
+\]
+where repeated indices are summed, \(a^{ij}=a^{ji}\), the
+coefficients are continuous in \(\Omega\), the principal matrix
+is uniformly positive definite, and \(c\leq0\).
+If \(u\in C^2(\Omega)\cap C(\bar\Omega)\) and \(Lu\geq0\), then
+\[
+ \sup_\Omega u\leq\max\{0,\sup_{\partial\Omega}u\}.
+\]
+If \(u\) attains a global maximum over \(\Omega\) at an interior
+point and the maximum is nonnegative, \(u\) is constant.
+For \(c=0\) the boundary bound is \(\sup_{\partial\Omega}u\)
+and the strong conclusion has no sign restriction.
+For \(u,v\) both in the stated class, \(Lu\geq Lv\) and
+\(u\leq v\) at the boundary
+imply \(u\leq v\) in the domain.
+\end{theorem}
+
+\begin{proof}\mgWork{034}
+If the open set is empty the order assertions are vacuous and
+both real suprema are taken to be zero. Otherwise denote the
+positive ellipticity constant by \(\lambda\).
+First suppose the coefficients are bounded. Choose \(k>0\) so large
+that \(\lambda k^2-\|b\|_\infty k-\|c\|_\infty>0\).
+Then \(L(e^{kx_1})>0\). For every \(\epsilon>0\) the perturbed
+function \(u+\epsilon e^{kx_1}\) has strictly positive \(L\), so it
+cannot have a positive interior maximum. At such a maximum the
+gradient is zero, the Hessian is negative semidefinite, and its
+contraction with the positive principal matrix, plus the zero-order
+term, is nonpositive. Applying this to the perturbed function and
+letting \(\epsilon\downarrow0\) gives the weak bound. For \(c=0\)
+no interior maximum of the strict perturbation is possible at any
+height, which proves the sharper bound.
+
+\mgWork{033}Here is a local barrier argument for the strong conclusion. Suppose
+\(M=\max_\Omega u\) is attained and put \(w=M-u\geq0\).
+Then \(Lw=cM-Lu\leq0\), also for an arbitrary \(M\) if \(c=0\).
+If both the zero set of \(w\) and the set \(w>0\) are nonempty,
+there is a ball \(B_R(y)\) on which \(w>0\), whose closure lies in
+\(\Omega\) and whose sphere contains a zero \(z\) of \(w\).
+To construct it, take a boundary point of \(\{w>0\}\) in
+\(\Omega\), choose \(y\) in that set sufficiently close to the
+point, and take its distance to the zero set as radius. The
+distance is attained on a compact ball inside \(\Omega\).
+On the annulus \(R/2<|x-y|<R\), set
+\(\psi=e^{-k|x-y|^2}-e^{-kR^2}\). Its \(L\) is positive for \(k\)
+large. Indeed, after division by \(e^{-k|x-y|^2}\), it is bounded
+below by
+\[
+ 4k^2\lambda(R/2)^2-2k\|\operatorname{tr}a\|_\infty
+ -2kR\|b\|_\infty-\|c\|_\infty
+\]
+on this annulus. Take \(\epsilon>0\) with \(w\geq\epsilon\psi\)
+on the inner sphere, using compactness and \(w>0\) there.
+This comparison also holds on the outer sphere since \(\psi=0\).
+The bounded-coefficient weak principle applied to
+\(\epsilon\psi-w\) proves it in the annulus. At \(z\) the estimate
+gives a strictly positive one-sided inward slope for \(w\),
+whereas its gradient at its interior minimum vanishes.
+This contradiction proves the strong principle using only local
+coefficient bounds.
+
+Finally, when the coefficients are merely continuous in the open
+domain, any violation of the desired weak bound yields a global
+maximum on the compact closure attained in the interior, with the
+sign required above. Constancy contradicts the boundary values.
+The last assertion follows by applying the bound to \(u-v\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Hopf boundary inequality]\label{pde:elliptic-hopf}\mgFlag{035}\mgRule
+Suppose \(Lu\geq0\), \(u\in C^2(\Omega)\cap C(\bar\Omega)\),
+and \(z\in\partial\Omega\) has an interior tangent ball. Assume the
+coefficients are bounded near \(z\) in that ball, with uniform
+ellipticity, and \(c\leq0\). If \(u(z)>u(x)\) in the ball and
+\(u(z)\geq0\), then
+\[
+ \liminf_{h\downarrow0}\frac{u(z)-u(z-h\nu)}{h}>0,
+\]
+where \(\nu\) is the outward radial direction of the tangent ball
+at \(z\). For \(c=0\) the sign restriction on \(u(z)\) is absent.
+In particular the outward directional derivative is positive if
+it exists. At a differentiable boundary point with a tangent ball
+this direction is the outward unit normal.
+\end{corollary}
+
+\begin{proof}\mgWork{035}
+Use \(w=u(z)-u\), positive in the ball, and the same annular
+barrier. One may first reduce to a smaller interior ball tangent
+at \(z\), to have bounded coefficients on the annulus. The weak
+principle uses continuity on its closure. On the inward normal
+segment \(\psi(z-h\nu)/h\to2kR e^{-kR^2}>0\).
+The comparison \(w\ge\epsilon\psi\) therefore gives the lower
+limit at least \(2\epsilon kR e^{-kR^2}\). Only the hypotheses
+in this smaller ball are used. If \(N\) is the outward unit
+normal at a differentiable boundary point, every direction \(d\)
+with \(\nu\cdot d<0\) enters the ball for small positive steps.
+Differentiating the local defining inequality for the domain at
+the point gives \(N\cdot d\le0\). By continuity the same holds
+for \(\nu\cdot d=0\) and for its negative direction, so \(N\)
+is parallel to \(\nu\). Taking \(d=-\nu\) fixes \(N=\nu\).
+\end{proof}
+
+Compare \cite[Sections 3.1--3.2]{GT} and
+\cite[Sections 4.1.1--4.1.2]{RR}. The usual bounded connected
+\(C^1\) domain version is a special case of the maximum principle.
+The geometric hypothesis in the Hopf assertion is an additional
+interior sphere condition.
+
+\section{Weak comparison and a local energy estimate}\label{pde:E04}
+
+\mgSet{\mgFlag{036}\mgRule Positive parts in \(H^1\)}
+For \(v\in H^1\) the function \(v^+=\max\{v,0\}\) is in \(H^1\),
+with \(\nabla v^+=1_{\{v>0\}}\nabla v\).
+\mgWork{036}Indeed, approximate the positive-part function by smooth
+functions with derivatives in \([0,1]\), equal to zero on the
+negative half-line, whose derivatives tend to \(1_{\{s>0\}}\).
+Take \(p_\epsilon(s)=\int_0^s\theta(r/\epsilon)\,dr\), where
+\(0\le\theta\le1\) is smooth, zero on \((-\infty,0]\) and one
+on \([1,\infty)\). Then \(|p_\epsilon(v)|\le |v|\), which
+works on open sets of arbitrary measure. In this argument the
+smooth scalar compositions fix zero.
+The chain rule for a smooth scalar function with bounded derivative
+follows by approximation of \(v\) by smooth functions, using the
+bounded derivative and dominated convergence on the limiting
+gradient. Passing to the limit proves the formula. Applying it
+also to \(-v\) shows \(\nabla v=0\) almost everywhere on \(\{v=0\}\).
+These formulas give continuity of positive part in \(H^1\):
+for a strongly convergent sequence, take an almost everywhere
+convergent subsequence, use the gradient formula on the limit
+gradient, and use that gradient's vanishing on the zero set.
+The subsequence criterion gives continuity for the sequence.
+On a bounded Lipschitz open set first compose smooth restrictions
+with \(p_\epsilon\). Trace compatibility gives
+\(\gamma(p_\epsilon(v))=p_\epsilon(\gamma v)\) there.
+Pass to \(\epsilon=0\) by the gradient convergence above and
+dominated convergence in boundary \(L^2\), then approximate an
+arbitrary \(v\) by smooth restrictions in \(H^1\).
+Trace continuity and the scalar Lipschitz bound give
+\(\gamma(v^+)=(\gamma v)^+\). Thus \(\gamma u\le\gamma v\)
+implies \((u-v)^+\in H^1_0\) by the trace kernel.
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Weak divergence-form comparison]\label{pde:elliptic-weak-max}\mgFlag{037}\mgRule
+Let \(\Omega\) be bounded and open, with bounded elliptic \(A\)
+and \(0\leq c\in L^\infty\). Suppose \(u\in H^1(\Omega)\),
+\(u^+\in H_0^1(\Omega)\), and
+\[
+ \int_\Omega A\nabla u\cdot\nabla\phi+cu\phi\leq0
+ \qquad(0\leq\phi\in C_c^\infty(\Omega)).
+\]
+Then \(u\leq0\) almost everywhere. In particular weak sub- and
+supersolutions for \(-\operatorname{div}(A\nabla)+c\) compare
+if their difference has positive part in \(H_0^1\), a condition
+guaranteed by ordered traces on a Lipschitz boundary.
+\end{theorem}
+
+\begin{proof}\mgWork{037}
+Nonnegative smooth compactly supported tests are dense in the
+nonnegative cone of \(H_0^1\). To see this, take compactly
+supported smooth approximants, pass to their positive parts,
+and mollify each positive part within its distance from the
+boundary, using a nonnegative kernel and choosing the \(j\)-th
+mollification error below \(1/j\) in \(H^1\). The left side
+is continuous in the \(H^1_0\) test by the coefficient bounds
+and Cauchy--Schwarz. The inequality therefore holds for every
+nonnegative such test. This extension works on any open set
+without ellipticity or a sign on \(c\). Under our hypotheses
+we may take in particular \(u^+\). The chain rule gives
+\(\lambda\|\nabla u^+\|_2^2+\int c(u^+)^2\leq0\).
+The slab inequality from Section~\ref{pde:E01} gives \(u^+=0\).
+Apply the same reasoning to the difference for comparison.
+Subtract the inequalities first on nonnegative smooth tests,
+where a common right side cancels, and then extend the resulting
+inequality. This never requires the source to act on arbitrary
+\(H^1\) functions.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Caccioppoli inequality]\label{pde:elliptic-caccioppoli}\mgFlag{038}\mgRule
+If \(u\in H^1_{\mathrm{loc}}(\Omega)\),
+\(-\operatorname{div}(A\nabla u)=f\) weakly,
+\(A\) is bounded and elliptic on a neighborhood of the support
+of \(\eta\in C_c^\infty(\Omega)\), and \(f\in L^2_{\mathrm{loc}}\),
+then
+\[
+ \int_\Omega \eta^2|\nabla u|^2
+ \leq C\int_\Omega|\nabla\eta|^2 |u|^2
+     +\frac{2}{\lambda}\int_\Omega |\eta^2 f u|.
+\]
+Here \(C\) depends only on the local bound for \(A\) and \(\lambda\).
+\end{proposition}
+
+\begin{proof}\mgWork{038}
+Choose an open neighborhood of \(\supp\eta\) compactly
+contained in the region of the coefficient bounds. There
+\(\nabla(\eta^2u)=\eta^2\nabla u+2\eta u\nabla\eta\).
+The product extends by zero in \(H^1\) since it vanishes near
+the edges. Mollify with sufficiently small supports, keeping
+all tests inside the same neighborhood. Both sides pass to
+the limit by Cauchy--Schwarz, making \(\eta^2u\) admissible. The term
+%
+\(2\int \eta u A\nabla u\cdot\nabla\eta\) is bounded in absolute
+value by \(\frac{\lambda}{2}\int \eta^2|\nabla u|^2\)
+plus \(\frac{2\|A\|_\infty^2}{\lambda}
+\int|\nabla\eta|^2|u|^2\). Move the first term to the left and
+bound the source pairing by its absolute integral.
+Division by \(\lambda/2\) gives \(C=4M^2/\lambda^2\) for any
+local operator norm bound \(M\) on \(A\).
+\end{proof}
+
+See \cite[Sections 8.1 and 8.6]{GT}. This argument needs the
+Sobolev truncation and no pointwise derivative at an extremum.
+
+\section{Interior second derivatives in \texorpdfstring{\(L^2\)}{L2}}\label{pde:E05}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Interior \(H^2\) estimate]\label{pde:elliptic-interior-h2}\mgFlag{039}\mgRule
+Let \(A\) be locally Lipschitz and locally uniformly elliptic in
+\(\Omega\), and let \(u\in H^1_{\mathrm{loc}}(\Omega)\) solve
+\(-\operatorname{div}(A\nabla u)=f\) with
+\(f\in L^2_{\mathrm{loc}}(\Omega)\). Then \(u\in
+H^2_{\mathrm{loc}}(\Omega)\). If \(\Omega'\Subset\Omega''
+\Subset\Omega\) are open, then
+\[
+ \|u\|_{H^2(\Omega')}\leq C
+   \bigl(\|u\|_{H^1(\Omega'')}+\|f\|_{L^2(\Omega'')}\bigr).
+\]
+The constant depends on the nested sets and the corresponding
+coefficient and ellipticity bounds. Symmetry is unnecessary.
+\end{theorem}
+
+\begin{proof}\mgWork{039}
+A finite cover of \(\overline{\Omega''}\) gives common size
+and ellipticity bounds. A Lebesgue number for the cover gives
+one Lipschitz bound for nearby pairs. For more distant points
+use twice the size bound divided by the separation threshold.
+Choose \(0\leq\eta\leq1\) smooth, equal to one on a neighborhood
+of \(\bar\Omega'\) and supported in \(\Omega''\). All translates
+below are taken small enough to stay in \(\Omega''\) on the
+supports of the tests. For one coordinate \(e_k\) write
+\[
+ D_h v(x)=\frac{v(x+he_k)-v(x)}{h}.
+\]
+Use \(-D_{-h}(\eta^2 D_hu)\) as a weak test. It is a compactly
+supported \(H^1\) function for each nonzero \(h\). Discrete
+integration by parts from Section~\ref{pde:C04} gives
+\[
+ \int D_h(A\nabla u)\cdot\nabla(\eta^2D_hu)
+       =-\int f D_{-h}(\eta^2D_hu).
+\]
+Put \(X_h=\|\eta D_h\nabla u\|_2\) and
+\(Y=\|u\|_{H^1(\Omega'')}\). In the product difference,
+\[
+ D_h(A\nabla u)=A(x+he_k)D_h\nabla u+(D_h A)\nabla u.
+\]
+The first part against \(\eta^2D_h\nabla u\) gives at least
+\(\lambda X_h^2\). The remaining three products after expanding
+\(\nabla(\eta^2D_hu)\) are bounded by \(C(X_hY+Y^2)\).
+Here one uses the Lipschitz bound for \(D_h A\) and the
+difference bound for \(D_hu\) in terms of \(\nabla u\).
+For the right-hand side the same difference bound, now on the
+extended compactly supported function \(\eta^2D_hu\), gives
+\[
+ \bigl|\textstyle\int f D_{-h}(\eta^2D_hu)\bigr|
+       \leq C\|f\|_2(X_h+Y).
+\]
+Absorbing terms linear in \(X_h\) yields
+\(X_h\leq C(Y+\|f\|_2)\) uniformly for small \(h\).
+Thus the coordinate difference quotients of each component of
+\(\nabla u\) are bounded in \(L^2(\Omega')\). The local inverse
+difference-quotient criterion identifies their weak limits as
+the corresponding distributional derivatives, with the same
+bounds. Including the original \(H^1\) norm gives the estimate.
+Indeed restriction to any smaller open set restricts all
+distributional identities, by extending compact tests by zero,
+and cannot increase the derivative-sum Hilbert norm. Mixed
+derivatives commute on tests, so the recovered components give
+one \(H^2\) graph. If each second component has norm at most \(K\),
+the full norm is at most \(N_2(Y+K)\) where \(N_2\) counts
+multi-indices through order two. In isolation this argument
+needs only \(L^2\) representatives of the function and its first
+and successive second distributional derivatives on an open
+set. If all their individual norms are at most \(B\), the full
+norm is bounded by \(N_2 B\). Likewise, a common bound \(K\)
+for the small coordinate quotients of the first derivatives
+on \(\Omega'\Subset\Omega''\) already suffices for the
+\(N_2(Y+K)\) bound, independently of the equation.
+The proof uses just the
+equation and the indicated \(H^1,L^2\) data on \(\Omega''\).
+\end{proof}
+
+This is the interior argument in \cite[Section 6.3.1]{Evans}.
+Compare \cite[Section 9.5.1]{RR} and \cite[Section 8.3]{GT}.
+The estimate uses no derivative of \(f\).
+
+\section{The \texorpdfstring{\(C^{1,1}\)}{C(1,1)} Dirichlet boundary}\label{pde:E06}
+
+\mgSet{\mgFlag{040}\mgRule Second derivatives in a boundary chart\\*\mgFlag{041}\mgRule Global \(H^2\) estimates and lifted data}
+\begin{theorem}[Global Dirichlet \(H^2\) estimate]\label{pde:elliptic-global-h2}
+Let \(\Omega\) be bounded with \(C^{1,1}\) boundary, let \(A\)
+be real symmetric, bounded, Lipschitz, and uniformly elliptic
+on \(\Omega\). Suppose \(f\in L^2(\Omega)\) and \(u\in H_0^1(\Omega)\)
+satisfies \(-\operatorname{div}(A\nabla u)=f\) weakly. Then
+\[
+ u\in H^2(\Omega),\qquad
+ \|u\|_{H^2(\Omega)}\leq C
+    \bigl(\|f\|_{L^2(\Omega)}+\|u\|_{H^1(\Omega)}\bigr).
+\]
+The constant depends on the domain and the coefficient bounds,
+including the ellipticity constant.
+\end{theorem}
+
+\begin{proof}\mgWork{040}
+We give the local estimate with two spatial radii. At a boundary
+point \(p\), for sufficiently small \(R>0\) we will find
+\(0<\rho<R\) such that
+\[
+ \|u\|_{H^2(\Omega\cap B(p,\rho))}
+ \le C\left(\|u\|_{H^1(\Omega\cap B(p,R))}
+              +\|f\|_{L^2(\Omega\cap B(p,R))}\right).
+\]
+The radii and the constant can be fixed before choosing the
+coefficient field with the stated bounds or the data. To localize
+in the original variables take \(B(p,R)\) inside the full chart
+and a smooth cutoff supported there and equal to one on a smaller
+ball. Choose the flat balls below inside the inverse image of this
+smaller ball. This choice keeps the right side local.
+Near each boundary point rotate coordinates and write the domain as
+\(x_n>\varphi(x')\) with \(\varphi\in C^{1,1}\).
+On a small half-cylinder use \(x=F(y)=(y',y_n+\varphi(y'))\).
+Both \(F,F^{-1}\) are \(C^{1,1}\), the Jacobian determinant is
+one, and both differential matrices are bounded. The weak
+equation for \(w=u\circ F\) has matrix
+\[
+ B(y)=DF(y)^{-1}A(F(y))\,DF(y)^{-\mathsf T}
+\]
+and source \(f\circ F\). This follows by the \(H^1\) chain rule
+and change of variables, first for smooth approximations and then
+in \(H^1\). The transformed matrix is Lipschitz, bounded and
+elliptic with controlled constants. The bottom trace of \(w\)
+is zero, by the trace transformation or approximation from
+\(C_c^\infty(\Omega)\).
+
+Here are the coordinate details. For any bi-Lipschitz change
+\(F:V\to U\) of open patches, with respective Lipschitz bounds
+\(L_F,L_G\) for \(F,G=F^{-1}\), we have
+\[
+ \partial_j(u\circ F)
+  =\sum_i(\partial_i u)\circ F\,\partial_j F_i,\qquad
+ \|u\circ F\|_{H^1(V)}
+ \le L_G^{n/2}\max(1,L_F)\|u\|_{H^1(U)} .
+\]
+For smooth \(u\) use a.e. differentiability and change of
+variables, with \(|\det DG|\le L_G^n\). Interior smooth
+approximation and this bound give the general case, including
+independence of representatives. The inverse gives the converse
+bound. In particular the componentwise bound
+\((1+n)L_G^{n/2}(1+n L_F)\) also works, since \(n\ge1\).
+This is the bound used in the formal coordinate estimates,
+with \(F,G\) interchanged for the inverse. The preceding
+sharper estimate uses the Euclidean norm of the gradient.
+For a graph shear and its inverse one may take both Lipschitz
+bounds to be \(\sqrt{2}(1+\operatorname{Lip}\varphi)\)
+by the triangle inequality. If \(DF\) is Lipschitz, apply the same rule to each
+\(\partial_i u\) and multiply by the bounded Lipschitz entries
+of \(DF\). The product rule yields
+\[
+ D^2(u\circ F)=DF^{\mathsf T}(D^2u\circ F)DF
+                  +\sum_i(\partial_i u)\circ F\,D^2F_i .
+\]
+Thus the \(H^2\) bound depends only on dimension and the indicated
+chart bounds, also for the inverse if \(DG\) is Lipschitz.
+All these arguments restrict to arbitrary open subpatches.
+The graph translation preserves volume in either direction
+by integration on vertical lines, and rigid motions do too.
+This applies to every measurable subset by inserting its indicator.
+For an arbitrary subset, take Borel supersets with measures
+approaching its outer measure. The chart homeomorphism and its
+inverse transport these covers to Borel covers of the same
+measure, so outer measure is preserved in both directions.
+Testing in physical coordinates by a compact interior test
+composed with \(G\) is legitimate by compact \(H^1\)
+approximation. The gradient transformation on both factors
+then gives precisely the displayed equation for \(w\).
+This step only needs a volume-preserving bi-Lipschitz chart,
+bounded continuous coefficients and the weak identity.
+Indeed the a.e. inverse chain rule follows by discarding the
+null exceptional sets for the two derivatives and their
+images. Restricting to a physical open subpatch and its
+preimage preserves the change-of-variables identity, by
+inserting the patch indicator. Even the restriction of the
+equation itself only needs a.e. agreement of the gradients
+and sources there.
+
+For clarity let \(J=DG\circ F\), \(D=A\circ F\). Then
+\((JDJ^{\mathsf T}\xi)\cdot\zeta=(DJ^{\mathsf T}\xi)
+\cdot J^{\mathsf T}\zeta\), preserving symmetry. If
+\(\|A\|\le M_A\), \(\operatorname{Lip} A\le L_A\),
+\(\operatorname{Lip} DG\le H_G\), the bounds are
+\[
+ \begin{aligned}
+ \|B\|&\le L_G^2M_A,\\
+ \operatorname{Lip} B&\le
+  2L_G M_A H_G L_F+L_G^2 L_A L_F,\\
+ (B\xi)\cdot\xi&\ge
+    \theta|\xi|^2/\max(1,L_F)^2 .
+ \end{aligned}
+\]
+Indeed subtract the two products one factor at a time, and
+use \(\xi=DF^{\mathsf T}J^{\mathsf T}\xi\) for the last line,
+where \(\theta\) is the physical ellipticity constant.
+In general \(JE=I\) gives \(|\xi|\le\|E\||J^{\mathsf T}\xi|\),
+and, for \(\|J\|,\|K\|\le N\), \(\|A\|,\|D\|\le M\),
+\[
+ \|JAJ^{\mathsf T}-KDK^{\mathsf T}\|
+ \le 2NM\|J-K\|+N^2\|A-D\|.
+\]
+These algebraic bounds need no regularity of a chart.
+
+Translate the flat base point to zero. Choose a flat ball
+\(B_{4d}\) inside the coordinate neighborhood whose positive
+half maps into \(\Omega\cap B(p,R)\). By continuity of \(G\)
+and the local graph description, choose \(\rho\) with
+\(G(\Omega\cap B(p,\rho))\subset B_d^+\), where
+\(B_a^+=B_a\cap\{y_n>0\}\). Choose smooth cutoffs \(0\le\eta,\chi\le1\),
+the first equal to one on \(B_d\) and supported in \(B_{2d}\),
+the second equal to one on \(B_{3d}\) and supported in \(B_{4d}\).
+For \(|h|<d/2\) all translates of \(\supp\eta\) used below stay
+in \(B_{3d}\).
+
+Let \(Z\) be \(\chi w\) in \(B_{4d}^+\) and zero elsewhere.
+Pull back compact smooth approximants of \(u\in H^1_0(\Omega)\)
+and multiply by \(\chi\). Each resulting function is in \(H^1\)
+with support away from the bottom and curved edge and can be
+mollified inside. Hence \(\chi w\in H^1_0(B_{4d}^+)\).
+In general bounded Lipschitz multiplication preserves \(H^1_0\)
+by this same compact approximation, with
+\(\|\nabla(av)\|_2\le\|a\|_\infty\|\nabla v\|_2+
+\operatorname{Lip}(a)\|v\|_2\).
+For a multiplier of size \(M\) and Lipschitz bound \(L\),
+summing the function and component estimates gives the full
+bound \((1+n)(M+L)\|v\|_{H^1}\). One can use just the norm
+on an open set containing the relative support. Indeed the
+product and all its derivatives vanish elsewhere. For this
+last estimate it suffices that the product formulas hold
+a.e. with the stated bounds on the multiplier and its
+differential.
+Zero extension of compact approximants preserves the full norm
+and extends their gradients by zero, so the same is true in
+the limit. Thus \(Z\in H^1(\mathbb R^n)\),
+\(\|Z\|_{H^1}\le C_Z\|w\|_{H^1(B_{4d}^+)}\), and
+\(\nabla Z=\nabla w\) on \(B_{3d}^+\) by locality.
+Its derivatives are also integrable by compact support.
+
+Conversely a whole-space \(H^1\) function zero below the plane
+restricts to \(H^1_0\) of the upper half-space. Cut off at large
+radii, translate upwards by \(\epsilon\), then mollify within
+\(\epsilon/2\). These operations converge in \(H^1\) successively.
+For support strictly inside the curved edge the approximants stay
+inside that edge for sufficiently small translations and smoothing.
+This also works after any compact cutoff whose support above the
+plane lies in the test region, by translating the original
+function upwards before multiplying by that cutoff.
+
+If \(n\ge2\), write \(D_h\) in any tangential direction \(e_k\)
+for \(0<|h|<d/2\) and put \(z=\eta^2D_h Z\).
+Both \(z\) and \(-D_{-h}z\) vanish below the plane and their
+supports miss the curved edge, so the latter is an admissible
+test. Equivalently its pushforward belongs to \(H^1_0(\Omega)\)
+by the same approximation. Extend the local flux
+\(P=B\nabla w\) by zero as an \(L^2\) field. With \(q=f\circ F\)
+the whole-space difference identity gives
+\[
+ \int_{\mathbb R^n}D_hP\cdot\nabla z
+      =-\int_{B_{4d}^+}qD_{-h}z .
+\]
+This step uses only the weak flux identity and admissibility,
+so applies to any such \(L^2\) flux and source. In the upper
+support the shifted flux has its original values, and on the
+lower side \(\nabla z=0\). There is no boundary contribution.
+In fact any whole-space \(H^1\) test vanishing below the plane
+has an admissible tangential quotient on the half-space, with
+gradient the quotient of its gradient. This includes the
+zero function by convention at step zero. For the local test
+\(D_h z\), its compact support and that support shifted by
+\(-he_k\) must fit in the ambient patch. Thus the displayed
+identity, using \(D_{-h}z\), needs the shift by \(+he_k\).
+The flux pairing can equally be summed over coordinates,
+since zero extension commutes with each projection.
+The weighted expansion itself is pointwise. For any field \(g\)
+with flux \(Bg\), put \(p=\eta D_h g\). If the test gradient
+is \(\eta^2 D_h g+2\eta b\,e\), its pairing with the flux
+quotient equals
+\[
+ (B(\cdot+he_k)p+\eta(D_hB)g)\cdot(p+2b\,e).
+\]
+It suffices that this holds on a patch with valid translates
+and that the gradient vanish off it.
+
+Let \(M,L,\lambda_0\) bound the size and Lipschitz constant of
+\(B\) and its ellipticity from below, respectively. Put
+\(G_0=\|\nabla\eta\|_\infty\), \(Y=\|w\|_{H^1(B_{4d}^+)}\),
+\(D_0=(1+C_Z)Y+\|q\|_2\) and
+\(X=\|\eta D_h\nabla w\|_{L^2(B_{2d}^+)}\).
+We have \(\|D_hZ\|_2\le C_ZY\) and
+\(\|D_{-h}z\|_2\le X+2G_0C_ZY\).
+Expanding \(D_hP=B(\cdot+he_k)D_h\nabla w+(D_hB)\nabla w\)
+on the upper support therefore yields
+\[
+ \begin{aligned}
+ \lambda_0 X^2
+ &\le LYX+2MG_0 C_ZYX+2LG_0 C_ZY^2\\
+ &\quad+\|q\|_2(X+2G_0 C_ZY)\\
+ &\le (1+L+2MG_0+2LG_0+2G_0)(XD_0+D_0^2).
+ \end{aligned}
+\]
+If \(X>D_0\) divide by \(X\), and otherwise use \(X\le D_0\).
+In either case
+\[
+ X\le\left(1+\frac{2(1+L+2MG_0+2LG_0+2G_0)}{\lambda_0}\right)D_0 .
+\]
+Only agreement of gradients with \(Z\) on the translated patch
+was needed. Each scalar component quotient on \(B_d^+\) has
+this bound. Take a weakly convergent subsequence there. For each
+compact interior test the shifted test stays inside for all
+sufficiently small steps, identifying the limit by discrete
+integration by parts. This gives the derivatives on the entire
+smaller half-ball, even though it touches the plane.
+Here are the precise localization variants. Compact support in
+any given compact subset of the full physical chart is sufficient.
+First choose an interior chart cutoff equal to one there. Pull
+back the cut-off approximants as above, extend by zero outside the
+chart in the upper half-space and pass in \(H^1\). The pullback
+bound is uniform in the original function. The limit is supported
+almost everywhere on the inverse image of the specified compact
+set by preservation of null sets. For a localized cutoff one
+needs the original function only on an open patch containing
+the interior part of that cutoff support. Its product estimate
+uses the norm on this patch alone. On any smaller flat open set
+where the cutoff is one the resulting extension agrees with the
+pullback, including its gradient by locality.
+
+More generally take nested open sets \(U\subseteq S\subseteq
+W\subseteq V\) in the upper half-space and a smooth compact
+ambient cutoff \(0\le\eta\le1\), equal to one on \(U\) with
+upper support in \(S\). Suppose all small tangential translates
+of \(S\) stay in \(W\), and those of the full cutoff support
+stay in an ambient open set whose upper part lies in \(V\).
+Use any whole-space extension \(Z\) vanishing with its gradient
+below the plane, with \(\nabla Z=\nabla w\) on \(W\),
+integrable tangential derivatives and
+\(\|Z\|_{H^1}\le C_Z\|w\|_{H^1(V)}\).
+The same translated test is admissible by the upward approximation
+on its translated compact support. The energy calculation and
+weak-limit test above use exactly these inclusions, with \(U\)
+in place of \(B_d^+\). In fact \(U,S,W,V\) may extend below
+the plane under these same support and translate assumptions.
+The gradient of \(w\) vanishes below the plane on \(W\) by
+agreement with \(Z\), so its tangential difference on the lower
+part of \(S\) is zero almost everywhere. The test and its gradient
+also vanish there. Consequently the identical bound holds on the
+whole of \(S\). To pass from a weighted vector quotient on \(S\)
+to a scalar quotient on \(U\), use \(\eta=1\) on \(U\) and bound
+each coordinate by the Euclidean length. This last step works for
+any direction whose translate stays in the larger patch.
+In particular one can take the upper
+parts of balls of radii \(a\) and \(2a\) centered at any point,
+with cutoff supported in the closed ball of radius \(3a/2\).
+Tangential steps of modulus less than \(a/4\) keep the needed
+supports inside the larger ball. This proves the same estimate
+also in these local versions. The middle support region
+can be taken of finite measure by intersecting it with a
+large ball containing the support. In the ball version one
+may use the open ball of radius \(7a/4\) for this region.
+The weak-limit argument uses only a uniform component bound
+on the smaller open set. Testing on each compact subset
+requires no fixed distance of that entire set from the boundary.
+Mixed distributional derivatives commute. The weak equation now gives
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\[
+ \partial_n(B_{nn}\partial_n w)
+   =-f\circ F-\sum_{(i,j)\ne(n,n)}\partial_i(B_{ij}\partial_jw)
+       \quad\hbox{in }L^2 .
+\]
+Every term on the right is \(L^2\) by the tangential result and the
+Lipschitz product rule. Since \(B_{nn}\geq\lambda_0>0\), its
+reciprocal is Lipschitz. Multiplication by this reciprocal in the
+one-direction Sobolev product rule gives \(\partial_{nn}w\in L^2\),
+with the claimed bound. For the directional product rule work on
+boxes compactly contained in the open set. Testing first by
+products of transverse and one-variable tests, then using Fubini
+and a countable dense set of the latter, identifies the weak
+derivative on almost every parallel line. Locally integrable
+functions with that directional derivative locally integrable
+have absolutely continuous representatives on those segments.
+The one-variable product rule thus passes back by Fubini whenever
+the product and its proposed derivative are locally integrable.
+A partition of unity gives the rule on the open set.
+For a multiplier of size \(M\) and Lipschitz constant \(L\)
+the derivative bound is \(M\|\partial_i v\|_2+L\|v\|_2\).
+
+In particular, if \(\partial_i(bv)=R_1\) with \(b\ge\lambda_0>0\)
+Lipschitz and \(v,R_1\in L^2\), apply the rule to \(b^{-1}(bv)\).
+This gives
+\(\partial_i v=(R_1-(\partial_i b)v)/b\).
+With \(b=B_{nn}\), \(v=\partial_n w\), and \(K\) bounding each
+recovered mixed or tangential derivative, it follows that
+\[
+ \|\partial_{nn}w\|_2\le\lambda_0^{-1}
+       \big(\|q\|_2+n^2(MK+LY)+LY\big).
+\]
+For \(n=1\) the tangential sum is empty. Directly,
+\(\|u''\|_2\le\theta^{-1}(\|f\|_2+L_A\|u'\|_2)\)
+on any open subset of the line with these bounds, irrespective
+of boundary conditions. In higher dimensions the full graph
+bound follows by adding the derivative estimates as in
+Section~\ref{pde:E05}. Explicitly add the right side of
+the normal estimate to \(Y+K\) and multiply by \(N_2\).
+Using a restricted function, one may replace \(Y\) throughout
+by the looser \((1+n)\) times its original norm. This argument
+works for arbitrary nested open patches with the indicated
+tangential quotient bounds, or directly given tangential
+derivatives. The normal recovery and the one-dimensional
+argument do not require symmetry.
+%
+%
+%
+%
+
+\mgWork{041}Pullback and pushforward preserve \(H^2\) locally under a
+\(C^{1,1}\) coordinate change: the first derivatives transform
+by the \(H^1\) chain rule and the resulting coefficient matrices
+have bounded weak first derivatives, giving the second-order
+product rule. Thus each small boundary chart gives an \(H^2\)
+bound in the original coordinates. A finite boundary cover and
+an interior compact region, where Section~\ref{pde:E05} applies,
+give the global estimate. All second derivatives obtained locally
+are restrictions of the corresponding distributions, so they
+agree on the overlaps.
+The graph norm squared is bounded by the sum of the squared
+local norms over this finite cover. For the boundary estimates
+use the inverse coordinate bound on the smaller physical open
+set and the forward \(H^1\) bound on the larger set. Every
+restriction here is by interior tests and requires no extra
+regularity of the edges of the patches.
+\end{proof}
+
+\begin{corollary}[A lifted boundary value]\label{pde:elliptic-h2-lift} {\small\sffamily\color{MGgreen}\mgSee{041}.}\enspace
+Under the domain and coefficient hypotheses of the global estimate,
+if \(w\in H^2(\Omega)\) is prescribed as a lift and \(u-w\in H_0^1\),
+then any weak solution
+of \(-\operatorname{div}(A\nabla u)=f\in L^2\) is in \(H^2\).
+Its estimate has the additional term \(C\|w\|_{H^2}\).
+In particular the gradients have \(H^{1/2}\) boundary traces.
+\end{corollary}
+
+\begin{proof}
+Apply the homogeneous estimate to \(u-w\) with source
+\(f+\operatorname{div}(A\nabla w)\in L^2\) and add \(w\).
+Indeed \(\|\Div(A\nabla w)\|_2\le
+ n^2(M_A+L_A)\|w\|_{H^2}\) by the product rule above.
+Thus \(\|u\|_{H^2}\le C(\|f\|_2+\|u\|_{H^1}+\|w\|_{H^2})\).
+For every \(i\),
+\(\|\Tr\partial_i u\|_{H^{1/2}}\le
+ \|\Tr\|\,\|\partial_i u\|_{H^1}\le
+ (1+n)\|\Tr\|\|u\|_{H^2}\), including the counting trace for \(n=1\).
+The trace assertion is the \(H^1\) trace theorem applied to
+each weak first derivative.
+\end{proof}
+
+Grisvard's Theorem 2.4.2.5 gives the \(C^{1,1}\) comparison
+with the zero lower coefficients, \(p=2\), and zero boundary
+data \cite[pp. 124--125]{Grisvard}. The \(C^2\) boundary argument
+in \cite[Section 6.3.2]{Evans} and the corresponding arguments
+in \cite[Section 9.5.2]{RR} and \cite[Section 8.4]{GT} are
+useful comparisons. The Lipschitz control of the transformed
+coefficients is exactly what the difference estimate uses.
+
+\section{The interior Poisson Schauder estimate}\label{pde:E07}
+
+Write \([g]_{\alpha;U}=\sup_{x\ne y\in U}
+ |g(x)-g(y)|/|x-y|^\alpha\), and use the ordinary Hölder
+norms obtained by adding the relevant supremum norms.
+All the Hölder exponents below satisfy \(0<\alpha<1\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Cancellation on Hölder data]\label{pde:elliptic-holder-kernel}\mgFlag{045}\mgRule
+In \(\mathbb R^m\), let \(K\) be smooth off the origin,
+homogeneous of degree \(-m\), with zero spherical mean.
+For \(g\in C_c^{0,\alpha}(\mathbb R^m)\), the principal value
+\(Tg(x)=\operatorname{pv}\int K(x-y)g(y)\,dy\) exists and is
+\(C^{0,\alpha}\). If the support is in a fixed ball, its
+\(C^{0,\alpha}\) norm is bounded by a constant times that of \(g\).
+The constant depends on \(\alpha\), the ball, and bounds of
+\(K,\nabla K\) on the unit sphere.
+\end{lemma}
+
+\begin{proof}\mgWork{045}
+Take \(m\ge1\), with real or complex scalars. Homogeneity bounds
+\(|K(z)|\le A|z|^{-m}\) and
+\(|\nabla K(z)|\le B|z|^{-m-1}\) by the corresponding sphere bounds.
+On every annulus with positive inner radius \(K\) is integrable
+and its integral is zero by polar coordinates. This uses counting
+measure on \(S^0\). Thus the integral truncated to \(|x-y|>\epsilon\)
+is absolutely convergent and tends to
+\[
+ Tg(x)=\int_{\mathbb R^m}K(z)
+        \big(g(x-z)-\boldsymbol{1}_{\{|z|<1\}}g(x)\big)\,dz .
+\]
+The latter integral converges absolutely by the following bounds.
+On \(|x-y|<1\) subtract \(g(x)\); integration in radius is then
+bounded by \(C[g]_\alpha\int_0^1 r^{\alpha-1}\,dr\).
+On the complement the absolute integral is at most \(C\|g\|_1\).
+To compare distinct \(x,x'\), put \(h=|x-x'|\) and split at
+\(B_{2h}(x)\). In this ball, subtract \(g(x)\) for the first kernel
+and \(g(x')\) for the second. The two integrals so obtained are
+bounded by \(C[g]_\alpha h^\alpha\), since \(B_{2h}(x)\subset
+B_{3h}(x')\). One may make these subtractions over the entire
+space in the following sense: take radial large cutoffs, then
+let their radii tend to infinity. Each subtracted constant has
+integral zero for concentric annuli, and shifting the outer
+center by \(h\) changes its integral by \(O(h/R)\) at radius \(R\).
+Thus the difference on the complement of \(B_{2h}(x)\) is the
+sum of the integrals of
+\[
+ \bigl(K(x-y)-K(x'-y)\bigr)(g(y)-g(x))
+ \quad\hbox{and}\quad
+ (g(x')-g(x))K(x'-y).
+\]
+The first is bounded by
+\(C[g]_\alpha h\int_{2h}^\infty r^{\alpha-2}\,dr\).
+The integral of \(K(x'-y)\) on this complement, in the stated
+limit, is bounded independently of \(h\): subtract the zero
+radial integral of \(K(x-y)\), and bound the difference by
+\(Ch\int_{2h}^\infty r^{-2}\,dr\).
+In both far estimates the segment joining the kernel arguments
+stays at distance at least \(|x-y|/2\) from zero, so the gradient
+bound applies. These estimates work for every \(h>0\) and give
+\([Tg]_\alpha\le C(m,\alpha,A,B)[g]_\alpha\).
+Only the supremum estimate uses a support bound, via
+\(\|g\|_1\le |\supp g|\|g\|_\infty\).
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[The Newtonian Hessian]\label{pde:elliptic-newton-hessian}\mgFlag{046}\mgRule
+For \(n\geq2\), let \(\Phi\) be the fundamental solution of
+\(-\Delta\) in Section~\ref{pde:L01} and put
+\(\sigma=|S^{n-1}|\). Then
+\[
+ D_iD_j\Phi=\operatorname{pv}K_{ij}-\frac{\delta_{ij}}{n}\delta_0,
+ \qquad
+ K_{ij}(x)=\frac1{\sigma}
+      \left(\frac{n x_ix_j}{|x|^{n+2}}-
+                       \frac{\delta_{ij}}{|x|^n}\right).
+\]
+If \(F\in C_c^{0,\alpha}\), its Newtonian potential \(\Phi*F\)
+is \(C^{2,\alpha}_{\mathrm{loc}}\).
+On a fixed bounded set its \(C^{2,\alpha}\) norm is bounded
+in terms of the set, a bound for the support, and \(\|F\|_{C^{0,\alpha}}\).
+\end{lemma}
+
+\begin{proof}\mgWork{046}
+Away from the origin \(\partial_i\Phi=-x_i/(\sigma|x|^n)\).
+This locally integrable expression is also the first distributional
+derivative. On integrating by parts outside \(B_\epsilon\), the
+inner boundary error is bounded by
+\(C\epsilon^{n-1}|\Phi(\epsilon)|\|\phi\|_\infty\), which tends
+to zero also in dimension two.
+Its distributional derivative \(D_j\) is found by integration by
+parts outside \(B_\epsilon(0)\). The boundary term is minus
+\[
+ \frac1{\sigma}\int_{S^{n-1}}\theta_i\theta_j
+                                      \phi(\epsilon\theta)\,dS_\theta
+\]
+against a test \(\phi\), since the normal to the punctured region
+on the inner sphere is \(-\theta\).
+It tends to \(-\delta_{ij}\phi(0)/n\). The ordinary derivative
+away from zero is \(K_{ij}\), whose spherical mean vanishes
+by \(\int\theta_i\theta_j\,dS=\sigma\delta_{ij}/n\).
+Reflection in one coordinate kills the off-diagonal moments.
+Permutations equate the diagonal ones, whose sum is \(\sigma\).
+For the principal value, subtract \(\phi(0)\) on the unit ball.
+The remaining integrand there is bounded by
+\(C|x|^{1-n}\|\nabla\phi\|_\infty\), and the outer integral is
+bounded on each fixed test support by \(C\|\phi\|_\infty\).
+This gives a continuous test functional.
+The identity follows. The trace of this Hessian is \(-\delta_0\),
+consistent with the sign of the fundamental solution.
+
+For the potential we use real data and assign zero to the
+kernel \(K_{ij}\) at its singular point, which has measure
+zero. Absolute convergence and continuity of the potential
+alone hold for compactly supported data satisfying a Hölder
+bound with any positive exponent. Indeed on compact sets of
+evaluation points we may truncate the kernel to one fixed
+ball and use boundedness and uniform continuity of the data.
+For the potential, local integrability of \(\Phi\) and \(\nabla\Phi\)
+on bounded sets, including the logarithm when \(n=2\), bounds its
+size and first derivatives there. The Hessian convolution is
+\(T_{ij}F-\delta_{ij}F/n\), where \(T_{ij}\) is the operator of
+the preceding lemma. To see the equality, convolve the punctured
+kernels first, and use the uniform \(O(\epsilon^\alpha)\) bound
+on the omitted small-ball integrals after subtracting \(F(x)\).
+This also identifies the distributional derivative by testing
+and taking the limit. The convolution and its first derivatives
+are continuous, by continuity of translations in \(L^1\) of
+the locally truncated kernels. Continuous distributional
+derivatives agree with the classical derivatives: locally mollify,
+use uniform convergence of the function and of the specified
+derivative, and pass to the limit in the fundamental theorem of
+calculus on coordinate segments. Applying this argument twice
+gives the assertion. When \(n=1\), \(D^2\Phi=-\delta_0\),
+and for \(v=\Phi*F\) we have
+\[
+ v'(x)=\tfrac12\left(\int_x^\infty F(y)\,dy
+                         -\int_{-\infty}^x F(y)\,dy\right),
+ \qquad v''=-F .
+\]
+If \(\supp F\subset[-R,R]\), then on \([-L,L]\)
+we have \(|v|\le R(L+R)\|F\|_\infty\),
+\(|v'|\le R\|F\|_\infty\), and \([v'']_\alpha\le[F]_\alpha\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Interior Schauder estimate for Poisson]\label{pde:elliptic-poisson-schauder}\mgFlag{047}\mgRule
+Suppose \(u\in C^2(\Omega)\), \(f\in C^{0,\alpha}_{\mathrm{loc}}(\Omega)\),
+and \(-\Delta u=f\). Then \(u\in C^{2,\alpha}_{\mathrm{loc}}(\Omega)\).
+For bounded open \(\Omega'\Subset\Omega''\subset\Omega\),
+with \(\Omega''\) open and possibly unbounded,
+\[
+ \|u\|_{C^{2,\alpha}(\Omega')}
+   \leq C\bigl(\|u\|_{C^0(\Omega'')}+
+                      \|f\|_{C^{0,\alpha}(\Omega'')}\bigr)
+\]
+whenever the right-hand side is finite. In particular one may use
+the norms on \(\Omega\) when they are finite.
+\end{theorem}
+
+\begin{proof}\mgWork{047}
+Choose a smooth compact cutoff \(\chi\) in \(\Omega''\) equal to
+one on an intermediate neighborhood of \(\bar\Omega'\).
+The zero extension \(F=\chi f\) is globally Hölder, with norm
+controlled by the cutoff and the norm of \(f\) on \(\Omega''\).
+Inside \(\Omega''\) use the product inequality. Across its
+boundary a nonzero value of \(F\) is separated from outside
+points by the positive distance of \(\supp\chi\) to the complement.
+Taking the trace of the potential Hessian gives
+\(-\Delta(\Phi*F)=F\), since the ordinary kernels sum to zero
+and the contact terms sum to \(-F\).
+The Newtonian lemma gives the \(C^{2,\alpha}\) estimate of its
+potential \(w\) on bounded sets. Since \(u-w\) is harmonic
+where \(\chi=1\), the interior estimates in Section~\ref{pde:L03}
+bound its derivatives through order three on a neighborhood
+of \(\bar\Omega'\) by its supremum on a slightly larger
+neighborhood. Nearby pairs can be joined by segments staying
+in that smaller neighborhood, yielding the required Hölder
+bound for second derivatives there. For pairs farther apart
+use the supremum bound on the derivatives. The theorem follows
+by addition.
+\end{proof}
+
+On concentric balls the unit-scale proof rescales to a bound on
+\(B_r\) from \(B_{2r}\) with the left-hand terms
+\[
+ \|u\|_\infty+r\|Du\|_\infty+
+ r^2\|D^2u\|_\infty+r^{2+\alpha}[D^2u]_\alpha
+\]
+and right-hand terms
+\(\|u\|_\infty+r^2\|f\|_\infty+r^{2+\alpha}[f]_\alpha\).
+Indeed \(u(a+rX)\) has source \(r^2f(a+rX)\), and each spatial
+derivative adds a factor \(r\), each H\"older seminorm a factor
+\(r^\alpha\).
+In two dimensions one scales the equation and applies the unit
+estimate, so no additive logarithmic constant is required.
+Compare \cite[Section 4.3]{GT}.
+
+\section{The Poisson \texorpdfstring{\(W^{2,p}\)}{W(2,p)} model}\label{pde:E08}
+
+Use the Riesz operators with multiplier \(-i\xi_j/|\xi|\).
+Their \(L^p\) bounds for \(1<p<\infty\) are proved in units 053, 063, 075 and 084
+of \cite{P102}. The choice of Fourier normalization leaves
+these multipliers unchanged.
+
+\mgSet{\mgFlag{048}\mgRule The whole-space \(L^p\) estimate\\*\mgFlag{049}\mgRule Newton potentials of compact \(L^p\) data\\*\mgFlag{050}\mgRule The local \(W^{2,p}\) estimate}
+\begin{theorem}[Whole-space and local \(W^{2,p}\) estimates]\label{pde:elliptic-poisson-w2p}
+%
+For \(1<p<\infty\) and \(u\in C_c^\infty(\mathbb R^n)\),
+\[
+ \|D^2u\|_{L^p(\mathbb R^n)}
+     \leq C_{n,p}\|\Delta u\|_{L^p(\mathbb R^n)} .
+\]
+If \(u,f\in L^p_{\mathrm{loc}}(\Omega)\) and
+\(-\Delta u=f\) as distributions, then \(u\in W^{2,p}_{\mathrm{loc}}(\Omega)\).
+For \(\Omega'\Subset\Omega''\Subset\Omega\),
+\[
+ \|u\|_{W^{2,p}(\Omega')}
+ \leq C\bigl(\|f\|_{L^p(\Omega'')}+\|u\|_{L^p(\Omega'')}\bigr).
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{048}
+For the whole-space estimate the Fourier multiplier gives
+\(D_iD_j u=R_iR_j(-\Delta u)\). This identity holds first in
+\(L^2\) by Plancherel and then with both sides interpreted as
+\(L^p\) functions, using the same Riesz operators on \(L^2\cap L^p\).
+The representation holds for arbitrary complex Schwartz
+functions, since taking two coordinate derivatives or the
+negative sum of the diagonal derivatives in that class
+gives the ordinary Hessian entries or negative Laplacian.
+In dimension zero this last identification simply uses the
+empty sum. The symbol product is
+\[
+ \frac{-i\xi_i}{|\xi|}\frac{-i\xi_j}{|\xi|}\,4\pi^2|\xi|^2
+       =(2\pi i\xi_i)(2\pi i\xi_j)
+\]
+off the null frequency origin. The right side uses the
+Schwartz derivative rule. Each transform on \(L^2\cap L^p\)
+is the common extension from smooth test functions, by
+simultaneous approximation in both norms and uniqueness of
+limits in measure on bounded sets. After the first transform
+the result still belongs to both spaces, so this applies twice.
+Only agreement with the respective \(L^2\) multipliers
+on the intersection is needed, so any such bounded extensions
+give the same formula. Summing the component \(L^p\) bounds
+first controls the sum of their norms.
+Real functions can be embedded isometrically into complex \(L^p\).
+The pointwise Euclidean norm of all Hessian entries is bounded by
+their absolute sum, so the component estimates give the stated
+bound by Minkowski's inequality.
+For \(n=1\) the estimate is immediate.
+
+\mgWork{049}For the local assertion, we first identify the Hessian of the
+potential on a compactly supported smooth source.
+The fundamental solution is tempered, by local integrability
+and at most linear growth outside the unit ball. Away from the
+frequency origin the relation \(-\Delta\Phi=\delta_0\) gives
+the multiplier \(-\xi_i\xi_j/|\xi|^2\) for \(D_iD_j\Phi\).
+There is no additional distribution supported at the frequency
+origin. Indeed, \(D_iD_j\Phi\) is homogeneous of degree \(-n\)
+as a distribution in physical space. This follows by scaling
+\(\Phi\) and differentiating twice. In dimension two the
+additive constant in the scaling of \(\log|x|\) disappears.
+The inverse transform of the bounded homogeneous degree-zero
+multiplier is also homogeneous of degree \(-n\).
+Their difference is a polynomial, since its Fourier transform
+is supported at the single point zero. For this last fact, a
+distribution supported at one point has finite order on a fixed
+compact neighborhood. Subtract the Taylor jet of that order
+from a test and multiply the remainder by cutoffs shrinking
+to the point. The seminorms of the remainder through that order
+then tend to zero, so only the Taylor jet contributes. This
+expresses the distribution as a finite sum of delta derivatives.
+A polynomial homogeneous of the negative degree \(-n\) is zero.
+Thus for smooth compactly supported \(F\)
+\[
+ D_iD_j(\Phi*F)=R_iR_jF .
+\]
+The contact term of the preceding Hessian lemma is part of this
+distributional identity.
+Here convolution with compact smooth \(F\) multiplies the
+tempered transform by \(\widehat F\), and the same twice-applied
+\(L^2\cap L^p\) identification applies. In one dimension this
+reads \(R_1^2F=-F\), in agreement with \(\Phi''=-\delta_0\).
+
+More generally let \(F\) vanish a.e. off a compact set \(A\),
+with \(F\in L^p\), \(1\le p\le\infty\). For compact \(D\)
+and \(k\in L^1_{\rm loc}\), the absolute convolution on \(D\)
+is bounded in \(L^p\) by
+\(\|k\|_{L^1(D-A)}\|F\|_p\), by truncating \(k\) and using Young's
+inequality. Exhaustion proves absolute convergence a.e.
+Applied to differences this proves convergence in \(L^p(D)\)
+for any sequence converging in \(L^p\) with the same compact
+support bound, even for \(p=\infty\) if norm convergence is
+given. This kernel argument also holds on the one-point
+space in dimension zero. Apply
+this to \(\Phi\) and its locally integrable first derivatives.
+Testing and using Fubini identifies their convolutions as the
+potential \(v\) and its weak first derivatives. Thus on
+each bounded open set the potential belongs to \(W^{1,p}\)
+with norm controlled by \(\|F\|_p\), including both endpoints. Indeed all tests
+have bounded support and \(F\in L^1\). Testing the translated
+fundamental solution also gives
+\[
+ \int v(x)(-\Delta\varphi(x))\,dx
+ =\int F(y)\left(\int\Phi(x-y)(-\Delta\varphi(x))\,dx\right)dy
+ =\int F\varphi .
+\]
+For \(1\le p<\infty\) approximate every such \(F\) by
+convolution with nonnegative smooth unit-mass mollifiers
+supported in balls of radii at most one shrinking to zero.
+Translation continuity and averaging give convergence in \(L^p\),
+also for \(p=1\). No norm convergence at infinity is assumed.
+The supports stay in \(A+\overline B_1\), with
+\(\|F_k\|_p\le\|F\|_p\). For \(1<p<\infty\) on each bounded open \(D\) the
+lower-order bound just proved and the global Hessian bound for
+the approximants give \(\|v\|_{W^{2,p}(D)}\le C\|F\|_p\)
+upon passing to the limit.
+
+\mgWork{050}Now choose a compact cutoff in \(\Omega''\) equal to one on a
+neighborhood of \(\bar\Omega'\) and let \(F\) be the cutoff times
+\(f\), extended by zero. Approximate \(F\) in \(L^p\) by smooth
+\(F_k\) supported in a common compact set, and set \(v_k=\Phi*F_k\).
+On each fixed bounded region the local \(L^1\) norms of
+\(\Phi,\nabla\Phi\), truncated to cover all relevant differences
+of points, and Young's inequality make \((v_k)\) Cauchy in
+\(W^{1,p}\) there. Their Hessians are Cauchy in \(L^p\) by the
+Riesz bound. The limit \(v=\Phi*F\) is locally \(W^{2,p}\),
+with the indicated local bound by \(\|F\|_p\), and
+\(-\Delta v=F\). The distribution \(u-v\) is harmonic near
+\(\bar\Omega'\). Weyl's lemma and the harmonic derivative
+estimates of Sections~\ref{pde:L02}--\ref{pde:L03} bound its
+derivatives through order two on \(\Omega'\) by an \(L^1\)
+norm on a slightly larger bounded neighborhood. Hölder's
+inequality controls this by the corresponding \(L^p\) norm of
+\(u\) and \(v\). Adding the estimates proves the result.
+\end{proof}
+
+Compare \cite[Chapter 9]{GT} and the Fourier method in
+\cite[Section 4.3.1]{Evans}. For the local constant-coefficient
+assertion the distribution need not have an initial \(W^{1,p}\)
+representative.
+
+\section{Variable-coefficient Schauder theory}\label{pde:E09}
+
+In this section \(L=a^{ij}D_iD_j+b^iD_i+c\) has a symmetric
+uniformly positive principal matrix. We give the a priori
+estimates before using them to solve the Dirichlet problem.
+The flat-boundary estimate also records why simply reflecting
+the source oddly can lose Hölder regularity.
+
+\mgSet{\mgFlag{051}\mgRule A harmonic lift on the half-space\\*\mgFlag{052}\mgRule Constant coefficients at a flat boundary}
+\begin{lemma}[Constant coefficients at a flat boundary]\label{pde:elliptic-flat-schauder}
+%
+For the Laplacian in \(B_{2r}^+=B_{2r}(0)\cap\{x_n>0\}\),
+let \(u\in C^2(B_{2r}^+)\) be continuous up to the flat face,
+vanish there, and satisfy \(\Delta u=f\) with \(f\) Hölder
+up to that face. Then the scaled estimate following
+Theorem~\ref{pde:elliptic-poisson-schauder} holds on \(B_r^+\)
+including its flat face whenever the indicated outer supremum
+and source norms are finite. Derivatives on the face are taken
+from within the closed half-space.
+%
+Both this estimate and the interior ball estimate hold for a
+constant symmetric positive definite matrix in place of the
+identity, with constants controlled by its ellipticity and
+upper bounds.
+\end{lemma}
+
+\begin{proof}\mgWork{052}
+Scale to \(r=1\). When \(n=1\), integrating the equation twice
+bounds the second derivatives and their Hölder seminorm, and a
+first difference bounds the first derivative. Indeed for
+\(0\le x\le1\) Taylor's formula with step \(1/2\) gives
+\(|u'(x)|\le4\|u\|_\infty+\|f\|_\infty/4\), with the derivative
+at zero obtained by integrating the continuous second derivative.
+Suppose \(n\geq2\).
+Reflect the source \emph{evenly}, cut it off in \(B_2\) with a
+cutoff equal to one on \(B_{3/2}\), and solve the resulting
+whole-space Poisson equation by the Newtonian potential with
+the sign for \(\Delta\). This gives a \(C^{2,\alpha}\) function
+\(w\) on \(B_2\), with its norm bounded by the given source norm.
+To correct its trace, choose a compactly supported
+\(g\in C^{2,\alpha}(\mathbb R^{n-1})\) equal to \(w(x',0)\)
+on the disk of radius \(3/2\), using a cutoff in the disk of
+radius \(2\).
+
+\leavevmode\mgWork{051}\ignorespaces We detail the half-space harmonic lift of \(g\).
+For \(m=n-1\), write
+\[
+ P_t(z)=c_m\,\frac{t}{(t^2+|z|^2)^{(m+1)/2}},\qquad t>0,
+\]
+where \(c_m\) makes the integral one. It is harmonic in
+\((z,t)\) for \(t>0\), as is seen by differentiating the
+fundamental solution in the normal direction. Scaling gives
+\(\int |z|^\alpha P_t(z)\,dz=C_{m,\alpha}t^\alpha\).
+To verify these assertions put \(\gamma=(m+1)/2\). Integrate
+\[
+ (1+|z|^2)^{-\gamma}
+ =\frac1{\Gamma(\gamma)}\int_0^\infty
+ s^{\gamma-1}e^{-s}e^{-s|z|^2}\,ds
+\]
+in \(z\). Tonelli and the Gaussian integral give
+\(\pi^{m/2}\Gamma(1/2)/\Gamma(\gamma)\), so
+\(c_m=\Gamma(\gamma)/\pi^\gamma\). The radial moment at
+infinity is controlled by \(\int_1^\infty r^{\alpha-2}\,dr\)
+and the kernel is bounded near zero at unit height. Dilation
+now proves the moment formula and shows that the mass outside
+each fixed neighborhood of zero tends to zero as \(t\downarrow0\).
+On each compact interval of positive heights the kernel and
+its derivatives through order two are bounded by
+\(C(1+|z|)^{-m-1}\), justifying differentiation and the
+Fourier derivative rule below.
+For the Fourier phase \(e^{-2\pi i z\cdot\xi}\), its
+multiplier in \(z\) is \(e^{-2\pi t|\xi|}\):
+harmonicity gives the scalar ordinary differential equation
+\(\partial_{tt}\widehat P_t=(2\pi|\xi|)^2\widehat P_t\), the
+probability normalization gives boundedness, and the
+approximate-identity property gives initial value one.
+The zero frequency is constant one. In particular
+\(P_t*P_s=P_{t+s}\) by uniqueness of the \(L^1\) transform
+and continuity. For any bounded H\"older function \(b\),
+\(P_t*b\) is uniformly Hölder in \(x'\) by integration
+against this probability kernel, and
+\[
+ \|P_{t+s}*b-P_t*b\|_\infty
+       \leq \|P_s*b-b\|_\infty\leq C[b]_\alpha s^\alpha .
+\]
+These estimates include the limit at \(t=0\).
+Explicitly the lift has value \(b(x')\) for \(t\le0\) when
+viewed as a function on all of space. The estimates give
+continuity there from both sides, but the normal derivatives
+at zero below are taken only within the upper half-space.
+Likewise the Riesz kernel is assigned zero at the origin.
+Changing the horizontal and vertical coordinates successively
+gives the joint estimate. At positive heights, differentiate
+the kernel for bounded H\"older data. Locally in \((x',t)\)
+the kernel \(P_t(x'-y)\) and its derivatives through order
+two are bounded by \(C(1+|y|)^{-m-1}\), by the formula above
+and a positive lower bound for \(t\). This proves joint
+differentiability and harmonicity by dominated convergence.
+
+For \(g\in C^1_c(\mathbb R^m)\) use the equivalent integrand
+\(P_t(y)g(x'-y)\) to obtain
+\(\partial_j(P_t*g)=P_t*(\partial_j g)\) in a horizontal
+direction, also as a derivative of the full lift at height
+\(t>0\). For \(g\in C^2_c(\mathbb R^m)\) the same reasoning
+gives a \(C^2\) horizontal slice with
+\(\partial_i\partial_j(P_t*g)=P_t*(\partial_i\partial_j g)\).
+The difference quotients in each step are dominated by
+\(P_t(y)\) times the corresponding derivative bound.
+The second formula requires care for rougher data. For
+instance, if \(m=1\) and a smooth compactly supported cutoff
+\(\chi\) equals one near the origin, the distributional
+second derivative of \(\chi(x)|x|\) contains \(2\delta_0\),
+which a pointwise calculation off zero misses.
+
+For the rest of this lift argument take \(g\in C_c^{2,\alpha}\)
+on the boundary plane and put \(h(x',t)=P_t*g(x')\).
+Its first and second tangential derivatives are the extensions
+of the corresponding derivatives of \(g\). Put
+\(\Lambda b=\sum_{i=1}^m R_iD_ib\). For compactly supported
+\(C^{1,\alpha}\) functions \(b\) this is bounded Hölder
+by Lemma~\ref{pde:elliptic-holder-kernel}, since the Riesz
+kernels are odd homogeneous kernels of degree \(-m\).
+Here \(R_i\) uses \(c_m z_i/|z|^{m+1}\), including
+\(1/(\pi z)\) when \(m=1\). For \(D_i b\in L^2\) the ordinary
+truncations converge in \(L^2\) to the multiplier
+\(-i\xi_i/|\xi|\) applied to \(D_i b\), by the Riesz transform
+theorem of \cite[unit 084]{P102}. Their pointwise limit exists everywhere
+by subtraction of \(D_i b(x')\) near zero and integrability
+of \(r^{\alpha-1}\). A subsequence therefore identifies that
+H\"older representative with the multiplier almost everywhere.
+Thus the symbol of \(\Lambda\) is \(2\pi|\xi|\), since
+\(D_i\) has symbol \(2\pi i\xi_i\).
+The multiplier identity gives
+\(\partial_t h=-P_t*\Lambda g\) and
+\(\partial_t D_jh=-P_t*\Lambda D_jg\). These identities
+can first be read in \(L^2\) by Plancherel, and then pointwise
+for \(t>0\) by continuity. Finally
+\(\partial_{tt}h=-P_t*\Delta' g\).
+It follows from the kernel estimates that all second
+derivatives extend Hölder continuously to the closed
+half-space, with bounds controlled by the compact
+\(C^{2,\alpha}\) datum. In particular, at \(t=0\) the inward
+normal derivative is \(-\Lambda g\), the outward one is
+\(\Lambda g\), and the mixed derivatives are \(-\Lambda D_jg\).
+The limiting first derivatives
+identify the classical up-to-boundary derivatives by the
+fundamental theorem of calculus on one-sided segments.
+For a segment on the face one first translates it to height
+\(\epsilon\), integrates there and passes to the limit. For
+normal segments let the lower endpoint descend to zero.
+The same argument applied to the first derivatives identifies
+the second ones. Thus \(h(\cdot,0)=g\) and
+\(\|h\|_{C^{2,\alpha}}\le C\|g\|_{C^{2,\alpha}}\) on the
+closed half-space, allowing dependence on a support radius
+for \(g\).
+This constructs the desired lift without a vanishing
+assumption on the source at the plane.
+
+Now \(u-w+h\) is harmonic on \(B_{3/2}^+\) with zero flat
+boundary value. Its odd reflection is harmonic across the
+plane. Indeed, for each small ball centered on the plane,
+solve the full-ball harmonic Dirichlet problem using the
+continuous odd boundary data of the reflected function.
+The solution is odd by uniqueness, vanishes on the plane,
+and agrees with the original harmonic function in the
+upper half-ball by comparison. The ball Poisson result of
+Section~\ref{pde:L05} justifies this reflection argument.
+Interior harmonic derivative estimates on the reflected
+function, added to the bounds for \(w,h\), prove the flat
+estimate.
+
+For a constant positive matrix, a linear change of
+coordinates turns its second-order operator into the
+Laplacian. A subsequent rotation takes the transformed flat
+plane into a coordinate plane. The change and its inverse
+have norm controlled by the two ellipticity bounds. In fact
+if \(\lambda I\le A\le MI\), use \(x=A^{1/2}y\) before the
+rotation, so the two bounds are \(\sqrt M\) and
+\(1/\sqrt\lambda\). In transformed coordinates the distance
+from the image of the smaller ball to the exterior of the
+larger full ellipsoid is at least \(1/\sqrt M\) at unit scale.
+Take \(\delta=1/(32\sqrt M)\). For a point in the smaller
+image use the interior balls of radii \(\delta,2\delta\)
+about it, unless there is a plane and its height is less
+than \(2\delta\). In that case use plane-centered half-balls
+of radii \(4\delta,8\delta\) about its projection. Each
+outer patch stays in the larger image and the inner patch
+contains both points of any pair at distance below \(\delta\)
+starting there. The local estimates give the
+%
+%
+%
+seminorm for close pairs, and their supremum bounds give it
+for pairs farther apart. Scaling back proves the last
+assertion.
+\end{proof}
+
+\mgSet{\mgFlag{053}\mgRule Schauder estimates with variable coefficients\\*\mgFlag{113}\mgRule Weighted interpolation near a boundary\\*\mgFlag{114}\mgRule Freezing the leading coefficients\\*\mgFlag{115}\mgRule Flattening the boundary in Schauder estimates}
+\begin{theorem}[Local and global Schauder estimates]\label{pde:elliptic-variable-estimate}
+%
+Let \(L=a:D^2+b\cdot D+c\) have a real symmetric uniformly
+positive principal matrix. No sign of \(c\) is assumed.
+Suppose the coefficients of \(L\) and \(f\) are locally
+\(C^{0,\alpha}\) and \(Lu=f\). For a \(C^{2,\alpha}_{\rm loc}\)
+solution the interior \(C^{2,\alpha}\) estimate on
+\(\Omega'\Subset\Omega''\) has right-hand side
+\(C(\|u\|_{C^0(\Omega'')}+\|f\|_{C^{0,\alpha}(\Omega'')})\)
+if the indicated data and coefficient norms are finite.
+On a bounded \(C^{2,\alpha}\) domain with coefficients Hölder
+on \(\bar\Omega\) and \(f\in C^{0,\alpha}(\bar\Omega)\),
+if \(u\in C^{2,\alpha}(\bar\Omega)\) has
+boundary values of \(G\in C^{2,\alpha}(\bar\Omega)\), then
+\[
+ \|u\|_{C^{2,\alpha}(\bar\Omega)}
+ \leq C\bigl(\|u\|_{C^0(\bar\Omega)}
+       +\|f\|_{C^{0,\alpha}(\bar\Omega)}
+       +\|G\|_{C^{2,\alpha}(\bar\Omega)}\bigr).
+\]
+The constants depend on the domains, exponent, ellipticity,
+and coefficient norms. A corresponding local estimate holds
+up to any \(C^{2,\alpha}\) boundary portion, away from its ends.
+More precisely, let \(U\) be open with the indicated boundary
+charts throughout \(U\cap\partial\Omega\), and \(V\) bounded open
+with \(\overline V\subset U\). Use the same inequality with
+left norm on \(\bar\Omega\cap V\), right norms on
+\(\bar\Omega\cap U\), and the corresponding coefficient bounds
+there. Assume the latter bounds and the right norms finite,
+\(u\) locally \(C^{2,\alpha}\) up to this portion from inside,
+the equation in \(\Omega\cap U\) and \(u=G\) on
+\(\partial\Omega\cap U\). Neither connectedness nor control
+outside \(U\) is required.
+\end{theorem}
+
+\begin{proof}\leavevmode\mgWork{053}\ignorespaces 
+We prove a local estimate on a unit ball or a unit half-ball
+with zero flat trace. Write \(d(x)=1-|x|\), the distance to
+the spherical boundary, and \(d_{xy}=\min(d(x),d(y))\).
+Use the weighted quantities
+\[
+ M_j=\sup_x d(x)^j|D^j u(x)|\quad(0\leq j\leq2),\qquad
+ N_j=\sup_{x\ne y}d_{xy}^{j+\alpha}
+       \frac{|D^ju(x)-D^ju(y)|}{|x-y|^\alpha}\quad(0\leq j\leq2).
+\]
+Here for each derivative array take the supremum for each
+ordered component and then sum, with empty suprema of
+nonnegative bounds taken as zero. These quantities are finite
+for bounded \(C^{2,\alpha}\) jets, as convexity gives the
+first two orders of differences from bounded next derivatives
+and the diameter is finite. Finiteness alone holds on every convex
+subset of the open ball with unique derivatives on the set, for
+\(0\le\alpha\le1\). In fact the zeroth and first differences
+are Lipschitz there by the segment estimate, hence bounded by
+a constant times \(|x-y|^\alpha\) for distinct points. The
+second differences have the assumed bound and the weights are
+bounded by the corresponding powers of the radius. No flat-face
+condition enters this observation. We first work under this finite
+norm hypothesis. Include the flat face and use the continuous
+one-sided jets there. The same interpolation statement holds
+on every ball or half-ball of radius \(R\) with
+\(d(x)=R-|x-z|\) and center \(z\), by scaling all distances
+by \(R^{-1}\) and multiplying the \(j\)-th derivatives by \(R^j\).
+The constants below depend only on \(n,\alpha\) and the
+interpolation parameter.
+For every \(\epsilon>0\) there is \(C_\epsilon\) such that
+\[
+ M_1+M_2+N_0+N_1\leq \epsilon N_2+C_\epsilon M_0.
+ \tag{*}\label{pde:elliptic-weighted-interp}
+\]
+\mgWork{113}For \(M_2\), take a one-sided second difference at \(x\) with
+step \(h d(x)\), \(h\leq1/8\), in each of the directions
+\(e_i\) and \((e_i+e_j)/\sqrt2\). Their normal components are
+nonnegative, so the segments stay in the half-ball and all
+weights on them are comparable to \(d(x)\).
+More explicitly, with \(s=hd(x)\) and unit direction \(v\),
+the second difference divided by \(s^2\) is
+\[
+ \int_0^1\int_0^1 D^2u(x+(a+b)sv)[v,v]\,da\,db .
+\]
+Its difference from \(D^2u(x)[v,v]\) is bounded by
+\(C(2s)^\alpha d(x)^{-2-\alpha}N_2\), since the weight
+on the segment is at least \(3d(x)/4\). These segment
+identities extend to the face by translation from inside,
+as does symmetry of the Hessian. For \(i\ne j\), subtract
+half the two diagonal entries from the derivative in the
+normalized sum direction to obtain \(D_{ij}u\).
+Taylor's formula with integral remainder gives
+\(M_2\leq C(h^{-2}M_0+h^\alpha N_2)\); polarization
+controls every Hessian entry. A first difference gives
+\(M_1\leq C(h^{-1}M_0+hM_2)\). For \(N_j\), \(j=0,1\),
+separate pairs with \(|x-y|\leq d_{xy}/2\) and farther
+pairs. The segment estimate in the first case uses \(M_{j+1}\)
+because the ball and half-ball are convex and
+\(d\) along the segment is at least \(d_{xy}\).
+The second case uses \(2^{1+\alpha}M_j\).
+Choosing \(h\) small for the estimate of \(M_2\) proves
+\eqref{pde:elliptic-weighted-interp}.
+
+\mgWork{114}For a pair \(x,y\) assume \(d(x)=d_{xy}=d\) and fix
+\(0<\mu<1/32\). If \(|x-y|\geq\mu d/8\), its
+contribution to \(N_2\) is bounded by \(C\mu^{-\alpha}M_2\).
+Otherwise use an interior ball of radius comparable to
+\(r=\mu d\) containing both points in its smaller ball,
+or a half-ball of comparable radius centered at \((x',0)\)
+if \(x_n<2r\). For the latter case one can take outer
+radius \(8r\) and inner radius \(4r\).
+In the interior choice take \(B_{2r}(x)\) and \(B_r(x)\),
+valid also when \(x_n\ge2r\) in the half-ball. In the plane
+choice both points lie within \(2r+r/8\) of the new center.
+Every point of either outer region has distance at most
+\(10r\) from \(x\), so its weight lies between \(d-10r\)
+and \(d+10r\).
+Freeze the principal coefficients at \(x\), so the new
+right-hand side is
+\(F=f+(a(x)-a)D^2u-bDu-cu\).
+Use the actual one-sided derivatives in \(F\) on the face.
+All terms extend continuously there, so the equation there
+is the limit of the equation in the open half-ball.
+The constant-coefficient estimate gives, for the weighted
+contribution of the pair,
+\[
+ C(d/r)^{2+\alpha}
+       \bigl(M_0+r^2\|F\|_\infty+r^{2+\alpha}[F]_\alpha\bigr).
+\]
+Let \(K\) bound the Hölder norms of the coefficients.
+On this local region \(\|a-a(x)\|_\infty\leq CKr^\alpha\).
+The term in the product Hölder estimate using this small
+supremum contributes at most \(CK\mu^\alpha N_2\);
+the term using \([a]_\alpha\|D^2u\|_\infty\), and the product
+supremum, contribute at most \(C(\mu,K)M_2\).
+For example, the Hölder term with the small factor is
+bounded by \(C d^{2+\alpha}Kr^\alpha
+d^{-2-\alpha}N_2\).
+Using the weighted norms for \(bDu\) and \(cu\) gives a
+bound by \(C(\mu,K)(M_0+M_1+N_0+N_1)\).
+The data term is at most \(C(\mu)\|f\|_{C^{0,\alpha}}\).
+Taking the supremum over all pairs now gives
+\[
+ N_2\leq CK\mu^\alpha N_2
+    +C(\mu,K)\bigl(\|f\|_{C^{0,\alpha}}+M_0+
+                                     M_1+M_2+N_0+N_1\bigr).
+\]
+First choose \(\mu\) small and then use
+\eqref{pde:elliptic-weighted-interp} with small \(\epsilon\)
+to absorb the two terms containing \(N_2\). This proves
+the local estimate on a smaller ball or half-ball.
+If the weighted norms might initially be infinite, apply
+the proof on concentric radii increasing to one, where
+they are finite by local \(C^{2,\alpha}\) regularity,
+including the flat face in the boundary case.
+For radii between \(1/2\) and \(1\) the scaled constants
+are uniform. Pass to the limit for each pair.
+Indeed every smaller closed ball or closed half-ball is covered
+by finitely many neighborhoods with bounded H\"older jets.
+A Lebesgue number for that cover controls close pairs, and
+the uniform bounds control the others. The resulting estimates
+on the smaller regions have a common right side. Passing to
+the limit first at fixed points and pairs and then taking
+suprema proves the full weighted bound.
+This last exhaustion step alone holds for any \(\alpha>0\)
+and any radius \(R>0\) given common bounds on the weighted
+first derivatives, second derivatives and weighted second
+differences for \(R/2<r<R\). At fixed points the restricted
+derivatives are the same by locality, also on the flat face,
+and only the radial weights change.
+
+In particular for any center and \(0<s\le1\), rescale an
+outer ball or half-ball of radius \(2s\) to unit radius.
+The transformed coefficients are \(a,(2s)b,(2s)^2c\)
+composed with the dilation and translation, and the source
+is \((2s)^2f\) similarly composed. H\"older seminorms acquire
+the further factor \((2s)^\alpha\). On the inner half of the
+unit region \(d\ge1/2\), so the scaled estimate on radius \(s\)
+has exactly the terms following
+Theorem~\ref{pde:elliptic-poisson-schauder}. The constant is
+uniform in center and radius given \(n,\alpha\), an ellipticity
+lower bound and an upper bound on the sum of the coefficient
+H\"older norms. The half-ball case assumes zero flat values
+and only local one-sided \(C^{2,\alpha}\) regularity up to
+the plane before the estimate.
+
+\mgWork{115}Fix a boundary chart about \(p\) in any prescribed open
+neighborhood. In orthonormal coordinates write
+\(\Psi(x)=(x'-p',x_n-\phi(x'))\) with the domain above the
+graph, and \(X(y)=(p'+y',y_n+\phi(p'+y'))\) for its inverse.
+Choose \(0<R\le1\) so the closed physical ball lies in both
+the neighborhood and the full chart. Choose \(0<s\le1\) so
+\(X\) takes the closed half-ball of radius \(2s\) into
+\(\bar\Omega\cap B_R(p)=S\), then \(0<2\rho<R\) so \(\Psi\)
+takes \(\bar\Omega\cap B_\rho(p)\) into the half-ball of
+radius \(s\) with its face. These choices use only geometry.
+
+Put \(w=u-G\), \(v=w\circ X\). With \(y=\Psi(x)\),
+\[
+ Dw=Dv\,D\Psi,\qquad
+ D^2w=D\Psi^T D^2v\,D\Psi+\sum_k D_kv\,D^2\Psi^k .
+\]
+Interchanging \(w,v\) and replacing \(\Psi\) by \(X\) gives
+the reverse formulas. Both identities extend to the face by
+continuity from the interior. The displayed graph formulas
+give bounded first derivatives and bounded H\"older second
+derivatives on the chosen regions. First derivatives are
+Lipschitz there by integration on the base disk. The formulas
+therefore also transport local one-sided \(C^{2,\alpha}\)
+regularity. In particular lower jets in the flattened region
+are Lipschitz on smaller convex half-balls by their next
+derivative bounds, with segments on the face obtained by
+taking limits. This argument uses only values from within.
+
+The transformed principal matrix is \(D\Psi\,a\,D\Psi^T\)
+and the drift has entries \(D\Psi^k b+a:D^2\Psi^k\), all
+composed with \(X\), as is the new coefficient \(c\).
+The lower ellipticity bound becomes at least
+\(\lambda/\sup\|DX\|^2\) by the inverse matrix identity.
+Composition multiplies H\"older seminorms by at most the
+Lipschitz constant to the power \(\alpha\), and
+\([AB]_\alpha\le\|A\|_\infty[B]_\alpha+
+\|B\|_\infty[A]_\alpha\).
+Consequently the coefficient bounds are uniform and the
+source \((f-LG)\circ X\) has H\"older norm bounded by
+\(C(\|f\|_{C^{0,\alpha}(S)}+\|G\|_{C^{2,\alpha}(S)})\).
+For the lower derivatives of \(G\) one uses their segment
+bounds after composition with \(X\).
+Apply the half-ball estimate to \(v\), whose trace is zero,
+and use the displayed formulas to return to the physical ball
+of radius \(\rho\). The resulting unscaled estimate there has
+the stated right side on \(S\), with a constant depending
+only on the geometry, exponent and coefficient bounds including
+ellipticity. In dimension one the graph is a point and the
+coordinate change is rigid.
+%
+%
+%
+%
+%
+%
+Interior and boundary estimates in a finite cover give
+the global supremum norms. For the portion estimate cover
+\(\bar\Omega\cap\overline V\) with all larger patches in \(U\)
+and apply the same argument to pairs in \(\bar\Omega\cap V\).
+Every sufficiently close pair
+in the compact closure lies together in one smaller patch,
+and pairs farther apart are controlled by these supremum
+norms, giving the global Hölder seminorm. The same covering
+argument on a compact interior region gives the nested
+interior estimate.
+\end{proof}
+
+\mgSet{\mgFlag{054}\mgRule Solving the Dirichlet problem on balls\\*\mgFlag{055}\mgRule Improving a classical \(C^2\) solution\\*\mgFlag{056}\mgRule Global Schauder solvability}
+\begin{theorem}[Classical Dirichlet solvability]\label{pde:elliptic-schauder-solvability}
+%
+In dimension \(n\ge1\), let \(0<\alpha<1\) and let
+\(\Omega\) be a bounded open set with \(C^{2,\alpha}\) boundary.
+Suppose \(a,b,c,f\in C^{0,\alpha}(\bar\Omega)\), the
+principal matrix is uniformly positive, and \(c\leq0\).
+Given \(G\in C^{2,\alpha}(\bar\Omega)\), there is a unique
+\(u\in C^{2,\alpha}(\bar\Omega)\) satisfying \(Lu=f\) with
+boundary values \(G\). More precisely,
+\[
+ \|u\|_{C^{2,\alpha}(\bar\Omega)}
+ \le C\bigl(\|f\|_{C^{0,\alpha}(\bar\Omega)}
+                 +\|G\|_{C^{2,\alpha}(\bar\Omega)}\bigr)
+\]
+with \(C\) fixed by the set, exponent, ellipticity lower bound
+and an upper bound for the coefficient norms.
+
+Independently, take any open set in dimension \(n\ge1\) and real
+\(Lu=a:D^2u+b\cdot Du+cu=f\), with \(a\) symmetric and locally
+uniformly positive definite, \(a,b,c,f\) locally
+\(C^{0,\alpha}\). Every \(C^2\) solution is locally
+\(C^{2,\alpha}\), with no sign condition on \(c\).
+The nested-set estimate of \mgSee{053} holds with its original
+bounds, in particular for bounded \(\Omega'\) with
+\(\overline{\Omega'}\subset\Omega''\subseteq\Omega\), a uniform
+ellipticity bound on \(\Omega\), bounded \(u\) and finite
+Hölder norms of coefficients and source on \(\Omega''\).
+%
+%
+%
+%
+\end{theorem}
+
+\begin{proof}
+\mgWork{054}We begin with the Laplacian on a ball. A Hölder right-hand
+side on the closed ball extends with bounded Hölder norm
+to a compactly supported function, by composition with
+the nearest-point projection onto the ball and a cutoff.
+Its whole-space Newtonian potential, with the sign
+for \(\Delta\), is \(C^{2,\alpha}\) near the closed ball.
+The ball Poisson integral then corrects the boundary
+values, giving a classical interior solution continuous
+on the closure. Subtract the prescribed lift so the
+remaining boundary values are zero. To see its up-to-boundary
+regularity, invert about another point of the sphere.
+In dimension \(n\geq2\) the resulting Kelvin transform
+\(v(y)=|y|^{2-n}u(y/|y|^2)\), in translated coordinates,
+satisfies
+\[
+ \Delta v(y)=|y|^{-n-2}(\Delta u)(y/|y|^2).
+\]
+For this identity \(D(y/|y|^2)=|y|^{-2}
+(I-2\hat y\otimes\hat y)\); the displayed matrix in
+parentheses is orthogonal, and the first-order terms from
+differentiating the inversion cancel those from
+\(D(|y|^{2-n})\). The weight is harmonic off the origin.
+The inversion maps the sphere minus its pole to a plane.
+Near any other boundary point the coordinate change and
+weight are smooth with bounded derivatives, so the flat
+estimate gives \(C^{2,\alpha}\) there, then compactness
+of the sphere gives the global class. For an interval the
+same conclusion follows by integrating twice.
+
+On a ball, use \(L_s=(1-s)\Delta+sL\) on the space
+\(X=\{v\in C^{2,\alpha}(\bar B):v|_{\partial B}=0\}\)
+with values in \(Y=C^{0,\alpha}(\bar B)\).
+The estimates are uniform for \(0\leq s\leq1\).
+Indeed \(Y\) is complete by uniform convergence and passage
+to each pair quotient. The same argument on all jets through
+order two, integrating the limits along interior segments,
+proves completeness of \(C^{2,\alpha}\), and the zero-trace
+condition is closed. Products obey the H\"older inequality
+for products above, so \(L_s\) depends continuously in
+operator norm on \(s\).
+To absorb the supremum term, on a slab containing the
+domain choose \(d>\sup x_1\) and
+\(\psi=e^{kd}-e^{kx_1}>0\). For large \(k\) there is a
+uniform \(\delta>0\) with \(L_s\psi\leq-\delta\).
+Indeed \(L_s e^{kx_1}\geq
+(\lambda_0 k^2-Bk-C)e^{kx_1}\) for common coefficient
+bounds, and \(L_s(e^{kd})\leq0\).
+Comparison with multiples of \(\psi\) yields
+\(\|v\|_\infty\leq C\|L_s v\|_\infty\) for zero boundary.
+Thus \(\|v\|_X\leq C\|L_s v\|_Y\).
+Invertibility is open by the convergent geometric operator
+series. It is closed along the path: if \(s_j\to s\) and
+\(L_{s_j}v_j=f\), the uniform estimate bounds \(v_j\) in \(X\)
+and
+\(\|v_j-v_k\|_X\leq C|s_j-s_k|
+\|(L-\Delta)v_k\|_Y\).
+Hence \(v_j\) converges in the Banach space \(X\) and solves
+the limiting equation. Injectivity follows from the same
+estimate. The Laplacian start therefore gives ball
+solvability for \(L\), with arbitrary lifted Hölder boundary
+data by subtraction.
+Explicitly solve \(L(u-G)=f-LG\) in \(X\). The uniform
+inverse bound and \(\|LG\|_Y\le C\|G\|_{C^{2,\alpha}}\)
+give the asserted estimate without a solution supremum.
+
+A ball solution also exists for any continuous boundary
+data \(g\), with \(C^{2,\alpha}\) regularity in the interior.
+Approximate \(g\) uniformly by smooth boundary data.
+For instance restrict uniformly approximating polynomials on
+the sphere, which also supply smooth lifts. In an interval
+the two endpoint values have an affine lift. Comparison gives
+uniqueness even among continuous functions on the closure
+that solve the equation classically only inside.
+The maximum principle applied to differences makes the
+solutions uniformly Cauchy on the closure. The interior
+estimate makes them Cauchy in \(C^{2,\alpha}\) on smaller
+balls, since their equation differences have zero right-hand
+side. If \(g\) agrees with a \(C^{2,\alpha}\) lift \(G\)
+on an open spherical portion, fix a smaller relatively compact
+portion and take a smooth cutoff \(\chi\) supported in the
+given portion and equal to one on a neighborhood of the
+smaller one. Replace the approximants \(g_j\) by
+\(\chi g+(1-\chi)g_j\). These have \(C^{2,\alpha}\) lifts
+even if \(G\) is defined only on the part of the closed ball
+in an open neighborhood \(U\). Choose the ambient cutoff
+compactly supported in \(U\). Local \(C^{2,\alpha}\) regularity
+of \(G\) up to the boundary suffices. Cover the support on
+the closed ball by finitely many patches of such regularity
+and use a Lebesgue number there. Then extend \(\chi G\) by zero, and
+use a global smooth lift of the smooth approximant for the
+remaining term. The boundary data converge uniformly
+to \(g\). The solutions have trace \(G\) on the
+smaller spherical portion. For differences of solutions the
+local boundary estimate thus has zero lift and zero source.
+It proves convergence in \(C^{2,\alpha}\) on smaller closed
+patches, to the same continuous-data solution by uniqueness.
+For any smaller open \(V\) with compact closure in \(U\),
+cover its closed-ball part by finitely many interior and boundary
+patches of convergence. A Lebesgue number handles nearby pairs.
+The remaining Hölder quotients are bounded by the uniform
+difference times twice the inverse Lebesgue number to power
+\(\alpha\). This gives the bound on all pairs.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+\mgWork{056}We next construct a solution on the general domain with
+zero data, since subtracting \(G\) reduces to that case.
+On a nonconvex domain the lower jets of \(G\) obey
+global Hölder bounds as well. Use bounded derivatives along
+segments in each smaller flattened half-ball, transport back
+by the chart, and use finitely many patches and the supremum
+bounds for separated pairs. Thus the new source \(f-LG\) has norm at most
+\(\|f\|_{C^{0,\alpha}}+C\|G\|_{C^{2,\alpha}}\) by the
+product inequality. Write \(f\) below for this new source.
+On the empty open set the restrictions are unique. Otherwise all
+comparisons apply also on disconnected sets, since an interior
+extremum lies in one open component and the boundary of each
+component lies in the original boundary.
+A continuous function \(v\) on \(\bar\Omega\), with
+\(v\leq0\) on \(\partial\Omega\), is a subfunction if on
+every ball compactly contained in \(\Omega\) it is dominated
+by the solution of \(Lw=f\) with its own boundary values.
+Every \(C^2\) subsolution \(Lv\geq f\) with the required trace
+is a subfunction. The maximum of finitely many subfunctions
+is one, by comparison of the corresponding ball solutions.
+Replacing a subfunction on a ball by that solution gives
+a larger continuous subfunction. To check comparison on
+a test ball meeting the replaced ball, first compare the
+original function with the new test-ball solution, then
+compare the two classical solutions on the intersection
+of the balls. On the interface their inequalities follow
+from the original comparison and the ordered test-ball
+boundary values. The weak classical maximum principle
+applies on the intersection, with no boundary smoothness
+needed. This proves the replacement assertion.
+
+A subfunction is dominated by any smooth supersolution
+with ordered outer boundary values. In fact add
+\(\epsilon\psi\) to the supersolution to make its inequality
+strict. If the difference has a positive interior global
+maximum \(M\), compare on a small ball about that point
+with the strict supersolution plus \(M\). Since \(cM\leq0\),
+the ball solution is strictly below this comparison function
+at the center: an interior equality would be a zero
+maximum of their difference, with strictly positive \(L\),
+which is impossible. This contradicts the defining
+subfunction comparison. Let \(\epsilon\downarrow0\).
+
+Choose \(M\) so large that \(-M\psi\) is a classical
+subsolution and \(M\psi\) a classical supersolution.
+The supremum \(U\) of all subfunctions is finite and
+between these bounds. On any interior ball select a
+countable dense set of points. For each \(j\), take a finite
+maximum of subfunctions within \(1/j\) of \(U\) at each of
+the first \(j\) points, and include the previous maximum.
+Replace these functions on the ball. The replacements
+are monotone, bounded, and satisfy \(Lw=f\) on that ball.
+By the interior estimates a subsequence converges locally
+with its first two derivatives to a \(C^{2,\alpha}_{\rm loc}\)
+solution \(w\). Monotonicity gives the same pointwise
+limit, and \(w\leq U\), with equality on the dense set.
+The supremum \(U\) is lower semicontinuous, so the open
+set \(U>w\) must be empty. Therefore \(U\) solves the
+equation in every interior ball.
+
+At each boundary point \(p\) the graph and its bounded
+second derivatives give an exterior tangent ball
+\(B_R(y)\) with closure touching \(\bar\Omega\) only at \(p\).
+Indeed a sufficiently small sphere lies below the local
+boundary graph by the quadratic bound, and can be chosen
+within its chart. Reducing its radius along the same
+normal makes its contact strict away from \(p\).
+The function
+\(\beta=R^{-q}-|x-y|^{-q}\) is nonnegative on the closure,
+zero at \(p\), and for large \(q>0\) has \(L\beta\leq-\delta_p<0\).
+To check this, write \(z=x-y\) and \(\rho=|z|\).
+The derivative terms, divided by \(q\rho^{-q-2}\),
+have upper bound
+\(\operatorname{tr}a-(q+2)\lambda+\rho|b|\), while
+\(c\beta\leq0\). Since \(\Omega\) is bounded and
+\(\rho\geq R>0\), the desired strict uniform bound follows.
+Multiples \(-C\beta\) and \(C\beta\) are a subfunction
+and a supersolution respectively, for \(C\) sufficiently
+large compared to \(\|f\|_\infty\).
+They bound \(U\), proving the zero boundary limit.
+
+To raise regularity at a curved boundary point, transfer
+a neighborhood to one in which a small ball lies inside
+the domain and shares an open spherical patch with its
+boundary. Here is an explicit chart. After flattening
+write the domain locally as \(x_n>0\).
+The lower boundary of \(B_R(Re_n)\) is the graph
+\(b_R(x')=R-\sqrt{R^2-|x'|^2}\) for \(|x'|<R\).
+Add to \(x_n\) a smooth cutoff of \(b_R\), equal to \(b_R\)
+for \(|x'|<R/4\), supported in \(|x'|<R/2\), and between
+zero and \(b_R\). The resulting graph lies below the
+sphere and agrees with it near the contact point.
+For small \(R\) the whole ball fits in the chart.
+The transformed equation has Hölder coefficients and
+\(c\leq0\). On the ball the existing solution is
+continuous up to the sphere and has lifted regular
+data on the shared patch. By uniqueness it equals the
+ball solution, whose local boundary regularity was
+just proved. Pulling back gives the required regularity
+on a neighborhood of the boundary point in the closure.
+In fact the domains agree locally above the common graph.
+After shrinking the patch the transformed matrix stays uniformly
+positive by the invertible chart derivative. The transformed trace
+there is zero and hence has a smooth lift. These are precisely
+the local ball hypotheses of \mgSee{054}.
+In one dimension a local interval with a shared endpoint
+serves the same purpose.
+A finite cover gives \(U\in C^{2,\alpha}(\bar\Omega)\).
+Use a Lebesgue number for pairs at small distances. At larger
+distances bound the difference by twice the supremum.
+Adding back \(G\) gives the solution. Uniqueness and the
+supremum bound follow from classical comparison and the
+slab barrier, completing the global estimate.
+
+\mgWork{055}Finally let a local solution be initially only \(C^2\).
+On a sufficiently small ball centered at \(x_0\), take
+\(\chi=1-k|x-x_0|^2>0\) with \(L\chi<0\).
+Choose \(k\) large relative to the local bound of \(c\)
+and then the radius small relative to \(k\) and the
+bound of \(b\); the principal negative term
+\(-2k\operatorname{tr}a\) dominates the other terms.
+Take the radius still smaller so that \(\chi\ge1/2\).
+For \(u=\chi v\), the equation divided by \(\chi\)
+has the same principal coefficients and a nonpositive
+zero-order coefficient \(L\chi/\chi\).
+The drift is \(b+2a\nabla\chi/\chi\) and the source is \(f/\chi\),
+both Hölder on this closed ball. We use only ball solvability
+from \mgSee{054} in this argument.
+Solve that ball problem with the continuous boundary
+data of \(v\). Classical comparison identifies \(v\)
+with this locally \(C^{2,\alpha}\) solution. Thus
+\(u\) has the regularity needed for the already proved
+interior estimate with its original coefficients.
+\end{proof}
+
+The estimates and existence argument correspond to
+\cite[Theorems 6.2, 6.6, and 6.13--6.14]{GT}.
+The constant-coefficient flat estimate uses the Poisson
+extension to handle the boundary trace of an even-source
+Newtonian potential. The global \(C^{2,\alpha}\) result is a
+classical nondivergence result with Hölder coefficients
+and data, separate from the \(C^{1,1}\) divergence-form
+\(H^2\) theorem in Section~\ref{pde:E06}.
+
+\section{Closed forms and the Dirichlet spectrum}\label{pde:E10}
+
+In the spectral sections the Hilbert inner product \((u,v)\) is
+linear in \(u\). One may use real spaces for the symmetric problem
+or their complexifications. For a dense form domain \(V\subset H\),
+define the operator associated with the form \(a\) by
+\[
+ \begin{split}
+ D(A_H)&=\{u\in V:\ \exists f\in H,\
+                    a(u,v)=(f,v)\ \text{for all }v\in V\},\\
+ A_Hu&=f.
+ \end{split}
+\]
+Density makes \(f\) unique. The graph and domain definitions
+here make sense already in a pre-Hilbert space.
+Indeed the difference of two representatives is orthogonal
+to \(V\). Here \(a\) is any sesquilinear form, linear in its
+first slot, conjugate-linear in its second. Linear combinations
+of graph pairs again satisfy the identity, with no positivity
+or symmetry requirement. Equivalently, in the test-first
+convention the two expressions are
+\(q.\mathrm{form}(v,u)=a(u,v)\) and
+\(\mathrm{inner}(v,f)=(f,v)\), both conjugate-linear in
+the test \(v\). In the complex case symmetry below means
+\(a(u,v)=\overline{a(v,u)}\), so diagonal values are real.
+
+\mgSet{\mgFlag{057}\mgRule The operator of a closed form\\*\mgFlag{058}\mgRule The Friedrichs extension}
+\begin{theorem}[Closed forms and the Friedrichs extension]\label{pde:elliptic-friedrichs}
+%
+Let \(a\) be a dense nonnegative symmetric form in \(H\),
+closed in the sense that its domain \(V\) is complete for
+\(\|u\|_V^2=a(u,u)+\|u\|_H^2\).
+Then \(A_H\) is nonnegative self-adjoint and
+\((I+A_H)^{-1}\) is the solution map of the shifted form.
+If \(V\hookrightarrow H\) is compact, this inverse is compact.
+A densely defined symmetric operator bounded below has a
+self-adjoint extension with the same lower bound, obtained
+by closing its shifted quadratic form.
+\end{theorem}
+
+\begin{proof}\mgWork{057}
+The shifted form is the Hilbert inner product on \(V\).
+For \(f\in H\), Hilbert representation gives a unique \(Sf\in V\)
+with \(a(Sf,v)+(Sf,v)=(f,v)\) for all \(v\in V\), and
+\(\|Sf\|_V\leq\|f\|_H\). Using two such solutions as tests
+shows \(S=S^*\) on \(H\), and taking one solution as its own
+test gives positivity. Its kernel is zero by density of \(V\),
+so its range is dense. By definition
+\(D(A_H)=\operatorname{Ran}S\) and \(A_H=S^{-1}-I\).
+The inverse of a bounded injective self-adjoint operator with
+dense range is self-adjoint on its range. Indeed, if
+\((S^{-1})^*v=w\), test against \(Sx\) for all \(x\in H\)
+to get \(v=Sw\), and the converse follows from \(S=S^*\).
+Also \((A_Hu,u)=a(u,u)\geq0\). Compactness follows from the
+bound of \(S\) into \(V\) and compactness of the inclusion.
+
+\mgWork{058}For a symmetric \(T\geq mI\) shift to \(T_1=T+(1-m)I\geq I\).
+The form \(q(u,v)=(T_1u,v)\) on \(D(T)\) is closable.
+Indeed, if \(u_k\) is Cauchy in the form norm and tends
+to zero in \(H\), then \(q(u_k,v)=(u_k,T_1v)\to0\) for each
+\(v\in D(T)\). Its limit in the form-norm completion is
+orthogonal to that dense initial domain, hence is zero.
+Thus the completion maps injectively into \(H\), gives a
+dense closed form domain, and still satisfies
+\(q(u,u)\geq\|u\|_H^2\). For \(u\in D(T)\) the identity
+\(q(u,v)=(T_1u,v)\) extends from \(D(T)\) to the completion.
+The associated operator therefore extends \(T_1\) and is
+bounded below by \(I\). Undoing the shift gives the result.
+Equivalently the nonnegative initial form is
+\(q_0(u,v)=((T-mI)u,v)\). Its energy inner product
+\(q_0+(\cdot,\cdot)\) equals \(q\), and
+\(q(u,u)\le q(u,u)+\|u\|^2\le2q(u,u)\). Thus these
+completions give exactly the same embedded space. The closed
+form obtained by subtracting \((\cdot,\cdot)\) from the
+completed \(q\) is nonnegative, with \(D(T)\) dense in
+its energy norm. Its operator \(A_0\) acts by \(Tu-mu\)
+on that domain by the extended identity above. Hence
+\(A_0+mI\) extends \(T\) and has lower bound \(m\).
+\end{proof}
+
+\mgSet{\mgFlag{059}\mgRule The compact Dirichlet inverse\\*\mgFlag{060}\mgRule An orthonormal Dirichlet eigenbasis\\*\mgFlag{061}\mgRule A variational formula for eigenvalues}
+\begin{theorem}[Dirichlet spectrum and min--max]\label{pde:elliptic-dirichlet-spectrum}
+%
+Let \(\Omega\subset\mathbb R^n\), \(n\geq1\), be nonempty,
+bounded and Lipschitz, and let \(A\) be bounded, real symmetric
+and uniformly elliptic. For \(H=L^2(\Omega)\), \(V=H_0^1(\Omega)\)
+and \(a(u,v)=\int_\Omega A\nabla u\cdot\overline{\nabla v}\),
+the associated \(L\) has compact positive self-adjoint inverse
+on \(H\). There is an orthonormal basis \((e_j)_{j\geq1}\)
+with \(Le_j=\lambda_j e_j\), where
+\(0<\lambda_1\leq\lambda_2\leq\cdots\) and
+\(\lambda_j\to\infty\), repeating eigenvalues according to
+their finite multiplicities. Furthermore
+\[
+ \lambda_j=\min_{\substack{W\subset H_0^1(\Omega)\\ \dim W=j}}
+                  \max_{0\ne u\in W}\frac{a(u,u)}{\|u\|_2^2}.
+\]
+\end{theorem}
+
+\begin{proof}\leavevmode\mgWork{059}\ignorespaces 
+Here bounded coefficients are measurable and essentially
+bounded, and ellipticity and symmetry are imposed almost
+everywhere. The inverse and compact embedding assertions
+also hold on the empty set, where both spaces are zero.
+Nonemptiness is needed for the infinite enumeration.
+The initial Dirichlet resolution and min--max statements use
+the real space, with index \(k=j-1\). To pass to the
+complexification, solve separately for the real and imaginary
+parts. The real basis remains orthonormal and spans densely
+by approximating the two parts separately. The complex
+expansions use squared moduli and the same eigenvalues.
+The dimension argument below is then over the chosen field.
+Ellipticity and the slab inequality make \(a\) a Hilbert
+inner product equivalent to the usual \(H_0^1\) norm.
+We identify the Sobolev space with its image in \(H\).
+The inclusion is continuous by its norm and injective by
+uniqueness of distributional derivatives. Its image contains
+the compactly supported smooth tests, dense in \(H\).
+For complex functions the squared norms and the form on
+the diagonal split into the sums for the real and imaginary
+parts by real symmetry, and the full form is Hermitian.
+Boundedness follows from the coefficient bound and
+Cauchy--Schwarz in either scalar field.
+The unshifted variational problem supplies \(Sf\in V\) for
+each \(f\in H\), with a bounded solution map into \(V\).
+As in the shifted proof, \(S\) on \(H\) is positive
+self-adjoint and injective with dense range, and
+\(S^{-1}=L\) is positive self-adjoint on that range.
+Rellich compactness makes \(S\) compact. The inclusion
+can also be proved on any bounded open set by zero
+extension, uniform \(L^2\) translation estimates, and
+bounded common support, as in \cite[units 067 and 099]{P102}.
+In fact zero extension of compact tests preserves both
+\(L^2\) and gradient norms, hence extends to \(H_0^1\).
+The segment formula on tests and passage to the limit give
+\(\|\tilde u(\cdot+h)-\tilde u\|_2\le |h|\|\nabla u\|_2\).
+All extensions vanish off \(\bar\Omega\), so the
+\(L^2\) compactness criterion applies to the unit ball.
+On its domain \(L\) is the distribution
+\(-\operatorname{div}(A\nabla u)\): equality on compact
+tests extends to \(H_0^1\) by density.
+Precisely, \(D(L)\) consists of those \(u\in V\) for which
+this distribution is represented by some \(f\in H\), and
+\(Lu=f\). Test the distribution against \(\bar v\) to get
+\(a(u,v)=(f,v)\), then extend by continuity in \(v\).
+Conversely, every compact smooth test has this conjugated
+form, so the graph identity recovers the distribution.
+
+\mgWork{060}The compact self-adjoint spectral theorem gives a complete
+orthonormal eigenbasis for \(S\), since its kernel is zero.
+Its eigenvalues are positive and of finite multiplicity.
+The space \(L^2(\Omega)\) is infinite dimensional, by taking
+functions supported on disjoint small balls inside \(\Omega\).
+For instance successive disjoint annuli in an interior ball
+each contain such a ball. Above any fixed positive threshold
+there are only finitely many eigenvalues counting multiplicity,
+since the images of corresponding orthonormal vectors would
+otherwise be separated by a fixed distance. Thus one can
+list them in nonincreasing order, choosing an orthonormal
+basis in each eigenspace. Every positive value occurs after
+finitely many steps. Each vector with \(Se_j=\mu_j e_j\)
+belongs to \(\operatorname{Ran} S\) as \(S(e_j/\mu_j)\).
+Consequently the eigenvalues of \(S\) tend to zero and their
+reciprocals are the listed eigenvalues of \(L\).
+The basis argument up to this point applies to any
+injective compact positive self-adjoint operator on an infinite dimensional
+Hilbert space. Resolving a vector in the basis shows that
+the eigenspace for a positive number is exactly the span of
+the basis vectors with that eigenvalue. For the following
+inverse calculation one needs only a bounded symmetric
+operator diagonal in a given orthonormal basis with nonzero
+eigenvalues and an inverse graph.
+The domain \(\operatorname{Ran}S\) is exactly the set of
+\(u\in H\) with \(\sum_j\lambda_j^2|(u,e_j)|^2<\infty\),
+by the diagonal formula for \(S\).
+In fact the unique preimage has coefficients
+\(\lambda_j(u,e_j)\), and these define an element of \(H\)
+precisely under this square summability condition. Then
+\(Lu=\sum_j\lambda_j(u,e_j)e_j\) in \(H\).
+
+In the form Hilbert space the vectors \(e_j/\sqrt{\lambda_j}\)
+are orthonormal and complete: a form-orthogonal \(u\) has
+\(a(u,e_j)=\lambda_j(u,e_j)=0\) for every \(j\), so is zero.
+Therefore \(a(u,u)=\sum_j\lambda_j|(u,e_j)|^2\) on \(V\).
+Conversely, if \(u\in H\) and the latter weighted sum is
+finite, its Fourier partial sums are Cauchy in the form
+norm by orthogonality. Their limit in \(V\) maps by the
+continuous inclusion to their \(H\)-limit \(u\), proving
+the exact characterization of \(V\).
+\mgWork{061}Fix \(j\ge1\). The \(H\)-unit sphere of any such \(W\)
+is nonempty and compact. All norms on \(W\) are equivalent,
+so the quotient is continuous there and attains its maximum,
+which by homogeneity is the required inner maximum.
+The span of the first \(j\) eigenvectors has maximum
+Rayleigh quotient \(\lambda_j\). Every \(j\)-dimensional
+\(W\subset V\) has, by taking the kernel of the first
+\(j-1\) coordinate functionals, a nonzero vector orthogonal in \(H\) to
+the first \(j-1\) eigenvectors, whose Rayleigh quotient
+is at least \(\lambda_j\) by this expansion. Hence the infimum
+of all these maxima is attained and equals \(\lambda_j\).
+\end{proof}
+
+Compare \cite[Section 6.5.1]{Evans},
+\cite[Section 9.3.2]{RR}, and \cite[Chapter 8]{TaylorII}.
+The abstract Friedrichs and compact spectral arguments
+are also developed in \cite{D16}. The form domain controls
+energy, while the operator domain requires the form to
+be represented by an \(L^2\) source.
+
+\section{Spectral parameters and Fredholm solvability}\label{pde:E11}
+
+\mgSet{\mgFlag{062}\mgRule A coercive shift and compact resolvent\\*\mgFlag{063}\mgRule Solvability and the adjoint null space}
+\begin{theorem}[The shifted Fredholm argument]\label{pde:elliptic-fredholm}
+%
+Let \(\Omega\) be bounded Lipschitz, \(H=L^2(\Omega)\), and
+\(V=H_0^1(\Omega)\). Let \(A\) be bounded and uniformly
+elliptic, possibly nonsymmetric, and let \(b,d,c\) be
+bounded. Use the form
+\[
+ a(u,v)=\int_\Omega \bigl(
+ A\nabla u\cdot\overline{\nabla v}
+       +(b\cdot\nabla u)\bar v+u\,d\cdot\overline{\nabla v}
+       +c u\bar v\bigr).
+\]
+For complex coefficients assume the principal form has
+real part at least \(\lambda_0|\xi|^2\) on complex \(\xi\).
+The associated \(L\) is densely defined and closed in \(H\),
+and \((L+\mu I)^{-1}\) exists and is compact for sufficiently
+large real \(\mu\).
+For any \(\lambda\in\mathbb C\), the equation
+\((L-\lambda I)u=f\), \(f\in H\), is solvable exactly when
+\[
+ f\perp\ker(L^*-\bar\lambda I).
+\]
+Both kernels are finite dimensional, and solutions are unique
+modulo \(\ker(L-\lambda I)\). If \(\lambda\) is not an
+eigenvalue, there is a unique solution for every \(f\).
+\end{theorem}
+
+\begin{proof}\mgWork{062}
+Use the inclusion \(j:V\to H\) and associated graph of
+\mgSee{059}, with no symmetry assumption. For real \(A\) and
+\(\xi=x+iy\) the real part of the principal expression equals
+\(Ax\cdot x+Ay\cdot y\), so complexification preserves the
+ellipticity bound as well as essential boundedness. All four terms
+are continuous in the full norm by the coefficient bounds and
+Cauchy--Schwarz.
+The first-order terms cost arbitrarily small multiples
+of \(\|\nabla u\|_2^2\) plus fixed multiples of \(\|u\|_2^2\)
+by Cauchy--Schwarz and Young's inequality. The zero-order
+term costs another multiple of \(\|u\|_2^2\). Thus
+\[
+ \operatorname{Re}a(u,u)\geq
+       \tfrac12\lambda_0\|\nabla u\|_2^2-C\|u\|_2^2.
+\]
+We can take \(C=\|c\|_\infty+
+(\|b\|_\infty+\|d\|_\infty)^2/(2\lambda_0)\), using Euclidean
+norms. For each real \(\mu>C\) the coercivity constant may be
+taken to be \(\min(\lambda_0/2,\mu-C)>0\).
+Choose \(\mu>C\) so \(a_\mu=a+\mu(\cdot,\cdot)\) is coercive
+in the full \(H_0^1\) norm. The real or complex Lax--Milgram
+theorem gives a bounded map \(S:H\to V\) with
+\(a_\mu(Sf,v)=(f,v)\). The full norm squared here is the sum of the squared
+\(L^2\) norms of the function and its gradient.
+For the convention of \mgSee{001},
+conjugate both the form and the right-hand side before applying
+\cite[unit 074]{P106}, whose test slot is linear. On \(H\)
+it is compact by Rellich
+and injective by density of \(V\).
+More explicitly, the map on \(H\) denoted by \(S\) here and
+below is \(jS\). Injectivity follows by testing against all
+\(jv\). The argument applies verbatim to any continuous injective
+dense inclusion of real or complex Hilbert spaces and any bounded
+form on \(V\) whose real shift at this \(\mu\) is coercive.
+Only the compactness assertion needs \(j\) compact.
+If \(y\perp\operatorname{Ran}S\), the adjoint coercive form
+gives \(z\in V\) with \(a_\mu(w,z)=(w,y)\) for \(w\in V\).
+Putting \(w=Sf\) gives \((f,z)=(Sf,y)=0\) for all \(f\in H\).
+Thus \(z=0\), and then \(y=0\) by density.
+It follows that \(D(L)=\operatorname{Ran}S\) is dense and
+\(L+\mu I=S^{-1}\) by the form definition.
+This inverse is closed, since \(u_j\to u\) and
+\((L+\mu I)u_j\to g\) imply
+\(u=\lim S((L+\mu I)u_j)=Sg\).
+Indeed for every \(u,f\in H\), the graph condition
+\(Lu=f-\mu u\) is equivalent to \(u=Sf\), by existence
+and uniqueness of the variational solution. Translating the
+graph back by a bounded operator preserves closedness.
+
+\mgWork{063}Set \(z=(L+\mu I)u\). The equation becomes
+\((I-(\lambda+\mu)S)z=f\).
+The identity minus a compact operator has closed range,
+Fredholm index zero, and finite-dimensional kernel.
+Indeed put \(K=(\lambda+\mu)S\), \(B=I-K\). By the
+Riesz--Schauder decomposition for identity minus compact
+in \cite[units 791 and 793]{D16}, for some \(k\ge1\) the space
+is the direct sum of \(\ker B^k\) and the closed
+\(\operatorname{Ran} B^k\), with \(B\) invertible on
+the latter by stabilization of both kernels and ranges.
+The first summand is finite dimensional since \(I-B^k\)
+is compact by expansion and equals the identity there.
+On this invariant finite dimensional block rank-nullity
+makes the codimension of the range equal to the dimension
+of the kernel. This proves both closedness and the same
+equality on \(H\), also when \(K=0\).
+Its range is therefore the orthogonal complement of
+\(\ker(I-(\bar\lambda+\mu)S^*)\).
+The adjoint resolvent satisfies \(S^*=(L^*+\mu I)^{-1}\):
+for \(v\in D(L)\), \(((L+\mu I)v,S^*y)=(v,y)\),
+and for \(w\in D(L^*)\) the defining adjoint identity
+with \(v=Sx\) gives \(w=S^*(L^*+\mu I)w\).
+Thus \(\ker(I-(\bar\lambda+\mu)S^*)=
+\ker(L^*-\bar\lambda I)\), including the zero-kernel case
+\(\lambda+\mu=0\). The map \(u=Sz\) identifies the two
+unadjointed kernels. Index zero makes the range all of
+\(H\) when that kernel is zero, and the differences of
+solutions are exactly the kernel elements.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Symmetric spectral compatibility]\label{pde:elliptic-symmetric-fredholm}\mgFlag{064}\mgRule
+%
+Let \(\Omega\) be a bounded Lipschitz domain. On \(H^1_0(\Omega)\),
+with its canonical inclusion into \(L^2(\Omega)\), consider a
+symmetric form (Hermitian over complex scalars), bounded and
+coercive for the full \(H^1\) norm. Suppose its associated operator
+\(L\) has compact resolvent. For real \(\lambda\) the equation
+\((L-\lambda I)u=f\) is uniquely solvable for
+%
+%
+all \(f\in L^2\) if \(\lambda\) is not an eigenvalue.
+At an eigenvalue it is solvable exactly when \(f\) is
+orthogonal to its eigenspace, with uniqueness modulo that
+eigenspace.
+\end{corollary}
+
+\begin{proof}\mgWork{064}
+For a bounded coercive Hermitian form on a densely and
+continuously embedded Hilbert form domain, the energy
+norm is equivalent to the given form-domain norm. Thus
+Theorem~\ref{pde:elliptic-friedrichs} gives self-adjointness,
+and the unshifted variational problem gives the bounded
+inverse \(R_0\) at zero. Write \(R_\zeta=(L-\zeta I)^{-1}\).
+Applying \(R_\zeta\) to \((L-\zeta I)R_0=I-\zeta R_0\)
+gives \(R_0=R_\zeta-\zeta R_\zeta R_0\), compact whenever
+\(R_\zeta\) is compact. Use
+\(L-\lambda I=(I-\lambda R_0)L\) on \(D(L)\).
+
+In fact for any self-adjoint operator with a compact
+resolvent at \(\zeta\) one may factor directly as
+\[
+ L-\lambda I=[I-(\lambda-\zeta)R_\zeta](L-\zeta I).
+\]
+The right factor is bijective from \(D(L)\) onto \(H\),
+so the preceding compact argument gives closed range and
+finite kernel. For real \(\lambda\) the orthogonal complement
+of that range is \(\ker(L-\lambda I)\) by self-adjointness.
+Thus the range is exactly the orthogonal complement of this
+eigenspace, and solutions differ precisely by its elements.
+This applies over either scalar field. It applies in particular
+to any densely defined nonnegative closed Hermitian form
+with compact resolvent, by \mgSee{057}, without requiring
+coercivity of the unshifted form.
+%
+%
+%
+%
+%
+\end{proof}
+
+The compact alternative used above is the Riesz--Schauder
+or Atkinson result in \cite{D16}. Compare
+\cite[Section 6.2.3]{Evans}, \cite[Sections 9.2.3 and 9.3.1]{RR},
+and \cite[Section 8.2]{GT}. Coercivity belongs to the shifted
+operator. Compactness and the adjoint kernel determine
+solvability at the spectral parameter.

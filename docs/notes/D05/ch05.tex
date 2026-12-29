@@ -1,0 +1,114 @@
+\chapter{Linear systems and elimination}
+
+\Kentry{01.system}{Linear systems and augmented matrices}{\mgFlag{059}}
+\mgWork{059}For $A\in\K^{m\times n}$ and $b\in\K^m$, the system $Ax=b$ asks for $x\in\K^n$ satisfying $\sum_{j=1}^n A_{ij}x_j=b_i$ for each row $i$. The augmented matrix is $[A\mid b]$. A system is homogeneous when $b=0$, in which case $x=0$ is a solution. If $m=0$ every $x$ is a solution. If $n=0$ there is one possible empty vector, and it is a solution exactly when $b=0$. These conventions are consequences of empty finite sums.
+
+\Kentry{01.row_ops}{Elementary row operations}{\mgFlag{060}}
+\mgWork{060}The permitted operations are interchange of two distinct rows, multiplication of one row by $a\ne0$, and addition of $a$ times a different row to one row. Their inverses are respectively the same interchange, multiplication by $a^{-1}$, and addition of $-a$ times the other row. Applying an operation to $I_m$ gives an invertible elementary matrix $E$. Directly multiplying an arbitrary matrix by $E$ performs exactly that operation. For example, $E=I_m+aE_{ij}$, $i\ne j$, adds $a$ times row $j$ to row $i$, and $(I_m+aE_{ij})(I_m-aE_{ij})=I_m$ since $E_{ij}^2=0$.
+
+\Kentry{01.solution_invariance}{Preservation of the full solution set}{\mgFlag{061}}
+\begin{proposition}
+An elementary row operation on the entire augmented matrix preserves exactly the solutions of the system.
+\end{proposition}
+\begin{proof}\mgWork{061}
+If $Ax=b$, multiplication by $E$ gives $(EA)x=Eb$. Conversely, applying $E^{-1}$ to that equality gives $Ax=b$. Iterating this equivalence proves the assertion for a finite sequence. Operating on $A$ without simultaneously operating on $b$ does not have this justification.
+\end{proof}
+
+\Kentry{01.echelon}{Echelon and reduced echelon form}{\mgFlag{062}}
+\mgWork{062}A matrix is in row-echelon form when its nonzero rows precede its zero rows and the first nonzero column positions of consecutive nonzero rows strictly increase. These first nonzero entries are pivots; all entries below a pivot are zero because later rows start farther right. The form is reduced when every pivot is $1$ and is the sole nonzero entry in its column. For an augmented matrix, the rightmost column is also included in these definitions; a pivot there is precisely a row $(0,\ldots,0,c)$ with $c\ne0$, which precludes a solution.
+
+\Kentry{01.elimination}{Gaussian and Gauss--Jordan elimination}{\mgFlag{065}}%
+\mgRoute{\mgFlag{063}\mgRule Choosing pivots in forward elimination\\*\mgFlag{064}\mgRule Clearing entries above the pivots}
+\begin{theorem}
+Every finite matrix over a field can be transformed by elementary row operations to echelon form and then to reduced echelon form.
+\end{theorem}
+\begin{proof}\mgWork{065}
+\mgWork{063}Maintain an unprocessed submatrix consisting of rows $r,\ldots,m$ and columns $c,\ldots,n$. If all its entries are zero, stop. Otherwise choose the leftmost column with a nonzero entry, bring a row with such an entry to row $r$ by a swap if necessary, and divide row $r$ by the nonzero pivot. Subtract from each lower row its entry in the pivot column times row $r$. Previously processed pivot columns stay unchanged: the current and lower rows were already zero in them. Advance to row $r+1$ and to the column after the new pivot. At every stage the processed row count increases, and the pivot column strictly increases; therefore at most $\min(m,n)$ stages occur. Skipped columns are zero in all still-unprocessed rows.
+More generally, starting after $r_0$ rows and $c_0$ columns,
+assume the remaining rows vanish in those columns. The same
+procedure takes at most $\min(m-r_0,n-c_0)$ stages. It leaves the
+first $r_0$ rows and the first $c_0$ columns intact. At each stage
+the new pivot is normalized and remains so, and all rows below
+the last one processed are zero at termination. The result has the stated echelon properties. 
+\par\smallskip\mgWork{064}For the backward step start with any echelon matrix, even one whose
+pivots have yet to be normalized. Work from the bottom pivot upward.
+Divide its row by the pivot and subtract multiples from the rows
+above it to clear that column. The current row vanishes to the left
+of its pivot and at later pivots already cleared. Thus earlier
+pivots and prefixes remain unchanged and later pivot columns stay
+cleared. This finite process gives reduced form with exactly the same
+pivot positions. Empty and zero matrices need no operation.
+\end{proof}
+
+\Kentry{01.rref_unique}{Uniqueness of reduced row-echelon form}{\mgFlag{067}}%
+\mgRoute{\mgFlag{066}\mgRule Recovering pivot positions from the row space}
+Two matrices are row equivalent if a finite sequence of elementary
+row operations carries one to the other. The empty sequence,
+concatenation and reversal with inverse operations give reflexivity,
+transitivity and symmetry respectively.
+\begin{theorem}
+Every matrix has a unique reduced row-echelon matrix in its row-equivalence class. Two matrices of the same shape are row-equivalent exactly when these reduced forms agree.
+\end{theorem}
+\begin{proof}\mgWork{067}
+\mgWork{066}Row operations preserve the row space, since each new row is a combination of old rows and the inverse operations give the reverse containment. Let $R$ be reduced, with nonzero rows $r_1,\ldots,r_k$ and pivot columns $p_1<\cdots<p_k$. In any nonzero combination $\sum_i a_i r_i$, let $i_0$ be the first index with $a_{i_0}\ne0$. Entries before $p_{i_0}$ vanish, while its entry in column $p_{i_0}$ is $a_{i_0}$. Hence the possible leading positions of nonzero vectors in the row space are exactly the $p_i$. They are intrinsic to that space.
+
+If $R,S$ are reduced and have the same row space, their nonzero rows therefore have the same ordered pivot columns. For each index $i$, $r_i-s_i$ lies in this common row space and has zero entries at every pivot column, since each reduced row has the corresponding Kronecker-delta pivot coordinates. A nonzero row-space vector cannot have all these coordinates zero by the preceding leading-position argument. Thus $r_i=s_i$. Remaining rows are zero, so $R=S$. Existence was proved by elimination. If two reduced forms coincide, applying the inverse operations of one elimination sequence in reverse order and composing it with the other gives row equivalence of the original matrices; the converse follows from preservation of row space and uniqueness.
+\end{proof}
+
+\Kentry{01.consistency}{Consistency criteria}{\mgFlag{068}}
+\begin{theorem}
+A system is consistent exactly when an echelon form of its augmented matrix has no row $(0,\ldots,0,c)$ with $c\ne0$. Equivalently $b$ belongs to the column span of $A$.
+\end{theorem}
+\begin{proof}\mgWork{068}
+Such a row asserts $0=c$, so prevents a solution. If no such row exists, assign arbitrary values, for example zero, to the nonpivot unknowns. Starting at the last nonzero row and moving upward, solve for its pivot unknown using the already assigned later unknowns and the nonzero pivot coefficient. Every zero row then reads $0=0$. This constructs a solution to the echelon system, hence to the original by solution invariance. Finally $Ax=\sum_jx_jA_{\cdot j}$, so existence of $x$ is exactly membership in the column span.
+\end{proof}
+
+\Kentry{01.parametrization}{Free variables and all solutions}{\mgFlag{069}}
+\mgWork{069}Let $[R\mid c]$ be a reduced augmented matrix of a consistent system
+in $n$ unknowns. Write $p_1,\ldots,p_r$ for the pivot columns of the
+coefficient block $R$ in row order and $F$ for its other columns.
+Deleting the last column preserves reduced form, since the only
+row that might lose a pivot then becomes a trailing zero row.
+The complete parametrization is
+\[x_j=t_j\quad(j\in F),\qquad x_{p_i}=c_i-\sum_{j\in F}R_{ij}t_j.\]
+The formula defines a vector even for arbitrary $R,c$ if we
+choose one witnessing row for each distinct leading column. The
+free columns are the complement of these columns. Their number
+is $n$ minus the number of distinct leading columns. For reduced
+$R$ the witness is unique and the leading columns correspond
+bijectively to nonzero rows. Returning to our consistent reduced
+system, substitution satisfies each pivot row and each zero row. Conversely every solution must satisfy these equations, and its free coordinates determine all the $t_j$ uniquely. Thus the solution set is in bijection with $\K^{n-r}$. In the homogeneous case the formula is linear; its inverse reads off the free coordinates. It is therefore a linear isomorphism, proving that the solution space has dimension $n-r$, including $r=0$ and $r=n$.
+
+\Kentry{01.affine_solutions}{Affine structure of an inhomogeneous system}{\mgFlag{070}}
+\mgWork{070}If $x_0$ is one solution, then $Ax=b$ is equivalent to $A(x-x_0)=0$. Hence all solutions are exactly $x_0+\ker A$. If no solution exists the solution set is empty. A nonempty such coset is a subspace exactly when it contains zero, equivalently when $b=0$: a subspace must contain zero, and if $b=0$ it is precisely the kernel. This separates affine solution sets from vector spaces.
+
+\Kentry{01.pivot_rank}{Pivots and rank}{\mgFlag{071}}
+\begin{theorem}
+The number of coefficient pivots in an echelon form of $A$ equals its row rank and column rank. The corresponding pivot columns of the original $A$ form a basis of its column space.
+\end{theorem}
+\begin{proof}\mgWork{071}
+Here one may even take an echelon matrix $R=EA$ for any
+invertible $E$. Its rows are combinations of the original rows,
+and conversely by $E^{-1}$. Any sequence of elementary operations
+gives such a multiplier by composing the matrices in order of
+action. Nonzero echelon rows are independent: in a zero combination the earliest pivot with nonzero coefficient could not cancel. They span the row space, so their number is its dimension. Row operations preserve row space, and row rank equals column rank by \kref{04.rank_bridge}. If $R=EA$ is reduced, the pivot columns of $R$ are the standard coordinate columns in its nonzero-row block; they are independent and every nonpivot column is a combination of them. Multiplication by the invertible $E^{-1}$ preserves these relations and independence, taking those columns back to the original pivot columns of $A$. This proves the original-column assertion, which would not follow from simply relabeling the altered columns as original ones.
+Starting from an arbitrary echelon form, the backward step of
+\mgSee{064} preserves pivot positions. Composing the two row
+transformations gives the same conclusion about the original columns.
+\end{proof}
+
+\Kentry{01.inverse_algorithm}{Computing inverses by elimination}{\mgFlag{072}}
+\begin{theorem}
+For square $A$, row reduction of $[A\mid I]$ reaches $[I\mid B]$ exactly when $A$ is invertible, and then $B=A^{-1}$.
+\end{theorem}
+\begin{proof}\mgWork{072}
+For any two arrays with the same number of rows, $[A\mid C]$
+places all columns of $C$ immediately after those of $A$, in
+order. In particular $[I\mid B]$ is reduced for every $B$ since
+all leading entries lie in $I$. The accumulated row operations form an invertible $E$ and produce $[EA\mid E]$. If the left block is $I$, then $EA=I$; the equal-dimension result makes $A$ invertible and $E=A^{-1}$, so $B=E$. Conversely if $A$ is invertible it has rank $n$, so its reduced form has a pivot in every column and is $I$. Thus reducing the left block produces the required result. A missing pivot forces rank below $n$, and hence prevents invertibility. For $n=0$, both blocks are empty identities and the assertion remains valid.
+\end{proof}
+
+% END modules/M05.01.tex
+
+
+% BEGIN modules/M05.05.tex

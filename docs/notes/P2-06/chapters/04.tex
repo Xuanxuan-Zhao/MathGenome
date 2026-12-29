@@ -1,0 +1,917 @@
+\chapter{Factorizations and Least Squares}
+\label{p206:factorizations}
+
+\mgSet{\mgFlag{031}\mgRule Matrix conventions}
+\mgWork{031}A superscript \(^{*}\) denotes conjugate transpose, or transpose over
+\(\mathbb R\). Absolute values of matrices in entrywise inequalities
+are taken entry by entry, and their products are ordinary matrix
+products of nonnegative entries. Matrix norms with subscript \(2\)
+are operator norms for the Euclidean norm. The exact arguments
+allow real or complex data where specified. The rounding bounds
+use the real scalar model of Chapter~1, with no exceptional range
+events in any listed operation. Input entries are the given stored
+numbers. The notation \(\gamma_k=ku/(1-ku)\) and the signed product
+bound are as in Lemma~\ref{p206:W06}.
+
+Over any field, the \(i\)-th row of a permutation matrix is
+\(e_{\pi(i)}^{\mathsf T}\) for a permutation \(\pi\).
+Lower and upper triangular mean that entries with \(i<j\)
+and \(i>j\), respectively, vanish. Unit lower triangular
+also requires all diagonal entries to equal one. In row-echelon
+form the nonzero rows come first and their first nonzero column
+indices increase strictly. For real or complex matrices, a positive
+or nonnegative real diagonal requires each diagonal entry to be
+real and to have the indicated sign. The semidefinite Cholesky
+normalization requires an upper triangular factor with nonnegative
+real diagonal and a zero row at every zero diagonal entry.
+The shape tests for triangular and echelon form use only
+a distinguished zero and apply also to rectangular arrays.
+The unit lower test additionally uses a distinguished one.
+
+An \(m\)-by-\(n\) matrix \(A\) acts on coordinate vectors by
+\((Ax)_i=\sum_j A_{ij}x_j\). Hence \(Ae_j=A_{:j}\), the range
+is the column span, and its dimension is the rank. Independence
+of the columns is equivalent to injectivity by expanding \(Ax\).
+Summing coordinates gives \((AB)x=A(Bx)\) and, with
+\(\langle x,y\rangle=x^*y\), gives
+\(\langle Ax,y\rangle=\langle x,A^*y\rangle\).
+A reduced QR factorization with positive diagonal means
+\(A=QR\), \(Q^*Q=I_n\), and \(R\) upper triangular of size
+\(n\) with positive real diagonal.
+
+For fixed domain and range norms in the indicated bases,
+the subordinate norm is \(\sup_{\|x\|\le1}\|Ax\|\).
+For \(1\le p<\infty\) use
+\(\|x\|_p=(\sum_j |x_j|^p)^{1/p}\) on both sides to obtain
+\(\|A\|_p\), and use \(\max_j|x_j|\) for \(p=\infty\).
+Scaling a nonzero vector to norm one gives
+\(\|Ax\|\le\|A\|\|x\|\), also true for \(x=0\).
+Applying this bound twice gives
+\(\|AB\|\le\|A\|\|B\|\). In Euclidean norms,
+\(\|Ax\|_2=\sup_{\|y\|_2\le1}|y^*Ax|\) by Cauchy--Schwarz,
+using \(y=Ax/\|Ax\|_2\) when \(Ax\ne0\). Taking the supremum
+over the unit ball in \(x\) and interchanging the two suprema
+gives \(\|A^*\|_2=\|A\|_2\).
+For any orthonormal basis \((v_j)\) of the domain,
+\[
+ \|A\|_F^2:=\sum_{i,j}|A_{ij}|^2
+   =\sum_j\|Ae_j\|_2^2=\sum_j\|Av_j\|_2^2.
+\]
+Indeed, applying Parseval to each \(A^*e_i\) gives the same
+sum in both bases. Empty sums and empty maxima of magnitudes
+are zero. A map with zero domain has norm zero.
+
+Define \(A^\dagger b\) by orthogonally projecting \(b\) onto
+\(\operatorname{ran}A\) and taking its unique preimage in
+\((\ker A)^\perp\). This restriction of \(A\) is injective,
+and it is onto the range since one may remove the kernel
+component from any preimage.
+This and the SVD truncation below are written as matrices by
+placing the images of coordinate vectors in their columns.
+For any real or complex square matrix \(A\), the real Rayleigh
+value at any vector \(x\) is \(\operatorname{Re}(x^*Ax)\).
+For \(S\subseteq\mathbb R\) the associated subspace is the sum
+of the eigenspaces at \(\mu\in S\), with zero summands allowed.
+When \(A\) is Hermitian we use its orthogonal projection onto this sum.
+We number singular values from \(1\). For formulas extended
+to all natural indices put \(\sigma_0=\sigma_1\), also when the
+sequence consists entirely of zeros.
+
+See the ordering conventions just before \mgSee{057},
+the Hermitian dilation in the argument for \mgSee{071}
+and the eigenspace decomposition preceding \mgSee{073}.
+
+\section{Elimination and triangular solves}
+
+\mgSet{\mgFlag{032}\mgRule LU with row exchanges\\*\mgFlag{033}\mgRule When no exchanges are needed}
+\begin{theorem}[Exact row-pivoted LU]\label{p206:W20} {\small\sffamily\color{MGgreen}\mgSee{031}.}\enspace
+Every square matrix over a field admits \(PA=LU\), where \(P\) is a
+permutation matrix, \(L\) is unit lower triangular, and \(U\) is in
+row-echelon form and is upper triangular. Elimination may skip
+a column whose remaining entries are all zero.
+If exchanges and column skips are forbidden, the first \(n-1\)
+division steps succeed exactly when the leading principal minors
+of orders \(1,\ldots,n-1\) are nonzero. For \(n\ge1\), once these
+steps succeed, the last diagonal entry is nonzero exactly when
+the full determinant is nonzero.
+%
+%
+%
+%
+\end{theorem}
+
+\begin{proof}\mgWork{032}
+After \(r\) pivots, keep \(PA=LB\), where \(B\) is the current matrix
+and \(L\) is unit lower triangular with off-diagonal entries supported
+in its first \(r\) columns. Initially \(P=L=I\), \(B=A\). Scan the
+columns from left to right. If the current column is zero on rows
+\(r+1,\ldots,n\), advance the column and keep the row cursor \(r+1\).
+Otherwise choose a nonzero entry among those rows and exchange its
+row with row \(r+1\). If the exchange is \(S\), replace \(P,B,L\)
+by \(SP,SB,SLS^{-1}\), respectively. The new \(L\) is still of the
+prescribed form since this exchange fixes its first \(r\) indices.
+Concretely, the exchange must include the entries of the previous
+multiplier columns in those rows.
+
+Divide the remaining entries in the pivot column by the pivot and
+store the quotients as the tail of a vector \(\ell\) supported on
+rows \(r+2,\ldots,n\). Subtract each multiplier times the pivot row
+from its row. This multiplies \(B\) by \(I-\ell e_{r+1}^{\mathsf T}\),
+where \(e_{r+1}\) is a coordinate vector. Its inverse is
+\(I+\ell e_{r+1}^{\mathsf T}\) because \(e_{r+1}^{\mathsf T}\ell=0\).
+Multiplying \(L\) by this inverse stores \(\ell\) in its next multiplier column,
+since \(L\ell=\ell\). These operations preserve every previously
+cleared or skipped column on the unprocessed rows. At the end the
+pivot columns increase strictly with the pivot row, and all rows
+after the last pivot are zero. The \(i\)-th pivot column is at
+least \(i\), which gives the upper-triangular form. The empty matrix
+has the empty factorization.
+
+\mgWork{033}In the unexchanged algorithm, a pivot \(a\ne0\) in an active
+block \(\left(\begin{smallmatrix}a&b\\c&D\end{smallmatrix}\right)\)
+leaves the block \(D-ca^{-1}b\), by the entry update
+\(D_{ij}-(c_i/a)b_j\) with no row exchange. As formal formulas
+these agree also for \(a=0\) if \(0^{-1}=0\) and \(c_i/0=0\)
+are used. A zero division pivot stops
+the procedure. Suppose only the first \(k-1\) divisions have
+succeeded, with \(1\le k\le n\). Their row additions on the
+leading \(k\)-square block preserve its determinant, leaving
+an upper triangular block. Its determinant is the product of
+the previous nonzero pivots times the current diagonal entry.
+Thus nonvanishing of the \(k\)-th minor permits the next
+division when \(k<n\), and each successful division implies
+nonvanishing of that minor. Induction proves both directions,
+and \(k=n\) gives the final test. Orders zero and one require
+no divisions. In order zero there is no last entry and the empty
+determinant is the empty product \(1\). In order one the last entry
+is the sole matrix coefficient, even if it vanishes.
+An
+%
+%
+%
+%
+%
+invertible matrix can have a zero leading minor, as shown by
+the matrix exchanging two coordinates. Existence of a bare
+unpivoted factorization is a weaker assertion. For example
+\(\operatorname{diag}(0,1)=I\operatorname{diag}(0,1)\), although a
+Doolittle step dividing by its first diagonal entry is unavailable.
+\end{proof}
+
+\mgSet{\mgFlag{034}\mgRule Undoing rounded subtraction}
+For a fixed sequential subtraction kernel let
+\[
+  s_t=\operatorname{fl}\bigl(s_{t-1}
+                    -\operatorname{fl}(a_tb_t)\bigr),
+  \qquad 1\le t\le k .
+\]
+If the multiplication and subtraction at step \(t\) have factors
+\(1+\mu_t\) and \(1+\sigma_t\), respectively, then
+\(s_t=(s_{t-1}-a_tb_t(1+\mu_t))(1+\sigma_t)\).
+For any such real recurrence with \(1+\sigma_t\ne0\), the
+identities below hold without a smallness assumption.
+\[
+ \begin{aligned}
+ s_{t-1}&=\frac{s_t}{1+\sigma_t}+a_tb_t(1+\mu_t),\\
+ s_0&=s_k\prod_{j=1}^{k}(1+\sigma_j)^{-1}
+      +\sum_{t=1}^k a_tb_t(1+\mu_t)
+                      \prod_{j<t}(1+\sigma_j)^{-1}.
+ \end{aligned}                                                   \tag{4.1}\label{p206:subtracttrace}
+\]
+\mgWork{034}The second identity follows by successively substituting the first.
+For \(k=0\) it reads \(s_0=s_0\) by the empty product and sum
+conventions.
+An individual summand uses \(t\) factors, regardless of the total
+number of operations. When a final division or square root is
+undone, its factors affect only the terminal term of
+\eqref{p206:subtracttrace}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Componentwise backward error of a triangular solve]\label{p206:W21}\mgFlag{035}\mgRule
+%
+Let \(T\in\mathbb R^{n\times n}\) be triangular with nonzero diagonal.
+Use forward or backward substitution with sequential rounded
+multiply-subtract steps and one final rounded division in each row.
+Suppose every operation is safe and \(nu<1\). The result
+\(\hat x\) satisfies
+\[
+        (T+\Delta T)\hat x=b,\qquad
+        |\Delta T|\le \gamma_n|T|.
+\]
+The correction preserves the triangular pattern and all structural
+zeros.
+\end{theorem}
+
+\begin{proof}\mgWork{035}
+In row \(i\) begin with \(s_0=b_i\) and apply the sequential
+kernel to pairs \(T_{ij},\hat x_j\) for already determined
+coordinates \(j\), using each predecessor once in any order
+within the row. If there are \(k\) such entries,
+\[
+ s_k=T_{ii}\hat x_i(1+\delta_i)^{-1}.
+\]
+By \eqref{p206:subtracttrace} each off-diagonal coefficient \(T_{ij}\) is multiplied
+by at most \(k\) signed factors and the diagonal coefficient
+by \(k+1\le n\). Apply Lemma~\ref{p206:W06} to each coefficient
+and collect the perturbed coefficients row by row. A zero
+coefficient stays zero under this description, including the
+case of a zero product. When \(n=0\) the assertion is empty.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A safe sequential Doolittle run]\label{p206:W22}\mgFlag{036}\mgRule
+Consider real square elimination, with row exchanges as in
+Theorem~\ref{p206:W20}. Assume columns \(1,\ldots,n-1\) are
+processed in order without skips, all pivots used as divisors
+are nonzero, and each division and trailing update uses the
+relative error model.
+Store each multiplier by a rounded division and update each
+trailing entry by the sequential multiply-subtract step
+\eqref{p206:subtracttrace}.
+If \(3nu<1\), the stored factors satisfy
+\[
+ PA+\Delta A=\hat L\hat U,\qquad
+             |\Delta A|\le\gamma_{3n}|\hat L|\,|\hat U|.
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{036}
+Use final row positions to label the stored quantities.
+A future row exchange relabels its trailing data and its already
+computed multipliers together. Therefore the row eventually
+placed at position \(i\) is updated with the multiplier
+\(\hat l_{it}\) at each preceding pivot \(t<i\).
+Fix an entry \((i,j)\) and put \(k=\min(i,j)\). Its successive
+values from \(s_0=(PA)_{ij}\) use products \(\hat l_{it}\hat u_{tj}\)
+for \(t=1,\ldots,k-1\). If \(i\le j\), the value after these updates
+is stored as \(\hat u_{ij}\), with \(\hat l_{ii}=1\).
+If \(i>j\), the multiplier division gives
+\[
+       s_{j-1}=\hat l_{ij}\hat u_{jj}(1+\delta_{ij})^{-1}.
+\]
+Hence \eqref{p206:subtracttrace} expresses \((PA)_{ij}\) as the sum of its exact
+\((\hat L\hat U)_{ij}\) terms, each multiplied by a product of
+at most \(n\) signed factors. The terminal product uses at most
+\(k\) factors and earlier terms use at most \(k-1\).
+The difference from the unweighted sum is bounded by
+\(\gamma_n\sum_t|\hat l_{it}\hat u_{tj}|\).
+Since \(\gamma_n\le\gamma_{3n}\), this yields the advertised
+conservative constant. The empty factorization again satisfies
+the statement. The trace bound is conditional on the specified
+run, including its pivot hypotheses.
+\end{proof}
+
+\mgSet{\mgFlag{037}\mgRule Growth with partial pivoting\\*\mgFlag{038}\mgRule A certificate for a complete LU solve}
+\begin{theorem}[Partial pivot growth and an end-to-end solve certificate]\label{p206:W23}
+%
+For exact elimination on a nonzero \(n\)-square real matrix,
+skip any column with zero active part. Otherwise choose an active
+entry of largest magnitude in the column. The maximum magnitude
+among all entries in the successive
+%
+trailing submatrices and computed \(U\) rows is at most
+\(2^{n-1}\max_{ij}|a_{ij}|\). Choosing the first row on a tie can
+attain the bound.
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{038}.}\enspace \par\nobreak
+For a rounded run satisfying Theorem~\ref{p206:W22}, suppose
+the forward and backward triangular solves of
+\(\hat L y=Pb\), \(\hat Ux=y\) satisfy Theorem~\ref{p206:W21}.
+In particular all entries on the diagonal of \(\hat U\) are nonzero.
+Then the computed \(\hat x\) solves
+\[
+ (PA+\Delta A_{\rm solve})\hat x=Pb,\qquad
+ |\Delta A_{\rm solve}|
+   \le(\gamma_{3n}+2\gamma_n+\gamma_n^2)|\hat L|\,|\hat U|.
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{037}
+Each finite nonzero active column has a largest magnitude and
+a first row attaining it. The exchange and update in
+Theorem~\ref{p206:W20} therefore produce a run for every input.
+Skipping a zero column causes no growth.
+At any pair of cursors such a run is also an ordinary
+row-pivoted run from those cursors, by forgetting the maximality
+and tie conditions at each step.
+With exact partial pivoting \(|l_{it}|\le1\). Every Schur update
+has the form \(a_{ij}^{\rm new}=a_{ij}^{\rm old}-l_{it}u_{tj}\),
+so the old maximum on the active matrix bounds its magnitude
+by twice that maximum. Row exchanges preserve maxima. At most
+\(n-1\) such growth steps occur. For sharpness use the matrix whose
+columns \(j<n\) have \(1\) on the diagonal, \(-1\) below it, and
+\(0\) above it, with all entries in the last column equal to \(1\).
+No pivot exchange is made under the stated tie rule. All
+multipliers below each of the first \(n-1\) pivots are \(-1\).
+After each update the remaining last-column entries double,
+while the later columns other than the last retain their
+initial form. The last diagonal entry is \(2^{n-1}\).
+For \(n=1\) the example is the single entry \(1\).
+The growth bound concerns exact partial pivoting. The solve
+certificate uses the actual stored factors.
+
+\mgWork{038}By the two triangular certificates,
+\[
+ (\hat L+\Delta L)\hat y=Pb,\qquad
+ (\hat U+\Delta U)\hat x=\hat y .
+\]
+Expand the product of the two perturbed factors. Its correction
+to \(PA\) is
+\(\Delta A+\Delta L\hat U+\hat L\Delta U+\Delta L\Delta U\).
+Entrywise triangle inequalities and
+\(|\Delta L|\le\gamma_n|\hat L|\),
+\(|\Delta U|\le\gamma_n|\hat U|\) give the bound.
+Put \(\Delta A_{\rm orig}=P^{-1}\Delta A_{\rm solve}\).
+Then \((A+\Delta A_{\rm orig})\hat x=b\). For invertible \(A\)
+and \(\beta=\|A^{-1}\|_2\|\Delta A_{\rm orig}\|_2<1\),
+Theorem~\ref{p206:W11} with \(\Delta b=0\) gives
+\[
+ \|\hat x-x\|_2\le\frac{\beta}{1-\beta}\|x\|_2,\qquad x=A^{-1}b .
+\]
+For \(b\ne0\) divide by \(\|x\|_2\). For \(b=0\) both solutions
+are zero. The identities include the empty system.
+%
+%
+%
+\end{proof}
+
+These elimination and triangular solve conventions are comparable
+to \cite[Chapters~8--9]{higham} and \cite[Sections~3.2--3.4]{golub}.
+
+\section{Positive matrices and Cholesky factorization}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Positive-definite Cholesky]\label{p206:W24}\mgFlag{039}\mgRule
+A real symmetric or complex Hermitian positive-definite matrix
+\(A\) has a unique factorization \(A=R^*R\) with \(R\) upper
+triangular and positive real diagonal. Equivalently
+\(A=LL^*\), where \(L=R^*\) is lower triangular with positive real
+diagonal.
+\end{theorem}
+
+\begin{proof}\mgWork{039}
+Use induction, starting with the empty matrix. Partition
+\[
+ A=\begin{pmatrix}\alpha&a^*\\a&B\end{pmatrix}.
+\]
+The first diagonal entry \(\alpha\) is positive. In any factor
+of the stated form the first row must be
+\((\sqrt{\alpha},a^*/\sqrt{\alpha})\), by comparing the first
+row of \(R^*R\) with that of \(A\). The remaining factor must
+factor \(B-aa^*/\alpha\). This Schur complement is positive
+definite because for every nonzero \(y\) its quadratic form
+equals that of \(A\) at \((-a^*y/\alpha,y)\), which is nonzero.
+Induction gives the unique remaining block, and block
+multiplication proves the factorization.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A canonical semidefinite Cholesky factor]\label{p206:W25}\mgFlag{040}\mgRule
+%
+A Hermitian positive-semidefinite matrix \(A\) has a unique factor
+\(A=R^*R\) among upper triangular \(R\) whose diagonal is real
+nonnegative and whose entire \(i\)-th row vanishes whenever
+\(R_{ii}=0\).
+\end{theorem}
+
+\begin{proof}\mgWork{040}
+If the leading diagonal is positive, repeat the block argument
+of Theorem~\ref{p206:W24}. The Schur complement is now
+positive semidefinite by the same quadratic-form identity. If
+the leading diagonal is zero, then each off-diagonal entry in
+its row is zero. Indeed, for the block above, if \(a^*y\ne0\),
+the quadratic form at \((t,y)\) equals
+\(2\operatorname{Re}(\overline{t}\,a^*y)+y^*By\) and becomes
+negative on choosing \(t=-s a^*y\) for large real \(s>0\).
+Take a zero leading row and column in \(R\) and factor the
+remaining positive-semidefinite block by induction.
+Uniqueness at a positive pivot follows from the same row
+comparison as before. At a zero pivot the normalization
+forces the entire first row of \(R\) to be zero. Without this
+normalization, \(\operatorname{diag}(0,1)\) also has
+\(R=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\)
+as an upper triangular factor with nonnegative diagonal.
+\end{proof}
+
+\mgSet{\mgFlag{041}\mgRule A Cholesky backward bound\\*\mgFlag{042}\mgRule Breakdown on a positive definite input}
+\begin{theorem}[Conditional backward error of real Cholesky]\label{p206:W26}
+%
+Use a real symmetric input matrix and compute the lower triangular
+Cholesky factor column by column. To form the residual for
+\((i,j)\), \(i\ge j\), start with \(a_{ij}\) and apply
+\eqref{p206:subtracttrace}
+to products \(\hat l_{it}\hat l_{jt}\) for \(t<j\).
+Apply a rounded square root to the resulting diagonal residual,
+and divide the off-diagonal residuals by that stored diagonal.
+Suppose the square roots have positive arguments, the divisions
+have nonzero divisors, and the relative model holds for every
+operation, including the square roots. If \((3n+3)u<1\), then
+\[
+        A+\Delta A=\hat L\hat L^*,\qquad
+        |\Delta A|\le\gamma_{3n+3}|\hat L|\,|\hat L^*|.
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{041}
+For \(i>j\) the terminal residual equals
+\(\hat l_{ij}\hat l_{jj}/(1+\delta_{ij})\). For \(i=j\)
+it equals \(\hat l_{jj}^2/(1+\delta_{jj})^2\), because the
+rounded square root of that residual is \(\hat l_{jj}\).
+The terminal product in \eqref{p206:subtracttrace} thus has at most \(j+1\)
+signed factors, and every earlier product has at most \(j-1\).
+Apply Lemma~\ref{p206:W06} with these counts and use
+\(j+1\le 3n+3\). The lower-triangular estimates imply the
+upper-triangular ones by symmetry. Define the correction
+as \(\hat L\hat L^*-A\).
+\mgWork{042}The hypotheses separate successful rounded execution from
+the positive-definite exact factorization. For example, use binary
+arithmetic with precision four, exponent limits \(-8,2\),
+no gradual underflow and rounding to nearest on
+\[
+ A=\begin{pmatrix}9/32&1/4\\1/4&1/4\end{pmatrix}.
+\]
+The entries are representable since \(9/32=9\cdot2^{-5}\)
+and \(1/4=8\cdot2^{-5}\).
+The determinant is \(1/128>0\) and \(a_{11}>0\), so \(A\) is
+positive definite. The exact first square root is between
+\(1/2\) and \(17/32\), the midpoint of \(1/2\) and its
+successor \(9/16\), since
+\((17/32)^2=289/1024>9/32\). It rounds to \(1/2\). The first
+multiplier is then exactly \(1/2\), and its rounded square is
+exactly \(1/4\). The computed second diagonal residual is zero,
+whereas the exact Schur complement is
+\(1/4-(1/4)^2/(9/32)=1/36>0\).
+Taking the square root of zero gives a primitive trace with
+\(\hat L=\left(\begin{smallmatrix}1/2&0\\1/2&0\end{smallmatrix}\right)\).
+One can take every initial state to be its input entry and
+every later state to be zero, since the sole subtraction
+updates the second diagonal. The preceding forced values
+give that zero residual in every primitive trace, so no choice
+of safe domain and error budget can meet the positive-residual
+hypothesis.
+\end{proof}
+
+For the exact factors and conditional Cholesky bounds see
+\cite[Chapter~10]{higham}, \cite[Section~4.2]{golub}, and
+\cite[unit 311]{d05}.
+
+\section{Exact QR and least squares}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Reduced QR with a fixed diagonal convention]\label{p206:W27}\mgFlag{043}\mgRule
+%
+For \(A\in\mathbb K^{m\times n}\) of full column rank, with
+\(\mathbb K=\mathbb R\) or \(\mathbb C\), there are unique
+\(Q,R\) such that \(A=QR\), \(Q^*Q=I_n\), and \(R\) is upper
+triangular with positive real diagonal.
+\end{theorem}
+
+\begin{proof}\mgWork{043}
+Process the columns \(a_j\) in order. Remove their projections
+onto the previous orthonormal \(q_i\), obtaining
+\(v_j=a_j-\sum_{i<j}q_i(q_i^*a_j)\). This vector is nonzero
+because otherwise \(a_j\) is in the span of the preceding
+columns. Put \(r_{jj}=\|v_j\|_2\), \(q_j=v_j/r_{jj}\),
+and \(r_{ij}=q_i^*a_j\) for \(i<j\). The projection construction
+gives orthonormal columns and \(A=QR\). The empty factorization
+fits the same statement. For uniqueness, \(R^*R=A^*A\) and
+\(A^*A\) is positive definite when \(n>0\), so \(R\) is
+determined by Theorem~\ref{p206:W24}. Then \(Q=AR^{-1}\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Least squares and the normal equations]\label{p206:W28}\mgFlag{044}\mgRule
+%
+For a linear map \(A\) between finite-dimensional real or complex
+inner-product spaces and a vector \(b\) in the target, a vector \(x\)
+minimizes \(\|Ax-b\|_2\) exactly when \(A^*(Ax-b)=0\).
+Minimizers always exist. If \(A\) is injective, the minimizer
+is unique and equals \((A^*A)^{-1}A^*b\).
+\end{theorem}
+
+\begin{proof}\mgWork{044}
+Decompose \(b=b_{\parallel}+b_\perp\) into its orthogonal
+components in \(\operatorname{ran}(A)\) and its orthogonal
+complement. Then
+\[
+      \|Ax-b\|_2^2=\|Ax-b_{\parallel}\|_2^2+\|b_\perp\|_2^2 .
+\]
+The first term can be made zero, and it vanishes exactly when
+\(Ax-b\) is orthogonal to the range. The adjoint identifies
+this condition with the normal equations. Injectivity implies
+\(\langle A^*Av,v\rangle=\|Av\|_2^2>0\) for each \(v\ne0\),
+so \(A^*A\) is invertible in finite dimensions and the
+stated formula follows.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Reduced QR solution formula]\label{p206:W29}\mgFlag{045}\mgRule
+If \(A=QR\) is the full-column-rank reduced QR factorization, the
+unique least-squares solution is \(x=R^{-1}Q^*b\).
+\end{corollary}
+
+\begin{proof}\mgWork{045}
+Substitution into the normal equations gives
+\(R^*Rx=R^*Q^*b\). Both triangular factors \(R,R^*\) are
+invertible. Cancel the first factor and solve the remaining
+triangular equation. Equivalently \(Ax=QQ^*b\) is the
+orthogonal projection of \(b\) onto the column space.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[A real Householder reflector]\label{p206:W30}\mgFlag{046}\mgRule
+For \(x\in\mathbb R^d\setminus\{0\}\), set
+\[
+ \alpha=-\operatorname{sign}_{+}(x_1)\|x\|_2,\qquad
+ v=x-\alpha e_1,\qquad
+ H(v)=I-\frac{2vv^*}{v^*v},
+\]
+where \(e_1\) is the first coordinate vector and
+\(\operatorname{sign}_+(t)\) is \(1\) for \(t\ge0\) and \(-1\)
+for \(t<0\). Then
+\(|v_1|=|x_1|+\|x\|_2\), \(v\ne0\), \(H(v)\) is orthogonal,
+and \(H(v)x=\alpha e_1\).
+\end{theorem}
+
+\begin{proof}\mgWork{046}
+The sign choice proves the identity for \(|v_1|\). The rank-one
+matrix \(vv^*/(v^*v)\) is the self-adjoint projection onto
+\(\mathbb Rv\). Squaring \(I\) minus twice that projection
+gives \(I\), so \(H(v)\) is orthogonal. Because
+\(\alpha^2=\|x\|_2^2\),
+\[
+     v^*v=2\|x\|_2^2-2\alpha x_1=2v^*x .
+\]
+The formula for \(H(v)x\) now gives \(x-v=\alpha e_1\).
+Define the tail operation to be \(H(v)\) for \(x\ne0\)
+and the identity for \(x=0\).
+For completeness, in positive dimension the formulas give
+\(\alpha=0\) and \(v=0\) at \(x=0\). The matrix function \(H\)
+itself extends by \(H(0)=I\) in every dimension, including zero.
+\end{proof}
+
+\mgSet{\mgFlag{047}\mgRule Exact QR by reflections\\*\mgFlag{048}\mgRule Squaring the condition number}
+\begin{theorem}[Exact Householder QR and the condition number of \(A^*A\)]\label{p206:W31}
+%
+For a real \(m\)-by-\(n\) matrix with \(m\ge n\), successive
+Householder reflections applied to the column tails construct a
+factorization \(A=QR\) with \(Q^*Q=I_n\) and \(R\) upper
+triangular. For full column rank one can choose the signs to
+give positive diagonal. If \(n>0\) and \(A\) has full column
+rank, then
+\[
+       \kappa_2(A^*A)=\kappa_2(A)^2,\qquad
+       \kappa_2(A)=\frac{\sigma_{\max}(A)}{\sigma_{\min}(A)}.
+\]
+Here \(\sigma_{\min}(A)>0\) is the least singular value on
+the domain. We use \(\kappa_2(A)=\|A\|_2\|A^\dagger\|_2\)
+and, for the invertible square matrix \(G=A^*A\),
+\(\kappa_2(G)=\|G\|_2\|G^{-1}\|_2\).
+\end{theorem}
+
+\begin{proof}\mgWork{047}
+Set \(B_0=A\), \(P_0=I_m\). For \(1\le j\le n\), split
+the coordinates after the first \(j-1\), and take the tail
+of column \(j\) of \(B_{j-1}\). Its length is \(m-j+1\ge1\).
+Let \(H_j\) act as the identity on the first block and as
+the tail operation of Theorem~\ref{p206:W30} on the second.
+In particular a zero pivot tail gives \(H_j=I_m\). Update
+\(B_j=H_jB_{j-1}\), \(P_j=H_jP_{j-1}\). Inductively
+\(B_j=P_jA\), \(P_j^*P_j=I_m\), and the first \(j\) columns
+are zero strictly below the diagonal. Indeed the previous
+columns have zero active tails and the current one is cleared
+by construction. These one-step conclusions apply to any
+input with the preceding columns cleared, since the operation
+fixes those entire columns. Extend \(B_k,P_k\) constantly
+after \(k=n\). Thus \(B_n=\binom{R}{0}\), where \(R\) is
+the top \(n\)-square block. The first \(n\) columns of \(P_n^*\)
+give \(Q\) with \(Q^*Q=I_n\) and \(A=P_n^*B_n=QR\),
+including \(n=0\). For full column rank \(R\) is invertible,
+so with \(D=\operatorname{diag}(\operatorname{sign}_+(R_{jj}))\)
+the factors \(QD,DR\) give the same product and a positive
+diagonal, since \(D^2=I_n\).
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\mgWork{048}When \(n>0\) and \(A\) is injective, the singular vector bases
+of \cite[unit 292]{d05} give \(Av_i=\sigma_i u_i\),
+\(\sigma_1\ge\cdots\ge\sigma_n>0\). By its definition,
+\(A^\dagger u_i=v_i/\sigma_i\) and \(A^\dagger\) vanishes on
+the orthogonal complement of the range. Expanding unit vectors
+in these bases gives \(\|A\|_2=\sigma_1\) and
+\(\|A^\dagger\|_2=1/\sigma_n\), attained at \(v_1,u_n\).
+The spectral theorem applied to \(A^*A\) gives eigenvalues
+\(\sigma_j(A)^2\). Its norm and inverse norm are the largest
+of these and the reciprocal of the least, respectively. This
+gives the squared condition number.
+The two norm products defining these quantities can also
+be evaluated on arbitrary rectangular and square matrices,
+respectively, taking the formal square inverse to be zero on
+singular matrices. These extensions make no assertion of
+invertibility or finite sensitivity there.
+\end{proof}
+
+For the equivalent projection and factorization interfaces see
+\cite[units 298, 299 and
+311]{d05}, \cite[Sections~5.1--5.3]{golub}, and
+\cite[Chapters~19--20]{higham}.
+
+\section{Rounded QR and least-squares sensitivity}
+
+\mgSet{\mgFlag{049}\mgRule Rounding the pivot column\\*\mgFlag{050}\mgRule Updating a trailing column\\*\mgFlag{051}\mgRule Accumulation under orthogonal maps\\*\mgFlag{052}\mgRule Columnwise backward error for QR}
+\begin{theorem}[Columnwise backward error of a real Householder trace]\label{p206:W32}
+%
+Assume \(m\ge n\). At step \(j\) of the procedure in
+Theorem~\ref{p206:W31}, let \(d=m-j+1\) be the active row count
+and \(x\) the stored tail of the pivot column. If \(x=0\), do
+nothing. Otherwise compute a sequential dot product of \(x\) with
+itself, take its rounded square root \(\hat\nu\), set
+\(\hat\alpha=-\operatorname{sign}_+(x_1)\hat\nu\), and store
+\(w=(\operatorname{fl}(x_1-\hat\alpha),x_2,\ldots,x_d)\).
+Replace the active pivot tail by \(\hat\alpha e_1\).
+For each trailing stored tail \(y\), compute sequential dot
+products \(\hat p\) for \(w^*y\) and \(\hat q\) for \(w^*w\), and use
+\[
+ \hat t=\operatorname{fl}\bigl(\operatorname{fl}(2\hat p)/\hat q\bigr),
+ \qquad
+ \hat y_i=\operatorname{fl}\bigl(y_i-\operatorname{fl}(\hat t w_i)\bigr).
+\]
+For each of the three kinds of dot product independently,
+fix either recurrence of Theorem~\ref{p206:W07} for the run.
+Suppose \(0\le u<1\), all listed operations are safe, signs
+and copying are exact,
+and \(du<1\) and \(\gamma_d<1\) for every nontrivial step.
+There is a product of exact orthogonal reflectors whose first \(n\)
+columns form \(Q\), and a matrix \(E\) with \(A+E=Q\hat R\)
+for the stored \(\hat R\), such that
+\[
+       \|E_{:i}\|_2
+           \le \left(\prod_{j=1}^{n}(1+c_j)-1\right)\|A_{:i}\|_2 .
+\]
+The constants \(c_j\) are given explicitly below in terms of
+\(d\) and \(u\), with \(c_j=0\) for a skipped step.
+\end{theorem}
+
+\begin{proof}\mgWork{049}
+Fix a nontrivial step, write \(\gamma=\gamma_d\), and let
+\(\nu=\|x\|_2>0\). The dot-product bound
+(Theorem~\ref{p206:W07}) places the computed squared norm in
+\([(1-\gamma)\nu^2,(1+\gamma)\nu^2]\). It is positive.
+The relative square-root error then yields
+\[
+ |\hat\nu-\nu|\le a\nu,\qquad
+ a=\max\{1-(1-u)\sqrt{1-\gamma},\,
+                     (1+u)\sqrt{1+\gamma}-1\}.
+\]
+With \(\alpha,v\) as in Theorem~\ref{p206:W30}, only the first
+coordinate of \(w\) differs from the corresponding coordinate
+of \(v\). Its error is bounded by
+\[
+ \|w-v\|_2\le a\nu+u(|x_1|+\hat\nu)\le b_0\nu,
+ \qquad b_0=a+u(2+a).
+\]
+The sign choice makes the unrounded first component have
+magnitude \(|x_1|+\hat\nu>0\); multiplication by its positive
+relative factor preserves nonvanishing. Thus \(w\ne0\).
+For nonzero \(v,w\), let \(p=v/\|v\|_2\) and \(q=w/\|w\|_2\).
+Adding and subtracting \(w/\|v\|_2\) gives
+\(\|p-q\|_2\le 2\|v-w\|_2/\|v\|_2\).
+The identity \(pp^*-qq^*=(p-q)p^*+q(p-q)^*\) then gives
+\[
+   \|H(v)-H(w)\|_2\le4\|p-q\|_2\le8b_0,
+\]
+using \(\|v\|_2\ge\nu\). In particular the stored pivot replacement
+differs from \(H(w)x\) by at most \((a+8b_0)\|x\|_2\).
+
+\mgWork{050}The following tail estimate applies to any \(w\ne0\) and any
+\(y\) under the stated rounding and budget conditions.
+Write \(p_0=w^*y\),
+\(q_0=\|w\|_2^2\), and \(t_0=2p_0/q_0\). The dot-product
+bounds give
+\[
+ |\hat p-p_0|\le\gamma\|w\|_2\|y\|_2,\qquad
+       \hat q=q_0(1+\varepsilon),\quad |\varepsilon|\le\gamma .
+\]
+Here \(\sum_i|w_i y_i|\le\|w\|_2\|y\|_2\) and \(q_0>0\).
+In particular \(\hat q\ge(1-\gamma)q_0>0\), so the division
+has a nonzero denominator.
+The scale and divide operations give
+\(\hat t=(2\hat p/q_0)r\) with
+\(r=(1+\delta_1)(1+\delta_2)/(1+\varepsilon)\) and
+\(|\delta_k|\le u\). Put
+\[
+ R_0=\frac{(1+u)^2}{1-\gamma},\qquad
+ D_0=\max\left\{R_0-1,\,1-\frac{(1-u)^2}{1+\gamma}\right\}.
+\]
+Then \(0<r\le R_0\) and \(|r-1|\le D_0\). Expanding
+\(r\hat p-p_0=(r-1)p_0+r(\hat p-p_0)\) and using Cauchy--Schwarz
+gives
+\[
+ \begin{aligned}
+  |\hat t-t_0|\|w\|_2&\le 2(D_0+R_0\gamma)\|y\|_2,\\
+  |\hat t|\|w\|_2&\le 2R_0(1+\gamma)\|y\|_2 .
+ \end{aligned}
+\]
+In each component the product and subtraction relative errors
+give
+\[
+ |\hat y_i-(y_i-\hat t w_i)|
+      \le u|y_i|+(2u+u^2)|\hat t w_i|.
+\]
+This follows by expanding the subtraction as
+\((y_i-\hat t w_i(1+\delta))(1+\epsilon)\) and bounding the two
+coefficients. Since \(H(w)y=y-t_0w\), the trailing-column
+error is bounded by \(c_{\rm tail}\|y\|_2\), where
+\[
+   c_{\rm tail}
+     =2(D_0+R_0\gamma)+u+2(2u+u^2)R_0(1+\gamma).
+\]
+Take \(c_j=\max\{a+8b_0,c_{\rm tail}\}\) for this step.
+
+\mgWork{051}For a general sequence of \(N\) orthogonal or unitary updates
+let \(B_0=A\), \(B_j=H_jB_{j-1}+F_j\), with \(c_j\ge0\) and
+\(\|(F_j)_{:i}\|_2\le c_j\|(B_{j-1})_{:i}\|_2\).
+Set \(P_0=I\) and \(P_j=H_jP_{j-1}\). Since
+\(H_j^*H_j=H_jH_j^*=I\), the same identities hold for \(P_j\).
+The triangle inequality gives
+\[
+ \|(B_j)_{:i}\|_2\le(1+c_j)\|(B_{j-1})_{:i}\|_2
+ \le\prod_{k=1}^j(1+c_k)\|A_{:i}\|_2
+\]
+by induction. Now
+\(P_j^*B_j-P_{j-1}^*B_{j-1}=P_j^*F_j\).
+Summing and using isometry bounds column \(i\) of \(P_N^*B_N-A\) by
+\[
+ \sum_{j=1}^N c_j\prod_{k<j}(1+c_k)\|A_{:i}\|_2
+ =\left(\prod_{j=1}^N(1+c_j)-1\right)\|A_{:i}\|_2 ,
+\]
+since the summands are successive product differences times
+\(\|A_{:i}\|_2\). For \(N=0\) the perturbation is zero.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\mgWork{052}Apply this argument to the stored matrices with \(N=n\), extending
+each \(H(w)\) by the identity on earlier rows. In a skipped step
+take \(H_j=I\), \(F_j=0\), \(c_j=0\). The pivot and tail estimates
+give the stated column bounds on \(F_j\) because a tail norm is
+at most the full column norm. At each stage previously cleared
+columns have zero active tails and are fixed by both updates.
+The current pivot replacement clears every entry below its
+diagonal, also when the tail was already zero. Induction yields
+\(B_n=\binom{\hat R}{0}\) with upper triangular \(\hat R\).
+A zero input column stays zero by the intermediate norm bound.
+Since every embedded reflector is self-adjoint, the implicit
+product \(H_1\cdots H_n\) obtained by appending on the right
+is \(P_n^*\).
+The first \(n\) columns \(Q\) of \(P_n^*\) satisfy \(Q^*Q=I_n\).
+With \(E=P_n^*B_n-A\) we have \(A+E=Q\hat R\) and the claimed
+bound.
+%
+%
+%
+%
+%
+%
+%
+%
+If \(n=0\) the bound is zero. If an explicit \(Q\) is formed
+by further rounded operations, its error or orthogonality
+defect must be bounded separately.
+\end{proof}
+
+\mgSet{\mgFlag{053}\mgRule Correcting nearly orthonormal columns\\*\mgFlag{054}\mgRule A QR residual certificate}
+\begin{theorem}[QR residual and orthogonality certificate]\label{p206:W33}
+%
+Let \(m\ge n\), let \(A,\hat Q\) be \(m\)-by-\(n\) matrices
+and \(\hat R\) be \(n\)-square, and suppose
+\[
+       \|A-\hat Q\hat R\|_2\le\rho,\qquad
+       \|\hat Q^*\hat Q-I\|_2\le\eta<1,\qquad \eta\ge0.
+\]
+There is an \(m\)-by-\(n\) matrix \(\widetilde Q\) with
+\(\widetilde Q^*\widetilde Q=I_n\) and
+\[
+ \|A-\widetilde Q\hat R\|_2
+     \le \rho+\frac{\eta}{1+\sqrt{1-\eta}}\,\|\hat R\|_2 .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{053}
+Put \(G=\hat Q^*\hat Q\). Its eigenvalues lie in
+\([1-\eta,1+\eta]\) by the Rayleigh quotient bound for \(G-I\),
+so its positive square root and inverse square root exist by
+orthogonal or unitary diagonalization. Define
+\(\widetilde Q=\hat QG^{-1/2}\). Its columns are orthonormal, and
+\[
+ \hat Q-\widetilde Q=\widetilde Q(G^{1/2}-I),\qquad
+ \|\hat Q-\widetilde Q\|_2=\|G^{1/2}-I\|_2.
+\]
+Multiplication by \(\widetilde Q\) preserves vector norms.
+For \(\lambda\in[1-\eta,1+\eta]\),
+\[
+       |\sqrt{\lambda}-1|
+       =\frac{|\lambda-1|}{1+\sqrt{\lambda}}
+       \le\frac{\eta}{1+\sqrt{1-\eta}} .
+\]
+Thus diagonalization gives
+\(\|\hat Q-\widetilde Q\|_2\le\eta/(1+\sqrt{1-\eta})\)
+from the orthogonality defect alone.
+\mgWork{054}The triangle inequality
+and submultiplicativity applied to
+\(A-\widetilde Q\hat R=(A-\hat Q\hat R)+(\hat Q-\widetilde Q)\hat R\)
+complete the proof. The empty-column case is vacuous.
+This certificate uses supplied bounds \(\rho,\eta\). Their
+verification for any explicit stored \(\hat Q,\hat R\) is a
+separate part of a numerical argument.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Derivative of a full-column-rank least-squares solution]\label{p206:W34}\mgFlag{055}\mgRule
+%
+For real \(A\) of full column rank and a real vector \(b\),
+let \(x=(A^*A)^{-1}A^*b\), \(r=b-Ax\), and
+\(A^\dagger=(A^*A)^{-1}A^*\). As a function of the matrix and
+right-hand side, the Fr\'echet derivative of \(x\) in the
+direction \((E,f)\) is
+\[
+             A^\dagger(f-Ex)+(A^*A)^{-1}E^*r .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{055}
+Put \(B=A^*A\), \(B_E=(A+E)^*(A+E)\). The difference
+\(B_E-B=A^*E+E^*A+E^*E\) is \(O(\|E\|_2)\) as \(E\to0\).
+Theorem~\ref{p206:W10} makes \(B_E\) invertible near \(E=0\)
+with uniformly bounded inverse. The inverse identity
+\(B_E^{-1}-B^{-1}=-B_E^{-1}(B_E-B)B^{-1}\)
+gives \(B_E^{-1}-B^{-1}=O(\|E\|_2)\). In particular \(A+E\)
+has full column rank there. Subtract \(B_E x\) from both
+sides of the new normal equations to obtain
+%
+\[
+ \begin{aligned}
+  B_E(x(A+E,b+f)-x)
+      &=(A+E)^*(b+f-(A+E)x)\\
+      &= A^*(f-Ex)+E^*r+E^*(f-Ex).
+ \end{aligned}
+\]
+In the last step \(A^*r=0\). The last term is
+\(O((\|E\|_2+\|f\|_2)^2)\), and replacing \(B_E^{-1}\) by
+\(B^{-1}\) on the linear terms makes another error of this
+order, uniformly as \(\|E\|_2+\|f\|_2\to0\).
+The displayed first-order term is real linear and bounded in
+finite dimensions, so the quadratic remainder proves the
+Fr\'echet derivative claim. For zero columns the solution map
+and derivative are both zero. The residual-dependent term
+vanishes for a consistent
+%
+system and can affect sensitivity for inconsistent data.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Rank-deficient least squares and the minimum-norm solution]\label{p206:W35}\mgFlag{056}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{031}.}\enspace
+%
+For an arbitrary real or complex matrix \(A\), the set of
+least-squares minimizers is \(A^\dagger b+\ker A\), with
+\(A^\dagger b\) the unique minimizer of least Euclidean norm.
+\end{theorem}
+
+\begin{proof}\mgWork{056}
+Use the exact singular value decomposition
+\cite[unit 292]{d05}. For the positive singular values
+\(\sigma_i\), write \(Av_i=\sigma_i u_i\) on the orthonormal
+right singular vectors and form
+\(z=\sum_{\sigma_i>0}\sigma_i^{-1}v_i(u_i^*b)\).
+%
+The vectors \(u_i\) span \(\operatorname{ran}(A)\), while the
+vectors \(v_i\) span \((\ker A)^\perp\).
+Consequently \(Az\) is the projection of \(b\) onto the range,
+and \(z\in(\ker A)^\perp\) is its unique preimage there.
+Thus \(z=A^\dagger b\). In full column rank this agrees with
+\((A^*A)^{-1}A^*b\) by the normal equations.
+The proof of Theorem~\ref{p206:W28} identifies
+%
+all minimizers as the inverse image of that projection, namely
+\(A^\dagger b+\ker A\). Orthogonality of \(A^\dagger b\) to
+the kernel makes the squared norm of \(A^\dagger b+k\)
+equal to \(\|A^\dagger b\|_2^2+\|k\|_2^2\).
+This also handles the rank-zero case with an empty sum.
+\end{proof}
+
+For Householder error analysis and least-squares perturbations,
+compare \cite[Chapters~19--20]{higham}. The exact rank-deficient
+formula also appears in \cite[Section~5.5]{golub} and
+\cite[units 298 and 300]{d05}.

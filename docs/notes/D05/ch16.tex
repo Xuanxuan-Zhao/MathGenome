@@ -1,0 +1,805 @@
+\chapter{Multilinear, tensor, exterior, and symmetric constructions}
+Throughout this chapter $\K$ is a field. Dimension formulas have finite-dimensional inputs. Constructions by universal properties do not depend on a chosen basis. Characteristic-zero restrictions used to compare the classical source conventions are recorded separately from constructions valid in every characteristic.
+
+\Kentry{15.multilinear}{Multilinear maps}{\mgFlag{083}}
+\mgWork{083}A function $b:V_1\times\cdots\times V_p\to W$ is multilinear if it is linear in each argument with the other arguments fixed. The slot definition works for any family $(V_i)_{i\in I}$,
+even if $I$ is infinite. Fixing a tuple and replacing the $i$th
+entry by $x$ gives a function of $x$ alone. Requiring it to
+preserve addition and scalar multiplication in every such test is
+exactly slot linearity. Pointwise addition and scalar multiplication make the collection a vector space: apply each distributive and scalar identity in the selected slot. For $p=0$ the domain is the singleton empty tuple and a map is a chosen element of $W$; this convention gives the space $W$. For any nonempty index set, if an argument is zero, linearity in that slot gives value zero. For finitely many slots and arbitrary finite sums in them, expansion one slot at a time gives
+\[
+ b\left(\sum_{i_1}a_{1i_1}e_{1i_1},\ldots,\sum_{i_p}a_{pi_p}e_{pi_p}\right)
+ =\sum_{i_1,\ldots,i_p}\left(\prod_{j=1}^p a_{ji_j}\right)b(e_{1i_1},\ldots,e_{pi_p}).
+\]
+This identity is obtained by $p$ applications of linearity, and fixes the coefficient convention used below.
+
+
+\mgSet{\mgWork{315}\mgFlag{315}\mgRule Restriction, descent and currying}
+Restrictions of a multilinear map to subspaces remain multilinear. A bilinear $b:V\times W\to H$ descends to $(V/U)\times(W/S)$ exactly when $b(U,W)=b(V,S)=0$: changing representatives adds only these terms, and necessity follows by setting a quotient argument to zero. More generally the composite into $H/L$ descends exactly when these terms lie in $L$. A bilinear map on two subspaces extends to the containing spaces by choosing complements and declaring it zero whenever either argument belongs to a chosen complement. To verify the quotient assertion, apply the vanishing criterion to the composite with
+$H\to H/L$. Both quotient maps on the arguments are onto, giving
+uniqueness. Given complements, the extension vanishing in a
+complementary argument is forced by
+$B(u+u',s+s')=b(u,s)$. It can depend on the complements. Extend
+$b((x,0),w)=xw$ on the first axis of $\K^2$ with $w\in\K$.
+The second axis and the diagonal as complements give $xw$ and
+$(x-y)w$, respectively, at $((x,y),w)$.
+Currying gives
+\[
+ \operatorname{Bil}(V,W;H)\simeq\Hom(V,\Hom(W,H)),\qquad b\longmapsto(v\mapsto b(v,\cdot)).
+\]
+The displayed map and its inverse, evaluation, are linear; linearity in each slot proves that they take values in the stated spaces.
+
+\mgSet{\mgFlag{316}\mgRule When a multilinear map factors}
+\mgWork{316}For bilinear $b:V\times W\to G$ and $c:V\times W\to H$, write $\widetilde b,\widetilde c$ for their tensor linearizations from \kref{15.tensor_universal}. A linear $f:G\to H$ with $c=f\circ b$ exists exactly when $\ker\widetilde b\subseteq\ker\widetilde c$. In fact equality after composition on pure tensors is equivalent by spanning to equality of the linearizations after composition. Thus the kernel inclusion is necessary. For sufficiency define $f_0(\widetilde b(t))=\widetilde c(t)$ on $\im\widetilde b$; the kernel condition makes this well-defined and linear. Extend it to $G$ by a complement. Given one extension, all others differ from it by a linear map factoring through $G/\im\widetilde b$. Thus the solution set is an affine space modeled on $\Hom(G/\im\widetilde b,H)$, not generally a vector space with the inherited zero. Indeed, with $\pi:G\to G/\im\widetilde b$, every solution is uniquely $f_0+d\pi$ for a fixed extension $f_0$. The difference vanishes on the image, and $\pi$ is onto. Conversely any map vanishing on the image can be added to a solution and factors uniquely through $\pi$. Thus $d\mapsto d\pi$ is a linear isomorphism onto this direction space, and translating by the chosen extension gives the claimed affine equivalence. Thus a unique solution requires both the kernel inclusion and vanishing of the model space, and these conditions suffice. The zero map is a solution precisely for $c=0$. Separate radical inclusions do not suffice: over $\R^2$, $b(x,y)=x_1y_1+x_2y_2$ and $c(x,y)=x_1y_1+2x_2y_2$ both have zero left and right radicals (test against the two coordinate vectors), but no scalar map $\R\to\R$ takes $b$ to $c$. In fact evaluation at $(e_1,e_1)$ and $(e_2,e_2)$ would require $f(1)=1$ and $f(1)=2$ respectively.
+
+\Kentry{15.tensor_universal}{The tensor product universal property}{\mgFlag{085}}
+\mgWork{085}A tensor product of $V,W$ is a space $U$ with a bilinear map $\tau:V\times W\to U$ such that for every vector space $H$ and every bilinear $b:V\times W\to H$ there is a unique linear $\widetilde b:U\to H$ with $\widetilde b\tau=b$. Write $U=V\otimes W$ and $\tau(v,w)=v\otimes w$. Uniqueness entails that elementary tensors span $U$: if their span $S$ were proper, the quotient map $U\to U/S$ and the zero map would be distinct factorizations of the same zero bilinear map. Thus equality of linear maps out of a tensor product may be tested on elementary tensors. The correspondence between bilinear maps and linear maps is a
+linear isomorphism. Its inverse is precomposition with $\tau$,
+which preserves sums and scalar multiples. The same quotient and
+precomposition arguments give spanning, the equality test and the
+linear isomorphism for any finite family, with existence proved
+below. For $p$ factors the analogous property represents $p$-linear maps; the nullary product is $\K$, with distinguished element $1$.
+A nullary map is determined by $b(())$ on the empty tuple. Its
+unique linear representative is $a\mapsto a\,b(())$.
+
+\Kentry{15.tensor_existence}{Existence and canonical uniqueness}{\mgFlag{318}}
+\mgWork{318}Let $F=\K^{(V\times W)}$ be the free vector space of the foundational chapter and let $R$ be spanned by
+\[
+ [v+v',w]-[v,w]-[v',w],\quad [av,w]-a[v,w],
+\]
+and the corresponding two expressions for the second slot. Set $U=F/R$ and let $v\otimes w$ be the class of $[v,w]$. The four relations say precisely that this map is bilinear. A bilinear $b$ extends uniquely to $F$ by the free-vector property and annihilates each generator of $R$, hence descends to $U$ by \kref{06.quotient_lift}. Every factorization must agree on the spanning elementary tensors, so is unique. If $U'$ has the same property, the distinguished bilinear maps give linear maps $f:U\to U'$ and $g:U'\to U$ with $gf$ and $fg$ identity on elementary tensors; they are identities everywhere by the uniqueness clause of each universal property, without needing to assume spanning for a second realization. Thus the isomorphism is unique among those preserving elementary tensors. For any finite number of factors impose the two families of relations, additivity and scalar multiplication, in each slot with the others fixed. Linear extension kills every relation, and equality on the spanning classes gives uniqueness. The same two inverse comparisons identify any two finite-slot realizations uniquely on generators, in particular the quotient and the usual tensor product. With no slots the free space has the one empty tuple and no relations. This identifies it with $\K$ by sending that generator to $1$.
+
+\Kentry{15.tensor_basis}{Tensor bases and dimension}{\mgFlag{319}}
+\begin{theorem}
+If $(e_i)_{i\in I}$ and $(f_j)_{j\in J}$ are bases of $V,W$, then $(e_i\otimes f_j)_{(i,j)\in I\times J}$ is a basis. For finite dimensions, $\dim(V\otimes W)=\dim V\dim W$.
+\end{theorem}
+\begin{proof}\mgWork{319}
+Expand each $v,w$ in its finite-support basis expression. Bilinearity expands $v\otimes w$ as a combination of the claimed tensors, which therefore span. Let $e^i,f^j$ be the coordinate functionals. The bilinear map $(v,w)\mapsto e^i(v)f^j(w)$ induces a linear functional on $V\otimes W$ taking $e_k\otimes f_l$ to $\delta_{ik}\delta_{jl}$. Applying it to any finite linear relation extracts its coefficient at $(i,j)$, which must be zero. Counting the product basis proves the finite formula. If either space is zero, the basis is empty and the tensor product is zero.
+\end{proof}
+
+
+\mgSet{\mgWork{321}\mgFlag{321}\mgRule Tensor rank and decomposability}
+In arbitrary dimensions evaluation of $\phi\in V^\vee$ on the first factor extends by bilinearity to a map $V\otimes W\to\Hom(V^\vee,W)$. A sum of $r$ pure tensors acts by $\phi\mapsto\sum_i\phi(v_i)w_i$, so the image lies in the span of the second factors. In finite dimensions write $z=\sum C_{ij}e_i\otimes f_j$. Its associated map $V^\vee\to W$, $\phi\mapsto\sum C_{ij}\phi(e_i)f_j$, has matrix $C^t$. Consequently the least number of elementary tensors whose sum is $z$ equals $\rank C$. Indeed a sum of $r$ such tensors has image in the span of its $r$ second factors, so its rank is at most $r$. Conversely choose a basis $w_1,\ldots,w_r$ of the image; the coordinate functionals of this map on $V^\vee$ are evaluations at vectors $v_1,\ldots,v_r\in V$ by \kref{07.biddual}, yielding $z=\sum v_i\otimes w_i$. The $v_i$ are independent because the coordinate map onto $\K^r$ is surjective, and the $w_i$ were independent. Thus a minimal expression has independent factor lists, although the lists themselves need not be unique. Rank zero gives the empty sum. This argument also shows that a tensor is one elementary tensor, including zero, exactly when this rank is at most one.
+The matrix $C^t$ records all coefficients, so equality of associated
+maps gives equality of tensors. In a shortest sum of pure tensors
+the vectors on either side must be independent. Otherwise solve for
+one factor in terms of the others and distribute its contribution
+among the remaining terms, shortening the sum.
+
+\mgSet{\mgWork{322}\mgFlag{322}\mgRule Equality of two nonzero simple tensors}
+If $v\otimes w=v'\otimes w'\ne0$, choose $\phi\in V^\vee$ with $\phi(v)=1$. Applying $\phi\otimes\id$ shows $w=\phi(v')w'$, so $\phi(v')\ne0$. Substitute $w'=\phi(v')^{-1}w$ and evaluate the second factor with a functional nonzero on $w$ to obtain $v'=\phi(v')v$. Conversely these reciprocal rescalings preserve the tensor. Applying this argument successively proves the corresponding criterion for nonzero elementary tensors with any positive number of factors: the corresponding factors differ by nonzero scalars whose product is one. The nonzero assumption cannot be dropped.
+Indeed for a nonempty finite list choose $\phi_j(v_j)=1$ by
+basis extension. Contract all slots except $i$ on both sides to
+get $v_i=(\prod_{j\ne i}\phi_j(v'_j))v'_i$. Each multiple is
+nonzero. Substitution into the given nonzero tensor forces their
+product to be $1$, also for a single slot. Taking reciprocal scalars gives the expression for the primed vectors in terms of the original ones. Conversely the product of the scalars factors out by multilinearity. The equality
+$0\otimes1=1\otimes0$ illustrates the obstruction at zero.
+
+\Kentry{15.tensor_maps}{Tensoring linear maps}{\mgFlag{086}}
+\mgWork{086}For linear $S:V\to V'$ and $T:W\to W'$, the map $(v,w)\mapsto Sv\otimes Tw$ is bilinear, so defines the unique linear $S\otimes T$ with that formula. On each elementary tensor,
+\[
+ (S'\otimes T')(S\otimes T)(v\otimes w)=S'Sv\otimes T'Tw.
+\]
+Spanning proves $(S'\otimes T')(S\otimes T)=(S'S)\otimes(T'T)$. The same test gives $\id\otimes\id=\id$ and linearity in either map argument. In particular tensoring two isomorphisms yields an isomorphism whose inverse is the tensor of the inverses.
+
+\Kentry{15.tensor_coordinates}{Coordinates, Kronecker matrices, and basis change}{\mgFlag{323}}
+\mgWork{323}For arbitrary algebraic bases, only finitely many new coefficients
+are nonzero. The old coefficient at $(i,j)$ is therefore
+$\sum_{(a,b)\in\operatorname{supp}C_{\rm new}}P_{ia}(C_{\rm new})_{ab}Q_{jb}$.
+The same finite expansion gives the output coefficients for a pair
+of linear maps. In finite dimensions use ordinary matrix products.
+Write $t=\sum C_{ij}e_i\otimes f_j$. If $e'_a=\sum_i e_iP_{ia}$ and $f'_b=\sum_j f_jQ_{jb}$, expansion gives $C_{\rm old}=P C_{\rm new}Q^t$, hence
+\[
+ C_{\rm new}=P^{-1}C_{\rm old}(Q^{-1})^t.
+\]
+If $Se_i=\sum_k A_{ki}u_k$ and $Tf_j=\sum_l B_{lj}v_l$, then
+$(S\otimes T)(e_i\otimes f_j)=\sum_{k,l}A_{ki}B_{lj}u_k\otimes v_l$. Therefore in lexicographic product order its matrix entry with row $(k,l)$ and column $(i,j)$ is $A_{ki}B_{lj}$, the Kronecker product convention. Summing the entries against $C_{ij}$ gives the output coefficient matrix $ACB^t$. For the trace, determinant, two-sided multiplication and injectivity consequences of this computation see \mgSee{324}, \mgSee{325} and \mgSee{326}. These computations prove the transformation laws; an array without its basis and index order is not an intrinsic tensor.
+
+
+\mgSet{\mgWork{324}\mgFlag{324}\mgRule Trace and determinant of a tensor product}
+For endomorphisms $S$ of an $n$-dimensional space and $T$ of an $m$-dimensional space, the product matrix gives
+\[
+ \tr(S\otimes T)=\sum_{i,j}S_{ii}T_{jj}=\tr(S)\tr(T),\qquad
+ \det(S\otimes T)=(\det S)^m(\det T)^n.
+\]
+To prove the second formula over any field, factor $S\otimes T=(S\otimes I)(I\otimes T)$. Reorder the product basis to group by the second index; $S\otimes I$ becomes block diagonal with $m$ copies of $S$. In the original grouping, $I\otimes T$ is block diagonal with $n$ copies of $T$. The determinant of a block diagonal matrix is the product of block determinants: in the Leibniz expansion all nonzero terms preserve every block, and their signs and products factor block by block. Determinant multiplicativity proves the formula; neither invertibility nor splitting of a characteristic polynomial was used. For a zero-dimensional factor, the empty determinant and every zeroth power, including $0^0$ in this algebraic convention, equal $1$, making the formula valid. The trace is zero in that case.
+
+\mgSet{\mgWork{325}\mgFlag{325}\mgRule Invariants for left and right multiplication}
+In any dimension the map $X\mapsto AXB$ takes $x$ to $A(X(Bx))$ upon evaluation, so it intertwines the canonical tensor map with $B^\vee\otimes A$ by testing on pure tensors. Now take $\dim V=n$ finite. Under $V^\vee\otimes V\simeq\End(V)$ the map $X\mapsto AXB$ corresponds to $B^\vee\otimes A$, since it sends $\phi\otimes v$ to $(\phi\circ B)\otimes Av$. Thus its trace is $\tr A\tr B$ and its determinant is $(\det A\det B)^n$. Transposition preserves both trace and determinant, justifying removal of the dual from these formulas.
+
+\mgSet{\mgWork{326}\mgFlag{326}\mgRule What a zero factor can conceal}
+If both factor dimensions are finite and positive, the determinant formula shows that $S\otimes T$ is invertible exactly when both $S,T$ are invertible. This converse fails for a zero-dimensional factor, because the tensor product is then the zero space and its unique endomorphism is invertible. For instance use the unique endomorphism of the zero space and the zero endomorphism of $\K$, in either order. The latter fails even injectivity while their tensor is invertible. In fact a zero domain factor makes a tensor map injective for any targets. Likewise, for arbitrary linear maps with two nonzero domain spaces, injectivity of their tensor implies injectivity of each: a nonzero kernel vector tensored with a nonzero vector in the other domain is nonzero by the tensor basis theorem but is sent to zero. If both maps are injective, tensor their left inverses to obtain a left inverse of their tensor map; this implication needs no nonzero-domain restriction. These guards correct the unqualified converses in Greub's exercises after Section 1.19.
+
+\Kentry{15.associativity_symmetry}{Associativity, symmetry, and units}{\mgFlag{087}}
+\mgWork{087}The assignments
+\[
+ (u\otimes v)\otimes w\mapsto u\otimes(v\otimes w),\qquad
+ v\otimes w\mapsto w\otimes v,\qquad a\otimes v\mapsto av
+\]
+define isomorphisms $(U\otimes V)\otimes W\simeq U\otimes(V\otimes W)$, $V\otimes W\simeq W\otimes V$, and $\K\otimes V\simeq V$. To justify the first assignment, first factor the bilinear map in $(u,v)$ for each $w$; uniqueness makes the resulting map linear in $w$, so the outer universal property factors it again. The reverse bracketing gives its inverse, since both composites fix elementary threefold tensors. The inverse of the flip is the flip with the two spaces interchanged. The inverse to the unit map is $v\mapsto1\otimes v$, because $a\otimes v=1\otimes av$. This also proves compatibility of all rebracketings: any two routes with the same effect on elementary tensors are equal.
+For every bracketing, pure tensors span by induction on its two
+subexpressions. Expand each side in finite sums and distribute by
+bilinearity at the last tensor sign.
+
+\Kentry{15.tensor_direct_sum}{Distributing over direct sums and subspace inclusions}{\mgFlag{327}}
+\mgWork{327}Let $V=\bigoplus_{i=1}^rV_i$. The map $V\otimes W\to\bigoplus_i(V_i\otimes W)$ sends $v\otimes w$ to $(\pi_i(v)\otimes w)_i$. Its inverse sums the maps $\iota_i\otimes\id_W$. Their composites are identities by $\pi_i\iota_i=\id$, $\pi_i\iota_j=0$ for $i\ne j$, and $\sum_i\iota_i\pi_i=\id$. This works for a finite external sum and also for an internal one by the unique component map with inverse summation. The same construction distributes in the other variable. If $U\subseteq V$, choose a complement using \kref{06.complement}; then $V=U\oplus U'$ and the displayed isomorphism identifies $U\otimes W\to V\otimes W$ with a direct-summand inclusion. Equivalently, tensor a left inverse of $U\hookrightarrow V$ to obtain a left inverse of its tensor map. For unrestricted spaces that complement uses the explicitly declared basis-choice principle; for finite spaces it uses finite basis extension.
+
+\Kentry{15.tensor_quotient}{Tensor products and quotients}{\mgFlag{328}}
+\begin{theorem}
+For subspaces $U\subseteq V$, $S\subseteq W$ there is a canonical isomorphism
+\[
+ (V/U)\otimes(W/S)\simeq(V\otimes W)/(U\otimes W+V\otimes S).
+\]
+\end{theorem}
+\begin{proof}\mgWork{328}
+The tensor of the quotient maps sends $v\otimes w$ to $[v]\otimes[w]$ and vanishes on the indicated sum, giving one direction. Conversely send $([v],[w])$ to the class of $v\otimes w$ in the right-hand quotient. Replacing $v$ by $v+u$ adds $u\otimes w$; replacing $w$ by $w+s$ adds $v\otimes s$ and possibly $u\otimes s$. All vanish in that quotient. The assignment is therefore well-defined and bilinear, hence induces the reverse map. Both composites fix the spanning classes of elementary tensors. Since these classes span, the isomorphism with the given action is unique. Composing the quotient map on $V\otimes W$ with its induced isomorphism to the product of quotients gives precisely the tensor of the quotient maps. Its kernel is therefore the indicated sum. This proves bijectivity without equating a quotient with an arbitrarily chosen complement.
+\end{proof}
+
+\Kentry{15.tensor_kernel}{Images and kernels of tensor maps}{\mgFlag{329}}
+\mgWork{329}For finite-dimensional maps $S:V\to V'$ and $T:W\to W'$, identify tensor products of subspaces through their injective natural maps. Then
+\[
+ \im(S\otimes T)=\im S\otimes\im T,\qquad
+ \ker(S\otimes T)=\ker S\otimes W+V\otimes\ker T.
+\]
+Choose $V=\ker S\oplus V_0$ and $W=\ker T\oplus W_0$. The restrictions $S|_{V_0}:V_0\to\im S$ and $T|_{W_0}:W_0\to\im T$ are isomorphisms: injectivity follows from the complements and surjectivity by subtracting kernel components. Distributing the tensor products gives four summands. On the three containing a kernel factor the tensor map is zero; on $V_0\otimes W_0$ it is an isomorphism onto $\im S\otimes\im T$. This proves both assertions and covers zero maps and zero spaces.
+
+\Kentry{15.tensor_intersections}{Intersections of tensor subspaces}{\mgFlag{330}}
+\mgWork{330}For subspaces $U,U'\subseteq V$ and $W,W'\subseteq Z$,
+\[
+ (U\otimes W)\cap(U'\otimes W')=(U\cap U')\otimes(W\cap W')
+\]
+inside $V\otimes Z$, in the finite-dimensional setting here. Choose a basis of $I=U\cap U'$, extend it separately by lists $A,A'$ to bases of $U,U'$. The combined list for $I,A,A'$ is independent: a relation between its $U$ and $U'$ portions places each portion in $I$, and independence in the two extended bases kills the $A,A'$ coefficients and then the $I$ coefficients. Extend the combined list to a basis of $V$. Do the same with $W,W'$ inside $Z$. In the product basis, $U\otimes W$ is the coordinate span of pairs drawn from the corresponding two subsets, and $U'\otimes W'$ is the span of the other pair of subsets. Uniqueness of coordinates makes the intersection the span of the intersection of these index sets, exactly the displayed tensor product.
+
+\Kentry{15.tensor_dual_hom}{Tensors, duals, and linear maps}{\mgFlag{320}}
+\mgWork{320}For any $V,W$ there is a canonical map
+\[
+ \Phi:V^\vee\otimes W\longrightarrow\Hom(V,W),\quad
+ \Phi(\phi\otimes w)(v)=\phi(v)w
+\]
+induced by this bilinear assignment. Suppose first that $V$ is finite dimensional. For a basis $e_i$ with dual $e^i$, define $\Psi(T)=\sum_i e^i\otimes Te_i$. Then $\Phi\Psi(T)(v)=\sum_i e^i(v)Te_i=Tv$. Conversely, $\Psi\Phi(\phi\otimes w)=\sum_i\phi(e_i)e^i\otimes w=\phi\otimes w$. Spanning proves the second inverse identity. The inverse is basis-independent because the canonical map $\Phi$ has a unique inverse. Finite dimension of $V$ is essential for this finite expansion; for infinite-dimensional $V$, finite tensor sums still produce only finite-rank maps, since the second factors span a finite-dimensional subspace containing the image. In particular the identity of such a $V$ is missed.
+
+
+\mgSet{\mgFlag{331}\mgRule Composition and trace in tensor notation}
+For any $V$, equip $V^\vee\otimes V$ with the product
+\[
+ (\phi\otimes v)\circ(\psi\otimes w)=\phi(w)\psi\otimes v.
+\]
+\mgWork{331}The expression is multilinear and thus induces a bilinear product, unique by spanning. In finite dimension it therefore agrees with any product transported from composition and satisfying this rule.
+Under $\Phi$ it gives composition, since evaluation at $x$ gives
+$\phi(w)\psi(x)v$. In finite dimension the tensor
+$\sum_i e^i\otimes e_i$ maps to $\id_V$ and is therefore the
+basis-independent unit.
+
+\mgSet{\mgWork{332}\mgFlag{332}\mgRule The finite-rank image in arbitrary dimension}
+For arbitrary $V,W$, the image of $\Phi$ consists exactly of the
+finite-rank maps. A finite sum has image in the span of its vector
+factors. For the converse, expand the outputs in a basis of the
+finite-dimensional image and compose the coordinate functionals
+with the given map. To prove injectivity write the tensor with
+linearly independent vector factors by collecting coefficients.
+If its operator vanishes, evaluation at every vector makes every
+functional coefficient vanish. Thus for $W=V$ the product is
+associative by injectivity and associativity of composition.
+
+If $e$ were even a left unit and $V\ne0$, choose $x\ne0$ and
+$\phi(x)=1$ by basis extension. Apply $e$ to $\phi\otimes v$ and
+evaluate at $x$. This gives $\Phi(e)v=v$ for every $v$.
+Conversely an element mapping to the identity is a two-sided unit
+by injectivity. On the zero space this holds automatically, whereas
+in infinite dimension the identity cannot have finite rank.
+
+\mgSet{\mgWork{333}\mgFlag{333}\mgRule The trace pairing between two Hom spaces}
+The expression $\tr(TS)$ defines a bilinear pairing wherever the trace functional on $\End(V)$ is given, by bilinearity of composition. For the total definition take the trace functional to be zero when $V$ is infinite dimensional. For finite-dimensional $V,W$, the pairing
+\[
+ \Hom(V,W)\times\Hom(W,V)\longrightarrow\K,
+ \qquad(S,T)\longmapsto\tr(TS)
+\]
+ is perfect. With bases $e_i,f_a$, the map $E_{ai}:e_j\mapsto\delta_{ij}f_a$ and the map $F_{jb}:f_c\mapsto\delta_{bc}e_j$ pair by $\delta_{ij}\delta_{ab}$. These are dual bases, proving nondegeneracy, including when one space is zero. For rank-one maps the pairing is $\tr((\psi\otimes v)(\phi\otimes w))=\psi(w)\phi(v)$; this is the corresponding tensor evaluation pairing, not the positive Hermitian Hilbert--Schmidt pairing.
+
+\mgSet{\mgWork{335}\mgFlag{335}\mgRule Tensor products of endomorphisms}
+For arbitrary spaces, bilinearity in the two maps on pure inputs, followed by linear extension and spanning, gives a unique tensor map with the rule below. For finite-dimensional $V,W,V',W'$, the map
+\[
+ \Hom(V,V')\otimes\Hom(W,W')\longrightarrow\Hom(V\otimes W,V'\otimes W'),
+ \quad S\otimes T\longmapsto S\otimes T
+\]
+ is an isomorphism: tensor products of the matrix units send one product-basis vector to one product-basis vector and all others to zero. They are exactly the matrix-unit basis of the target. This verifies both surjectivity and injectivity, rather than using a dimension count without a map. Evaluating elementary tensors and dual elementary tensors likewise gives $(S\otimes T)^\vee=S^\vee\otimes T^\vee$ under the perfect pairing of \kref{15.tensor_pairing}.
+More generally, write $d_{V,W}$ for evaluation from the tensor of
+duals to the dual of a tensor product. Then
+$(S\otimes T)^\vee d_{V',W'}=d_{V,W}(S^\vee\otimes T^\vee)$
+for maps $S:V\to V'$, $T:W\to W'$. The two evaluations on pure
+tensors are $\phi(Sv)\psi(Tw)$, in arbitrary dimension.
+
+\mgSet{\mgWork{336}\mgFlag{336}\mgRule The opposite algebra in the right action}
+Put $A=\End(V)$. The displayed action and its composition rule work in arbitrary dimension by bilinearity and associativity. For bijectivity take $\dim V=n$ finite. The map
+\[
+ A\otimes A\longrightarrow\End(A),\qquad a\otimes b\longmapsto(X\mapsto aXb)
+\]
+ is a linear isomorphism. In matrix units,
+$E_{ij}E_{ab}E_{kl}=\delta_{ja}\delta_{bk}E_{il}$, so its images are precisely all matrix units on the vector space with basis $E_{ab}$. For $n=0$ both spaces are zero. Composition of left/right multiplications has the rule
+$L_aR_b\,L_cR_d=L_{ac}R_{db}$. Thus $A\otimes A^{\rm op}$ acts
+multiplicatively, with $1\otimes 1$ acting as the identity. Changing to the opposite algebra leaves the underlying vector space unchanged, so the finite-dimensional action is an algebra isomorphism. For
+$n\ge2$ the same formula using ordinary multiplication in the
+second factor fails. Take $a=c=X=I$, $b=E_{12}$ and $d=E_{21}$.
+The ordinary product would give $bd=E_{11}$ at $X$, whereas
+composition gives $db=E_{22}$. For $n\le1$ the algebra $A$ is
+commutative. This distinction concerns the displayed action.
+Choosing a basis still identifies $A$ with $A^{\rm op}$ by
+transposition.
+
+\Kentry{15.tensor_pairing}{The perfect dual tensor pairing}{\mgFlag{334}}
+\mgWork{334}For any $V,W$ the formula
+\[
+ (\phi\otimes\psi)(v\otimes w)=\phi(v)\psi(w)
+\]
+defines a linear map $V^\vee\otimes W^\vee\to(V\otimes W)^\vee$ by two applications of the universal property. Products of coordinate functionals evaluate as the corresponding tensor coordinates. For finite-dimensional $V,W$, the map therefore sends a basis to the full dual basis and is an isomorphism. A bilinear form on $V\times W$ first corresponds uniquely to a functional on $V\otimes W$, then to this dual tensor product. The same proof gives the pairing of any finite number of finite-dimensional factors. No claim is made that all bilinear forms on unrestricted infinite-dimensional spaces arise from finite-rank tensors.
+For any finite list the formula on elementary arguments is the
+product of their evaluations, with the degree-zero pairing $ab$
+on the two scalar factors.
+For finite-dimensional $V,W$, finite biduality (\kref{07.biddual}) and this perfect pairing also give the explicit isomorphism $V\otimes W\to\operatorname{Bil}(V^\vee,W^\vee;\K)$, $v\otimes w\mapsto[(\phi,\psi)\mapsto\phi(v)\psi(w)]$; the tensor basis maps to the bilinear coordinate basis, proving bijectivity.
+\mgSet{\mgWork{337}\mgFlag{337}\mgRule Injectivity of the dual tensor pairing}
+The canonical map $V^\vee\otimes W^\vee\to(V\otimes W)^\vee$ is nevertheless injective for arbitrary spaces. Write a tensor as $\sum_{i=1}^r\phi_i\otimes\psi_i$ with all $\phi_i$ nonzero and independent, by collecting a basis of their finite-dimensional span. The evaluation map $V\to\K^r$, $v\mapsto(\phi_i(v))_i$, is onto: otherwise a nonzero functional on $\K^r$ annihilating its proper image would give a nontrivial relation among the $\phi_i$. Choose $v_j$ mapping to the $j$th coordinate vector. If the tensor evaluates to zero on all $v\otimes w$, evaluation at $v_j\otimes w$ yields $\psi_j(w)=0$ for every $w$, hence every $\psi_j=0$. This proves injectivity but does not assert surjectivity in infinite dimensions.
+
+
+\Kentry{15.multilinear_dimension}{Dimension of multilinear-map spaces}{\mgFlag{338}}
+\mgWork{338}Let $V_1,\ldots,V_p$ have finite bases $e_{ji}$ and take an arbitrary target $W$. A multilinear map is determined by its values on basis tuples, by the expansion at \kref{15.multilinear}. Conversely, arbitrarily prescribe vectors $w_{i_1\ldots i_p}\in W$ and use that expansion to define a map; it is linear in every slot and has the prescribed values. Now take $W$ finite dimensional with basis $f_l$. Taking one prescribed value equal to one $f_l$ and all others zero gives a basis of the multilinear-map space. Its dimension is $\dim W\prod_j\dim V_j$. For $p=0$ the formula reads $\dim W$, in agreement with the empty-tuple convention. If $p>0$ and one input space is zero, every value is zero and the dimension formula vanishes.
+
+\Kentry{15.inner_tensor}{Inner products on tensor products}{\mgFlag{339}}
+\mgWork{339}For finite-dimensional real or complex inner-product spaces, choose orthonormal bases $e_i,f_j$. Define
+\[
+ \left\langle\sum c_{ij}e_i\otimes f_j,\sum d_{ij}e_i\otimes f_j\right\rangle
+ =\sum c_{ij}\overline{d_{ij}}.
+\]
+This is first-slot linear, conjugate symmetric, and positive definite because the tensor coefficients are unique. The coordinate construction and these axioms hold for any pair of finite ordered bases. To recover the given inner products on factors we use orthonormal bases. Expanding $v,w,v',w'$ in the orthonormal bases gives $\ip{v\otimes w}{v'\otimes w'}=\ip v{v'}\ip w{w'}$. A sesquilinear form satisfying this rule is unique since elementary tensors span in each slot. Thus the constructed form is independent of the chosen orthonormal bases and the product rule canonically defines it. The tensor basis of any two orthonormal bases is orthonormal by the same rule.
+The formula works on algebraic tensor products of arbitrary
+inner-product spaces. Given two tensors use the finite-dimensional
+spans of their factors. The smaller tensor product embeds by extending
+bases. Two such choices embed in the tensor product of their sums,
+where the pure-tensor formula restricts to both previously defined
+forms. This proves consistency and positivity without taking a
+completion.
+
+
+\mgSet{\mgWork{340}\mgFlag{340}\mgRule General bilinear pairings of tensor products}
+Greub uses ``inner product'' also for a nondegenerate symmetric bilinear form, which need not be positive. More generally, for bilinear forms $b:V\times V'\to\K$ and $c:W\times W'\to\K$, there is a unique bilinear pairing
+\[
+ (b\otimes c)(v\otimes w,v'\otimes w')=b(v,v')c(w,w').
+\]
+Twice apply the tensor universal property to construct it; spanning proves uniqueness. If both pairings are perfect on finite-dimensional spaces, choose bases on one side and their pairing-dual bases on the other. The product bases again pair by Kronecker deltas, proving perfection of the tensor pairing. For finite-dimensional factor spaces, its left radical is
+\[
+ \operatorname{rad}_L(b)\otimes W+V\otimes\operatorname{rad}_L(c),
+\]
+by applying \kref{15.tensor_kernel} to the two maps into dual spaces and then the injective dual tensor map. In any dimension each radical consists of vectors pairing to zero against all opposite arguments. Flipping the arguments tensors the two flipped pairings by the pure-tensor rule, giving the analogous right-radical formula in finite dimension. In that case, if both left radicals vanish, so does the left radical of the tensor. The same applies on the right. If both spaces on the tested side are nonzero, a nonzero radical vector in either factor would give a nonzero radical tensor by pairing it with a nonzero vector of the other space. For forms on single spaces, a zero space factor gives a vacuously nondegenerate tensor form in any dimension. Hence the converse nondegeneracy assertion requires the factors on the relevant side to be nonzero; a zero tensor space cannot detect degeneracy of the other factor. Tensoring symmetric forms gives a symmetric form; positivity is an additional property already proved above, not part of the general definition here.
+
+\mgSet{\mgWork{341}\mgFlag{341}\mgRule The two metric tensors}
+For a nondegenerate symmetric bilinear form $b$ on finite-dimensional $V$, let $G_{ij}=b(e_i,e_j)$. The covariant and contravariant metric tensors are
+\[
+ g_{\rm cov}=\sum_{i,j}G_{ij}e^i\otimes e^j,\qquad
+ g_{\rm con}=\sum_{i,j}(G^{-1})_{ij}e_i\otimes e_j.
+\]
+For the coefficient definitions alone allow any bilinear form, using the zero matrix as inverse in the singular case. The first tensor evaluates to $b(v,w)$, so is independent of basis by the perfect tensor pairing. Under the tensor--Hom map this first tensor gives $b^\flat:V\to V^\vee$, $v\mapsto b(v,\cdot)$. Nondegeneracy alone makes it an isomorphism by equal dimensions. Its matrix is $G^t$, equal to $G$ for symmetric $b$. The first contraction $v\otimes w\mapsto(\phi\mapsto\phi(v)w)$ is an isomorphism by finite biduality and the tensor--Hom map. For symmetric $G$ the inverse matrix is also symmetric, including under the zero convention, so the contraction of the second tensor has matrix $G^{-1}$. We now assume both symmetry and nondegeneracy. Under the tensor--Hom correspondence, the second tensor is its inverse, since contracting its first slot with $\phi$ gives the vector with coordinate column $G^{-1}[\phi]$. This proves its basis independence as well. Here the mixed contraction sends $(\alpha\otimes\beta,v\otimes w)$ to $\alpha(v)\beta\otimes w$. With first tensor $g_{\rm cov}$ this applies $b^\flat$ to the first vector factor by symmetry. Contracting a covariant index of $g_{\rm cov}$ against a contravariant index of $g_{\rm con}$ gives the identity tensor: its remaining coefficients are $\sum_jG_{ij}(G^{-1})_{jk}=\delta_{ik}$. The last matrix identity alone holds for any nondegenerate form. Thus the two coefficient arrays are $G$ and $G^{-1}$; they coincide with the identity only in an orthonormal basis. Indeed $G^{-1}=I$ forces $G=I$, since a singular matrix in positive dimension has total inverse zero and the empty matrix is already the identity. If $G=I$, only terms $i=j$ remain, with unit coefficients. For a real Euclidean form in an orthonormal basis the displayed sums reduce to the two sums in Greub's Section 3.17. Over a complex Hermitian space the Riesz map is conjugate-linear; one must use a conjugate vector-space factor to encode its metric this way. The bilinear metric formulas above are not silently asserted for Hermitian forms.
+
+\mgSet{\mgFlag{245}\mgRule The induced form on exterior powers}
+For any bilinear form in any dimension the two alternating universal properties and spanning give a unique bilinear extension to each exterior power by
+\[
+ b_p(v_1\wedge\cdots\wedge v_p,w_1\wedge\cdots\wedge w_p)
+   =\det(b(v_i,w_j)).
+\]
+\mgWork{245}For nondegenerate $b$ in finite dimension the induced form is nondegenerate even without symmetry. Indeed compose $\Lambda^p(b^\flat)$ with the perfect exterior pairing of \kref{15.exterior_pairing}; both constituent maps are isomorphisms, proving nondegeneracy. Over the reals or complexes each finite ordered basis gives the coordinate product $\sum_I x_I\overline{y_I}$ in its increasing wedge basis. It is linear in the first argument and conjugate symmetric, with diagonal $\sum_I|x_I|^2$ positive for nonzero vectors. For a real positive definite form or a positive definite complex Hermitian form, instead define the form on increasing wedges of an orthonormal basis by making them orthonormal. On increasing basis wedges the determinant is one for equal index sets and zero otherwise by a zero row. Alternation in each list and expansion in the basis, conjugating the coefficients of the second list, now give the displayed Gram determinant, with the Hermitian slot convention in the complex case. Uniqueness on spanning wedges proves basis independence. This supplies the exterior metric used by the Euclidean Pfaffian bridge.
+Transposing the determinant proves symmetry for the symmetric
+bilinear pairing. At degree zero the values are $ab$ and
+$a\bar b$, respectively, and above the dimension the exterior
+space is zero. Positivity matters for the orthonormal construction.
+The Hermitian form $-z\bar w$ on a line remains negative in
+degree one, so no basis can be orthonormal for that form.
+
+\Kentry{15.tensor_algebra}{The tensor algebra}{\mgFlag{088}}
+\mgWork{088}Set $V^{\otimes0}=\K$ and $T(V)=\bigoplus_{p\ge0}V^{\otimes p}$. Write $\iota_p$ for insertion in degree $p$. Projection back to
+degree $p$ proves injectivity. Thus tuples $(x_p)$ of finite support
+correspond bijectively to elements $\sum_p\iota_p(x_p)$, with
+$\iota_1$ inserting vectors and $\iota_0$ inserting scalars. For fixed last $q$ slots, concatenation is multilinear in the first $p$. Extend it to $V^{\otimes p}$. Uniqueness preserves linearity separately in the remaining slots, so a second extension gives a bilinear product into degree $p+q$. Finite support now makes the product of two arbitrary elements a finite sum. Associativity holds on elementary words and therefore on all finite sums; $1\in\K$ is the unit. If $f:V\to A$ is linear into a unital associative $\K$-algebra, send $v_1\otimes\cdots\otimes v_p$ to $f(v_1)\cdots f(v_p)$ and scalars to scalar multiples of the unit. Multilinearity gives each homogeneous linear map. The induced map on the direct sum, with values in $A$, is an algebra homomorphism by concatenation. Any extending homomorphism must have that formula because $T(V)$ is generated by $V$ and $1$, proving uniqueness.
+Explicitly, for homogeneous extensions $F_p$, the value at
+$(x_p)_p$ is $\sum_p F_p(x_p)$ with $F_0(1)=1_A$.
+
+\Kentry{15.permutation_actions}{Permutation action with a fixed convention}{\mgFlag{342}}
+\mgWork{342}For $\sigma\in S_p$ set
+\[
+ P_\sigma(v_1\otimes\cdots\otimes v_p)
+ =v_{\sigma^{-1}(1)}\otimes\cdots\otimes v_{\sigma^{-1}(p)}.
+\]
+The reordered map is multilinear, so gives a linear operator. With composition $(\sigma\tau)(i)=\sigma(\tau(i))$, the $j$th slot of $P_\sigma P_\tau$ is $v_{\tau^{-1}\sigma^{-1}(j)}=v_{(\sigma\tau)^{-1}(j)}$. Thus $P_\sigma P_\tau=P_{\sigma\tau}$ and $P_1=\id$. Spanning gives uniqueness, and $P_{\sigma^{-1}}$ is the two-sided inverse. For $p=0$ the permutation is trivial, so the operator fixes every scalar. This inverse-index convention prevents reversal of the action law.
+
+\Kentry{15.symmetrizers}{Averaging projectors}{\mgFlag{343}}
+\mgWork{343}Suppose $p!$ is invertible in $\K$. Using $S_p$ on the left for the operator and in summation indices for the permutation group, define
+\[
+ S_p=\frac1{p!}\sum_{\sigma\in S_p}P_\sigma,\qquad
+ A_p=\frac1{p!}\sum_{\sigma\in S_p}\operatorname{sgn}(\sigma)P_\sigma.
+\]
+Reindexing $\sigma\mapsto\tau\sigma$ gives $P_\tau S_p=S_p$ and $P_\tau A_p=\operatorname{sgn}(\tau)A_p$. On a tensor fixed by all $P_\tau$, the average $S_p$ is the identity. On a tensor satisfying $P_\tau t=\operatorname{sgn}(\tau)t$, each summand of $A_p t$ equals $t$, so $A_p t=t$. It follows that $S_p^2=S_p$ and $A_p^2=A_p$, with exactly these invariant and sign-invariant images. For $p=0,1$ both are identities. If $p!$ vanishes the displayed division is unavailable; the quotient constructions below remain valid and must not be silently replaced by these projectors.
+
+
+For bilinear maps over a field with $2\ne0$, the symmetric and alternating parts are
+$b_s(u,v)=(b(u,v)+b(v,u))/2$ and $b_a(u,v)=(b(u,v)-b(v,u))/2$. They sum to $b$, and a bilinear map that is both symmetric and alternating vanishes, since $2b(u,v)=0$. This proves uniqueness of the decomposition. More generally for $p\ge2$ a tensor that is simultaneously invariant and sign-invariant under all permutations is zero when $2\ne0$, by applying a transposition. This is an actual characteristic condition, not just a naming convention.
+
+\Kentry{15.exterior}{Exterior algebra and alternating universality}{\mgFlag{089}}
+\mgWork{089}Let $J$ be the two-sided ideal of $T(V)$ generated by $v\otimes v$ for all $v\in V$. Expand the two multipliers of $v\otimes v$ as finite sums of homogeneous pure words and collect terms of total degree $p$. This shows homogeneity and identifies $J_p$ with the span of all length-$p$ words containing equal adjacent factors. It is zero for $p<2$. Thus the quotient in degree $p$ is $V^{\otimes p}/J_p$. Define $\Lambda(V)=T(V)/J$, with product $\wedge$ and homogeneous parts $\Lambda^p V$. Expanding $(u+v)\wedge(u+v)=0$ gives $u\wedge v=-v\wedge u$. The quotient map is onto with kernel $J$. Taking the class of
+each component gives an isomorphism onto the direct sum of the
+degree quotients. Homogeneity gives well-definedness and injectivity,
+and a finite sum of representatives gives surjectivity. Concatenation
+descends, since multiplying either representative by a relation
+still gives a relation. Products therefore add degrees and the
+degree-zero component is $\K$. This anticommutation identity holds
+also in characteristic two, but the stronger relation $v\wedge v=0$ remains imposed.
+
+A multilinear $b:V^p\to H$ is called alternating if its value is zero whenever two inputs coincide. Substituting $u+v$ in two equal positions and expanding proves that exchanging those positions changes its sign. The linearization of an alternating $b$ therefore annihilates the degree-$p$ part of $J$: generators have equal adjacent entries, and other entries may be fixed. Conversely, suppose the linearization kills $J_p$. Then $b$
+vanishes on words with equal adjacent entries. Expanding a repeated
+sum in those adjacent positions first proves the adjacent swap
+rule. Moving any repeated entries next to one another now proves
+alternation. By \mgSee{029}, any linear map on $V^{\otimes p}$
+descends uniquely through the degree projection precisely when
+its kernel contains $J_p$. For $b$ the descended map sends a wedge to the value of $b$ on that tuple. This proves the alternating universal property in every characteristic. The algebra quotient is associative and unital because $J$ is a two-sided ideal. A linear map $V\to A$ into an associative algebra with every image element squaring to zero extends uniquely to an algebra homomorphism $\Lambda(V)\to A$ by the tensor-algebra property and annihilation of $J$.
+Conversely every such algebra extension sends $v^2=0$ to zero,
+so the square condition on the generators is necessary.
+
+\Kentry{15.exterior_basis}{Exterior bases, including boundary degrees}{\mgFlag{091}}
+\begin{theorem}
+For any basis with a totally ordered index set, the increasing wedges $e_I=e_{i_1}\wedge\cdots\wedge e_{i_p}$, $i_1<\cdots<i_p$, form a basis of $\Lambda^pV$. For $\dim V=n<\infty$ this gives $\dim\Lambda^pV=\binom np$.
+\end{theorem}
+\begin{proof}\mgWork{091}
+Elementary words span. Expand each factor into its finite basis sum, distribute, and reorder each resulting basis word by adjacent swaps. A word with a repeated basis vector vanishes, and every other word is plus or minus an increasing word. For each increasing index set $I$, the function on $V^p$ sending $(v_1,\ldots,v_p)$ to the determinant of the $p$-by-$p$ array $(e^{i_a}(v_b))_{a,b}$ is alternating, by the determinant proof of \kref{05.det_uniqueness}. It factors through $\Lambda^pV$ and takes $e_J$ to $\delta_{IJ}$. Applying these functionals to a relation proves independence. The expansions and relations above have finite supports even for an infinite basis. The degree-zero element $1$ is a basis, and in finite dimension $n$ for $p>n$ there are no increasing words, so the space is zero. This proof includes characteristic two because it uses the defining repeated-input vanishing of determinant, not division by two.
+\end{proof}
+
+\Kentry{15.wedge_sign}{Graded signs and functorial maps}{\mgFlag{092}}
+\mgWork{092}For homogeneous $a,b$ of degrees $p,q$, move the $p$ factors of an elementary word past the $q$ factors of the other word. There are $pq$ swaps, giving $a\wedge b=(-1)^{pq}b\wedge a$; bilinearity extends this to arbitrary homogeneous elements. A linear $T:V\to W$ induces the tensor-algebra homomorphism applying $T$ to every slot. It sends $v\otimes v$ to $Tv\otimes Tv$, hence sends the defining ideal into the target ideal and descends to $\Lambda(T)$. Its degree-$p$ restriction is $\Lambda^pT$. Pure words span each degree. Thus this construction preserves
+degree, is unique on the specified generators and commutes with
+the quotient maps. Composition and identity hold on the full
+algebra since they agree on generators. All scalars are fixed,
+so the map in degree zero identifies with the identity even for
+a zero linear map. Testing elementary wedges proves $\Lambda^p(ST)=\Lambda^pS\,\Lambda^pT$ and $\Lambda^p\id=\id$.
+
+
+\mgSet{\mgWork{344}\mgFlag{344}\mgRule Image and kernel of an exterior power}
+First any inclusion $i$ of a subspace has a linear retraction $r$ along a complement. Thus $\Lambda(r)\Lambda(i)=I$, and we may regard exterior powers of subspaces as subspaces. Let $f:V\to W$ be linear and $U=\ker f$. Extend a basis of $U$ to a basis of $V$, thereby writing $V=U\oplus C$. The images of the chosen basis of $C$ form a basis of $\im f$. In the exterior monomial basis, every wedge containing a basis vector of $U$ maps to zero; the remaining wedges map bijectively to the increasing-wedge basis of $\Lambda(\im f)$. Hence, with the numerical rank formula stated for finite rank,
+\[
+ \im\Lambda(f)=\Lambda(\im f),\qquad
+ \ker\Lambda(f)=\langle U\rangle_{\Lambda(V)},\qquad
+ \rank\Lambda^p(f)=\binom{\rank f}{p}.
+\]
+Here $\langle U\rangle$ is the two-sided ideal generated by $U$: its monomial basis consists exactly of wedges containing at least one $U$-basis vector. Indeed the span of these wedges is an ideal by the sign rule and vanishing of repeated factors. It contains $U$, and each listed wedge is itself in the ideal since it contains a generator. Thus the kernel description is intrinsic even though the proof chose a complement. Applying it to the quotient map gives the canonical graded-algebra isomorphism
+$\Lambda(V)/\langle U\rangle\simeq\Lambda(V/U)$.
+Explicitly, the class of a generator $v$ goes to the generator $[v]$, and each homogeneous component maps onto the matching component by lifting each factor of a wedge. These arguments allow infinite bases because each element uses only finitely many basis vectors. In particular they apply to finite-dimensional domain and target. Degree zero has rank one, even for a zero map, since the induced map fixes the scalar unit. For $p>\rank f$ the rank is zero. These statements hold in every characteristic. This elementary quotient compatibility is retained from Greub Section 5.24, separately from the more specialized ideal-classification results surrounding it.
+
+\mgSet{\mgFlag{243}\mgRule Normal form of a bivector\\*\mgFlag{244}\mgRule Testing decomposability in degree two}
+\mgWork{243}Let $z\in\Lambda^2V$. Pairing against $\phi\wedge\psi$ is bilinear in the functionals in every dimension and vanishes for $\phi=\psi$. For the matrix and normal form take $V$ finite dimensional. The alternating form on $V^\vee$ defined by
+$B_z(\phi,\psi)=\langle\phi\wedge\psi,z\rangle$
+has matrix $Z$ with $Z_{ij}=z_{ij}$, $Z_{ji}=-z_{ij}$, $Z_{ii}=0$ when $z=\sum_{i<j}z_{ij}e_i\wedge e_j$. If $z=u\wedge v$, then
+$B_z(\phi,\psi)=\phi(u)\psi(v)-\phi(v)\psi(u)$, whose rank is at most two. Conversely apply the alternating-form normal form of \kref{11.symplectic_blocks} to $B_z$. The rank of the resulting matrix equals the dimension of the image of $\phi\mapsto B_z(\phi,\cdot)$, since transposition preserves rank. The basis of $V^\vee$ so obtained is dual to a basis of $V$ by the evaluation isomorphism with the double dual. In that primal basis this gives $z=u_1\wedge v_1+\cdots+u_r\wedge v_r$ with all $2r$ vectors independent and $\rank Z=2r$; equality follows by evaluating both tensors on the exterior dual basis. Rank at most two therefore gives either zero or a single wedge. This proves, over every field, that a bivector is decomposable, with zero allowed, exactly when $\rank Z\le2$. If it is nonzero this is equivalent to rank two, not rank one as printed in Greub's problem 3 after Section 5.7.
+
+\mgWork{244}For any finite sum $z=\sum_i u_i\wedge v_i$, without dimension, independence or characteristic restrictions, the squares of the summands vanish and the mixed terms commute by four transpositions. Hence
+$z\wedge z=2\sum_{i<j}u_i\wedge v_i\wedge u_j\wedge v_j$.
+For the above normal form with $\operatorname{char}\K\ne2$, extend the independent list in paired order to a basis. The terms before multiplication by two are distinct exterior basis elements, so it vanishes exactly when $r\le1$. This proves the corresponding wedge-square criterion with its necessary characteristic restriction. In characteristic two every such square vanishes, even when $r\ge2$.
+For example in characteristic two the element
+$e_1\wedge e_2+e_3\wedge e_4$ has square zero but its alternating
+matrix has rank four.
+
+
+For a nondegenerate symmetric bilinear form $b$ on $V$ with $\operatorname{char}\K\ne2$, this also gives the skew-operator bridge
+\[
+ \Lambda^2V\longrightarrow\{T\in\End(V):b(Tx,y)=-b(x,Ty)\},\qquad
+ \Phi(u\wedge v)x=b(u,x)v-b(v,x)u.
+\]
+In fact, for symmetric $b$ in any dimension, even if degenerate, skew-adjointness gives $2b(Tx,x)=0$, and vanishing of $b(Tx,x)$ implies skew-adjointness by expansion at $x+y$. Thus the two conditions agree away from characteristic two. Return to finite dimension and nondegenerate $b$ for the isomorphism. The formula is bilinear and alternating in $u,v$, so induces a linear map. Its associated form is
+$b(\Phi(u\wedge v)x,y)=b(u,x)b(v,y)-b(v,x)b(u,y)$,
+which is alternating in $x,y$. Conversely every skew operator gives an alternating form by this identity, and every alternating form arises uniquely: use the isomorphism $b^\flat$ in each factor and the perfect second exterior pairing. Nondegeneracy of $b$ then recovers the operator uniquely from its form. Thus $\Phi$ is an isomorphism and the skew-operator space has dimension $\binom{\dim V}{2}$. This proves the general bilinear version of Greub Sections 8.1--8.2; it is not restricted to positive metrics. In characteristic two the target must instead be defined by the stronger condition $b(Tx,x)=0$ for all $x$, since skew-adjointness alone no longer implies alternation.
+In every characteristic the alternating condition on $b(Tx,y)$
+gives the same correspondence, since $b^\flat$ is invertible.
+In characteristic two $b(x,y)=xy$ and $T=I$ on a line give a
+skew-adjoint operator with $b(T1,1)=1$.
+
+\Kentry{15.determinant_line}{The determinant line}{\mgFlag{093}}
+\mgWork{093}Let $\dim V=n$ and $\omega=e_1\wedge\cdots\wedge e_n$, a basis of $\Lambda^nV$. If $Te_j=\sum_iA_{ij}e_i$, expansion and reordering give
+\[
+ Te_1\wedge\cdots\wedge Te_n
+ =\left(\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_jA_{\sigma(j),j}\right)\omega
+ =(\det A)\omega.
+\]
+Thus $\Lambda^nT$ is scalar multiplication by the determinant already defined using alternating multilinearity. Replacing $\omega$ by $c\omega$, $c\ne0$, leaves that scalar unchanged. Indeed, $c\omega$ is nonzero and hence determines the scalar
+uniquely. The same expansion applies to any tuple of $n$ vectors
+by taking their coordinates as columns of $A$. For $n=0$, $\Lambda^0T=\id_\K$ and its scalar is $1$.
+
+\mgSet{\mgFlag{345}\mgRule Minors as coefficients of exterior powers\\*\mgFlag{346}\mgRule The Cauchy--Binet formula}
+Let $A\in\K^{m\times n}$, $B\in\K^{n\times r}$, and choose increasing index sets $I\subseteq\{1,\ldots,m\}$ and $J\subseteq\{1,\ldots,r\}$ of size $k$. Write $A[I,S]$ for the submatrix on the indicated ordered rows and columns. Then
+\[
+ \det(AB)[I,J]
+ =\sum_{\substack{S\subseteq\{1,\ldots,n\}\\|S|=k}}
+       \det A[I,S]\,\det B[S,J].
+\]
+\mgWork{345}\mgWork{346}Here $\det(AB)[I,J]$ means $\det((AB)[I,J])$. To prove the formula, expand $\Lambda^k A$ on the increasing wedge basis. In the image of $e_{s_1}\wedge\cdots\wedge e_{s_k}$, the coefficient of $e_{i_1}\wedge\cdots\wedge e_{i_k}$ is the signed sum over all ways to assign the $k$ chosen rows to the $k$ columns, precisely $\det A[I,S]$. This uses only the matrix of the map in the two specified bases, so it also holds for arbitrary choices of domain and target bases. The same statement holds for $B$. The coefficient of $e_I$ in $(\Lambda^kA)(\Lambda^kB)e_J$ is consequently the sum on the right. Exterior functoriality identifies this composite with $\Lambda^k(AB)$, proving the left side. This proof is valid over every field. If $n<k$, the intermediate exterior power is zero and the sum is empty. If $k=0$, every relevant minor is the empty determinant $1$ and the sum has one term.
+If $k$ exceeds either dimension of the matrix in question, the
+corresponding source or target exterior power is zero, so the
+induced map is zero as well.
+
+Taking $X,Y\in\K^{n\times k}$, $A=X^t$ and $B=Y$ gives the generalized Lagrange identity
+\[
+ \det(X^tY)=\sum_{|S|=k}\det X[S,:]\,\det Y[S,:].
+\]
+Transpose does not change a determinant, which justifies the first minor. Over $\C$ use $A=\overline X^{\,t}$ instead, obtaining
+\[
+ \det(\overline X^{\,t}Y)=\sum_{|S|=k}\overline{\det X[S,:]}\,\det Y[S,:].
+\]
+In particular, for $Y=X$ the determinant is the sum of the squared absolute values of all $k$-by-$k$ row minors. Our first-slot-linear Gram matrix is the transpose of $\overline X^{\,t}X$, so its determinant is the same. The real Gram formula is the real specialization. These statements include $k>n$ (both sides zero) and $k=0$ (both sides one), and distinguish an algebraic transpose from a Hermitian conjugate.
+
+\mgSet{\mgWork{347}\mgFlag{347}\mgRule Laplace expansion along a set of rows}
+For $A\in\K^{n\times n}$ and a fixed increasing row set $I$ of size $k$, with complements also increasingly ordered,
+\[
+ \det A=\sum_{\substack{J\subseteq\{1,\ldots,n\}\\|J|=k}}
+ (-1)^{\sum_{i\in I}i+\sum_{j\in J}j}
+ \det A[I,J]\,\det A[I^c,J^c].
+\]
+Here indices start at $1$. Regard the rows $r_1,\ldots,r_n$ of $A$ as coordinate vectors in a fixed basis $e_1,\ldots,e_n$. Their full wedge is $\det(A)e_1\wedge\cdots\wedge e_n$, using transposition invariance of the determinant. Moving the rows in $I$ to the front, preserving both internal orders, has sign
+$\epsilon_I=(-1)^{\sum_{i\in I}i-k(k+1)/2}$: the $a$th chosen row moves past $i_a-a$ unchosen rows. Expand $r_I$ and $r_{I^c}$ in increasing wedge bases. Their coefficients are the two minors by the coefficient calculation above. In their product only complementary column sets survive, and $e_J\wedge e_{J^c}=\epsilon_J e_1\wedge\cdots\wedge e_n$. Thus
+$\epsilon_I\det A=\sum_J\epsilon_J\det A[I,J]\det A[I^c,J^c]$.
+Multiplying by $\epsilon_I$ gives the displayed sign since $k(k+1)$ is even. This proof uses no invertibility and works in all characteristics. It includes $k=0$, $k=n$ and the empty $0$-by-$0$ matrix; singleton $I$ recovers the cofactor formula.
+
+\Kentry{15.symmetric}{Symmetric powers and their universal properties}{\mgFlag{348}}
+\mgWork{348}Let $I$ be the homogeneous two-sided ideal of $T(V)$ generated by $u\otimes v-v\otimes u$. Define $\Sym(V)=T(V)/I$. Every two generators commute in this quotient, so all words commute by successive swaps; bilinearity proves the algebra is commutative. A linear map from $V$ to a commutative unital algebra extends to $T(V)$ and kills $I$, hence extends uniquely to $\Sym(V)$. More generally it is enough that the image elements commute with one another.
+To obtain its degree-$p$ part, expand the factors on either side
+of each commutator into homogeneous pure words and keep total
+degree $p$. This gives exactly the span of differences of words
+differing by adjacent swaps. In degrees zero and one there are
+no relations. Commuting images of generators are necessary as
+well, since an algebra homomorphism preserves their commutation.
+
+The degree-$p$ relations are generated by exchanging adjacent factors, with arbitrary fixed factors before and after them. A symmetric $p$-linear map annihilates these differences, so factors through $\Sym^p(V)$; conversely a map on this quotient gives a multilinear map invariant under adjacent swaps and hence under all permutations. Indeed any permutation can be undone by moving the desired next entry into place by adjacent swaps. Telescoping gives each permutation difference in the relation space. Thus the degree-$p$ map from tensor words into the algebra quotient has exactly that kernel and identifies the quotient by those relations with its homogeneous image. The induced linear map is unique since the word classes span, with the empty word representing $1$ in degree zero. This proves the degree-$p$ universal property over any field. It uses a quotient by differences, not an averaging operator, and remains valid when $p!$ is zero.
+
+
+\mgSet{\mgWork{351}\mgFlag{351}\mgRule Kernel and quotient for symmetric powers}
+A linear $f:V\to W$ induces a unique unital graded-algebra map $\Sym(f)$ by applying $f$ to generators. An injection has a left inverse and a surjection has a right inverse by basis extension. These inverses are preserved, also degree by degree, by the following functoriality. On generators the composition and identity laws are immediate, and uniqueness extends them to the whole algebra. For finite dimensions choose $V=\ker f\oplus C$ and bases as in the exterior proof. The monomial basis proved next shows that the kernel of $\Sym(f)$ is the span of monomials containing a generator from $\ker f$, exactly its generated ideal, while the remaining monomials map to the basis of $\Sym(\im f)$. Consequently
+\[
+ \im\Sym(f)=\Sym(\im f),\quad
+ \ker\Sym(f)=\langle\ker f\rangle,\quad
+ \Sym(V)/\langle U\rangle\simeq\Sym(V/U).
+\]
+The isomorphism in the last formula is induced by the quotient map, so does not depend on the complement used in its proof. In any dimension the image is the subalgebra generated by $f(V)$, since every element is a finite sum of scalar multiples of words and every such word in the image generators lifts factor by factor. The map on degree zero fixes scalars. In degree $p$ it takes a word to the product of the $p$ images, so the same lifting works within a fixed degree. For the quotient isomorphism these formulas uniquely determine the induced map on the generating classes. This proves the finite-dimensional quotient and kernel results in the exercises after Greub Section 9.12 over any field.
+
+\Kentry{15.symmetric_basis}{Monomial bases}{\mgFlag{350}}
+\mgWork{350}For a basis $e_1,\ldots,e_n$ of $V$, the elements $e_1^{a_1}\cdots e_n^{a_n}$, $a_i\ge0$, $\sum_i a_i=p$, form a basis of $\Sym^p V$. View $\Sym^pV$ in the algebra via the homogeneous identification of \mgSee{348}. Expand every factor of an elementary product in the basis and distribute. Commutativity puts each resulting basis word into the displayed form, proving spanning. The linear assignment $e_i\mapsto x_i$ into the formal polynomial algebra $\K[x_1,\ldots,x_n]$ extends by the universal property to an algebra map. It sends the claimed monomials to distinct formal monomials, which are independent by the definition of a polynomial as a finite coefficient array. They are consequently independent before mapping as well. This also constructs the inverse polynomial-algebra map $x_i\mapsto e_i$ and proves the graded isomorphism. Stars-and-bars gives dimension $\binom{n+p-1}{p}$ for $n\ge1$. For $n=0$, the only monomial is the empty product in degree zero; every positive degree vanishes.
+
+
+\mgSet{\mgWork{352}\mgFlag{352}\mgRule The perfect pairing on symmetric powers}
+In any dimension and characteristic define a pairing
+\[
+ \langle\phi_1\cdots\phi_p,v_1\cdots v_p\rangle_{\rm sym}
+  =\operatorname{perm}(\phi_i(v_j))
+  =\sum_{\sigma\in S_p}\prod_{i=1}^p\phi_i(v_{\sigma(i)}).
+\]
+The expression is multilinear and symmetric in both lists. The two symmetric universal properties therefore make it a well-defined bilinear pairing on $\Sym^p(V^\vee)\times\Sym^p(V)$. Spanning by products on each side forces uniqueness. Suppose $V$ has finite dimension $n$. For multi-indices $a,b$ of degree $p$, it pairs $(e^1)^{a_1}\cdots(e^n)^{a_n}$ with $e_1^{b_1}\cdots e_n^{b_n}$ as zero unless $a=b$, and then as $\prod_i a_i!$: a nonzero permutation must match equal indices, and there are exactly this many such permutations. Now suppose $p!$ is invertible. Every diagonal scalar is invertible because each $a_i!$ divides $p!$ as an integer. The pairing is therefore perfect. For $p=0$ it is scalar multiplication in every dimension, since the empty product pairs with the empty product to give $1$, which uniquely determines the bilinear form on two scalar lines. All degrees are covered simultaneously in characteristic zero; without the factorial hypothesis the same formula exists but need not be perfect. For example in characteristic $\ell>0$ the one-dimensional degree-$\ell$ pairing is $\ell!=0$ on the two nonzero basis powers of \kref{15.symmetric_basis}.
+
+\mgSet{\mgWork{357}\mgFlag{357}\mgRule Adjoint contractions for the symmetric pairing}
+When $p!$ is invertible, on averaged tensor representatives, ordinary tensor evaluation gives the permanent divided by $p!$: expanding two averages leaves $p!$ pairs for each relative permutation. Thus the quotient pairing used here is $p!$ times that average pairing, exactly as in the exterior determinant pairing. For $v\in V$, define $D_v(1)=0$ and
+$D_v(\phi_1\cdots\phi_p)=\sum_j\phi_j(v)\phi_1\cdots\widehat{\phi_j}\cdots\phi_p$.
+On a given degree deletion may equally swap the selected functional to the front and discard the first slot, since the remaining order is immaterial. The formula is multilinear and invariant under permutations of the generators, so descends to each symmetric power; \kref{15.symmetric_derivation} proves its derivation rule. For $\alpha\in\Sym^p(V^\vee)$ and $x\in\Sym^{p-1}V$ with $p\ge1$, multiplication by $v$ is dual to $D_v$ under the permanent pairing,
+\[
+ \langle D_v\alpha,x\rangle_{\rm sym}=\langle\alpha,vx\rangle_{\rm sym}.
+\]
+To prove it on $\alpha=\phi_1\cdots\phi_p$, expand the permanent on the right according to the functional paired with $v$; its $j$th contribution is $\phi_j(v)$ times the permanent on the remaining factors, precisely the $j$th term of $D_v\alpha$. Elementary monomials span, proving the identity. Repeating the equality shows that multiplication by $v_1\cdots v_r$ is dual to $D_{v_r}\cdots D_{v_1}$. The two degreewise maps are unique by spanning: multiplication prepends $v$ and contraction has the deletion formula above, agreeing under the homogeneous inclusions with the corresponding algebra operators. The contractions commute: double deletion in distinct slots gives equal terms in either order. This establishes the pairing and operator bridges in Greub Sections 4.16, 9.4, and 9.6 without transferring an unrecorded factorial.
+Expansion of the permanent uses no division and works in any
+dimension. The perfect-dual interpretation on both sides uses finite
+dimension and invertibility of $p!$. Iteration $r$ times from degree
+$p+r$ to degree $p$ gives the corresponding identity for a product
+of $r$ factors, including the identity at $r=0$. To interpret every
+pairing in the iteration as perfect it suffices that $(p+r)!$ be
+invertible and $V$ finite-dimensional.
+
+\Kentry{15.polynomial_bridge}{Polynomial algebras versus polynomial functions}{\mgFlag{359}}%
+\mgRoute{\mgFlag{358}\mgRule Why the symmetric algebra is a domain}
+\mgWork{358}\mgWork{359}Choose a finite basis of $V$ and its coordinate functionals $x_i\in V^\vee$. The previous construction identifies $\Sym(V^\vee)$ with the formal polynomial algebra in $x_1,\ldots,x_n$. In any dimension the map taking $\phi$ to the function $v\mapsto\phi(v)$ extends uniquely to an algebra map by \mgSee{348}. With the finite basis above this equals substitution of $x_i(v)$ in the associated formal polynomial, since both maps agree on the dual basis and preserve sums and products. Every coordinate tuple occurs, by taking its linear combination of the basis vectors. Thus evaluation at vectors is an algebra map into functions $V\to\K$.
+
+If $\K$ is infinite this map is injective. For one variable, a nonzero polynomial of degree $d$ has at most $d$ roots: divide by $x-a$ at each root and induct on degree. For $n$ variables, write $f=\sum_j f_j(x_1,\ldots,x_{n-1})x_n^j$. If its function is zero, fixing the first $n-1$ coordinates gives a univariate polynomial vanishing at every scalar; hence each coefficient function $f_j$ is zero. Induction on the number of variables makes every $f_j$ the zero formal polynomial. For $n=0$ evaluation of constants is already injective. Over a finite field with $q$ elements, $x^q-x$ is a nonzero formal polynomial with zero function: every nonzero scalar belongs to the multiplicative group of size $q-1$, and the group identity $a^{q-1}=1$ follows, for example, by multiplying all nonzero elements and cancelling after the permutation $u\mapsto au$. Zero also satisfies the equation. For $n\ge1$ the evaluation map therefore fails to be injective over finite fields.
+More explicitly, if the field has size $q$ and $n\ge1$, the two
+monomials $X_i^q$ and $X_i$ have different degrees. Their nonzero
+difference remains nonzero under the algebra isomorphism defined
+by the dual basis, while its values vanish by \mgSee{015}.
+At $n=0$ evaluation simply reads the constant, over every field.
+
+
+The formal polynomial algebra has no zero divisors. Choose lexicographic order on the finite multi-indices appearing in two nonzero polynomials. If $a$ and $b$ are their largest indices, the largest index in the product is $a+b$, and its coefficient is the product of the two nonzero leading coefficients: replacing either summand by a strictly smaller index makes the sum strictly smaller. Hence the product is nonzero over a field. In zero variables this is just the field axiom. Through the already proved polynomial isomorphism, $\Sym(V)$ is therefore an integral domain for finite-dimensional $V$, in every characteristic. This is the no-zero-divisors result of Greub Section 9.7; no claim about injectivity of polynomial-function evaluation over finite fields is needed for it.
+
+\Kentry{15.normalization}{Quotients, averaging, and divided powers}{\mgFlag{353}}
+\mgWork{353}Assume characteristic zero. Let $q_p:V^{\otimes p}\to\Sym^pV$ be the symmetric quotient. Since $q_pP_\sigma=q_p$, one has $q_pS_p=q_p$. The map $S_p$ annihilates permutation differences, so descends to $s_p:\Sym^pV\to V^{\otimes p}$ with $s_pq_p=S_p$. These identities imply $q_ps_p=\id$ and identify $\Sym^pV$ with $\im S_p$. For exterior powers, the alternating quotient satisfies $q_pP_\sigma=\operatorname{sgn}(\sigma)q_p$ and $q_pA_p=q_p$. The averaging $A_p$ kills tensors with two equal slots, by pairing each permutation with a transposition of those slots. It therefore descends to $a_p$ with $a_pq_p=A_p$ and $q_pa_p=\id$. This proves the isomorphism with $\im A_p$ rather than merely comparing dimensions.
+
+Under either isomorphism the product of invariant or sign-invariant representatives, respectively, of degrees $p,q$ is $S_{p+q}(a\otimes b)$ or $A_{p+q}(a\otimes b)$ respectively. Indeed applying the quotient gives the ordinary quotient product, and the displayed inverse gives exactly that average. Even starting with arbitrary tensors $a,b$, the final average depends only on their quotient classes: it is the inverse section applied to the product of those classes. Hence any intermediate block can be replaced by its average. The two iterated products of three tensors are equal to the single total average, proving associativity.
+
+\mgSet{\mgWork{355}\mgFlag{355}\mgRule Factorials in the divided-power convention}
+In any unital associative algebra over the field we use $u^k$ for an ordinary algebra power and $u^{[k]}=u^k/k!$ for a divided power. Here division means multiplication by the inverse scalar (taken to be zero at zero for the definition alone). In degrees zero and one this gives $1$ and $u$. The following identities are in characteristic zero. Greub's power notation in the indicated characteristic-zero sections denotes the latter. Therefore
+\[
+ u^{[r]}u^{[s]}=\binom{r+s}{r}u^{[r+s]},\qquad
+ (u+v)^{[k]}=\sum_{r+s=k}u^{[r]}v^{[s]}
+\]
+when $u,v$ commute. Both follow by the ordinary binomial theorem, whose coefficients count choices of slots, and division by the indicated factorials. In an exterior algebra odd-degree elements need not commute, so that binomial assertion is not transferred without a commuting hypothesis. These formulas and the explicit quotient--averaging maps fix the normalization used throughout this manuscript.
+
+\Kentry{15.contraction}{Contraction of mixed tensors}{\mgFlag{360}}
+\mgWork{360}For $p,q\ge1$, choose one dual slot $r$ and one vector slot $s$ in $(V^\vee)^{\otimes p}\otimes V^{\otimes q}$. On an elementary tensor define
+\[
+ C_{r,s}(\phi_1\otimes\cdots\otimes\phi_p\otimes v_1\otimes\cdots\otimes v_q)
+ =\phi_r(v_s)\,
+ \phi_1\otimes\cdots\widehat{\phi_r}\cdots\otimes\phi_p
+ \otimes v_1\otimes\cdots\widehat{v_s}\cdots\otimes v_q.
+\]
+Here a hat removes the indicated factor; when a side has no factors it is the scalar unit. The expression is linear in each input, including the paired ones because evaluation is bilinear, so the tensor universal property gives a unique linear map of bidegree $(-1,-1)$. No basis occurs in its construction. The construction has no dimension restriction. For finite-dimensional $V$, in dual product bases $e^i(e_j)=\delta_{ij}$ shows that the coordinates are obtained by setting the contracted indices equal and summing them. In degree $(1,1)$ the tensor--Hom identification sends $\phi\otimes v$ to $x\mapsto\phi(x)v$, whose trace in a basis is $\sum_i\phi(e_i)e^i(v)=\phi(v)$. Thus contraction is trace in that case; the coordinate sum is a consequence of evaluation, not a separate definition.
+Precisely, for fixed remaining indices insert the same index $k$
+at the two removed places and sum the original coefficients over
+$k$. In infinite dimension the tensor--Hom correspondence here
+accesses finite-rank maps only, by \mgSee{332}.
+
+
+\mgSet{\mgWork{361}\mgFlag{361}\mgRule Contraction and change of coordinates}
+For $g\in\operatorname{GL}(V)$ act on a mixed elementary tensor by replacing each $v$ by $gv$ and each $\phi$ by $\phi\circ g^{-1}$. By multilinearity these substitutions define a linear operator $\rho(g)$. Evaluation satisfies $(\phi\circ g^{-1})(gv)=\phi(v)$. Substituting this identity in the displayed contraction formula proves that contraction commutes with this action. Thus contracted coordinates obey the tensor transformation law automatically. It is the invariant evaluation pairing that proves this fact, rather than an assumption about coordinate arrays.
+For the action $\rho$, the successive dual substitutions give
+$\phi\circ h^{-1}\circ g^{-1}=\phi\circ(gh)^{-1}$.
+Thus $\rho(g)\rho(h)=\rho(gh)$ and $\rho(I)=I$, with inverse
+$\rho(g^{-1})$. On the nullary scalar component the action is
+the identity.
+
+\Kentry{15.tensor_derivation}{Derivations induced by an endomorphism}{\mgFlag{354}}
+\mgWork{354}For $A\in\End(V)$ define $D_A(1)=0$ and
+\[
+ D_A(v_1\otimes\cdots\otimes v_p)
+ =\sum_{j=1}^p v_1\otimes\cdots\otimes Av_j\otimes\cdots\otimes v_p.
+\]
+Each sum is multilinear and induces a linear map on the degree-$p$ tensor power. Splitting the summation at the boundary of two concatenated words proves $D_A(ab)=D_A(a)b+aD_A(b)$. It extends linearly to their finite sums and is degree preserving. Any derivation extending $A$ has this formula by repeated application of the Leibniz rule; also $D(1)=D(1\cdot1)=2D(1)$ forces $D(1)=0$. All scalars are thus killed by linearity. More generally two derivations agreeing on generators agree on each word by Leibniz, regardless of the degrees of their values. On a fixed degree the prescribed slot sum determines a unique linear map by spanning. Bilinearity extends the split-sum identity to arbitrary homogeneous factors, then to their finite sums. The tensor algebra homomorphism $T(A)$ instead applies $A$ in every slot simultaneously and sends $1$ to $1$; it is a different construction.
+
+
+\mgSet{\mgWork{363}\mgFlag{363}\mgRule Brackets and dual actions of tensor derivations}
+The assignment $A\mapsto D_A$ is linear, by its slot formula. It also preserves the Lie bracket:
+\[
+ [D_A,D_B]=D_{AB-BA}.
+\]
+Expanding $D_AD_B(xy)-D_BD_A(xy)$ by Leibniz cancels the two mixed terms, so the commutator is a derivation. Its value on each generator $v$ is $(AB-BA)v$; uniqueness of the extending derivation proves the identity, in every characteristic. Equivalently the slot expansion cancels all terms acting on distinct slots and leaves the same-slot commutator. The Leibniz cancellation applies to any two derivations. The slot sums on exterior and symmetric powers preserve each degree and depend linearly on $A$ after passage to the quotient, as is seen on the spanning products. The latter slot calculation shows simultaneously that this identity holds for the descended exterior and symmetric derivations below. Under the tensor evaluation pairing, $D_{A^\vee}$ is dual to $D_A$: evaluating the two slot sums gives term by term $\phi(Av)=(A^\vee\phi)(v)$. This also proves the corresponding exterior and symmetric duality identities using their determinant and permanent pairings.
+On pure tensors both duality evaluations give
+$\sum_i\phi_i(Av_i)\prod_{j\ne i}\phi_j(v_j)$. In the determinant
+or permanent, for a fixed permutation $\sigma$ applying $A^\vee$
+in row $i$ gives the term from applying $A$ in column $\sigma(i)$,
+with weight $\operatorname{sgn}\sigma$ or $1$ respectively.
+There is no dimension or factorial restriction. In degree zero
+the derivations are zero and the pairing is multiplication.
+
+\Kentry{15.exterior_pairing}{Perfect pairings of exterior powers}{\mgFlag{242}}
+\mgWork{242}For arbitrary $V$, define on elementary wedges
+\[
+ \langle\phi_1\wedge\cdots\wedge\phi_p,
+          v_1\wedge\cdots\wedge v_p\rangle
+ =\det(\phi_i(v_j))_{i,j=1}^p.
+\]
+The determinant is alternating in the list of functionals and in the list of vectors, so the two alternating universal properties produce a well-defined bilinear pairing. In finite dimension the increasing wedges in a dual basis and a primal basis pair by $\delta_{IJ}$, hence the pairing is perfect and identifies $\Lambda^p(V^\vee)$ with $(\Lambda^pV)^\vee$. For $T:V\to W$, evaluating elementary wedges gives
+\[
+ \langle\Lambda^p(T^\vee)\alpha,x\rangle
+ =\langle\alpha,\Lambda^p(T)x\rangle,
+\]
+since both sides are $\det(\phi_i(Tv_j))$. Spanning proves the identity for all $\alpha,x$. The same proof works over every field; it supplies explicitly the extension beyond the characteristic-zero source route.
+Naturality uses neither finite dimension nor perfection. The
+degree-zero pairing is multiplication. In finite dimension a
+degree above the dimension pairs two zero spaces perfectly.
+
+Spanning also gives uniqueness. Ordinary tensor evaluation pairs pure tensors by $\prod_i\phi_i(v_i)$, by multilinearity. Write
+\[
+ A_p(\otimes_i v_i)=(p!)^{-1}\sum_\sigma\operatorname{sgn}(\sigma)
+                     \bigotimes_i v_{\sigma^{-1}(i)}.
+\]
+This is the alternating sum after exterior projection, scaled by the indicated inverse. With zero inverse assigned to zero this operator is defined even when the factorial vanishes, in which case it is zero. For the averaging model assume additionally that $p!$ is invertible in $\K$, as it is in characteristic zero. There is then a normalization to preserve: the ordinary tensor evaluation of $A_p(\phi_1\otimes\cdots\otimes\phi_p)$ on $A_p(v_1\otimes\cdots\otimes v_p)$ equals $\det(\phi_i(v_j))/p!$. To see this, expand the two averages. For each relative permutation there are $p!$ pairs of permutations, each with the corresponding determinant sign, while the denominator is $(p!)^2$. Thus the determinant pairing above is $p!$ times that inherited averaged-tensor pairing. This explains why unrecorded averaging identifications can lose factorials. The quotient pairing itself, proved in the preceding paragraph, does not require this extra invertibility assumption.
+
+
+\mgSet{\mgWork{365}\mgFlag{365}\mgRule Exterior covectors as alternating forms}
+In every dimension evaluation by the determinant pairing gives alternating forms on elementary wedges, since repeated factors vanish. For finite-dimensional $V$ the exterior universal property identifies these forms with linear functionals on the corresponding power, so perfection of the determinant pairing identifies $\Lambda^p(V^\vee)$ with alternating $p$-linear scalar forms by
+$\alpha\mapsto[(v_1,\ldots,v_p)\mapsto\langle\alpha,v_1\wedge\cdots\wedge v_p\rangle]$.
+For forms $B,C$ of degrees $p,q$, put
+\[
+ (B\wedge C)(v_1,\ldots,v_{p+q})
+ =\sum_{\sigma\in\operatorname{Sh}(p,q)}\operatorname{sgn}(\sigma)
+ B(v_{\sigma(1)},\ldots,v_{\sigma(p)})
+ C(v_{\sigma(p+1)},\ldots,v_{\sigma(p+q)}),
+\]
+where a shuffle preserves the order within the first $p$ and last $q$ chosen indices. The shuffle formula itself gives an alternating form even in infinite dimension. Multilinearity holds slot by slot. Equal inputs in one block give zero, while for equal inputs in opposite blocks interchange the two indices and reorder within each block. This pairs distinct shuffles with opposite total signs, since the internal signs from the forms cancel the reordering signs and the interchange contributes $-1$. For decomposable exterior covectors, expand the two determinants. Each permutation is uniquely $\sigma\circ(\pi\oplus\tau)$, where the set of the first $p$ images determines the shuffle $\sigma$ and the internal permutations recover their orders. The sign is the product of the three signs. Thus expansion of both determinants in the shuffle sum produces each permutation exactly once. The shuffle sum is the determinant defining the image of the exterior product. A different computation gives the full unnormalized alternating sum of $B\otimes C$. Here each internal permutation contributes its sign twice, once from alternation and once from the reordered arguments of the forms. That full sum is $p!q!$ times the shuffle sum in any characteristic. One may recover the shuffle sum by division only when this factor is invertible. By spanning, this proves compatibility with multiplication for all exterior covectors. In finite dimension these represent every alternating form, so transport from $\Lambda(V^\vee)$ gives associativity and the graded sign law. For arbitrary forms the latter two identities can also be checked on each finite tuple by restriction to its finite-dimensional span, since restriction commutes with every summand in the shuffle formula. Here the infinite-dimensional associativity and graded
+commutation assertions are consequences by restriction. The
+initial proofs of these two laws use a finite-dimensional
+space. The shuffle formula itself works in every characteristic. In characteristic zero it equals $\frac{(p+q)!}{p!q!}\operatorname{Alt}(B\otimes C)$, whereas the image of a covector tensor is $p!$ times its averaged alternating form. These are distinct normalizations. They give the precise bridge to Greub Sections 5.30 and 5.33. Expanding the determinant in its first column proves that the interior operator associated with $v\in V$ corresponds to ordinary first-slot insertion $B\mapsto B(v,\cdot,\ldots,\cdot)$.
+In finite dimension taking the direct sum gives the graded algebra identification.
+The empty shuffle gives multiplication by scalars. Insertion on
+degree zero is zero.
+
+\Kentry{15.exterior_direct_sum}{Exterior algebra of a direct sum}{\mgFlag{367}}%
+\mgRoute{\mgFlag{366}\mgRule The sign in the graded tensor product}
+\mgWork{366}\mgWork{367}The projections $\pi_i,\rho_j$ onto exterior degrees induce a
+direct-sum decomposition of $\Lambda(V)\otimes\Lambda(W)$.
+Indeed the family $((\pi_i\otimes\rho_j)z)_{i,j}$ has finite
+support, first on each pure tensor and then on their finite sums.
+Summing the images under the tensor products of the two inclusions
+is inverse both ways, as direct expansion on generators shows.
+On the resulting bidegrees put
+\[
+ (a\otimes b)(c\otimes d)=(-1)^{\deg b\deg c}(a\wedge c)\otimes(b\wedge d)
+\]
+for homogeneous factors. On bidegrees $(i,j)$ and $(r,s)$ this is quadrilinear before tensoring. The two tensor universal properties give a well-defined bilinear product in bidegree $(i+r,j+s)$ with sign $(-1)^{jr}$. Extend over finite sums. This extension is unique by spanning in both arguments. Since only $b,c$ enter the sign, $a,d$ may also be arbitrary by linearity. Grouping bidegrees by their sum gives a direct grading with products of total degrees $m,n$ in degree $m+n$. The element $1\otimes1$ acts as a unit on both sides. The two ways of multiplying three such tensors have sign exponents $|b||c|+(|b|+|d|)|e|$ and $|d||e|+|b|(|c|+|e|)$, which agree, so it is associative. Send $(v,w)\in V\oplus W$ to $v\otimes1+1\otimes w$. Its square is zero: the two pure squares vanish and the cross terms cancel by the displayed sign. The exterior universal property gives an algebra map from $\Lambda(V\oplus W)$. In the reverse direction send $a\otimes b$ to $\Lambda(\iota_V)(a)\wedge\Lambda(\iota_W)(b)$. Graded commutativity makes this multiplicative with precisely the same sign. Each composite fixes the generators and unit, which suffice since $a\otimes b=(a\otimes1)(1\otimes b)$. Forward images of generators have total degree one, and the inverse takes bidegree $(i,j)$ to degree $i+j$. Taking degree $p$ gives
+\[
+ \Lambda^p(V\oplus W)\simeq\bigoplus_{i+j=p}\Lambda^iV\otimes\Lambda^jW.
+\]
+The proof works in all characteristics, though its characteristic-zero instance is the source convention. Omitting the graded sign would generally destroy multiplicativity.
+
+\Kentry{15.interior_product}{Interior product and antiderivation identities}{\mgFlag{364}}
+\mgWork{364}For $\phi\in V^\vee$, define on tensor words the signed deletion operator
+\[
+ \iota_\phi(v_1\cdots v_p)=\sum_{j=1}^p(-1)^{j-1}\phi(v_j)
+ v_1\cdots\widehat{v_j}\cdots v_p,\qquad\iota_\phi(1)=0.
+\]
+Multilinearity defines it on tensor powers. Splitting its sum at a concatenation gives $\iota_\phi(ab)=\iota_\phi(a)b+(-1)^{\deg a}a\iota_\phi(b)$ for homogeneous $a$. For a generator $vv$ of the exterior ideal its value is $\phi(v)v-v\phi(v)=0$. Applying the rule to $a(vv)b$ shows its image remains in the ideal, so it descends to $\Lambda(V)$ with the same formula and rule.
+
+In a double deletion of different positions $i<j$, deleting $i$ first shifts the position $j$ down by one. The two orders consequently have opposite signs and identical scalar products. Pairing these terms proves $\iota_\phi^2=0$. In the expansion of $\iota_\phi\iota_\psi+\iota_\psi\iota_\phi$, pair a term deleting $i$ with $\phi$ and $j$ with $\psi$ with the term deleting those same slots in the reverse order. Again signs are opposite. Thus the two operators anticommute. Taking a first factor $v$ in the signed Leibniz rule gives
+\[
+ \iota_\phi(v\wedge a)+v\wedge\iota_\phi(a)=\phi(v)a.
+\]
+These identities prove the registered characteristic-zero assertions (and in fact their alternating-quotient versions in every characteristic). The double-deletion calculations apply already to tensor words. Each deletion depends linearly on the covector and carries degree $p+1$ into degree $p$ before and after quotienting. The quotient operator is unique by surjectivity. As detailed in \mgSee{368}, a decomposable higher covector acts by successive contractions, and a sum acts by the sum of those composites. In general this is not a degree-minus-one antiderivation.
+
+
+\mgSet{\mgWork{368}\mgFlag{368}\mgRule Contraction by a higher covector}
+For $\alpha=\phi_1\wedge\cdots\wedge\phi_r$, define $\iota_\alpha=\iota_{\phi_r}\cdots\iota_{\phi_1}$. This depends only on $\alpha$: the composite is multilinear in the $\phi_i$, and its value vanishes when two coincide, by anticommutation and $\iota_\phi^2=0$. Thus it factors uniquely through the alternating quotient by spanning. Applying $r$ deletions to degree $r+q$ gives degree $q$ by induction, also for sums of covector wedges. It is dual to left multiplication by $\alpha$ under the determinant pairing, as expansion by a first row proves for $r=1$, and composition proves for general $r$. It satisfies $\iota_{\alpha\wedge\beta}=\iota_\beta\iota_\alpha$. Higher contractions do not satisfy the degree-minus-one antiderivation law in general: for $e^i(e_j)=\delta_{ij}$ with $1\le i,j\le2$ (for example the two coordinate pairs of $\K^2$), $\iota_{e^1\wedge e^2}(e_1\wedge e_2)=1$ but its values on $e_1,e_2$ both vanish. This gives a concrete guard for the exercise after Greub Section 5.14, without the false assertion that every higher contraction, including the zero operator, fails every possible derivation identity.
+More precisely $\iota_1=I$ and
+$\langle\beta,\iota_\alpha u\rangle=\langle\alpha\wedge\beta,u\rangle$
+for $\beta$ of degree $q$, $\alpha$ of degree $r$ and $u$ of
+degree $r+q$. For decomposable $\alpha$ this follows by the
+one-slot rule $r$ times in the order displayed. Extend by linearity.
+
+\mgSet{\mgWork{369}\mgFlag{369}\mgRule Detecting the degree by contractions}
+For a finite basis $e_1,\ldots,e_n$ with dual basis $e^1,\ldots,e^n$, write $L_v(u)=v\wedge u$. On $\Lambda^pV$ one has
+\[
+ \sum_j L_{e_j}\iota_{e^j}=pI,
+ \qquad \sum_j\iota_{e^j}L_{e_j}=(n-p)I.
+\]
+On an increasing basis wedge, the first sum returns that wedge once for each of its $p$ indices: deletion and reinsertion have the same sign. The second identity follows by summing $\iota_{e^j}L_{e_j}+L_{e_j}\iota_{e^j}=I$, already proved above. These formulas hold in every characteristic as identities with integer scalars; no division by $p$ is implicit. On any wedge the sum over $j$ replaces a deleted vector $v$ by $\sum_j e^j(v)Ae_j=Av$, with the sign cancelled when the new vector moves back into place. By linearity on the whole algebra this gives $D_A=\sum_jL_{Ae_j}\iota_{e^j}$ for the induced derivation of an endomorphism $A$.
+
+If $1\le k\le p$ and every $k$-fold contraction of $u\in\Lambda^pV$ vanishes, then $u=0$, even if the characteristic divides $p$. Indeed, choose any increasing index set $I$ of size $p$ and a subset $J\subseteq I$ of size $k$. In the contraction by the dual wedge on $J$, the coefficient of the complementary wedge on $I\setminus J$ is, up to its invertible sign, exactly the coefficient of $I$ in $u$: no other index set can have that same deletion and complement. Every coefficient therefore vanishes. This argument explains why the degree-counting identity alone must not be divided by $p$ in arbitrary characteristic.
+In arbitrary dimension represent $u$ in the exterior power of the
+finite span $E$ of all factors occurring. Take a retraction
+$r:V\to E$ using \mgSee{009}. For each test functional on $E$
+extend it by precomposition with $r$. The deletion formula
+shows that applying $\Lambda(r)$ after contraction recovers the
+corresponding contraction in $E$. All these vanish, so the
+finite-dimensional conclusion in $E$ gives $u=0$. This argument
+does not require an infinite sum over a basis.
+
+\Kentry{15.exterior_derivation}{Induced exterior derivations and trace}{\mgFlag{362}}
+\mgWork{362}The tensor derivation $D_A$ sends $v\otimes v$ to $Av\otimes v+v\otimes Av$, an element of the exterior ideal because it is the difference between the squares of $v+Av$, $v$, and $Av$. The Leibniz rule then makes the entire ideal invariant, so $D_A$ descends to a degree-zero derivation of $\Lambda(V)$. Its formula is the sum of applying $A$ to one wedge factor at a time. The algebra is generated by $V$, so that rule gives uniqueness. The slot formula keeps the number of factors fixed, giving a unique restriction to every degree by injectivity of the homogeneous inclusion. It kills every scalar by the empty sum.
+
+In dimension $n$, apply $D_A$ to $e_1\wedge\cdots\wedge e_n$. In the summand changing the $j$th factor, every off-diagonal component of $Ae_j$ repeats another basis vector and vanishes; its diagonal component contributes $A_{jj}$ times the top wedge. The total coefficient is $\sum_jA_{jj}=\tr A$. For $n=0$ it is zero on the unit. In contrast, $\Lambda^n(A)$ acts by $\det A$ and preserves the unit in degree zero. This establishes the trace/determinant distinction directly.
+The induced derivations are natural for intertwining maps: if $f:V\to W$ satisfies $Bf=fA$, then $D_B\Lambda(f)=\Lambda(f)D_A$. On an elementary wedge, the two sides are the sums obtained by applying $Bf=fA$ in each selected slot; spanning proves equality. The identical slot argument applies to tensor and symmetric powers. This supplies the elementary naturality used from Greub's more general discussion of twisted antiderivations, without importing that full theory.
+
+
+\Kentry{15.top_pairing}{Top-degree duality and the volume choice}{\mgFlag{370}}
+\mgWork{370}For $\dim V=n$ and $0\le p\le n$, multiplication gives
+\[
+ \Lambda^pV\times\Lambda^{n-p}V\longrightarrow\Lambda^nV.
+\]
+More generally for $p+q=n$ in any dimension, compose the wedge with a linear $L:\Lambda^n V\to\K$ to get the scalar pairing $L(x\wedge y)$. Its boundary values are $aL(y)$ or $L(x)a$ for a degree-zero scalar $a$. If $L(\omega)=1$, the change $(\omega,L)\mapsto(c\omega,c^{-1}L)$ preserves the normalization for $c\ne0$ and divides the pairing by $c$.
+Now take $\dim V=n$ and fix $\omega=e_1\wedge\cdots\wedge e_n$. This is a basis of the top power by the increasing-wedge basis theorem. Its coordinate $L$ is the determinant in this basis of $V$ on elementary wedges, so $L(\omega)=1$ and $z=L(z)\omega$ for every top element. Thus $L$ identifies the line with $\K$. For increasing subsets $I,J$ of sizes $p,n-p$, $e_I\wedge e_J$ is zero unless $J=I^c$; in that case it is $\epsilon(I,I^c)\omega$, with $\epsilon=\pm1$ the reordering sign. The matrix of the resulting scalar pairing is therefore a permutation matrix with nonzero signed entries. It is invertible, proving perfection. In particular it identifies $\Lambda^{n-p}V$ with $(\Lambda^pV)^\vee$ after choosing $\omega$. Replacing $\omega$ by $c\omega$ with $c\ne0$ divides the scalar pairing by $c$; without that choice the canonical target is the one-dimensional determinant line, not a preferred copy of $\K$. Degree zero and degree $n$ follow from the same complementary-subset argument.
+
+
+\mgSet{\mgWork{371}\mgFlag{371}\mgRule Duality defined by a volume element}
+The volume-dependent identifications have an explicit naturality and sign convention. First, given arbitrary elements $\xi$ of the dual exterior algebra and $z$ of the primal exterior algebra, contraction gives linear maps $u\mapsto\iota_u\xi$ and $\alpha\mapsto\iota_\alpha z$. In the first map use the canonical evaluation into the bidual. Each map sends $1$ to its chosen element. For $\xi,z$ of degree $p+q$ and $u,\alpha$ of degree $p$ the outputs have degree $q$ and satisfy
+\[
+ \langle\iota_u\xi,y\rangle=\langle\xi,u\wedge y\rangle,\qquad
+ \langle\beta,\iota_\alpha z\rangle=\langle\alpha\wedge\beta,z\rangle .
+\]
+Here $y,\beta$ have degree $q$. The second formula is \mgSee{368}, and the first follows by the same argument on the dual space since transposing an evaluation determinant does not change it. These statements need no dimension assumption.
+For $\dim V=n$ and a nonzero top element $\omega$, perfection in degree $n$ on two lines gives a unique $\omega^*$ pairing with $\omega$ to give $1$. Using these choices define $D_\omega(u)=\iota_u\omega^*$ and $E_\omega(\alpha)=\iota_\alpha\omega$. Use evaluation $V\simeq V^{\vee\vee}$ for interior multiplication on forms. In complementary basis wedges with $\omega=e_1\wedge\cdots\wedge e_n$,
+\[
+ D_\omega(e_I)=\epsilon(I,I^c)e^{I^c},\qquad
+ E_\omega(e^J)=\epsilon(J,J^c)e_{J^c}.
+\]
+Both equations follow by successive deletion. Scaling $\omega$ by $c\ne0$ scales its dual by $c^{-1}$, so $D$ scales by $c^{-1}$ and $E$ by $c$. These factors cancel on composition. Interchanging the two complementary blocks makes $p(n-p)$ crossings, also valid for $n=0$. Hence on degree $p$, $E_\omega D_\omega=(-1)^{p(n-p)}\id$, and the analogous reverse composition has the same sign. Consequently both maps are isomorphisms on complementary degrees, with inverses given by the opposite map times this sign. The case $p=0$ gives $D_\omega(1)=\omega^*$ and $E_\omega(1)=\omega$. If $g:V\to W$ is an isomorphism and $\eta=\Lambda^n(g)\omega$, then
+\[
+ D_\eta\Lambda^p(g)=\Lambda^{n-p}((g^{-1})^\vee)D_\omega.
+\]
+Pair either side with an arbitrary $(n-p)$-wedge $y$ in $W$: both are the coefficient of $\Lambda^p(g)u\wedge y$ relative to $\eta$, by functoriality of the wedge product. Perfection proves equality. These formulas supply the ordinary volume-choice Poincare bridge in Greub Sections 6.8--6.9; they do not assert that the additional mixed-exterior operator of Sections 6.10--6.11 has been developed here.
+
+\Kentry{15.charcoefficients}{Characteristic coefficients as exterior traces}{\mgFlag{373}}%
+\mgRoute{\mgFlag{372}\mgRule The principal-minor expansion}
+\begin{theorem}
+For $T\in\End(V)$, $\dim V=n$,
+\[
+ \det(tI-T)=\sum_{p=0}^n(-1)^p\tr(\Lambda^pT)t^{n-p}.
+\]
+\end{theorem}
+\begin{proof}\mgWork{372}\mgWork{373}
+Let $A$ be a matrix of $T$. Expanding $Te_{j_1}\wedge\cdots\wedge Te_{j_p}$ shows that the coefficient of $e_{i_1}\wedge\cdots\wedge e_{i_p}$ is the minor $\det A[I,J]$: all injections onto $I$ occur with the sign of their ordering. Thus $\tr(\Lambda^pT)=\sum_{|I|=p}\det A[I,I]$.
+
+Expand $\det(tI-A)$ multilinearly in its columns, choosing either $te_j$ or the negative $A$-column in each column $j$. If the $A$-columns are chosen in a subset $I$ of size $p$, every nonzero determinant term fixes each complementary index, so the remaining permutation has precisely the determinant sign of its restriction to the ordered set $I$. The term is $(-1)^pt^{n-p}\det A[I,I]$. Summing all subsets and using the trace identity proves the formula. For $p=0$, $\Lambda^0T=\id_\K$ has trace $1$; for $n=0$ the formula reads $1=1$. No splitting or eigenvalue assumption is used, so this proof also proves the identity beyond characteristic zero.
+Indeed write each permutation of $I$ as a product of interchanges
+within $I$. Its extension fixing the other indices uses exactly
+the same interchanges, hence has the same sign. The expansion
+as a formal polynomial works over any commutative ring. Evaluation at a scalar gives the scalar formula over that same ring, with the empty principal minor equal to $1$. In the trace formula over a field, for $p>n$ both the trace on the zero space and the empty sum of minors are zero.
+\end{proof}
+
+\mgSet{\mgWork{374}\mgFlag{374}\mgRule Characteristic polynomials of $AB$ and $BA$}
+For endomorphisms $A,B$ of the same finite-dimensional space, the characteristic polynomials of $AB$ and $BA$ agree even when either map is singular. Indeed, for each $p$, exterior functoriality gives $\Lambda^p(AB)=(\Lambda^pA)(\Lambda^pB)$ and the analogous reversed product. For any two square matrices $X,Y$ of the same size, $\tr(XY)=\sum_{i,j}X_{ij}Y_{ji}=\sum_{j,i}Y_{ji}X_{ij}=\tr(YX)$. Thus all the exterior traces, hence all characteristic coefficients just computed, agree. This argument includes degree zero, zero-dimensional spaces, and every characteristic; it requires neither cancellation by a determinant nor density of invertible matrices.
+
+\Kentry{15.symmetric_direct_sum}{Symmetric algebra of a direct sum}{\mgFlag{375}}
+\mgWork{375}The ordinary tensor product of commutative algebras $\Sym(V)\otimes\Sym(W)$ is commutative under $(a\otimes b)(c\otimes d)=ac\otimes bd$. The linear map $(v,w)\mapsto v\otimes1+1\otimes w$ induces an algebra homomorphism $\Sym(V\oplus W)\to\Sym(V)\otimes\Sym(W)$. Conversely multiply the images of the two inclusion-induced maps to send $a\otimes b$ to $\Sym(\iota_V)(a)\Sym(\iota_W)(b)$. This is bilinear and multiplicative because the target is commutative. Both composites fix all generators and the unit and hence all monomials and finite sums. They are inverse graded isomorphisms. Their degree-$p$ parts give $\Sym^p(V\oplus W)\simeq\bigoplus_{i+j=p}\Sym^iV\otimes\Sym^jW$. No graded minus sign belongs in this multiplication.
+The projections and inclusions of \mgSee{366} again identify
+the tensor product with the sum of its bidegrees. Each generator
+maps to total degree one and the inverse maps $(i,j)$ to $i+j$.
+This proves the degree-by-degree assertion.
+
+\Kentry{15.symmetric_derivation}{Symmetric derivations and contractions}{\mgFlag{356}}
+\mgWork{356}For $\phi\in V^\vee$, let $D_\phi(1)=0$ and
+\[
+ D_\phi(v_1\cdots v_p)=\sum_{j=1}^p\phi(v_j)v_1\cdots\widehat{v_j}\cdots v_p.
+\]
+This is symmetric and multilinear in the generators, so factors through the symmetric quotient. Splitting the sum proves the ordinary Leibniz rule. Its values on generators determine it uniquely by that rule; it lowers degree by one. For an endomorphism $A$ the analogous sum replacing $v_j$ by $Av_j$ is degree preserving and a derivation. It also follows by descending the tensor derivation: the derivative of $uv-vu$ is $(Au)v-v(Au)+u(Av)-(Av)u$, which lies in the commutator ideal.
+More generally prescribe a linear $f:V\to\Sym V$ and replace one
+$v_j$ in each summand by $f(v_j)$. Symmetry, multilinearity and
+the same product splitting give the unique derivation extending
+$f$, with no requirement that its values have fixed degree.
+
+Any such derivation kills $1$ by the Leibniz rule at $1\cdot1$, hence all scalars by linearity. The Leibniz rule on a product with a commutator factor keeps its derivative in the ideal by the calculation above. Descent agrees with the slot formula on words, hence everywhere. On each degree, words are images of pure tensors under the homogeneous quotient map, so their permutation symmetry and spanning give unique degreewise linearizations for both slot sums. For $p=0$ the derivative is zero. For ordinary powers with $p\ge1$, $D_\phi(v^p)=p\phi(v)v^{p-1}$. In characteristic zero, division by $p!$ gives $D_\phi(v^{[p]})=\phi(v)v^{[p-1]}$ for $p\ge1$. This is the factorial translation required for the source divided-power convention; the two displayed formulas are not conflicting derivative rules.
+In positive characteristic the ordinary coefficient $p$ can vanish.
+
+\Kentry{15.hilbert_series}{Dimension generating functions}{\mgFlag{376}}
+\mgWork{376}Let $n=\dim V<\infty$. Write formal power series with integer coefficients. The exterior basis selects each of $n$ basis vectors either zero or one times, so expanding $\prod_{i=1}^n(1+t)$ counts degree-$p$ increasing wedges. Hence $\sum_p\dim\Lambda^pV\,t^p=(1+t)^n$. A symmetric monomial chooses a nonnegative exponent independently for each basis vector, giving
+\[
+ \sum_{p\ge0}\dim\Sym^pV\,t^p
+ =\prod_{i=1}^n\left(\sum_{a\ge0}t^a\right)=(1-t)^{-n}.
+\]
+Each coefficient of the product involves only finitely many exponent tuples, so formal multiplication is defined; $\sum_{a\ge0}t^a$ is the formal inverse of $1-t$ by coefficient cancellation. For $n=0$ both products are $1$. No analytic convergence or value of $t$ is assumed.
+
+
+\mgSet{\mgWork{377}\mgFlag{377}\mgRule Weighted dimensions and Hilbert series}
+For the tensor algebra, $\dim V^{\otimes p}=n^p$ by the product basis, so its formal dimension series is $\sum_{p\ge0}n^pt^p=(1-nt)^{-1}$. More generally, if $V=\bigoplus_{j=1}^rV_j$ with positive weights $d_j$ and $\dim V_j=n_j$, the monomial bases give weighted series $\prod_j(1+t^{d_j})^{n_j}$ for the exterior algebra and $\prod_j(1-t^{d_j})^{-n_j}$ for the symmetric algebra. For any finite basis with nonnegative integer weights the symmetric part of weight $k$ is the span of monomials whose exponent vector $a$ has $\sum_i d_i a_i=k$. The exterior version uses exponents at most one. This definition also makes sense for zero weights, though the symmetric part may then be infinite-dimensional. The product formulas above use strictly positive weights. Tensor products of nonnegatively graded spaces with finite-dimensional pieces multiply their dimension series: the degree-$k$ piece is $\bigoplus_{a+b=k}U_a\otimes W_b$, whose dimension is the Cauchy-product coefficient. Positive weights ensure that each coefficient involves only finitely many choices. This explains the graded specializations of Greub Sections 2.5--2.6, 5.21, and 9.9--9.11.
+Each weight $d_j$ is a positive integer. A variable of weight
+$d_j$ has exponent at most $\lfloor k/d_j\rfloor$ in weight $k$.
+For the symmetric algebra its series has coefficient one in multiples of $d_j$ and zero
+elsewhere, hence gives $1$ after multiplication by $1-t^{d_j}$.
+This justifies the convolution for nonnegative gradings with
+finite-dimensional components.
+
+\Kentry{15.polynomial_polarization}{Symmetric forms and homogeneous polynomials}{\mgFlag{379}}%
+\mgRoute{\mgFlag{378}\mgRule Cancellation in the subset polarization identity}
+\mgWork{378}\mgWork{379}Begin in characteristic zero with finite-dimensional $V$. For a symmetric $p$-linear form $B$, set $q(v)=B(v,\ldots,v)$. In a basis, substituting $v=\sum_i X_i e_i$ in every slot gives a formal polynomial: the term indexed by $(i_1,\ldots,i_p)$ is $B(e_{i_1},\ldots,e_{i_p})X_{i_1}\cdots X_{i_p}$. This construction and its evaluation as $q$ require neither symmetry nor characteristic zero. The polynomial is homogeneous of degree $p$, including the zero polynomial by convention. The inverse formula is
+\[
+ B(v_1,\ldots,v_p)=\frac1{p!}\sum_{S\subseteq\{1,\ldots,p\}}
+ (-1)^{p-|S|}q\left(\sum_{i\in S}v_i\right).
+\]
+Indeed expansion of a term $q(\sum_{i\in S}v_i)$ is a sum over ordered $p$-tuples of indices drawn from $S$. If a tuple uses precisely the set $J$, its total coefficient in the subset sum is $\sum_{S\supseteq J}(-1)^{p-|S|}$, which is zero unless $J$ is the whole index set: choose an unused index and pair sets with and without it. If $J$ is the whole set, each index occurs once, so the surviving $p!$ terms are all $B(v_1,\ldots,v_p)$. This proves the formula and uniqueness. The subset sum equals $p!B$ in any characteristic and dimension. Only the division step needs an invertible factorial, and no coordinates are needed for recovery. Conversely a coordinate monomial $\phi_1(v)\cdots\phi_p(v)$ is the diagonal of the symmetric multilinear form
+\[
+ \frac1{p!}\sum_{\sigma\in S_p}\prod_{j=1}^p\phi_j(v_{\sigma(j)}).
+\]
+Reindexing permutations proves symmetry over every field if the inverse scalar is interpreted as zero at zero. When $p!$ is invertible the $p!$ identical terms on the diagonal give the original monomial. Returning to characteristic zero and finite dimension, linearly combine these forms for the monomials of an arbitrary homogeneous polynomial; this gives existence. Polynomial functions determine their formal polynomials because characteristic zero implies an infinite field, by \kref{15.polynomial_bridge}. For $p=0$, $B$ and $q$ are constants and the formula has one term, so the convention still works.
+
+\mgSet{\mgWork{380}\mgFlag{380}\mgRule Homogeneity without polynomiality}
+Homogeneity alone is insufficient. Over $\R^2$, set $q(x,y)=x^4/(x^2+y^2)$ away from the origin and $q(0,0)=0$. With totalized division $0^{-1}=0$ the same fraction also evaluates to the declared value at the origin. For $t=0$ or $v=0$ the identity $q(tv)=t^2q(v)$ follows from the given value at zero. Otherwise the positive denominator permits cancellation of $t^2$. If any polynomial $P$ represented $q$, the equality $P(tv)=t^2P(v)$ for infinitely many real $t$ would identify the coefficient of $t^2$ with $P(v)$ for every $v$. Thus its quadratic homogeneous part would represent $q$. But then its values at $(1,0)$ and $(0,1)$ would force coefficients of $x^2,y^2$ to be $1,0$; its equal values $1/2$ at $(1,1)$ and $(1,-1)$ would force the cross coefficient to be zero and simultaneously force those values to be $1$, a contradiction. The equivalence therefore requires a polynomial hypothesis, exactly as recorded.
+
+\mgSet{\mgFlag{381}\mgRule The product by shuffling arguments\\*\mgFlag{382}\mgRule Converting between products on symmetric forms}
+In finite dimension over a field of characteristic zero, identify symmetric multilinear forms with functionals on $\Sym^pV$ by the symmetric universal property. Using the perfect pairing, let $R_p:\Sym^p(V^\vee)\to\operatorname{SymMult}^p(V;\K)$ be the permanent map
+\[
+ R_p(\phi_1\cdots\phi_p)(v_1,\ldots,v_p)
+ =\sum_{\sigma\in S_p}\prod_i\phi_i(v_{\sigma(i)}).
+\]
+\mgWork{381}Perfection of the symmetric pairing proves that this is an isomorphism. Give symmetric forms the shuffle product, the same shuffle sum as for alternating forms but without signs. Expanding on products of covectors shows that $R_{p+q}(uv)=R_p(u)\mathbin{\star}R_q(v)$: shuffling chooses the arguments for each factor, and the internal permutations order the chosen arguments, producing each permutation exactly once. Thus $R$ is a graded-algebra isomorphism. The shuffle product is $\frac{(p+q)!}{p!q!}\operatorname{Sym}(B\otimes C)$, the product printed in Greub Section 9.15.
+Internal reorderings leave each symmetric form unchanged, so the
+$p!q!$ choices in the blocks have the same value. These block choices are classes of permutations modulo the internal permutations, with a well-defined summand by symmetry in both blocks. The partition and counting work in arbitrary dimension and characteristic, and permuting the inputs just permutes classes. The full permutation sum, even when multiplied by the totalized inverse factorial, is symmetric by reindexing. With invertible factorials its average on a diagonal is the product of the two values. In degree zero the empty choice gives scalar multiplication. In the finite-dimensional characteristic-zero identification the direct sum has componentwise addition and scalar action, with multiplication extended bilinearly from the shuffle formula. The empty product gives the scalar unit in degree zero.
+The diagonal of the shuffle product satisfies
+\[
+ (B\mathbin{\star}C)(v,\ldots,v)=\binom{p+q}{p}B(v,\ldots,v)C(v,\ldots,v).
+\]
+\mgWork{382}Accordingly the algebra map from this convention to polynomial functions is the \emph{normalized} diagonal $B\mapsto B(v,\ldots,v)/p!$. The raw diagonal is instead multiplicative for the averaged product $\operatorname{Sym}(B\otimes C)$, under the isomorphisms $R_p/p!$. These alternatives cannot be combined: for two linear forms $B,C$ the shuffle diagonal is $2B(v)C(v)$. This directly corrects the incompatible raw-diagonal homomorphism claim in Greub Section 9.12 when read with his Section 9.15 product. It does not change the preceding polarization statement, which used the raw diagonal as a vector-space identification degree by degree.
+For $u\in\Sym^p(V^\vee)$ the $p!$ summands coincide on the diagonal
+of a covector monomial. Thus $R_p(u)(v,\ldots,v)/p!$ is ordinary
+polynomial evaluation. Summing over degrees proves injectivity
+over the infinite ground field by \mgSee{359}, with image exactly
+the polynomial functions. On a line, taking both degree-one forms
+to be the identity and $v=1$ gives $2$ for the raw diagonal of
+their shuffle product, while the product of the two values is $1$.
+
+For $p\ge1$, under $R_p$, the contraction $D_v$ corresponds to ordinary insertion in the first slot, because expanding the permanent according to the factor evaluated at $v$ gives $R_{p-1}(D_v u)=R_p(u)(v,\cdot,\ldots,\cdot)$. Under $R_p/p!$, the corresponding formula has the additional factor $p$. This explains the substitution-operator convention in Greub Section 9.16 and prevents a factorial error in passing from forms to polynomial derivatives. Degree zero in all these identifications is the scalar identity.
+In symbols, $N_p=R_p/p!$ satisfies
+$N_{p-1}(D_vu)=pN_p(u)(v,\cdot,\ldots,\cdot)$. The isomorphism in degree zero fixes scalars and contraction there is zero. In any dimension, the unnormalized insertion identity and the scalar identity follow from the permanent alone, in every characteristic. Neither the normalized insertion nor evaluation on a monomial uses finite dimension in characteristic zero, since each is a finite permutation calculation. The isomorphism assertion retains the finite-dimensional hypothesis.
+
+% END modules/M05.15.tex
+

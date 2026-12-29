@@ -1,0 +1,717 @@
+\chapter{Basic sequences, dual bases and James's space}
+\label{fa2:p1:bases-advanced}
+The coordinates of a Schauder basis are continuous, but the existence of
+an algebraic basis does not imply the existence of a Schauder basis.
+This chapter develops the distinctions that become visible only in
+infinite-dimensional Banach spaces. The principal source is
+\cite[Chapters 3--4]{B05}.
+
+\section{Perturbation and selection}
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Equivalent basic sequences and small perturbations]\label{fa2:p1:equivalent-bases}\mgFlag{171}\mgRule
+%
+A basic sequence is a Schauder basis of its closed linear span. We
+call two such sequences equivalent if the correspondence between their
+terms extends to a bounded linear isomorphism of the closed spans with
+bounded inverse. For a basic sequence $(x_n)$ in a Banach space
+and any family $(y_n)$ with the same indices in a possibly different
+Banach space, $(y_n)$ is basic and equivalent to
+$(x_n)$ if and only if there
+are $0<c\leq C<\infty$ such that
+\[
+ c\Big\|\sum a_nx_n\Big\|\leq\Big\|\sum a_ny_n\Big\|
+ \leq C\Big\|\sum a_nx_n\Big\|
+\]
+for all finitely supported scalar sequences. If $(x_n)$ has basis
+constant $K$ and the two sequences lie in one Banach space, the condition
+\[
+ 2K\sum_n\frac{\|y_n-x_n\|}{\|x_n\|}<1
+\]
+suffices for equivalence. A Banach space with a basis has an equivalent
+basis contained in any prescribed dense subset.
+\end{proposition}
+\begin{proof}\mgWork{171}
+For clarity, the numerical comparison and the transport of a
+basis are separate steps. The general comparison
+\href{https://github.com/Xuanxuan-Zhao/MathGenome/blob/v0.57.0/MathGenome/Internal/FunctionalAnalysis/ExpandedFA/P1/EquivalentBases.lean#L48}{\texttt{equivalentFamilies\_iff}}
+does not require basicity of the second family. Transport of
+unique expansions uses
+\href{https://github.com/Xuanxuan-Zhao/MathGenome/blob/v0.57.0/MathGenome/Internal/FunctionalAnalysis/ExpandedFA/P1/EquivalentBases.lean#L91}{\texttt{raw\_basis\_image}}.
+Empty families span zero, with $c=C=1$ admissible. Otherwise,
+the inequalities imply independence of the $y_n$ and give a bounded
+correspondence with bounded inverse on finite combinations.
+The two inequalities extend the correspondence $x_n\mapsto y_n$ and its
+inverse by continuity to the closed spans. Transporting expansions and their uniqueness proves basicity.
+Conversely an isomorphism
+gives the inequalities with $C$ its norm and $c$ the reciprocal
+of the norm of its inverse. If $x_n'$ are
+the coordinate functionals, then
+$x_n'(x)x_n=(P_n-P_{n-1})x$, so
+$\|x_n'\|\leq2K/\|x_n\|$. Extend these functionals to the ambient
+space by Hahn--Banach and set
+$Ax=\sum_nx_n'(x)(y_n-x_n)$. The series of rank-one
+operators converges absolutely since the sum of their norms is at
+most $2K\sum_n\|y_n-x_n\|/\|x_n\|<1$, so $\|A\|<1$. The Neumann series makes $I+A$ an automorphism of the
+ambient space, and it maps the closed span of $(x_n)$ onto that of
+$(y_n)$. Finally choose $y_n$ in the dense subset with weighted errors
+whose sum is smaller than $1/(2K)$. If $(x_n)$ spans the whole space,
+the automorphism is onto the whole space, so $(y_n)$ is a basis there.
+The same proof covers nonempty finite bases with finite sums. For
+the empty basis take the identity automorphism of the zero space.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Existence and weakly null selection]\label{fa2:p1:basic-selection}\mgFlag{172}\mgRule
+%
+For every $M>1$, every infinite-dimensional Banach space contains a
+normalized basic sequence with basis constant at most $M$. Every
+weakly null sequence which does not tend to zero in norm has a basic
+subsequence.
+\end{theorem}
+\begin{proof}\mgWork{172}
+Choose positive $\eps_n$ with $\prod_n(1+\eps_n)<M$. On each
+finite-dimensional span $E_n$ a finite subset $F_n$ of the dual unit
+ball norms its unit sphere within the factor $1+\eps_n$; this follows
+by choosing a norming functional at each sphere point and a finite
+subcover. Having chosen $x_1,\ldots,x_n$, choose a unit $x_{n+1}$ in
+the common kernels of all functionals so far selected. Their common
+kernel has finite codimension and remains infinite dimensional. Since
+$F_n$ norms $E_n$,
+\[
+ \|u\|\leq(1+\eps_n)\|u+tx_{n+1}\|
+ \quad(u\in E_n,t\in\K).
+\]
+Iteration bounds every initial partial sum by $M$ times every longer
+one. The basic-sequence criterion proved earlier makes $(x_n)$ a
+basis for its closed span. For each fixed prefix, passing to
+the limit in the bound by $M$ times the longer sum gives
+$\|P_nx\|\le M\|x\|$ on this span, as required.
+
+For the second statement pass to a subsequence with norms bounded
+below by $a>0$; weak convergence gives a uniform upper norm bound.
+The same construction can be performed with small corrections of
+chosen sequence terms. Indeed for a finite family $f_1,\ldots,f_r$,
+the map $Sx=(f_1(x),\ldots,f_r(x))$ has finite-dimensional range. Choose
+a bounded linear right inverse $R$ on that range. Weak nullity gives
+$RSx_n\to0$ in norm; hence $x_n-RSx_n$ lies in $\ker S$ and is as
+close as desired to $x_n$. At stage $n$ choose this error smaller than
+$a2^{-n}\eta$, indexing corrected terms from $1$ and taking
+$0<\eta<1/(4M)$. Corrected norms exceed $a/2$, so the sum
+of relative errors is at most $2\eta$, giving $2K(2\eta)<1$
+for $K\le M$. The corrected sequence has the
+partial-sum inequalities just proved; the perturbation proposition
+then transfers basicity to the selected original sequence.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Monotone and multiplier norms]\label{fa2:p1:basis-renorming}\mgFlag{768}\mgRule
+%
+Given a Schauder basis $(x_n)$ of a Banach space, the equivalent norm
+$\|x\|_b=\sup_n\|P_nx\|$ makes it monotone. For an unconditional
+basis, $\|x\|_u=\sup_{|a_n|\leq1}\|\sum a_nx_n'(x)x_n\|$ is finite,
+equivalent, and makes every coordinate multiplier of modulus at most
+one contractive. On a real space this is a lattice norm for the
+coordinate order. If $\|x_n\|=1$, coordinatewise multiplication makes
+the space, with this latter norm, a commutative Banach algebra without
+identity in infinite dimension.
+\end{proposition}
+\begin{proof}\mgWork{768}
+The basis bound gives $\|x\|\leq\|x\|_b\leq K\|x\|$ and
+$\|P_mx\|_b\leq\|x\|_b$. For an unconditional basis, the uniform
+boundedness principle applies to finite coordinate multipliers of modulus
+at most one. Indeed for $0\le a_j\le1$ a finite weighted sum is the integral
+over $0\le t\le1$ of the sums on $\{j:a_j>t\}$ in that finite set.
+Splitting the real and imaginary parts into positive and negative parts
+bounds a weighted tail by four times the largest sub-sum norm over that
+tail. The unconditional Cauchy criterion therefore gives pointwise
+boundedness, hence uniform operator bounds, as well as convergence for
+each bounded infinite multiplier by scaling. For weights $c$ write
+$T_c$ for this multiplier. Continuity of each coordinate gives
+$x_n'(T_c x)=c_n x_n'(x)$. The supremum over unit weights defines
+a norm since each $T_c$ is linear and the constant weight $1$ gives
+the identity. The uniform bound gives equivalence and completeness.
+Since $T_bT_c=T_{bc}$ by uniqueness, $\|T_c x\|_u\le R\|x\|_u$
+whenever $|c_n|\le R$, by scaling to unit weights for $R>0$
+and directly for $R=0$. These arguments also apply to finite bases,
+with both norms zero on the zero space for an empty basis.
+If $|a_n|\leq|b_n|$, multiplication by $a_n/b_n$ (zero where $b_n=0$)
+proves lattice monotonicity. In the real case the sign multiplier
+gives the coordinatewise absolute value, hence also maxima and minima by
+$(x+y\pm|x-y|)/2$. Coordinate order is preserved by translation
+and nonnegative scalar multiplication. Coordinate projections are contractive
+for the multiplier norm, and $\|x_n\|_u=\|x_n\|=1$ under the
+normalization hypothesis. Thus $|x_n'(y)|\leq\|y\|_u$ for every $n$.
+Multiplication of $x$ by the bounded sequence $(x_n'(y))$ therefore
+defines $xy$ and gives $\|xy\|_u\leq\|x\|_u\|y\|_u$. Bilinearity, associativity
+and commutativity hold coordinatewise. For an infinite sequence
+a left identity, tested on each $x_n$, would have all coordinates
+one. Its basis terms would fail to tend to zero because $\|x_n\|=1$.
+This last obstruction applies to any coordinatewise product on a
+normalized Schauder sequence, even without unconditionality or
+completeness.
+\end{proof}
+
+\section{The sequence-space obstructions}
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{fa2:p1:no-czero-wuc}\mgFlag{323}\mgRule
+A Banach space contains no subspace isomorphic to $c_0$ if and only if
+every weakly unconditionally Cauchy series is unconditionally norm
+convergent. Here weakly unconditionally Cauchy means
+$\sum_n|f(x_n)|<\infty$ for every $f\in E'$.
+\end{theorem}
+\begin{proof}\mgWork{323}
+Uniform boundedness on the Banach space $E'$ shows that the finite
+signed sums $\sum_{n\in F}a_nx_n$, $|a_n|\leq1$, have a common norm
+bound $C$. If the series is not unconditionally convergent, the tail
+Cauchy criterion gives disjoint successive finite sets $F_k$ with
+$u_k=\sum_{n\in F_k}x_n$ of norm at least $\eps>0$. Absolute scalar
+summability makes $(u_k)$ weakly null. Select a basic subsequence by
+Theorem~\ref{fa2:p1:basic-selection}. It has a common upper bound on
+all finite scalar sums with coefficients of modulus at most one,
+inherited from the original series. Consequently
+\[
+ c\max|a_k|\leq\Big\|\sum a_ku_k\Big\|\leq C\max|a_k|.
+\]
+Indeed if the selected basic sequence has constant $K$, its
+coordinate estimate gives the lower bound with $c=\eps/(2K)$. These inequalities identify its closed span
+with $c_0$. Conversely the unit-vector series in $c_0$ is weakly
+unconditionally Cauchy, since $c_0'=\ell^1$, and it does not converge
+in norm. An isomorphic embedding transports this counterexample.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Orlicz--Pettis]\label{fa2:p1:orlicz-pettis}\mgFlag{324}\mgRule
+If every subseries of $\sum x_n$ converges weakly in a Banach space,
+then the series converges unconditionally in norm.
+\end{theorem}
+\begin{proof}\mgWork{324}
+For every $f$, all subseries of the scalar series $\sum f(x_n)$
+converge. Taking separately the indices with nonnegative and
+negative real parts proves absolute summability of the real parts.
+Repeating for the imaginary parts proves absolute summability of
+the scalar series. If norm
+unconditional convergence failed, the preceding proof would produce
+successive block sums $(u_k)$ equivalent to the unit basis of $c_0$.
+The subseries consisting of all terms in those blocks has a weak
+limit $u$ by hypothesis, and its block-end partial sums are
+$\sum_{k\leq m}u_k$. Their weak limit belongs to the norm-closed
+linear span of the $u_k$, which is weakly closed by Hahn--Banach.
+Each coordinate functional of this basic sequence extends to $E$
+by Hahn--Banach. Its values on those partial sums are eventually
+one, so its value on $u$ is one. Under the isomorphism with $c_0$ this would be the constant
+sequence one, an impossibility. Thus the unconditional Cauchy
+criterion holds, and completeness supplies the sum.
+\end{proof}
+
+\mgSet{\mgFlag{173}\mgRule The dual basic sequence and the shrinking criterion\\*\mgFlag{174}\mgRule Coefficient sequences in the dual of the coordinate span\\*\mgFlag{175}\mgRule Bounded completeness of the dual basic sequence\\*\mgFlag{176}\mgRule Reflexivity from shrinking and bounded completeness}
+\begin{theorem}[Shrinking and boundedly complete bases]\label{fa2:p1:dual-bases}
+%
+For a basis $(x_n)$ of a Banach space $E$ let $F=\overline{\operatorname{span}}\{x_n'\}$
+in $E'$. The coordinate functionals form a basic sequence. The basis
+is shrinking precisely when $F=E'$, equivalently
+$\|f|_{\overline{\operatorname{span}}\{x_j:j>n\}}\|\to0$ for every
+$f\in E'$. It is boundedly complete if every scalar sequence with
+bounded initial sums $\sum_{j\leq n}a_jx_j$ has a convergent series.
+The following hold:
+\begin{enumerate}
+\item $(x_n')$ is boundedly complete in $F$ if and only if $(x_n)$ is
+shrinking;
+\item $(x_n')$ is shrinking in $F$ if and only if $(x_n)$ is boundedly
+complete;
+\item $E$ is reflexive if and only if its basis is both shrinking and
+boundedly complete.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\mgWork{173}Write $K=\sup_n\|P_n\|$. The maps $P_n'f=\sum_{j\le n}f(x_j)x_j'$
+are uniformly bounded by $K$. They eventually fix every finite
+coordinate combination, so converge to the identity on $F$ by density.
+Evaluation at each $x_j$ proves uniqueness of the expansion. For a
+general $f\in E'$ the convergence is weak-star since $P_nx\to x$.
+Write $c_n$ for the norm of the restriction of $f$ to the closed tail
+after $n$. Then
+\[
+ c_n\le\|f-P_n'f\|\le(1+K)c_n .
+\]
+Indeed $I-P_n$ has range in the tail and fixes it. Thus shrinking, meaning
+norm convergence of these expansions for all $f\in E'$, is equivalent to
+both stated conditions. These arguments start with the continuous
+coordinates supplied by the preceding chapter for any basis defined
+only by unique expansions. For a finite basis, $N\ge d$ gives
+$P_N=I$, $P_N'f=f$ and zero tail. In particular the $x_j'$ form
+a finite basis of $F=E'$ by the displayed expansion and evaluation
+at $x_j$. Every finite coefficient list has bounded prefixes that
+are eventually constant. This includes the empty list and needs
+no extra completeness assumption.
+%
+%
+%
+%
+
+\mgWork{174}We give the two coefficient identifications underlying the assertions.
+For $\Phi\in F'$ put $a_j=\Phi(x_j')$ and $s_n=\sum_{j\le n}a_jx_j$.
+Then $f(s_n)=\Phi(P_n'f)$ for $f\in E'$, so $\|s_n\|\le K\|\Phi\|$
+by the norming formula. Conversely, for bounded prefixes the eventual
+value of $f(s_n)$ on the finite span of the $x_j'$ defines a linear
+functional there, bounded by $\|f\|\sup_n\|s_n\|$. Extend by continuity
+to $F$. Evaluation on each $x_j'$ shows the two constructions are inverse.
+For $\Phi_x(f)=f(x)$ on $F$, the prefixes are $P_nx$, whence
+$\|x\|\le K\|\Phi_x\|$ and $\|\Phi_x\|\le\|x\|$. The image of this
+embedding is closed by completeness.
+%
+%
+%
+%
+%
+The canonical image of $E$ in $F'$ therefore consists exactly of
+the coefficient sequences whose series $\sum a_jx_j$ converges.
+It is onto exactly when the basis is boundedly complete. Its range
+is also the closed span of the coordinate functionals of $(x_n')$,
+because those are the restrictions of $J_Ex_n$ to $F$. Thus it is
+onto exactly when $(x_n')$ is shrinking. This proves assertion 2.
+For a list of length $d$, a prescribed tuple $a_j$ gives the
+unique functional on $F$ with those values on $x_j'$ by evaluation
+at $\sum_{j=1}^d a_j x_j$. In particular
+$\Phi=\sum_{j=1}^d\Phi(x_j')\Phi_{x_j}$, by agreement on the finite basis.
+
+\leavevmode\mgWork{175}\ignorespaces To prove assertion 1, if $F=E'$ and the partial sums
+$\sum_{j\leq n}b_jx_j'$ are bounded, they have a weak-star cluster
+point $f\in E'$ by Alaoglu. Its coefficients are $f(x_j)=b_j$;
+shrinking gives norm convergence to $f$. Conversely if the dual
+basic sequence is boundedly complete, apply its criterion to the
+bounded sequence $P_n'f$ for arbitrary $f\in E'$. Its norm limit
+belongs to $F$ and its weak-star limit is $f$, so $f\in F$.
+For a finite basis both assertions hold by eventual constancy
+of the dual sums and the finite expansion of each $f$.
+
+\mgWork{176}If $E$ is reflexive, bounded initial sums have a weak cluster point,
+whose coordinates determine the desired basis sum; hence the basis
+is boundedly complete. If $F\ne E'$, Hahn--Banach gives a nonzero
+$\Phi\in E''$ annihilating $F$. Writing $\Phi=J_Ex$ would make every
+coordinate of $x$ zero, a contradiction; hence the basis is shrinking.
+Conversely, if both properties hold and $\Phi\in E''$, the bounded
+sums $\sum_{j\leq n}\Phi(x_j')x_j$ converge to $x$. On each $x_j'$
+the functionals $\Phi$ and $J_Ex$ agree, and shrinking makes their
+span dense in $E'$. They agree on all of $E'$, so $J_E$ is onto.
+\end{proof}
+
+\mgSet{\mgFlag{769}\mgRule The $\ell^1$ obstruction to shrinking\\*\mgFlag{770}\mgRule The $c_0$ obstruction to bounded completeness\\*\mgFlag{771}\mgRule Reflexivity for unconditional bases}
+\begin{theorem}\label{fa2:p1:unconditional-reflexivity}
+For a Banach space with an unconditional basis, that basis is shrinking
+if and only if no $\ell^1$ embeds, and boundedly complete if and only
+if no $c_0$ embeds. Consequently such a space is reflexive if and
+only if it contains neither $c_0$ nor $\ell^1$.
+\end{theorem}
+\begin{proof}
+\mgWork{769}If shrinking fails, the tail criterion produces a normalized block
+sequence $(u_k)$ and $f\in E'$ with $|f(u_k)|\geq\delta>0$.
+Indeed, the decreasing tail restriction norms for some $f$
+stay above $2\delta$. In the tail beyond the last used index,
+finite combinations are dense, so one can take a normalized
+finite combination with value of modulus greater than $\delta$.
+Adjust phases so these values are positive real. Unconditional
+coordinate multipliers change phases of whole blocks with uniformly
+bounded norm. Thus
+\[
+ c\sum|a_k|\leq\Big\|\sum a_ku_k\Big\|\leq\sum|a_k|,
+\]
+giving a closed $\ell^1$ subspace. For the lower bound change
+$a_k$ into $|a_k|$ by a multiplier of norm at most $D$ and apply
+$f$, giving $c=\delta/(D\|f\|)$. Conversely, if shrinking holds,
+$E'$ is separable because it is the closed span of countably many
+coordinates. This implication needs no unconditionality.
+An $\ell^1$ subspace would give a continuous surjection
+$E'\to(\ell^1)'=\ell^\infty$ by Hahn--Banach, contradicting
+nonseparability of $\ell^\infty$.
+
+\mgWork{770}If bounded completeness fails, choose bounded initial sums with
+non-Cauchy tails and choose successive block sums $(u_k)$ with norms
+bounded below. Uniformly bounded coordinate multipliers and the
+bound for the original initial sums show
+$\|\sum a_ku_k\|\leq C\max|a_k|$. Project onto the block
+attaining the maximum: the common projection bound and the lower
+bound on block norms give the reverse inequality up to a constant.
+The finite sums thus identify with $c_{00}$ in its supremum norm,
+and completion makes the closed span isomorphic to $c_0$.
+Conversely suppose a
+%
+$c_0$ subspace is present. Its unit basis is weakly null by
+$c_0'=\ell^1$. More generally, for any bounded $T:c_0\to E$ into
+a normed space with continuous basis coordinates, set $v_n=Te_n$.
+For arbitrary $\eps_k>0$, start at $p_0=0$ and choose strictly
+increasing indices $n_k$ with $\|P_{p_{k-1}}v_{n_k}\|<\eps_k/2$,
+possible by weak nullity and finite rank. Next take $p_k>p_{k-1}$
+with $\|v_{n_k}-P_{p_k}v_{n_k}\|<\eps_k/2$. The successive
+blocks $(P_{p_k}-P_{p_{k-1}})v_{n_k}$ have errors below $\eps_k$.
+For an isomorphic embedding $T$, the norms of $v_n$ are bounded
+below and the selected subsequence is equivalent to the unit basis
+of $c_0$. Choose the errors summably small, so the perturbation
+theorem makes the blocks equivalent to $c_0$. Their initial sums
+are bounded, but they cannot converge since their norms are bounded
+below. Bounded completeness of the ambient basis would force their
+sum to converge: partial sums cut inside a block are bounded too,
+since an ambient initial projection of a completed block sum has
+norm at most the basis constant times that uniformly bounded sum.
+\mgWork{771}This is a contradiction. The reflexivity conclusion now follows
+from Theorem~\ref{fa2:p1:dual-bases}. In particular an unconditional
+basic sequence spans a reflexive space or has a further subspace
+isomorphic to $\ell^1$ or $c_0$. Here one applies the result in
+its closed span. A finite basis, including an empty one, is
+unconditional, shrinking and boundedly complete by the finite
+formulas above. Its space is reflexive and cannot contain either
+infinite-dimensional space.
+\end{proof}
+
+\section{Function-space bases}
+\mgSet{\mgFlag{368}\mgRule Haar functions as a Schauder basis\\*\mgFlag{562}\mgRule Unconditionality of the Haar system at interior exponents\\*\mgFlag{772}\mgRule The dyadic hat basis of continuous functions\\*\mgFlag{773}\mgRule Conditionality at the endpoints}
+\begin{theorem}\label{fa2:p1:schauder-haar}
+The dyadic hat functions, together with $1,t$, form the classical
+Schauder basis of $C[0,1]$. The Haar functions, ordered by successive
+dyadic subdivisions and preceded by $1$, form a basis of $L^p[0,1]$
+for $1\leq p<\infty$. The former basis and the Haar basis in $L^1$
+are conditional. The Haar basis is unconditional when $1<p<\infty$.
+\end{theorem}
+\begin{proof}
+\mgWork{772}On each dyadic interval take the piecewise affine hat with value one at
+its midpoint and zero at both ends and outside. After $1,t$, order the
+hats level by level from left to right. The first coefficients are $f(0)$
+and $f(1)-f(0)$. The zero prefix gives zero, the first gives a constant.
+Thereafter each insertion preserves the old nodes and interpolates the
+new midpoint, including within an unfinished level. Each hat
+has sup norm one and all basis functions are nonzero.
+For the hat functions the initial projections are piecewise linear
+interpolants on the successive dyadic partitions. Between adjacent
+nodes the value is a convex combination of the two endpoint values.
+Thus the projection has operator norm at most one, and uniform
+continuity gives uniform convergence as the largest mesh tends to zero. Each new coefficient is the value at the new midpoint
+minus the average of the two old endpoint values; thus coefficients
+are continuous linear functionals. They are forced by any
+convergent expansion because later hats vanish at those three
+nodes and the previous sum is affine between the endpoints.
+This proves both existence and uniqueness.
+To see conditionality, follow the nested dyadic intervals containing
+$1/3$. Number their successive midpoints $m_k$ from $k=1$,
+starting with $m_1=1/2$. They alternate to the left and
+right of $1/3$, and, after the first two levels, the endpoints of
+the interval at level $k$ are $m_{k-1},m_{k-2}$. Choose a continuous
+piecewise linear $f_N$, of sup norm one, with
+$f_N(m_k)=(-1)^k$ for $k\leq N$, and zero endpoint values. At every
+level $3\leq k\leq N$ the corresponding hat coefficient is $(-1)^k$,
+since the two endpoint values cancel. The value of each of those
+normalized hats at $1/3$ is $2/3$, since the relative position
+of $1/3$ in each interval alternates between $1/3$ and $2/3$.
+Use weights $(-1)^k$ on these hats for $3\le k\le N$ and zero
+elsewhere. The new value at $1/3$ is exactly $2(N-2)/3$ for
+$N\ge3$. These finite multipliers violate the uniform bound
+required by unconditionality.
+
+\mgWork{368}For Haar set $h_0=1$ and, for $0\le k<2^l$, let $h_{2^l+k}$ be the
+left-half indicator minus the right-half indicator of
+$[k2^{-l},(k+1)2^{-l})$. In $L^p$ these functions denote their
+almost-everywhere classes. They are nonzero. Each detail has integral
+zero, whereas $\int h_0=1$. Different details have disjoint supports
+or one is constant on the support of the other, so they are orthogonal.
+The squared $L^2$ norm of $h_{2^l+k}$ is $2^{-l}$. Thus the mean and
+$2^l\int f h_{2^l+k}$ give biorthogonal coefficients $c_i(f)$.
+They are continuous by H\"older's inequality for $1\le p\le\infty$,
+so any norm-convergent expansion has these coefficients.
+
+The prefix $P_Nf=\sum_{0\le i<N}c_i(f)h_i$ is zero for $N=0$.
+Each detail adds half the difference of the child means on the
+left child and subtracts it on the right. Thus each nonempty
+prefix gives conditional expectation for the $\sigma$-algebra
+generated by the child intervals used so far, up to null sets.
+Jensen gives $\|P_Nf\|_p\le\|f\|_p$, with the essential supremum
+estimate immediate for $p=\infty$. Completed levels reproduce all
+dyadic step functions of that level. These functions are dense
+for finite $p$: simple functions are dense, and by regularity one
+can approximate each measurable set in measure by a finite union of
+intervals, then move their endpoints to a fine dyadic grid. The
+indicator errors have $p$th power of the norm equal to the measure
+of the symmetric difference. Contractivity and eventual exactness
+on this dense family give $P_Nf\to f$, proving the basis assertion.
+In $L^1$ take $f_N=2^N1_{[0,2^{-N})}$. Its dyadic differences are
+\[
+ d_k=2^{k-1}(1_{[0,2^{-k}]}-1_{(2^{-k},2^{-(k-1)}]}),
+ \qquad f_N=1+\sum_{k=1}^Nd_k.
+\]
+\mgWork{773}On $(2^{-j},2^{-(j-1)}]$ for $1\le j\le N$, up to endpoints,
+$1+\sum_{k=1}^N(-1)^kd_k$ equals $2/3+(4/3)(-2)^{j-1}$.
+Its modulus is at least $2^j/3$. These disjoint intervals each
+contribute at least $1/3$ to its $L^1$ norm, whereas $\|f_N\|_1=1$.
+Uniform boundedness for an unconditional basis would contradict this.
+%
+%
+%
+
+\mgWork{562}For completeness take multipliers $m_i$ of modulus at most one on any
+finite set of Haar indices, allowing the constant term and the empty set,
+with zero elsewhere. Write $Tf=\sum_{i\in S}m_i c_i(f)h_i$
+for this finite transform. We prove a uniform $L^p$ bound at
+interior exponents.
+%
+Its $L^2$ operator norm is at most one by orthogonality. For an integrable
+$f$ and $\lambda>0$ take maximal dyadic intervals $I$ with
+$|I|^{-1}\int_I|f|>\lambda$; their total length is at most
+$\|f\|_1/\lambda$. Outside their union keep $g=f$, and on $I$
+replace $f$ by its mean. Outside the exceptional union every
+dyadic average of $|f|$ is at most $\lambda$. These averages
+converge in $L^1$ to $|f|$ by density of dyadic step functions,
+so a subsequence converges almost everywhere; hence
+$|f|\le\lambda$ there. On a maximal proper interval the
+parent average is at most $\lambda$, so its own average is at
+most $2\lambda$. Thus $|g|\leq2\lambda$ and
+$\|g\|_1\leq\|f\|_1$. Each $b_I=(f-f_I)1_I$ has mean zero;
+its Haar transform is supported in $I$, since larger dyadic Haar
+functions are constant on $I$. Since
+$\sum_I\|b_I\|_1\le2\|f\|_1$ and each finite transform is
+continuous on $L^1$, this support argument applies to their sum.
+Outside the union only $Tg$ remains, and Chebyshev gives
+\[
+ |\{|Tf|>\lambda\}|
+ \le \|f\|_1/\lambda+\|Tg\|_2^2/\lambda^2
+ \le 3\|f\|_1/\lambda,
+\]
+using $\|g\|_2^2\le2\lambda\|g\|_1$.
+If the whole interval is exceptional, the same inequality follows
+from $1\leq\|f\|_1/\lambda$; thus the argument covers every
+$\lambda$. The constant is independent of the signs and truncation.
+For $1<p<2$ fix $a>0$ and split $f$ at $|f|=a\lambda$.
+Testing each transform at $\lambda/2$ gives
+\[
+ |\{|Tf|>\lambda\}|
+ \le \frac6\lambda\int_{|f|>a\lambda}|f|
+     +\frac4{\lambda^2}\int_{|f|\le a\lambda}|f|^2 .
+\]
+Integrate against $p\lambda^{p-1}d\lambda$ to bound $\|Tf\|_p^p$.
+The set $f=0$ contributes zero. Elsewhere Tonelli gives the integrals
+\[
+ \int_0^{|f|/a}\lambda^{p-2}d\lambda
+ =\frac{(|f|/a)^{p-1}}{p-1},\qquad
+ \int_{|f|/a}^{\infty}\lambda^{p-3}d\lambda
+ =\frac{(|f|/a)^{p-2}}{2-p},
+\]
+so $\|Tf\|_p\leq C_p\|f\|_p$. Duality gives the bound for
+$p>2$: for the bilinear pairing the transpose has the same multipliers
+because the Haar functions are real and orthogonal. For any sufficiently
+late finite set, the corresponding projection annihilates the preceding
+prefix. Its value is therefore bounded by $C_p$ times the norm of the
+remaining tail, which tends to zero. This is the finite-tail
+criterion, so the net of finite partial sums converges. Its limit
+is $f$ by the ordered Haar expansion. This proves unconditionality.
+%
+%
+\end{proof}
+
+\section{A concrete noncomplementation theorem}
+\mgSet{\mgFlag{177}\mgRule The absence of a projection onto $c_0$\\*\mgFlag{325}\mgRule Why $c_0$ cannot be a dual space\\*\mgFlag{326}\mgRule Noncomplementation of the canonical copy of $c_0$}
+\begin{theorem}\label{fa2:p1:czero-uncomplemented}
+The closed subspace $c_0$ of $\ell^\infty$ is not complemented.
+Its canonical image is not complemented in $c_0''$, and $c_0$ is
+not isomorphic to the dual of any normed space.
+\end{theorem}
+\begin{proof}
+\mgWork{177}Call a Banach space countably separated if countably many continuous
+linear functionals separate its points. This property passes to
+subspaces and to isomorphic spaces. Coordinate evaluations countably
+separate $\ell^\infty$. If a complement $N$ to $c_0$ existed,
+$\ell^\infty/c_0\simeq N$ would therefore be countably separated.
+
+\mgWork{326}Choose an uncountable almost disjoint family $(A_\alpha)$ of infinite
+subsets of $\N$: identify $\N$ with the rationals in $(0,1)$ and
+for each irrational $\alpha\in(0,1)$ take a sequence of distinct
+rationals there converging to $\alpha$. Distinct such sets have
+finite intersection, since an infinite intersection would give
+a sequence of distinct common points tending to two different limits.
+Put $z_\alpha=1_{A_\alpha}+c_0$. Distinct cosets are distinct.
+For finitely many distinct indices and $|a_j|=1$,
+$\|\sum a_jz_{\alpha_j}\|=1$: outside finitely many intersections
+each coordinate has at most one nonzero summand, and infinitely
+many coordinates have modulus one. Changing the finitely many
+overlaps to zero is allowed modulo $c_0$, and adding a null sequence
+cannot lower the supremum below one on the remaining infinite set.
+If $f$ is a quotient functional
+and $|f(z_{\alpha_j})|\geq1/m$, choose phases making all values
+positive. Then $r/m\leq\|f\|$, where $r$ is the number of chosen
+indices. Thus $f(z_\alpha)\ne0$ for only countably many $\alpha$.
+Countably many $f$ cannot separate the uncountably many remaining
+$z_\alpha$, a contradiction.
+
+\mgWork{325}Use the sequence-dual isometries $U:\ell^1\to c_0'$ and
+$V:\ell^\infty\to(\ell^1)'$ with
+$(Ua)(x)=\sum_n a_n x_n$ and $(Vb)(a)=\sum_n b_n a_n$.
+The isometry
+$W\xi=V^{-1}(\xi\circ U)$ identifies $c_0''$ with $\ell^\infty$.
+At $\xi=J_{c_0}x$ the coefficients of $\xi\circ U$ are $x_n$, so
+$WJ_{c_0}x=x$. Thus the canonical image cannot be complemented.
+For any normed-space isomorphism $T:E\to F$, the identity
+$T''J_E=J_FT$ transports this projection question in both directions
+by conjugation with $T''$ or its inverse. For any normed $Y$, define
+$R:Y'''\to Y'$ by $(R\xi)(y)=\xi(J_Yy)$. This is contractive and
+$RJ_{Y'}=I$, so $J_{Y'}R$ is a bounded projection onto the canonical
+copy. Hence $c_0$ cannot be isomorphic to a dual space.
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\section{The cyclic-variation James space}
+\par\Needspace{5.3\baselineskip}
+\begin{definition}\label{fa2:p1:james-space-definition}\mgFlag{178}\mgRule \mgWork{178}
+For any real sequence $a=(a_n)$ define the possibly infinite
+quantity
+\[
+ \|a\|_J=2^{-1/2}\sup_{m\geq2,\,p_1<\cdots<p_m}
+ \left(\sum_{j=1}^{m-1}(a_{p_j}-a_{p_{j+1}})^2
+                  +(a_{p_m}-a_{p_1})^2\right)^{1/2}.
+\]
+The real James space $J$ consists of the null sequences for which
+this is finite, with the resulting real-valued norm. In particular
+the zero sequence belongs to $J$. The cyclic last difference is part of this particular
+norm; replacing it without analysis would lose the isometric statement
+below.
+\end{definition}
+
+\mgSet{\mgFlag{179}\mgRule Completeness and the monotone basis of James space\\*\mgFlag{180}\mgRule Disjoint supports and the shrinking basis of James space\\*\mgFlag{181}\mgRule The one-dimensional bidual quotient of James space\\*\mgFlag{182}\mgRule An isometry from the bidual of James space\\*\mgFlag{183}\mgRule A nonreflexive space isometric to its bidual}
+\begin{theorem}\label{fa2:p1:james-space}
+$J$ is a real Banach space. Its unit vectors form a normalized monotone
+shrinking basis. The canonical image $J_JJ$ has codimension one in
+$J''$, but $J$ and $J''$ are isometrically isomorphic by a different
+map. Consequently an abstract isometry onto the bidual does not imply
+reflexivity.
+\end{theorem}
+\begin{proof}\mgWork{183}
+\mgWork{179}Finite Euclidean triangle inequalities show that $\|\cdot\|_J$ is a
+seminorm; for a null sequence, taking a second index tending to
+infinity gives $|a_n|\leq\|a\|_J$, so it is a norm. A Cauchy
+sequence converges uniformly in the coordinates to a null sequence
+$a$. Passing to the limit in each finite cyclic expression shows
+that if the Cauchy differences eventually have norm below $\eps$,
+then every finite test of $a$ minus a sufficiently late term
+is bounded by $\eps$ after scaling. Taking the supremum gives
+the same bound for the difference. Thus $a\in J$ by the triangle
+inequality and the sequence converges in $J$. The vector operations
+are the coordinatewise ones.
+
+Truncations are contractive. Indeed any finite cyclic list in the
+truncated sequence either has no trailing zero, in which case it
+is already a list in $a$, or has a trailing zero, which can be
+approximated by $a_q$ with $q$ arbitrarily large. Repeated zeros
+do not increase the expression. Set $d_N=\sup_{k>N}|a_k|\to0$.
+If truncation tails did not tend to zero in $J$, for arbitrarily late
+cuts there would be finite cyclic tests of the tail with squared-difference
+sum at least some $c>0$. Deleting leading zeros and the closing edge
+costs at most $4d_N^2$: either a closing difference of size at most
+$2d_N$, or two differences to zero of size at most $d_N$. Thus we
+could choose successive disjoint lists each with internal energy at
+least $c/2$. Concatenating as many as desired contradicts $a\in J$.
+Continuity of coordinates gives uniqueness. For each unit vector
+there are at most two nonzero edges, and two are attained, so its
+norm is one. This gives a normalized monotone basis.
+%
+%
+%
+%
+%
+%
+
+\mgWork{180}For a finite family of pairwise disjointly supported vectors $u_i$,
+at most two differences $u_i(p)-u_i(q)$ are nonzero on each edge $(p,q)$.
+Thus the squared difference of their sum is at most twice the sum of the
+squared differences. Sum also over the closing edge, multiply by $1/2$
+and take the supremum to get
+\[
+ \Big\|\sum_i u_i\Big\|_J^2\le2\sum_i\|u_i\|_J^2.
+\]
+Failure of shrinking would give a functional whose restriction norms
+on all tails have a common positive lower bound. Beyond the last chosen
+index take a unit vector on which its absolute value exceeds half this
+bound. Truncate to a finite block, normalize and change sign, retaining
+at least a quarter of the bound by continuity. Iterating gives successive
+normalized blocks $u_k$ with $f(u_k)\ge\delta>0$. The estimate makes
+$\sum_k u_k/k$ Cauchy and hence convergent in $J$, yet the scalar series
+dominates $\delta\sum_k1/k$, a contradiction. Thus the basis
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+is shrinking.
+
+\leavevmode\mgWork{181}Apply the following argument to the monotone shrinking basis
+of \(J\) just constructed. Its bidual is the space of
+coefficient sequences with bounded initial sums, with norm
+$\sup_n\|\sum_{j\leq n}a_je_j\|$. To verify this directly,
+associate $a_j=\Phi(e_j')$ to $\Phi\in J''$; the partial-sum
+norm is at most $\|\Phi\|$. Conversely bounded partial sums
+define on finite linear combinations of $e_j'$ the bounded
+functional $\sum b_je_j'\mapsto\sum a_jb_j$. It extends to $J'$
+because the basis is shrinking. Indeed, if $s_N=\sum_{j\le N}a_je_j$ and
+$g=\sum b_je_j'$ is finitely supported, the prescribed value is
+$g(s_N)$ for all sufficiently large $N$, bounded by
+$\|g\|\sup_N\|s_N\|$. Along with the forward bound from
+$\|P_N\|\le1$ this proves the inverse maps are isometries. The argument up
+to this point works for any monotone shrinking basis. The
+bounded-variation calculation that follows uses the James norm.
+
+Every sequence in this bidual model has a finite limit. If it were
+not Cauchy in the scalar field, alternating indices
+$p_1<q_1<p_2<q_2<\cdots$ with $|a_{p_j}-a_{q_j}|\geq\eps$
+would force unbounded variation of its initial sums. Boundedness
+of the partial sums also bounds every coordinate. If $L=\lim a_n$,
+then $(a_n-L)$ is null and has finite cyclic variation: subtraction
+of a constant does not change finite differences, and any fixed
+finite test of $a$ agrees with the test on a long enough prefix.
+It therefore
+belongs to $J$. Conversely the constant sequence one has bounded
+nonempty prefixes of norm one (only the two jumps to and from zero
+contribute), and the empty prefix is zero. Thus the bidual is $J\oplus\R\mathbf1$
+as a vector space, and its canonical image is exactly the null
+sequences. Indeed the limit map is a linear surjection onto $\mathbb R$
+with precisely this kernel, giving codimension one.
+
+\mgWork{182}Finally define
+\[
+ T(a_1,a_2,\ldots)=(-L,a_1-L,a_2-L,\ldots),\qquad L=\lim a_n.
+\]
+The resulting sequence is null. To verify membership in $J$
+and the norm identity, recall that the bidual norm is the
+supremum of cyclic lists of entries of $a$, with the option of
+one extra trailing zero coming from truncation. A cyclic rotation
+moves that zero to the beginning of the list. Subtracting $L$
+from every entry then gives exactly the finite cyclic lists of
+$Ta$. Conversely, a list of $Ta$ omitting its first coordinate
+comes from an ordinary list of $a$; one containing that coordinate
+comes from adding one zero after a long enough prefix and rotating.
+A test consisting only of trailing zeros has energy zero and
+does not affect the supremum. Hence $\|Ta\|_J=\|a\|_{J''}$.
+Given $b\in J$, set $a_n=b_{n+1}-b_1$. Its limit is $-b_1$,
+and rotating any finite prefix test as above bounds its energy by
+the tests of $b$. Hence $a$ belongs to the bidual model and $Ta=b$. The map $T$ is
+therefore a surjective real-linear isometry. Its inverse
+$J\to J''$ differs from the canonical inclusion, whose image has
+the nonzero one-dimensional quotient just computed.
+\end{proof}
+
+%
+
+
+%

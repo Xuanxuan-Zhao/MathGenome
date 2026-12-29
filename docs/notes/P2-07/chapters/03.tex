@@ -1,0 +1,613 @@
+\chapter[Stationarity and Mixing]{Stationarity, Mixing, and Long-Run Averages}
+
+\section{Stationarity, detailed balance, and reversal}\label{p207:W13}
+
+\mgSet{\mgFlag{021}\mgRule Stationary distributions and their supports}
+A probability \(\pi\) on \(S\) is stationary for \(P\) if
+\(\pi P=\pi\). It satisfies detailed balance if
+\(\pi_i P_{ij}=\pi_jP_{ji}\) for all \(i,j\).
+A stationary chain is reversible if each finite path segment has
+the same law as the segment read in the opposite order.
+The stationarity equation means
+\(\sum_i\pi_iP_{ij}=\pi_j\) for all \(j\), hence implies
+\(\pi P^n=\pi\) for every \(n\) by induction. These mass identities
+and the arguments for detailed balance and reversal of the matrix
+on the support work on arbitrary index sets as in
+Section~\ref{p207:W05}.
+For any process on measurable spaces, shift invariance tests equality
+of pushforwards under
+\((X_{r+t_a})_{a<k}\) and \((X_{t_a})_{a<k}\)
+for all \(k,r\ge0\) and times \(t_a\ge0\). Block shift invariance
+uses only \(t_a=a\) with \(k=n+1\ge1\). Both tests can be defined for
+general measures (taking a pushforward to be zero if the map is
+not measurable even up to a null set). Here all these maps are
+measurable.
+
+\mgSet{\mgFlag{022}\mgRule The reversed chain}
+\begin{proposition}
+A chain with initial law \(\pi\) has shift-invariant finite-dimensional
+distributions if and only if \(\pi P=\pi\).
+Detailed balance implies stationarity.
+If \(P\) is irreducible and \(\pi\) is stationary, then \(\pi_i>0\)
+for all \(i\).
+For any stationary \(\pi\), the reversed segment has the law of a
+chain started from \(\pi\) with kernel
+\[
+ P^*_{ij}=\frac{\pi_jP_{ji}}{\pi_i}
+\]
+on the support \(\{i:\pi_i>0\}\). Reversibility is equivalent to
+detailed balance.
+\end{proposition}
+\begin{proof}\mgWork{021}
+If \(\pi P=\pi\), all marginal laws are \(\pi\).
+The deterministic-time Markov property and the path product
+in Section~\ref{p207:W06} give the same consecutive-block law
+at every starting time. Thus the entire path shifted by any
+\(r\ge0\) has law \(\mathbb P_\pi\) by prefix uniqueness. Projection
+gives shift invariance for any finite list of times, in any order,
+with repetitions allowed, including the empty list. The converse
+already follows for either blocks or lists by comparing
+%
+the marginals at times zero and one. Summing detailed balance over
+\(i\) gives \((\pi P)_j=\pi_j\sum_iP_{ji}=\pi_j\).
+For irreducible \(P\), choose \(i\) with \(\pi_i>0\).
+For each \(j\), there is an \(m\) with \((P^m)_{ij}>0\).
+Stationarity gives \(\pi_j\ge\pi_i(P^m)_{ij}>0\).
+
+\mgWork{022}In general the support is closed, since for \(j\) off the support
+\(\sum_i\pi_iP_{ij}=0\) forces \(P_{ij}=0\) for each supported \(i\).
+On the support, stationarity makes the rows of \(P^*\) sum to one.
+Write \(D=\{i:\pi_i>0\}\). The restriction of \(\pi\) to \(D\)
+always has mass one and its image under inclusion is \(\pi\),
+even without stationarity. For stationary \(\pi\) this restriction is
+stationary for the reversed kernel, since for \(j\in D\)
+\[
+ \sum_{i\in D}\pi_iP^*_{ij}
+ =\pi_j\sum_{i\in D}P_{ji}=\pi_j
+\]
+by closedness.
+For states \(i_0,\ldots,i_n\) on the support,
+\[
+ \pi_{i_0}\prod_{k<n}P^*_{i_k i_{k+1}}
+ =\pi_{i_n}\prod_{k<n}P_{i_{k+1}i_k}.
+\]
+The right side is the forward probability of the reversed word.
+Words leaving the support have zero probability on both sides.
+The shift result and uniqueness of the path law therefore identify
+the reversed segment starting at any deterministic time in any
+realization. Detailed balance makes
+\(P^*=P\) on the support, hence gives reversibility. Conversely,
+reversibility on segments of length one step equates the two
+probabilities \(\pi_iP_{ij}\) and \(\pi_jP_{ji}\) for every pair.
+\end{proof}
+
+Compare \cite[Sections 1.7 and 1.9]{Norris}
+and \cite[Section 5.5]{Durrett}.
+
+\section{Stationarity and mean return times}
+\label{p207:W14}
+
+\mgSet{\mgFlag{023}\mgRule Excursions and invariant measures\\*\mgFlag{024}\mgRule Normalizing by the mean return time}
+\begin{theorem}[Stationary probability on an irreducible class]
+A countable irreducible chain has a stationary probability
+if and only if some state is positive recurrent. In that case
+all states are positive recurrent, the probability \(\pi\) is
+unique, and
+\[
+ \pi_i=\frac{1}{\mathbb E_i\tau_i^+}
+ \qquad(i\in S).
+\]
+For each \(i\), the expected occupation in an excursion from \(i\)
+back to \(i\) is \(\pi_j/\pi_i\) at state \(j\).
+\end{theorem}
+\begin{proof}
+\phantomsection\label{last-visit}First assume \(\pi\) is stationary. For fixed \(i\), the events
+\[
+ L_n=\{X_n=i,\ X_k\ne i\text{ for all }k>n\},
+ \qquad n\ge0,
+\]
+are pairwise disjoint under \(\mathbb P_\pi\).
+By the fixed-time conditional future law in Section~\ref{p207:W07},
+each has probability \(\pi_i(1-r_i)\).
+Their sum is at most one, and \(\pi_i>0\) by irreducibility,
+so \(r_i=1\).
+
+\mgWork{023}\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{023}.}\enspace \par\nobreak
+For any reference state \(i\), define its excursion occupation masses
+\[
+ \gamma_j=\mathbb E_i\left[\sum_{0\le n<\tau_i^+}
+                             \mathbf{1}_{\{X_n=j\}}\right].
+\]
+We have \(\gamma_i=1\), since time zero is the only visit to \(i\)
+strictly before its first positive return. Summing over \(j\)
+counts the duration, so Tonelli gives
+\(\sum_j\gamma_j=\mathbb E_i\tau_i^+\), even for an infinite
+duration. Neither fact requires recurrence or irreducibility.
+Write \(\bar\gamma_j=\gamma_j/\mathbb E_i\tau_i^+\),
+interpreting division as multiplication by the reciprocal. For an
+infinite mean the reciprocal is zero and all these masses are zero.
+We use this normalization as a probability only for finite mean.
+
+Suppose now that \(i\) is recurrent and \(P\) irreducible.
+For \(j\ne i\), a shortest path from \(j\)
+to \(i\) has no intermediate visit to \(j\). Its positive probability
+gives \(\theta=\mathbb P_j(T_{\{i\}}<\tau_j^+)>0\).
+Whenever the excursion reaches its \(k\)th visit to \(j\), the
+conditional probability of reaching the next one before hitting \(i\)
+is at most \(1-\theta\) by the strong Markov property.
+Indeed the visit time is a stopping time by the same decomposition
+as for successive returns, and the event that it precedes
+\(\tau_i^+\) is measurable there, as can be checked on each finite
+visit-time layer. Thus the probability of at least \(k\) visits
+to \(j\) in the excursion is at most \((1-\theta)^{k-1}\).
+Its tail sum shows \(\gamma_j<\infty\).
+
+For invariance, recurrence of \(i\) alone suffices.
+Nonnegative summation and conditioning at time \(n\) yield
+\[
+ \begin{aligned}
+ \sum_{k}\gamma_kP_{kj}
+ &=\sum_{n\ge0}\mathbb E_i[
+       \mathbf{1}_{\{n<\tau_i^+\}}P_{X_nj}]\\
+ &=\mathbb E_i\!\left[\sum_{0\le n<\tau_i^+}
+                         \mathbf{1}_{\{X_{n+1}=j\}}\right]
+ =\gamma_j .
+ \end{aligned}
+\]
+In the middle equality the stopping event belongs to
+\(\mathcal F_n\). The last equality uses \(X_0=X_{\tau_i^+}=i\)
+and the almost-sure finiteness of \(\tau_i^+\).
+If \(i\) is positive recurrent, the total mass is finite and at
+least one. Dividing the invariance identity by that total shows
+that \((\gamma_j/\mathbb E_i\tau_i^+)_{j\in S}\) is a stationary
+probability, even if the chain is reducible.
+%
+%
+
+\mgWork{024}To prove the converse and uniqueness, let \(\pi\) be any stationary
+probability and put \(\nu=\pi/\pi_i\).
+The \hyperref[last-visit]{last-visit argument} above shows
+that \(\pi_i>0\) forces recurrence, so the excursion masses
+are available.
+For \(j\ne i\), let \(a_j=P_{ij}\) and let \(Q=(P_{kj})_{k,j\ne i}\)
+be the matrix of transitions avoiding \(i\).
+Writing \(\nu'=(\nu_j)_{j\ne i}\), stationarity and \(\nu_i=1\) give
+\(\nu'=a+\nu' Q\). Iterating this equation with nonnegative terms
+gives \(\nu_j\ge \sum_{m=0}^{M-1}(aQ^m)_j\) for every \(M\ge1\).
+The term \((aQ^m)_j\) is the probability of being at \(j\) at
+time \(m+1\) with no intervening return to \(i\), by the path
+formula. Taking \(M\to\infty\) shows \(\nu_j\ge\gamma_j\).
+Equality at \(i\) holds by normalization. Consequently the
+coordinatewise difference \(\eta=\nu-\gamma\) is a nonnegative
+invariant measure with \(\eta_i=0\). Subtraction in the invariance
+equations is legitimate since both sums in each coordinate are
+finite. By iteration and Tonelli,
+\[
+ 0=\eta_i=\sum_k\eta_k(P^m)_{ki}
+ \quad (m\ge0).
+\]
+Irreducibility gives for each \(k\) an \(m\) with a positive factor,
+so \(\eta=0\). Therefore \(\pi_i^{-1}=\sum_j\gamma_j
+=\mathbb E_i\tau_i^+\), and \(\pi\) is the unique normalization
+of the excursion measure. Since the argument works for every
+reference state, it proves positive recurrence and the occupation
+formula for all states. It also proves the implication from one
+positive recurrent state by using the normalization constructed above.
+\end{proof}
+
+On a closed communicating class the restricted rows still sum to
+one, and all positive paths starting there stay there. The restriction
+is therefore irreducible and its path laws, included into the
+original space, have the same prefix probabilities from class
+starts. Hence return times have unchanged distributions and means.
+A class with any recurrent state is closed and recurrent by
+Section~\ref{p207:W12}. Applying the theorem on this class gives
+either positive recurrence everywhere or null recurrence everywhere.
+In a transient class neither property holds anywhere. Thus both
+properties are invariant under communication. See
+%
+%
+\cite[Theorems 1.7.5--1.7.7]{Norris} and
+\cite[Section 5.5]{Durrett}.
+
+\section{Total variation and coupling}\label{p207:W15}
+
+\mgSet{\mgFlag{025}\mgRule Total variation and contraction\\*\mgFlag{026}\mgRule A maximal coupling}
+\begin{proposition}
+For probabilities \(\mu,\nu\) on a countable set, define their
+total variation distance by
+\[
+ d_{\mathrm{TV}}(\mu,\nu)=\sup_{A\subseteq S}|\mu(A)-\nu(A)|.
+\]
+This definition also makes sense for probability masses on any
+index set, with event masses computed by summation.
+Then
+\[
+ d_{\mathrm{TV}}(\mu,\nu)
+   =\frac12\sum_i|\mu_i-\nu_i|
+   =1-\sum_i\min(\mu_i,\nu_i).
+\]
+A stochastic matrix \(P\) is a contraction for this distance.
+If \((U,V)\) has marginals \(\mu,\nu\), then
+\(d_{\mathrm{TV}}(\mu,\nu)\le \mathbb P(U\ne V)\), and equality is
+attained by some coupling. If \(\mu_n,\mu\) are probability laws
+and \(\mu_n(i)\to\mu_i\) for every \(i\), then
+\(d_{\mathrm{TV}}(\mu_n,\mu)\to0\).
+\end{proposition}
+\begin{proof}\mgWork{025}
+The positive and negative parts of the signed masses \(\mu_i-\nu_i\)
+have equal sum because the total difference is zero. The supremum
+is that common sum, attained by taking the set where
+\(\mu_i\ge\nu_i\). This gives the first formula, and
+\(\min(\mu_i,\nu_i)=(\mu_i+\nu_i-|\mu_i-\nu_i|)/2\) gives the second.
+For contraction, sum the pointwise bound
+\[
+ |(\mu P)_j-(\nu P)_j|
+ \le\sum_i|\mu_i-\nu_i|P_{ij}
+\]
+over \(j\), then use the row sums.
+\mgWork{026}For any coupling, the difference of the two indicators of \(A\)
+vanishes on \(U=V\) and has absolute value at most one.
+Taking expectations and the supremum proves the coupling bound.
+To attain it, put mass \(\min(\mu_i,\nu_i)\) on each \((i,i)\).
+If the remaining mass is positive, use the product of the
+normalized remaining marginals with that remaining weight.
+Their supports are disjoint, so this part has \(U\ne V\)
+almost surely. If no mass remains, the diagonal suffices.
+For the last statement, choose a finite set of \(\mu\)-mass
+greater than \(1-\epsilon\). On that set the sum of common masses
+tends to its \(\mu\)-mass. The common-mass formula gives a
+\(\limsup\) distance of at most \(\epsilon\), which is arbitrary.
+\end{proof}
+
+See \cite[Section 1.8]{Norris} and \cite[Section 5.6]{Durrett}.
+
+\section{Aperiodic convergence in total variation}\label{p207:W16}
+
+\mgSet{\mgFlag{027}\mgRule Eventual positivity\\*\mgFlag{028}\mgRule Mixing by coupling}
+\begin{theorem}
+If \(P\) is irreducible, positive recurrent and aperiodic, its
+stationary probability \(\pi\) satisfies
+\[
+ d_{\mathrm{TV}}\big(P^n(i,\cdot),\pi\big)\longrightarrow 0
+ \quad (i\in S).
+\]
+For every initial probability \(\lambda\), the same conclusion
+holds with \(\lambda P^n\) in place of \(P^n(i,\cdot)\).
+\end{theorem}
+\begin{proof}\mgWork{027}
+Fix \(a\in S\). The positive return lengths at \(a\) are closed
+under addition by Chapman--Kolmogorov. Their gcd is one.
+The arithmetic argument works for any addition-closed subset of
+\(\mathbb N_0\) with gcd one. Discard zero if present, which leaves
+the gcd unchanged and a nonempty set of positive integers.
+There is a finite subset \(b_1,\ldots,b_s\) with gcd one by the
+stabilization argument in Section~\ref{p207:W12}.
+%
+%
+%
+%
+The nonnegative combinations of the \(b_\ell\) cover all residue
+classes modulo \(b_1\). Indeed, their residue set is closed under
+addition, contains zero, and is a subgroup because in a finite
+additive group each element has an inverse equal to a nonnegative
+multiple of itself. By the gcd condition the subgroup is the
+whole group. Choose one nonnegative combination in each residue
+class. Every integer larger than all these representatives is
+a chosen combination plus a nonnegative multiple of \(b_1\).
+Thus all sufficiently large lengths are return lengths at \(a\).
+For any \(i,j\), adjoining fixed paths \(i\to a\) and \(a\to j\)
+shows \((P^n)_{ij}>0\) for all sufficiently large \(n\).
+This last step needs only irreducibility and period one at \(a\).
+No stationary law was used, and the threshold may depend on \(i,j\).
+In fact this argument uses only the matrix operations, so it works
+on any index set. Eventual return to \(a\) alone requires no
+irreducibility, just period one at \(a\).
+
+\mgWork{028}The independent product chain on \(S\times S\) has transition
+matrix
+\[
+ K_{(i,j),(u,v)}=P_{iu}P_{jv}.
+\]
+Its \(n\)-step transitions are the products of the two
+\(n\)-step probabilities, by the path law or by induction.
+The preceding positivity therefore proves irreducibility.
+It has stationary probability \(\pi\otimes\pi\), since the two
+stationarity sums factor. By Section~\ref{p207:W14} it is positive
+recurrent, and Section~\ref{p207:W12} shows it hits the state
+\((a,a)\) almost surely from any start. In particular it hits
+the diagonal almost surely.
+
+Construct a new pair chain \((U_n,V_n)\) with initial law
+\(\delta_i\otimes\pi\). Off the diagonal use \(K\).
+At \((j,j)\), draw one common next state from \(P(j,\cdot)\).
+Each coordinate retains its original conditional transition law:
+both the product kernel and the common draw have the required
+one-coordinate marginals. Hence \(U_n\) has law \(P^n(i,\cdot)\)
+and \(V_n\) has law \(\pi\).
+Let \(T\) be the first time of equality. Its distribution is
+the same as in the independent product chain with the same
+start, because all path probabilities up to the first equality
+use only transitions out of off-diagonal states, apart from a
+possible equality at time zero. Thus \(T<\infty\) almost surely.
+After \(T\) the coordinates remain equal. The coupling bound
+from Section~\ref{p207:W15} gives distance at most
+\(\mathbb P(T>n)\to0\).
+Finally,
+\(d_{\mathrm{TV}}(\lambda P^n,\pi)
+\le\sum_i\lambda_i d_{\mathrm{TV}}(P^n(i,\cdot),\pi)\).
+The distances are bounded by one, so dominated convergence
+for this sum proves the general statement.
+Here and in the periodic theorem below, for an irreducible chain
+one may equivalently assume a given stationary probability or
+positive recurrence at a single state, by Section~\ref{p207:W14}.
+The stationary probability in either case is unique.
+\end{proof}
+
+Compare \cite[Theorems 1.8.3--1.8.5]{Norris} and
+\cite[Section 5.6]{Durrett}.
+
+\section{Cyclic classes and Ces\`aro convergence}\label{p207:W17}
+
+\mgSet{\mgFlag{029}\mgRule The cyclic classes\\*\mgFlag{030}\mgRule Limits along residues of time}
+\begin{theorem}
+Let \(P\) be irreducible and positive recurrent with period \(d\).
+There is a partition \(S=D_0\sqcup\cdots\sqcup D_{d-1}\) into nonempty
+classes such that a one-step transition from \(D_\ell\) is
+supported on \(D_{\ell+1}\), with subscripts taken modulo \(d\).
+Each class has stationary mass \(1/d\). If \(i\in D_\ell\) and
+\(0\le r<d\), then
+\[
+ P^{md+r}(i,\cdot)\ \longrightarrow\
+       d\,\pi(\,\cdot\cap D_{\ell+r})
+ \quad\text{in total variation as }m\to\infty.
+\]
+For every initial probability \(\lambda\),
+\[
+ \frac1n\sum_{k=0}^{n-1}\lambda P^k
+ \ \longrightarrow\ \pi
+ \quad\text{in total variation}.
+\]
+\end{theorem}
+\begin{proof}\mgWork{029}
+Fix \(a\in S\). For the partition, irreducibility alone suffices.
+Choose an outgoing edge of positive probability at \(a\) using
+the row sum, then a path back to \(a\) by irreducibility. This
+gives a positive return length, hence \(d\ge1\).
+For a state \(i\), take any positive-probability path from \(a\) to
+\(i\), and assign \(i\) the residue of its length modulo \(d\).
+Two such paths to \(i\) can be followed by a common path from \(i\)
+back to \(a\); the resulting return lengths differ by the original
+difference and are divisible by \(d\). Length zero also counts as
+a multiple of \(d\), so the rule includes \(a\).
+It is thus well-defined, and appending one edge advances the residue
+by one. Every residue occurs along the initial \(d\) positions of
+a positive-probability closed path at \(a\), whose length is at least
+\(d\).
+This partition argument too is purely algebraic, valid on any index
+set by the countable support of each row.
+
+\mgWork{030}For any partition with this step rule and this period, write
+\(\pi_\ell=d\,\pi(\cdot\cap D_\ell)\). Since \(P\) advances
+the residue, stationarity gives
+\(\pi(D_{\ell+1})=\pi(D_\ell)\), so all these masses are \(1/d\).
+In fact the full measure on \(D_{\ell+1}\) comes from \(D_\ell\),
+so \(\pi_\ell P=\pi_{\ell+1}\) and \(\pi_\ell P^d=\pi_\ell\).
+All rows of \(P^d\) starting in \(D_\ell\) are supported there.
+Its restriction \(Q_\ell\) is stochastic and, by induction in the
+product formula, \(Q_\ell^m\) is the restriction of \(P^{dm}\).
+In particular the restriction of \(\pi_\ell\) to the class, with
+masses \(d\pi_j\) there, is stationary for \(Q_\ell\).
+Thus the restriction is irreducible, since any positive-probability
+path connecting two states in \(D_\ell\) has length divisible by \(d\).
+%
+%
+Its positive return lengths are exactly the original lengths
+divided by \(d\), so its period is one. By the invariant
+probability characterization in Section~\ref{p207:W14}, it is
+positive recurrent, and by Section~\ref{p207:W16} its transitions
+tend to \(\pi_\ell\) in total variation. Applying \(P^r\) and
+using contraction proves the residue limit.
+For \(d=1\) this is the original kernel on the single class \(S\).
+
+The average with positive length \(n\) uses indices \(0,\ldots,n-1\).
+Equivalently, indexing by the last included time \(m\ge0\) gives
+the probability law \((m+1)^{-1}\sum_{k=0}^m\lambda P^k\).
+This finite mixture, and its entrywise formula obtained by evaluating
+at each state, also make sense for arbitrary index sets.
+For a point start, the distance between the Ces\`aro average
+and the average of the corresponding \(\pi_{\ell+k}\) is at
+most the average of the termwise distances. Those distances
+tend to zero by the finitely many residue limits, so their
+averages tend to zero as well. Each residue occurs with limiting
+frequency \(1/d\), and \(\sum_\ell\pi_\ell/d=\pi\).
+For a general start \(\lambda\), average these bounds over point
+starts, using the bound one and dominated convergence.
+\end{proof}
+
+If \(d>1\), each point-start time-\(n\) law is carried by a single
+cyclic class, so its distance from \(\pi\) is at least \(1-1/d\)
+by testing that class. This obstruction uses just the step rule
+and stationarity, which force equal class masses.
+On \(\{0,1\}\) take \(P_{01}=P_{10}=1\). The kernel interchanges
+the two masses, so \(\pi=(1/2,1/2)\) is stationary.
+From \(i\), the laws at \(2m\) and \(2m+1\) are exactly
+\(\delta_i\) and \(\delta_{1-i}\), respectively. These are their
+respective subsequential limits, each at distance \(1/2\) from
+\(\pi\). Every consecutive pair averages to \(\pi\) even for a
+mixed start, and the weight of any unpaired term tends to zero.
+In general a stationary start gives \(\pi P^n=\pi\) at every
+time, regardless of period.
+%
+%
+See \cite[Sections 1.7--1.8]{Norris} and
+\cite[Equation (5.6.1)]{Durrett}.
+
+\section{Geometric mixing for finite chains}\label{p207:W18}
+
+\mgSet{\mgFlag{031}\mgRule A geometric rate in finite state space}
+\begin{proposition}[Finite minorization bound]
+Let \(P\) be finite, irreducible and aperiodic. There is an \(m\ge1\)
+such that every entry of \(P^m\) is positive. Put
+\(c_j=\min_i(P^m)_{ij}\) and \(\epsilon=\sum_jc_j\in(0,1]\).
+For any two initial laws,
+\[
+ d_{\mathrm{TV}}(\mu P^n,\nu P^n)
+ \le (1-\epsilon)^{\lfloor n/m\rfloor}
+       d_{\mathrm{TV}}(\mu,\nu),
+\]
+where a power with exponent zero is one.
+\end{proposition}
+\begin{proof}\mgWork{031}
+For every pair, positivity holds at all sufficiently large times
+by the argument in Section~\ref{p207:W16}. Taking a common upper
+bound over finitely many pairs and taking its maximum with one
+gives \(m\). Each \(c_j>0\), and the sum \(\epsilon\) is at most
+any row sum, namely one.
+This positivity and upper bound apply whenever a power is strictly
+positive, including power zero for a singleton. The contraction estimate itself holds
+for any finite stochastic matrix and any \(m\ge1\) with \(c_j\)
+defined as above. If \(\epsilon=0\) it is ordinary contraction.
+%
+If \(0<\epsilon<1\), let
+\[
+ \rho_j=c_j/\epsilon,\qquad
+ Q_{ij}=\frac{(P^m)_{ij}-c_j}{1-\epsilon}.
+\]
+Then \(Q\) is stochastic, and for any probability \(\mu\),
+\(\mu P^m=\epsilon\rho+(1-\epsilon)\mu Q\).
+The common part cancels in the difference of two laws, and
+contraction under \(Q\) gives a factor \(1-\epsilon\).
+Iterate over blocks and use contraction for the remaining steps.
+If \(\epsilon=1\), every row of \(P^m\) equals \(c\), since a
+nonnegative coordinatewise difference of sum zero vanishes.
+Then the two laws coincide after one block, which is the same bound.
+\end{proof}
+
+A stationary probability \(\pi\) exists for finite irreducible
+\(P\) by Sections~\ref{p207:W12} and~\ref{p207:W14}.
+For the next bound take any finite kernel with a given stationary
+probability, and any \(m\ge1\). For \(0<\epsilon<1\) and
+\(0<\delta<1\) set
+\[
+ L=\left\lceil\frac{\log(1/\delta)}{-\log(1-\epsilon)}\right\rceil .
+\]
+For \(n\ge mL\), \(\lfloor n/m\rfloor\ge L\) and
+\(L\log(1-\epsilon)\le\log\delta\).
+Using \(\nu=\pi\) and \(d_{\mathrm{TV}}(\mu,\pi)\le1\)
+gives distance at most \(\delta\). For \(\epsilon=1\), comparison
+with the stationary start gives exact stationarity at every
+\(n\ge m\). The equal-row argument for \(\epsilon=1\) also applies
+to \(m=0\), when this case is possible only for a single state.
+%
+%
+%
+This is the common-mass method behind the coupling estimates of
+\cite[Section 5.6]{Durrett}.
+
+\section{Excursions and the trajectory ergodic theorem}
+\label{p207:W19}
+
+\mgSet{\mgFlag{032}\mgRule Excursions as independent cycles\\*\mgFlag{033}\mgRule Pathwise averages}
+\begin{theorem}
+Let \(P\) be irreducible and positive recurrent, with stationary
+probability \(\pi\). For every real \(f\) on \(S\) with
+\(\sum_j\pi_j|f(j)|<\infty\), and every initial law \(\lambda\),
+\[
+ \frac1n\sum_{k=0}^{n-1}f(X_k)
+ \ \longrightarrow\ \sum_j\pi_j f(j)
+ \qquad\text{almost surely}.
+\]
+\end{theorem}
+\begin{proof}\mgWork{032}
+Fix a reference state \(i\).
+Let \(R_0=T_{\{i\}}\) and let
+\(R_{s+1}=\inf\{n>R_s:X_n=i\}\).
+An infinite epoch is followed by infinity. Each finite cutoff
+\(\{R_s\le n\}\) is the event of at least \(s+1\) visits through
+time \(n\), so the stopping property needs only adaptation and
+measurable singletons in the state space.
+By Section~\ref{p207:W12}, \(R_0\) is finite almost surely from
+every state, hence from any initial law \(\lambda\). At \(R_0\)
+the strong Markov property gives the future law \(\mathbb P_i\).
+Section~\ref{p207:W10} now gives infinitely many visits to \(i\)
+and hence simultaneous finiteness of all the \(R_s\) almost surely.
+%
+%
+%
+For \(s\ge0\), on the event \(R_s,R_{s+1}<\infty\) set
+\[
+ L_s=R_{s+1}-R_s,\qquad
+ B_s=\sum_{R_s\le k<R_{s+1}}f(X_k),\qquad
+ C_s=\sum_{R_s\le k<R_{s+1}}|f(X_k)|.
+\]
+Give the vector value \((0,0,0)\) whenever either endpoint is
+infinite. The finite layers \(R_s=a,R_{s+1}=b\) are measurable
+at time \(b\), and on each such layer these are finite sums of
+observations through \(b\). Countable pasting gives
+\(\mathcal F_\infty\)-measurability. Likewise the vector computed
+on one path from time zero up to its first positive return to
+\(i\), with zero for no return, is measurable by return layers.
+For countable discrete states these measurability assertions
+hold for arbitrary real \(f\), without an integrability assumption
+or any Markov condition.
+Almost surely our vector is this function of the path shifted
+to \(R_s\). Every earlier vector is
+\(\mathcal F_{R_s}\)-measurable, since on \(\{R_s=n\}\) it is a
+function of the prefix through time \(n\). The strong Markov
+property at \(R_s\) therefore gives the conditional law of
+\((L_s,B_s,C_s)\) given \(\mathcal F_{R_s}\) as the law of a single
+excursion vector under
+%
+%
+%
+%
+%
+%
+%
+%
+\(\mathbb P_i\), independent of that past. In a finite intersection
+of events on separate vectors, conditioning at the largest indexed
+epoch therefore splits off the probability of the last event.
+Induction gives mutual independence and the common law just found.
+%
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{032}.}\enspace \par\nobreak
+With \(\gamma_j=\pi_j/\pi_i\) from Section~\ref{p207:W14}, Tonelli
+gives \(\mathbb E C_s=\sum_j\gamma_j|f(j)|<\infty\).
+Absolute integrability allows signed summation for \(B_s\),
+and the return-time formula gives
+\[
+ \mu=\mathbb E L_s=1/\pi_i,\qquad
+ \mathbb E B_s=\sum_j\gamma_j f(j).
+\]
+\mgWork{033}Apply the integrable independent strong law
+\cite[unit 124]{P105} to \(L_s\), \(B_s\),
+and \(C_s\). On a common event of probability one,
+\(R_m/m=(R_0+\sum_{s<m}L_s)/m\to\mu>0\) and
+\(m^{-1}\sum_{s<m}B_s\to\mathbb E B_0\).
+Also \(C_m/m\to0\), because
+\[
+ \frac{C_m}{m}
+  =\frac{m+1}{m}\left(\frac1{m+1}\sum_{s\le m}C_s\right)
+     -\frac1m\sum_{s<m}C_s
+\]
+and the two normalized sums have the same limit \(\mathbb E C_0\).
+
+For \(n\ge R_0\), choose \(m=m(n)\) with \(R_m\le n<R_{m+1}\).
+The times are strictly increasing, so \(m(n)\to\infty\), and
+the inequalities together with \(R_m/m\to\mu\) give
+\(n/m(n)\to\mu\). The initial segment before \(R_0\) contributes
+a finite sum, which vanishes after division by \(n\).
+The incomplete last excursion contributes in absolute value at
+most \(C_m\), and \(C_m/n\to0\).
+The contribution from the \(m\) full excursions is
+\((m/n)(m^{-1}\sum_{s<m} B_s)\), tending to
+\(\mathbb E B_0/\mu=\sum_j\pi_j f(j)\).
+\end{proof}
+
+The regenerative proof follows the time-average approach in
+\cite[Section 1.10]{Norris} and \cite[Section 5.7]{Durrett}.
+The absolute occupation bound and unfinished-excursion estimate
+give the stated \(L^1(\pi)\) scope. No aperiodicity hypothesis
+enters the proof.

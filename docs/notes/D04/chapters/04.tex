@@ -1,0 +1,402 @@
+\chapter{Local inverse, implicit, and constant-rank theorems}
+\label{ch:d04-04}
+In the inverse, implicit, rank and regular-level statements $U$ is
+open and the order $r$ is a positive integer or $\infty$, the latter
+meaning smoothness.
+\section{Stable inverses and contractions}
+\family{K04.04.01}\family{K04.04.02}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Quantitative stability of matrix inversion]\label{d04:04:inverse-stability}\mgFlag{042}\mgRule
+Let $A:\R^n\to\R^n$ be invertible. If
+$q=\norm{A^{-1}(B-A)}<1$, then $B$ is invertible and
+\[
+ B^{-1}=\sum_{j=0}^\infty\big(-A^{-1}(B-A)\big)^jA^{-1},\qquad
+ \norm{B^{-1}}\leq\frac{\norm{A^{-1}}}{1-q},
+\]
+\[
+ \norm{B^{-1}-A^{-1}}\leq
+ \frac{\norm{A^{-1}}^2\norm{B-A}}{1-q}.
+\]
+Thus $\GL(n,\R)$ is open in the matrix space and inversion is continuous.
+For $n=0$, its sole element is invertible with determinant one, and the
+claims are interpreted in the one-point matrix space.
+\end{theorem}
+\begin{proof}\mgWork{042}
+Set $E=A^{-1}(B-A)$. The partial sums of $\sum(-E)^j$ are Cauchy in
+operator norm because their tails are bounded by the tails of $\sum q^j$.
+The same tail bound applies to any finite selection of terms beyond
+the cutoff. Thus convergence also holds over the directed finite
+subsets. Finite-dimensional completeness from \cref{d04:01:coordinate-estimates,d04:01:operator-estimates}
+gives a limit $S$. Multiplication is continuous,
+and the finite geometric identities on both sides show
+$(I+E)S=S(I+E)=I$. As $B=A(I+E)$, its inverse is $SA^{-1}$.
+Summing the norm bounds gives the first estimate. Summing only the terms
+with $j\geq1$ gives
+$\norm{B^{-1}-A^{-1}}\leq q\norm{A^{-1}}/(1-q)$ and hence the stated
+second estimate. If $\norm{B-A}<1/(2\norm{A^{-1}})$ in positive dimension,
+then $q<1/2$; this is a neighborhood of invertible matrices and proves
+continuity at $A$. In dimension zero all maps and estimates are the unique
+zero ones, while the identity of the zero space is also that unique map.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Smooth matrix inversion and its differential]\label{d04:04:matrix-inversion}\mgFlag{043}\mgRule
+The map $A\mapsto A^{-1}$ on $\GL(n,\R)$ is $C^\infty$, and
+\[
+ D(\mathrm{inv})(A)H=-A^{-1}HA^{-1}.
+\]
+\end{proposition}
+\begin{proof}\mgWork{043}
+For $n>0$, the adjugate identity from \cref{base:linear} expresses every
+entry of $A^{-1}$ as a signed cofactor, with the row and column transposed,
+divided by $\det A$. Determinants and cofactors are finite polynomials,
+and repeated use of \cref{d04:02:cr-calculus} makes the quotient smooth
+on the open nonzero-determinant set. To identify its derivative without
+any cofactor convention ambiguity, write $B=A+H$ and use
+\[
+ B^{-1}=A^{-1}-A^{-1}HA^{-1}
+                 +A^{-1}HA^{-1}HB^{-1}.
+\]
+The identity follows twice from $B^{-1}=A^{-1}-A^{-1}HB^{-1}$.
+The last term is $O(\norm{H}^2)$ by
+\cref{d04:04:inverse-stability}. The displayed linear term is therefore
+the total derivative. Dimension zero is immediate.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Contraction principle with error bound]\label{d04:04:contraction}\mgFlag{044}\mgRule
+Let $S$ be a nonempty complete subset of a Euclidean space with its induced
+metric, and $T:S\to S$ satisfy
+$\norm{T(x)-T(y)}\leq q\norm{x-y}$ for a fixed $0\leq q<1$.
+Then $T$ has exactly one fixed point $x_*$. Starting from any $x_0\in S$,
+$x_{j+1}=T(x_j)$ converges to it and
+\[
+ \norm{x_j-x_*}\leq\frac{q^j}{1-q}\norm{x_1-x_0},\qquad
+ \norm{x-x_*}\leq\frac{\norm{x-T(x)}}{1-q}\quad(x\in S).
+\]
+Closed subsets of $\R^n$, in particular closed balls, are complete.
+\end{theorem}
+\begin{proof}\mgWork{044}
+Induction bounds successive increments by $q^j\norm{x_1-x_0}$.
+The triangle inequality and the geometric sum then bound every tail, so
+$(x_j)$ is Cauchy and has a limit in $S$. The contraction inequality implies
+continuity, giving $T(x_*)=x_*$. Two fixed points would satisfy
+$\norm{x_*-y_*}\leq q\norm{x_*-y_*}$ and hence coincide. Passing to
+the limit in the tail bound gives the first estimate. For any $x$,
+\[
+ \norm{x-x_*}\leq\norm{x-T(x)}+q\norm{x-x_*},
+\]
+which proves the second. A Cauchy sequence in a closed subset converges
+in $\R^n$ by completeness and remains in the subset by closedness.
+The convention $q^0=1$ includes the case $q=0$.
+\end{proof}
+
+\section{The inverse function theorem}
+\family{K04.04.03}\family{K04.04.04}
+
+\mgSet{\mgFlag{045}\mgRule A ball inside the range\\*\mgFlag{046}\mgRule Local inverse with finite regularity}
+\begin{theorem}[Local inverse with finite regularity]\label{d04:04:inverse-function}
+Let $U\subset\R^n$ be open, $f\in C^r(U,\R^n)$ with
+$r\in\{1,2,\ldots\}\cup\{\infty\}$, and $a\in U$. If $Df(a)$
+is invertible, there are open neighborhoods $X$ of $a$ and $Y$ of $f(a)$
+such that $f:X\to Y$ is a bijection and its inverse $g:Y\to X$ is $C^r$.
+Every $Df(x)$ on $X$ is invertible and
+\[
+ Dg(y)=\big(Df(g(y))\big)^{-1}.
+\]
+The inverse is locally unique with values in $X$ and can be chosen Lipschitz.
+More quantitatively, if on a closed ball $\overline B(a,\rho)\subset U$ with $\rho>0$
+\[
+ \norm{I-A^{-1}Df(x)}\leq q<1,\qquad A=Df(a),
+\]
+then every $y$ with $\norm{A^{-1}(y-f(a))}<(1-q)\rho$ has exactly
+one preimage $x_y$ in that ball, and it lies in the open ball.
+For any two such values $y,z$ we have
+%
+\[
+ \norm{x_y-x_z}\leq\frac{\norm{A^{-1}(y-z)}}{1-q}.
+\]
+\end{theorem}
+\begin{proof}\mgWork{045}
+Translations and multiplication in the target by $A^{-1}$ reduce the
+construction to $a=0$, $f(0)=0$, $Df(0)=I$. By continuity of $Df$,
+choose $\rho>0$ so the closed ball lies in $U$ and
+$\norm{Df(x)-I}\leq q<1$ there. The segment mean-value estimate for
+$f-\id$ gives
+\[
+ \norm{(f(x)-x)-(f(z)-z)}\leq q\norm{x-z}.
+\]
+Consequently $f$ is injective on the ball and
+\[
+ (1-q)\norm{x-z}\leq\norm{f(x)-f(z)}.
+\]
+For $y$ with $\norm{y}<(1-q)\rho$, set $T_y(x)=x-f(x)+y$.
+It is a contraction with ratio $q$ on the closed ball, and
+$\norm{T_y(x)}\leq q\rho+\norm{y}\leq\rho$.
+By \cref{d04:04:contraction} it has a unique fixed point, which solves
+$f(x)=y$. Its norm is at most $\norm{y}/(1-q)<\rho$, so it is interior.
+The preceding lower bound proves the inverse Lipschitz estimate. Choose a
+smaller open ball $Y=B(0,\sigma)$ with $0<\sigma<(1-q)\rho$, and set
+$X=B(0,\rho)\cap f^{-1}(Y)$. It is open, contains zero, and $f:X\to Y$
+is bijective. Undoing the normalizations proves the asserted construction
+and the quantitative estimates. Indeed on the original closed ball
+$(1-q)\norm{x-x'}\le\norm{A^{-1}(f(x)-f(x'))}$.
+Apply this to $x_y,x_z$. The inverse $g$ restricts $y\mapsto x_y$
+to the chosen smaller target neighborhood. Notice that the invariant closed ball was
+used for existence, while the final inverse has open domain and range.
+
+\mgWork{046}By \cref{d04:04:inverse-stability}, $Df(x)$ is invertible throughout $X$.
+Fix $y=f(x)\in Y$ and let $k\to0$ with $y+k\in Y$.
+Put $h=g(y+k)-g(y)$. Lipschitz continuity gives $h=O(\norm{k})$.
+Differentiability of $f$ at $x$ says
+$k=Df(x)h+r(h)$, $r(h)=o(\norm{h})$. Solving gives
+\[
+ h=Df(x)^{-1}k-Df(x)^{-1}r(h),
+\]
+whose error is $o(\norm{k})$, including $h=0$. This proves the inverse
+derivative formula. Continuity of $Df$, of $g$, and of matrix inversion
+makes $Dg$ continuous, so $g$ is $C^1$.
+
+If $f\in C^r$ with $r\geq2$, bootstrap the formula
+$Dg=\mathrm{inv}\circ Df\circ g$. If $g$ is $C^j$ and $j\leq r-1$,
+then $Df$ is at least $C^j$, so \cref{d04:02:cr-calculus} and
+\cref{d04:04:matrix-inversion} imply $Dg\in C^j$ and hence
+$g\in C^{j+1}$. Induction reaches $r$; applying every finite step proves
+the smooth case. Any other solution with values in $X$ agrees with $g$
+by injectivity. In dimension zero the unique map between the singleton
+neighborhoods is its own inverse, and all derivative assertions hold.
+\end{proof}
+\source{Comparison: SPI Theorem 2-11, printed pp. 35--39 (PDF pp. 48--52),
+and Addenda item 1, printed p. 145 (PDF p. 158, also inspected visually),
+were checked. The proof here uses a contraction rather than Spivak's
+minimum-distance argument. HUB Appendix A.7, printed pp. 724--728
+(PDF pp. 741--745), was checked for the separate continuity,
+differentiability and openness issues; its quantitative Lipschitz-derivative
+version is not an assumption here.}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[A global inverse when injectivity is supplied]\label{d04:04:injective-local-diffeomorphism}\mgFlag{047}\mgRule
+If $f\in C^r(U,\R^n)$ is injective and $Df(x)$ is invertible for every
+$x\in U$, then $f(U)$ is open and $f:U\to f(U)$ has a $C^r$ inverse.
+\end{corollary}
+\begin{proof}\mgWork{047}
+The local inverse theorem at each point gives an open neighborhood in the
+image. Their union is $f(U)$. Global injectivity makes their local inverses
+agree wherever their targets overlap. The resulting inverse is $C^r$ since
+that property is local, and is the set-theoretic inverse by construction.
+\end{proof}
+
+\section{Implicit equations and several constraints}
+\family{K04.04.05}\family{K04.04.06}\family{K04.04.07}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Implicit function theorem]\label{d04:04:implicit-function}\mgFlag{048}\mgRule
+Let $G:W\subset\R^p\times\R^q\to\R^q$ be $C^r$, $W$ open,
+$r\geq1$ finite or infinite. Suppose $G(a,b)=c$ and
+$D_yG(a,b):\R^q\to\R^q$ is invertible. There are open neighborhoods
+$A$ of $a$ and $B$ of $b$ and a unique $C^r$ map $\varphi:A\to B$
+such that, for $(x,y)\in A\times B$,
+\[
+ G(x,y)=c\quad\Longleftrightarrow\quad y=\varphi(x).
+\]
+It has $\varphi(a)=b$ and
+\[
+ D\varphi(x)=-\big(D_yG(x,\varphi(x))\big)^{-1}
+                         D_xG(x,\varphi(x)).
+\]
+In matrix notation these are the solved-variable and parameter blocks of
+the same total derivative, not separately defined Jacobians.
+\end{theorem}
+\begin{proof}\mgWork{048}
+Define $F(x,y)=(x,G(x,y))$. Its derivative has block matrix
+\[
+ \begin{pmatrix}I&0\\D_xG&D_yG\end{pmatrix},
+\]
+which is invertible at $(a,b)$: solving for its input first gives the
+parameter component and then uses $D_yG^{-1}$ for the remaining component.
+By \cref{d04:04:inverse-function}, $F$ has a $C^r$ inverse on an open
+neighborhood $V$ of $(a,c)$, taking values in an open neighborhood $O$
+of $(a,b)$. The first coordinate of that inverse must be $x$, so write
+it as $(x,H(x,z))$. Choose a product $A_0\times B\subset O$ about
+$(a,b)$. Shrink $A\subset A_0$ so $(x,c)\in V$ and $H(x,c)\in B$
+for every $x\in A$; continuity and openness permit this. Set
+$\varphi(x)=H(x,c)$. Its graph solves the equation. Conversely any solution
+in $A\times B\subset O$ maps to $(x,c)$ and must be that inverse value,
+which proves uniqueness on the entire chosen product, not merely on the
+graph. Shrinking $O$ initially keeps $D_yG$ invertible throughout by
+\cref{d04:04:inverse-stability}. Differentiate
+$G(x,\varphi(x))=c$ with the chain rule to get
+$D_xG+D_yG D\varphi=0$ and solve the block equation. Regularity follows
+from that of the inverse. If $q=0$ this is the unique map into $\R^0$;
+if $p=0$ it asserts the local uniqueness of the solution point. The same
+construction covers both cases with the empty blocks.
+\end{proof}
+\source{SPI Theorem 2-12 and its derivative calculation, printed pp. 41--42
+(PDF pp. 54--55), and Theorem 2-13, printed p. 43 (PDF p. 56), were
+checked. The explicit shrinking above supplies product neighborhoods and
+local uniqueness; finite $C^r$ follows from the inverse bootstrap.}
+
+\section{Rank normal form and regular geometry}
+\family{K04.04.08}\family{K04.04.09}\family{K04.04.10}\family{K04.04.11}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Constant-rank normal form]\label{d04:04:constant-rank}\mgFlag{049}\mgRule
+Let $f:U\subset\R^n\to\R^m$ be $C^r$, $r\geq1$, and suppose
+$\rank Df(x)=k$ on a neighborhood of $a$. Then $0\leq k\leq\min(n,m)$,
+and there are local $C^r$ coordinate diffeomorphisms $\Phi$ in the source
+and $\Psi$ in the target, taking $a$ and $f(a)$ to zero, for which
+\[
+ (\Psi\circ f\circ\Phi^{-1})(u_1,\ldots,u_n)
+       =(u_1,\ldots,u_k,0,\ldots,0).
+\]
+The rank hypothesis is required on a neighborhood, not merely at $a$.
+\end{theorem}
+\begin{proof}\mgWork{049}
+Translate both basepoints to zero. If $k=0$, the derivative vanishes on a
+small ball, so $f$ is constant there by \cref{d04:02:zero-derivative};
+translations give the asserted zero form. Otherwise choose a nonzero
+$k$-minor at zero and permute input and output coordinates to make it the
+first $k$ rows and columns. Write $x=(x',x'')$ and $f=(f',f'')$.
+The map $\Phi(x)=(f'(x),x'')$ has invertible derivative at zero. Its local
+$C^r$ inverse exists by \cref{d04:04:inverse-function}. In the new source
+coordinates, on a sufficiently small product box,
+\[
+ f\circ\Phi^{-1}(u',u'')=(u',H(u',u'')).
+\]
+Its derivative is
+$\left(\begin{smallmatrix}I&0\\D_{u'}H&D_{u''}H\end{smallmatrix}\right)$.
+Invertible coordinate changes preserve rank by the chain rule and linear
+algebra. Since this matrix has rank exactly $k$, its last block
+$D_{u''}H$ is zero: subtract $D_{u'}H$ times the top block row from the bottom
+block row to leave the diagonal blocks $I$ and $D_{u''}H$. For fixed $u'$,
+the second-variable box is convex, so \cref{d04:02:zero-derivative} gives
+$H(u',u'')=h(u')=H(u',0)$. This $h$ is $C^r$ and $h(0)=0$.
+The target transformation
+$\Psi(y',y'')=(y',y''-h(y'))$ is a $C^r$ diffeomorphism on a target
+neighborhood with $y'$ in that box; its inverse is
+$(v',v'')\mapsto(v',v''+h(v'))$. It yields the asserted normal form.
+The cases $k=n$ or $k=m$ simply omit the appropriate empty block.
+This proof uses constancy of rank exactly in forcing $D_{u''}H=0$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Regular levels, graph charts, and tangent kernels]\label{d04:04:regular-level}\mgFlag{051}\mgRule
+Let $g:U\subset\R^n\to\R^q$ be $C^r$, $r\geq1$, and let
+$M=g^{-1}(c)$. If $Dg(a)$ is surjective at $a\in M$, then $q\leq n$
+and, after permuting coordinates, there is a neighborhood of $a$ in which
+\[
+ M=\{(u,\varphi(u)):u\in A\},\qquad A\subset\R^{n-q}\text{ open},
+\]
+where $\varphi$ is $C^r$. The graph map
+$\theta(u)=(u,\varphi(u))$ is a one-to-one regular parametrization,
+homeomorphic onto that relative neighborhood, and
+\[
+ D\theta(u)\R^{n-q}=\ker Dg(\theta(u)).
+\]
+The latter space is exactly the set of velocities at $\theta(u)$ of $C^1$
+curves in $M$ defined on an open interval about zero. If every point of $M$
+is regular, these graph neighborhoods make $M$ an embedded $C^r$ manifold
+of dimension $\max(n-q,0)$ in the Euclidean sense of \cref{ch:d04-14}.
+\end{theorem}
+\begin{proof}\mgWork{051}
+Surjectivity supplies $q$ independent columns of $Dg(a)$ by
+\cref{base:linear}. Permute them into the solved variables and apply
+\cref{d04:04:implicit-function}. Projection onto $u$ is a continuous inverse
+of the graph map; $D\theta(u)v=(v,D\varphi(u)v)$ is injective.
+Differentiating $g\circ\theta=c$ places its image in the kernel.
+Conversely, for $(v,w)\in\ker Dg$, the block equation
+$D_ug\,v+D_yg\,w=0$ forces $w=D\varphi(u)v$. This proves equality
+and also the dimension count by rank-nullity. Every $C^1$ curve $\gamma$
+in the level has $Dg\,\gamma'(0)=0$ by the chain rule. Conversely each
+kernel vector $D\theta(u)v$ is realized by
+$t\mapsto\theta(u+tv)$ for $t$ sufficiently small of both signs.
+These conclusions apply to any such product graph with invertible
+solved block on the graph. Even extending $\varphi$ arbitrarily,
+the first projection recovers $u$ on its entire graph. Each chart
+overlap in parameter space is open as the inverse image of the other
+ambient neighborhood under the continuous graph parametrization.
+Transition maps between overlapping graph coordinates are projections
+composed with graph maps, hence $C^r$; their inverses are the reverse
+transition maps. This is precisely the required embedded-chart assertion,
+without assuming a manifold theorem. When $q=0$, the level is $U$;
+when $q=n$, it is locally one point with zero tangent space. Empty levels
+have no pointwise assertion to check. In fact a nonempty regular level
+forces $q\le n$, whereas the zero map from $\R$ to $\R^2$ has empty
+level at any nonzero target. The empty set meets the chart condition
+in every allowed dimension. At an actual level point the ambient open
+set is the inverse coordinate permutation of the implicit-function
+product $A\times B$, and the chart source is $A$. The identity block
+of the differential supplies full rank.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Submersions and immersions]\label{d04:04:submersion-immersion}\mgFlag{052}\mgRule
+A $C^r$ map is a submersion at $a$ if $Df(a)$ is surjective; equivalently
+its scalar component differentials are linearly independent. Near $a$ it
+has the projection normal form $(u,v)\mapsto u$. If it is a submersion
+everywhere, it is an open map, but need not map onto the whole target.
+A $C^r$ map is an immersion at $a$ if $Df(a)$ is injective. Near $a$ it
+has the inclusion normal form $u\mapsto(u,0)$ and is an embedding on a
+neighborhood of $a$ (a homeomorphism onto its image with the relative topology).
+An immersion need not be globally injective or globally an embedding.
+\end{corollary}
+\begin{proof}\mgWork{052}
+A full-rank minor stays nonzero nearby by continuity of its determinant;
+surjectivity or injectivity is therefore a neighborhood condition. Its rank
+is then the maximal possible rank, so \cref{d04:04:constant-rank} applies.
+Row independence is exactly independence of the scalar covectors
+in the column-matrix representation. This equivalence needs just
+differentiability at the point, so surjectivity forces $m\le n$,
+and dually injectivity forces $n\le m$. Projection sends an open neighborhood to an
+open neighborhood: for each point a small product ball fits inside the
+domain, and its projection contains an open ball. Coordinate diffeomorphisms
+preserve openness, proving the open-map assertion. The inclusion map is
+one-to-one with continuous inverse the coordinate projection; composing
+with the coordinate diffeomorphisms proves the embedding assertion.
+\end{proof}
+\par\Needspace{29\baselineskip}
+\section{Local conclusions and their limits}
+\family{K04.04.12}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Several distinct failures]\label{d04:04:counterexamples}\mgFlag{053}\mgRule \mgWork{053}
+The map $f(x,y)=(e^x\cos y,e^x\sin y)$ has Jacobian $e^x\left(\begin{smallmatrix}\cos y&-\sin y\\ \sin y&\cos y\end{smallmatrix}\right)$ with determinant $e^{2x}>0$ everywhere, but is $2\pi$-periodic in $y$. It has local inverses and no
+global inverse on $\R^2$. Its image omits zero. Already $x\mapsto e^x$
+is an everywhere submersion with proper open image $(0,\infty)$.
+The immersion $t\mapsto(\cos t,\sin t)$ has nonzero derivative $(-\sin t,\cos t)$ and is locally an embedding but is $2\pi$-periodic. Indeed the inverse theorem gives a smooth local inverse in the
+first case. The radius of the image point is $e^x>0$, and the
+exponential itself has derivative $e^x>0$ and inverse logarithm
+on $(0,\infty)$. At each point of the circle curve one coordinate
+has nonzero derivative. Its local inverse composed with coordinate
+projection gives a continuous inverse on the corresponding arc.
+Periodicity prevents even a left inverse on the whole domain.
+
+The function $x\mapsto x^3$ is bijective although its derivative vanishes
+at zero; its inverse cannot be differentiable there, since the chain rule
+for two differentiable inverses would give $1=0\cdot Dg(0)$. Rank at a
+single point is not a normal-form hypothesis: $x\mapsto x^2$ has rank
+zero at zero but is not constant on any neighborhood, whereas the rank-zero
+normal form would make it constant.
+
+Finally define $f(0)=0$, $f(x)=x/2+x^2\sin(1/x)$ for $x\ne0$.
+It is differentiable at zero with derivative $1/2$, yet is not one-to-one
+on any neighborhood of zero. For $x\ne0$ its derivative is
+$1/2+2x\sin(1/x)-\cos(1/x)$; at arbitrarily small positive points with
+$1/x$ an even multiple of $\pi$ it is $-1/2$, and at odd multiples it
+is $3/2$. A continuous injective function on an interval must be strictly
+monotone: otherwise three ordered points giving a reversal yield, by the
+intermediate value theorem on the two subintervals, a repeated value.
+The positive derivative at zero precludes decreasing behavior, and the
+negative derivatives arbitrarily nearby preclude increasing behavior.
+Thus the derivative continuity assumption in the inverse theorem cannot
+simply be deleted.
+\end{example}
+\source{SPI Problems 2-38(b) and 2-39, printed p. 40 (PDF p. 53), were
+checked for the exponential-polar and derivative-discontinuity examples.
+The constant-rank proof and regular-level tangent bridge here are supplied
+in full rather than attributed to an unchecked source theorem.}
+
+%
+
+

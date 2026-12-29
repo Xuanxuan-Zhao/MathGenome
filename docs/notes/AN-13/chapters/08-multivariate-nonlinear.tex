@@ -1,0 +1,426 @@
+\chapter{Multivariate and nonlinear approximation}
+\label{chap:multivariate-nonlinear}
+
+We work on \(\Omega=[0,1)^d\), \(d\ge1\), with Lebesgue measure. Boundary values
+on sets of measure zero are irrelevant to the norm estimates.
+A uniform grid prescribes the locations of all cells. An adaptive
+partition allows those locations to depend on the input. An
+\(n\)-term expansion allows a different form of adaptation by choosing
+the basis indices. We measure both kinds of adaptation explicitly.
+
+\par\Needspace{13\baselineskip}
+\section{Uniform grids and adaptive partitions}
+
+A dyadic cube at level \(J\ge0\) has the form
+\(\prod_{\nu=1}^d [k_\nu 2^{-J},(k_\nu+1)2^{-J})\) within \(\Omega\).
+A dyadic partition begins with \(\Omega\) and splits individual
+cubes into all \(2^d\) children. Complexity is the number of terminal
+cubes. Write \(P_J f\) for the function obtained by averaging \(f\)
+on each cube of the full level-\(J\) grid.
+
+% MG|an13:d01-tensor-cells|main|devore-nonlinear Sec. 3.1 uniform piecewise constants and Sec. 6.5 multivariate partitions|-|-
+\goalhead{AN13-D01-TENSOR-CELLS}{Proof}
+\begin{proposition}[Error on a uniform tensor grid]
+\label{an13:d01-tensor-cells}
+For \(0<s\le1\), assume \(|f(x)-f(y)|\le L|x-y|^s\).
+For \(1\le p\le\infty\) the uniform grid with \(2^{Jd}\) cells
+satisfies
+\[
+ \|f-P_Jf\|_p\le d^{s/2} L\,2^{-Js}.
+\]
+With at most \(n\) uniform-grid cells, this yields an error bound
+of order \(n^{-s/d}\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-TENSOR-CELLS}{}\argumentmark{AN13-D01-TENSOR-CELLS}\ignorespaces
+If \(x\) belongs to a cube \(Q\), then
+\[
+ |f(x)-(P_J f)(x)|
+ \le |Q|^{-1}\int_Q |f(x)-f(y)|\,dy
+ \le L(\sqrt d\,2^{-J})^s.
+\]
+Use \(|\Omega|=1\) to obtain the same bound in \(L^p\). Choose
+the largest \(J\) with \(2^{Jd}\le n\). The next grid increases
+the number of cells by only the factor \(2^d\).
+\end{proof}
+
+% MG|an13:d01-adaptive-interface|main|devore-nonlinear Sec. 6.5 free partitions, concrete dyadic graph case; Sec. 3.3 adaptive partition principles|-|-
+\goalhead{AN13-D01-ADAPTIVE-INTERFACE}{Proof}
+\begin{theorem}[Adaptive dyadic refinement along an interface]
+\label{an13:d01-adaptive-interface}
+Let \(d\ge2\), let \(\varphi:[0,1)^{d-1}\to[0,1]\) be Lipschitz,
+and set \(f(x',x_d)=1_{\{x_d>\varphi(x')\}}\). For
+\(1\le p<\infty\) there is a dyadic partition with at most
+\(n\) terminal cubes whose cube averages approximate \(f\) in
+\(L^p(\Omega)\) with error at most
+\[
+ C(d,p,\operatorname{Lip}\varphi)\,n^{-1/(p(d-1))}.
+\]
+For \(d=1\) and a single unit step \(\mathbf1_{\{x>c\}}\),
+\(0\le c\le1\), the corresponding adaptive error is
+bounded by \(2^{-(n-1)/p}\). For the fixed flat interface
+\(\varphi=1/3\), every level-\(J\) uniform-grid function has
+\(L^p\)-error at least \(2^{-1}3^{-1/p}2^{-J/p}\).
+Thus over this graph class uniform use of \(2^{Jd}\) dyadic cells
+cannot in general improve the exponent \(1/(pd)\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-ADAPTIVE-INTERFACE}{}\argumentmark{AN13-D01-ADAPTIVE-INTERFACE}\ignorespaces
+Call a cube mixed if both values of \(f\) occur on positive
+measure inside it. Fix level \(j\) and a horizontal
+\((d-1)\)-dimensional cube \(Q'\) of side \(h=2^{-j}\).
+The oscillation of \(\varphi\) over \(Q'\) is at most
+\(\operatorname{Lip}\varphi\sqrt{d-1}\,h\). A vertical cell
+over \(Q'\) can be mixed only if its vertical interval meets
+the closed range from \(\inf_{Q'}\varphi\) to
+\(\sup_{Q'}\varphi\). At most
+\(A=3+\lceil\operatorname{Lip}\varphi\sqrt{d-1}\rceil\)
+intervals of length \(h\) do so. There are \(2^{(d-1)j}\)
+horizontal cubes. Hence the total number of mixed cubes at
+level \(j\) is at most \(A2^{(d-1)j}\).
+
+Split only mixed leaves, stopping at level \(J\). Each split
+increases the number of leaves by \(2^d-1\). For \(d\ge2\)
+the leaf count is at most
+\[
+  1+(2^d-1)A\sum_{j=0}^{J-1}2^{(d-1)j}
+  \le A_1\,2^{(d-1)J}.
+\]
+Only the mixed terminal cubes can contribute to the error.
+Their total volume is at most \(A2^{(d-1)J}2^{-dJ}
+=A2^{-J}\). The pointwise error is at most one on them.
+For \(n\ge A_1\), choose the largest \(J\) with
+\(A_1 2^{(d-1)J}\le n\). This gives the asserted power of \(n\).
+One constant works also for \(1\le n<A_1\), using the single
+root cube. In dimension one at most one interval is mixed at each
+level. If the algorithm reaches depth \(n-1\) after \(n-1\) splits,
+its only possible mixed leaf has measure \(2^{-(n-1)}\).
+If it stops earlier because all leaves are pure, the error is zero.
+For a step \(A+B\mathbf1_{\{x>c\}}\), averaging preserves the
+constant \(A\) and the error bound acquires the factor \(|B|\).
+
+If the interface is \(1/3\), the fractional part of
+\(2^J/3\) is either \(1/3\) or \(2/3\). Every cut cube has at
+least one third of its volume on each side of the interface.
+For any constant \(c\), at least one of \(|c|,|1-c|\) is at
+least \(1/2\). On that side, the integral of the \(p\)-th power
+of the error is at least \(2^{-p}|Q|/3\).
+The cut cubes form a layer of total measure \(2^{-J}\).
+Summing over the layer and taking the \(p\)-th root gives
+the stated lower bound.
+\end{proof}
+
+% MG|an13:d01-free-knots|main|devore-nonlinear Sec. 3.2 nonlinear piecewise constants; devore-lorentz Ch. 12 Secs. 4 and 8 free-knot approximation|-|d11:12:ac-ftc
+\goalhead{AN13-D01-FREE-KNOTS}{Proof}
+\begin{proposition}[Free knots chosen by accumulated variation]
+\label{an13:d01-free-knots}
+For a real absolutely continuous \(f\) on \([0,1]\) and
+\(n\ge1\), there is a piecewise constant function on a partition
+into at most \(n\) intervals with uniform essential error at
+most \(\|f'\|_1/(2n)\). This constant is attained for \(f(x)=x\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-FREE-KNOTS}{}\argumentmark{AN13-D01-FREE-KNOTS}\ignorespaces
+Set \(V(x)=\int_0^x |f'(t)|\,dt\). If \(V(1)=0\), then \(f\)
+is constant. Otherwise choose the interior partition points
+where the continuous nondecreasing function \(V\) first reaches
+\(jV(1)/n\) for \(1\le j<n\), and take the endpoints \(0,1\).
+The thresholds are distinct and increase, so these points are
+ordered. The fundamental theorem for absolutely continuous functions
+\cite[Theorem \texttt{d11:12:ac-\allowbreak{}ftc}]{d11-notes} bounds the oscillation
+of \(f\) on each closed subinterval by the increase of \(V\),
+namely \(V(1)/n\). Assign each common endpoint to one of the two
+neighboring pieces. The midpoint of the maximum and minimum on
+each closed subinterval gives uniform essential error at most
+half that oscillation. For \(f(x)=x\), one of at most \(n\)
+intervals must have length at least \(1/n\). The infimum and
+supremum of \(f\) there remain the essential infimum and
+supremum, so any constant incurs at least \(1/(2n)\).
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{The product Haar dictionary}
+
+Write
+\[
+ a_0(t)=1_{[0,1)}(t),\qquad
+ a_1(t)=1_{[0,1/2)}(t)-1_{[1/2,1)}(t).
+\]
+For \(Q=2^{-j}(k+[0,1)^d)\) and
+\(\varepsilon\in\{0,1\}^d\setminus\{0\}\), put
+\[
+ h_{Q,\varepsilon}(x)
+   =2^{jd/2}\prod_{\nu=1}^d a_{\varepsilon_\nu}(2^j x_\nu-k_\nu).
+\]
+Each such function is supported on \(Q\), is constant on its
+children, and has integral zero. These functions and \(1_\Omega\)
+form the dictionary.
+
+% MG|an13:d01-haar-basis|main|devore-nonlinear Secs. 3.5 and 7.2 multiresolution; product cube construction|an13:c04-projection|res:an06-c06-04; d11:03:euclidean-regularity
+\goalhead{AN13-D01-HAAR-BASIS}{Proof}
+\begin{theorem}[Product Haar decomposition on the cube]
+\label{an13:d01-haar-basis}
+The dictionary is an orthonormal Hilbert basis of \(L^2(\Omega)\).
+Its partial sum consisting of the constant and all levels \(j<J\)
+equals \(P_J f\). In particular the error after level \(J-1\) is
+the square root of the sum of squared coefficients on levels \(j\ge J\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-HAAR-BASIS}{}\argumentmark{AN13-D01-HAAR-BASIS}\ignorespaces
+For a fixed \(Q\), use the normalized constant and half-interval
+difference from the one-dimensional Haar decomposition
+\cite[Chapter 3, result \texttt{res:an06-\allowbreak{}c06-\allowbreak{}04}]{an06-notes}
+on each of its coordinate intervals. Multiplying the one-dimensional
+inner products makes the \(2^d\) resulting sign products, including
+the all-zero index, orthonormal on \(Q\). They span its childwise
+constant functions by dimension count. The nonzero indices give the
+orthogonal complement of the parent constant. Iterating this
+decomposition proves orthonormality and identifies the partial sum
+with the orthogonal projection onto the full level-\(J\) step space.
+Testing against an indicator of each cell gives its average.
+
+For density, characteristic functions of measurable sets in the
+cube are \(L^2\)-limits of dyadic step functions. Indeed, for
+\(\delta>0\) choose a compact \(K\) inside the set and an open \(U\)
+containing it in \(\mathbb R^d\), so that
+\(|U\setminus K|<\delta\), by Euclidean Lebesgue regularity
+\cite[Theorem \texttt{d11:03:euclidean-\allowbreak{}regularity}]{d11-notes}.
+Intersect \(U\) with the ambient closed cube to use its relative
+topology. The open-set error bound still holds on the cube.
+If \(K\ne\varnothing\) and the complement of \(U\) is nonempty,
+their distance is positive by compactness. For a fine grid, all the
+cells meeting \(K\) then lie in \(U\). Their union differs from the
+set by measure at most \(\delta\). The cases \(K=\varnothing\) or
+\(U\) equal to the whole closed cube use the zero approximation
+or retain the same grid argument with no upper containment condition.
+Finite linear combinations of indicators approximate every \(L^2\)
+function by truncation and rounding the real and imaginary parts.
+This proves density. The orthogonal decompositions of the finite
+spaces therefore give the infinite basis. Enumerating by levels
+and using Theorem~\ref{an13:c04-projection} gives the squared-tail
+formula.
+\end{proof}
+
+% MG|an13:d01-tree-haar|main|devore-nonlinear Secs. 3.3 and 3.5 adaptive cells and Haar, finite tree specialization|an13:d01-haar-basis,an13:d01-adaptive-interface|-
+\goalhead{AN13-D01-TREE-HAAR}{Proof}
+\begin{proposition}[A dyadic partition as a selection of Haar blocks]
+\label{an13:d01-tree-haar}
+The space of functions constant on each leaf of a finite dyadic
+partition has an orthonormal basis consisting of \(1_\Omega\)
+and the complete collection of \(2^d-1\) Haar functions on each
+split cube. Its dimension equals the leaf count. Consequently,
+for the Lipschitz graph indicators of
+Theorem~\ref{an13:d01-adaptive-interface}, best \(n\)-term Haar
+approximation in \(L^2\) has error at most \(C n^{-1/(2(d-1))}\)
+if \(d\ge2\), and at most \(2^{-(n-1)/2}\) in dimension one.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-TREE-HAAR}{}\argumentmark{AN13-D01-TREE-HAAR}\ignorespaces
+Initially the step space consists only of constants. A split
+adds the \(2^d-1\) dimensions orthogonal to the parent constant
+in the childwise constant functions on that leaf. By
+Theorem~\ref{an13:d01-haar-basis} they are precisely the Haar
+block on that cube. Iterating over the finite tree proves the
+basis description and the dimension count. Apply
+Theorem~\ref{an13:d01-adaptive-interface} with \(p=2\). The
+dyadic averages on the resulting partition belong to a span
+of at most \(n\) Haar dictionary elements.
+\end{proof}
+
+For \(f\in L^2(\Omega)\) let \((c_m^*)_{m\ge1}\) list the positive
+moduli of its Haar coefficients in nonincreasing order, using the
+constant coefficient as well, and pad the sequence by zeros if
+the list is finite. An \(n\)-term approximant can use any set of
+at most \(n\) dictionary elements, with arbitrary coefficients.
+
+% MG|an13:d01-best-term|main|devore-nonlinear Secs. 3.4 and 3.6 orthonormal best-term selection and tail representation|an13:d01-haar-basis,an13:c04-projection|-
+\goalhead{AN13-D01-BEST-TERM}{Proof}
+\begin{proposition}[Best \(n\)-term error by coefficient selection]
+\label{an13:d01-best-term}
+The best \(n\)-term error is
+\[
+ T_n(f)=\left(\sum_{m>n}(c_m^*)^2\right)^{1/2}.
+\]
+It is attained by retaining the coefficients with the \(n\) largest
+nonzero moduli, or all nonzero coefficients if there are fewer than
+\(n\). The same assertion holds for any countable
+orthonormal basis of a Hilbert space.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-BEST-TERM}{}\argumentmark{AN13-D01-BEST-TERM}\ignorespaces
+Use Theorem~\ref{an13:c04-projection} after enumerating the basis
+(or its finite sum identity for a finite basis).
+For any fixed support, orthonormality makes the best coefficient
+on an included basis element equal to the corresponding coefficient
+of \(f\). The residual norm squared is the sum of squares of the
+excluded coefficients. To minimize this residual, maximize the sum
+of squares of the included ones. If any positive modulus remains,
+take half of one such value as a threshold. Only finitely many
+moduli exceed that threshold, and the largest of them is also the
+largest remaining modulus. Repeating picks the required coefficients.
+In fact each positive modulus has only finitely many coefficients
+at least as large, by square summability, so no positive term can
+be omitted forever. On any competing support its \(j\)-th largest
+modulus is at most \(c_j^*\). Summing the squared inequalities proves
+optimality, including ties and finite supports.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{From sparsity and smoothness to rates}
+
+% MG|an13:d01-lorentz|main|devore-nonlinear Sec. 3.6 best-term errors and Lorentz sequence spaces; Sec. 7.6 nonlinear wavelet approximation spaces|an13:d01-best-term,an13:d03-error-norm,an13:d03-geometric-hardy|-
+\goalhead{AN13-D01-LORENTZ}{Proof}
+\begin{theorem}[Coefficient characterization of nonlinear rates]
+\label{an13:d01-lorentz}
+Let \(\alpha>0\) and define \(1/\tau=1/2+\alpha\).
+For \(0<q<\infty\), the two quantities
+\[
+ \|f\|_2+\left(\sum_{n\ge1}(n^\alpha T_n(f))^q\,\frac1n\right)^{1/q},
+ \qquad
+ \left(\sum_{n\ge1}(n^{1/\tau}c_n^*)^q\,\frac1n\right)^{1/q}
+\]
+are equivalent with constants depending only on \(\alpha,q\).
+At \(q=\infty\), the analogous suprema, with the same added
+\(\|f\|_2\) on the error side, are equivalent. In particular,
+\[
+ T_n(f)=O(n^{-\alpha})
+ \quad\Longleftrightarrow\quad
+ \sup_{n\ge1} n^{1/\tau}c_n^*<\infty .
+\]
+Moreover \((c_m)\in\ell^\tau\) implies
+\(T_n(f)\le (2/\tau-1)^{-1/2}n^{-\alpha}\|(c_m)\|_{\ell^\tau}\).
+These statements also hold for the best-term errors and coefficients of
+any countable orthonormal basis.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-LORENTZ}{}\argumentmark{AN13-D01-LORENTZ}\ignorespaces
+To use the scheme of Chapter 7, let \(V_n\) be the vectors with at
+most \(n\) nonzero basis coefficients. Scalar invariance and
+\(V_n+V_n\subset V_{2n}\) follow from the supports. Each \(V_n\)
+is closed, since \(n+1\) fixed nonzero coefficients of a limit
+would all stay nonzero in a sufficiently close approximant.
+The distance to \(V_n\) is \(T_n\) by
+Proposition~\ref{an13:d01-best-term}. By the dyadic sampling in
+Proposition~\ref{an13:d03-error-norm}, the error sequence is
+equivalent to \((2^{j\alpha} T_{2^j})_{j\ge0}\).
+The same block argument, using the decreasing sequence \(c_n^*\)
+in place of \(E_n\), gives \((b_j)_{j\ge0}\), where
+\(b_j=2^{j/\tau}c_{2^j}^*\), on the coefficient side.
+For \(j\ge1\), the \(2^{j-1}\) coefficients with
+\(2^{j-1}<m\le2^j\) give
+\[
+ b_j\le 2^{\alpha+1/2} 2^{(j-1)\alpha}T_{2^{j-1}}.
+\]
+Also \(b_0\le\|f\|_2\). In the reverse direction, blocking the
+tail at powers of two gives
+\[
+ 2^{j\alpha}T_{2^j}
+ \le \left(\sum_{\ell\ge0}2^{-2\ell\alpha}b_{j+\ell}^{\,2}\right)^{1/2}
+ \le \sum_{\ell\ge0}2^{-\ell\alpha}b_{j+\ell}.
+\]
+The geometric sum is bounded by Lemma~\ref{an13:d03-geometric-hardy}.
+If \(\|(b_j)\|_{\ell^q}<\infty\), then \(\sup_j b_j\) is bounded
+by this norm. The same square-tail estimate at \(j=0\), together
+with \(c_1^*=b_0\), controls \(\|f\|_2\). This proves the two-sided
+estimate for all \(q\) in the statement.
+
+Finally, \(m(c_m^*)^\tau\le\|(c_m)\|_{\ell^\tau}^\tau\).
+The sum \(\sum_{m>n}m^{-2/\tau}\) is at most
+\(n^{1-2/\tau}/(2/\tau-1)\) by the decreasing-integral comparison.
+Proposition~\ref{an13:d01-best-term} proves the last bound.
+\end{proof}
+
+% MG|an13:d01-hoelder-coefficients|main|devore-nonlinear Secs. 3.5 and 7.3 wavelet coefficients, proved here for product Haar|an13:d01-haar-basis,an13:d01-lorentz,an13:d01-best-term|-
+\goalhead{AN13-D01-HOELDER-COEFFICIENTS}{Proof}
+\begin{corollary}[Smoothness conditions for best-term estimates]
+\label{an13:d01-hoelder-coefficients}
+For \(0<s\le1\), an \(s\)-H\"older function on the cube satisfies
+\[
+ T_n(f)\le C(d,s)[f]_{C^{0,s}}\,n^{-s/d}\qquad(n\ge1).
+\]
+More generally, put \(1/\tau=1/2+s/d\). Any \(L^2\) function with
+\[
+  \sum_{j\ge0}2^{js\tau}
+    \sum_{\substack{Q\text{ at level }j\\\varepsilon\ne0}}
+      \|c_{Q,\varepsilon}h_{Q,\varepsilon}\|_\tau^\tau<\infty
+  \tag{8.1}
+\]
+has \(T_n(f)=O(n^{-s/d})\). Formula \((8.1)\) is a dyadic
+coefficient condition for this dictionary. All norms in the
+conclusion are errors in \(L^2\).
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-HOELDER-COEFFICIENTS}{}\argumentmark{AN13-D01-HOELDER-COEFFICIENTS}\ignorespaces
+Write \(L=[f]_{C^{0,s}}\) and choose \(x_Q\) in each parent cube.
+By cancellation,
+\[
+ |c_{Q,\varepsilon}|
+ \le \int_Q |f(x)-f(x_Q)|\,|h_{Q,\varepsilon}(x)|\,dx
+ \le Ld^{s/2}\,2^{-j(s+d/2)}.
+\]
+The constant and all levels \(j<J\) contain exactly \(2^{Jd}\)
+coefficients. For \(m>2^{Jd}\), \(c_m^*\) is bounded by the
+largest modulus on levels \(j\ge J\), which obeys the preceding
+decay estimate at \(j=J\). Taking \(2^{Jd}<m\le2^{(J+1)d}\)
+gives \(c_m^*\le C(d,s)L\,m^{-1/2-s/d}\) for \(m\ge2\).
+Sum the squares for \(m>n\) and use the tail identity in
+Proposition~\ref{an13:d01-best-term}.
+
+For the second assertion the absolute value of \(h_{Q,\varepsilon}\)
+is \(2^{jd/2}\) on its support of measure \(2^{-jd}\). Thus
+\[
+ 2^{js\tau}\|c_{Q,\varepsilon}h_{Q,\varepsilon}\|_\tau^\tau
+ =2^{j(s\tau+ d\tau/2-d)}|c_{Q,\varepsilon}|^\tau
+ =|c_{Q,\varepsilon}|^\tau.
+\]
+Condition \((8.1)\) gives the strong coefficient bound of
+Theorem~\ref{an13:d01-lorentz}. The single constant coefficient
+is finite and may be included in the sequence. This proof works
+also when \(\tau<1\), where the indicated \(L^\tau\) and
+\(\ell^\tau\) expressions are quasi-norms.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Besov norms and smooth wavelet approximation}
+
+The preceding cube estimates use product Haar. The inhomogeneous
+Meyer basis on \(\mathbb R^d\) has an orthonormal scaling family
+at level zero and wavelet families at levels \(j\ge0\). Its
+Besov scale is the frequency-defined scale of AN-06
+\cite[Definition \texttt{res:an06-\allowbreak{}d04-\allowbreak{}01}]{an06-notes}.
+Explicitly, with Fourier phase \(e^{-2\pi i x\cdot \xi}\), take a
+real even smooth cutoff \(\chi\) equal to one on \(|\xi|\le1\)
+and zero for \(|\xi|\ge2\). Use multipliers \(\chi\) for \(\Delta_0\)
+and \(\chi(2^{-j}\xi)-\chi(2^{1-j}\xi)\) for \(\Delta_j\), \(j\ge1\).
+The norm here is \(\|(2^{js}\|\Delta_j f\|_\tau)_{j\ge0}\|_{\ell^\tau}\).
+
+% MG|an13:d01-meyer-besov|main|devore-nonlinear Secs. 7.4 and 7.6 nonlinear wavelet approximation; an06-notes res:an06-d04-12 coefficient norm|an13:d01-lorentz|res:an06-d04-11; res:an06-d04-12; res:an06-d04-01
+\goalhead{AN13-D01-MEYER-BESOV}{Proof}
+\begin{corollary}[Besov characterization for a smooth wavelet basis]
+\label{an13:d01-meyer-besov}
+Let \(0<s\le d/2\), put \(\alpha=s/d\), and define
+\(1/\tau=1/2+s/d\). Let \(T_n^{\mathrm{Meyer}}(f)\) be the best
+\(n\)-term error in \(L^2(\mathbb R^d)\) using the inhomogeneous
+Meyer basis. For \(f\in L^2(\mathbb R^d)\),
+\[
+ \|f\|_2+
+ \left(\sum_{n\ge1}(n^\alpha T_n^{\mathrm{Meyer}}(f))^\tau\,\frac1n\right)^{1/\tau}
+ \asymp \|f\|_{B^s_{\tau,\tau}(\mathbb R^d)}.
+\]
+In particular, membership in \(B^s_{\tau,\tau}\) gives
+\(T_n^{\mathrm{Meyer}}(f)\le C n^{-s/d}\|f\|_{B^s_{\tau,\tau}}\).
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D01-MEYER-BESOV}{}\argumentmark{AN13-D01-MEYER-BESOV}\ignorespaces
+Use the orthonormal basis and the inhomogeneous coefficient norm
+of \cite[Theorems \texttt{res:an06-\allowbreak{}d04-\allowbreak{}11} and
+\texttt{res:an06-\allowbreak{}d04-\allowbreak{}12}]{an06-notes}. The prescribed range gives
+\(1\le\tau<2\), so the coefficient theorem applies with
+\(p=q=\tau\). Its distributional pairing with the real Schwartz
+wavelets gives exactly the Hilbert coefficients for \(f\in L^2\).
+Indeed \(f\) defines a tempered distribution by integration since
+\(\left|\int f\psi\right|\le\|f\|_2\|\psi\|_2\), and the latter test
+norm is bounded by a constant times
+\(\sup_x(1+|x|)^{d+1}|\psi(x)|\). For a real test the pairing equals
+the integral against its conjugate as well.
+The weight \(2^{j(s+d/2-d/\tau)}\) is one.
+The resulting Besov norm is therefore equivalent to the
+\(\ell^\tau\) norm of the full coefficient family, including the
+scaling functions at level zero. In the coefficient expression of
+Theorem~\ref{an13:d01-lorentz} with \(q=\tau\), the factor \(1/n\)
+cancels the \(n\) from \((n^{1/\tau})^\tau\). Thus the same
+\(\ell^\tau\) norm gives the error expression. The explicit
+\(\ell^\tau\)-to-tail bound in that theorem gives the stated rate.
+\end{proof}
+

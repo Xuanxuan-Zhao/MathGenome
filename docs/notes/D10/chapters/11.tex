@@ -1,0 +1,199 @@
+\chapter[Local compactness and compactifications]{Local compactness, proper maps, and compactifications}\label{ch:d10-11}
+\source{MUN \S\S29,38 and exercise 26.12, including exercises 29.1,29.5,38.10; WIL \S\S18--19; STE Examples 110--111.}
+
+\section{Compact neighborhoods}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}\label{d10:11:local-compactness}\mgFlag{106}\mgRule \mgWork{106}
+A space is \emph{locally compact} if each point has a compact neighborhood: a compact set containing an open set containing the point. Neither compactness nor local compactness includes a separation axiom. A Hausdorff locally compact space will be called LCH.
+The pointwise requirement is Lean's
+\texttt{WeaklyLocallyCompactSpace}. Arbitrarily small compact
+neighborhoods suffice. For Hausdorff spaces the converse is proved
+below. A space is $\sigma$-compact when it admits a countable
+cover by compact subsets. Use repetitions of the empty set to complete a finite or empty cover to a sequence. The empty space is LCH and $\sigma$-compact, since there are no local tests and the empty compact cover suffices.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Shrinking in an LCH space]\label{d10:11:compact-shrinking}\mgFlag{107}\mgRule
+If $X$ is LCH, $x\in U$, and $U$ is open, there is an open $V$ such that
+\[
+ x\in V\subseteq\cl_X V\subseteq U,\qquad \cl_X V\text{ is compact}.
+\]
+More generally, if $C\subseteq U$ is compact, there is such a $V$ with $C\subseteq V$. In particular $X$ is regular.
+\end{lemma}
+\begin{proof}\mgWork{107}
+Choose a compact neighborhood $K$ of $x$ and an open $O$ with $x\in O\subseteq K$. A compact subset of a Hausdorff space is closed by \cref{d10:05:compact-hausdorff}, and the compact Hausdorff space $K$ is regular by \cref{d10:07:compact-normal,d10:07:hierarchy}. Shrink inside $K$ to a relatively open set $W$ with $x\in W$ and $\cl_K W\subseteq O\cap U$. Write $W=K\cap G$ with $G$ open in $X$, and put $V=G\cap O$. Then $V$ is open in $X$, contains $x$, and is contained in $W$. Since $K$ is closed, $\cl_X V\subseteq\cl_K W\subseteq U$; it is a closed subset of the compact set $K$. For compact $C$, choose finitely many such $V_x$ covering $C$ and take their union. Its closure is the finite union of their compact closures and remains inside $U$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Subspaces and exhaustions]\label{d10:11:exhaustion}\mgFlag{108}\mgRule
+Closed subspaces of a locally compact space are locally compact. Open subspaces of an LCH space are LCH. An LCH space $X$ is $\sigma$-compact if and only if it has compact sets $(K_n)_{n\geq1}$ with
+\[
+ K_n\subseteq\Int_X K_{n+1},\qquad X=\bigcup_{n\geq1}K_n.
+\]
+For such an exhaustion every compact subset of $X$ is contained in some $K_n$.
+\end{proposition}
+\begin{proof}\mgWork{108}
+For closed $A\subseteq X$, intersect a compact neighborhood $K$ of $a$ with $A$: $K\cap A$ is closed in $K$, hence compact, and is a neighborhood in $A$. For open $A$ in an LCH space, apply \cref{d10:11:compact-shrinking} inside $A$; the resulting compact closure is a compact neighborhood in $A$.
+
+An exhaustion plainly gives a countable compact cover. Conversely write $X=\bigcup_{n\geq1}C_n$ with $C_n$ compact. Set $K_0=\varnothing$. Given $K_{n-1}$, cover $K_{n-1}\cup C_n$ by finitely many open sets with compact closures and let $K_n$ be the union of those closures. This gives $K_{n-1}\cup C_n\subseteq\Int K_n$. The construction also works when the set being covered is empty, using the empty union. The last assertion about containing compact sets needs only the displayed nesting and covering properties, with no separation or local hypothesis. Indeed the increasing open sets $\Int K_{n+1}$ cover $X$. A compact set has a finite subcover from them and consequently lies in one $K_n$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}\label{d10:11:rationals}\mgFlag{109}\mgRule \mgWork{109}
+The space $\Q$ is not locally compact. If a compact neighborhood $K$ of $q$ existed, it would contain $(q-r,q+r)\cap\Q$ for some $r>0$. Inclusion into $\R$ maps $K$ to a compact, hence closed subset of $\R$. Density of the rationals would force $K$ to contain the entire real interval $[q-r/2,q+r/2]$, contradicting $K\subseteq\Q$. Here $\R$ is Hausdorff with compact neighborhoods $[x-1,x+1]$ and the rational inclusion embeds the restricted Euclidean metric space. Thus even a metrizable subspace of an LCH space need not be locally compact.
+\end{example}
+
+\section{Two uses of the word proper}
+
+\begin{definition}\label{d10:11:proper} {\small\sffamily\color{MGgreen}\mgSee{106}.}\enspace
+A continuous map $f:X\to Y$ is \emph{proper} here if $f^{-1}(K)$ is compact for every compact $K\subseteq Y$. A continuous closed map with compact fibers is often called a \emph{perfect map}. The following result gives a sufficient hypothesis on the target for these definitions to coincide.
+In the formal terminology \texttt{IsProperMap} has the
+continuous, closed, compact-fiber characterization. Thus it
+always implies properness as used here. The converse below
+takes an LCH target.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Proper and perfect maps]\label{d10:11:proper-perfect}\mgFlag{110}\mgRule
+Every continuous closed map with compact fibers is proper, without separation assumptions. Conversely, a continuous proper map into an LCH space is closed and has compact fibers. The source need not be Hausdorff in either assertion.
+\end{theorem}
+\begin{proof}\mgWork{110}
+Suppose first that $f$ is closed and each $f^{-1}(y)$ is compact. Let $K\subseteq Y$ be compact and let $\mathcal U$ be an open cover of $f^{-1}(K)$ by sets open in $X$; any relative open cover can be represented this way. For $y\in K$, choose a finite subfamily whose union $U_y$ covers $f^{-1}(y)$, allowing an empty subfamily if the fiber is empty. Closedness gives the open neighborhood
+\[
+ V_y=Y\setminus f(X\setminus U_y)
+\]
+of $y$, and $f^{-1}(V_y)\subseteq U_y$. Finitely many $V_y$ cover $K$, and the associated finitely many members of $\mathcal U$ cover $f^{-1}(K)$.
+
+Now suppose $f$ is proper and $Y$ is LCH. Singleton sets are compact, so fibers are compact. Let $F$ be closed in $X$ and $y\notin f(F)$. Choose a compact neighborhood $K$ of $y$. The set $F\cap f^{-1}(K)$ is closed in the compact space $f^{-1}(K)$, hence compact. Its image $D$ is compact and therefore closed in the Hausdorff space $Y$. The open set $\Int K\setminus D$ contains $y$ and misses $f(F)$: any point of $f(F)$ lying in $K$ belongs to $D$. Thus $f(F)$ is closed.
+\end{proof}
+
+\begin{proposition}\label{d10:11:proper-calculus} {\small\sffamily\color{MGgreen}\mgSee{110}.}\enspace
+Composites of proper maps are proper. A closed inclusion is proper. A continuous map from a compact space to a Hausdorff space is proper. A proper map to a compact space has compact domain.
+\end{proposition}
+\begin{proof}
+For a composite use $(g\circ f)^{-1}(K)=f^{-1}(g^{-1}(K))$. For a closed inclusion, the relevant preimage is the intersection of a compact set with a closed set. For the third assertion, a compact subset of the Hausdorff target is closed, so its inverse image is closed in the compact domain. The last assertion applies the definition to the entire target.
+In particular any closed embedding is proper, since it is the
+composite of a homeomorphism onto its image and a closed inclusion.
+A homeomorphism is proper by continuity of the inverse.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}\label{d10:11:proper-boundary}\mgFlag{111}\mgRule \mgWork{111}
+The identity from a two-point discrete space to the two-point indiscrete space is continuous and proper, because every subset of its domain is finite and compact. It is not closed. Thus properness alone does not imply closedness without hypotheses on the target. Also, compact domain alone is insufficient for properness: the map from $[0,1]$ to the two-point indiscrete space sending $0$ to $0$ and every positive point to $1$ is continuous, but the compact singleton $\{1\}$ has inverse image $(0,1]$, whose open cover $\{(1/n,2)\cap(0,1]:n\geq1\}$ has no finite subcover.
+In the first example a singleton has closed preimage in the
+discrete source but its image as a source singleton fails to be
+closed in the target. In the second, given $x>0$ take $n>1/x$.
+The cover is increasing and a nonempty finite subfamily of
+largest index $N$ misses $1/N$.
+\end{example}
+
+\section{Adjoining one point}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The Alexandroff construction]\label{d10:11:one-point}\mgFlag{112}\mgRule
+Let $X$ be any space and let $X^+=X\sqcup\{\infty\}$.
+Declare its open sets to be the open subsets of $X$ and the sets
+\[
+ X^+\setminus K\quad(K\subseteq X\text{ closed and compact in }X).
+\]
+This is a compact topology, with $X$ an open subspace carrying
+its given topology. The point $\infty$ is isolated precisely when
+$X$ is compact, so $X$ is dense in $X^+$ precisely when $X$ is
+noncompact. For $X=\varnothing$ the extension is a singleton.
+If $X$ is LCH the topology is Hausdorff, and is the unique
+compact Hausdorff topology on $X^+$ inducing that of $X$.
+
+Conversely, if $X$ is the complement of one point in a compact Hausdorff space, then $X$ is LCH and that space has this topology.
+\end{theorem}
+\begin{proof}\mgWork{112}
+When $X$ is Hausdorff any compact subset is automatically closed. In general we require both properties of $K$. The formal open-set theorem for LCH spaces uses the shorter condition that $K$ be compact. The construction itself uses the general one-point topology. Finite intersections of the displayed neighborhoods of infinity correspond to finite unions of compact sets. Intersecting such a neighborhood with an open subset of $X$ is open in $X$. For an arbitrary union containing infinity, select one constituent $X^+\setminus K_0$. The complement of the union is a closed subset of $K_0$, hence compact: relative to $X$ it is the intersection of closed compact complements and closed complements of ordinary open sets. These observations prove the topology axioms and the subspace assertion.
+
+Any open cover has a member containing infinity, with compact complement $K$. Finitely many additional members cover $K$, so $X^+$ is compact. The point infinity lies outside $\cl X$ precisely when its singleton is open, which happens precisely when $X$ is compact.
+Now suppose $X$ is LCH. Distinct points of $X$ have disjoint
+open neighborhoods. To separate $x$ from infinity choose an
+open $U$ and compact $K$ with $x\in U\subseteq K$. Then
+$U$ and $X^+\setminus K$ are disjoint open neighborhoods.
+For the converse, write $Z\setminus X=\{p\}$ with $Z$ compact Hausdorff. The singleton is closed, so $X$ is open. It is LCH by the open-subspace part of \cref{d10:11:exhaustion}, since $Z$ is compact and Hausdorff. The complement in $Z$ of an open neighborhood of $p$ is compact and contained in $X$. Conversely, each compact subset of $X$ is compact in $Z$ and thus closed in $Z$. These two facts identify exactly the neighborhoods of $p$ and prove uniqueness.
+Equivalently, given an embedding $f:X\to Z$ onto $Z\setminus\{p\}$,
+the homeomorphism $X^+\to Z$ acts as $f$ on $X$ and sends
+$\infty$ to $p$.
+\end{proof}
+
+\begin{definition}\label{d10:11:compactification} {\small\sffamily\color{MGgreen}\mgSee{106}, \mgSee{112}.}\enspace
+A \emph{Hausdorff compactification} of $X$ is an embedding $i:X\to K$ into a compact Hausdorff space with dense image. We permit $K=i(X)$, including $X=K=\varnothing$. Thus $X^+$ is a compactification in this sense exactly for noncompact LCH $X$; the construction still exists when $X$ is compact, but then is not a dense compactification.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Extension at infinity]\label{d10:11:proper-infinity}\mgFlag{113}\mgRule
+For a continuous map $f:X\to Y$ between LCH spaces, define $f^+:X^+\to Y^+$ by $f^+|_X=f$ and $f^+(\infty)=\infty$. Then $f^+$ is continuous exactly when $f$ is proper. In particular every homeomorphism extends to the one-point constructions.
+\end{proposition}
+\begin{proof}\mgWork{113}
+If $f$ is proper, the inverse image of $Y^+\setminus K$ is $X^+\setminus f^{-1}(K)$ and is open; inverse images of open subsets of $Y$ are open in $X$ and hence in $X^+$. Conversely, if $f^+$ is continuous, for compact $K\subseteq Y$ its inverse image $f^{-1}(K)$ is closed in the compact space $X^+$ and therefore compact. Restricting the topology to $X$ preserves that compactness. The underlying formula for $f^+$ makes sense for any set map. A homeomorphism and its inverse preserve both compactness and closedness. Hence even for arbitrary spaces their extensions are continuous by the open-set description, and are mutually inverse on both the old points and the new point.
+\end{proof}
+
+\section{The Stone--\v Cech compactification}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Evaluation cubes]\label{d10:11:evaluation-embedding}\mgFlag{114}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{097}.}\enspace \mgWork{114}
+For any space $X$, put $I_X=C(X,[0,1])$ and
+\[
+ e_X:X\longrightarrow[0,1]^{I_X},\qquad e_X(x)_u=u(x).
+\]
+Each coordinate is continuous, so $e_X$ is continuous and its corestriction to $\beta X=\cl e_X(X)$ is continuous with dense range. The closure is compact Hausdorff for any $X$ as a closed subspace of a compact Hausdorff cube. The corestriction is an embedding for Tychonoff $X$ by \cref{d10:10:tychonoff-cube}. A compact Hausdorff space is Tychonoff by \cref{d10:07:compact-normal,d10:07:urysohn}, and its evaluation image is compact and hence closed in its Hausdorff cube.
+\end{definition}
+For any continuous $f:X\to Y$ the coordinate formula
+$(\beta f(t))_g=t_{g\circ f}$ for $g\in I_Y$ gives a continuous
+map between the ambient cubes. On evaluation points it sends
+$e_X(x)$ to $e_Y(f(x))$, so continuity carries $\beta X$ into
+$\beta Y$. For the identity it preserves every coordinate, and
+for $h:Y\to Z$ we have $(u\circ h)\circ f=u\circ(h\circ f)$
+in every coordinate $u\in I_Z$. This verifies the two functorial
+identities even before imposing a separation axiom.
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Construction and universal property]\label{d10:11:stone-cech}\mgFlag{115}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{114}.}\enspace
+For Tychonoff $X$, let
+\[
+ \beta X=\cl_{[0,1]^{I_X}} e_X(X).
+\]
+Then $(\beta X,e_X)$ is a Hausdorff compactification. For every compact Hausdorff $H$ and continuous $f:X\to H$, there is a unique continuous $\bar f:\beta X\to H$ with $\bar f e_X=f$. This property determines the compactification up to a unique homeomorphism fixing $X$. A space has a Hausdorff compactification if and only if it is Tychonoff.
+\end{theorem}
+\begin{proof}\mgWork{115}
+The product theorem \cref{d10:05:tychonoff} makes the cube compact; it is Hausdorff by coordinate separation. Its closed subspace $\beta X$ is compact Hausdorff, and \cref{d10:10:tychonoff-cube} gives the dense embedding. Product compactness is the choice-dependent step of this construction.
+
+For the extension, embed $H$ by $e_H$ in its cube. Define
+\[
+ T:[0,1]^{I_X}\longrightarrow[0,1]^{I_H},\qquad
+ T(t)_v=t_{v\circ f}\quad(v\in I_H).
+\]
+Every coordinate of $T$ is a projection, so $T$ is continuous, and $Te_X=e_Hf$. A continuous map sends the closure of a set into the closure of its image: if an open neighborhood of its image missed that image set, its inverse image would contradict being in the original closure. Thus
+\[
+ T(\beta X)\subseteq\cl(e_Hf(X))\subseteq e_H(H),
+\]
+the last inclusion holding because $e_H(H)$ is closed. Set $\bar f=e_H^{-1}T|_{\beta X}$. If $H$ is empty the existence of $f$ forces $X$ and $\beta X$ empty, and the assertion holds with the unique empty map.
+
+Two continuous maps from a space into a Hausdorff space that agree on a dense subset agree everywhere: their equalizer is closed, since any unequal pair of values has disjoint neighborhoods whose inverse images give an open set in the complement of the equalizer. This proves uniqueness. If another compactification has the same property, extend the two dense embeddings in both directions. Both composites restrict to the identity on the dense image of $X$ and hence equal the corresponding identity maps. They are inverse homeomorphisms.
+
+Finally, a subspace of a Tychonoff space is Tychonoff. Indeed, for a point $a$ and a relatively closed set $F$ in a subspace $A$, write $F=A\cap D$ with $D$ closed in the ambient space and $a\notin D$, and restrict a function separating $a$ from $D$. Hausdorffness is also inherited. Thus a Hausdorff compactification forces $X$ Tychonoff; the converse is the construction just given.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}\label{d10:11:beta-consequences}\mgFlag{116}\mgRule
+Let $X$ be Tychonoff. Every bounded continuous real-valued function on $X$ extends uniquely to $\beta X$. Every Hausdorff compactification of $X$ is a continuous image of $\beta X$ by a map fixing $X$. A continuous map $f:X\to Y$ between Tychonoff spaces extends uniquely to a continuous map $\beta f:\beta X\to\beta Y$, and
+\[
+ \beta(\id_X)=\id_{\beta X},\qquad \beta(g\circ f)=\beta g\circ\beta f.
+\]
+If $X$ is compact Hausdorff, $e_X(X)=\beta X$; if $X$ is empty, $\beta X$ is empty.
+\end{corollary}
+\begin{proof}\mgWork{116}
+A bounded real function takes its values in a compact interval; apply the universal property to that interval. Any two continuous real-valued extensions coincide since the equalizer is closed by Hausdorffness of $\R$ and contains a dense subset. For a compactification $i:X\to K$, extend $i$. The image of the extension is compact and therefore closed in $K$, and contains the dense set $i(X)$, so is all of $K$. To define $\beta f$, extend $e_Yf$. The two displayed identities follow from uniqueness after restriction to the dense copy of the domain. A compact cube image is already closed, giving the last assertions.
+\end{proof}
+
+\begin{remark}\label{d10:11:compactification-scope}
+The construction concerns bounded continuous coordinates, not extensions of arbitrary unbounded functions. The remainder of $\beta\N$, cardinalities of remainders, and the lattice of all compactifications are not adopted here. Examples 110--111 of STE demonstrate how much more complicated this remainder can be than the single point in the Alexandroff construction.
+\end{remark}
+
+%
+
+
+%

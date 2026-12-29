@@ -1,0 +1,495 @@
+\chapter{Approximation, Projection, and Regularization}
+\label{fa2:p5:approximation-chapter}
+
+\section{Norm, strong, and collectively compact approximation}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Uniform convergence on compact sets]\label{fa2:p5:compact-uniform-convergence}\mgFlag{439}\mgRule
+%
+For bounded linear maps $T_n:X\to Y$ between normed spaces,
+if their norms are uniformly bounded and $T_n$ converges
+pointwise to $T$, then convergence is uniform on every compact
+subset of $X$. If $X$ is Banach and pointwise convergence is given,
+uniform boundedness of the sequence follows automatically.
+For bounded linear maps $A,A_n$ between Banach spaces,
+if $A$ is bijective and
+$\pvnorm{A^{-1}(A_n-A)}<1$, then $A_n$ is invertible, with the
+usual Neumann inverse and quantitative inverse-difference bound.
+\end{lemma}
+\begin{proof}
+\mgWork{439}For compact $K$ choose a finite $\varepsilon$-net.
+The common norm bound controls the error between a point and its
+net point, and convergence on finitely many net points controls
+the remaining error. The pointwise limit is linear by passage
+to the limit in linear combinations and is bounded by the same
+bound. The second assertion is uniform boundedness from Part I.
+By the bounded inverse theorem $A^{-1}$ is continuous.
+Put $D=A^{-1}(A_n-A)$ and $\theta=\|D\|<1$. Factoring
+$A_n=A(I+D)$ gives
+\[
+ A_n^{-1}=\sum_{j\ge0}(-D)^j A^{-1},\qquad
+ \|A_n^{-1}\|\le\frac{\|A^{-1}\|}{1-\theta},\qquad
+ \|A_n^{-1}-A^{-1}\|\le\frac{\theta\|A^{-1}\|}{1-\theta}.
+\]
+The last estimate sums the series from $j=1$. Direct multiplication
+also gives $A_n^{-1}-A^{-1}=A_n^{-1}(A-A_n)A^{-1}$.
+%
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Collectively compact stability]\label{fa2:p5:collective-compact}\mgFlag{800}\mgRule
+%
+Let $K_n:X\to X$ be bounded linear maps on a Banach space.
+Suppose they are collectively compact, meaning
+the union of their images of the unit ball has compact closure.
+Suppose $K_nx\to Kx$ for every $x$, and $I-K$ is injective.
+Then $K$ is compact, $I-K$ is invertible, and for large $n$,
+$I-K_n$ is invertible with uniformly bounded inverses.
+If $u_n-K_nu_n=f_n$, $u-Ku=f$, then
+\[
+ \pvnorm{u_n-u}\le C\bigl(\pvnorm{(K_n-K)u}+
+                                      \pvnorm{f_n-f}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+\mgWork{800}The collective compact closure contains $K$ of the unit ball,
+so $K$ is compact. Pointwise boundedness and uniform boundedness
+give $\sup_n\pvnorm{K_n}<\infty$. The previous lemma, on the
+collective compact closure, gives
+$\pvnorm{(K_n-K)K_n}\to0$ and $\pvnorm{(K_n-K)K}\to0$.
+Fredholm gives $R=(I-K)^{-1}$.
+Put $B_n=I+RK_n$ and $S_n=R(K_n-K)K_n$. Direct multiplication
+using $R-I=RK$ gives
+$B_n(I-K_n)=I-S_n$. For large $n$, $\pvnorm{S_n}<1$,
+so $I-K_n$ is injective. Each $K_n$ is compact, hence Fredholm
+makes it surjective. Its inverse is
+$(I-S_n)^{-1}B_n$, uniformly bounded by
+$(1+\pvnorm{RK_n})/(1-\pvnorm{S_n})$.
+Subtract the two equations and apply this inverse to obtain the
+displayed estimate. Strong convergence alone would not justify
+this inverse conclusion; collective compactness is exactly the
+additional uniform compactness used in the proof.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The spectral-radius criterion for iteration]\label{fa2:p5:iteration-radius}\mgFlag{859}\mgRule
+%
+For bounded $T$ on a complex Banach space,
+$r(T)<1$ is equivalent to $\pvnorm{T^n}\to0$ and to the existence
+of $0\le C<\infty$, $0\le q<1$ with $\pvnorm{T^n}\le Cq^n$.
+It gives geometric convergence of $x_{n+1}=Tx_n+b$
+to $(I-T)^{-1}b$, uniformly on bounded sets of initial errors.
+Pointwise convergence $T^nx\to0$ for every
+%
+%
+$x$ is weaker and does not require $r(T)<1$.
+\end{proposition}
+\begin{proof}
+\mgWork{859}Choose $r(T)<q<1$ in the spectral-radius formula; for large $n$,
+$\pvnorm{T^n}^{1/n}<q$, and absorb finitely many initial powers
+in $C$. Conversely if $\pvnorm{T^n}\to0$, some power has norm
+less than one, so $r(T)\le\pvnorm{T^m}^{1/m}<1$.
+The geometric bound implies decay and makes $\sum T^n$ converge
+to a two-sided inverse of $I-T$ by telescoping. Hence the fixed
+point $x_*$ is unique. The iteration error is $T^n(x_0-x_*)$,
+bounded by $CRq^n$ for $\|x_0-x_*\|\le R$. In the zero space
+take radius zero and $q=1/2$.
+On $\ell^2$ the left shift has powers tending strongly to zero
+by the tail norm, but every power has norm one and its spectrum
+is the closed unit disk. Indeed the vectors $(1,z,z^2,\ldots)$
+give all $|z|<1$ as eigenvalues and the norm bound excludes
+$|z|>1$. Thus strong convergence alone does not imply this
+uniform estimate.
+%
+\end{proof}
+
+\section{General projection and the coercive Hilbert case}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Abstract projection criterion]\label{fa2:p5:projection-method}\mgFlag{440}\mgRule
+%
+Let $A:X\to Y$ be bounded and injective between Banach spaces.
+Let finite-dimensional $X_n\subset X$, $Y_n\subset Y$ have the
+same dimension, let $P_n:Y\to Y_n$ be bounded projections, and
+assume $\operatorname{dist}(x,X_n)\to0$ for every $x$.
+Suppose $P_nA|_{X_n}$ is invertible for all sufficiently large $n$.
+Then the projection method converges for every exact datum $Ax$
+if and only if
+\[
+ Q_n=(P_nA|_{X_n})^{-1}P_nA:X\to X_n
+ \quad\hbox{have uniformly bounded norms}.
+\]
+In that case
+$\pvnorm{Q_nx-x}\le(1+\sup\pvnorm{Q_n})\operatorname{dist}(x,X_n)$.
+This does not assert stability for arbitrary noisy data unless the
+maps $(P_nA|_{X_n})^{-1}P_n$ themselves are uniformly bounded.
+\end{theorem}
+\begin{proof}
+\mgWork{440}Set both auxiliary maps to zero at any noninvertible initial
+stages. Take all bounds and suprema on the specified invertible
+tail. At every invertible stage put $R_n=(P_nA|_{X_n})^{-1}P_n$.
+Then $R_nf$ is the unique element of $X_n$ solving
+$P_nAx_n=P_nf$, and $Q_n=R_nA$. When the common dimension is
+zero these maps vanish and the unique candidate is zero.
+The inclusion $X_n\to X$ preserves norms, so we can subtract
+values in $X$ and apply uniform boundedness there.
+$Q_n$ is the identity on $X_n$, so for every $v_n\in X_n$,
+$Q_nx-x=(Q_n-I)(x-v_n)$. This proves sufficiency and the error
+bound by taking the infimum. Necessity follows from uniform
+boundedness applied to pointwise convergence of the bounded maps
+$Q_n$ on the Banach domain, considering only the invertible tail.
+Uniform Lipschitz stability on data is equivalent to
+$\sup_n\|R_n\|<\infty$ on that tail, by linearity and by taking
+one input zero. For arbitrary $f$ the error bound for exact data
+acquires the additional term $\|R_n\|\|f-Ax\|$ by subtraction.
+A bound on $R_nA$ alone controls errors measured in the source
+norm, which can be much larger than the data norm.
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Compact second-kind projection]\label{fa2:p5:second-kind-projection}\mgFlag{801}\mgRule
+%
+If $K$ is compact, $I-K$ injective, and bounded projections
+$P_n:X\to X_n$ converge strongly to $I$, then
+$u_n-P_nKu_n=P_nf$ has a unique solution in $X_n$ for large $n$,
+and $u_n\to u=(I-K)^{-1}f$.
+\end{corollary}
+\begin{proof}\mgWork{801}
+Uniform boundedness and compact-uniform convergence give
+$\pvnorm{P_nK-K}\to0$. The inverse perturbation lemma makes
+$I-P_nK$ invertible with uniformly bounded inverses.
+For a right side in $X_n$ its solution satisfies
+$u_n=P_nf+P_nKu_n\in X_n$. Subtract the equations:
+$u_n-u=(I-P_nK)^{-1}(P_n-I)u$, using $f=u-Ku$.
+This tends to zero, and also gives a best-approximation bound
+since $(P_n-I)u=(P_n-I)(u-v)$ for any $v\in X_n$.
+The constant multiplying the best error is $C(1+M)$ if the
+inverses on the tail are bounded by $C$ and $\|P_n\|\le M$.
+\end{proof}
+
+\mgSet{\mgFlag{761}\mgRule Galerkin orthogonality and the error estimate\\*\mgFlag{762}\mgRule Ritz minimization and nonnested trial spaces}
+\begin{theorem}[Galerkin, C\'ea, and Ritz]\label{fa2:p5:galerkin}\label{fa2:p5:cea}\label{fa2:p5:ritz}
+%
+Let $a(v,u)$ on a Hilbert space be conjugate-linear in $v$,
+linear in $u$, bounded by $M\pvnorm v\pvnorm u$, and satisfy
+$\operatorname{Re}a(u,u)\ge\alpha\pvnorm u^2$, $\alpha>0$.
+For continuous anti-linear data $F$, let $u$ be its Lax--Milgram
+solution. On every closed trial subspace $H_n$ there is a unique
+Galerkin solution, and
+\[
+ a(v_n,u-u_n)=0,
+ \qquad \pvnorm{u-u_n}\le(M/\alpha)
+                    \inf_{v_n\in H_n}\pvnorm{u-v_n}.
+\]
+If $a$ is Hermitian, $u_n$ is its energy orthogonal projection,
+and the error is exactly the minimum energy distance. Approximation
+of every vector by the trial spaces implies convergence; a dense
+union alone is not sufficient without eventual approximation.
+\end{theorem}
+\begin{proof}
+\mgWork{761}The restricted form has the same constants and its subspace is
+complete; Part II's Lax--Milgram theorem gives existence and the
+bound $\|u_n\|\le\|F\|/\alpha$. Subtraction gives the displayed test-slot orthogonality.
+With $e=u-u_n$ and $v_n\in H_n$,
+$a(e,e)=a(u-v_n,e)$ because $v_n-u_n$ is a permitted test.
+Coercivity, boundedness, and cancellation of $\pvnorm e$ give
+the estimate, treating $e=0$ separately.
+\mgWork{762}For Hermitian $a$, it is a complete inner product equivalent to
+the original one, since
+$\sqrt\alpha\|x\|\le\sqrt{\operatorname{Re}a(x,x)}
+\le\sqrt M\|x\|$. Orthogonality and Pythagoras give exact energy
+minimization, with equality for a competitor only if it equals $u_n$. The error estimate proves convergence whenever
+the infimum tends to zero. For failure of the weaker condition,
+in $\ell^2$ take $H_{2n}=\operatorname{span}(e_1,\ldots,e_n)$
+and $H_{2n-1}=\{0\}$ for $n\ge1$, with $H_0=\{0\}$.
+Take the usual inner product and $F(v)=\langle v,e_1\rangle$.
+Their union is dense, but the exact solution $e_1$ is recovered
+only at the positive even indices. Every odd-stage error is one.
+For a finite basis write $u_n=\sum_j c_j\phi_j$. Testing with
+$\phi_i$ gives $\sum_j a(\phi_i,\phi_j)c_j=F(\phi_i)$, and
+conjugate linearity in the test extends these equations back to
+every test. A homogeneous solution vanishes by testing against
+itself and using coercivity. Thus the square matrix is invertible,
+including the empty matrix on a zero-dimensional trial space.
+%
+%
+\end{proof}
+
+\section{Regularization and the minimum-norm target}
+
+\mgSet{\mgFlag{904}\mgRule Tikhonov minimizers and the regularizer norm\\*\mgFlag{905}\mgRule Exact-data and noisy-data convergence}
+\begin{theorem}[Tikhonov for every bounded Hilbert operator]\label{fa2:p5:tikhonov}
+%
+Let $A:H\to G$ be bounded and linear between Hilbert spaces,
+$\alpha>0$, and $f\in G$.
+The functional
+$\pvnorm{Ax-f}^2+\alpha\pvnorm x^2$ has a unique minimizer
+\[
+ x_\alpha=R_\alpha f,
+ \quad R_\alpha=(\alpha I+A^*A)^{-1}A^*,
+ \quad \pvnorm{R_\alpha}\le\frac1{2\sqrt\alpha}.
+\]
+For exact solvable data $f=Ax^\dagger$, with
+$x^\dagger\perp\ker A$, $x_\alpha\to x^\dagger$.
+If $\pvnorm{f^\delta-f}\le\delta$, convergence remains true for
+positive $\alpha(\delta)$ when
+$\alpha(\delta)\to0$ and $\delta/\sqrt{\alpha(\delta)}\to0$.
+\end{theorem}
+\begin{proof}
+\mgWork{904}The bounded form associated with $\alpha I+A^*A$ is coercive,
+so it is invertible by Lax--Milgram. Solve
+$(\alpha I+A^*A)x_\alpha=A^*f$. Expanding the functional
+at its normal-equation solution gives
+$\pvnorm{A(x-x_\alpha)}^2+\alpha\pvnorm{x-x_\alpha}^2$
+plus its minimum value; the cross term vanishes. This proves
+existence and uniqueness by an exact identity.
+Put $B=A^*A$. The positive continuous calculus gives
+$\pvnorm{R_\alpha}^2
+=\pvnorm{B(\alpha+B)^{-2}}\le1/(4\alpha)$.
+\mgWork{905}Also $R_\alpha A=B/(\alpha+B)$ is a contraction, zero on
+$\ker A$, and converges strongly to the identity on its
+perpendicular complement. To see the last claim without assuming
+compactness, for $x=Bz$ its error has norm at most
+$\alpha\pvnorm z$; such vectors are dense in
+$(\ker B)^\perp$, and the contraction bound extends the convergence.
+Thus exact-data convergence holds. For any data $f,g$ and target
+$x$, linearity gives $R_\alpha g-x=(R_\alpha f-x)+R_\alpha(g-f)$.
+Add the noise estimate
+$\pvnorm{R_\alpha(f^\delta-f)}\le\delta/(2\sqrt\alpha)$.
+The minimum-norm condition is essential; no regularization can
+recover an unobservable component in $\ker A$ from $f$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[A source condition and its converse]\label{fa2:p5:tikhonov-rate}\mgFlag{906}\mgRule
+%
+For exact data and $x^\dagger\perp\ker A$,
+$x^\dagger\in\operatorname{ran}(A^*A)$ implies
+$\pvnorm{x_\alpha-x^\dagger}\le\alpha\pvnorm w$ when
+$x^\dagger=A^*Aw$. Conversely an $O(\alpha)$ exact-data error
+implies that range condition.
+\end{proposition}
+\begin{proof}\mgWork{906}
+The bias is $-\alpha(\alpha+B)^{-1}x^\dagger$.
+On $x^\dagger=Bw$ the contraction $B/(\alpha+B)$ gives the bound.
+Conversely boundedness of
+$z_\alpha=(\alpha+B)^{-1}x^\dagger$ gives a weakly convergent
+subsequence $z_\alpha\rightharpoonup w$ as $\alpha\to0$.
+Since $Bz_\alpha=x^\dagger-\alpha z_\alpha\to x^\dagger$
+in norm, weak continuity gives $Bw=x^\dagger$.
+This proves necessity, not just the easy sufficient rate estimate.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Singular filters and cutoff]\label{fa2:p5:spectral-regularization}\mgFlag{954}\mgRule
+%
+For compact $A$ with singular system, let
+$R_\eta f=\sum_j\psi_\eta(\sigma_j)\langle f_j,f\rangle e_j$.
+Assume for every parameter
+$C_\eta=\sup(\{0\}\cup\{|\psi_\eta(\sigma_j)|:j\})<\infty$,
+a common finite bound on $|\sigma_j\psi_\eta(\sigma_j)|$, and
+$\sigma_j\psi_\eta(\sigma_j)\to1$ for every fixed $j$ as $\eta\downarrow0$.
+%
+%
+Then $R_\eta Ax^\dagger\to x^\dagger$ for the minimum-norm
+solution, and noisy convergence holds if
+$\eta\to0$ and $\delta C_\eta\to0$.
+For spectral cutoff $\psi_\varepsilon(\sigma)=\sigma^{-1}
+1_{\{\sigma\ge\varepsilon\}}$, $C_\varepsilon\le1/\varepsilon$.
+\end{theorem}
+\begin{proof}
+\mgWork{954}The auxiliary sum is taken as zero if nonsummable, and the
+auxiliary real supremum as zero for an unbounded set. Here
+boundedness of the filter values on the singular system is
+assumed. Bessel gives convergence and operator norm at most
+$C_\eta$, the least nonnegative upper bound.
+On exact data the squared error is the sum of
+$|\sigma_j\psi_\eta(\sigma_j)-1|^2
+|\langle e_j,x^\dagger\rangle|^2$.
+If $B$ is the common multiplier bound then $(1+B)^2$ times the
+summable squared coefficients dominates this sum. Dominated
+convergence proves the claim, and noise of norm at most $\delta$
+adds at most $\delta C_\eta$. The proof works along any parameter
+filter with the indicated coordinate limits and with any
+nonnegative upper bounds in place of the least ones. Indeed,
+first discard a uniformly small summable tail, then take limits
+on a finite set. For positive parameters the limit at zero is
+the ordinary right limit, approached for example by $1/(n+1)$. For the zero operator the series is
+empty and the minimum-norm exact solution is zero.
+%
+For cutoff the multiplier is either zero or one on the exact
+coefficients, so all hypotheses hold. The Tikhonov filter
+$\psi_\alpha(\sigma)=\sigma/(\alpha+\sigma^2)$ has
+$C_\alpha\le1/(2\sqrt\alpha)$ by $\alpha+\sigma^2\ge2\sqrt\alpha\,\sigma$.
+Its exact multiplier is bounded by one and tends to one at every
+positive singular value. Thus cutoff and Tikhonov use respectively
+$\delta/\varepsilon\to0$ and $\delta/\sqrt\alpha\to0$ as sufficient
+noise conditions together with vanishing filter parameter.
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{723}\mgRule Moment projections and exact-data approximation\\*\mgFlag{955}\mgRule Finite-stage stability and slow regularization}
+\begin{theorem}[Moment projection as regularization]\label{fa2:p5:moment-regularization}
+%
+Let $A:X\to Y$ be bounded between Hilbert spaces. Let $Y_n$ be
+nested finite-dimensional subspaces of $(\ker A^*)^\perp$
+with union dense there, and put $X_n=A^*Y_n$.
+For solvable $f=Ax^\dagger$, with $x^\dagger\perp\ker A$, the equations
+$P_{Y_n}Ax_n=P_{Y_n}f$, $x_n\in X_n$, have a unique solution,
+and $x_n=P_{X_n}x^\dagger\to x^\dagger$.
+For noisy data the error is at most
+$\operatorname{dist}(x^\dagger,X_n)+\delta/\beta_n$, where
+$\beta_n>0$ is the smallest singular value of
+$P_{Y_n}A|_{X_n}$ when $Y_n\ne0$. In zero-dimensional stages
+the solution and the noise term are both zero, so no singular
+value is needed (equivalently set $1/\beta_n=0$ there).
+A choice $n(\delta)\to\infty$ with
+$\delta/\beta_{n(\delta)}\to0$ is a regularization.
+\end{theorem}
+\begin{proof}
+\mgWork{723}$A^*$ is injective on $Y_n$. The matrix of $P_{Y_n}AA^*$
+has quadratic form $\pvnorm{A^*y}^2>0$ for nonzero $y\in Y_n$,
+so it is invertible. Since $A^*:Y_n\to X_n$ is bijective,
+$P_{Y_n}A:X_n\to Y_n$ is bijective too, including at a zero
+stage. The same reasoning applies to any single such finite
+subspace. For data $Ax$ from any $x$ the constraint is
+$x_n=P_{X_n}x$, by the following orthogonality argument.
+For the given $x^\dagger$ the constraint says precisely
+$\langle A^*y,x_n-x^\dagger\rangle=0$ for every $y\in Y_n$;
+hence $x_n$ is its orthogonal projection.
+The union of $A^*Y_n$ is dense in
+$\overline{\operatorname{ran}A^*}=(\ker A)^\perp$ by continuity
+and the density assumption, so the projections converge.
+\mgWork{955}For $Y_n\ne0$ the least value of $\|P_{Y_n}Ax\|$ on the compact
+unit sphere of $X_n$ is the smallest singular value $\beta_n>0$.
+Indeed for $D=P_{Y_n}A|_{X_n}$ a unit minimizer $e$ is a lowest
+eigenvector of $D^*D$ with eigenvalue $\beta_n^2$. Then
+$y=De/\beta_n$ has norm one and $D^*y=\beta_n e$. Thus
+$\beta_n=1/\|D^{-1}\|$. The projected noise
+of norm at most $\delta$ adds at most $\delta/\beta_n$ to the
+projection error. If $Y_n=0$ the unique output is zero and the
+noise contributes nothing. With $c_n=1/\beta_n$ in the first case
+and $c_n=0$ in the second, choose strictly decreasing positive
+thresholds $\delta_n\to0$ with $\delta_n c_n\le1/n$ for
+$n\ge1$. For any nonnegative sequence $c_n$ this is possible by
+taking $\delta_n\le1/(n(1+c_n))$ and at most half the preceding
+threshold. Use stage
+$n$ for $\delta_{n+1}<\delta\le\delta_n$, holding the stage fixed between
+%
+%
+%
+successive thresholds. Thus discretization becomes a proved
+regularization, not an assumption that every Galerkin scheme is
+stable for a first-kind problem.
+\end{proof}
+
+\mgSet{\mgFlag{724}\mgRule Quasi-solutions and minimum discrepancy norm\\*\mgFlag{907}\mgRule Spectral monotonicity of the Tikhonov residual}
+\begin{proposition}[Quasi-solutions and discrepancy constraints]\label{fa2:p5:quasi-solution}
+%
+For a bounded linear operator $A$ between Hilbert spaces and
+datum $f$, the residual $\|Ax-f\|$ has a minimizer on every
+closed ball of nonnegative radius.
+It is unique if $A$ is injective. Every nonempty discrepancy set
+$\{x:\pvnorm{Ax-f}\le\delta\}$ has a unique minimum-norm member.
+If $\operatorname{dist}(f,\overline{\operatorname{ran}A})<\delta<\pvnorm f$,
+that member is a Tikhonov solution with a parameter chosen so that
+its residual is $\delta$.
+\end{proposition}
+\begin{proof}
+\mgWork{724}A closed Hilbert ball is weakly compact, and its residual norm
+is weakly lower semicontinuous, proving existence. Strict convexity
+of the squared residual on an injective image proves uniqueness.
+The discrepancy set is closed convex, so projection of zero gives
+its unique minimum-norm member.
+\mgWork{907}For the final assertion the identity
+$A(\alpha I+A^*A)=(\alpha I+AA^*)A$ gives
+\[
+ Ax_\alpha-f=-\alpha(\alpha I+AA^*)^{-1}f .
+\]
+For the scalar spectral measure of $AA^*$ at $f$ the squared
+residual integrates $(\alpha/(\alpha+t))^2$. This factor is
+nondecreasing and continuous in $\alpha>0$ and bounded by one.
+It tends to $\mathbf1_{\{0\}}(t)$ at zero and to one at infinity.
+Dominated convergence gives continuity and the limiting norms
+$\|P_{\ker A^*}f\|=\operatorname{dist}(f,\overline{\operatorname{ran}A})$
+and $\|f\|$. The kernel component of the residual is always
+$-P_{\ker A^*}f$.
+%
+%
+%
+%
+%
+The intermediate value theorem gives a parameter. Comparing its
+Tikhonov minimum with any feasible $x$ shows
+$\delta^2+\alpha\pvnorm{x_\alpha}^2
+\le\pvnorm{Ax-f}^2+\alpha\pvnorm x^2
+\le\delta^2+\alpha\pvnorm x^2$.
+Thus it is exactly the minimum-norm feasible member. This last
+comparison applies for every $\alpha>0$ at its actual residual,
+even without a strict inequality between the limiting norms.
+The strict lower inequality excludes an unattained range-distance
+endpoint, at which the discrepancy set could be empty.
+\end{proof}
+
+\mgSet{\mgFlag{725}\mgRule Reproducing kernels and the Gram construction\\*\mgFlag{727}\mgRule Pointwise integral ranges with the minimum-preimage norm}
+\begin{theorem}[Reproducing kernels and integral-operator ranges]\label{fa2:p5:rkhs}
+%
+A Hilbert space of functions with bounded point evaluations has
+unique vectors $k_x$ with $f(x)=\langle k_x,f\rangle$ and
+kernel $K(x,y)=\langle k_x,k_y\rangle$.
+Conversely every Hermitian positive definite scalar kernel defines a unique
+Hilbert space with this reproducing property.
+If $Au(x)=\int k(x,z)u(z)\,d\mu(z)$ is defined pointwise with
+$k(x,\cdot)\in L^2(\mu)$ for each $x$, its range with the
+minimum-preimage norm is such a Hilbert space and
+%
+%
+$K(x,y)=\int k(x,z)\overline{k(y,z)}\,d\mu(z)$.
+\end{theorem}
+\begin{proof}
+\mgWork{725}Hilbert Riesz gives $k_x$, and its Gram matrices are positive.
+Require symmetry over the reals and Hermitian symmetry over the
+complex field, with nonnegative Gram quadratic form for every
+finite family, allowing repeated points. This is equivalent to
+testing finitely supported coefficient functions, since repeated
+points can be grouped by summing their coefficients. Start from formal finite
+sums $\sum c_j k_{x_j}$ with squared seminorm
+$\sum_{i,j}\overline c_i c_jK(x_i,x_j)$.
+Cauchy--Schwarz makes null vectors orthogonal to every section,
+so evaluation by $\langle k_x,\cdot\rangle$ passes to the quotient
+and extends with bound $K(x,x)^{1/2}$ to its completion. A completed
+vector with all evaluations zero is orthogonal to the dense span
+of the sections and hence is zero. These vectors are thus actual
+functions. In any realization the corresponding sections have the
+same Gram matrices and dense span by the same argument. Their
+correspondence extends to a surjective isometry preserving every
+value. Empty sets and zero kernels give the zero Hilbert space.
+%
+%
+%
+%
+%
+%
+\mgWork{727}For the range construction each composition of $A$ with evaluation
+is bounded by $\|k(x,\cdot)\|_2$ by Cauchy--Schwarz, with no
+uniform bound needed. Their kernels intersect in the closed
+subspace $\ker A$. Give $Au$ the norm of its unique preimage
+in $(\ker A)^\perp$, which minimizes the norm by Pythagoras.
+This makes the range isometric to that complete subspace.
+The evaluation vector in the domain is
+%
+%
+%
+$\overline{k(x,\cdot)}$, already perpendicular to the kernel,
+and its image under $A$ is the reproducing vector.
+Evaluate $A(\overline{k(y,\cdot)})$ at $x$ to obtain the
+displayed $K(x,y)$, with exactly the
+conjugation prescribed by the inner-product convention.
+\end{proof}
+

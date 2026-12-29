@@ -1,0 +1,246 @@
+\chapter{Parametrized curves and line integrals}
+\label{ch:d04-09}
+\source{FLE Sections 6.2--6.4, especially printed pp. 247--255; SPI Chapter 4, printed pp. 100--104.}
+
+\section{Paths, length and traversal}
+\family{K04.09.01}\family{K04.09.02}\family{K04.09.03}
+\par\Needspace{5\baselineskip}
+\begin{definition}[Paths and polygonal length]\label{d04:09:paths}\mgFlag{114}\mgRule \mgWork{114}
+A path is a continuous map $\gamma:[a,b]\to\R^n$ with $a\le b$.
+Ambient representatives may have arbitrary values outside $[a,b]$. Its image is its
+trace, which forgets the order and number of visits. The path is piecewise
+$C^1$ if a finite partition $a=t_0<\cdots<t_m=b$ makes each restricted
+path $C^1$ up to its endpoints. Derivatives at the joins are understood
+one-sided. It is piecewise regular if the derivative on each such closed
+piece is nonzero. A simple arc is injective; a simple closed path is
+injective except that its two endpoints agree. Constant paths are allowed; on a nondegenerate interval $a<b$, they are not piecewise regular.
+For $a=b$, use the zero-piece partition: the piecewise $C^1$ and piecewise regular conditions hold vacuously, and all integrals and lengths below are zero.
+Arc-length parametrization conclusions requiring a nondegenerate interval explicitly assume $a<b$.
+
+For a partition $P$ put
+$\ell_P(\gamma)=\sum_j|\gamma(t_j)-\gamma(t_{j-1})|$.
+The length is $L(\gamma)=\sup_P\ell_P(\gamma)$, possibly infinite.
+Refining a partition increases its polygonal length by the triangle inequality.
+\end{definition}
+
+\begin{theorem}[Length equals the speed integral]\label{d04:09:length} {\small\sffamily\color{MGgreen}\mgSee{114}.}\enspace
+Every piecewise $C^1$ path has finite length and
+\[
+ L(\gamma)=\sum_{j=1}^m\int_{t_{j-1}}^{t_j}|\gamma'(t)|\,dt.
+\]
+For partitions containing the joins, polygonal lengths converge to this
+number as mesh tends to zero.
+\end{theorem}
+\begin{proof}
+For one $C^1$ piece, the componentwise scalar fundamental theorem gives
+$\gamma(v)-\gamma(u)=\int_u^v\gamma'(t)dt$. The norm of this integral is
+at most the integral of its norm: the inequality holds for Riemann sums
+by the triangle inequality and passes to their limit. Thus every polygonal
+sum is at most $\int_a^b|\gamma'|$.
+Let $\omega(\delta)$ be the modulus of continuity of $\gamma'$ on the
+compact interval. For any tag $s_j$ in a subinterval of width $\Delta t_j$,
+\[
+ |\gamma(t_j)-\gamma(t_{j-1})-\gamma'(s_j)\Delta t_j|
+ \le\omega(\operatorname{mesh}P)\Delta t_j.
+\]
+The reverse triangle inequality bounds the difference between the polygonal
+sum and the tagged Riemann sum for $|\gamma'|$ by
+$(b-a)\omega(\operatorname{mesh}P)$. This tends to zero, proving the
+claim for a piece. In the piecewise case refine by all joins and apply the
+argument on each of the finitely many pieces. Refinement shows that no
+unrefined polygon has a larger supremum. This also proves length additivity
+under restriction at any parameter value.
+Indeed adding the endpoints to any increasing sample and deleting
+repetitions identifies the supremum with total variation. Inserting
+a cut point increases the sum weakly, giving the upper bound by the
+two subinterval lengths. Conversely concatenate independently chosen
+partitions and take the two suprema. If either side is unbounded the
+whole length is infinite. These facts about polygonal lengths, variation and subdivision
+hold even for arbitrary maps on the interval, since they involve only
+the sampled values. In dimension zero every increment vanishes.
+For unordered endpoints $a>b$ the formal supremum over no partitions
+is zero, though we do not use such an interval as a path.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Arc-length parametrization]\label{d04:09:arclength}\mgFlag{115}\mgRule
+For a regular $C^1$ path put $s(t)=\int_a^t|\gamma'(u)|du$ and $L=s(b)$.
+If $a<b$, then $s$ is a strictly increasing $C^1$ bijection onto $[0,L]$
+with $C^1$ inverse, and $\widetilde\gamma=\gamma\circ s^{-1}$ satisfies
+$|\widetilde\gamma'(s)|=1$. Piecewise regular paths have the corresponding
+piecewise unit-speed parametrization, with possible tangent jumps at joins.
+\end{proposition}
+\begin{proof}\mgWork{115}
+The fundamental theorem gives $s'=|\gamma'|>0$. Strict monotonicity and
+the intermediate-value theorem give its continuous inverse. The scalar
+inverse derivative follows from the quotient
+$(s^{-1}(v)-s^{-1}(u))/(v-u)$ and the definition of $s'$; it equals
+$1/s'(s^{-1}(u))$ and is continuous. The chain rule now gives unit speed.
+Each piecewise inverse joins continuously at the cumulative lengths, proving
+the last statement. A stationary interval would make $s$ constant and is
+the reason regularity is required for the inverse assertion.
+\end{proof}
+
+\section{Densities, work and reparametrization}
+\family{K04.09.04}\family{K04.09.05}\family{K04.09.06}
+\par\Needspace{5\baselineskip}
+\begin{definition}[Two different line integrals]\label{d04:09:integrals}\mgFlag{116}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{133}.}\enspace \mgWork{116}
+For a piecewise $C^1$ path and a scalar function $f$ on its trace define
+\[
+ \int_\gamma f\,ds=\sum_j\int_{t_{j-1}}^{t_j}f(\gamma(t))|\gamma'(t)|dt,
+\]
+provided the displayed bounded Riemann integrands are integrable. This
+holds, in particular, if $f$ is continuous on the trace. For a one-covector field $\alpha_x$ with integrable piece
+integrands, in particular for a continuous one, define
+\[
+ \int_\gamma\alpha=\sum_j\int_{t_{j-1}}^{t_j}
+       \alpha_{\gamma(t)}(\gamma'(t))dt.
+\]
+In Euclidean coordinates $\alpha=\sum_iF_i dx_i$ corresponds to the vector
+field $F$ by $\alpha_x(v)=F(x)\cdot v$; the second integral is also denoted
+$\int_\gamma F\cdot d x$. Conversely $F_i(x)=\alpha_x(e_i)$ recovers the representing
+field by linearity. The first uses positive length and the second
+directed displacement. Both constructions integrate expressions $H(\gamma(t),\gamma'(t))$.
+For any such expression integrable on the pieces, common refinements
+and additivity of ordinary integrals prove that the definitions do not depend on the chosen join partition.
+For continuous data the velocity and the data along each closed
+piece, with the appropriate one-sided velocity at its ends, give
+a continuous integrand. On a common refinement of two partitions
+each nondegenerate subinterval determines that velocity uniquely
+throughout, including its one-sided endpoint values.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Reparametrization]\label{d04:09:reparametrize}\mgFlag{117}\mgRule
+Let $\gamma$ be piecewise $C^1$ and let $h:[c,d]\to[a,b]$ be a
+continuous piecewise $C^1$ bijection with piecewise $C^1$ inverse.
+Suppose the derivative on each nondegenerate closed piece is
+nonzero, including the one-sided derivatives at its ends.
+A bijection between singletons gives zero lengths and integrals.
+Otherwise $h$ is either
+%
+strictly increasing or strictly decreasing. For continuous data,
+\[
+ L(\gamma h)=L(\gamma),\qquad
+ \int_{\gamma h}f\,ds=\int_\gamma f\,ds,\qquad
+ \int_{\gamma h}\alpha=\begin{cases}
+ \int_\gamma\alpha,&h\text{ increasing},\\
+ -\int_\gamma\alpha,&h\text{ decreasing}.
+ \end{cases}
+\]
+The same formulas hold for bounded Riemann data whenever the substitution
+hypotheses guarantee the indicated integrability on both parameter intervals.
+\end{theorem}
+\begin{proof}\mgWork{117}
+A continuous injective map of an interval is strictly monotone: if three
+successive arguments violate monotonicity, the intermediate-value theorem
+produces a repeated value. Subdivide at all joins and their preimages.
+The trace is unchanged by surjectivity. Bijectivity also implies
+that one parameter interval is a singleton exactly when the other is.
+In that case all the sums in question are empty. On the other
+pieces, further subdivision keeps the integrals unchanged by
+additivity. Hence one may use any representatives of the piecewise
+derivatives, since they agree away from the finitely many joins. The chain rule gives $(\gamma h)'=\gamma'(h)h'$ on every piece.
+For scalar densities its norm contributes $|h'|$; the ordinary scalar
+substitution formula gives exactly the same nonnegative length variable in
+both monotonicity cases. For the one-form integral the factor is $h'$, so
+the decreasing case instead reverses the integration endpoints and gives
+a minus sign. Apply the scalar formula on each piece and sum. Taking
+$f=1$ and using \cref{d04:09:length} proves the length assertion as well.
+More generally lengths defined by polygonal sums agree under any
+continuous bijective change of parameter: the bijection identifies
+partitions (reverse their order if decreasing) and preserves the
+chord sums before taking suprema.
+\end{proof}
+
+\family{K04.09.07}
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Reversal, concatenation and estimates]\label{d04:09:path-algebra}\mgFlag{118}\mgRule
+Assume the relevant products in the integrals are piecewise
+Riemann integrable. In the estimates also suppose the indicated
+suprema on the trace are finite.
+Let $\gamma^{-}(t)=\gamma(a+b-t)$. Scalar integrals are unchanged under
+reversal and one-form integrals are negated. If the terminal point of
+$\gamma_1$ is the initial point of $\gamma_2$, their concatenation (after
+affine rescaling to two adjacent intervals) satisfies
+\[
+ L(\gamma_1*\gamma_2)=L(\gamma_1)+L(\gamma_2),\quad
+ \int_{\gamma_1*\gamma_2}f\,ds=\int_{\gamma_1}f\,ds+\int_{\gamma_2}f\,ds,
+ \quad\int_{\gamma_1*\gamma_2}\alpha=\int_{\gamma_1}\alpha+\int_{\gamma_2}\alpha.
+\]
+Moreover $|\int_\gamma f\,ds|\le\sup_\gamma|f|\,L(\gamma)$ and
+$|\int_\gamma\alpha|\le\sup_\gamma\|\alpha\|\,L(\gamma)$.
+\end{proposition}
+\begin{proof}\mgWork{118}
+Reversal is an affine decreasing substitution, which preserves
+integrability. For intervals $[a_i,b_i]$ keep the first path
+and then use $\gamma_2(t+a_2-b_1)$ on $[b_1,b_1+b_2-a_2]$.
+The join values agree. More generally any two increasing
+parameter changes as above which give adjacent intervals take
+their common endpoint to the matching end and start. On the
+adjacent intervals concatenate by using the first path through
+the join and the second afterwards. For any integrable expression
+$H$ on position and velocity the two sums then add. For densities
+and one-forms use reparametrization first when the original and
+changed products are integrable. Splitting a common partition at the join
+and translating the second piece proves integrability and addition
+for both integrals. A constant path contributes zero velocity and
+a zero duration contributes an empty sum. No duration is divided out.
+Length additivity follows either from the same argument
+%
+%
+with $f=1$ or directly from refined polygonal sums. The inequalities follow
+from $|\alpha_x(v)|\le\|\alpha_x\||v|$ and the scalar integral inequality.
+\end{proof}
+
+\section{The fundamental theorem and a circulation test}
+\family{K04.09.08}\family{K04.09.09}
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Gradient integral]\label{d04:09:gradient-integral}\mgFlag{119}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{133}.}\enspace
+If $f\in C^1(U)$ and the piecewise $C^1$ path $\gamma$ lies in the open
+set $U$, then
+\[
+ \int_\gamma df=\int_\gamma\nabla f\cdot dx=f(\gamma(b))-f(\gamma(a)).
+\]
+This is the path-endpoint part of the canonical potential equivalence in
+\cref{d04:11:potential}; the metric correspondence is
+$df_x(v)=\ip{\nabla f(x)}{v}$.
+\end{theorem}
+\begin{proof}\mgWork{119}
+On a smooth piece the chain rule gives
+$(f\circ\gamma)'(t)=Df(\gamma(t))\gamma'(t)
+=\nabla f(\gamma(t))\cdot\gamma'(t)$.
+The scalar fundamental theorem evaluates its integral. The endpoint values
+at internal joins cancel in the finite sum.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Multiplicity changes both kinds of integral]\label{d04:09:circle}\mgFlag{120}\mgRule \mgWork{120}
+For $\gamma_m(t)=(\cos mt,\sin mt)$, $0\le t\le2\pi$, and a nonzero
+integer $m$, all traces are the unit circle but $L(\gamma_m)=2\pi|m|$.
+For the angular field $F=(-y,x)/(x^2+y^2)$,
+$F(\gamma_m)\cdot\gamma_m'=m$, so the circulation is $2\pi m$.
+In fact $\gamma_m'=m(-\sin mt,\cos mt)$ and the angle runs
+through at least a full turn for $m\ne0$. For $m=0$ the path is
+constant and both integral formulas and the length formula still
+hold. The field is smooth off the origin. Direct differentiation gives
+$\partial_xF_2=\partial_yF_1=(y^2-x^2)/(x^2+y^2)^2$ on punctured
+space, yet the field has no global scalar potential there: a gradient has
+zero integral on every closed path by \cref{d04:09:gradient-integral}.
+The scalar integral $\int_{\gamma_m}1\,ds$ records absolute traversal
+multiplicity, and the work integral records signed traversal. Neither is
+determined solely by the trace without a single-traversal convention.
+\end{example}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[A helical arc]\label{d04:09:helix}\mgFlag{121}\mgRule \mgWork{121}
+For $\gamma(t)=(a\cos t,a\sin t,bt)$ on $[0,T]$, with $a>0$ and $T\ge0$, the velocity $(-a\sin t,a\cos t,b)$ has speed $\sqrt{a^2+b^2}$
+(in fact for any real $a,b$), so $L=T\sqrt{a^2+b^2}$ and arc length is
+$s=t\sqrt{a^2+b^2}$. For $f(x,y,z)=z$, the work of $\nabla f=(0,0,1)$
+is $bT$, whereas $\int_\gamma z\,ds=bT^2\sqrt{a^2+b^2}/2$.
+These values exhibit the two different geometric factors explicitly.
+\end{example}
+
+%
+
+

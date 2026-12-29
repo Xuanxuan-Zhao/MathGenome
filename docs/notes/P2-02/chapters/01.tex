@@ -1,0 +1,432 @@
+\chapter{Fundamental Groups and Covering Spaces}
+
+Throughout this chapter, paths are parametrized by \(I=[0,1]\).
+The product \(ab\) traverses \(a\) first and \(b\) second, and
+\(\bar a(t)=a(1-t)\). Path homotopies hold both endpoints fixed
+unless specified otherwise. All covering maps are surjective.
+
+\section{Paths and the fundamental group}\label{p202:T01}
+
+\mgSet{\mgFlag{001}\mgRule Paths, the groupoid and change of basepoint}
+\begin{definition}[Path classes and the fundamental group]
+For paths \(a\) and \(b\) with \(a(1)=b(0)\), define \(ab\) by
+running each path on one half of \(I\). A homotopy of paths is
+a continuous map \(I\times I\to X\) with prescribed first and
+last paths and constant values on the two endpoint sides.
+At \(x\in X\), \(\pi_1(X,x)\) consists of classes of loops
+based at \(x\), with product induced by concatenation.
+\end{definition}
+
+\begin{proposition}[Functoriality and change of basepoint]\label{prop:p202-path-classes} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+%
+Path classes form a groupoid, so the based loops at each point
+form a group. A map of pointed spaces induces a homomorphism.
+Based homotopic maps induce the same homomorphism, and a
+pointed homotopy equivalence induces an isomorphism. A path
+\(d:x\to y\) gives an isomorphism
+\(\pi_1(X,y)\to\pi_1(X,x)\) by \([b]\mapsto[d b\bar d]\).
+Changing \(d\) changes the isomorphism by an inner automorphism.
+\end{proposition}
+
+\begin{proof}\mgWork{001}
+Concatenating homotopies on the two half squares proves that
+the product descends to classes. A continuous nondecreasing
+reparametrization \(\phi:I\to I\) with the same endpoints
+changes a path by the homotopy \(a((1-s)t+s\phi(t))\).
+In particular, after choosing a common three-piece path,
+different assignments of time to its three pieces agree on
+classes. This proves associativity. The same argument removes
+an initial or terminal constant segment. To contract \(a\bar
+a\), let \(\lambda(t)=2\min(t,1-t)\) and use
+\(a((1-s)\lambda(t))\). The reverse product contracts by using
+\(\bar a\). Postcomposition respects these formulas and sends
+a based homotopy applied to any loop to a homotopy relative to
+endpoints. These facts prove functoriality and the homotopy
+assertions. The basepoint formula has inverse defined using
+\(\bar d\). For \(d'\) with the same endpoints, the new formula
+equals the old one followed by conjugation by \([d'\bar d]\).
+\end{proof}
+
+For an unbased homotopy \(F:X\times I\to Y\) from \(f\) to \(g\),
+the same square for a loop based at \(x\) gives
+\([f\circ a]=[d(g\circ a)\bar d]\), where \(d(t)=F(x,t)\).
+This is the basepoint correction needed when using an ordinary
+rather than a pointed homotopy. See \cite[Sections 0 and 1.1]{Hatcher}.
+
+\section{Path and homotopy lifting}\label{p202:T05}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{002}.}\enspace \par\nobreak
+\begin{definition}[Covering map]
+A surjective map \(p:E\to B\) is a covering if each \(b\in B\)
+has an open neighborhood \(U\) such that \(p^{-1}U\) is a disjoint
+union of open subsets on each of which \(p\) is a homeomorphism
+onto \(U\). We call such a \(U\) evenly covered and the open
+subsets its sheets. The map is continuous since on each open
+sheet it is continuous and the sheets cover the total space.
+Equivalently it is a surjective local covering in the convention
+that permits empty fibers.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Lifting with prescribed initial values]\label{thm:p202-cover-lifting}\mgFlag{002}\mgRule
+%
+Each path in \(B\) has a unique lift starting at a specified
+point over its initial point. More generally, if
+\(F:Z\times I\to B\) is continuous and \(F(\cdot,0)\) has a
+given continuous lift \(h:Z\to E\), there is a unique
+continuous lift of \(F\) extending \(h\). The space \(Z\)
+can be arbitrary.
+\end{theorem}
+
+\begin{proof}\mgWork{002}
+For a path, pull back the evenly covered neighborhoods to
+\(I\) and use a Lebesgue number to choose a finite subdivision
+such that each closed subinterval maps to one neighborhood.
+Starting from the given lift, on each interval take the
+inverse of the sheet that contains the preceding endpoint.
+The pieces paste. For uniqueness, near each source point choose
+one evenly covered set about its image and fix a single sheet
+decomposition over that set. Shrink the source neighborhood so
+that each lift stays in its chosen sheet. Equal sheets give
+equal lifts there by injectivity, and distinct sheets give
+disjoint images. Thus the agreement set is both open and closed
+and contains the initial point, so it is all of \(I\).
+%
+%
+%
+%
+
+For the homotopy, use the path construction at every \(z\).
+To prove continuity near a given \(z_0\), choose a finite
+subdivision for \(F(z_0,\cdot)\). Compactness of each closed
+subinterval and the tube lemma give a neighborhood \(W\) of
+\(z_0\) on which the image of that whole subinterval stays in
+the same evenly covered neighborhood. Intersect these
+finitely many neighborhoods. Shrink once at the first endpoint
+to put \(h(W)\) in the chosen first sheet. On the first slab
+the inverse branch now gives a continuous formula. The lifted
+right endpoint is continuous, so shrink again to put it in
+the second sheet. Continue through the finitely many slabs.
+The resulting local lift on \(W\times I\) is continuous by
+pasting and agrees with all the pointwise lifts by uniqueness.
+\end{proof}
+
+A lift of a constant path is constant. In particular, the
+endpoints of the lifts of a path homotopy relative to endpoints
+are fixed if the initial lift is fixed. This applies to the
+argument square even when the total space is not assumed
+connected. See \cite[Section 1.3]{Hatcher} and
+\cite[Sections 53--54]{MT}.
+
+\section{Seifert--van Kampen}\label{p202:T03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The two-open-set pushout]\label{thm:p202-van-kampen}\mgFlag{003}\mgRule
+%
+Let \(X=U\cup V\) where \(U,V\) are open and path connected,
+and \(U\cap V\) is nonempty and path connected. With a basepoint
+\(x\in U\cap V\), the inclusions exhibit \(\pi_1(X,x)\) as
+the group pushout of \(\pi_1(U,x)\leftarrow\pi_1(U\cap V,x)
+\to\pi_1(V,x)\).
+\end{theorem}
+
+\begin{proof}\mgWork{003}
+Let \(P\) be the free product of the two groups modulo the
+normal closure of the relations that identify the two images
+of each element from the intersection. The natural
+homomorphism \(P\to\pi_1(X,x)\) is defined. We construct its
+inverse. The two composites out of the intersection agree even
+for arbitrary subsets containing \(x\), since both are induced by
+the inclusion. For the construction choose a path \(d_y\) from \(x\) to each \(y\in X\).
+Choose it in \(U\cap V\) for \(y\in U\cap V\), in the appropriate
+open set otherwise, and choose \(d_x\) constant.
+
+For a path \(a\), subdivide it into closed subintervals whose
+images each lie in \(U\) or \(V\). For a piece from \(y\) to
+\(z\) take the class in \(P\) of the based loop \(d_y a_i\bar
+d_z\), using the group of the chosen open set. The product of
+these classes is unchanged by refinement, since adjacent
+connecting paths cancel within the same group. Any two
+partitions have a common refinement. When the label of a
+piece changes on this refinement, that piece and its two
+connecting paths lie in \(U\cap V\), and the imposed relation
+gives equality. Thus the word is well defined.
+
+Suppose two based loops are homotopic. Pull the two open sets
+back to the homotopy square and use a sufficiently fine
+rectangular grid such that every closed small rectangle lies
+in one inverse image. For each oriented edge define its word
+as above. On a small rectangle, all four words can be computed
+in the same group, where their boundary product is trivial
+because the homotopy fills that rectangle. Equivalently, the
+word along its bottom and right edges equals the word along
+its left and top edges. Sweeping across a row and cancelling
+the intervening vertical words gives this equality for the
+row. Sweeping through the rows gives it for the entire square.
+The vertical sides give identity words because the homotopy
+is based. The two loop words therefore agree.
+
+Concatenation gives multiplication of words, so this defines
+the required homomorphism \(\pi_1(X,x)\to P\). Under
+\(P\to\pi_1(X,x)\) the connecting paths cancel and recover the
+original loop class. In the other direction a loop in \(U\)
+or \(V\) may be taken as a single piece, yielding its own
+generator in \(P\). These generators generate the quotient. Given maps from the two
+groups into any group that agree on the intersection, the free
+product map kills every defining relation and therefore descends
+uniquely to \(P\). This is the asserted universal property.
+\end{proof}
+
+This argument makes explicit the open-cover and intersection
+conditions used to identify relations. See \cite[Section 1.2]{Hatcher}
+and \cite[Sections 70--71]{MT}.
+
+\section{Circle, products, and spheres}\label{p202:T02}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Basic fundamental groups]\label{thm:p202-basic-pi1}\mgFlag{004}\mgRule
+%
+The winding number gives \(\pi_1(S^1,1)\cong\mathbb Z\).
+For a product of pointed spaces the fundamental group is the
+product of the fundamental groups. For \(n\ge2\),
+\(S^n\) is simply connected.
+\end{theorem}
+
+\begin{proof}\mgWork{004}
+The map \(q:\mathbb R\to S^1\), \(q(t)=\exp(2\pi i t)\),
+is a covering: a proper sufficiently short open arc lifts to
+a disjoint union of intervals differing by integer
+translations. Lift a loop at \(1\) starting at \(0\). Its
+endpoint is an integer and is unchanged by based homotopy
+by Theorem~\ref{thm:p202-cover-lifting}. Concatenation adds
+endpoints, since a translated lift has the same projection.
+Every integer \(m\) occurs from \(q(mt)\). Two lifts with the
+same endpoint are homotopic relative to endpoints by their
+straight-line interpolation in \(\mathbb R\), and projecting
+gives a based homotopy. This proves the first assertion.
+
+A map into a product is continuous exactly when its
+coordinate maps are continuous. Apply this fact to loops and
+homotopies and use coordinatewise concatenation. For the sphere,
+use the complements of its two opposite poles. Each is
+homeomorphic to \(\mathbb R^n\) and their intersection is
+homeomorphic to \(S^{n-1}\times\mathbb R\), which is path
+connected for \(n\ge2\). Theorem~\ref{thm:p202-van-kampen}
+makes the group trivial.
+\end{proof}
+
+\section{The lifting criterion and monodromy}\label{p202:T06}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Lifting a map]\label{thm:p202-cover-criterion}\mgFlag{005}\mgRule
+%
+Let \(p:(E,e)\to(B,b)\) be a covering and
+\(f:(Y,y)\to(B,b)\) a pointed map with \(Y\) path connected
+and locally path connected. A lift taking \(y\) to \(e\)
+exists exactly when
+\[
+ f_*\pi_1(Y,y)\subset p_*\pi_1(E,e).
+\]
+It is unique. Moreover \(p_*\) is injective.
+\end{theorem}
+
+\begin{proof}\mgWork{005}
+For injectivity, lift a based null homotopy of the projection
+of a loop in \(E\), starting with that loop. Uniqueness on the
+constant boundary edges fixes the lifted endpoints, and the
+terminal lift of the constant loop is constant. The subgroup
+condition is necessary by composition. For sufficiency, to
+define the lift at \(z\in Y\), choose a path \(a:y\to z\) and
+take the endpoint of the lift of \(fa\) starting at \(e\).
+A based loop at \(b\) lifts to a loop at \(e\) exactly when
+its class lies in \(p_*\pi_1(E,e)\), by lifting an endpoint
+homotopy to any projected representative. Thus two choices
+of \(a\) give the same endpoint by applying the subgroup
+condition to \(a\bar a'\) and using uniqueness of the lifts
+of reversed paths. For continuity at \(z\), choose a path
+connected open neighborhood of \(z\) inside the preimage
+of an evenly covered set. Extending the chosen path to any
+point of this neighborhood by a path within it gives exactly
+the same local inverse branch of \(p\). This proves
+continuity, and lifting along each chosen path proves
+uniqueness.
+In fact two lifts from any connected pointed space agreeing
+at its base point coincide, by the same open and closed
+agreement argument. This uniqueness needs no local path
+connectedness.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Action on the fiber]\label{cor:p202-cover-action}\mgFlag{006}\mgRule
+%
+For \(G=\pi_1(B,b)\) the endpoint of a lifted based loop
+defines a right \(G\)-action on \(p^{-1}(b)\). If \(E\) and
+\(B\) are path connected, this action is transitive and,
+for \(H=p_*\pi_1(E,e)\), the fiber is \(G\)-equivariantly
+identified with \(H\backslash G=\{Hg:g\in G\}\).
+The number of sheets is the index of \(H\).
+\end{corollary}
+
+\begin{proof}\mgWork{006}
+Homotopy lifting gives a well-defined endpoint on loop
+classes, and consecutive lifts give the action law. A path
+in \(E\) between two fiber points projects to a based loop,
+proving transitivity. The loops that fix \(e\) are exactly
+those in \(H\), as in the preceding proof. The assignment
+\(Hg\mapsto e\cdot g\) is therefore a bijection. Lifting
+a path between two base points and its reverse gives
+inverse bijections of their fibers. Each evenly covered
+neighborhood has one sheet for each point in its fiber.
+In fact, for any disjoint sheet decomposition above a set
+containing the point, taking the unique preimage in each sheet
+gives this bijection. The cardinal index is unchanged if one
+counts left cosets, since inversion exchanges the two coset sets.
+\end{proof}
+
+\section{Universal and classified coverings}\label{p202:T07}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{007}.}\enspace \par\nobreak
+A space is semilocally simply connected when each point has
+an open neighborhood whose based loops at that point are
+null homotopic in the whole space. With local path
+connectedness such neighborhoods may be taken path
+connected, and then their loops at any point are null
+homotopic in the whole space, by change of basepoint.
+
+\mgSet{\mgFlag{007}\mgRule Construction of a universal cover\\*\mgFlag{008}\mgRule Classifying connected coverings}
+\begin{theorem}[Classification of connected coverings]\label{thm:p202-cover-classification}
+%
+Let \(B\) be path connected, locally path connected, and
+semilocally simply connected. Fix \(b\in B\) and put
+\(G=\pi_1(B,b)\). Isomorphism classes of connected pointed
+coverings of \(B\) correspond to subgroups of \(G\), by
+taking the image of the fundamental group. Forgetting the
+chosen lift gives the classification by conjugacy classes
+of subgroups. The trivial subgroup gives a simply connected
+covering, which maps by a unique pointed lift to each
+connected pointed covering.
+\end{theorem}
+
+\begin{proof}\mgWork{007}
+For a subgroup \(H\), consider paths from \(b\).
+Identify \(\alpha,\beta\) with the same endpoint exactly if
+\([\alpha\bar\beta]\in H\). This is an equivalence relation
+by the path groupoid law. Denote the class by
+\([\alpha]_H\), and project to its endpoint. For a path
+connected open \(U\) whose loops contract in \(B\), a class
+\([\alpha]_H\) over \(z\in U\) defines a subset consisting of
+all \([\alpha\eta]_H\) for paths \(\eta\) in \(U\) starting at
+\(z\). For each endpoint in \(U\) the resulting class is
+unique, since the loop formed from two choices of \(\eta\)
+contracts in \(B\). Such subsets cover the preimage of \(U\)
+and are disjoint or equal, as one sees by extending any
+common class along paths in \(U\) and by reversing these
+paths. Declare them to be basis sets. At an intersection,
+take a smaller neighborhood of the same kind inside the
+intersection of the base neighborhoods and extend the
+common class along paths there. This verifies the basis
+axiom. The projection maps each basic sheet homeomorphically
+onto its open base neighborhood: inverse images of smaller
+neighborhoods are unions of basic sets, and every open
+subset of a sheet projects to an open subset of \(U\).
+Every point is reached since \(B\) is path connected.
+It follows that the resulting space \(E_H\) is a covering.
+
+The prefix of a path \(\alpha\), stopped at parameter \(t\),
+defines a continuous path of classes starting at the class
+of the constant path and ending at \([\alpha]_H\). Continuity
+follows locally from the sheet construction, since nearby
+endpoints differ by a short piece of \(\alpha\) inside an
+eligible \(U\). Hence \(E_H\) is path connected. The lifted
+endpoint of a loop \(a\) at \(b\) is \([a]_H\), so the loop
+lifts closed at the distinguished point exactly for classes
+in \(H\). This identifies the image subgroup. The total
+space is locally path connected because it is locally
+homeomorphic to \(B\); consequently, a connected covering
+over this base is path connected.
+
+\mgWork{008}Any two such coverings with the same subgroup admit pointed
+maps in both directions over \(B\) by
+Theorem~\ref{thm:p202-cover-criterion}, applied to the
+projection of the source. Uniqueness makes the composites
+identities. Conversely a pointed isomorphism over the base
+preserves the image subgroup by functoriality applied in both
+directions. This test of existing connected covers uses only
+local path connectedness of the base. The additional semilocal
+hypothesis supplied representatives for every subgroup.
+Choosing the distinguished point \(e\cdot g\)
+instead of \(e\) changes the stabilizer to \(g^{-1}Hg\) by
+Corollary~\ref{cor:p202-cover-action}. This proves the
+unpointed classification. Indeed every other lift of the basepoint
+is obtained this way by transitivity, so conjugate subgroups become
+equal after one change of lift. The covering \(E_{\{1\}}\) has
+trivial fundamental group by injectivity, and the lifting
+criterion gives its pointed universal property.
+\end{proof}
+
+\section{Deck transformations and regular coverings}\label{p202:T08}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The deck group]\label{thm:p202-deck-group}\mgFlag{009}\mgRule
+%
+Under the base hypotheses of
+Theorem~\ref{thm:p202-cover-classification}, a connected
+covering with subgroup \(H\le G\) has deck group
+\(N_G(H)/H\), where a deck transformation is a
+homeomorphism of the total space over the base.
+The deck action on the fiber is transitive exactly when
+\(H\) is normal. In that case the covering is called
+regular.
+\end{theorem}
+
+\begin{proof}\mgWork{009}
+Work in \(E_H\). If the loop class \(g\) belongs to
+\(N_G(H)\), prepending its loop representative to every
+path defines \(F_g([\alpha]_H)=[g\alpha]_H\). The equivalence
+condition is respected because
+\([g\alpha\bar\beta\bar g]\in H\) exactly when
+\([\alpha\bar\beta]\in H\). The formula preserves the
+projection and carries a basic sheet to a basic sheet.
+It is continuous with inverse \(F_{g^{-1}}\). Prepending
+shows \(F_g\circ F_h=F_{gh}\), and \(F_g\) fixes the
+distinguished point exactly for \(g\in H\).
+For any covering, applying a deck transformation to a lifted
+path gives the unique lift with the transformed starting point.
+Hence deck transformations commute with monodromy. On a connected
+total space they are lifts of the projection and are determined
+by their value at any one point. In particular a deck
+transformation fixing a point is the identity, so the action
+is free. If the value at the distinguished point is
+%
+\(e\cdot g\), its stabilizer under monodromy is both \(H\)
+and \(g^{-1}Hg\), since the deck transformation commutes with
+path lifting. Thus \(g\in N_G(H)\), and every deck
+transformation has the displayed form. The orbit of \(e\)
+is \(H\backslash N_G(H)\); equality with \(H\backslash G\)
+is equivalent to \(N_G(H)=G\).
+\end{proof}
+
+\mgSet{\mgFlag{010}\mgRule Circle powers and antipodal quotients}
+\mgWork{010}\begin{example}[Circle and real projective space]
+The \(m\)-sheeted circle cover \(z\mapsto z^m\), for \(m\ge1\),
+has subgroup \(m\mathbb Z\) by winding number. Its deck
+transformations are multiplications by \(m\)-th roots of
+unity, which realize \(\mathbb Z/m\mathbb Z\).
+Indeed, write \(e(t)=\exp(2\pi i t)\). On an arc parametrized by
+\(e(t)\) for \(t\) in an open interval of length less than one,
+the branches \(e((t+j)/m)\), \(0\le j<m\), give disjoint open arcs
+exhausting the preimage. A real lift of a loop is multiplied
+by \(m\) on passing to its \(m\)-th power, so the induced map
+on winding numbers is multiplication by \(m\). The listed
+rotations commute with the projection and realize all possible
+images of \(1\), which determine the deck maps uniquely.
+For \(n\ge2\) the quotient of \(S^n\) by the antipodal
+involution is \(\mathbb{RP}^n\). A small open ball disjoint
+from its antipodal image maps homeomorphically to its image,
+whose full inverse image is the two balls, so this is a
+two-sheeted covering. Since \(S^n\) is simply connected, its
+subgroup is trivial, and the classification or the fiber
+action gives \(\pi_1(\mathbb{RP}^n)\cong\mathbb Z/2\mathbb Z\).
+\end{example}
+
+

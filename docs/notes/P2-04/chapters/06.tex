@@ -1,0 +1,488 @@
+\chapter{Finite graphs, connectivity, and spanning trees}
+\label{p204:ch06}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{067}.}\enspace \par\nobreak
+Graphs in this chapter are finite and simple. Thus \(G=(V,E)\) consists of
+a finite vertex set \(V\) and a set \(E\) of two-element subsets of \(V\).
+Write \(uv\in E\) for \(\{u,v\}\in E\), and \(d_G(v)\) for the number of
+neighbors of \(v\). When a later chapter uses parallel directed arcs,
+those arcs are individually indexed.
+\mgSet{\mgFlag{068}\mgRule Edge indices, loops and multiplicity}
+\mgWork{068}For subsequent uses of undirected multigraphs we fix a separate
+convention. The actual vertex and edge sets are finite subsets
+of possible labels. Each actual edge label \(e\) has a unique
+unordered pair of endpoints, possibly equal. Write
+\(e:xy\) if those endpoints are \(x,y\), so \(e:xy\) and
+\(e:yx\) mean the same thing. A label belongs to the edge set
+exactly when it has endpoints. It is incident with \(x\) if
+\(e:xy\) for some \(y\), and is a loop at \(x\) if \(e:xx\).
+Distinct edges may have the same endpoints. If \(I_x\) and
+\(L_x\) are the finite sets of incident edges and loops at
+\(x\), respectively, the degree is
+\[
+ |I_x|+|L_x|=|I_x\setminus L_x|+2|L_x|.
+\]
+It vanishes outside the vertex set. A bundle of \(m\) distinct
+labels all joining \(x\) and \(y\) thus contributes \(m\) at
+each end if the ends differ and \(2m\) there if they coincide.
+
+The underlying simple graph on the actual vertices makes
+distinct \(x,y\) adjacent if some edge joins them. In a loopless
+multigraph the endpoints always differ. If also no two labels
+have the same endpoints, the graph is simple, and sending
+an incident edge to its other endpoint is a bijection to the
+neighbor set. This proves agreement of degrees. Conversely,
+use the unordered adjacent pairs of a simple graph as its edge
+labels, keeping every vertex. Incidence is precisely membership
+in the pair, so taking the underlying graph recovers the
+original graph by the identity on vertices.
+The endpoint, incidence and adjacency descriptions and the
+simple-graph bijection work for arbitrary label sets. In particular
+the degree comparison only requires the neighbor set at the
+chosen vertex to be finite. If natural-number cardinality is
+extended by assigning zero to infinite sets, the defining sum
+of the incident and loop cardinalities still gives the stated
+bundle formulas for any label set. The decomposition into
+nonloops and twice the loops above uses finite counts.
+\section{Paths and trees}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Subgraphs, paths, and components]\label{p204:W35}\mgFlag{067}\mgRule
+A subgraph has a subset of the vertices and a subset of the edges with
+both ends in that subset. The induced subgraph \(G[S]\) on \(S\subseteq V\)
+keeps every such edge. A walk of length \(k\geq 0\) is a sequence
+\(v_0,\ldots,v_k\) with \(v_{i-1}v_i\in E\) for \(1\leq i\leq k\).
+A path is a walk with all vertices distinct. A cycle is a closed walk
+\(v_0,\ldots,v_k=v_0\) with \(k\geq 3\) and \(v_0,\ldots,v_{k-1}\)
+distinct. A graph is acyclic if it has no cycle.
+
+The connected components are the classes of the relation of being joined
+by a walk. A graph is connected when it is nonempty and has one component.
+A forest is an acyclic graph, and a tree is a connected forest.
+The empty graph has no components.
+\end{definition}
+
+\mgWork{067}The walk relation is reflexive by the length-zero walk, symmetric by
+reversal, and transitive by concatenation. Any walk can be shortened to a
+path with the same endpoints: if \(v_i=v_j\) with \(i<j\), delete the
+segment after \(v_i\) through \(v_j\). Every edge after the deletion is
+still present, and the length strictly decreases. Thus a nonempty graph
+is connected precisely when every pair of vertices is joined by a path.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Trees and spanning forests]\label{p204:W36}\mgFlag{069}\mgRule
+For a nonempty graph on \(n\) vertices, the following conditions are
+equivalent:
+\begin{enumerate}
+\item the graph is a tree;
+\item it is connected and has \(n-1\) edges;
+\item every pair of vertices has exactly one path between them.
+\end{enumerate}
+A connected graph has a spanning tree. An arbitrary graph has a
+spanning forest that restricts to a spanning tree in each component.
+\end{theorem}
+
+\begin{proof}\mgWork{069}
+Two distinct paths with the same endpoints contain a cycle in their
+union. To see this, orient both paths from the same endpoint, take the
+first vertex where their outgoing edges differ, and follow the second
+path from this vertex to its first return to the first path. It cannot
+return to the common initial segment because it is a path. This segment
+of the second path and the corresponding segment of the first path
+form a cycle. Conversely, two arcs of a cycle between distinct vertices
+give different paths. Together with the walk reduction, this proves
+the equivalence of the first and third conditions.
+
+To construct a spanning tree in a connected graph, start with one
+vertex. While the current vertex set is proper, a path from it to an
+outside vertex contains an edge leaving it. Add one such edge and its
+outside endpoint. The new endpoint has degree one in the growing
+subgraph, so this step creates no cycle and preserves connectivity.
+There are \(n-1\) steps. A tree has no edge outside the spanning tree
+just constructed: any such edge together with the tree path between its
+ends forms a cycle. Consequently every tree has \(n-1\) edges, and a
+connected graph with \(n-1\) edges consists of its spanning tree.
+Apply the construction separately in the components for the last
+assertion.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Leaves and the degree sum]\label{p204:W37}\mgFlag{070}\mgRule
+A tree with at least two vertices has at least two leaves, where a leaf
+has degree one. In every finite graph,
+\[
+  \sum_{v\in V}d_G(v)=2|E|.
+\]
+In a tree on \(n\) vertices the sum is \(2(n-1)\). In any finite graph
+the number of odd-degree vertices is even.
+\end{theorem}
+
+\begin{proof}\mgWork{070}
+Choose a path of maximum length in the tree. It has two distinct ends.
+A neighbor of an end different from the next path vertex cannot lie
+outside the path by maximality, and cannot lie on the path because that
+would form a cycle. Each end is therefore a leaf. For the degree sum,
+count incident pairs \((v,e)\) first by \(v\) and then by \(e\). Each
+edge contributes exactly two. Reduction modulo two gives the parity
+claim, and Theorem~\ref{p204:W36} gives the tree specialization.
+\end{proof}
+
+\section{Bridges and blocks}
+
+\mgSet{\mgFlag{072}\mgRule Defining a block}
+\mgWork{072}Deleting an edge keeps all vertices. A bridge is an edge whose deletion
+increases the number of components. Deleting a vertex also deletes its
+incident edges, leaving the induced graph on the other vertices.
+To test whether \(v\) is a cut vertex, take its original
+component and delete \(v\) there. The test is that at least
+two components remain. A graph is \emph{2-connected}
+%
+when it has at least three vertices, is connected, and remains
+connected after deletion of any one vertex. A block is a maximal
+2-connected subgraph, a bridge with its two endpoints, or a singleton
+at an isolated vertex.
+Maximality compares both vertex and edge sets. The block--cut
+graph has distinct types of nodes for blocks and cut vertices,
+with an edge exactly when the vertex belongs to the block.
+For a given component take the induced graph on its cut vertices
+and the blocks contained in it. An isolated vertex is not a cut
+vertex and supplies only its singleton block.
+
+\mgSet{\mgFlag{071}\mgRule Forests and bridges\\*\mgFlag{073}\mgRule Membership in blocks\\*\mgFlag{074}\mgRule The block--cut tree}
+\begin{theorem}[Forests and the block--cut tree]\label{p204:W38} {\small\sffamily\color{MGgreen}\mgSee{072}.}\enspace
+A forest on \(n\) vertices with \(c\) components has \(n-c\) edges.
+An edge is a bridge exactly when it lies on no cycle. Every edge belongs
+to exactly one block, distinct blocks share at most one vertex, and
+a vertex lies in at least two blocks exactly when it is a cut vertex
+of its component. For each connected component, the bipartite incidence
+graph of its blocks and its cut vertices is a tree. An isolated vertex
+gives a single block node.
+\end{theorem}
+
+\begin{proof}\mgWork{071}
+Sum the edge counts of the component trees. For the bridge assertion,
+if the endpoints of an edge can still be joined after it is deleted,
+that path and the deleted edge form a cycle. Replacing each use of the
+edge in any old walk by the alternative path shows that no component
+splits. If there is no alternative path, the endpoints split.
+
+\mgWork{073}Two 2-connected subgraphs with two common vertices have 2-connected
+union. After one vertex is deleted, each piece remains connected and
+they still have a common vertex. Thus distinct maximal 2-connected
+subgraphs cannot share two vertices. Each cycle is itself 2-connected
+and can be extended to a maximal such subgraph. A 2-connected graph
+has no bridge: if a bridge splits it into sides \(A\) and \(B\), then
+at least one side has at least two vertices. Deleting the endpoint
+of the bridge on that side disconnects the rest of that side from the
+other side. These facts give unique membership for every edge, including
+the bridge edges. A bridge block cannot share both endpoints with a
+2-connected block, since the latter would supply an alternative path
+between them. Two different bridge blocks also share at most one
+vertex.
+
+\mgWork{074}For a connected component, temporarily include \emph{all} its vertices
+as nodes along with its blocks, joining a vertex node to each block
+that contains it. The incidence graph is connected, since each original
+edge can be traversed through its block. Suppose it has a cycle with
+distinct block nodes \(B_1,\ldots,B_k\) and distinct connecting vertex
+nodes. One has \(k\geq 3\), since two blocks cannot share two vertices.
+In the union of these blocks, deleting any vertex leaves each piece
+connected and nonempty, including the bridge pieces if any. At most
+one of the designated links around the cycle disappears. The remaining
+links still join all the pieces. The union has at least three vertices
+and is 2-connected. This contradicts maximality if there is a
+2-connected piece, and contradicts the bridge property if there is a
+bridge piece. An isolated-vertex block cannot occur on the cycle.
+The incidence graph is therefore a tree.
+
+If a vertex is incident with at least two block nodes, removing its
+node disconnects the incidence tree, with other original vertices on
+at least two sides. A walk avoiding that vertex in the original graph
+would give a walk through blocks avoiding the same node in the tree,
+which is impossible between those sides. If the vertex is incident with
+a single block, its incidence node is a leaf. For any two remaining
+vertices, follow their incidence-tree path and replace each visit
+through a block by a walk inside that block with the vertex deleted.
+Such walks exist since deleting one vertex in a 2-connected block or
+bridge block leaves it connected whenever it has remaining vertices.
+If there are fewer than two remaining vertices there is no cut.
+Thus exactly the shared vertices are cut vertices. Remove the
+non-cut vertex leaves of the incidence tree. The resulting block--cut
+graph is a tree, since paths between its retained nodes never used a
+deleted leaf.
+\end{proof}
+
+\section{Euler trails and Hamilton cycles}
+
+\mgSet{\mgFlag{075}\mgRule Trails and edge support}
+\mgWork{075}A trail is a walk with distinct unordered edges. It is Eulerian
+if every graph edge occurs exactly once. Equal endpoints make
+it closed and distinct endpoints make it open. The \emph{edge
+support} is the graph induced by all vertices of positive
+degree, equivalently those having a neighbor. A Hamilton cycle
+is a cycle containing every vertex.
+%
+%
+
+\mgSet{\mgFlag{076}\mgRule The closed Euler tour criterion\\*\mgFlag{077}\mgRule The open Euler trail criterion}
+\begin{theorem}[Euler circuits and open trails]\label{p204:W39} {\small\sffamily\color{MGgreen}\mgSee{075}.}\enspace
+Suppose \(G\) has at least one edge and connected edge support. Then
+it has a closed Euler trail if and only if every vertex has even degree.
+It has an open Euler trail if and only if it has exactly two vertices
+of odd degree, which must be its endpoints. If there are no edges and
+at least one vertex, any length-zero walk is a closed Euler trail.
+The empty vertex set has no walk under Definition~\ref{p204:W35}.
+\end{theorem}
+
+\begin{proof}
+In a trail each interior arrival is paired with a departure. Hence the
+used degree is even at all vertices for a closed trail and is odd
+exactly at the two ends for an open trail. An Euler trail also forces
+the edge support to be connected when there are edges. Every
+positive-degree vertex occurs on the trail since its incident
+edges do, and all visited vertices have positive degree. A
+segment of the trail, reversed if necessary, joins any two of
+them within the support.
+
+\mgWork{076}In the even case, start at a vertex incident with an edge and grow a
+trail by unused edges until it cannot be extended at its end. If the
+trail ended away from its start, the used degree at the end would be
+odd, while its total degree is even. An unused incident edge would
+then allow extension. The trail is therefore closed. The unused edges
+have even degree at every vertex. If some edge remains, connectivity
+of the edge support gives a vertex on the trail incident with an
+unused edge. Indeed, if no such vertex existed, all remaining edges
+would lie in a different part of the support with no joining edge.
+Grow a maximal trail in the unused edges from the shared vertex.
+It closes by the same degree argument, and can be inserted into the
+original trail at that vertex. Each insertion consumes an edge, so
+the process terminates with a closed Euler trail.
+
+\mgWork{077}In the odd case, start at one odd-degree vertex. A maximal trail
+cannot end at a different even-degree vertex by the unused-edge
+argument. It cannot close at the starting vertex, since the used degree
+there would be even and the total degree odd. It must therefore end at
+the other odd-degree vertex. All unused degrees are now even, and the
+same insertion of closed trails consumes the remaining edges without
+changing the endpoints.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Ore's and Dirac's conditions]\label{p204:W40}\mgFlag{078}\mgRule
+Let \(n=|V|\geq 3\). If \(d_G(u)+d_G(v)\geq n\) for every pair of
+distinct nonadjacent vertices, then \(G\) has a Hamilton cycle.
+In particular, this holds if \(d_G(v)\geq n/2\) at every vertex.
+\end{theorem}
+
+\begin{proof}\mgWork{078}
+The degree-sum hypothesis forces connectivity. For vertices in distinct
+components of sizes \(a\) and \(b\), their degree sum is at most
+\(a+b-2\leq n-2\). Choose a longest path \(v_1,\ldots,v_k\).
+Since the graph is connected and \(n\geq3\), there is a path on at
+least three vertices. All neighbors of either endpoint are on the path.
+If \(v_1v_k\) is an edge, the path closes to a cycle on the same vertices.
+Otherwise consider the index sets
+\[
+  I=\{i:1\leq i<k,\ v_1v_{i+1}\in E\},\qquad
+  J=\{i:1\leq i<k,\ v_iv_k\in E\}.
+\]
+They have sizes \(d_G(v_1)\) and \(d_G(v_k)\). Their sizes sum to at least
+\(n>k-1\), so they have a common index \(i\). Then
+\[
+  v_1,\ldots,v_i,v_k,v_{k-1},\ldots,v_{i+1},v_1
+\]
+is the desired cycle on the path vertices. If this cycle omitted
+a vertex, connectivity would give an outside vertex adjacent to
+one on the cycle. Starting at that outside vertex and then following
+the cycle without closing it gives a longer path. This contradiction
+shows that the cycle is Hamiltonian. The minimum-degree hypothesis
+implies the required degree sum.
+\end{proof}
+
+\section{Counting trees}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Pr\"ufer coding and Cayley's formula]\label{p204:W41}\mgFlag{079}\mgRule
+Let \(V\) be a linearly ordered set of \(n\geq 2\) labels. Trees on \(V\)
+are in bijection with sequences of length \(n-2\) over \(V\).
+In the corresponding sequence a vertex \(v\) occurs \(d_G(v)-1\) times.
+There are \(n^{\,n-2}\) trees on \(V\). On a one-element label set there
+is one tree.
+\end{theorem}
+
+\begin{proof}\mgWork{079}
+Encode a tree by removing its smallest leaf and recording that leaf's
+neighbor, stopping when two vertices remain. Removing a leaf leaves a
+tree, since a path between two other vertices cannot use the removed
+leaf. For each vertex \(v\), all but one of its incident edges are
+removed while \(v\) remains and a leaf neighbor is removed. Each such
+removal records \(v\). The last edge is removed when \(v\) is itself
+deleted, or is the unrecorded final edge. This proves the occurrence
+count. The same argument applies to the residual tree at each stage
+and the corresponding suffix of the code. Its leaves are therefore
+exactly the residual labels absent from that suffix.
+
+For a sequence \(a_1,\ldots,a_{n-2}\), start with \(V\) as the available
+labels. At stage \(i\), let \(b_i\) be the smallest available label
+not occurring in \(a_i,\ldots,a_{n-2}\). There are two more available
+labels than entries in this suffix, and all suffix entries remain
+available by the rule for deletions. Join \(b_i\) to \(a_i\) and remove
+\(b_i\) from the available labels. Join the last two labels. In reverse
+order this construction starts with one edge and adds one new leaf
+at each step, so it produces a tree. On the labels available at stage
+\(i\), the constructed residual tree has degree equal to one plus
+the number of occurrences in the suffix. This holds for the final
+edge. Reversing one step adds a new label of degree one, absent from
+the suffix, and increases the degree of the newly recorded label by
+one. This proves the formula by induction. It follows that encoding
+the constructed tree removes exactly \(b_i\) at stage \(i\) and records
+\(a_i\). Conversely, the leaf criterion in the residual tree forces
+the decoder to undo each step of any encoding. The bijection gives
+the count, including the empty code when \(n=2\).
+On one vertex the only possible graph has no edges and is
+connected and acyclic, so the count is one without using the code.
+\end{proof}
+
+\mgSet{\mgFlag{080}\mgRule Incidence matrices and the Laplacian\\*\mgFlag{081}\mgRule Tree minors of the incidence matrix\\*\mgFlag{082}\mgRule The weighted matrix--tree formula}
+\begin{theorem}[Weighted matrix--tree formula]\label{p204:W42}
+Let \(G\) have \(n\geq1\) vertices and assign each edge a weight \(w_e\)
+in a field \(K\). Define the weighted Laplacian \(L\) by
+\[
+  L_{uv}=\begin{cases}
+    \sum_{e\ni u} w_e & (u=v),\\
+    -w_{\{u,v\}} & (u\ne v,\ uv\in E),\\
+    0 & (u\ne v,\ uv\notin E).
+  \end{cases}
+\]
+For every vertex \(r\), the determinant of the matrix obtained by
+deleting row and column \(r\) equals
+\[
+   \sum_{T} \prod_{e\in E(T)} w_e ,
+\]
+summed over the spanning trees. For \(K=\mathbb{Q}\) and all weights one
+this is the number of spanning trees. It is zero for a disconnected
+graph and is one for a single vertex.
+\end{theorem}
+
+\begin{proof}\mgWork{080}\mgWork{082}
+An orientation can be chosen on any simple graph by choosing a
+head on each edge. The following entrywise factorization uses only
+finiteness of the edge set. For determinants we also use finiteness
+of the vertex set. Orient each edge arbitrarily and form the incidence matrix \(D\), with
+\(+1\) at its head, \(-1\) at its tail and zero elsewhere
+in each column. Its two endpoints are distinct. Then
+\(L=D\operatorname{diag}(w_e)D^{\mathsf T}\), by reading a column's two
+nonzero entries. Let \(D_r\) omit row \(r\) and write \(D_{r,S}\) for
+its columns in a subset \(S\) of the edges, with a fixed
+ordering. The principal minor at \(r\) is
+\(D_r\operatorname{diag}(w_e)D_r^{\mathsf T}\).
+Reindexing the surviving vertices simultaneously in rows
+and columns leaves its determinant unchanged since the two
+signs cancel. For \(|S|=n-1\) any bijection of column indices
+with the remaining vertex indices makes the minor square.
+Changing this bijection affects its determinant by at most
+a sign. All these statements also hold in characteristic two.
+Expanding by multilinearity in the columns yields
+\[
+ \det\bigl(D_r\operatorname{diag}(w_e)D_r^{\mathsf T}\bigr)
+   =\sum_{|S|=n-1}\det(D_{r,S})^2\prod_{e\in S} w_e .
+\]
+For clarity, in the determinant of a product \(AB\) of sizes \(p\times m\)
+and \(m\times p\), expand each output column as the corresponding linear
+combination of columns of \(A\). A repeated input column gives zero.
+For each \(p\)-element subset, group the terms over its permutations.
+Factoring out the determinant of the selected columns leaves
+a sum of coefficient products with their permutation signs.
+This is exactly the determinant of the corresponding rows of
+\(B\). Taking \(A=D_r\) and \(B=\operatorname{diag}(w_e)D_r^{\mathsf T}\)
+%
+%
+gives the displayed expansion.
+
+\mgWork{081}If \(S\) is a spanning tree and \(n>1\), choose a leaf different from
+\(r\) by Theorem~\ref{p204:W37}. Its row in \(D_{r,S}\) has one nonzero
+entry \(\pm1\). Expanding in that row reduces to the same determinant
+for the tree with that leaf and edge removed. The empty determinant
+is one, so the determinant is \(\pm1\). If \(S\) is not a spanning
+tree, the graph \((V,S)\) is disconnected by Theorem~\ref{p204:W36}.
+Sum the rows in a component not containing \(r\). The sum is zero
+since every column with an endpoint in the component has both
+endpoints there. The row dependence is nontrivial. Thus only spanning
+trees contribute to the expansion. Each spanning tree determines
+exactly one selection \(S\), its edge set, and conversely the
+selected graph on \(V\) is determined by \(S\). With all weights
+one each tree contributes one. The sole edgeless tree on a single
+vertex has empty product one, and a disconnected graph has no spanning
+tree.
+\end{proof}
+
+\section{Fundamental cycles and cuts}
+
+\mgSet{\mgFlag{083}\mgRule Binary vectors of edges}
+\mgWork{083}Identify a set of edges with its indicator in the vector space
+\(\mathbb{F}_2^E\), with addition given by symmetric difference. For a
+vertex set \(S\), let \(\delta(S)\) be the edges with exactly one
+endpoint in \(S\). The cut space is the span of these vectors. The cycle
+space is the span of the edge sets of simple cycles.
+The inverse of the indicator map takes a vector to its support,
+since the only nonzero scalar is \(1\). A walk determines the
+indicator of the set of edges it traverses. Write
+\(x\cdot y=\sum_{e\in E}x_e y_e\), the parity of the size
+of the intersection of the supports. An edge set has even
+degree when its number of incident edges at each vertex is even.
+
+\mgSet{\mgFlag{084}\mgRule Fundamental cycles\\*\mgFlag{085}\mgRule Fundamental cuts}
+\begin{theorem}[Bases of the cycle and cut spaces]\label{p204:W43} {\small\sffamily\color{MGgreen}\mgSee{083}.}\enspace
+Let \(G\) have \(n\) vertices, \(m\) edges, and \(c\) components.
+Fix a spanning forest \(F\) with one tree in each component.
+For an edge \(e\notin F\), adjoining \(e\) to its forest path gives
+its fundamental cycle. For \(e\in F\), deleting \(e\) splits its
+forest tree and one side determines its fundamental cut. These
+fundamental cycles and cuts are bases of the cycle and cut spaces
+respectively. The dimensions are \(m-n+c\) and \(n-c\), and the two
+spaces are orthogonal under the coordinate dot product over
+\(\mathbb{F}_2\). The cycle space consists of exactly the even-degree
+edge sets.
+\end{theorem}
+
+\begin{proof}\mgWork{084}
+The forest path between the endpoints of any edge exists by
+preservation of components, and is unique by Theorem~\ref{p204:W36}.
+Order the endpoints arbitrarily. For a nonforest edge traverse
+it and return by the forest path. This is a simple cycle, since
+the forest path has distinct vertices and length at least two.
+For a forest edge its deletion separates the two endpoints by
+Theorem~\ref{p204:W38}. Take the component of the first endpoint
+in the remaining forest as the cut side.
+For each nonforest edge \(e\), the corresponding
+fundamental cycle has only one nonforest edge, namely \(e\). Thus
+the cycles are independent by their nonforest coordinates. Every
+sum of cycles gives even degree at each vertex. Conversely, start
+with an even-degree edge set, and add the fundamental cycle for each
+nonforest edge present. The remainder is an even-degree subset of
+the forest, necessarily empty: a nonempty edge subset of a forest
+has a component with an edge and hence a leaf. Thus the fundamental
+cycles span all even-degree sets.
+
+\mgWork{085}The fundamental cut of a forest edge \(e\) has only that edge among
+its forest coordinates, because the two sides are components of
+the forest tree after deleting \(e\). Hence the fundamental cuts
+are independent. The identity
+\(\delta(S)+\delta(T)=\delta(S\mathbin{\triangle}T)\) follows by
+comparing the endpoint indicators modulo two. Thus every cut-space
+vector is itself \(\delta(S)\) for some \(S\). Adding the fundamental
+cuts at its nonzero forest coordinates leaves a cut with no forest
+edge. Membership in its defining vertex set is constant along
+each forest tree, hence constant on each component of \(G\).
+That cut is empty, so the fundamental cuts span. By
+Theorem~\ref{p204:W38} there are \(n-c\) forest edges and \(m-n+c\)
+nonforest edges. Finally, for an even-degree edge set \(H\),
+the number of its edges in \(\delta(S)\) is congruent modulo two to
+\(\sum_{v\in S}d_H(v)\): internal edges contribute twice. This is
+zero, proving orthogonality.
+\end{proof}
+
+The finite graph conventions and classical statements in this chapter
+may be compared with \cite[Chapters 3--5, 18, and 20]{BM}.
+The determinant expansion uses the same Cauchy--Binet interface as
+\cite{D05}.

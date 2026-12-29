@@ -1,0 +1,456 @@
+\chapter{Higher derivatives and Taylor formulas}
+\label{ch:d04-03}
+
+\section{Iterated linear maps and symmetry}
+\family{K04.03.01}\family{K04.03.02}\family{K04.03.03}\family{K04.03.04}
+
+\par\Needspace{5\baselineskip}
+\begin{definition}[Higher differentials]\label{d04:03:higher-derivative}\mgFlag{029}\mgRule \mgWork{029}
+Take $U\subseteq\R^n$ open and $f:U\to\R^m$. The space of $k$-linear maps $(\R^n)^k\to\R^m$ has the operator norm of
+\cref{d04:01:operator-norm}. Put $D^0f=f$. Recursively the derivative of
+the map $x\mapsto D^kf(x)$ is identified with a $(k+1)$-linear map by
+\[
+ D^{k+1}f(a)[v_0,v_1,\ldots,v_k]
+   =\big(D(D^kf)(a)v_0\big)[v_1,\ldots,v_k].
+\]
+This is an actual linear identification: expand on the finitely many standard
+basis tuples, as in \cref{d04:01:operator-estimates}. Conversely a
+coefficient array $(c_I)$ gives the multilinear map
+$\sum_I c_I\prod_s(v_s)_{I_s}$, whose basis values recover every
+$c_I$. Order zero uses the empty index and the empty product. Our
+outermost partial derivative is written on the left, so an index
+list in chronological order of differentiation must first be reversed.
+No symmetry has been assumed.
+In any real normed spaces the same first-slot identification is
+isometric for bounded multilinear operators. Taking the supremum on
+the unit balls one slot first and then the rest gives the same bound
+as taking all slots together. The coordinate expansion for a
+Euclidean source still works with any normed target.
+
+Write $T_0(a)$ for $a\in U$. Recursively, $T_{k+1}(a)$ means that on
+some open neighborhood of $a$ in $U$ every point satisfies $T_k$
+and $D^kf$ is differentiable at $a$. This defines $k$-fold
+differentiability at one point. It imposes no neighborhood continuity of the top derivative.
+The definition implies $T_{k+1}\Rightarrow T_k$ and $T_1$ means
+ordinary differentiability. Equal ambient representatives on $U$ have
+identical successive derivative fields there, including formal zero
+values, by locality and induction. Hence $T_k$ and the Taylor
+coefficients below are independent of the extension. A Peano formula in degree zero requires its own
+continuity hypothesis.
+%
+%
+%
+%
+Write $T[h^k]=T[h,\ldots,h]$ and $T[h^0]=T$.
+When the indicated derivatives exist put
+$P^k_{f,a}(h)=\sum_{j=0}^k D^jf(a)[h^j]/j!$, and when $a+h\in U$
+put $R_k(a,h)=f(a+h)-P^k_{f,a}(h)$. The constant term is $f(a)$
+by the empty product convention. Every positive-degree term is
+zero at $h=0$, so $R_k(a,0)=0$ also for $k=0$.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Pointwise crossed partials]\label{d04:03:crossed-partials}\mgFlag{030}\mgRule
+Suppose all first partials of $f$ exist in a neighborhood of $a$ and the
+maps $\partial_if$ are totally differentiable at $a$. Then
+$\partial_j\partial_if(a)=\partial_i\partial_jf(a)$ for every $i,j$.
+In particular the conclusion holds for a twice totally differentiable map
+at $a$; it does not require continuous second derivatives on a neighborhood.
+\end{theorem}
+\begin{proof}\mgWork{030}
+Work in one scalar output coordinate, since finitely many coordinates suffice.
+For small nonzero $t$ consider the square increment
+\[
+ Q_t=f(a+te_i+te_j)-f(a+te_i)-f(a+te_j)+f(a).
+\]
+Apply the one-variable mean-value theorem in the $i$ direction to
+$s\mapsto f(a+se_i+te_j)-f(a+se_i)$ between $0$ and $t$.
+It gives a $c_t$ between these endpoints with
+\[
+ Q_t=t\big(\partial_if(a+c_te_i+te_j)-\partial_if(a+c_te_i)\big).
+\]
+Differentiability of $\partial_if$ at $a$ expands the bracket as
+$t\partial_j\partial_if(a)+o(\abs{t})$: its two remainders are small
+at vectors of norm at most $2\abs{t}$, even for $i=j$, and the common $c_te_i$
+linear term cancels. Consequently $Q_t/t^2\to\partial_j\partial_if(a)$.
+The expression $Q_t$ is unchanged on interchanging $i,j$, proving equality.
+If $f$ is twice totally differentiable, its partials are coordinate
+evaluations of $Df$, so they are differentiable at $a$ by the chain rule.
+\end{proof}
+\source{HUB Theorem 3.3.8 and Appendix A.9, printed pp. 732--733
+(PDF pp. 749--750): the pointwise differentiability hypothesis and square
+increment proof were checked.}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Symmetry and coordinate representation]\label{d04:03:symmetry}\mgFlag{031}\mgRule
+If $f$ is $k$ times totally differentiable at $a$, $D^kf(a)$ is symmetric.
+Its values on basis tuples are the corresponding ordered $k$th coordinate
+partials. Thus for $f\in C^k$ these partials are independent of their order.
+For scalar $f$ the Hessian matrix $H_f(a)$ has entries
+$\partial_i\partial_jf(a)$ and
+\[
+ D^2f(a)[u,v]=u^TH_f(a)v,\qquad
+ D^2f(a)[h,h]=h^TH_f(a)h.
+\]
+The quadratic Taylor term is one half of this last expression.
+\end{theorem}
+\begin{proof}\mgWork{031}
+Coordinate evaluation is linear, so differentiating it commutes with taking
+a total derivative. Induction on $k$ proves the basis-tuple assertion.
+The cases $k=0,1$ have no nontrivial permutation. For $k=2$ use
+\cref{d04:03:crossed-partials} on basis vectors and extend by bilinearity.
+Inductively, $D^{k-1}f(x)$ is symmetric for $x$ near $a$ because those
+derivatives exist there. Differentiating the equality for each permutation
+shows that $D^kf(a)$ is symmetric in its last $k-1$ slots. On the other
+hand, apply the $k=2$ result to the finite-dimensional valued map
+$D^{k-2}f$ at $a$. It interchanges the first two slots of $D^kf(a)$.
+These interchanges generate all adjacent transpositions, hence every
+permutation. The symmetry argument also works for bounded differentials
+in any real normed spaces. Here is a direct replacement for the
+scalar mean-value step. A continuous curve $g$ on $[0,1]$ with
+$\norm{g'}\le M$ in its interior has
+$\norm{g(1)-g(0)}\le M$. Start at any interior $s$. The closed set
+of $t\in[s,1]$ with
+$\norm{g(t)-g(s)}\le(M+\eps)(t-s)$ has largest member $1$,
+since at any smaller largest member differentiability permits a
+short step to the right. Let $s,\eps$ tend to zero.
+Now for directions $u,v$ form
+$G(s)=f(a+stu+tv)-f(a+stu)$, $0\le s\le1$.
+Differentiability of $Df$ at $a$ gives
+$G'(s)=t^2D^2f(a)[v,u]+o(t^2)$ uniformly in $s$, since the
+two increments have norm at most $|t|(\norm u+\norm v)$.
+Apply the curve bound after subtracting $st^2D^2f(a)[v,u]$.
+The resulting square difference is symmetric in $u,v$, giving
+the required interchange. This curve bound also proves the segment
+estimate in these spaces by affine parametrization.
+The Hessian identities are the basis expansions of the bilinear
+map, and the factor $1/2$ will also follow from Taylor's formula.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{lemma}[Derivatives of line restrictions and homogeneous terms]\label{d04:03:line-restriction}\mgFlag{032}\mgRule
+At each point where the indicated iterated derivatives exist, in particular along a segment of such points,
+$F(t)=f(a+th)$ satisfies $F^{(j)}(t)=D^jf(a+th)[h^j]$.
+If $T$ is a symmetric $j$-linear map, the polynomial $p(x)=T[x^j]/j!$
+has derivative $Dp(x)v=T[v,x^{j-1}]/(j-1)!$ for $j\geq1$.
+\end{lemma}
+\begin{proof}\mgWork{032}
+Apply the chain rule repeatedly to the affine line and to the linear
+evaluation map on multilinear tensors. For the polynomial, expand
+$T[(x+v)^j]$ into the $2^j$ choices of $x$ or $v$ in each slot.
+The $j$ terms containing exactly one $v$ are equal by symmetry; the terms
+containing two or more have norm $O(\norm{v}^2)$ for $x$ fixed. Dividing by $j!$ proves the derivative formula. For $j=0$ the polynomial is constant with zero derivative.
+\end{proof}
+
+\section{Pointwise and segment Taylor formulas}
+\family{K04.03.05}\family{K04.03.06}\family{K04.03.10}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Taylor--Peano formula]\label{d04:03:taylor-peano}\mgFlag{033}\mgRule
+For an integer $k\geq1$, if $f$ is $k$ times totally differentiable at
+$a$ in the sense of \cref{d04:03:higher-derivative}, then
+\[
+ f(a+h)=\sum_{j=0}^k\frac1{j!}D^jf(a)[h^j]+o(\norm{h}^k).
+\]
+In particular $C^k$ on a neighborhood suffices. For $k=0$ the assertion
+is $f(a+h)=f(a)+o(1)$ and requires just continuity at $a$.
+\end{theorem}
+\begin{proof}\mgWork{033}
+The order-one assertion is the definition. Assume the assertion of order $k-1$ for all normed targets, using the normed-space segment bound of \cref{d04:03:symmetry}. To apply induction, note that $T_k(f,a)$ for $k\ge2$ gives $T_{k-1}(Df,a)$, where we display the map as well as the point in the notation. For $k=2$ this is differentiability of $Df$ at $a$. In the next step use the preceding implication throughout the neighborhood in the definition of $T_k$. The field $D^{k-2}(Df)$ identifies with $D^{k-1}f$ with its last slot retained as a linear map. Differentiability of the latter at $a$ therefore supplies the final derivative required for $T_{k-1}(Df,a)$. These identifications follow by successively differentiating the fixed linear isometry that groups the last slot, and thus preserve differentiability.
+Apply the induction hypothesis to $Df$, with target the
+space of linear maps. Symmetry in \cref{d04:03:symmetry} and
+\cref{d04:03:line-restriction} show that the derivative of
+\[
+ P(h)=\sum_{j=0}^k D^jf(a)[h^j]/j!
+\]
+is exactly the order-$(k-1)$ Taylor polynomial of $h\mapsto Df(a+h)$.
+Thus for $q(x)=f(x)-P(x-a)$,
+$\norm{Dq(a+x)}=o(\norm{x}^{k-1})$ and $q(a)=0$.
+Given $\eps>0$, for all sufficiently small $x$ that norm is at most
+$\eps\norm{x}^{k-1}$; at $x=0$ it is zero. On the segment from $a$ to
+$a+h$, its supremum is at most $\eps\norm{h}^{k-1}$.
+The segment mean-value inequality \cref{d04:02:mean-value} gives
+$\norm{q(a+h)}\leq\eps\norm{h}^k$. This proves the induction without
+assuming the continuity or integrability of the top derivative. The order-zero case is the definition of continuity.
+If source or target has dimension zero the remainder vanishes.
+For scalar input and output the coefficient is $f^{(j)}(a)/j!$.
+Indeed evaluation of a $j$-linear form on $j$ copies of $1$ is an
+isometric linear identification with the scalars, preserving both
+derivatives and failures of differentiability. Thus induction gives
+the ordinary iterated derivative even under the formal zero
+convention. In the one-coordinate presentation apply this to
+$t\mapsto f(a+te_1)_1$ at zero, where $\norm{te_1}=|t|$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Integral remainder]\label{d04:03:taylor-integral}\mgFlag{034}\mgRule
+Let $k\geq1$, $f\in C^k(U,\R^m)$, and $[a,a+h]\subset U$. Then
+\[
+ f(a+h)=\sum_{j=0}^{k-1}\frac{D^jf(a)[h^j]}{j!}
+ +\frac1{(k-1)!}\int_0^1(1-t)^{k-1}D^kf(a+th)[h^k]\,\dd t.
+\]
+Consequently the remainder after the degree-$k$ Taylor polynomial is
+\[
+ R_k(a,h)=\frac1{(k-1)!}\int_0^1(1-t)^{k-1}
+   \big(D^kf(a+th)-D^kf(a)\big)[h^k]\,\dd t.
+\]
+If $f\in C^{k+1}$ the alternative degree-$k$ remainder is
+\[
+ R_k(a,h)=\frac1{k!}\int_0^1(1-t)^kD^{k+1}f(a+th)[h^{k+1}]\,\dd t.
+\]
+For degree zero this last formula with $k=0$ is the segment FTC.
+\end{theorem}
+\begin{proof}\mgWork{034}
+Apply the ordinary scalar integral Taylor formula from \cref{base:scalar}
+to each coordinate of $t\mapsto f(a+th)$ on $[0,1]$, and use
+\cref{d04:03:line-restriction}. Equivalently it follows by repeated scalar
+integration by parts, whose endpoint terms are exactly the displayed
+coefficients. The integral of the constant $D^kf(a)[h^k]$ against the
+weight is $D^kf(a)[h^k]/k!$; subtracting it gives the second formula.
+Replace $k$ by $k+1$ in the first formula to obtain the third.
+All these are finite coordinate integrals, so no multiple-integration
+theorem is being used.
+\end{proof}
+\source{HUB Appendix A.12, printed pp. 740--744 (PDF pp. 757--761),
+including Theorem A12.1 and the final explicit Taylor bound, was compared
+at PDF pp. 757, 758 and 761. The manuscript's integral formula is
+vector-valued and separates its finite regularity hypotheses.}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Remainder bounds and scalar Lagrange form]\label{d04:03:taylor-bounds}\mgFlag{035}\mgRule
+Assume $k\geq0$, $f\in C^{k+1}(U,\R^m)$, and $[a,a+h]\subset U$.
+If $\norm{D^{k+1}f(x)}\leq M$ on this segment, then
+$\norm{R_k(a,h)}\leq M\norm{h}^{k+1}/(k+1)!$.
+For scalar $f\in C^{k+1}$ and $h\ne0$ there is a $t\in(0,1)$ with
+\[
+ R_k(a,h)=\frac{D^{k+1}f(a+th)[h^{k+1}]}{(k+1)!}.
+\]
+If instead every coordinate partial of scalar $f$ of order $k+1$ has
+absolute value at most $C$ on the segment, then
+\[
+ \abs{R_k(a,h)}\leq
+ \frac{C(\sum_i\abs{h_i})^{k+1}}{(k+1)!}
+ \leq\frac{Cn^{(k+1)/2}\norm{h}^{k+1}}{(k+1)!}.
+\]
+\end{corollary}
+\begin{proof}\mgWork{035}
+Use the integral norm inequality from \cref{d04:02:segment-ftc} and
+$\int_0^1(1-t)^k\dd t=1/(k+1)$. The scalar Lagrange assertion is the
+ordinary one-variable Taylor theorem on the line, not a vector theorem.
+Expansion of the multilinear tensor in basis coordinates bounds
+$\abs{D^{k+1}f(x)[h^{k+1}]}$ by
+$C\sum_{i_1,\ldots,i_{k+1}}\abs{h_{i_1}\cdots h_{i_{k+1}}}
+=C(\sum_i\abs{h_i})^{k+1}$. Finally apply Cauchy--Schwarz.
+When $n=0$ there is no nonzero increment and the remainder is zero.
+\end{proof}
+
+\section{Uniformity and computation}
+\family{K04.03.07}\family{K04.03.08}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Compact-uniform Taylor estimate]\label{d04:03:uniform-taylor}\mgFlag{036}\mgRule
+Let $K\subset U$ be compact and $f\in C^k(U,\R^m)$, $k\geq1$.
+There are a $\rho>0$ and a function $\omega:[0,\rho]\to[0,\infty)$
+with $\omega(s)\to0$ as $s\downarrow0$ such that for $a\in K$ and
+$\norm{h}\leq\rho$,
+\[
+ \norm{R_k(a,h)}\leq\frac{\omega(\norm{h})}{k!}\norm{h}^k.
+\]
+The whole segment lies in $U$. If $f\in C^{k+1}$ there is also a uniform
+bound $\norm{R_k(a,h)}\leq M\norm{h}^{k+1}/(k+1)!$ on those segments.
+For $k=0$ the same estimates hold with $D^0f=f$,
+using uniform continuity for the first one.
+\end{theorem}
+\begin{proof}\mgWork{036}
+If $K$ is empty the assertions are vacuous; choose any positive $\rho$
+and $\omega=0$. Otherwise choose $\rho>0$ so the closed
+$\rho$-neighborhood $K_\rho$ lies in $U$
+and is compact, using \cref{d04:01:distance}. Every point of $K$ is interior to $K_\rho$, by the ball of
+radius $\rho$ there. Both $f$ and $D^kf$ are uniformly continuous there by \cref{d04:01:compact-continuity}. Define $\omega(s)$
+as the supremum of $\norm{D^kf(x)-D^kf(y)}$ for $x,y\in K_\rho$,
+$\norm{x-y}\leq s$. It is finite, and uniform continuity implies its
+limit is zero. Extend $\omega$ by zero outside the stated interval if needed.
+For $k>0$ the second formula of \cref{d04:03:taylor-integral}
+now gives the estimate. For $k=0$ use the definition of $\omega$. If the next derivative is continuous its norm has a
+finite maximum on $K_\rho$, and \cref{d04:03:taylor-bounds} applies.
+\end{proof}
+
+\begin{definition}[Multi-indices and Taylor polynomials]\label{d04:03:multi-index} {\small\sffamily\color{MGgreen}\mgSee{029}.}\enspace
+A multi-index is $\alpha\in\N^n$, where here $\N$ includes zero.
+Set $\abs{\alpha}=\sum_i\alpha_i$, $\alpha!=\prod_i\alpha_i!$,
+$h^\alpha=\prod_ih_i^{\alpha_i}$, and let $\partial^\alpha$ denote
+the coordinate partial with those multiplicities when symmetry applies. The designated list writes each $i$ in
+increasing order, repeated $\alpha_i$ times, with the outermost
+derivative first. This convention also specifies an order before
+symmetry is known.
+The order-$k$ Taylor polynomial at $a$, expressed in the increment, is
+$P_{f,a}^k(h)=\sum_{j=0}^kD^jf(a)[h^j]/j!$.
+For $n=0$ there is a single empty multi-index, of degree zero and factorial
+one; its monomial is one. This agrees with the constant polynomial on
+the one-point domain.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[The factorial bridge]\label{d04:03:factorial-bridge}\mgFlag{037}\mgRule
+For a symmetric differential of order $j$,
+\[
+ \frac1{j!}D^jf(a)[h^j]
+  =\sum_{\abs{\alpha}=j}\frac{\partial^\alpha f(a)}{\alpha!}h^\alpha.
+\]
+Thus the multilinear and multi-index Taylor polynomials are the same object.
+\end{proposition}
+\begin{proof}\mgWork{037}
+Multilinear expansion sums over ordered $j$-tuples of indices. For a fixed
+multiplicity vector $\alpha$ there are $j!/\prod_i\alpha_i!$ such
+tuples: choose positions for the first index, then the second, and so on.
+Their coefficients agree by symmetry. This works for any symmetric
+tensor, using its value on the designated basis list as coefficient
+for each $\alpha$ of degree $j$, with formal value zero for other
+degrees. For $D^jf(a)$ under $T_j$ this is the indicated partial. Grouping these terms and dividing by
+$j!$ proves the identity. The empty tuple proves the order-zero case.
+\end{proof}
+
+\mgSet{\mgFlag{038}\mgRule Uniqueness of the polynomial part\\*\mgFlag{039}\mgRule Arithmetic of finite Taylor polynomials}
+\begin{proposition}[Finite Taylor arithmetic]\label{d04:03:taylor-arithmetic}
+For sums, bilinear products, reciprocals and quotients of order
+$k\ge1$ assume $T_k$ at $a$ for the operands and a nonzero scalar
+denominator at $a$ where applicable. In order zero use values.
+The Taylor polynomial of a sum is the sum of its Taylor polynomials.
+For a fixed bilinear operation it is the product of the two polynomials,
+with all monomials of total degree greater than $k$ discarded.
+If $f(a)=b$, $f,g$ are $C^k$ near their basepoints, and $k\geq1$, then
+\[
+ P_{g\circ f,a}^k(h)=
+ \big[P_{g,b}^k\big(P_{f,a}^k(h)-b\big)\big]_{\leq k}.
+\]
+Brackets mean deletion of terms of degree greater than $k$. Degree zero
+just records the value of the composition. Scalar reciprocal series are
+computed by the same truncated arithmetic with a nonzero constant term.
+In detail, put $\pi_k P=[P]_{\le k}$, $P_f=P^k_{f,a}$ and $c=q(a)\ne0$.
+Then
+\[
+ S=\pi_k\sum_{j=0}^k\frac{[-(P_q-c)]^j}{c^{j+1}},
+ \qquad P_{1/q}=S,\qquad P_{f/q}=\pi_k(P_f S).
+\]
+\end{proposition}
+\begin{proof}\mgWork{038}
+In dimension zero every polynomial function is determined by its value at
+the sole increment $0$; the asserted arithmetic identities are simply
+evaluation identities. Assume henceforth that $n>0$.
+First, a polynomial $Q$ of degree at most $k$ with
+$Q(h)=o(\norm{h}^k)$ is zero. Fix $v\ne0$. If $Q(tv)$ had
+a lowest nonzero coefficient of degree $j\le k$, then as
+$t\ne0$ tends to zero, $Q(tv)/t^j$ would tend to that nonzero
+vector. Its norm, however, is $o(|t|^{k-j})$, a contradiction.
+All these restrictions vanish identically. There is a nonzero
+direction since $n>0$, so this includes the common value $Q(0)$.
+A vector polynomial of degree at most $k$ is a tuple of scalar
+polynomials of total degrees at most $k$, evaluated coordinatewise.
+The coefficients may be recovered componentwise as
+$\partial^\alpha Q(0)/\alpha!$, since on monomials only the matching
+exponent survives evaluation after differentiation. Thus equality of
+polynomial functions gives equality of coefficients, also in zero
+dimensions.
+%
+%
+%
+%
+
+\mgWork{039}The operator $\pi_k$ keeps each coefficient with $|\alpha|\le k$
+and replaces all others by zero. It is linear, idempotent and
+fixes polynomials of degree at most $k$. At order zero all rules
+reduce to values, as they also do on a zero-dimensional source.
+
+For the formal coordinate construction replace each $h_i$ in the
+ordered tensor expansion by the corresponding indeterminate. For a
+bilinear operation on polynomial tuples $P,Q$, output coordinate $i$
+is $\sum_{j,l}B(e_j,e_l)_iP_jQ_l$, while composition substitutes
+$P_{f,j}-b_j$ in each slot of the outer polynomial. Evaluation thus
+agrees with the displayed formulas. The formal predicate for products,
+reciprocals and quotients adds continuity at order zero, unnecessary
+for the identities of values. On a zero-dimensional source even an
+arbitrary binary operation can be used.
+For positive orders the stated pointwise classes are closed under the required operations. At order one use the sum and product
+rules and $D(1/q)=-q^{-2}Dq$. For the induction from $k$ to
+$k+1$, first use the order $k$ assertion at every point of a
+common neighborhood, shrinking it by continuity so $q$ stays
+nonzero. At the basepoint each first derivative has the order $k$
+property by the recursive definition and the linear identification
+of iterates. Each expression for the first derivative of the new
+function uses sums, fixed bilinear maps and reciprocals of factors
+with the order $k$ property there. The induction hypothesis applied
+again gives that property for the new first derivative. This is
+$T_{k+1}$. For composition use the stated neighborhood regularity. Take open
+neighborhoods $U$ of $a$ and $V$ of $b$ on which the respective
+maps are $C^k$. By continuity at $a$ shrink $U$ so $f(U)\subset V$.
+The sum rule also holds between arbitrary real normed spaces,
+by adding the iterated derivatives at each order.
+
+Substitute the Peano expansions. Their remainders are $o(\norm{h}^k)$,
+their polynomial parts stay bounded near zero, and the increment
+$f(a+h)-b$ is $O(\norm{h})$ by differentiability. A bilinear product error
+has a bounded factor times a small remainder. In the composition, the outer
+remainder is $o(\norm{f(a+h)-b}^k)=o(\norm{h}^k)$, including zero
+inner increments. Replacing the inner increment in each polynomial term by
+$P_{f,a}^k(h)-b$ changes it by a sum of products containing a small
+remainder, hence by $o(\norm{h}^k)$. Every discarded monomial has degree
+at least $k+1$, hence is also small. Uniqueness just proved identifies the
+resulting polynomial with the Taylor polynomial. Finally, for $c\ne0$,
+the finite identity
+$(c+u)^{-1}=\sum_{j=0}^k(-u)^j/c^{j+1}+O(\abs{u}^{k+1})$
+follows by multiplying the finite geometric sum by $c+u$. Substitute
+$u=q(a+h)-c=O(\norm{h})$ to obtain the reciprocal rule.
+\end{proof}
+
+\section{What regularity supplies}
+\family{K04.03.09}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Noncommuting partials]\label{d04:03:mixed-counterexample}\mgFlag{040}\mgRule \mgWork{040}
+Set $f(0,0)=0$ and
+$f(x,y)=xy(x^2-y^2)/(x^2+y^2)$ elsewhere. It is $C^1$: away from zero
+it is rational with nonzero denominator, its first derivatives are homogeneous
+of degree one and bounded on the unit circle, and at zero
+$\abs{f(x,y)}\leq\abs{xy}\leq\norm{(x,y)}^2/2$ gives derivative zero.
+The homogeneity bound makes those first derivatives continuous at zero.
+Direct difference quotients along the axes give
+$\partial_xf(0,y)=-y$ and $\partial_yf(x,0)=x$. Thus
+$\partial_y\partial_xf(0)=-1$ while
+$\partial_x\partial_yf(0)=1$. Existence of these iterated partials does
+not give the total differentiability hypothesis of
+\cref{d04:03:crossed-partials}, nor the hypotheses of a second-order Taylor
+formula. The boundedness claim on the unit circle follows from continuity
+and compactness, so no hidden estimate at zero was used.
+\end{example}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Smoothness is not analyticity]\label{d04:03:flat-example}\mgFlag{041}\mgRule \mgWork{041}
+The function $f(x)=\exp(-1/x^2)$ for $x\ne0$ and $f(0)=0$ is smooth
+with every derivative at zero equal to zero, but is positive away from zero.
+Indeed each derivative away from zero is a polynomial in $1/x$ times the
+same exponential. For every integer $N$, $\abs{x}^{-N}\exp(-1/x^2)\to0$:
+put $t=1/x^2$ and bound $e^t$ below by a sufficiently high term of its
+scalar power series. Induction, using the difference quotient at zero and
+that estimate with one extra power, proves existence and continuity of every
+derivative with value zero there. Every finite Taylor polynomial vanishes,
+but the function does not coincide locally with its Taylor series.
+In fact it admits no local power series at zero. An all-zero series
+would contradict positivity away from zero. If $a_j$ were the first
+nonzero coefficient, division by $x^j$ and passage to the limit
+would give $a_j$ instead of zero. The divided tail tends to zero by
+geometric domination on any smaller closed interval of convergence.
+\end{example}
+
+\begin{remark}[Finite order and scalar specialization]\label{d04:03:scope} {\small\sffamily\color{MGgreen}\mgSee{033}, \mgSee{035}.}\enspace
+The pointwise Peano theorem uses iterated total differentiability; the segment
+integral theorem uses continuous derivatives on the whole segment; uniform
+estimates use compact neighborhoods. These are separate assertions. With
+$n=m=1$ all formulas reduce to the admitted one-variable Taylor interface.
+The order-zero case is continuity, not a differentiability assumption. An
+exact vector Lagrange remainder would already imply the false vector
+mean-value equality exhibited in \cref{d04:02:mean-value}.
+\end{remark}
+
+%
+
+

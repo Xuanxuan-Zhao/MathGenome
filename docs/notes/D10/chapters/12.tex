@@ -1,0 +1,455 @@
+\chapter{Uniform spaces and uniform continuity}\label{ch:d10-12}
+\source{WIL \S\S35--39, especially 35.2--35.8,37.1--37.5,39.1--39.13 and exercises 36D,39A; MUN \S\S21,43; STE Example 137.}
+
+\section{Entourages and their topology}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}\label{d10:12:uniformity}\mgFlag{117}\mgRule \mgWork{117}
+For relations $U,V\subseteq X\times X$, write
+\begin{align*}
+ U^{-1}&=\{(y,x):(x,y)\in U\},\\
+ U\circ V&=\{(x,z):\exists y\ (x,y)\in V,(y,z)\in U\},\\
+ U[x]&=\{y:(x,y)\in U\}.
+\end{align*}
+A relation $V$ is \emph{symmetric} if $V^{-1}=V$. Put
+$V^0=\Delta_X=\{(x,x):x\in X\}$ and $V^{n+1}=V\circ V^n$.
+Thus $V^n$ records chains of length $n$. In Lean's order of relation
+composition our $U\circ V$ is written $V\mathbin{\bigcirc}U$.
+A \emph{uniformity} on a nonempty set $X$ is a proper filter $\mathcal U$ of subsets of $X\times X$, its \emph{entourages}, such that every entourage contains the diagonal $\Delta_X$, $U^{-1}\in\mathcal U$ whenever $U\in\mathcal U$, and for each $U\in\mathcal U$ some $V\in\mathcal U$ satisfies $V\circ V\subseteq U$. It is \emph{separated} if $\bigcap\mathcal U=\Delta_X$.
+
+On the empty set the only possible entourage family is
+$\{\varnothing\}$, since the whole relation is already empty.
+It satisfies the axioms if the filter is allowed to be improper.
+In this chapter we still require proper filters when testing
+convergence and the Cauchy property. None exist on the empty
+space, so its completeness is vacuous.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}\label{d10:12:entourage-calculus}\mgFlag{118}\mgRule
+Every entourage contains a symmetric entourage, and for every entourage $U$ and positive integer $m$ there is a symmetric entourage $V$ with $V^m\subseteq U$. A nonempty family $\mathcal B$ generates a uniformity by taking supersets if its members contain the diagonal, its finite intersections contain members of $\mathcal B$, each $B^{-1}$ contains a member of $\mathcal B$, and each $B$ contains $C\circ C$ for some $C\in\mathcal B$. For nonempty $X$ these conditions ensure the generated filter is proper.
+\end{lemma}
+\begin{proof}\mgWork{118}
+First replace $U$ by $U\cap U^{-1}$. Starting there, take a square
+root and intersect it with its inverse at each of $k$ steps.
+The resulting symmetric $V$ satisfies
+$V^m\subseteq V^{2^k}\subseteq U$ when $2^k\ge m$, since diagonal
+steps extend a chain without changing its endpoints.
+For the base criterion, binary intersections suffice by induction,
+with the empty intersection covered by nonemptiness of $\BB$.
+Supersets of base members now form a filter. This rule fixes the entourage family uniquely and hence, by the section argument below, also the associated topology. Inversion and squaring
+preserve inclusion, so the remaining axioms pass to these supersets.
+For $X\ne\varnothing$ the diagonal is nonempty and excludes the empty
+relation from the filter. For $X=\varnothing$ the only possible base
+member is the empty relation.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The induced topology]\label{d10:12:uniform-topology}\mgFlag{119}\mgRule
+Declare $O\subseteq X$ open when each $x\in O$ has some $U\in\UU$
+with $U[x]\subseteq O$. This is a topology, and the sets $U[x]$ form
+a neighborhood base at $x$. The conditions $T_0$, Hausdorffness and
+separatedness of the uniformity are equivalent. Each uniform topology
+is regular, without an implicit $T_1$ assertion.
+\end{theorem}
+\begin{proof}\mgWork{119}
+The empty set and $X$ satisfy the condition. Unions do because each point lies in a constituent; intersections of two open sets do by intersecting their entourages. To verify the neighborhood assertion, for an entourage $U$ put
+\[
+ O=\{y:\exists W\in\mathcal U\text{ with }W[y]\subseteq U[x]\}.
+\]
+It contains $x$. If $y\in O$ and $W[y]\subseteq U[x]$, choose symmetric $V$ with $V^2\subseteq W$. For $z\in V[y]$, one has $V[z]\subseteq W[y]$, so $z\in O$. Thus $O$ is open and $x\in O\subseteq U[x]$.
+
+If $(x,y)$ belongs to every entourage, the section base puts $y$
+in every neighborhood of $x$. Applying this to the inverse relations
+puts $x$ in every neighborhood of $y$. Conversely, if the points
+belong to exactly the same open sets, every $U[x]$ contains $y$.
+Thus the intersection of the entourages consists precisely of the
+topologically indistinguishable pairs, giving the $T_0$ criterion.
+If $(x,y)\notin U$, choose symmetric $V$ with $V^2\subseteq U$.
+The neighborhoods $V[x],V[y]$ are disjoint, since a common point
+would put $(x,y)$ in $V^2$. Their interiors give disjoint open
+neighborhoods. This proves the Hausdorff criterion as well.
+
+For regularity, given an open $O$ containing $x$, take symmetric $V$ and $U$ with $U[x]\subseteq O$ and $V^2\subseteq U$. If $y\in\cl(V[x])$, its neighborhood $V[y]$ meets $V[x]$, so $y\in V^2[x]\subseteq O$. Hence $x\in\Int(V[x])$ and $\cl(\Int(V[x]))\subseteq O$. This is the point-neighborhood shrinking form of regularity, which does not require points to be closed. All statements for empty $X$ hold directly.
+
+The entourage axioms specify the filter data of a
+\texttt{UniformSpace}. Its topology is determined uniquely because its
+neighborhoods are precisely the supersets of sections, as just proved.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Closed entourages]\label{d10:12:closed-entourages}\mgFlag{120}\mgRule
+Every entourage contains a closed symmetric entourage, where closedness is in the product topology of $X\times X$. More precisely, if $V$ is a symmetric entourage, then $\cl_{X\times X}V\subseteq V^3$. In particular every entourage $U$ contains a closed symmetric entourage $C$ with $C^3\subseteq U$.
+\end{lemma}
+\begin{proof}\mgWork{120}
+If $(x,y)\in\cl V$, the product neighborhood $V[x]\times V[y]$ meets $V$, say at $(a,b)$. Symmetry gives $(x,a),(a,b),(b,y)\in V$, so $(x,y)\in V^3$. Given an entourage $U$, choose symmetric $V$ with $V^3\subseteq U$. Its closure is symmetric because coordinate interchange is a homeomorphism. This closure contains the entourage $V$, and is contained in $U$. For the last assertion first choose a symmetric entourage $T$ with $T^3\subseteq U$, and then a closed symmetric entourage $C\subseteq T$ as just constructed. On the empty space the same statement holds with the empty relation.
+\end{proof}
+
+\begin{definition}\label{d10:12:uniform-continuity} {\small\sffamily\color{MGgreen}\mgSee{117}.}\enspace
+A map $f:(X,\UU)\to(Y,\mathcal V)$ is \emph{uniformly continuous}
+if $(f\times f)^{-1}(V)\in\UU$ for every $V\in\mathcal V$.
+This is the inverse-image test for \texttt{UniformContinuous}.
+For an empty domain every such preimage is the empty relation.
+A bijection uniformly continuous in both directions is a
+\emph{uniform isomorphism}.
+
+For any map $f:X\to Y$, the \emph{induced uniformity} on $X$
+consists of all supersets of the relations $D_V=(f\times f)^{-1}(V)$
+for $V\in\mathcal V$. Indeed, they contain the diagonal, inverse
+images commute with intersections and inversion, and
+$D_V^2\subseteq D_{V^2}$ by applying $f$ to an intermediate point.
+Thus \cref{d10:12:entourage-calculus} applies. For an inclusion
+this gives the subspace uniformity.
+
+A \emph{uniform embedding} is an injection $f$ for which the given
+uniformity equals this induced uniformity, the condition
+\texttt{IsUniformEmbedding}. To see the equivalent description by
+a uniform isomorphism onto $f(X)$, observe that uniform continuity
+of $X\to f(X)$ says each $D_V$ is an entourage of $X$. Uniform
+continuity of the inverse says each entourage of $X$ contains
+some $D_V$, since the restrictions of $V$ form a base on $f(X)$.
+Together these are exactly the two inclusions.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{d10:12:continuity-calculus}\mgFlag{121}\mgRule
+Uniformly continuous maps are continuous for the induced topologies. Identity maps and composites are uniformly continuous. Two uniformities can induce the same topology and different notions of uniform continuity and completeness.
+\end{proposition}
+\begin{proof}\mgWork{121}
+If $O$ is a neighborhood of $f(x)$, choose $V[f(x)]\subseteq O$. For $U=(f\times f)^{-1}(V)$, one has $f(U[x])\subseteq O$, proving continuity at $x$. Identity and composition follow from the corresponding laws of inverse images. For the distinction, on $\R$ let
+\[
+ d(x,y)=|x-y|,\qquad \rho(x,y)=|\arctan x-\arctan y|.
+\]
+Here we use the single-pseudometric construction in
+\cref{d10:12:pseudometric} and the independent equivalence of filter
+and sequential completeness in \cref{d10:12:metric-completeness}.
+Both metrics induce the usual topology, since arctangent is a
+homeomorphism onto $(-\pi/2,\pi/2)$. But $\arctan n\to\pi/2$,
+so $(n)$ is $\rho$-Cauchy and any $\rho$-limit $x$ would satisfy
+$\arctan x=\pi/2$, outside the range. In contrast $(\R,d)$ is
+complete. For any $\delta>0$, eventually
+$\rho(n,n+1)<\delta$ while $d(n,n+1)=1$. This rules out uniform
+continuity of the identity from $\rho$ to $d$. Thus completeness
+of a specified uniformity can change while the topology stays fixed.
+\end{proof}
+
+\section{Subspaces, products, and pseudometrics}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{d10:12:subspace-product}\mgFlag{122}\mgRule
+On $A\subseteq X$ the relations $U\cap(A\times A)$ form a base for the subspace uniformity. On $P=\prod_{i\in I}X_i$ the finite intersections
+\[
+ \bigcap_{i\in F}(\pi_i\times\pi_i)^{-1}(U_i),\qquad F\subseteq I\text{ finite},\quad U_i\in\mathcal U_i,
+\]
+form a base for the product uniformity. Their induced topologies are the subspace and product topologies. A map into a product is uniformly continuous exactly when all its coordinate maps are uniformly continuous. Products and subspaces of separated uniform spaces are separated.
+\end{proposition}
+\begin{proof}\mgWork{122}
+For arbitrary relations, restriction to $A$ gives section $U[a]\cap A$. The section at $x$ of a coordinate intersection over any index subset $F$ consists exactly of those $y$ with $y_i\in U_i[x_i]$ for every $i\in F$. Only the finite restrictions are needed for the product base, and the empty restriction gives the whole relation. Restrictions preserve the diagonal, inverse, and finite intersections; a restricted square of a relation is contained in the restriction of its square. This proves the base criterion for a subspace. For products, intersect the finitely many coordinate requirements and take square roots in each coordinate. The same criterion applies. The basic neighborhoods are respectively $U[a]\cap A$ and the products restricting finitely many coordinates to $U_i[x_i]$. The neighborhood-base result of \cref{d10:12:uniform-topology} proves the asserted topological identities. Inverse images of the displayed product base establish both directions of the mapping property. Separation follows by restricting the intersection of entourages in a subspace, or detecting a distinct product coordinate. Empty subspaces and products with an empty factor receive the degenerate uniformity. The empty product is the one-point space with its unique uniformity.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}\label{d10:12:pseudometric}\mgFlag{123}\mgRule
+A pseudometric is a function $p:X\times X\to[0,\infty)$ satisfying $p(x,x)=0$, symmetry, and the triangle inequality; $p(x,y)=0$ need not imply $x=y$. A family $(p_i)_{i\in I}$ generates a uniformity with base given by the finite intersections of
+\[
+ U_{i,\eps}=\{(x,y):p_i(x,y)<\eps\}\quad(\eps>0).
+\]
+The finite intersections contain the diagonal and are symmetric.
+Halving each radius gives a square root by the triangle inequality.
+The empty intersection is $X\times X$, so the empty family generates
+the indiscrete uniformity. For one $p$ the entourage sections give
+the usual pseudometric balls, and for two such spaces uniform
+continuity reduces to the $\eps,\delta$ test on distances.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Countable pseudometric families]\label{d10:12:countable-pseudometrics}\mgFlag{124}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{123}.}\enspace
+A countable family $(p_n)_{n\geq1}$ generates the same uniformity as the single pseudometric
+\[
+ p(x,y)=\sum_{n=1}^\infty 2^{-n}\min\{1,p_n(x,y)\}.
+\]
+It is a metric exactly when the family separates pairs of distinct points. For one pseudometric $q$, the relation $x\sim y$ if $q(x,y)=0$ is an equivalence relation and
+\[
+ q_0([x],[y])=q(x,y)
+\]
+is a well-defined metric on $X_0=X/{\sim}$. The uniformity on $X$ is the inverse-image uniformity of this metric under the quotient map $r:X\to X_0$.
+\end{proposition}
+\begin{proof}\mgWork{123}
+Each summand is between $0$ and $2^{-n}$, so the series converges
+with $0\le p\le1$. For $a,b\ge0$ the inequality
+$\min(1,a+b)\le\min(1,a)+\min(1,b)$ gives the triangle inequality
+termwise, hence for partial sums and their limit. Symmetry and
+vanishing on the diagonal hold termwise. Nonnegativity gives
+$p(x,y)=0$ exactly when $p_n(x,y)=0$ for every $n$.
+
+Given $\eps>0$, choose $N\ge1$ with $\sum_{n>N}2^{-n}<\eps/2$
+and impose $p_n(x,y)<\eps/2$ for $1\le n\le N$.
+Then the head is less than $\eps/2$, so $p(x,y)<\eps$.
+Conversely an empty list of restrictions is automatic. For a
+nonempty finite list $p_{n_j}(x,y)<a_j$ with $a_j>0$, each
+summand is bounded by $p(x,y)$, so it suffices to require
+\[
+ p(x,y)<\min_j 2^{-n_j}\min\{1,a_j\}.
+\]
+These refinements identify the uniformities. For a finite index set first choose a bijection with the first $m$ indices, where $m$ is its size. In the zero-based indexing of the sum, index $k$ has weight $2^{-(k+1)}$. Padding a finite family with zero pseudometrics adds only the full relation as a constraint.
+In particular the empty family gives the zero pseudometric.
+
+\mgWork{124}For $q$, transitivity of $\sim$ follows from the triangle inequality. If $x\sim x'$ and $y\sim y'$, the two triangle inequalities give $q(x,y)=q(x',y')$. Thus $q_0$ is well defined and is a metric. The equation $q=q_0\circ(r\times r)$ identifies the entourage bases.
+For every $x$ and $\eps>0$ the same distance identity and
+surjectivity give
+$r(B_q(x,\eps))=B_{q_0}(r(x),\eps)$. Thus $r$ is a continuous open
+surjection, so the metric topology on $X_0$ is the quotient topology.
+If $X$ is empty, so is $X_0$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Dyadic chains]\label{d10:12:dyadic-chains}\mgFlag{125}\mgRule
+Let $V_0=X\times X$ and let $(V_n)_{n\geq1}$ be symmetric entourages satisfying $V_n^3\subseteq V_{n-1}$. There is a bounded pseudometric $p$ such that, for every $n\geq0$,
+\[
+ V_n\subseteq\{p\leq2^{-n}\},\qquad
+ \{p<2^{-(n+1)}\}\subseteq V_n.
+\]
+The pseudometric $p:X\times X\to\R$ is uniformly continuous for the product uniformity of the original space.
+\end{lemma}
+\begin{proof}\mgWork{125}
+A weighted chain from $x$ to $y$ consists of finitely many vertices $x=x_0,\ldots,x_m=y$ and integers $k_1,\ldots,k_m\geq0$ with $(x_{j-1},x_j)\in V_{k_j}$. Its cost is $\sum_{j=1}^m2^{-k_j}$. The empty chain from a point to itself has cost zero. Define $p(x,y)$ as the infimum of all these costs. A one-edge chain with index zero always exists, so $0\leq p\leq1$. Reversing chains proves symmetry. Concatenating chains with costs arbitrarily close to their infima proves the triangle inequality: for every $\eta>0$, choose the two costs within $\eta/2$ of the respective infima and then let $\eta\downarrow0$. Empty chains prove $p(x,x)=0$.
+
+We prove simultaneously for all $r\geq1$, by induction on the number of edges, that a chain of cost less than $2^{-r}$ has its endpoint pair in $V_{r-1}$. The empty chain is covered by the diagonal. For a nonempty chain let its total cost be $s<2^{-r}$. Choose the edge whose interval of partial costs contains $s/2$. The chains strictly before and after this edge have costs at most $s/2<2^{-(r+1)}$ and have fewer edges. By induction their endpoint pairs lie in $V_r$. The central edge has cost at most $s<2^{-r}$, so its index exceeds $r$ and it too belongs to $V_r$. Here the relations are nested, since the diagonal and $V_n^3\subseteq V_{n-1}$ imply $V_n\subseteq V_{n-1}$. Composing the three pieces puts the endpoint pair in $V_r^3\subseteq V_{r-1}$. This argument also proves the one-edge case, with empty outer chains, so completes the induction.
+
+The one-edge chain of index $n$ proves $V_n\subseteq\{p\leq2^{-n}\}$. If $p(x,y)<2^{-(n+1)}$, the definition of infimum supplies a chain with cost below that number, and the preceding result puts $(x,y)$ in $V_n$.
+
+Finally
+\[
+ |p(x,y)-p(x',y')|\leq p(x,x')+p(y,y').
+\]
+Given $\eps>0$, choose $n$ with $2\cdot2^{-n}<\eps$. Requiring $(x,x'),(y,y')\in V_n$ makes the right side at most $2\cdot2^{-n}$. These are product entourage conditions, proving uniform continuity, and hence continuity, of $p$.
+\end{proof}
+
+\mgSet{\mgFlag{126}\mgRule A countable base of entourages\\*\mgFlag{127}\mgRule Representation by pseudometrics}
+\begin{theorem}[Uniform pseudometrization and representation]\label{d10:12:pseudometric-representation}
+An entourage base here means a family of entourages of which every entourage contains at least one member. A uniformity has a countable entourage base if and only if one pseudometric generates it. In this countable-base case it is generated by a metric exactly when it is separated. Every uniformity is generated by a family of bounded uniformly continuous pseudometrics, each continuous on $X\times X$ in the induced product topology.
+\end{theorem}
+\begin{proof}\mgWork{126}
+A pseudometric supplies the countable base $\{p<1/n\}$, $n\geq1$. Conversely let $(B_n)$ be a countable entourage base, repeating members if necessary. Inductively choose symmetric $V_n$ with
+\[
+ V_0=X\times X,\qquad V_n^3\subseteq V_{n-1}\cap B_n.
+\]
+Their existence follows from \cref{d10:12:entourage-calculus}. They form a base because $V_n\subseteq B_n$. Apply \cref{d10:12:dyadic-chains}. Every $\{p<\eps\}$ contains some $V_n$, by taking $2^{-n}<\eps$, so is an original entourage. Conversely every original entourage contains some $V_n$ and hence contains $\{p<2^{-(n+1)}\}$. Thus the uniformities agree. The equality $p(x,y)=0$ is equivalent to membership in every entourage, so $p$ is a metric exactly when the uniformity is separated.
+
+\mgWork{127}For an arbitrary entourage $U$, choose symmetric $V_1\subseteq U$ and continue a sequence with $V_n^3\subseteq V_{n-1}$, $V_0=X\times X$. Its chain pseudometric $p_U$ is uniformly continuous and satisfies $\{p_U<1/4\}\subseteq V_1\subseteq U$. Each of its pseudometric balls is an original entourage, by the same $V_n$ argument. Taking one such pseudometric for each $U$, or taking the set of all pseudometrics obtained from such sequences, gives a family generating exactly the original uniformity. Continuity on $X\times X$ follows from the final assertion of the chain lemma and \cref{d10:12:subspace-product,d10:12:continuity-calculus}. The empty space has the unique zero pseudometric and the declared degenerate uniformity, so the conclusions hold there too.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Uniformizable topologies]\label{d10:12:uniformizable}\mgFlag{128}\mgRule
+A topology is induced by a uniformity if and only if it is completely regular, in the convention without an implicit separation axiom. A separated uniform topology is Tychonoff.
+\end{corollary}
+\begin{proof}\mgWork{128}
+Suppose a closed set $F$ misses $x$ in a uniform space. Choose $U[x]\subseteq X\setminus F$ and a pseudometric $p$ from \cref{d10:12:pseudometric-representation} with $\{p<1/4\}\subseteq U$. Then $g(y)=\max\{0,1-4p(x,y)\}$ is continuous, is $1$ at $x$, and is zero on $F$. This proves complete regularity. Separatedness gives Hausdorffness by \cref{d10:12:uniform-topology}.
+
+Conversely, on a completely regular space take all continuous $f:X\to[0,1]$ and the pseudometrics $p_f(x,y)=|f(x)-f(y)|$. Their finite-intersection balls at a point are open in the original topology, so their uniform topology is no finer. Given $x\in O$ with $O$ originally open, choose $f(x)=1$ and $f=0$ outside $O$. The ball $\{y:p_f(x,y)<1/2\}$ lies in $O$, proving the reverse containment of topologies. Empty $X$ is immediate under the declared convention.
+\end{proof}
+
+\section{Cauchy filters and completeness}
+
+\begin{definition}\label{d10:12:cauchy} {\small\sffamily\color{MGgreen}\mgSee{117}.}\enspace
+A proper filter $\FF$ on $X$ is \emph{Cauchy} if for every entourage
+$U$ some $A\in\FF$ satisfies $A\times A\subseteq U$. Equivalently
+$\FF$ is proper and its product filter contains every entourage.
+Indeed a rectangle $B\times C$ with $B,C\in\FF$ contains the square
+of $B\cap C\in\FF$. This is the condition \texttt{Cauchy}.
+The space is \emph{complete} (\texttt{CompleteSpace}) if every such
+filter converges. It is \emph{totally bounded} (\texttt{TotallyBounded}
+applied to the whole set) if each entourage $U$ admits a finite
+$F\subseteq X$ with $\bigcup_{x\in F}U[x]=X$.
+On the empty space take $F=\varnothing$. There is no proper filter
+there, so completeness also holds.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}\label{d10:12:cauchy-cluster}\mgFlag{129}\mgRule
+A convergent proper filter is Cauchy. A Cauchy filter with a cluster point converges to that point. Uniformly continuous maps send Cauchy filters to Cauchy filters under the image-filter operation.
+\end{lemma}
+\begin{proof}\mgWork{129}
+If $\mathcal F\to x$, choose symmetric $V$ with $V^2\subseteq U$. The neighborhood $V[x]$ belongs to $\mathcal F$, and $V[x]\times V[x]\subseteq U$. If $x$ is instead a cluster point of a Cauchy filter, choose $A\in\mathcal F$ with $A\times A\subseteq V$ where $V$ is symmetric and $V^2\subseteq U$. Clustering means $A\cap V[x]\ne\varnothing$; choose $a$ there. Every $b\in A$ satisfies $(x,b)\in V^2\subseteq U$. Thus $U[x]\in\mathcal F$, for every $U$, giving convergence. Finally, pull back an entourage of the target, choose a small filter member in the source, and take its image; that image belongs to the image filter and is small in the target.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{d10:12:compact-complete-tb}\mgFlag{130}\mgRule
+A uniform space is compact if and only if it is complete and totally bounded. No separatedness is needed.
+\end{theorem}
+\begin{proof}\mgWork{130}
+In a compact space every proper filter has a cluster point by
+\cref{d10:05:compact-convergence}. A Cauchy filter therefore
+converges by \cref{d10:12:cauchy-cluster}. For an entourage $U$,
+the interiors of the neighborhoods $U[x]$ cover $X$, so a finite
+subcover proves total boundedness.
+
+Conversely, suppose the space is complete and totally bounded.
+Given an ultrafilter $\FF$ and an entourage $U$, choose symmetric
+$V$ with $V^2\subseteq U$. A finite cover by $V[x_i]$ has a
+member in $\FF$, since otherwise all complements belong to
+$\FF$ and their intersection is empty. The square of this member
+lies in $U$ by symmetry of $V$. Thus $\FF$ is Cauchy and
+converges. By \cref{d10:05:compact-convergence} this proves
+compactness, using choice in the ultrafilter criterion.
+For the empty space all three properties hold directly.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{d10:12:complete-subspace-product}\mgFlag{131}\mgRule
+A closed subspace of a complete uniform space is complete. A complete subspace of a separated uniform space is closed. A product of complete uniform spaces is complete; if the product is nonempty and complete, each factor is complete.
+\end{proposition}
+\begin{proof}\mgWork{131}
+A Cauchy filter on a subspace gives a Cauchy image filter on the ambient space. If the subspace is closed, any ambient limit belongs to it: the image filter contains the subspace and is proper. Every relative neighborhood of this limit contains the trace of an ambient neighborhood, so the original filter converges in the subspace. For the second, let $x\in\cl A$. The traces on $A$ of the neighborhoods of $x$ form a proper filter. It is Cauchy since, for symmetric $V$ with $V^2\subseteq U$, the trace of $V[x]$ has square in $U$. Completeness gives a limit $a\in A$. Its ambient image also converges to $x$, so Hausdorffness forces $x=a$.
+
+Each coordinate image of a product Cauchy filter is Cauchy, hence converges if its factor is complete. Choose coordinate limits; a finite intersection of their inverse-image neighborhoods belongs to the original filter. Thus it converges in the product topology. For the converse, fix a point of the nonempty product, embed a factor by keeping other coordinates fixed, and push a Cauchy filter forward along this uniformly continuous section. A product limit projects to a limit of the original filter. A product with an empty factor is empty and complete, but makes no assertion about its other factors.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Metric and filter completeness]\label{d10:12:metric-completeness}\mgFlag{132}\mgRule
+For a metric uniformity, completeness as defined above is equivalent to the convergence of every Cauchy sequence.
+\end{proposition}
+\begin{proof}\mgWork{132}
+The tails of a Cauchy sequence generate a proper filter. For each
+$\eps>0$ a sufficiently late tail has all pairwise distances
+less than $\eps$, so the filter is Cauchy. Its convergence is
+exactly convergence of the sequence.
+
+Conversely, let $\FF$ be a Cauchy filter in a sequentially complete
+metric space. Choose $B_n\in\FF$ with all pairwise distances
+less than $2^{-(n+1)}$ for $n\ge1$. The sets
+$A_n=\bigcap_{k=1}^n B_k$ belong to $\FF$ and are nonempty by
+properness. They decrease and
+$\diam A_n\le2^{-(n+1)}<2^{-n}$. Choose $a_n\in A_n$.
+Then $(a_n)$ is Cauchy, hence has a limit $a$. For $b\in A_n$
+and $k\ge n$ we have $d(b,a_k)<2^{-n}$, so $d(b,a)\le2^{-n}$.
+Thus $A_n\subseteq B(a,\eps)$ whenever $2^{-n}<\eps$, giving
+$\FF\to a$. On the empty space neither sequences nor proper
+filters exist.
+\end{proof}
+
+\section{Completion and extension}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Separated completion for pseudometric uniformities]\label{d10:12:pseudometric-completion}\mgFlag{133}\mgRule
+Let $X$ have the uniformity of one pseudometric $p$, or equivalently of a specified countable pseudometric family as in \cref{d10:12:countable-pseudometrics}. Form the metric quotient $(X_0,p_0)$ and its metric completion $(\widehat X,\widehat p)$. The map
+\[
+ j:X\longrightarrow X_0\longrightarrow\widehat X
+\]
+has dense image and induces precisely the given uniformity on $X$ by inverse images. It is an embedding exactly when $p$ separates points. The target is complete and separated. For every uniformly continuous $f:X\to Y$ into a complete metric space, there is a unique uniformly continuous $\widehat f:\widehat X\to Y$ with $\widehat f j=f$. If $X$ is empty take $\widehat X$ empty.
+\end{theorem}
+\begin{proof}\mgWork{133}
+Write $r:X\to X_0$ for the quotient in
+\cref{d10:12:countable-pseudometrics} and $i$ for the dense
+isometry into the completion of \cref{d10:09:completion}.
+The target is separated and complete by
+\cref{d10:12:metric-completeness}. As $r$ is onto,
+$j=i\circ r$ has dense image, and
+$\widehat p(j(x),j(y))=p(x,y)$ identifies the pulled-back entourage
+base. Its kernel consists of the zero-distance pairs, precisely the
+pairs annihilated by every coordinate in the countable-family case.
+Hence separation of distinct points is equivalent to injectivity,
+and then $j$ is a uniform embedding and thus a topological embedding.
+Without injectivity neither embedding property holds.
+
+If $p(x,y)=0$, uniform continuity makes the distance between $f(x)$
+and $f(y)$ smaller than every positive number. Hence
+$f_0([x])=f(x)$ is well defined, unique by surjectivity, and uniformly
+continuous with the same $\eps,\delta$ estimates because
+$p_0([x],[y])=p(x,y)$. Apply \cref{d10:09:completion-universal} to
+$f_0$. Explicitly, $\widehat f(z)=\lim_n f_0(a_n)$ for
+$i(a_n)\to z$. Uniform continuity sends Cauchy sequences to Cauchy
+sequences, so completeness gives existence, and interleaving two
+approximating sequences gives independence. Constant sequences
+give the extension property. Choose $\delta$ for $f_0$ at tolerance
+$\eps/2$. If $\widehat p(z,z')<\delta$, the two approximating
+sequences eventually have corresponding terms at distance
+$<\delta$. The limiting image distance is at most $\eps/2<\eps$.
+Uniqueness follows from density and Hausdorffness. For empty $X$,
+both the quotient and its completion are empty and the map is unique.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Extension from a dense uniform subspace]\label{d10:12:dense-extension}\mgFlag{134}\mgRule
+Let $A$ be dense in a uniform space $Z$, with its induced uniformity, and let $Y$ be a complete separated uniform space. Every uniformly continuous map $f:A\to Y$ extends uniquely to a uniformly continuous map $\bar f:Z\to Y$.
+\end{lemma}
+\begin{proof}\mgWork{134}
+For empty $Z$ the assertion is immediate. Otherwise density implies $A$ is nonempty, and existence of $f$ implies $Y$ is nonempty. For $z\in Z$, the traces $A\cap N$ of neighborhoods $N$ of $z$ generate a proper filter $\mathcal F_z$ on $A$: any finite intersection is the trace of a neighborhood and meets $A$ by density. It is Cauchy. Indeed for an ambient entourage $D$, choose symmetric $V$ with $V^2\subseteq D$; then $A\cap V[z]$ is a member whose square lies in $D\cap(A\times A)$. By \cref{d10:12:cauchy-cluster}, the image filter is Cauchy in $Y$. Completeness supplies a limit and separatedness makes it unique. Define $\bar f(z)$ to be this limit. When $z\in A$, $\mathcal F_z$ converges to $z$ in $A$, so continuity of $f$ makes the image converge to $f(z)$; therefore $\bar f(z)=f(z)$.
+
+To prove uniform continuity, let $W$ be an entourage of $Y$ and choose a symmetric closed entourage $C$ with $C^3\subseteq W$ by \cref{d10:12:closed-entourages}. Uniform continuity of $f$ gives an ambient entourage $D$ of $Z$ such that
+\[
+ (a,b)\in D,\quad a,b\in A\quad\Longrightarrow\quad(f(a),f(b))\in C.
+\]
+Choose symmetric $U$ with $U^3\subseteq D$. Suppose $(z,z')\in U$. The trace $A\cap U[z]$ belongs to $\mathcal F_z$. Since the image filter converges to $\bar f(z)$, the inverse image of the neighborhood $C[\bar f(z)]$ also belongs to $\mathcal F_z$. Properness lets us choose $a$ in their intersection. Similarly choose $b\in A\cap U[z']$ with $f(b)\in C[\bar f(z')]$. Then $(a,b)\in U^3\subseteq D$, and symmetry gives
+\[
+ (\bar f(z),\bar f(z'))\in C\circ C\circ C\subseteq W.
+\]
+Thus $(\bar f\times\bar f)^{-1}(W)$ contains the entourage $U$, proving uniform continuity. Closedness of $C$ is available from the general closed-entourage lemma; the three-factor estimate itself only needs symmetry.
+
+For uniqueness, two continuous extensions into the Hausdorff space $Y$ cannot disagree at a point: disjoint neighborhoods of two unequal values would pull back to a neighborhood whose intersection with the dense set $A$ would force unequal values there. Hence the extension is unique even among continuous extensions.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Completion of a separated uniform space]\label{d10:12:uniform-completion}\mgFlag{135}\mgRule
+Every separated uniform space $X$ has a complete separated uniform space $\widehat X$ and a dense uniform embedding $j:X\to\widehat X$. Every uniformly continuous $f:X\to Y$ into a complete separated uniform space extends uniquely to a uniformly continuous $\widehat f:\widehat X\to Y$. The pair $(\widehat X,j)$ is unique up to a unique uniform isomorphism commuting with $j$.
+\end{theorem}
+\begin{proof}\mgWork{135}
+For empty $X$ choose empty $\widehat X$. Otherwise let $\mathcal P$ be a family of bounded pseudometrics generating its uniformity, as constructed in \cref{d10:12:pseudometric-representation}. For each $p\in\mathcal P$ form the metric quotient $X_p$ by zero $p$-distance and its metric completion $\widehat X_p$ from \cref{d10:09:completion}. Let
+\[
+ e:X\longrightarrow P=\prod_{p\in\mathcal P}\widehat X_p
+\]
+be the map whose $p$-coordinate is the metric-quotient map followed by its isometric inclusion. Every coordinate is uniformly continuous, so $e$ is uniformly continuous by \cref{d10:12:subspace-product}. The induced uniformity on $X$ is exactly the given one: finite coordinate metric restrictions pull back to the finite pseudometric restrictions generating it. If $e(x)=e(y)$, then $p(x,y)=0$ for every $p$, so $(x,y)$ belongs to every entourage and separatedness gives $x=y$. Therefore $e$ is a uniform embedding.
+
+Every factor is complete in the filter sense by \cref{d10:12:metric-completeness}, so $P$ is complete by \cref{d10:12:complete-subspace-product}. It is separated by \cref{d10:12:subspace-product}. Define $\widehat X=\cl_P e(X)$. A closed subspace of a complete uniform space is complete, and separatedness passes to subspaces, proving the required properties and density. Apply \cref{d10:12:dense-extension} to the map on $e(X)$ corresponding to $f$ to obtain the universal extension.
+
+If $(Z,i)$ is any other complete separated uniform space with a dense uniform embedding of $X$, extend $i\circ j^{-1}$ from $j(X)$ to a uniformly continuous $I:\widehat X\to Z$, and extend $j\circ i^{-1}$ to $J:Z\to\widehat X$. Their composites agree with the identities on the respective dense copies of $X$. Uniqueness in the extension lemma gives $JI=\id_{\widehat X}$ and $IJ=\id_Z$. Thus $I$ is a uniform isomorphism, and density also gives its uniqueness. This proof uses the already proved metric completion and arbitrary-product completeness. The formal statements also use the library uniform completion and its canonical map. The uniqueness just proved identifies any complete separated model with a dense uniform embedding, including that one, with this closed-subspace model over $X$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The separated quotient]\label{d10:12:separated-quotient}\mgFlag{136}\mgRule
+For an arbitrary uniform space put $x\sim y$ when $(x,y)$ belongs to every entourage. This is an equivalence relation. The quotient $X_0=X/{\sim}$ has a separated uniformity with base
+\[
+ (q\times q)(U),\qquad U\in\mathcal U,
+\]
+where $q:X\to X_0$ sends a point to its equivalence class. The given uniformity on $X$ is its inverse-image uniformity. Every uniformly continuous map from $X$ into a separated uniform space factors uniquely and uniformly continuously through $q$. Consequently composing $q$ with the completion of $X_0$ gives a separated completion map with dense image and the same extension property into complete separated targets. It is injective exactly when $X$ is separated.
+\end{proposition}
+\begin{proof}\mgWork{136}
+Reflexivity and symmetry follow from the entourage axioms. For transitivity choose $V^2\subseteq U$; two equivalences give two pairs in $V$ and hence their composite in $U$, for every $U$.
+By the section argument in \cref{d10:12:uniform-topology},
+$x\sim y$ means exactly that $x$ and $y$ have the same neighborhoods.
+The class map $q$ is onto and has this relation as its kernel.
+
+The displayed image relations contain the diagonal; their finite intersections contain images of finite intersections, and inversion commutes with images. For the square-root condition choose symmetric $V$ with $V^3\subseteq U$. If classes are related successively by two image-$V$ pairs, choose representatives $(x,y)\in V$ and $(y',z)\in V$ with $y\sim y'$. Then $(y,y')\in V$, so $(x,z)\in V^3\subseteq U$. This proves the base criterion.
+
+Each inverse image $(q\times q)^{-1}((q\times q)(U))$ contains $U$, so is an original entourage. Conversely, for symmetric $V$ with $V^3\subseteq U$, changing either representative within its equivalence class costs a pair in $V$, and therefore
+\[
+ (q\times q)^{-1}((q\times q)(V))\subseteq V^3\subseteq U.
+\]
+This proves equality of inverse-image and original uniformities. If two distinct classes were related by every quotient entourage, this inclusion would put any representatives in every original entourage, contradicting their distinctness. The quotient is thus separated.
+
+Uniform continuity into a separated target forces equivalent points
+to have equal images, since their image pair belongs to every target
+entourage. Thus $f_0([x])=f(x)$ is well defined and unique.
+For each target entourage $W$ the source entourage
+$(f\times f)^{-1}(W)$ has quotient image exactly
+$(f_0\times f_0)^{-1}(W)$ by surjectivity, giving uniform continuity.
+
+Let $i:X_0\to\widehat X_0$ be the dense uniform embedding of
+\cref{d10:12:uniform-completion}. Then $j=i\circ q$ has dense
+image since $q$ is onto. Pulling back first by $i$ and then by
+$q$ recovers the given uniformity, so $j$ is uniformly continuous.
+Injectivity of $i$ gives $j(x)=j(y)$ exactly for $x\sim y$.
+Thus $j$ is a uniform embedding exactly when $X$ is separated.
+For a complete separated target extend $f_0$ along $i$.
+Any extension along $j$ has to agree with $f_0$ along $i$, again
+by surjectivity, proving uniqueness. If $X$ is empty the quotient
+and the completion are both empty.
+\end{proof}
+
+\begin{remark}[The remaining scope boundary]\label{d10:12:completion-scope} {\small\sffamily\color{MGgreen}\mgSee{135}, \mgSee{136}.}\enspace
+The completion theorem now applies to arbitrary separated uniformities, including those without a countable base. For nonseparated $X$ the separated completion map identifies exactly the indistinguishable pairs; it is not an injective inclusion unless $X$ was already separated. No uniqueness theorem for nonseparated completions by inclusions is asserted. Covering-uniformity conventions, proximities, and hyperspace completion remain outside this chapter's adopted results.
+\end{remark}
+
+%
+
+
+%

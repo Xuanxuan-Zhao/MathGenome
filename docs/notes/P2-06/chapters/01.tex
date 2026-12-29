@@ -1,0 +1,351 @@
+\chapter{Floating-Point Models and Error Enclosures}\label{p206:ch01}
+
+\section{The arithmetic model}
+
+The rounding model used here concerns finitely many real numbers.
+A stored number is identified with its real value. Exact arithmetic
+inside an expression is indicated by ordinary arithmetic symbols, and
+a rounding operation is indicated by \(\operatorname{fl}\).
+The conventions follow \cite[Sections 2.1--2.5]{higham}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[A finite radix model]\label{p206:W01}\mgFlag{001}\mgRule \mgWork{001}
+Fix an integer radix \(\beta\ge2\), an integer precision \(p\ge1\),
+and integer exponent limits \(e_{\min}\le e_{\max}\).
+The positive normal numbers are \(m\beta^e\), where
+\(\beta^{p-1}\le m<\beta^p\) is an integer and
+\(e_{\min}\le e\le e_{\max}\). Adjoin their negatives and zero.
+With gradual underflow, also adjoin the signed numbers
+\(m\beta^{e_{\min}}\) for \(1\le m<\beta^{p-1}\).
+Let \(F\) be the resulting set. It is nonempty since \(0\in F\),
+and finite since both integer indices have finite ranges.
+Nearest rounding \(\operatorname{fl}(x)\) selects the least point of
+\(F\) among those minimizing \(|x-z|\) over \(z\in F\).
+Both minima exist by finiteness. Here \(\beta^e\) for a negative
+integer \(e\) means \(1/\beta^{-e}\).
+Each \(x\in F\) is fixed,
+since only \(x\) is at distance zero. Set
+%
+%
+%
+\[
+ u=\tfrac12\beta^{1-p},\qquad
+ a_{\min}=\beta^{p-1+e_{\min}},\qquad
+ a_{\max}=(\beta^p-1)\beta^{e_{\max}}.
+\]
+The normal safe domain used for relative rounding consists of zero
+and the reals with \(a_{\min}\le |x|\le a_{\max}\).
+In particular \(0<u\le1/2\) since \(p\ge1\).
+\end{definition}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace \par\nobreak
+\mgSet{\mgFlag{002}\mgRule Relative error of rounding to nearest}
+\begin{proposition}[Nearest rounding on the normal safe domain]
+For every \(x\) in the normal safe domain,
+\(\operatorname{fl}(x)=x(1+\delta)\) for some real \(\delta\)
+with \(|\delta|\le u\).
+\end{proposition}
+\begin{proof}\mgWork{002}
+For \(x\in F\) take \(\delta=0\), including \(x=0\).
+For a positive nonrepresentable \(x\) in the safe range choose a binade
+%
+\([\beta^{p-1}\beta^e,\beta^p\beta^e]\) containing \(x\).
+Its consecutive points are spaced by \(\beta^e\), including the
+last gap up to the next binade when that endpoint exists.
+In the top binade the assertion applies only up to \(a_{\max}\).
+Such an \(x\) lies strictly between two grid points. A top
+binade consisting of just one point cannot contain such an \(x\).
+Thus one of the adjacent points is within \(\beta^e/2\) of \(x\),
+and division by \(x\ge\beta^{p-1}\beta^e\) gives the bound.
+For negative \(x\), the available distances are those of \(-x\)
+under reflection of the representable set. The distance bound
+is independent of the tie rule.
+Thus \(|\operatorname{fl}(x)-x|\le u|x|\), and for \(x\ne0\)
+one can take \(\delta=(\operatorname{fl}(x)-x)/x\).
+\end{proof}
+
+The mathematical nearest map is defined on all reals. The normal
+safe domain specifies where its relative-error theorem applies.
+Other format models can use a smaller proved domain or a different
+absolute bound near underflow.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Rounded operations]\label{p206:W02}\mgFlag{003}\mgRule \mgWork{003}
+For representable inputs, rounded addition, subtraction,
+multiplication and division are
+\(\operatorname{fl}(a+b)\), \(\operatorname{fl}(a-b)\),
+\(\operatorname{fl}(ab)\), and \(\operatorname{fl}(a/b)\),
+respectively. Division requires \(b\ne0\).
+A fused multiply-add is \(\operatorname{fl}(ab+c)\), with the
+product and addition exact before the single rounding.
+A rounded square root, when used, acts on a nonnegative
+exact argument and applies one rounding to its real square root.
+\end{definition}
+For the finite format each rounded primitive returns an element of
+\(F\), by the definition of nearest rounding. We also use all these
+formulas on arbitrary exact real inputs subject to the same sign
+and nonzero requirements, with any map
+\(\operatorname{fl}:\mathbb R\to\mathbb R\) in place of nearest
+rounding. The separate multiply-add returns
+\(\operatorname{fl}(\operatorname{fl}(ab)+c)\).
+More generally, for \(0\le u<1\) a relative model on \(D\) requires
+that for every \(z\in D\) there exist \(\delta\) with
+\(|\delta|\le u\) and \(\operatorname{fl}(z)=z(1+\delta)\).
+Apply this to the exact result of each primitive, in particular
+\(a/b\) with \(b\ne0\) or \(\sqrt a\) with \(a\ge0\).
+Separate multiplication and addition require both \(ab\in D\)
+and \(\operatorname{fl}(ab)+c\in D\). A fused operation needs
+only \(ab+c\in D\).
+%
+%
+%
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[One-round error and enclosures]\label{p206:W03}\mgFlag{004}\mgRule
+Suppose a computed \(z\) satisfies \(z=x(1+\delta)\),
+\(|\delta|\le u<1\). Then \(x\) belongs to the closed interval
+whose endpoints are \(z/(1-u)\) and \(z/(1+u)\), ordered by size.
+In particular \(z=0\) implies \(x=0\) in this model. If instead
+\(|z-x|\le\eta\), the interval \([z-\eta,z+\eta]\) contains \(x\).
+If directed values \(z_\downarrow\le x\le z_\uparrow\)
+are available, they themselves give an enclosure.
+\end{proposition}
+\begin{proof}\mgWork{004}
+All possible divisors \(1+\delta\) are positive and the function
+\(s\mapsto z/s\) is monotone or constant on that interval. This
+gives the ordered relative enclosure for either sign of \(z\).
+The absolute enclosure is the rearranged absolute inequality.
+For a finite format take
+\(\max\{z\in F:z\le x\}\) and \(\min\{z\in F:x\le z\}\)
+whenever the respective set is nonempty.
+Each extremum belongs to its defining set, so gives the indicated
+inequality. Both equal \(x\) when \(x\in F\).
+For any relative model the first enclosure and the zero test thus
+apply with \(z=\operatorname{fl}(x)\) whenever \(x\in D\).
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{005}\mgRule Absolute error with gradual underflow\\*\mgFlag{006}\mgRule Exact subtraction of nearby numbers}
+\begin{theorem}[Gradual underflow and Sterbenz's lemma]\label{p206:W04}
+With gradual underflow, nearest rounding of any \(|x|\le a_{\min}\)
+has absolute error at most \(\beta^{e_{\min}}/2\).
+Still assuming gradual underflow, let \(a,b\in F\) be nonzero
+with the same sign and \(|a|/2\le |b|\le 2|a|\).
+Then \(a-b\in F\) and \(\operatorname{fl}(a-b)=a-b\).
+For every real \(a\), \(a-a=0\) is representable and rounds to zero
+even without gradual underflow.
+%
+%
+%
+\end{theorem}
+\begin{proof}\mgWork{005}
+From zero to \(a_{\min}\) the grid, including both endpoints,
+has spacing \(\beta^{e_{\min}}\). Reflection handles the
+negative side and nearest rounding gives the half-spacing bound.
+
+\mgWork{006}Equal inputs give the representable value zero. Otherwise
+reflection reduces two negative inputs to positive ones.
+For exact subtraction interchange the inputs and negate the
+difference if necessary, so \(b\le a\le2b\).
+Use the grid exponent \(e\) of \(b\), with \(e=e_{\min}\) if it is
+subnormal. Write \(b=m\beta^e\), \(m\le\beta^p-1\).
+Since \(a\ge b\), its grid exponent is at least \(e\).
+Thus \(a-b=k\beta^e\) for an integer \(0\le k\le m\).
+If \(k=0\) the result is zero. If \(0<k<\beta^{p-1}\),
+successively multiply \(k\) by \(\beta\) and reduce \(e\) by one,
+until the coefficient is normal or the minimum exponent is reached.
+At the first normal step the coefficient is less than \(\beta^p\).
+At the minimum exponent a shorter coefficient is allowed.
+This proves representability, hence exact rounding.
+\end{proof}
+For arbitrary real \(a,b\) and \(\epsilon\ge0\) the change in
+their exact difference satisfies
+\[
+ |\Delta a-\Delta b|\le\epsilon(|a|+|b|)
+ \quad\text{if}\quad
+ |\Delta a|\le\epsilon|a|,\qquad |\Delta b|\le\epsilon|b|.
+\]
+The triangle inequality gives the bound, and the choices
+\(\Delta a=\epsilon|a|\), \(\Delta b=-\epsilon|b|\) attain it.
+For \(a\ne b\) division by \(|a-b|\) gives the sharp relative
+bound with factor \((|a|+|b|)/|a-b|\).
+This factor is unbounded across formats even for exact subtractions.
+In radix two with precision \(p\ge2\), both exponent limits zero
+and gradual underflow, take \(a=2^{p-1}+1\), \(b=2^{p-1}\).
+Both are normal, satisfy the ratio test and have representable
+difference \(1\). The factor is \(2^p+1\).
+%
+%
+%
+%
+%
+%
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Outward interval operations]\label{p206:W05}\mgFlag{007}\mgRule
+Let \(X=[a,b]\) and \(Y=[c,d]\), with \(a\le b\), \(c\le d\). Addition is enclosed by outward
+rounding of \([a+c,b+d]\), subtraction by that of \([a-d,b-c]\),
+and multiplication by that of the interval between the minimum
+and maximum of \(ac,ad,bc,bd\). If \(0\notin Y\), the reciprocal
+is enclosed by outward rounding of \([1/d,1/c]\), and division
+is enclosed by multiplying with that reciprocal enclosure.
+Each outward endpoint used must exist.
+\end{proposition}
+\begin{proof}\mgWork{007}
+The affine dependence on the coordinates gives the two signed
+addition bounds. For a product each coordinate separately has
+an affine dependence, so its extrema over the rectangle occur
+at corners. The reciprocal is decreasing on each component of
+\(\mathbb R\setminus\{0\}\). These real ranges contain all exact
+values, and replacing their left and right endpoints by a lower
+and an upper bound preserves containment. The stated product
+argument applies to the enlarged reciprocal interval.
+In particular one may use any \(r_-\le1/d\), \(r_+\ge1/c\)
+as reciprocal bounds, then enlarge the range given by the four
+products of endpoints of \(X\) and \([r_-,r_+]\).
+For arbitrary \(l,u\), even \(l>u\), the inclusion
+\([l,u]\subseteq[L,U]\) follows from \(L\le l,\ u\le U\).
+The finite-format extrema in the one-round enclosure produce
+such endpoints if the two candidate sets are nonempty.
+\end{proof}
+
+\section{Accumulation of rounding factors}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Signed products of rounding factors]\label{p206:W06}\mgFlag{008}\mgRule
+Let \(|\delta_i|\le u\) for \(1\le i\le n\), with \(u\ge0\)
+and \(u<1\). If \(nu<1\) and \(\rho_i\in\{-1,1\}\), then
+\[
+ \prod_{i=1}^n(1+\delta_i)^{\rho_i}=1+\theta,\qquad
+ |\theta|\le \gamma_n:=\frac{nu}{1-nu}.
+\]
+The empty product has \(\theta=0\) and \(\gamma_0=0\) for any real
+\(u\). As a formula the quotient defining \(\gamma_n\) can be
+extended to every real \(u\) by setting it to zero at a zero
+denominator. Its use as an error bound requires the stated domain.
+\end{lemma}
+\begin{proof}\mgWork{008}
+For either sign of \(\rho_i\), the factor lies in
+\([1-u,(1-u)^{-1}]\), using \(1+u\le(1-u)^{-1}\).
+Induction gives \((1-u)^n\ge1-nu\), so the product is between
+\(1-nu\) and \((1-nu)^{-1}\). The farther endpoint from one
+is at distance \(\gamma_n\).
+If \(0\le n\le N\) and \(Nu<1\), then \(nu<1\) as well and
+\[
+ \gamma_N-\gamma_n=\frac{(N-n)u}{(1-Nu)(1-nu)}\ge0.
+\]
+In particular \(0=\gamma_0\le\gamma_n\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Sequential dot product]\label{p206:W07}\mgFlag{009}\mgRule
+Suppose the inputs \(x_i,y_i\) are exact stored numbers and all
+operations below satisfy the relative model with \(nu<1\).
+Either form of the following sequential dot product produces
+\[
+ \widehat s=\sum_{i=1}^n x_i y_i(1+\theta_i),\qquad
+ |\theta_i|\le\gamma_n,\qquad
+ \left|\widehat s-\sum_{i=1}^n x_i y_i\right|
+       \le\gamma_n\sum_{i=1}^n |x_i y_i|.
+\]
+The first form separately rounds each product and adds the stored
+products from left to right, starting at the first one. The second
+starts from zero and applies one fused multiply-add per term.
+The empty dot product is zero.
+\end{theorem}
+\begin{proof}\mgWork{009}
+The argument applies even to arbitrary exact real sequences,
+using only the first \(n\) entries. Conversely one may extend
+finite vectors by zero without changing the computation. For any
+rounding map write \(s_0=0\) and \(s_1=\operatorname{fl}(x_1 y_1)\)
+when the first term is present. For \(i\ge2\) use
+\(s_i=\operatorname{fl}(s_{i-1}+\operatorname{fl}(x_i y_i))\)
+in the separate version. The fused recurrence
+\(s_i=\operatorname{fl}(s_{i-1}+x_i y_i)\) holds from \(i=1\).
+Safety means that every argument actually passed to the rounding
+map belongs to \(D\), with no tests for \(n=0\).
+In the first form, write the product rounding factor of term
+\(i\) as \(1+\alpha_i\) and the sum rounding factor when term \(j\)
+is inserted as \(1+\delta_j\), \(j\ge2\).
+The first term has the product factor and \(n-1\) sum factors.
+Term \(i\ge2\) has its product factor and sum factors for
+\(j=i,\ldots,n\), at most \(n\) in total. This follows by
+distributing each sum factor over the two terms at its step.
+In the fused recurrence a term \(i\) acquires precisely the factors
+for steps \(i,\ldots,n\). Lemma~\ref{p206:W06} bounds each
+path, and the triangle inequality gives the absolute estimate.
+For either recurrence, monotonicity also allows \(\gamma_N\) in
+this estimate whenever \(N\ge n\) and \(Nu<1\).
+\end{proof}
+In a different evaluation order the bound must use a proved path
+length \(N\) and its condition \(Nu<1\). In particular, a bound
+using \(N=2n\) requires \(2nu<1\), even if a sharper analysis of
+the same algorithm only needs \(nu<1\).
+
+\mgSet{\mgFlag{010}\mgRule Depth and error of a sum tree\\*\mgFlag{011}\mgRule Sensitivity of a sum\\*\mgFlag{012}\mgRule Entrywise error of a matrix product}
+A finite addition tree returns zero on an empty tree and copies
+the input at a single leaf. Both have depth zero. At a branch,
+round the sum of the two computed child values once, and add
+one to the larger child depth. Each such sum must lie in the
+rounding domain. Reading the leaves from left to right, the exact
+sum and the sum of absolute values are obtained by adding the two
+corresponding child quantities, by induction on the tree.
+This works for arbitrary leaf labels with a real value assigned to
+each. Empty subtrees contribute zero for sums and sums of products.
+A balanced tree means one in which the two child leaf counts differ
+by at most one at every branch. The recursively defined depth is a
+bound on every leaf-to-root path length.
+
+\begin{theorem}[Summation depth and matrix products]\label{p206:W08}
+For a binary rounded sum of real inputs \(x_i\), let \(d\)
+bound the number of additions from any input to the output.
+Under the relative model and \(du<1\),
+the absolute error is at most \(\gamma_d\sum_i|x_i|\).
+For \(n\ge1\) leaves, a balanced tree can be chosen with
+\(d=\lceil\log_2 n\rceil\). If the exact sum \(s\) is nonzero,
+its componentwise relative condition number is
+\(\sum_i|x_i|/|s|\).
+For a matrix product with inner dimension \(k\), computing each
+entry as in Theorem~\ref{p206:W07} under \(ku<1\) yields
+\[
+       |\widehat{AB}-AB|\le \gamma_k\,|A|\,|B|.
+\]
+Here matrix absolute values and inequalities are entrywise.
+\end{theorem}
+\begin{proof}\mgWork{010}
+Expand the tree recursively. Each leaf has one factor per
+rounded addition on its path, so Lemma~\ref{p206:W06} and
+the triangle inequality give the estimate. To balance \(n\ge1\)
+ordered inputs use one leaf for \(n=1\), and otherwise split
+into consecutive parts of sizes \(\lfloor n/2\rfloor\) and
+\(\lceil n/2\rceil\). If \(1<n\le2^d\), each part has size
+at most \(2^{d-1}\), proving the depth bound by induction.
+If each leaf instead rounds a product \(a_i b_i\), require every
+exact product and every subsequent sum of stored child values
+to be in the safe domain. Each product gains one factor.
+For \((d+1)u<1\) the error is at most
+\(\gamma_{d+1}\sum_i|a_i b_i|\).
+%
+%
+%
+
+\mgWork{011}For any \(\epsilon\ge0\), consider perturbations of the exact inputs.
+If \(|\Delta x_i|\le\epsilon |x_i|\), the change of the exact sum
+has modulus at most \(\epsilon\sum_i |x_i|\). Choosing
+\(\Delta x_i=\epsilon|x_i|\) for every \(i\) attains the bound.
+This maximum also holds for \(\epsilon=0\), an empty list or \(s=0\).
+Only for \(\epsilon>0\) and \(s\ne0\) do we divide by
+\(\epsilon|s|\). The maximum relative amplification is then the
+same at every positive budget, so equals its supremum at unit
+budget.
+%
+\mgWork{012}Apply the dot-product estimate to each entry to obtain the last formula, including \(k=0\)
+with zero dot products for either algorithm and any rounding map.
+For arbitrary real matrices the safety requirement is exactly the
+corresponding dot-product test for every row-column pair. It is
+vacuous if either outer dimension is zero.
+\end{proof}

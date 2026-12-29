@@ -1,0 +1,483 @@
+\chapter{Independent Sums and Strong Laws}
+\label{chap:sums}
+
+In this chapter \(S_n=\sum_{k=1}^n X_k\). We use independence at the
+strength required by each assertion. The first-moment strong law uses
+pairwise independence, whereas the maximal inequality and the
+three-series theorem use mutual independence. The primary sources are
+\cite[Chapter 2]{Durrett} and \cite[Chapter 5]{Kallenberg}.
+When a sequence is reindexed from zero, term \(j\) represents
+\(X_{j+1}\), so the first \(n\) terms have \(0\le j<n\) and a
+weight on that term is \(b_{j+1}\). When retaining positive
+indices no assumption on an unused \(X_0\) is needed. Empty
+sums and averages at \(n=0\) are set to zero.
+
+\section{Weak laws and truncation}
+\label{p08-01}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}\label{prop:weak-var}\mgFlag{121}\mgRule
+Let \(X_k\) be pairwise uncorrelated square-integrable real variables.
+If \(n^{-2}\sum_{k=1}^n\Var(X_k)\to0\), then
+\((S_n-\E S_n)/n\to0\) in \(L^2\) and in probability.
+\end{proposition}
+\begin{proof}\mgWork{121}
+For \(n\ge1\) all cross products are integrable by Cauchy--Schwarz.
+All centered averages lie in \(L^2\) by closure under finite
+linear combinations and inclusion of constants.
+Pairwise uncorrelatedness means \(\Cov(X_i,X_j)=0\) whenever \(i\ne j\).
+Expansion gives
+\[
+ \E\left|\frac{S_n-\E S_n}{n}\right|^2
+ =\frac{1}{n^2}\sum_{i,j=1}^n\Cov(X_i,X_j)
+ =\frac{1}{n^2}\sum_{k=1}^n\Var(X_k).
+\]
+The hypothesis gives \(L^2\) convergence, hence convergence in probability
+by Chebyshev's inequality.
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Truncated weak law]\label{thm:truncated-wlln}\mgFlag{122}\mgRule
+Let \(X_k\) be identically distributed and pairwise independent, and
+suppose \(n\Prob(|X_1|>n)\to0\). Then
+\[
+ \frac{S_n}{n}-m_n\pto0,\qquad
+ m_n=\E[X_1\ind_{\{|X_1|\le n\}}].
+\]
+If \(\E|X_1|<\infty\), then \(S_n/n\to \E X_1\) both in probability
+and in \(L^1\).
+\end{theorem}
+
+\begin{proof}\mgWork{122}
+For each \(n\) use \(Y_{n,k}=X_k\ind_{\{|X_k|\le n\}}\) for \(k\le n\).
+The probability that the truncated row changes the sum is at most
+\(n\Prob(|X_1|>n)\). The normalized truncated row has mean \(m_n\)
+and variance at most
+\[
+ \frac1n \E[X_1^2\ind_{\{|X_1|\le n\}}]
+ \le \frac2n\int_0^n t\,\Prob(|X_1|>t)\,dt .
+\]
+The real variable version of the tail assumption follows from the
+integer version by comparison with \(\lfloor t\rfloor\).
+The displayed upper bound tends to zero by splitting the integral at
+a fixed large threshold. Chebyshev and the event bound prove the claim.
+Under a finite first absolute moment,
+\(n\Prob(|X_1|>n)\le \E[|X_1|\ind_{\{|X_1|>n\}}]\to0\) and
+\(m_n\to\E X_1\). For the \(L^1\) conclusion, truncate instead at a
+fixed \(M\). The centered truncated averages converge in \(L^2\)
+by Proposition~\ref{prop:weak-var}, and in \(L^1\) by Cauchy--Schwarz
+since the space has total mass one. The \(L^1\) distance of the original
+centered averages to those averages is bounded by
+\(2\E[|X_1|\ind_{\{|X_1|>M\}}]\), uniformly in \(n\).
+Let \(M\to\infty\). See \cite[results 2.2.11--2.2.14]{Durrett}.
+Here identical distribution ensures that every summand, hence
+every average, is integrable in the finite first moment case.
+The constant limit is integrable as well.
+\end{proof}
+
+\mgSet{\mgFlag{123}\mgRule Why the center matters}
+The truncation center in this statement matters. In the different
+normalization \(n^{-1/p} S_n\), \(1<p<2\), the condition
+\(r^p\Prob(|X_1|>r)\to0\) alone cannot give a zero limit.
+\mgWork{123}Take \(X_k=1\) for all \(k\ge0\) on any probability space. The variables have the same
+law and are mutually independent since they generate trivial
+sigma-algebras. The tail is zero for \(r\ge1\), yet
+\(S_n/n^{1/p}=n^{1-1/p}\to+\infty\). In particular the probability
+of exceeding one is eventually one. Thus a zero-mean assumption
+matters for this uncentered normalization. Compare
+\cite[Theorem 6.17, pp.\ 138--139]{Kallenberg}.
+%
+%
+%
+
+\section{The first-moment strong law}
+\label{p08-02}
+
+\mgSet{\mgFlag{124}\mgRule Etemadi's strong law\\*\mgFlag{125}\mgRule Necessity of a first moment}
+\begin{theorem}[Etemadi strong law]\label{thm:etemadi}
+For pairwise independent, identically distributed real random variables
+with \(\E|X_1|<\infty\),
+\[
+ \frac{S_n}{n}\asto \E X_1 .
+\]
+Conversely, for a pairwise independent, identically distributed sequence,
+almost sure convergence of \(S_n/n\) to a finite random variable implies
+\(\E|X_1|<\infty\). The limit is then the indicated constant.
+\end{theorem}
+
+\begin{proof}\mgWork{124}
+First suppose the variables are nonnegative. Set
+\(Y_k=X_k\ind_{\{X_k\le k\}}\) and \(T_n=\sum_{k=1}^nY_k\).
+Since \(\sum_k\Prob(X_k>k)\le\E X_1\), the first Borel--Cantelli lemma
+implies \(S_n-T_n\) is eventually constant almost surely. Also
+\(\E T_n/n\to\mu=\E X_1\) by dominated convergence followed by
+Ces\`aro averaging.
+
+Fix \(\alpha>1\) and use \(n_j=\lfloor\alpha^j\rfloor\) with \(j\ge1\).
+Pairwise independence gives
+\[
+ \sum_j \frac{\Var(T_{n_j})}{n_j^2}
+ \le \sum_j \frac{\E[X_1^2\ind_{\{X_1\le n_j\}}]}{n_j}
+ = \E\!\left[X_1^2\sum_{j:\,n_j\ge X_1}\frac1{n_j}\right]<\infty .
+\]
+Indeed \(\tfrac12\alpha^j\le n_j\le\alpha^j\). Summing the geometric
+tail from the first index with \(\alpha^j\ge x\) bounds the inner
+sum by \(C_\alpha/(1\vee x)\), and \(x^2/(1\vee x)\le x\).
+Chebyshev and Borel--Cantelli at a countable sequence of error
+thresholds give \(T_{n_j}/n_j\to\mu\) almost surely and hence
+\(S_{n_j}/n_j\to\mu\). For \(n_j\le n\le n_{j+1}\), monotonicity of
+the nonnegative partial sums gives
+\[
+ \frac{S_{n_j}}{n_{j+1}}\le \frac{S_n}{n}
+ \le\frac{S_{n_{j+1}}}{n_j}.
+\]
+The two bounding limits are \(\mu/\alpha\) and \(\alpha\mu\).
+Intersecting the full-measure events for a countable sequence
+\(\alpha\downarrow1\) proves the result. For real variables apply
+the nonnegative proof separately to their positive and negative parts.
+
+\mgWork{125}For the converse, write \(X_n/n=S_n/n-[(n-1)/n]\,S_{n-1}/(n-1)\)
+for \(n>1\), so \(X_n/n\to0\) almost surely. The events
+\(\{|X_n|>n\}\) are pairwise independent and occur only finitely often.
+The second Borel--Cantelli lemma implies \(\sum_n\Prob(|X_1|>n)<\infty\),
+and the tail integral for the monotone tail gives finite first moment.
+The forward direction now gives almost sure convergence to \(\E X_1\).
+Intersecting the two full-probability events and using uniqueness of
+a finite real limit identifies the initially given limit almost surely.
+Compare \cite[Theorems 2.3.8 and 2.4.1]{Durrett}.
+\end{proof}
+
+\section{Maximal inequality and variance summability}
+\label{p08-03}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Kolmogorov maximal inequality]\label{thm:kolm-max}\mgFlag{126}\mgRule
+If \(X_1,\ldots,X_n\) are mutually independent, centered and
+square-integrable, then for \(\lambda>0\)
+\[
+ \Prob\big(\max_{1\le k\le n}|S_k|\ge\lambda\big)
+ \le\lambda^{-2}\sum_{k=1}^n\Var(X_k).
+\]
+\end{theorem}
+\begin{proof}\mgWork{126}
+The maximum event means that at least one of the indicated
+indices reaches the threshold. It is empty for \(n=0\), in
+which case both sides vanish.
+Let \(A_k\) be the event that \(k\) is the first index with
+\(|S_k|\ge\lambda\). It is measurable with respect to the first \(k\)
+variables, and the later increment \(S_n-S_k\) is independent of them
+and centered. Expanding \(S_n^2\) on \(A_k\) gives
+\[
+ \E[\ind_{A_k}S_n^2]
+ = \E[\ind_{A_k}S_k^2]
+   + \E[\ind_{A_k}(S_n-S_k)^2]
+ \ge\lambda^2\Prob(A_k).
+\]
+The mixed expectation vanishes by independence and integrability.
+Summing over disjoint \(A_k\) and using
+\(\E S_n^2=\sum_{k=1}^n\Var(X_k)\) by centering and independence
+gives the result.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}\label{cor:series-variance}\mgFlag{127}\mgRule
+A series of independent centered square-integrable random variables
+with summable variances converges almost surely and in \(L^2\).
+\end{corollary}
+\begin{proof}\mgWork{127}
+The difference of two partial sums has second moment equal to the
+variance sum over the corresponding interval. Thus the sums are
+Cauchy in \(L^2\). For almost sure convergence choose increasing
+\(m_j\) with \(\sum_{k>m_j}\Var(X_k)\le 2^{-4j}\).
+Apply the maximal inequality to \(S_k-S_{m_j}\) over
+\(m_j<k\le n\), and let \(n\to\infty\) by continuity from below.
+The event that some such increment reaches \(2^{-j}\) has
+probability at most \(2^{-2j}\). Borel--Cantelli gives the Cauchy
+property of the full sequence almost surely. Its Cauchy event is
+measurable by the countable criterion with thresholds \(1/j\).
+Set the ordered partial sums to zero outside this event and take their
+pointwise limit \(Z\), a measurable real variable. Completeness of
+\(L^2\) gives a square-integrable limit for the original sums. Both
+limits are limits in probability and hence agree almost surely.
+Thus \(Z\) itself is square-integrable and works for both modes.
+%
+See \cite[Section 2.5]{Durrett} and
+\cite[Lemmas 5.15 and 5.16, pp.~109--110]{Kallenberg}.
+\end{proof}
+
+\section{Kronecker's lemma and weighted strong laws}
+\label{p08-04}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Kronecker]\label{lem:kronecker}\mgFlag{128}\mgRule
+If \(0<b_1\le b_2\le\cdots\), \(b_n\to\infty\), and
+\(\sum_k a_k/b_k\) converges in \(\R\), then
+\(b_n^{-1}\sum_{k=1}^n a_k\to0\).
+\end{lemma}
+\begin{proof}\mgWork{128}
+Write \(c_k=\sum_{j=1}^k a_j/b_j\) and \(c_0=0\).
+Summation by parts gives
+\[
+ b_n^{-1}\sum_{k=1}^n a_k
+ =c_n-\sum_{k=1}^{n-1}\frac{b_{k+1}-b_k}{b_n}\,c_k .
+\]
+The nonnegative weights sum to \(1-b_1/b_n\).
+If \(c_k\to c\), the sum tends to \(c\), since any fixed finite
+initial block has weights tending to zero and the remaining
+\(c_k\) are uniformly close to \(c\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Kolmogorov variance criterion]\label{cor:variance-slln}\mgFlag{129}\mgRule
+For independent square-integrable real \(X_k\) and \(b_k\) as in
+Lemma~\ref{lem:kronecker}, if
+\(\sum_k \Var(X_k)/b_k^2<\infty\), then
+\[
+ b_n^{-1}\sum_{k=1}^n(X_k-\E X_k)\asto0 .
+\]
+In particular \(b_k=k\) gives the usual strong law for independent
+variables with summable normalized variances.
+\end{corollary}
+\begin{proof}\mgWork{129}
+Apply Corollary~\ref{cor:series-variance} to
+\((X_k-\E X_k)/b_k\), then apply Lemma~\ref{lem:kronecker} pointwise
+on the event of convergence. See
+\cite[Lemma 5.21 and Corollary 5.22, pp.~112--113]{Kallenberg}
+and \cite[Theorem 2.5.9]{Durrett}.
+\end{proof}
+
+\section{Kolmogorov's three-series theorem}
+\label{p08-05}
+
+\mgSet{\mgFlag{130}\mgRule Necessity of the variance series\\*\mgFlag{131}\mgRule The three-series theorem}
+\begin{theorem}\label{thm:three-series}
+Let \(X_k\) be independent real random variables and fix \(a>0\).
+Set \(Y_k=X_k\ind_{\{|X_k|\le a\}}\). Then
+\(\sum_kX_k\) converges almost surely if and only if all three
+series below converge:
+\[
+ \sum_k\Prob(|X_k|>a),\qquad
+ \sum_k \E Y_k,\qquad
+ \sum_k \Var(Y_k).
+\]
+Convergence of the middle series is ordinary convergence in its given
+order.
+\end{theorem}
+
+\begin{proof}\mgWork{131}
+If the three series converge, Borel--Cantelli ensures that \(X_k=Y_k\)
+for all sufficiently large \(k\) almost surely. The centered series
+of \(Y_k\) converges by Corollary~\ref{cor:series-variance}, and adding
+the deterministic series proves sufficiency.
+
+\mgWork{130}Conversely, convergence implies \(X_k\to0\) almost surely. The second
+Borel--Cantelli lemma for the independent events \(\{|X_k|>a\}\)
+forces convergence of the first series. The series of \(Y_k\) then
+converges almost surely. On
+\((\Omega^2,\mathcal F\otimes\mathcal F,P\otimes P)\) take the two
+coordinate copies \(Y_k(\omega)\) and \(Y'_k=Y_k(\omega')\). Both
+ordered series converge on the product of their full-probability
+convergence events. The pairs \((Y_k,Y'_k)\) are mutually independent.
+Indeed, finite rectangle probabilities first split between copies and
+then factor over \(k\) within each copy. Grouping by \(k\) and using
+the generating rectangles proves the claim. Thus
+\(D_k=Y_k-Y'_k\) are independent and bounded by \(2a\), and their
+series converges almost surely. Interchanging the copies proves
+symmetry. Fix \(t\ne0\) with
+%
+%
+\(2a|t|\le1\). By the characteristic function product identity,
+\[
+  \E e^{it\sum_{k=m}^n D_k}=\prod_{k=m}^n u_k,\qquad
+  u_k=\E\cos(tD_k)=|\phi_{Y_k}(t)|^2\in[0,1].
+\]
+The Cauchy property gives
+\(\sup_{n\ge m}|e^{it\sum_{k=m}^nD_k}-1|\to0\) almost surely.
+Write \(H_m\) for this countable supremum. It is measurable, bounded
+by \(2\), and tends to zero almost surely. Dominated convergence gives
+a fixed \(m\) with \(\E H_m<1/2\). For every \(n\ge m\) we have
+\(|1-\prod_{k=m}^n u_k|\le\E H_m\), so each product is at least
+\(1/2\).
+%
+In this tail, \(\sum_{k=m}^n (1-u_k)\le-\log\prod_{k=m}^n u_k
+\le\log 2\).
+For \(|v|\le1\), \(1-\cos v\ge v^2/4\), for example by twice
+integrating \(\cos v\ge 1/2\) on that interval. Consequently
+\[
+  1-u_k\ge (t^2/4)\E D_k^2=(t^2/2)\Var(Y_k).
+\]
+This proves the third condition. Subtract the convergent centered
+series of \(Y_k\) from the convergent uncentered one on a common
+full-measure event to obtain convergence of the deterministic middle
+series. See \cite[Theorem 5.18, pp.~111--112]{Kallenberg}.
+\end{proof}
+
+\section{Marcinkiewicz--Zygmund strong laws}
+\label{p08-06}
+
+\mgSet{\mgFlag{132}\mgRule Truncation at a power scale\\*\mgFlag{133}\mgRule The Marcinkiewicz--Zygmund law\\*\mgFlag{148}\mgRule Moments forced by finite limits}
+\begin{theorem}\label{thm:mz-strong}
+Let \(X_k\) be i.i.d.\ real variables and \(0<p<2\).
+If \(\E|X_1|^p<\infty\), then almost surely
+\[
+ \begin{cases}
+ S_n/n^{1/p}\longrightarrow0,& 0<p<1,\\
+ (S_n-n\E X_1)/n^{1/p}\longrightarrow0,& 1\le p<2 .
+ \end{cases}
+\]
+Conversely, if for some constant \(c\), \((S_n-nc)/n^{1/p}\) has
+a finite almost sure limit, then \(\E|X_1|^p<\infty\).
+No measurability hypothesis on the finite limit function is
+needed. Convergence need only hold on a measurable full event.
+In particular when \(1<p<2\) this finite-limit property forces
+\(c=\E X_1\).
+\end{theorem}
+
+\begin{proof}\mgWork{132}\mgWork{133}
+For any single measurable real variable and any \(p\ge1\),
+a finite absolute \(p\)th moment implies integrability by
+\(|x|\le1+|x|^p\). This observation has no upper restriction on
+\(p\).
+Assume first that \(\E|X_1|^p<\infty\). For \(k\ge1\) put
+\(b_k=k^{1/p}\), \(Y_k=X_k\ind_{\{|X_k|\le b_k\}}\).
+Each \(Y_k\) is bounded. With zero-based indexing
+\(\widetilde X_j=X_{j+1}\) the corresponding truncated variable is
+\(T_j=\widetilde X_j\ind_{\{|\widetilde X_j|\le b_{j+1}\}}\).
+All sums over \(1\le k\le n\) then run over \(0\le j<n\),
+with the denominator still \(b_n\).
+
+By identical distribution and the decreasing tail integral,
+\[
+ \sum_{k\ge1}\Prob(X_k\ne Y_k)
+ =\sum_{k\ge1}\Prob(|X_1|^p>k)\le\E|X_1|^p.
+\]
+By \(\Var(Y_k)\le\E Y_k^2\), identical distribution and Tonelli,
+we obtain
+%
+%
+%
+\[
+ \sum_k\frac{\Var(Y_k)}{k^{2/p}}
+ \le \E\!\left[|X_1|^2\sum_{k:\,k\ge |X_1|^p} k^{-2/p}\right]
+ \le C_p\E |X_1|^p .
+\]
+For \(q=2/p>1\) and \(l=\max(1,\lceil|X_1|^p\rceil)\), bound
+the inner sum by \(l^{-q}+\int_l^\infty x^{-q}\,dx\), at most
+\(C_p(1\vee |X_1|^p)^{1-2/p}\) with \(C_p=1+1/(q-1)\).
+For \(|X_1|\le1\),
+%
+\(|X_1|^2\le |X_1|^p\), and for \(|X_1|>1\) the powers combine
+to \(|X_1|^p\). Neither estimate required independence.
+The first Borel--Cantelli lemma makes \(S_n-\sum_{k=1}^nY_k\)
+eventually constant almost surely. By independence the centered
+truncations are mutually independent. Applying
+Corollary~\ref{cor:variance-slln} gives
+\(b_n^{-1}\sum_{k=1}^n(Y_k-\E Y_k)\to0\) almost surely.
+%
+%
+
+\mgSet{\mgFlag{147}\mgRule The deterministic centering term}
+\mgWork{147}For \(0<p<1\), dominated convergence applied to
+\[
+ b_k^{p-1}|X_1|\ind_{\{|X_1|\le b_k\}}
+ \le |X_1|^p
+\]
+gives \(|\E Y_k|=o(k^{1/p-1})\), since the left-hand integrand
+tends pointwise to zero and \(Y_k\) has the corresponding truncated
+law of \(X_1\).
+For \(1<p<2\),
+\[
+ |\E Y_k-\E X_1|
+ \le b_k^{1-p}\E[|X_1|^p\ind_{\{|X_1|>b_k\}}]
+ =o(k^{1/p-1}).
+\]
+Here the tail \(p\)-moment tends to zero by dominated convergence.
+Both deterministic estimates use only the common law. In the first
+case put \(a=0\), and in the second put \(a=\E X_1\). For every
+\(\epsilon>0\) some \(K\) makes \(|\E Y_k-a|\le\epsilon k^{1/p-1}\)
+for \(k\ge K\). Since \(1/p-1>-1\), integral comparison gives
+\(\sum_{k=1}^n k^{1/p-1}\le C'_p b_n\). The first \(K-1\) terms
+divided by \(b_n\) vanish in the limit, and the remaining contribution
+has modulus at most \(\epsilon C'_p\). Thus
+\[
+ \frac{\sum_{k=1}^n\E Y_k-na}{b_n}
+ =\frac{\sum_{0\le j<n}\E T_j-na}{b_n}\longrightarrow0 .
+\]
+Adding this to the centered limit and the eventually constant
+difference divided by \(b_n\) gives the claimed limit for \(S_n\)
+with the indicated centering. For \(p=1\),
+Theorem~\ref{thm:etemadi} gives \((S_n-nc)/n\to\E X_1-c\) almost
+surely for every \(c\), including \(c=\E X_1\).
+%
+%
+%
+
+\mgWork{148}For necessity put \(A_n=(S_n-nc)/n^{1/p}\). On the given measurable
+full-probability event, \(A_n\) and \(A_{n-1}\) have the same finite
+limit at each point. For \(n\ge2\) the identity
+%
+\[
+ (X_n-c)/n^{1/p}=A_n-((n-1)/n)^{1/p}A_{n-1}
+\]
+implies \(X_n/n^{1/p}\to0\) there since \(c/n^{1/p}\to0\).
+With zero-based terms the new summand is \(\widetilde X_{n-1}\).
+The independent events \(\{|X_n|^p>n\}\) thus occur only finitely
+often almost surely. The second Borel--Cantelli lemma and identical
+distribution give \(\sum_{n\ge1}\Prob(|X_1|^p>n)<\infty\).
+By the tail formula this sum plus one bounds \(\E|X_1|^p\) from
+above. If \(p>1\), the identity \(S_n/n=c+n^{1/p-1}A_n\) now gives
+\(S_n/n\to c\) almost surely, so \(c=\E X_1\) by
+%
+%
+%
+Theorem~\ref{thm:etemadi}. See \cite[Theorem 5.23]{Kallenberg}.
+This last identification of the center works for any \(p>1\)
+when the finite \(p\)th moment is given in advance.
+\end{proof}
+
+\section{The empirical distribution function}
+\label{p08-07}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Glivenko--Cantelli]\label{thm:gc}\mgFlag{134}\mgRule
+Let \(F\) be the common distribution function of i.i.d.\ real
+variables \(X_1,X_2,\ldots\), and let
+\(F_n(x)=n^{-1}\sum_{k=1}^n\ind_{\{X_k\le x\}}\).
+Then \(\sup_{x\in\R}|F_n(x)-F(x)|\to0\) almost surely.
+\end{theorem}
+
+\begin{proof}\mgWork{134}
+Put \(F_0=0\). The empirical formula makes sense for arbitrary
+maps. The common-law formula uses the mass of \(\{X_1\le x\}\),
+and the deviation uses the real supremum in the statement.
+Even for arbitrary maps and measures these last formulas can
+use real outer masses, assigning zero to infinite masses and
+to an unbounded real supremum. For measurable coordinates under
+a probability, both functions are right-continuous and bounded
+by one, regardless of independence or common laws. Thus at each
+outcome and for every \(n\) the real supremum equals the rational
+supremum by approximation from the right. It is measurable as a
+countable supremum.
+For integer \(m\ge2\) and \(j=1,\ldots,m-1\), put
+\(q_j=\inf\{x:F(x)\ge j/m\}\).
+All these numbers are finite, and right continuity gives
+\(F(q_j-)\le j/m\le F(q_j)\). They may repeat. Add
+\(q_0=-\infty,\ q_m=+\infty\), with the corresponding endpoint
+values \(F(q_0)=F_n(q_0)=0,\ F(q_m-)=F_n(q_m-)=1\) for \(n\ge1\).
+For any finite \(x\), take \(j\) maximal with \(q_j\le x\). Then
+\(q_j\le x<q_{j+1}\), and \(F(x)\) lies between
+\(F(q_j)\) and \(F(q_{j+1}-)\). Their difference is at most
+\((j+1)/m-j/m=1/m\), also for \(j=0\) and \(j=m-1\).
+The empirical \(F_n(x)\) is bounded between the analogous two empirical
+values. The strong law applies to the indicators of both \(\{X\le q_j\}\)
+and \(\{X<q_j\}\). Simultaneously at all grid points for a fixed \(m\),
+the bracket endpoints therefore converge. It follows that
+\(\limsup_n\sup_x|F_n(x)-F(x)|\le1/m\) on this event.
+Intersect the countably many events over \(m\). The supremum is
+measurable since right continuity permits restriction to rational
+\(x\). The strict indicators at the upper bracket endpoints allow
+arbitrary atoms in the law. See \cite[Theorem 2.4.9]{Durrett} and
+\cite[Proposition 5.24]{Kallenberg}.
+\end{proof}

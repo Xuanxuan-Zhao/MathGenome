@@ -1,0 +1,202 @@
+\chapter{Asymptotic scales and remainder calculus}
+
+We consider a positive parameter \(h\downarrow0\). A statement at
+\(\lambda\to+\infty\) has the same meaning with \(h=\lambda^{-1}\).
+The set \(P\) of auxiliary parameters may be a point. A uniform
+bound means that both its constant and its threshold work for every
+\(p\in P\). A uniform little-\(o\) estimate requires a common
+threshold for each positive tolerance. Supremum notation for a
+nonnegative error uses the extended nonnegative reals, with zero
+for the empty supremum. All assertions
+involving \(P\) as a whole use the supremum norm over \(P\).
+
+\par\Needspace{13\baselineskip}
+\section{Scales, uniqueness, and uniformity}
+
+% MG|an15:c01-scale|support|hunter §§2.1–2.2.3, printed pp. 19–26; olver Ch. 1; bender-orszag §3.7|-|-
+\goalhead{AN15-C01-SCALE}{}
+\begin{definition}[Uniform order and an asymptotic scale]
+\label{an15:c01-scale}
+For a positive comparison function \(\rho\), write
+\(F(h,p)=O_P(\rho(h))\) if
+\(\sup_{p\in P}|F(h,p)|\le C\rho(h)\) for all sufficiently small \(h\),
+and \(F=o_P(\rho)\) if
+\(\sup_{p\in P}|F(h,p)|/\rho(h)\to0\).
+A sequence of positive functions \((\rho_j)_{j\ge0}\) is a scale if
+\(\rho_{j+1}=o(\rho_j)\) for each \(j\). An expansion
+\(F\sim\sum_{j\ge0}a_j(p)\rho_j(h)\) on this scale means
+\[
+    F-\sum_{j=0}^{N}a_j\rho_j=o_P(\rho_N)
+    \qquad(N\ge0),
+\]
+with bounded coefficient functions \(a_j\). When \(P\) is a point
+we omit the subscript. For scalar functions \(F\sim G\) also denotes
+\(F/G\to1\), where \(G\) is eventually nonzero.
+\end{definition}
+
+% MG|an15:c01-uniqueness|main|hunter §§2.2.1–2.2.3, printed pp. 21–26; olver Ch. 1|an15:c01-scale|-
+\goalhead{AN15-C01-UNIQUENESS}{Proof}
+\begin{theorem}[Unique coefficients and equivalent remainder conventions]
+\label{an15:c01-uniqueness}
+The coefficients of a uniform expansion on a fixed scale are unique
+and can be recovered successively by uniform limits:
+\[
+  a_N=\lim_{h\downarrow0}
+       \frac{F-\sum_{j<N}a_j\rho_j}{\rho_N}.
+\]
+Equivalently, for bounded \(a_j\), all truncations satisfy
+\(F-\sum_{j<N}a_j\rho_j=O_P(\rho_N)\) for \(N\ge0\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-UNIQUENESS}{}\argumentmark{AN15-C01-UNIQUENESS}\ignorespaces
+Subtract the terms preceding \(a_N\rho_N\) and divide by \(\rho_N\).
+The definition through term \(N\) gives the indicated limit, which
+determines \(a_N\) once the previous coefficients have been recovered.
+Boundedness of \(a_N\) gives the stated big-\(O\) estimate. Conversely,
+apply that estimate with \(N+1\) instead of \(N\). The resulting
+remainder is \(O_P(\rho_{N+1})=o_P(\rho_N)\).
+\end{proof}
+
+% MG|an15:c01-examples|main|hunter §§2.2.2–2.3, printed pp. 23–28; bender-orszag §§3.7–3.8|an15:c01-scale,an15:c01-uniqueness|-
+\goalhead{AN15-C01-EXAMPLES}{Proof}
+\begin{example}[Logarithmic scales, invisible terms, and loss of uniformity]
+\label{an15:c01-examples}
+If \(a<b\), then \(h^b|\log h|^d=o(h^a|\log h|^c)\) for all real
+\(c,d\). If \(a=b\), the same assertion holds for \(d<c\). Thus
+distinct powers and their logarithmic refinements can form a scale.
+For \(A,\beta>0\), \(e^{-A/h^\beta}\) has every power-scale coefficient
+zero. The function \(h/(h+p)\) tends to zero for every \(p\in(0,1]\)
+but not uniformly on that parameter set. It tends to zero uniformly
+when \(p\ge p_0>0\).
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-EXAMPLES}{}\argumentmark{AN15-C01-EXAMPLES}\ignorespaces
+Set \(t=|\log h|\). The power--log ratio is
+\(e^{-(b-a)t}t^{d-c}\), and the case \(a=b\) is immediate.
+For the exponential assertion put \(s=A/h^\beta\). For every
+\(m\ge0\), \(h^{-m}e^{-A/h^\beta}=A^{-m/\beta}s^{m/\beta}e^{-s}\to0\).
+For the last assertion the supremum is one over \((0,1]\) and
+is bounded by \(h/p_0\) over \(p\ge p_0\).
+
+For clarity, if \(\delta>0\) and \(d\) is real, take an integer
+\(m>\max(d,0)\). The positive term \((\delta t)^m/m!\)
+in the exponential series gives \(t^d e^{-\delta t}\to0\).
+This proves the decay used in both substitutions.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Algebra, substitution, and differentiation}
+
+For the power scale, our convention for retaining \(N\) terms is
+\[
+   F(h,p)=\sum_{j=0}^{N-1}a_j(p)h^j+O_P(h^N).
+\]
+The coefficient functions and the constants in all estimates below
+are bounded uniformly over the indicated parameter set.
+
+% MG|an15:c01-algebra|main|hunter §§2.2.1, 2.2.3; olver Ch. 1; bender-orszag §3.8|an15:c01-uniqueness|-
+\goalhead{AN15-C01-ALGEBRA}{Proof}
+\begin{theorem}[Power-series algebra and smooth substitution]
+\label{an15:c01-algebra}
+Uniform power expansions add and multiply by formal coefficient rules.
+If \(\inf_{p\in P}|a_0(p)|>0\), then \(1/F\) has the formal reciprocal
+expansion. For real \(F\) and \(a_j\), let \(\Phi_p\) be smooth on a
+fixed-radius interval about \(a_0(p)\), with every derivative, including
+order zero, bounded uniformly on those intervals. Then \(\Phi_p(F)\)
+has the formal expansion obtained by Taylor substitution at \(a_0(p)\).
+Vector inputs in a fixed finite dimension have the same property,
+with Taylor derivatives interpreted as multilinear forms.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-ALGEBRA}{}\argumentmark{AN15-C01-ALGEBRA}\ignorespaces
+Every input and truncation is uniformly bounded. Multiplying
+two truncations changes their product by \(O_P(h^N)\), using
+\((F-S)G+S(G-T)\) for the difference. Discarding terms of degree at
+least \(N\) preserves that bound. Addition is immediate.
+For the reciprocal use \(b_0=1/a_0\) and the recursion
+\[
+ b_n=-a_0^{-1}\sum_{k=1}^n a_k b_{n-k}.
+\]
+These coefficients are bounded by induction. For
+\(Q_N=\sum_{n<N}b_nh^n\), multiplication gives
+\(FQ_N=1+O_P(h^N)\). For small \(h\), \(|F|\ge \inf|a_0|/2\),
+so \(F^{-1}-Q_N=O_P(h^N)\).
+
+For substitution set \(d=F-a_0=O_P(h)\). Taylor's formula through
+degree \(N-1\) gives the terms
+\(\Phi_p^{(k)}(a_0)[d,\dots,d]/k!\) and a remainder bounded by
+\(C_N|d|^N\). The segment from \(a_0\) to \(F\) lies in the required
+tube for small \(h\). Replacing \(d\) in these finitely many terms
+by \(\sum_{j=1}^{N-1}a_jh^j\) changes them by \(O_P(h^N)\).
+Expansion and truncation give the stated coefficients. The argument
+is unchanged for a vector input by multilinearity.
+\end{proof}
+
+For sectors we replace \(h\) by a complex variable \(z\), keep the
+same integer powers, and use \(|z|^N\) in the remainder. Uniformity
+requires specifying the angular region.
+
+% MG|an15:c01-differentiate|main|olver Ch. 1, Poincare expansions in the complex plane; d12-notes d12:04-02|an15:c01-scale,an15:c01-uniqueness|d12:04-02
+\goalhead{AN15-C01-DIFFERENTIATE}{Proof}
+\begin{theorem}[Derivative estimates on a smaller sector]
+\label{an15:c01-differentiate}
+Let \(F_p\) be holomorphic in
+\(0<|z|<r\), \(|\arg z-\theta_0|<\theta\), where \(0<\theta<\pi\)
+and the argument is taken continuously in that sector. For bounded
+coefficient functions \(a_j\) suppose
+\[
+  F_p(z)-\sum_{j<N}a_j(p)z^j=O_P(|z|^N)
+\]
+there, uniformly in angle for each \(N\).
+For \(0<\theta'<\theta\), the \(k\)-th derivatives of the same
+remainders are \(O_P(|z|^{N-k})\) on
+\(|\arg z-\theta_0|\le\theta'\), for all sufficiently small \(|z|\).
+In particular, for each integer \(k\ge0\) the derivative expansion
+is obtained term by term, using \(N\ge k\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-DIFFERENTIATE}{}\argumentmark{AN15-C01-DIFFERENTIATE}\ignorespaces
+For a fixed \(c\in(0,1)\) chosen sufficiently small in terms of
+\(\theta-\theta'\), the closed disk of radius \(c|z|\) centered at
+such a \(z\) lies inside the larger sector and in \(|\zeta|<r\)
+when \(|z|<r/(1+c)\). Indeed \(\zeta/z\) lies in the disk about \(1\)
+of radius \(c\), so its argument has magnitude at most
+\(\arctan(c/(1-c))\), and this bound can be made less than
+\(\theta-\theta'\). Its points satisfy
+\(|\zeta|\le(1+c)|z|\). Apply the derivative form of the disk
+Cauchy formula \cite[Result \texttt{d12:04-\allowbreak{}02}]{d12-notes} to the
+holomorphic remainder on that circle. The resulting bound is
+\(k!C_N(1+c)^N c^{-k}|z|^{N-k}\), independent of \(p\).
+\end{proof}
+
+% MG|an15:c01-differentiation-obstruction|support|hunter §§2.2.2–2.2.4, scope of power asymptotics; olver Ch. 1|an15:c01-examples,an15:c01-differentiate|-
+\goalhead{AN15-C01-DIFFERENTIATION-OBSTRUCTION}{Proof}
+\begin{example}[An expansion on the positive ray does not control derivatives]
+\label{an15:c01-differentiation-obstruction}
+The smooth function
+\(F(h)=e^{-1/h}\sin(e^{2/h})\) on \(h>0\) has every power
+coefficient zero, while \(F'\) is unbounded near zero.
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-DIFFERENTIATION-OBSTRUCTION}{}\argumentmark{AN15-C01-DIFFERENTIATION-OBSTRUCTION}\ignorespaces
+The absolute value is bounded by \(e^{-1/h}\).
+For \(e^{2/h_n}=2\pi n\), one has \(h_n\downarrow0\) and
+\(F'(h_n)=-2h_n^{-2}e^{1/h_n}\).
+\end{proof}
+
+% MG|an15:c01-richardson|main|p206-notes p206:W61; bender-orszag §3.8, leading-term cancellation|an15:c01-scale|p206:W61
+\goalhead{AN15-C01-RICHARDSON}{Proof}
+\begin{proposition}[Uniform cancellation of a known error power]
+\label{an15:c01-richardson}
+Let \(A(h,p)=A_0(p)+a(p)h^\alpha+O_P(h^{\alpha+\beta})\)
+with \(\alpha,\beta>0\). For fixed \(\ell>1\),
+\[
+ \frac{\ell^\alpha A(h/\ell,p)-A(h,p)}{\ell^\alpha-1}
+   = A_0(p)+O_P(h^{\alpha+\beta}).
+\]
+The same combination propagates absolute data-error bounds
+\(\delta_{h/\ell}\), \(\delta_h\) by
+\((\ell^\alpha\delta_{h/\ell}+\delta_h)/(\ell^\alpha-1)\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C01-RICHARDSON}{}\argumentmark{AN15-C01-RICHARDSON}\ignorespaces
+This is the calculation of \cite[Result \texttt{p206:W61}]{p206-notes},
+with the constants taken uniformly. The \(a(p)\)-terms cancel.
+If the original remainder bound is \(C h^{\alpha+\beta}\), the
+new one is \(C(1+\ell^{-\beta})h^{\alpha+\beta}/(\ell^\alpha-1)\).
+The absolute-value triangle inequality gives the data-error bound.
+\end{proof}

@@ -1,0 +1,380 @@
+\chapter{Widths and weak greedy approximation}
+\label{chap:widths-greedy}
+
+A family of states may have small errors in a common subspace,
+even when the family spans a large ambient space. Widths measure
+the best such subspaces. Greedy approximation builds subspaces
+from the states themselves. The point of the comparison is to
+quantify the cost of that constraint.
+
+\par\Needspace{13\baselineskip}
+\section{Widths, ellipsoids, and the greedy procedure}
+
+Let \(\mathcal F\) be a nonempty compact subset of a real or complex
+Banach space \(X\). Write
+\[
+ d_n(\mathcal F;X)=
+ \inf_{\substack{V\subset X\text{ linear}\\ \dim V\le n}}
+ \ \sup_{f\in\mathcal F}\operatorname{dist}(f,V) .
+\]
+In particular \(d_0=\sup_{f\in\mathcal F}\|f\|\).
+Fix \(0<\gamma\le1\) and start with \(V_0=\{0\}\).
+If the greedy error \(\sigma_j=\sup_{f\in\mathcal F}
+\operatorname{dist}(f,V_j)\) is positive, choose \(f_j\in\mathcal F\)
+with
+\[
+ \operatorname{dist}(f_j,V_j)\ge\gamma\sigma_j,\qquad
+ V_{j+1}=V_j+\operatorname{span}\{f_j\}.
+\]
+If an error is zero, keep that subspace and set all later errors
+equal to zero. This is called the weak greedy procedure with
+weakness parameter \(\gamma\).
+
+% MG|an13:d02-greedy-convergence|main|dpw Sec. 1 eqs. (1.4) and (1.8), basic compactness consequences|-|-
+\goalhead{AN13-D02-GREEDY-CONVERGENCE}{Proof}
+\begin{proposition}[Existence and convergence on compact sets]
+\label{an13:d02-greedy-convergence}
+The choices above exist for every \(\gamma\in(0,1]\), and
+\(d_n\le\sigma_n\). Both sequences are nonincreasing and tend
+to zero.
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-GREEDY-CONVERGENCE}{}\argumentmark{AN13-D02-GREEDY-CONVERGENCE}\ignorespaces
+Distance to any subspace is \(1\)-Lipschitz, so its supremum
+over \(\mathcal F\) is attained. A positive greedy error makes
+\(f_j\notin V_j\), hence increases dimension by one. Thus
+\(\dim V_j\le j\), giving the comparison. Monotonicity
+of \(d_n\) comes from the increasing admissible dimensions.
+For \(\sigma_n\) use nesting of \(V_n\). A finite
+\(\epsilon\)-net of \(\mathcal F\) spans a subspace at distance
+at most \(\epsilon\) from each member, so \(d_n\to0\).
+If \(\sigma_j\ge\epsilon>0\) for infinitely many \(j\),
+monotonicity gives this bound at all earlier indices.
+Every two chosen \(f_i,f_j\) with \(i<j\) are then separated
+by at least \(\gamma\epsilon\), since \(f_i\in V_j\).
+Each ball of radius less than \(\gamma\epsilon/2\) contains at
+most one chosen point, contradicting a finite cover by such balls.
+\end{proof}
+
+% MG|an13:d02-ellipsoid-width|main|dpw Sec. 1 eq. (1.4), explicit Hilbert ellipsoid example|an13:c04-projection|-
+\goalhead{AN13-D02-ELLIPSOID-WIDTH}{Proof}
+\begin{example}[Exact widths of a Hilbert ellipsoid]
+\label{an13:d02-ellipsoid-width}
+Let \((e_j)_{j\ge1}\) be an orthonormal sequence in a Hilbert
+space \(H\), and let \(a_1\ge a_2\ge\cdots\ge0\) tend to zero.
+Then
+\[
+ \mathcal F=\left\{\sum_{j\ge1}a_j x_j e_j :
+                   \sum_{j\ge1}|x_j|^2\le1\right\}
+\]
+is compact and \(d_n(\mathcal F;H)=a_{n+1}\).
+For a finite sequence, restrict the Hilbert coordinates to the
+given sequence and pad the widths by zero.
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-ELLIPSOID-WIDTH}{}\argumentmark{AN13-D02-ELLIPSOID-WIDTH}\ignorespaces
+For admissible \(x\) each finite sum over indices \(j>N\) has
+squared norm at most \(a_{N+1}^2\sum_{j>N}|x_j|^2\) by orthogonality,
+as in the finite sum argument of Theorem~\ref{an13:c04-projection}.
+Thus the defining series converges in \(H\).
+The first \(N\) coordinates range over a bounded subset of a
+finite-dimensional space, and the vectors have tails of norm
+at most \(a_{N+1}\). Thus the set is totally bounded.
+A limit in \(H\) stays in the closed span of the sequence, has
+zero coordinates at the zero weights, and retains every finite
+partial inequality
+\(\sum_{j\le N,\ a_j>0}|\langle y,e_j\rangle/a_j|^2\le1\).
+Use the coefficients of \(y\) along the \(e_j\), divided by
+\(a_j\) at positive weights and set to zero at zero weights.
+The partial inequalities make this an admissible sequence. Its
+image and \(y\) differ by a vector both in the closed span and
+orthogonal to that span, hence coincide. The set is closed.
+Completeness
+of \(H\) gives compactness.
+The same tail bound for \(N=n\) proves the upper bound
+for \(d_n\). If \(a_{n+1}>0\), the set contains the radius
+\(a_{n+1}\) ball in the span of \(e_1,\ldots,e_{n+1}\).
+For every \(V\) of dimension at most \(n\), orthogonality to a
+basis of \(V\) imposes at most \(n\) homogeneous linear equations
+in this \((n+1)\)-dimensional span. Take a nonzero solution and
+rescale it to norm \(a_{n+1}\). Its distance to
+\(V\) is \(a_{n+1}\), proving the lower bound. At \(a_{n+1}=0\)
+the upper bound already gives equality.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Block estimates}
+
+% MG|an13:d02-determinant|support|dpw Lemma 2.1|-|-
+\goalhead{AN13-D02-DETERMINANT}{Proof}
+\begin{lemma}[A determinant bound adapted to a subspace]
+\label{an13:d02-determinant}
+Let \(G\) be a \(K\)-by-\(K\) triangular matrix with rows \(g_i\)
+in the Euclidean space over its scalar field. Let \(P\) be
+the orthogonal projection onto an \(m\)-dimensional subspace,
+where \(1\le m<K\). Then
+\[
+ \prod_{i=1}^K|g_{ii}|^2
+ \le
+ \left(\frac1m\sum_{i=1}^K\|Pg_i\|_2^2\right)^m
+ \left(\frac1{K-m}\sum_{i=1}^K\|(I-P)g_i\|_2^2\right)^{K-m}.
+\]
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-DETERMINANT}{}\argumentmark{AN13-D02-DETERMINANT}\ignorespaces
+Use an orthonormal basis of the coordinate space whose first \(m\)
+members span the range of \(P\). The change of basis is unitary,
+so it preserves the absolute determinant. For any square matrix
+the absolute determinant is at most the product of its column
+norms. To see this, a singular matrix gives zero. In the
+nonsingular case, Gram--Schmidt on the columns expresses the
+determinant in modulus as the product of lengths of the
+orthogonal residuals, each no greater than the original length.
+In the adapted basis the sums of the first \(m\) squared column
+norms and of the last \(K-m\) squared column norms are the two
+sums in the statement. Apply the arithmetic--geometric mean
+inequality in each group and use triangularity to identify the
+determinant with the product of the diagonal entries.
+\end{proof}
+
+% MG|an13:d02-greedy-block|main|dpw Theorems 3.2 and 4.1 with block reindexed from N; Lemma 2.1|an13:d02-greedy-convergence,an13:d02-determinant,an13:c01-hilbert,an13:c01-distance-dual|res:an07-c04-01
+\goalhead{AN13-D02-GREEDY-BLOCK}{Proof}
+\begin{theorem}[Hilbert and Banach greedy block bounds]
+\label{an13:d02-greedy-block}
+Take \(N\ge0\), \(1\le m<K\), put \(\delta=m/K\) and
+\(S=\sum_{i=N}^{N+K-1}\sigma_i^2\). In a Hilbert space,
+\[
+ \prod_{i=N}^{N+K-1}\sigma_i^2
+ \le \gamma^{-2K}
+ \left(\frac{K\sigma_N^2}{m}\right)^m
+ \left(\frac{K d_m^2}{K-m}\right)^{K-m}.
+ \tag{9.1}
+\]
+In a Banach space,
+\[
+ \prod_{i=N}^{N+K-1}\sigma_i^2
+ \le \gamma^{-2K}
+ \left(\frac{KS}{m}\right)^m
+ \left(\frac{K^2 d_m^2}{K-m}\right)^{K-m}.
+ \tag{9.2}
+\]
+Consequently
+\[
+ \sigma_{N+K}\le \sqrt{2}\,\gamma^{-1}
+                       \sigma_N^\delta d_m^{1-\delta}
+ \begin{cases}
+   1,& X\text{ a Hilbert space},\\
+   K^{1/2},& X\text{ a Banach space}.
+ \end{cases}
+ \tag{9.3}
+\]
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-GREEDY-BLOCK}{}\argumentmark{AN13-D02-GREEDY-BLOCK}\ignorespaces
+If any factor in the products is zero, the inequalities
+follow from nonnegativity and monotonicity. Otherwise
+all indicated \(f_i\) have been chosen with positive residuals.
+In a Hilbert space let \(u_j\) be the residual of \(f_j\) from
+its orthogonal projection onto \(V_j\), divided by its norm.
+The projection exists by Theorem~\ref{an13:c01-hilbert},
+since \(V_j\) is finite-dimensional and closed.
+Inductively \(V_{j+1}=V_j\oplus\operatorname{span}\{u_j\}\).
+Thus the \(u_j\) are orthonormal and their first \(j\) members
+span \(V_j\). Put \(\lambda_j(x)=a\) when
+\(x-a u_j\) is orthogonal to \(u_j\).
+In a Banach space first define on
+\(V_j+\operatorname{span}\{f_j\}\) the functional
+\[
+  \lambda_j(v+a f_j)=a\,\operatorname{dist}(f_j,V_j).
+\]
+For \(a\ne0\), the defining infimum for the distance gives
+\(\|v+a f_j\|\ge |a|\operatorname{dist}(f_j,V_j)\),
+and the same bound holds for \(a=0\). The functional extends
+to \(X\) with norm at most one by the norm-preserving extension
+of \cite[Chapter 3, result \texttt{res:an07-\allowbreak{}c04-\allowbreak{}01}]{an07-notes}.
+Equivalently one may take a norming functional directly from
+Theorem~\ref{an13:c01-distance-dual}.
+Thus in either case \(\lambda_j|_{V_j}=0\) and
+\(\lambda_j(f_j)=\operatorname{dist}(f_j,V_j)\).
+For \(i<j\), \(f_i\in V_j\), so the matrix
+\[
+  G=(\lambda_j(f_i))_{N\le i,j<N+K}
+\]
+is lower triangular with diagonal modulus at least
+\(\gamma\sigma_j\).
+
+Define \(Lx=(\lambda_j(x))_{N\le j<N+K}\). For a fixed
+\(\epsilon>0\) choose a subspace \(Y\) of dimension at most \(m\)
+such that \(\sup_{f\in\mathcal F}\operatorname{dist}(f,Y)
+\le d_m+\epsilon\). Choose \(y_i\in Y\) with
+\(\|f_i-y_i\|\le d_m+2\epsilon\). These choices require no
+attainment of the infimum defining the width. Extend \(L(Y)\)
+to an \(m\)-dimensional subspace of the coordinate space and
+let \(P\) denote its orthogonal projection.
+
+In the Hilbert case \(\|Lx\|_2^2\) is the squared norm of the
+orthogonal projection onto the span of \(u_N,\ldots,u_{N+K-1}\).
+Hence \(L\) is a contraction and annihilates \(V_N\).
+For \(g_i=Lf_i\) this gives
+\(\|g_i\|_2\le\sigma_N\) and
+\(\|(I-P)g_i\|_2\le\|L(f_i-y_i)\|_2\le d_m+2\epsilon\).
+In the Banach case \(\|Lx\|_2\le\sqrt K\|x\|\), and
+\(|\lambda_j(f_i)|\le\operatorname{dist}(f_i,V_j)\le\sigma_j\)
+since \(\lambda_j\) annihilates \(V_j\).
+Thus \(\|g_i\|_2^2\le S\) and
+\(\|(I-P)g_i\|_2\le\sqrt K(d_m+2\epsilon)\).
+Sum the corresponding squared estimates over the \(K\) rows
+and apply Lemma~\ref{an13:d02-determinant}. Letting \(\epsilon\)
+tend to zero gives \((9.1)\) and \((9.2)\).
+
+Each factor on the left is at least \(\sigma_{N+K}^2\).
+Use \(S\le K\sigma_N^2\) in the Banach case and take
+\(2K\)-th roots. The remaining factor from the ratios of
+dimensions is bounded by \(\sqrt{2}\), since
+\(-\delta\log\delta-(1-\delta)\log(1-\delta)\) is concave and
+maximized at \(1/2\) with value \(\log 2\). This gives \((9.3)\).
+\end{proof}
+
+% MG|an13:d02-greedy-rates|main|dpw Corollaries 3.3 and 4.2; dyadic recurrence with unrestricted scalar normalization|an13:d02-greedy-convergence,an13:d02-greedy-block|-
+\goalhead{AN13-D02-GREEDY-RATES}{Proof}
+\begin{corollary}[Polynomial and stretched-exponential rates]
+\label{an13:d02-greedy-rates}
+With the above notation, for all \(m\ge1\) one has
+\[
+ \sigma_{2m}\le
+ \sqrt{2}\,\gamma^{-1}\sqrt{\sigma_0 d_m}
+ \begin{cases}
+   1,& X\text{ a Hilbert space},\\
+   (2m)^{1/2},& X\text{ a Banach space}.
+ \end{cases}
+\]
+If \(d_n\le C_0 n^{-\alpha}\) for \(\alpha>0\) and \(n\ge1\),
+then \(\sigma_n\le C_1 n^{-\alpha}\) in Hilbert spaces.
+In Banach spaces, for every \(\eta>0\),
+\[
+  \sigma_n\le C_{1,\eta} n^{-\alpha+1/2+\eta}.
+\]
+The Banach estimate gives decay when \(\alpha>1/2+\eta\).
+For \(d_n\le C_0\exp(-c_0 n^\alpha)\) with \(c_0,\alpha>0\),
+both settings give
+\(\sigma_n\le C_2\exp(-c_1 n^\alpha)\) for some \(c_1>0\).
+Constants may depend on the stated parameters and \(\sigma_0\).
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-GREEDY-RATES}{}\argumentmark{AN13-D02-GREEDY-RATES}\ignorespaces
+For the first bound use \(N=0,K=2m\) in \((9.3)\).
+For stretched-exponential decay, put \(m=\lfloor n/2\rfloor\)
+when \(n\ge2\) and use monotonicity. Since \(m\ge n/3\),
+the exponential term is at most
+\(\exp(-c_0 n^\alpha/(2\cdot 3^\alpha))\).
+In the Banach case \(n^{1/2}\exp(-c n^\alpha/2)\) is
+bounded for any \(c>0\). This absorbs the extra \(n^{1/2}\)
+after decreasing the exponential constant. Increase \(C_2\)
+to include \(n=1\).
+
+For the Hilbert polynomial bound, let \(K=2^j\ge2\).
+Use \(N=K\) and \(m=K/2\) in \((9.3)\). If
+\(\sigma_K\le D K^{-\alpha}\), then
+\[
+ \sigma_{2K}\le \sqrt2\,\gamma^{-1}
+          (D C_0 2^\alpha)^{1/2}K^{-\alpha}.
+\]
+Choose \(D\) large enough that the prefactor is at most
+\(2^{-\alpha}D\) and that the bound holds for \(K=1,2\).
+It follows for every dyadic \(K\), and monotonicity gives
+it for all \(n\), up to a factor \(2^\alpha\).
+
+For the Banach polynomial bound write \(b=\alpha-1/2-\eta\).
+If \(b\le0\), boundedness of \(\sigma_n\) suffices. Otherwise,
+fix \(0<\delta_0<1/2\) with
+\(\delta_0(1/2+\eta)\le\eta/2\). For sufficiently large dyadic
+\(K\), take \(N=K\), \(m=\lfloor\delta_0 K\rfloor\).
+Then \(\delta_0/2\le\delta=m/K\le\delta_0\).
+Assuming \(\sigma_K\le D K^{-b}\) and applying \((9.3)\) gives
+\[
+ \sigma_{2K}\le C_*D^\delta
+       K^{1/2-b\delta-\alpha(1-\delta)}
+ \le C_*D^\delta K^{-b-\eta/2}.
+\]
+The constant \(C_*\) is uniform for
+\(\delta\in[\delta_0/2,\delta_0]\), since
+\(d_m\le C_0(\delta K)^{-\alpha}\).
+The second inequality follows by expanding the exponent as
+\(-b-\eta+\delta(1/2+\eta)\).
+Choose \(D\ge1\) with \(D^{1-\delta_0}\ge 2^b C_*\),
+and large enough for the finitely many first dyadic indices.
+Then the last bound is at most \(D(2K)^{-b}\), so induction
+and monotonicity finish the proof.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{A finite-dimensional separation}
+
+% MG|an13:d02-banach-gap|main|dpw Sec. 5 coordinate example, finite sharp Hadamard construction and rank bound|an13:d02-greedy-convergence|-
+\goalhead{AN13-D02-BANACH-GAP}{Proof}
+\begin{example}[Greedy error and width can differ by \(\sqrt m\)]
+\label{an13:d02-banach-gap}
+Let \(m=2^k\) for an integer \(k\ge0\), \(X=\ell_\infty^{2m}\), and
+\(\mathcal F=\{e_1,\ldots,e_{2m}\}\) be the coordinate vectors.
+Every weak greedy procedure with \(0<\gamma\le1\) has \(\sigma_m=1\),
+while
+\[
+ \frac{1}{8\sqrt m}\le d_m(\mathcal F;X)\le\frac{1}{\sqrt m}.
+\]
+In particular, a universal bound of the form \(\sigma_m\le C d_m\)
+in Banach spaces would fail as \(m\) grows.
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-D02-BANACH-GAP}{}\argumentmark{AN13-D02-BANACH-GAP}\ignorespaces
+Any span of selected coordinate vectors is at distance one
+from every unselected coordinate vector. While there remains
+an unselected vector, a positive weakness parameter forces
+selection of one of them. This proves the greedy assertion.
+
+Construct real Hadamard matrices by \(H_1=(1)\) and
+\[
+ H_{2m}=\begin{pmatrix} H_m&H_m\\ H_m&-H_m\end{pmatrix}.
+\]
+Direct multiplication gives \(H_mH_m^*=mI\),
+and every entry is \(1\) or \(-1\). Hence
+\(U=H_m/\sqrt m\) is orthogonal, also unitary after extending scalars.
+Consider the dimension \(m\) graph \(\{(x,Ux):x\in\mathbb K^m\}\)
+where \(\mathbb K\) is the scalar field.
+A first-block unit vector \((e_j,0)\) is within \(m^{-1/2}\)
+of \((e_j,Ue_j)\). A second-block unit vector \((0,e_j)\) is
+within the same distance of \((U^*e_j,e_j)\). This gives the
+upper bound.
+
+\par\Needspace{23\baselineskip}
+For the lower bound, suppose a subspace \(Y\) of dimension at
+most \(m\) contains vectors \(y_i\) with
+\(\|y_i-e_i\|_\infty\le\epsilon<1/(8\sqrt m)\) for all \(i\).
+Write \(A\) for the \(2m\)-by-\(2m\) matrix with columns \(y_i\),
+and \(P\) for the Euclidean orthogonal projection onto its range.
+Then \(PA=A\). The Cauchy--Schwarz inequality for the sum
+of entrywise products gives
+\[
+ |\operatorname{tr}A|
+ =|\operatorname{tr}(P^*A)|
+ \le \sqrt m\,\|A\|_{\mathrm{Frob}},
+\]
+because the Frobenius norm squared of \(P\) is its rank.
+The real part of each diagonal entry of \(A\) is at least
+\(1-\epsilon\), and each off-diagonal entry has modulus at most
+\(\epsilon\). Consequently
+\[
+ 2m(1-\epsilon)\le \sqrt m\,
+   \sqrt{2m(1+\epsilon)^2+2m(2m-1)\epsilon^2}.
+\]
+Squaring and simplifying gives
+\(2(1-\epsilon)^2\le (1+\epsilon)^2+(2m-1)\epsilon^2\).
+For \(\epsilon<1/(8\sqrt m)\), the left side is at least
+\(98/64\), while the right side is at most \(83/64\).
+This is impossible. If \(d_m<1/(8\sqrt m)\), the infima
+defining \(d_m\) and distance to an approximating subspace
+give precisely such a \(Y\) and such \(y_i\), so the lower
+bound follows.
+\end{proof}
+
+The separation concerns finite sets and comparison at the same
+index. It gives a concrete distinction between the constituent
+greedy spaces and the optimal graphs. For arbitrary compact
+Banach sets, the block inequalities above give the displayed
+upper bounds. A sharp exponent for a more specific approximation
+problem calls for information beyond compactness and the width
+of that set.
+

@@ -1,0 +1,386 @@
+\chapter{Measurable Spaces and Measures}\label{ch:d11-01}
+
+A measure begins with a choice of sets that may be measured. No topology is
+part of that choice unless it is explicitly supplied. Throughout, sums of
+nonnegative extended real numbers mean suprema of their finite partial sums;
+in particular, rearranging such a sum does not change it. We use
+$0\cdot\infty=0$ and allow empty spaces and zero measures.
+
+\section{The measurable structure}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Algebras and measurable spaces]\family{D11.01.measurable_space}\label{d11:01:measurable-space}\mgFlag{001}\mgRule \mgWork{001}
+%
+An algebra $\calA$ on a set $X$ contains $X$ and is closed under complements
+relative to $X$ and finite unions. A sigma-algebra $\Sigma$ is an algebra
+closed under countable unions. The pair $(X,\Sigma)$ is a measurable space;
+its measurable sets are the members of $\Sigma$.
+\end{definition}
+
+De Morgan's identities give closure under the corresponding intersections.
+In particular $\varnothing\in\calA$, and differences of members of an
+algebra belong to it. Binary unions suffice for finite unions by induction, using the empty set for the empty union. Any countably indexed union reduces to a sequence by enumeration and padding with empty sets, with $X$ as the padding for intersections. For an arbitrary sequence of sets we write
+$\limsup E_n=\bigcap_N\bigcup_{n\geq N}E_n$ and
+$\liminf E_n=\bigcup_N\bigcap_{n\geq N}E_n$.
+
+\begin{proposition}[Generation]\family{D11.01.generated_sigma}\label{d11:01:generated-sigma} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+%
+For every $\mathcal C\subseteq\mathcal P(X)$ there is a smallest sigma-algebra
+$\sigma(\mathcal C)$ containing $\mathcal C$. It is the intersection of all
+sigma-algebras containing $\mathcal C$. If $\mathcal C\subseteq\mathcal D$,
+then $\sigma(\mathcal C)\subseteq\sigma(\mathcal D)$, and
+$\sigma(\sigma(\mathcal C))=\sigma(\mathcal C)$.
+\end{proposition}
+\begin{proof}
+The class being intersected is nonempty because it contains $\mathcal P(X)$.
+An intersection of sigma-algebras contains $X$ and is closed under complements
+and countable unions: each operation can be checked in every member of the
+class. Thus the intersection is itself a sigma-algebra. Its definition gives
+both minimality and the stated monotonicity. Applying minimality to a
+sigma-algebra already containing its generators gives idempotence.
+For measurable $E_n$, both $\bigcap_k\bigcup_{n\ge k}E_n$
+and $\bigcup_k\bigcap_{n\ge k}E_n$ are measurable. These are
+respectively the upper and lower limits of the sets.
+\end{proof}
+
+\begin{proposition}[Trace structure]\family{D11.01.trace_sigma}\label{d11:01:trace-sigma} {\small\sffamily\color{MGgreen}\mgSee{001}.}\enspace
+%
+For any $E\subseteq X$ the trace
+$\Sigma|_E=\{i^{-1}A:A\in\Sigma\}=\{E\cap A:A\in\Sigma\}$
+under inclusion $i:E\to X$ is a sigma-algebra on $E$.
+If $E\in\Sigma$ its members are exactly the ambient measurable
+subsets of $E$.
+%
+%
+\end{proposition}
+\begin{proof}
+It contains $E=E\cap X$. The complement in $E$ of $E\cap A$ is
+$E\cap A^c$, and a countable union of traces is the trace of the corresponding
+union. If $E$ is measurable, each trace is also ambient measurable.
+Conversely a measurable $B\subseteq E$ satisfies $B=E\cap B$.
+\end{proof}
+
+\section{Positive measures}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Measure]\family{D11.01.positive_measure}\label{d11:01:positive-measure}\mgFlag{002}\mgRule \mgWork{002}
+%
+A positive measure on $(X,\Sigma)$ is a function
+$\mu:\Sigma\to\Eplus$ such that $\mu(\varnothing)=0$ and
+\[
+ \mu\Bigl(\bigcup_{n=1}^{\infty}E_n\Bigr)=\sum_{n=1}^{\infty}\mu(E_n)
+\]
+for every pairwise disjoint measurable sequence. A finitely additive measure on an algebra satisfies the same requirement for finite disjoint families. This is equivalent to zero on the empty set and additivity for two disjoint members, by induction. For a measure the sequence axiom gives additivity for any countably indexed disjoint family by enumeration, padding with empty sets if needed.
+\end{definition}
+\mgLead{Values off the measurable domain.}
+Given such a countably additive $p$ on $\Sigma$, define on all
+subsets $H$ the value $p^*(H)=\inf_{H\subseteq B\in\Sigma}p(B)$.
+For measurable $H$, monotonicity proved next and the choice $B=H$
+give $p^*(H)=p(H)$. If $p^*(H)=0$, intersect measurable supersets
+of measures less than $1/n$, $n\ge1$, to obtain a measurable null
+superset. The outer-measure and splitting axioms for this formula
+are proved in \cref{d11:02:induced-outer-completion}. They produce
+a measure with these outer values and the original measurable
+domain $\Sigma$. Conversely the outer values of a measure in this
+convention are recovered by the same infimum from its restriction
+to $\Sigma$. Consequently passage to the measurable domain and reconstruction are inverse operations: the first recovers the given measurable values and the second recovers every outer value by the infimum formula. This also gives uniqueness of the reconstructed measure. This explains why Lean can evaluate a measure on
+$H$ without asserting that $H$ belongs to $\Sigma$.
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Elementary bounds]\family{D11.01.measure_bounds}\label{d11:01:measure-bounds}\mgFlag{003}\mgRule
+%
+If $A\subseteq B$ are measurable, then $\mu(A)\leq\mu(B)$. If moreover
+$\mu(A)<\infty$, then $\mu(B\setminus A)=\mu(B)-\mu(A)$. For every
+measurable sequence,
+$\mu(\bigcup_n E_n)\leq\sum_n\mu(E_n)$.
+\end{theorem}
+\begin{proof}\mgWork{003}
+Countable additivity implies finite additivity by appending empty sets.
+The disjoint decomposition $B=A\sqcup(B\setminus A)$ gives
+$\mu(B)=\mu(A)+\mu(B\setminus A)$, proving monotonicity and, when the
+subtracted term is finite, the difference formula. Put
+$D_1=E_1$ and $D_n=E_n\setminus\bigcup_{j<n}E_j$. These sets are disjoint,
+their union is $\bigcup_nE_n$, and $D_n\subseteq E_n$. Therefore
+$\mu(\bigcup_nE_n)=\sum_n\mu(D_n)\leq\sum_n\mu(E_n)$.
+\end{proof}
+
+\begin{theorem}[Continuity of a measure]\family{D11.01.continuity_sets}\label{d11:01:continuity-sets} {\small\sffamily\color{MGgreen}\mgSee{003}.}\enspace
+%
+If $E_n\uparrow E$, then $\mu(E_n)\uparrow\mu(E)$. If $E_n\downarrow E$
+and $\mu(E_N)<\infty$ for some $N$, then $\mu(E_n)\downarrow\mu(E)$.
+\end{theorem}
+\begin{proof}
+In the increasing case use the disjoint sets $D_1=E_1$,
+$D_n=E_n\setminus E_{n-1}$: the finite partial sums of
+$\sum_n\mu(D_n)$ are $\mu(E_n)$. In the decreasing case discard the first
+$N-1$ terms. The sets $E_N\setminus E_n$ increase to $E_N\setminus E$.
+The first part and the finite difference formula give
+$\mu(E_N)-\mu(E_n)\to\mu(E_N)-\mu(E)$, proving the assertion.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Continuity criteria]\family{D11.01.countable_additivity_criterion}\label{d11:01:countable-additivity-criterion}\mgFlag{004}\mgRule
+%
+For a finitely additive $p:\Sigma\to\Eplus$, countable additivity is
+equivalent to continuity from below. Continuity at the empty set from above
+is also sufficient, and is necessary if $p(X)<\infty$.
+\end{theorem}
+\begin{proof}\mgWork{004}
+Necessity follows from the preceding theorem. If $B_j$ are disjoint, apply
+continuity from below to $S_n=\bigcup_{j\leq n}B_j$ to obtain
+$p(\bigcup_jB_j)=\lim_n\sum_{j\leq n}p(B_j)$.
+For the other sufficient condition, let $B=\bigcup_jB_j$ and
+$T_n=\bigcup_{j>n}B_j\downarrow\varnothing$. Finite additivity gives
+$p(B)=\sum_{j\leq n}p(B_j)+p(T_n)$. If the sum of the $p(B_j)$ is infinite,
+monotonicity forces $p(B)=\infty$. Otherwise $p(T_n)\to0$ implies that some
+tail value is finite; the displayed equality then makes $p(B)$ finite and
+its limit gives countable additivity. For a finite measure continuity at
+the empty set is exactly the decreasing part of the preceding theorem.
+\end{proof}
+
+\begin{definition}[Size assumptions]\family{D11.01.finite_sigma_finite}\label{d11:01:finite-sigma-finite} {\small\sffamily\color{MGgreen}\mgSee{002}.}\enspace
+%
+A measure is finite if $\mu(X)<\infty$, sigma-finite if
+$X=\bigcup_n A_n$ for measurable $A_n$ with $\mu(A_n)<\infty$, and a
+probability measure if $\mu(X)=1$. A measurable subset is sigma-finite when
+it has such a cover by measurable subsets of itself.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Finite-measure exhaustions]\family{D11.01.sigma_finite_exhaustion}\label{d11:01:sigma-finite-exhaustion}\mgFlag{005}\mgRule
+%
+A sigma-finite space admits a disjoint measurable partition $X=\bigsqcup_nD_n$
+with finite measures, and an increasing finite-measure exhaustion.
+\end{lemma}
+\begin{proof}\mgWork{005}
+Given a cover $A_n$, set $D_n=A_n\setminus\bigcup_{j<n}A_j$.
+Every point belongs to the set with its first covering index. The finite unions
+$F_n=\bigcup_{j\leq n}D_j$ increase to $X$ and have finite measure by finite
+subadditivity. Either representation conversely supplies the defining cover.
+This includes $X=\varnothing$, for which all the sets may be empty.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Elementary measures]\family{D11.01.elementary_measures}\label{d11:01:elementary-measures}\mgFlag{006}\mgRule
+%
+Counting measure assigns a finite measurable set its cardinality and an infinite
+measurable set infinity. For $x\in X$, $\delta_x(E)=\one_E(x)$ is a measure.
+For $x_n\in X$ and $a_n\in\Eplus$,
+$\mu(E)=\sum_n a_n\one_E(x_n)$ is a measure; locations may repeat.
+\end{proposition}
+\begin{proof}\mgWork{006}
+The cardinality of a disjoint union is the sum of the cardinalities when the
+union is finite. If it is infinite, either a member is infinite or the finite
+cardinalities have unbounded partial sums. This proves countable additivity
+of counting measure. A point belongs to at most one member of a disjoint
+family, proving the assertion for $\delta_x$, including the empty family.
+For the last assertion, disjointness gives
+$\one_{\cup_j E_j}(x_n)=\sum_j\one_{E_j}(x_n)$. Multiplication by $a_n$
+preserves this identity even when $a_n=\infty$, because at most one of the
+indicators is one. Interchange the two nonnegative sums. This interchange
+is elementary: each iterated sum is the supremum of finite rectangular
+partial sums, and every finite set of pairs is contained in a finite rectangle.
+The empty set has value zero in every construction.
+\end{proof}
+
+\begin{definition}[Nullity and completeness]\family{D11.01.null_complete}\label{d11:01:null-complete} {\small\sffamily\color{MGgreen}\mgSee{002}.}\enspace
+%
+A measurable $N$ is null if $\mu(N)=0$. An arbitrary set is negligible if it
+is contained in a measurable null set. The measure space is complete if every
+negligible set is measurable, hence null by monotonicity. This is not metric
+completeness.
+\end{definition}
+
+\begin{proposition}[Restriction]\family{D11.01.restriction_measure}\label{d11:01:restriction-measure} {\small\sffamily\color{MGgreen}\mgSee{005}.}\enspace
+%
+The formal operations on $X$ and on the subtype $E$ are restriction and pullback by inclusion, respectively. They are defined even as operations with an arbitrary set argument. The formulas here use a measurable $E$. For $E\in\Sigma$, restriction defines a measure on $(E,\Sigma|_E)$ by
+$\mu_E(A)=\mu(A)$ for measurable $A\subseteq E$. On $X$ the formula
+$\mu^E(A)=\mu(A\cap E)$ also defines a measure. Its mass is $\mu(E)$;
+finiteness and sigma-finiteness are inherited from $\mu$.
+\end{proposition}
+\begin{proof}
+Intersections with $E$ preserve empty sets and disjoint unions, so countable
+additivity follows immediately from that of $\mu$. For a finite-measure
+cover $A_n$ of $X$, the sets $A_n\cap E$ cover $E$ and have finite measure.
+For $\mu^E$ use the original sets $A_n$ covering $X$, since
+$\mu^E(A_n)\leq\mu(A_n)$. The finite case follows by evaluating $X$ or $E$.
+For inclusion $i:E\to X$ the equality
+$\mu_E(i^{-1}A)=\mu(A\cap E)=\mu^E(A)$ on all $A\in\Sigma$
+identifies the pushforward $i_*\mu_E$ with $\mu^E$.
+A measurable $E$ is sigma-finite exactly when $\mu^E$ is
+sigma-finite: append $X\setminus E$ of $\mu^E$-measure zero
+to a cover of $E$, or intersect a $\mu^E$-finite cover of $X$
+with $E$ in the reverse direction.
+\end{proof}
+
+\begin{proposition}[Sums and increasing limits]\family{D11.01.measure_sums_limits}\label{d11:01:measure-sums-limits} {\small\sffamily\color{MGgreen}\mgSee{006}.}\enspace
+%
+If $\mu_n$ are measures and $a_n\geq0$ are finite, then
+$\sum_n a_n\mu_n$ is a measure. If $\mu_n(A)$ increases with $n$ for every
+measurable $A$, then $\mu(A)=\lim_n\mu_n(A)$ is a measure.
+\end{proposition}
+\begin{proof}
+For sums use the nonnegative double-sum identity proved in the preceding
+elementary-measure argument. For increasing limits and disjoint $E_j$, put
+$b_{n,j}=\mu_n(E_j)$. Then
+\[
+ \sup_n\sum_j b_{n,j}=\sup_n\sup_k\sum_{j\leq k}b_{n,j}
+ =\sup_k\sum_{j\leq k}\sup_n b_{n,j}
+ =\sum_j\sup_n b_{n,j}.
+\]
+The finite-sum equality holds by increasing scalar convergence, including
+infinite limits. This is countable additivity; the value at the empty set is zero.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[First Borel--Cantelli lemma]\family{D11.01.borel_cantelli_one}\label{d11:01:borel-cantelli-one}\mgFlag{007}\mgRule
+%
+If $E_n$ are measurable and $\sum_n\mu(E_n)<\infty$, then $\mu(\limsup E_n)=0$.
+\end{corollary}
+\begin{proof}\mgWork{007}
+The set $\limsup E_n$ is contained in $\bigcup_{n\geq N}E_n$ for every $N$.
+Its measure is therefore at most $\sum_{n\geq N}\mu(E_n)$, which tends to
+zero. Independence and probability normalization are not involved.
+\end{proof}
+
+\section{Generating classes and uniqueness}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Pi--lambda]\family{D11.01.pi_lambda}\label{d11:01:pi-lambda}\mgFlag{008}\mgRule
+%
+A pi-system is closed under binary intersections, equivalently
+under intersections of nonempty finite families. Even an empty
+intersection \emph{result} of two members must belong to it, but
+we do not require $X$ as the intersection of an empty family.
+A lambda-system contains
+$X$ and is closed under complements and countable disjoint unions.
+For every pi-system $\mathcal P$, the lambda-system it generates equals
+$\sigma(\mathcal P)$.
+\end{theorem}
+\begin{proof}\mgWork{008}
+The intersection of all lambda-systems containing $\mathcal P$
+is a lambda-system, and $\powset(X)$ is one of the candidates.
+A lambda-system is closed under differences $B\setminus A$ when $A\subseteq B$
+are its members: $A$ and $B^c$ are disjoint, and complement their union.
+It is consequently closed under increasing unions by disjointifying the
+sequence. Conversely $X$, nested differences and increasing unions imply
+the lambda-system axioms: complements are differences from $X$; if $A,B$
+are disjoint, complement $(X\setminus B)\setminus A$ to obtain $A\cup B$;
+then use increasing finite unions for a disjoint sequence.
+
+Let $\mathcal D$ be the smallest lambda-system containing $\mathcal P$.
+For $A\in\mathcal P$, the family
+$\mathcal D_A=\{B:A\cap B\in\mathcal D\}$ is a lambda-system in the
+nested-difference formulation: it contains $X$ because $A\in\mathcal D$,
+and intersections with $A$ preserve nested differences and increasing unions.
+It contains $\mathcal P$, so it contains $\mathcal D$. Fix now $B\in\mathcal D$.
+The same argument says that $\{A:A\cap B\in\mathcal D\}$ is a lambda-system;
+the first step shows it contains $\mathcal P$, so it contains $\mathcal D$.
+Thus $\mathcal D$ is closed under finite intersections. With complements it
+is an algebra, and its increasing-union closure makes it a sigma-algebra.
+Minimality gives $\sigma(\mathcal P)\subseteq\mathcal D$; the reverse
+inclusion holds because every sigma-algebra is a lambda-system.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Uniqueness on generators]\family{D11.01.measure_uniqueness_generators}\label{d11:01:measure-uniqueness-generators}\mgFlag{009}\mgRule
+%
+Let $\sigma(\mathcal P)=\Sigma$, with $\mathcal P$ a pi-system. Finite
+measures agreeing on $\mathcal P$ and on $X$ agree on $\Sigma$.
+The same conclusion holds if they agree on $\mathcal P$ and there are
+$P_n\in\mathcal P$ increasing to $X$ with common finite measures.
+\end{theorem}
+\begin{proof}\mgWork{009}
+In the finite case the equality class
+$\mathcal D=\{A\in\Sigma:\mu(A)=\nu(A)\}$ contains $X$. Complements
+preserve equality by subtraction from the common finite mass, and disjoint
+unions preserve it by countable additivity. Pi--lambda therefore gives
+$\Sigma\subseteq\mathcal D$.
+In the second case apply the finite case to
+$\mu_n(A)=\mu(A\cap P_n)$ and $\nu_n(A)=\nu(A\cap P_n)$.
+They agree on $X$ and on $\mathcal P$, since intersections of generators
+are generators. For every $A$, continuity from below then gives
+$\mu(A)=\lim_n\mu_n(A)=\lim_n\nu_n(A)=\nu(A)$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Set monotone classes]\family{D11.01.monotone_class}\label{d11:01:monotone-class}\mgFlag{010}\mgRule
+%
+A monotone class is closed under increasing countable unions and decreasing
+countable intersections. The smallest monotone class containing an algebra
+$\calA$ is $\sigma(\calA)$.
+\end{theorem}
+\begin{proof}\mgWork{010}
+For any generating family, intersect all monotone classes containing it. This family of classes includes the power set. Its intersection contains the generators and is closed under both operations, checked in each class, hence is the smallest such class. Every sigma-algebra is a monotone class. Let $\mathcal M$ be that smallest class for $\calA$. The class
+$\{E:E^c\in\mathcal M\}$ is a monotone class containing $\calA$, hence
+contains $\mathcal M$. Thus $\mathcal M$ is closed under complements.
+For $A\in\calA$, the class $\{E:A\cap E\in\mathcal M\}$ is a monotone
+class containing $\calA$, so $A\cap E\in\mathcal M$ for $E\in\mathcal M$.
+For fixed $E\in\mathcal M$, repeat this argument with
+$\{F:E\cap F\in\mathcal M\}$; it contains $\calA$ by the first step.
+Therefore $\mathcal M$ is closed under finite intersections and complements,
+and thus finite unions. An arbitrary countable union is an increasing union
+of finite unions, so $\mathcal M$ is a sigma-algebra. The two minimality
+properties give the result.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Bounded functional monotone classes]\family{D11.01.functional_monotone_class}\label{d11:01:functional-monotone-class}\mgFlag{041}\mgRule
+%
+Let $H$ be a real vector space of bounded real functions on $X$, containing
+$1$ and $\one_A$ for every member $A$ of a pi-system $\mathcal P$.
+Suppose $H$ is closed under pointwise increasing limits of uniformly bounded
+sequences whose limit is bounded. Then $H$ contains every bounded
+$\sigma(\mathcal P)$-measurable real function.
+\end{corollary}
+\begin{proof}\mgWork{041}
+Here measurability means that inverse images of Borel subsets of $\R$ belong
+to $\sigma(\mathcal P)$; it will be developed in Chapter~\ref{ch:d11-04}.
+The class $\mathcal D=\{A:\one_A\in H\}$ contains $X$, is closed under
+complements because $1-\one_A\in H$, and is closed under disjoint countable
+unions because their finite partial indicator sums increase and lie between
+zero and one. Pi--lambda gives $\sigma(\mathcal P)\subseteq\mathcal D$.
+For a bounded nonnegative measurable $f$, the dyadic lower approximations
+$s_n=2^{-n}\lfloor2^nf\rfloor$ take finitely many values, have measurable
+level sets, increase to $f$, and are bounded by the bound for $f$.
+Indeed a level $j2^{-n}$ corresponds to the inverse image of $[j2^{-n},(j+1)2^{-n})$, with $0\le j\le 2^n\sup f$ on a nonempty domain. The error lies in $[0,2^{-n})$ and $\lfloor2u\rfloor\ge 2\lfloor u\rfloor$ gives monotonicity. On the empty domain the only function is already zero. These approximants are finite linear combinations of indicators in $H$, so $f\in H$.
+For an arbitrary bounded real $f$, add a sufficiently large nonnegative
+constant and then subtract it. This proof uses the explicit dyadic construction,
+not a forward integration theorem.
+\end{proof}
+
+\section{Boundaries of the axioms}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[A union need not be a sigma-algebra]\family{D11.01.union_sigma_failure}\label{d11:01:union-sigma-failure}\mgFlag{011}\mgRule \mgWork{011}
+%
+On $X=\{1,2,3\}$, the sigma-algebras
+$\{\varnothing,X,\{1\},\{2,3\}\}$ and
+$\{\varnothing,X,\{2\},\{1,3\}\}$ are each the family of all unions of parts of a two-part partition and so are closed under complements and arbitrary unions. Their union is not an algebra:
+it contains $\{1\}$ and $\{2\}$ but not their union.
+\end{example}
+
+\begin{example}[Finite additivity is insufficient]\family{D11.01.finite_additivity_failure}\label{d11:01:finite-additivity-failure} {\small\sffamily\color{MGgreen}\mgSee{011}.}\enspace
+%
+On the finite/cofinite algebra of $\N$, let $p(A)=0$ for finite $A$ and
+$p(A)=1$ for cofinite $A$. This is an algebra since complementation swaps the alternatives and a finite union is finite if every term is finite and cofinite if one is cofinite. It is finitely additive: in a finite disjoint family
+at most one set is cofinite, and the union is cofinite exactly when such a
+member occurs. But $p(\N)=1\ne\sum_n p(\{n\})=0$. Thus it admits no
+countably additive extension to $\mathcal P(\N)$.
+\end{example}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Decreasing continuity needs a finite term]\family{D11.01.continuity_above_failure}\label{d11:01:continuity-above-failure}\mgFlag{023}\mgRule \mgWork{023}
+%
+With the Lebesgue measure constructed in Chapter~\ref{ch:d11-03},
+identify the one-dimensional coordinate model with $\R$ by $x\mapsto x_0$, whose inverse sends $t$ to the unique one-coordinate vector with entry $t$. The corresponding open rays $E_n=(n,\infty)$, $n\ge0$, are measurable and decrease to $\varnothing$ by the Archimedean
+property. Each contains arbitrarily many disjoint unit intervals
+$(n+j,n+j+1]$, $j\ge0$, hence has infinite measure.
+The limit of their measures is therefore not the measure of their intersection.
+This example is not used in the construction of Lebesgue measure.
+\end{example}
+\source{COH 1.1--1.2 and 1.6; AXL, Chapter 2; ROY 9.1.}
+
+%
+
+
+%

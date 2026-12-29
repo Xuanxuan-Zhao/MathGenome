@@ -1,0 +1,134 @@
+\chapter{Vector spaces, bases, and dimension}
+Throughout this chapter $\K$ is a field. A finite family is indexed, so two occurrences of the same vector are not silently identified.
+
+\Kentry{02.vector_space}{Vector spaces and the scalar field}{\mgFlag{001}}
+\begin{definition}
+A $\K$-vector space is an abelian group $(V,+,0)$ with a map $\K\times V\to V$, $(a,v)\mapsto av$, satisfying
+$a(u+v)=au+av$, $(a+b)v=av+bv$, $(ab)v=a(bv)$ and $1v=v$.
+\end{definition}
+\mgWork{001}These axioms imply $0v=0$ by cancelling $0v$ in $0v=(0+0)v$; similarly $a0=0$. Also $(-a)v=-(av)$ because their sum is $0v$. If $av=0$ and $a\ne0$, multiplication by $a^{-1}$ gives $v=0$. A complex space can be viewed as a real space by restricting scalars, but these are different structures and can have different dimensions.
+Indeed $a\cdot v=(a+0i)v$ satisfies the real axioms because the
+inclusion $\R\to\C$ preserves addition, multiplication and $1$.
+The real and imaginary parts give the unique expansion of a complex
+number in the real basis $(1,i)$. Over $\C$ the single vector $1$
+already gives a basis.
+
+\Kentry{02.subspace}{Subspaces}{\mgFlag{002}}
+\begin{proposition}
+A subset $U\subseteq V$ is a vector subspace with the inherited operations if and only if it contains $0$ and is closed under addition and scalar multiplication.
+\end{proposition}
+\begin{proof}\mgWork{002}
+The conditions are necessary because a vector space has these operations. Conversely they make the inherited operations maps into $U$. Closure under scalar multiplication alone gives $-u=(-1)u\in U$ whenever $u\in U$. All axioms are equalities inherited from $V$, including the group laws. Thus $U$, with these operations, is a vector space. The map $U\to V$, $u\mapsto u$, is injective and preserves sums and scalar multiples by construction.
+\end{proof}
+
+\Kentry{02.span}{Finite linear combinations and span}{\mgFlag{003}}
+\mgWork{003}For a subset $S\subseteq V$, define
+\[
+ \Span(S)=\left\{\sum_{s\in F}a_s s:F\subseteq S\text{ finite},\ a_s\in\K\right\}.
+\]
+The empty sum is $0$. Adding two such sums uses the finite union of their supports, and scalar multiplication multiplies their coefficients. Thus the span is a subspace. This definition uses finite support even when $S$ is infinite.
+
+\Kentry{02.span_properties}{The universal property of span}{\mgFlag{004}}
+\begin{proposition}
+For every subspace $U$, $\Span(S)\subseteq U$ if and only if $S\subseteq U$. Consequently span is monotone and idempotent, and $\Span(\varnothing)=\{0\}$.
+\end{proposition}
+\begin{proof}\mgWork{004}
+Each generator is a one-term sum, so $S\subseteq\Span(S)$. A subspace containing $S$ contains each finite linear combination by repeated closure under addition and scalar multiplication. This proves the equivalence. If $S\subseteq T$, apply it to the subspace $\Span(T)$. Applying it to $S'=\Span(S)$ proves idempotence. With no generators the only possible sum is the empty sum.
+\end{proof}
+
+\Kentry{02.independence}{Linear independence}{\mgFlag{005}}
+\mgWork{005}An indexed family $(v_i)_{i\in I}$ is linearly independent if $\sum_i a_i v_i=0$ with finitely supported $(a_i)$ implies $a_i=0$ for every $i$. The empty family is independent. If $v_j=0$, the relation with coefficient $1$ at $j$ disproves independence. If $v_i=v_j$ for distinct indices, the coefficients $1,-1$ give a nontrivial relation, also in characteristic two. Equivalently, for each finite $F\subseteq I$ and any function
+$a:I\to\K$, the relation $\sum_{i\in F}a_i v_i=0$ must imply
+$a_i=0$ for $i\in F$. Indeed we may set the coefficients outside
+$F$ to zero or, in the other direction, take $F$ to be the support.
+Indeed, set all coefficients outside $F$ to zero, or start with the
+support of a finitely supported function. A subfamily indexed by any
+injection $J\to I$ is independent if the original family is, by
+transporting the coefficients to the image and extending by zero.
+
+For an arbitrary index set $I$, dependence is equivalent to
+\[
+   \exists j\in I\quad v_j\in\Span\{v_i:i\in I,\ i\ne j\}.
+\]
+Solve a nontrivial finite relation for a term with nonzero coefficient.
+Conversely, in an expansion of $v_j$ choose one index other than $j$
+for each of the finitely many vectors used, and subtract the expansion
+from $v_j$. The resulting relation has coefficient $1$ at $j$. For a
+finite list we may sum over all indices except $j$ by filling unused
+positions with zeros.
+
+\Kentry{02.exchange}{Exchange and the length inequality}{\mgFlag{006}}
+\begin{theorem}
+If $v_1,\ldots,v_r$ are independent and $w_1,\ldots,w_s$ span $V$, then $r\le s$. One can replace $r$ members of the spanning list by $v_1,\ldots,v_r$ and still have a spanning list.
+\end{theorem}
+\begin{proof}\mgWork{006}
+Suppose $v_1,\ldots,v_{j-1}$ have already replaced distinct members of the spanning list. Express $v_j$ in the current list. Some coefficient of an unreplaced $w$ must be nonzero: otherwise $v_j$ belongs to the span of its independent predecessors. Solve the expression for that $w$. The resulting list with $v_j$ in its place spans every member of the preceding list and hence all of $V$. This constructs the replacement at stage $j$. If $j>s$, there are no unreplaced members, which is impossible. Starting at $j=1$ therefore permits precisely the claimed replacements and yields $r\le s$.
+\end{proof}
+
+\Kentry{02.basis}{Bases and unique expansions}{\mgFlag{007}}
+\begin{proposition}
+An indexed family is a basis if it is independent and spans $V$. Equivalently, each vector has exactly one finitely supported coordinate family in it.
+\end{proposition}
+\begin{proof}\mgWork{007}
+Spanning gives existence. Subtracting two expansions produces a finite relation, so independence gives uniqueness. Conversely, existence implies spanning. A relation represents $0$; uniqueness compared with its all-zero coordinates implies independence.
+\end{proof}
+
+\Kentry{02.basis_extension}{Extraction and extension of bases}{\mgFlag{008}}
+\begin{theorem}
+A finite spanning list contains a basis. Any independent list in a finitely generated space extends to a finite basis.
+\end{theorem}
+\begin{proof}\mgWork{008}
+If a finite spanning list is dependent, solve a relation for one member with nonzero coefficient and discard that member. Spanning is preserved and the length decreases; termination leaves an independent spanning list. For extension, begin with the given independent list and process a finite spanning list of $V$. Append its next member if it is not in the span of the current list. Appending preserves independence: a relation with nonzero coefficient on the new vector would put it in the old span. At the end every spanning-list member lies in the span, so the resulting independent list is a basis. The length inequality shows that an independent family in a finitely generated space is finite: a family with more than $s$ indices would contain an independent subfamily of length $s+1$.
+\end{proof}
+\mgSet{\mgWork{009}\mgFlag{009}\mgRule Extending an independent set by choice}
+For completeness, the genuinely infinite-dimensional variant uses the explicitly declared choice principle Zorn's lemma. Partially order independent families of vectors, viewed as subsets of $V$, containing a prescribed independent subset, by inclusion. The empty chain has independent union $\varnothing$ and is bounded above in this order by the prescribed set. A nonempty chain has a union containing that set. Every finite subset of the union lies in one member by successive comparison, so a finite relation there is trivial. A maximal member therefore exists. If it did not span, one could append a vector outside its span and preserve independence, contradicting maximality. This proves basis extension under that choice principle; finite-dimensional arguments above do not use it.
+
+\Kentry{02.dimension}{Finite dimension}{\mgFlag{010}}
+\mgWork{010}A space is finite-dimensional when it has a finite spanning family. By extraction it then has a finite basis. Two finite bases have equal lengths: apply the length inequality in each direction. Define $\dim_\K V$ to be this common length. The zero space has the empty basis and dimension zero. Conversely a basis of length zero spans only $0$, so dimension zero characterizes the zero space.
+
+\Kentry{02.subspace_dimension}{Dimensions of subspaces}{\mgFlag{011}}
+\begin{theorem}
+If $U$ is a vector subspace of $V$ and $\dim V=n<\infty$, then $U$ has a finite basis, $\dim U\le n$, and equality holds precisely when $U=V$.
+\end{theorem}
+\begin{proof}\mgWork{011}
+Choose independent vectors in $U$ successively while their span is smaller than $U$. More than $n$ choices would violate exchange with a basis of $V$, so this process stops with a basis of $U$. Extend it to a basis of $V$. The extension adds $n-\dim U$ vectors. If dimensions agree, it adds none, so $U$ already spans $V$. The reverse implication is immediate from the definition of dimension.
+\end{proof}
+
+\Kentry{02.sum_intersection}{Sums and intersections}{\mgFlag{012}}
+\mgWork{012}For subspaces $U,W\subseteq V$, their intersection contains zero and is closed under both operations. The set $U+W=\{u+w:u\in U,w\in W\}$ has the same closure properties. It contains $U\cup W$, and every subspace containing that union contains each $u+w$; hence $U+W=\Span(U\cup W)$. Arbitrary intersections of subspaces are subspaces by the same closure test. A union need not be: in $\K^2$ the two coordinate lines contain $e_1,e_2$ but their union does not contain $e_1+e_2$.
+
+\Kentry{02.grassmann}{The dimension formula for a sum}{\mgFlag{013}}
+\begin{theorem}
+For finite-dimensional subspaces $U,W$,
+\[\dim(U+W)+\dim(U\cap W)=\dim U+\dim W.\]
+\end{theorem}
+\begin{proof}\mgWork{013}
+Let $c_1,\ldots,c_t$ be a basis of $U\cap W$. Extend it to $c_1,\ldots,c_t,u_1,\ldots,u_a$ in $U$ and to $c_1,\ldots,c_t,w_1,\ldots,w_b$ in $W$. Their combined list $c,u,w$ spans $U+W$. In a zero relation, the sum of the $w$ terms lies in $U\cap W$ and thus in the span of $c$. Independence of the basis $c,w$ forces all $w$ coefficients to vanish. Independence of $c,u$ then forces all remaining coefficients to vanish. Thus the combined list is a basis of length $t+a+b$, and the asserted identity is $(t+a+b)+t=(t+a)+(t+b)$.
+\end{proof}
+
+\par\Needspace{23\baselineskip}
+\Kentry{02.examples}{Standard coordinate spaces}{\mgFlag{015}}
+\mgWork{015}In $\K^n$, the standard vectors $e_j$ form a basis, since $x=\sum_j x_j e_j$ and the $j$th coordinate recovers its coefficient. In $m$-by-$n$ matrices, the matrices $E_{ij}$ with a single $1$ in position $(i,j)$ form a basis by the expansion $A=\sum_{i,j}A_{ij}E_{ij}$ and its entrywise uniqueness. Thus the dimensions are $n$ and $mn$, including empty shapes. For $d\ge0$, formal polynomials of degree at most $d$ have basis $1,x,\ldots,x^d$, because equality of formal polynomials is equality of coefficients. This space has dimension $d+1$ and includes the zero polynomial, whose degree is $-\infty$. All monomials $1,x,x^2,\ldots$ are independent, so $\K[x]$ is not finite-dimensional. The sequences $\delta_j$ equal to $1$ at $j$ and $0$ elsewhere are independent in $\K^\N$, as evaluation at $j$ recovers each coefficient. Thus $\K^\N$ is infinite dimensional.
+
+For a field of size $q$, multiplication by $a\ne0$ permutes the
+$q-1$ nonzero elements. Taking products and cancelling their nonzero
+product gives $a^{q-1}=1$. Hence $X^q-X$ vanishes at every element,
+including zero. Its leading coefficient is $1$ since $q\ge2$.
+Evaluation can therefore forget a nonzero formal polynomial.
+
+\begin{example}[A basis depends on the space]
+Over a field of size $q$, functions on the field have a basis
+$(\delta_a)_{a\in\K}$ of point indicators. The polynomial
+$1-(X-a)^{q-1}$ represents $\delta_a$, by the preceding product
+argument. Thus the polynomials of degree less than $q$ map onto
+all functions by evaluation. Both spaces have dimension $q$.
+The $q$ displayed polynomials have independent images, so by
+basis extension they form a basis and representation in this
+degree range is unique. Allowing degree $q$ destroys uniqueness.
+This distinction reappears in \mgSee{359}.
+\end{example}
+
+% END modules/M05.02.tex
+
+
+% BEGIN modules/M05.03.tex

@@ -1,0 +1,326 @@
+\chapter{Positive operators, singular values, and least squares}
+All spaces in this chapter are finite-dimensional inner-product spaces over $\mathbb F=\R$ or $\C$, with first-slot-linear inner product. Dimensions, including zero, are allowed unless explicitly restricted. An adjoint is denoted by a dagger, a pseudoinverse by a plus sign.
+
+\Kentry{14.positive}{Positive semidefinite and positive definite operators}{\mgFlag{285}}
+\par\Needspace{4.2\baselineskip}\mgWork{285}\nobreak
+\begin{definition}
+An endomorphism $T$ is positive semidefinite, abbreviated positive, if $T=T^\dagger$ and $\ip{Tv}{v}\ge0$ for every $v$. It is positive definite if it is self-adjoint and the inequality is strict for every nonzero $v$.
+\end{definition}
+Self-adjointness makes every diagonal value real, since $\ip{Tv}{v}=\ip v{Tv}=\overline{\ip{Tv}{v}}$. Equivalently we test the real parts while retaining self-adjointness. Positive definiteness implies semidefiniteness by the zero value at zero. Both conditions hold on the zero space. Over $\R$ the quadratic inequality alone does not imply self-adjointness. For example, if $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, then $\ip{(I+J)v}{v}=\norm v^2$ for real $v$, but $(I+J)^\dagger=I-J\ne I+J$. Thus self-adjointness is part of the definition, not an implicit consequence of the inequality.
+
+\Kentry{14.positive_spectrum}{Spectral characterization and factorization of positivity}{\mgFlag{286}}
+\begin{theorem}
+A self-adjoint operator is positive exactly when its eigenvalues are nonnegative, and positive definite exactly when they are all positive. Positive operators are exactly the operators of the form $R^\dagger R$; for the converse construction one can take $R$ to be an endomorphism of the same space. A positive operator is positive definite exactly when it is invertible.
+\end{theorem}
+\begin{proof}\mgWork{286}
+The appropriate real or complex spectral theorem gives an orthonormal eigenbasis $e_i$, with real eigenvalues $\lambda_i$. For $v=\sum_i a_i e_i$,
+\[
+\ip{Tv}{v}=\sum_i\lambda_i|a_i|^2.
+\]
+If the quadratic form is nonnegative, putting $v=e_i$ gives $\lambda_i\ge0$. Conversely, nonnegative eigenvalues make every term nonnegative. Strict positivity for nonzero $v$ is equivalent to every $\lambda_i>0$: necessity again uses $e_i$, and sufficiency uses that some coefficient of a nonzero vector is nonzero.
+
+For any $R:V\to W$, the adjoint laws make $R^\dagger R$ self-adjoint, and
+$\ip{R^\dagger Rv}{v}=\norm{Rv}^2\ge0$.
+Conversely, for positive $T$ define $Re_i=\sqrt{\lambda_i}e_i$ and extend linearly. Its diagonal is real, so $R^\dagger=R$, and $R^\dagger Re_i=\lambda_i e_i=Te_i$; equality on a basis proves the factorization. Finally, a diagonal matrix is invertible exactly when all its diagonal entries are nonzero, which for nonnegative $\lambda_i$ is equivalent to strict positivity. On the zero space the empty diagonal is invertible, and positive definiteness is vacuous; the statements remain valid.
+\end{proof}
+
+\mgSet{\mgFlag{287}\mgRule The zero set of a positive quadratic form}
+\begin{corollary}[Zero quadratic values of a positive operator]
+For positive $T$, $\ip{Tv}{v}=0$ if and only if $Tv=0$.
+\end{corollary}
+\begin{proof}\mgWork{287}
+In the orthonormal eigenbasis from the preceding proof,
+$\ip{Tv}{v}=\sum_i\lambda_i|a_i|^2$ with $\lambda_i\ge0$.
+A finite sum of nonnegative real numbers is zero exactly when every term is zero. This is equivalent to $a_i=0$ at every positive $\lambda_i$, and therefore to $Tv=\sum_i\lambda_i a_i e_i=0$. The reverse implication is also immediate from the inner-product definition. Zero eigenvalues are never divided by, and the empty sum gives the zero-space case.
+\end{proof}
+
+\Kentry{14.positive_root}{The unique positive square root}{\mgFlag{289}}%
+\mgRoute{\mgFlag{288}\mgRule Uniqueness among positive square roots}
+\begin{theorem}
+Each positive $T$ has a unique positive $S$ with $S^2=T$. On its orthogonal eigenspace $E_\lambda$, this root acts by $\sqrt\lambda$.
+\end{theorem}
+\begin{proof}\mgWork{289}
+\mgWork{288}The construction $Se_i=\sqrt{\lambda_i}e_i$ in the preceding proof gives a positive map whose square is $T$. Equivalently, \kref{13.functional_calculus} defines it without choosing vectors inside eigenspaces, by the function $\lambda\mapsto\sqrt\lambda$.
+
+For uniqueness, let $R$ be another positive square root. Since $R^2=T$, multiplication gives $RT=TR=R^3$. Thus $R$ preserves each eigenspace of $T$, a conclusion so far using only $R^2=T$. Its restriction to such an eigenspace is self-adjoint and positive, because the inner product and its quadratic values restrict, and the adjoint identity holds on the invariant subspace. Apply its spectral theorem there. Every restricted eigenvalue $\mu$ is nonnegative and satisfies $\mu^2=\lambda$, because $R^2$ is $\lambda I$ on $E_\lambda$. Hence every restricted eigenvalue is $\sqrt\lambda$, so the restriction equals $\sqrt\lambda I$ on a spanning eigenbasis. This holds for every $E_\lambda$, whose direct sum is $V$, and therefore $R=S$. The action formula at an arbitrary scalar $\mu$ is multiplication by $\sqrt{\operatorname{Re}\mu}$ on $E_\mu$, using zero as the real square root function's value on negative inputs. Indeed, outside the spectrum this is an assertion only at the zero vector. On the spectrum the scalar is real and nonnegative, so this action determines the same functional calculus for every enumeration without repetition. In particular the zero eigenspace is handled by $\mu^2=0$, not by division by an eigenvalue.
+\end{proof}
+
+\Kentry{14.singular_values}{Singular values and their multiplicities}{\mgFlag{290}}
+\par\Needspace{4.2\baselineskip}\mgWork{290}\nobreak
+\begin{definition}
+For $T:V\to W$, put $n=\dim V$. The singular values including zeros are the $n$ nonnegative square roots of the eigenvalues of $T^\dagger T$, counted with multiplicity and arranged in nonincreasing order. We write $s_1\ge\cdots\ge s_r>0$ for the positive values only; the remaining $n-r$ values are zero.
+\end{definition}
+The definition is valid because $T^\dagger T$ is positive. The spectral theorem and the characteristic polynomial show that its eigenvalue multiset is independent of the chosen orthonormal eigenbasis. Also $\ker(T^\dagger T)=\ker T$ by \kref{13.adjoint_kernel}; thus the zero eigenvalue has multiplicity $\dim\ker T$, and $r=n-\dim\ker T=\rank T$. In particular $r\le\min(\dim V,\dim W)$. If $r<n$, then $s_{r+1}=\cdots=s_n=0$. If $n=0$, the entire list is empty. If $T=0$ and $n>0$, the full list consists of zeros while the positive list is empty.
+In the zero-based indexing of the formal sequence, index $i<n=\dim V$
+corresponds to $s_{i+1}$. The sequence is extended by zero for
+$i\ge n$. Exactly the indices $0\le i<\rank T$ are positive since
+the multiplicity of zero for $T^\dagger T$ is $n-\rank T$.
+If $n=0$ the list is empty and the extension is identically zero.
+
+\Kentry{14.svd}{Singular value decomposition}{\mgFlag{292}}%
+\mgRoute{\mgFlag{291}\mgRule Paired singular vectors}
+\begin{theorem}
+There are orthonormal bases $e_1,\ldots,e_n$ of $V$ and $f_1,\ldots,f_m$ of $W$ such that
+\[
+Te_i=s_i f_i\ (1\le i\le r),\qquad Te_i=0\ (r<i\le n).
+\]
+Consequently
+$Tv=\sum_{i=1}^r s_i\ip v{e_i}f_i$,
+and the matrix of $T$ in these bases is rectangular diagonal with nonnegative diagonal entries.
+\end{theorem}
+\begin{proof}\mgWork{291}\mgWork{292}
+Choose an orthonormal eigenbasis of $T^\dagger T$, ordered so that its positive eigenvalues are $s_1^2,\ldots,s_r^2$. For $i\le r$ define $f_i=Te_i/s_i$. The adjoint identity gives
+\[
+\ip{Te_i}{Te_j}=\ip{e_i}{T^\dagger Te_j}=s_j^2\delta_{ij}.
+\]
+The last identity needs only the eigenbasis equations with arbitrary real $s_j$ and holds without sorting. In particular $s_j=0$ forces $Te_j=0$. For any initial segment with $s_i>0$, no condition on the later values is needed for orthonormality or independence of the corresponding images after normalization. Dividing by the positive real numbers $s_i s_j$ shows that these $f_i$ are orthonormal. Extend them to an orthonormal basis of $W$ using \kref{12.on_basis}. For $i>r$, $\norm{Te_i}^2=\ip{T^\dagger Te_i}{e_i}=0$, so $Te_i=0$. Expand an arbitrary $v$ in the $e_i$ basis and apply linearity to get the displayed formula. The images of its first $r$ vectors are independent, and all images lie in their span, confirming that $r$ is the rank. If $r=0$, the formula is the empty sum and $T=0$; the two bases can be chosen independently. This includes zero domain or codomain.
+\end{proof}
+
+\mgSet{\mgFlag{293}\mgRule The determinant and the singular values}
+\begin{corollary}[Determinant and all singular values]
+For any endomorphism $T$ on an $n$-dimensional real or complex inner-product space, including singular $T$, list all its singular values $s_1,\ldots,s_n$ including zeros. Then
+\[
+|\det T|=\sqrt{\det(T^\dagger T)}=\prod_{i=1}^n s_i.
+\]
+\end{corollary}
+\begin{proof}\mgWork{293}
+The Leibniz determinant sum and transposition identity give
+$\det(T^\dagger)=\overline{\det T}$ in orthonormal coordinates. Multiplicativity yields
+$\det(T^\dagger T)=\overline{\det T}\det T=|\det T|^2$.
+The nonnegative real square root is therefore $|\det T|$. In an orthonormal eigenbasis of $T^\dagger T$, its diagonal entries are all $s_i^2$, so its determinant is $\prod_i s_i^2$. As every $s_i$ is nonnegative, the square root of this product is $\prod_i s_i$. For singular $T$ in positive dimension at least one $s_i$ is zero and both sides vanish. For $n=0$ the determinant and empty product are one. The determinant is unchanged in any basis, since basis change conjugates the matrix. The product of the strictly positive entries is positive even if empty. In particular the product of only the positive singular values is not the right formula for singular $T$.
+\end{proof}
+
+\Kentry{14.pseudoinverse}{Projection followed by inverse restriction}{\mgFlag{294}}
+\begin{definition}
+For $T:V\to W$, let $M=(\ker T)^\perp$ and $N=\im T$. The restriction $R=T|_M:M\to N$ is defined in any dimension. In the finite-dimensional setting here it is invertible. Define
+\[
+T^+w=R^{-1}(P_Nw),
+\]
+viewing the result in the subspace $M\subseteq V$.
+\end{definition}
+\begin{proof}[Verification]\mgWork{294}
+The kernel of $R$ is $M\cap\ker T=\{0\}$. To prove surjectivity, write any preimage $v$ of a vector $Tv\in N$ as $v=k+m$ with $k\in\ker T$ and $m\in M$; then $Tv=Tm=Rm$. Hence $R$ is a bijective linear map, whose inverse is linear. Since orthogonal projection is linear, the displayed construction is a well-defined linear map $W\to V$. It is characterized by the two conditions
+\[
+T^+w\in(\ker T)^\perp,\qquad T(T^+w)=P_{\im T}w.
+\]
+Indeed, any vector satisfying them is the unique inverse image under $R$. This characterization also proves basis independence. If $T=0$, the domain of $R$ and its codomain are both zero spaces, and $T^+=0$.
+\end{proof}
+
+\Kentry{14.penrose}{The four Penrose identities and uniqueness}{\mgFlag{297}}%
+\mgRoute{\mgFlag{295}\mgRule Projections defined by the pseudoinverse\\*\mgFlag{296}\mgRule Uniqueness from the Penrose equations}
+\begin{theorem}
+The products $TT^+$ and $T^+T$ are respectively $P_{\im T}$ and $P_{(\ker T)^\perp}$. In particular,
+\[
+TT^+T=T,\quad T^+TT^+=T^+,\quad
+(TT^+)^\dagger=TT^+,\quad (T^+T)^\dagger=T^+T.
+\]
+Conversely these four equations characterize $T^+$ among all linear maps $X:W\to V$.
+\end{theorem}
+\begin{proof}\mgWork{297}
+\mgWork{295}The first projection identity is part of the defining characterization. For $v=k+m$ in $\ker T\oplus(\ker T)^\perp$, $Tv=Tm\in\im T$, so $T^+Tv=R^{-1}(Tm)=m$. This is the second projection identity. A projection fixes its image; moreover $\im T^+\subseteq(\ker T)^\perp$. These facts give the first two Penrose equations. Orthogonal projections are self-adjoint by \kref{12.projection}, giving the other two. For the zero map both projections vanish by direct composition.
+
+\mgWork{296}The next argument for $TX$ needs only $TXT=T$ and self-adjointness of $TX$. The one for $XT$ needs only $TXT=T$ and self-adjointness of $XT$, since $(XT)^2=X(TXT)$. Suppose $X$ satisfies the four equations with $X$ in place of $T^+$. Then $(TX)^2=TXTX=(TXT)X=TX$, and $TX$ is self-adjoint. Its image lies in $\im T$, and $TXT=T$ shows it acts as the identity on $\im T$. Hence its image is exactly $\im T$. A self-adjoint idempotent $P$ is the orthogonal projection onto its image: it splits each $w$ as $Pw+(I-P)w$, and for all $x,y$ we have $\ip{Px}{(I-P)y}=\ip{x}{P(I-P)y}=0$. Thus $TX=P_{\im T}$.
+
+Similarly $XT$ is a self-adjoint idempotent. Its kernel equals $\ker T$: one inclusion is immediate; if $XTv=0$, then $Tv=TXTv=0$ by $TXT=T$. Hence $XT=P_{(\ker T)^\perp}$, since an orthogonal projection has image the perpendicular of its kernel. Finally $XTX=X$ says that $Xw=(XT)Xw$ lies in $(\ker T)^\perp$. Together with $TXw=P_{\im T}w$, this is precisely the two-condition characterization of $T^+w$. Therefore $X=T^+$.
+\end{proof}
+
+\Kentry{14.least_squares}{All least-squares minimizers}{\mgFlag{298}}
+\begin{theorem}
+For every $w\in W$, the minimizers of $\norm{Tv-w}$ over $v\in V$ are exactly
+$T^+w+\ker T$. Among them, $T^+w$ uniquely has smallest norm. The least-squares minimizer is unique exactly when $T$ is injective.
+\end{theorem}
+\begin{proof}\mgWork{298}
+As $v$ ranges over $V$, $Tv$ ranges over $N=\im T$. By \kref{12.best_approximation}, the unique nearest vector of $N$ to $w$ is $P_Nw$. Thus $v$ minimizes the residual exactly when $Tv=P_Nw=TT^+w$, which is equivalent to $v-T^+w\in\ker T$. Since $T^+w\perp\ker T$, for every such $k$,
+\[
+\norm{T^+w+k}^2=\norm{T^+w}^2+\norm k^2.
+\]
+The second term vanishes exactly at $k=0$, proving minimum-norm uniqueness. The entire affine set has one element exactly when $\ker T=\{0\}$, equivalently when $T$ is injective. The assertion includes $T=0$: then every vector minimizes the same residual $\norm w$, and zero alone has minimum norm.
+\end{proof}
+
+\Kentry{14.normal_equations}{Normal equations and the injective formula}{\mgFlag{299}}
+\begin{theorem}
+A vector $v$ minimizes $\norm{Tv-w}$ exactly when
+$T^\dagger(Tv-w)=0$. If $T$ is injective, there is one minimizer and it equals
+$ (T^\dagger T)^{-1}T^\dagger w$.
+\end{theorem}
+\begin{proof}\mgWork{299}
+The nearest-point condition is $Tv=P_{\im T}w$, equivalently $Tv-w\in(\im T)^\perp$, because $Tv$ already lies in $\im T$. By \kref{13.adjoint_kernel}, this perpendicular space is $\ker T^\dagger$, proving the equivalence. If $T$ is injective, $\ker(T^\dagger T)=\ker T=0$, so the square endomorphism $T^\dagger T$ is invertible. Multiplying the equation $T^\dagger Tv=T^\dagger w$ by this inverse gives the formula; substitution shows that it does solve the equation. If $T$ is not injective, the same kernel identity makes $T^\dagger T$ singular, and this inverse formula is not used.
+\end{proof}
+
+\Kentry{14.svd_pseudoinverse}{SVD formulas for adjoints and pseudoinverses}{\mgFlag{300}}
+\begin{theorem}
+Using the positive singular-value expansion of \kref{14.svd},
+\[
+T^\dagger w=\sum_{i=1}^r s_i\ip w{f_i}e_i,
+\qquad
+T^+w=\sum_{i=1}^r s_i^{-1}\ip w{f_i}e_i.
+\]
+Only positive singular values are inverted.
+\end{theorem}
+\begin{proof}\mgWork{300}
+Let $A(w)$ denote the first displayed sum. Direct expansion gives
+\[
+\ip v{A(w)}=\sum_i s_i\overline{\ip w{f_i}}\ip v{e_i}
+=\sum_i s_i\ip v{e_i}\ip{f_i}w=\ip{Tv}w.
+\]
+The uniqueness of the adjoint therefore makes $A=T^\dagger$. The vectors $e_1,\ldots,e_r$ span $(\ker T)^\perp$ and $f_1,\ldots,f_r$ span $\im T$, as follows from the SVD formula and its independent images. The second sum belongs to the former span, and applying $T$ to it gives $\sum_i\ip w{f_i}f_i=P_{\im T}w$. The defining characterization of the pseudoinverse proves the second identity. When $r=0$, both sums vanish, in agreement with the definitions.
+\end{proof}
+
+\Kentry{14.operator_norm}{Operator norm and the largest singular value}{\mgFlag{302}}%
+\mgRoute{\mgFlag{301}\mgRule The upper bound from singular coordinates}
+\begin{definition}
+For $T:V\to W$ define
+\[
+\norm T=\sup\{\norm{Tv}:v\in V,\ \norm v\le1\}.
+\]
+The unit ball, unlike the unit sphere, always contains zero. In particular this definition gives zero when $V=\{0\}$.
+\end{definition}
+\begin{theorem}
+The supremum exists and equals $s_1$ if $T\ne0$, and equals zero if $T=0$. Furthermore $\norm{T^\dagger}=\norm T$ and $\norm{ST}\le\norm S\norm T$ whenever composition is defined.
+\end{theorem}
+\begin{proof}\mgWork{301}\mgWork{302}
+For the SVD coefficients, Parseval and orthonormality give
+\[
+\norm{Tv}^2=\sum_{i=1}^r s_i^2|\ip v{e_i}|^2
+\le s_1^2\norm v^2\quad(r>0).
+\]
+Thus the set defining the supremum is nonempty and bounded, and $v=e_1$ attains $s_1$. If $r=0$, every output is zero and the supremum is zero. This proves existence and the formula without an empty-spectrum maximum. It also proves $\norm{Tv}\le\norm T\norm v$ for every $v$, including zero. The adjoint formula in \kref{14.svd_pseudoinverse} has the same positive singular values with the two orthonormal lists interchanged, so its largest value, or zero if the list is empty, is the same.
+
+For $\norm v\le1$, the two pointwise bounds give $\norm{STv}\le\norm S\norm{Tv}\le\norm S\norm T$. Taking the supremum proves submultiplicativity. Positivity, absolute homogeneity, and the triangle inequality for this operator norm follow respectively from the pointwise norm axioms: if all outputs have norm zero then $T=0$; scaling multiplies every bound by $|a|$; and $\norm{(S+T)v}\le\norm{Sv}+\norm{Tv}\le\norm S+\norm T$ on the unit ball. Thus this is indeed a norm on the vector space of linear maps.
+Conversely any $C\ge0$ with $\norm{Tv}\le C\norm v$ for all $v$
+bounds the values on the closed unit ball, so its supremum is the least such constant. This proves continuity by applying the bound to $v-u$, and identifies the above norm with the continuous operator norm defined by the least bound.
+\end{proof}
+
+\Kentry{14.low_rank}{Best approximation of bounded rank}{\mgFlag{305}}%
+\mgRoute{\mgFlag{303}\mgRule Truncating the singular expansion\\*\mgFlag{304}\mgRule The obstruction on a subspace of dimension $k+1$}
+\begin{theorem}
+Let $s_1\ge\cdots\ge s_r>0$ be the positive singular values of $T$. For any integer $k\ge0$, set
+\[
+T_kv=\sum_{i=1}^{\min(k,r)}s_i\ip v{e_i}f_i.
+\]
+Then $\rank T_k\le k$, and it minimizes $\norm{T-S}$ among maps with $\rank S\le k$. The minimum is $s_{k+1}$ if $k<r$ and zero if $k\ge r$.
+\end{theorem}
+\begin{proof}\mgWork{305}
+\mgWork{303}The image of $T_k$ lies in the span of its at most $k$ displayed output vectors, so its rank is at most $k$. If $k\ge r$, then $T_k=T$ and zero error is the smallest possible value. Suppose $k<r$. The remaining SVD sum gives $\norm{T-T_k}=s_{k+1}$ by the operator-norm calculation, or directly by the same squared-coefficient bound with equality at $e_{k+1}$.
+
+\leavevmode\mgWork{304}For any $x$ in the span of the first $k+1$ right singular vectors, the squared expansion gives $\norm{Tx}^2\ge s_{k+1}^2\norm{x}^2$ by bounding every squared coefficient weight below. Let $S$ have rank at most $k$. On the $(k+1)$-dimensional subspace $E=\Span(e_1,\ldots,e_{k+1})$, its restriction has rank at most $k$. Rank--nullity gives a nonzero $x\in E\cap\ker S$; divide by its positive norm so that $\norm x=1$. Writing $x=\sum_{i=1}^{k+1}a_i e_i$ gives $\sum_i|a_i|^2=1$ and
+\[
+\norm{(T-S)x}^2=\norm{Tx}^2
+=\sum_{i=1}^{k+1}s_i^2|a_i|^2\ge s_{k+1}^2.
+\]
+Therefore $\norm{T-S}\ge s_{k+1}$, proving optimality. This argument includes $k=0$, where every rank-zero map is zero. No uniqueness of the minimizer is asserted.
+\end{proof}
+
+\Kentry{14.frobenius}{Frobenius norm, trace, and comparison inequalities}{\mgFlag{306}}
+\begin{theorem}
+In orthonormal bases, define $\norm T_F$ as the nonnegative root given by $\norm T_F^2=\sum_{i,j}|A_{ij}|^2$ for the matrix $A$ of $T$. This is independent of the orthonormal bases and satisfies
+\[
+\norm T_F^2=\tr(T^\dagger T)=\sum_{i=1}^r s_i^2,
+\qquad
+\norm T\le\norm T_F\le\sqrt{\rank T}\,\norm T.
+\]
+\end{theorem}
+\begin{proof}\mgWork{306}
+For the domain basis $e_j$, Parseval in the codomain gives $\sum_i|A_{ij}|^2=\norm{Te_j}^2$. Also $\ip{T^\dagger Te_j}{e_j}=\norm{Te_j}^2$. Summing over $j$ identifies the squared matrix expression with the sum of the diagonal entries of $T^\dagger T$, namely its trace. Trace is basis-independent by \kref{04.trace}, while the adjoint is intrinsically defined, proving independence of both orthonormal bases. In an eigenbasis of $T^\dagger T$ the trace is $\sum_{i=1}^r s_i^2$. If $r>0$, then
+$s_1^2\le\sum_i s_i^2\le r s_1^2$; take nonnegative square roots and use \kref{14.operator_norm}. If $r=0$, all three quantities in the inequality are zero, so the inequalities hold there too. The trace identity in particular proves invariance under unitary changes of coordinates, as needed below.
+\end{proof}
+
+\Kentry{14.polar}{Polar decomposition of an endomorphism}{\mgFlag{307}}
+\begin{theorem}
+Every endomorphism $T:V\to V$ can be written
+$T=U\sqrt{T^\dagger T}$ with $U$ unitary over $\C$ or orthogonal over $\R$. If $T$ is invertible, this $U$ is unique. A singular map can have more than one such $U$.
+\end{theorem}
+\begin{proof}\mgWork{307}
+Choose full orthonormal domain and codomain bases as in the SVD. Since both spaces are $V$, the two bases have the same length $n$. Define $Ue_i=f_i$ for all $1\le i\le n$. A map carrying one orthonormal basis to another preserves every inner product by expanding coordinates and is surjective, so it is unitary. The positive root $P=\sqrt{T^\dagger T}$ satisfies $Pe_i=s_i e_i$ for $i\le r$ and $Pe_i=0$ otherwise. Thus $UPe_i=Te_i$ for each basis vector, proving $UP=T$. If $T$ is invertible, $P=U^{-1}T$ is invertible (for this step any unitary factorization $T=UP$ suffices), so necessarily $U=TP^{-1}$. If $T$ is singular on a nonzero space, at least one $e_i$ has $Pe_i=0$; replacing the corresponding $f_i$ by $-f_i$ defines a different unitary map with the same product $UP$. The zero-dimensional endomorphism is invertible and has just its unique unitary map. The nonunique completion in the singular case is distinct from a canonical partial-isometry formulation.
+\end{proof}
+
+\Kentry{14.qr_cholesky}{Reduced QR and Cholesky factorizations}{\mgFlag{311}}%
+\mgRoute{\mgFlag{308}\mgRule Upper triangular unitaries\\*\mgFlag{309}\mgRule Reduced QR with positive diagonal\\*\mgFlag{310}\mgRule The Cholesky factor and its uniqueness}
+\begin{theorem}
+For a full-column-rank $m$-by-$n$ real or complex matrix $A$, there is a unique reduced factorization $A=QR$, where $Q$ has $n$ orthonormal columns and $R$ is $n$-by-$n$ upper triangular with positive real diagonal. For a positive-definite Hermitian $n$-by-$n$ matrix $H$, there is a unique factorization $H=R^\dagger R$ with $R$ upper triangular and positive real diagonal.
+\end{theorem}
+\begin{proof}\mgWork{311}
+\mgWork{309}Apply Gram--Schmidt to the independent columns $a_1,\ldots,a_n$ of $A$, producing $q_j$. The initial-span property gives
+$a_j=\sum_{i\le j}r_{ij}q_i$, where $r_{ij}=\ip{a_j}{q_i}$ for $i<j$, and $r_{jj}$ is the positive norm of the residual at step $j$. Let $Q$ have columns $q_i$ and set $r_{ij}=0$ for $i>j$. For any rectangular $Q$, the entries of $Q^\dagger Q$ are the pairings of its columns in reverse order under our convention. Thus the columns are orthonormal precisely when $Q^\dagger Q=I$. For square matrices this is equivalent to unitarity since a left inverse is then also a right inverse. These formulas give $A=QR$ and the required properties. Independent $n$ columns imply $n\le m$; the case $n=0$ uses the unique empty factors.
+
+For uniqueness, suppose $QR=Q'R'$. Both upper-triangular factors have nonzero diagonal and are invertible. Over any field an upper-triangular matrix is invertible exactly when its diagonal has no zeros, by the determinant product formula. The two-sided inverses are upper triangular: solving a column of $R'x=e_j$ by backward substitution gives $x_i=0$ for $i>j$, then determines the remaining entries. The two column spaces of $Q,Q'$ equal $\im A$. Therefore $Q'=QC$ where $C=Q^\dagger Q'$, and $C$ is unitary: $C^\dagger C=Q'^\dagger QQ^\dagger Q'=Q'^\dagger Q'=I$, since $QQ^\dagger$ is the projection onto their common column space. The equation becomes $R=CR'$, so $C=R(R')^{-1}$ is upper triangular with positive real diagonal.
+
+\mgWork{308}An upper-triangular unitary matrix is diagonal with diagonal entries of modulus one. To see this, its first column has only its first entry possibly nonzero, and norm one forces that entry to have modulus one. Orthogonality of every other column with the first forces every other entry in the first row to vanish. The remaining lower-right block is again upper triangular and unitary. Repeating on the size, down to the empty block, proves the claim. Positive real diagonal therefore forces $C=I$, giving $Q=Q'$ and $R=R'$.
+
+\mgWork{310}For Cholesky existence, take the positive root $S=\sqrt H$. It is invertible, so its square QR factorization gives $S=QR$. Since $S=S^\dagger$, we have $H=S^\dagger S=R^\dagger Q^\dagger QR=R^\dagger R$. If $R_1^\dagger R_1=R_2^\dagger R_2$, then $C=R_1R_2^{-1}$ is upper triangular with positive real diagonal, and
+$C^\dagger C=(R_2^{-1})^\dagger R_1^\dagger R_1R_2^{-1}=I$.
+The preceding upper-triangular unitary argument gives $C=I$, proving uniqueness without a separate positivity assumption on $H$ once both factorizations are given. In size zero the unique square matrix is the identity, triangular and unitary, with all diagonal and positive-definiteness tests vacuous. Its own inverse and Cholesky factor are that same matrix. This theorem does not assume that rank-deficient or merely semidefinite inputs have the same positive-diagonal factorization.
+\end{proof}
+
+\Kentry{14.ellipsoids}{Ellipsoids and volume change}{\mgFlag{312}}
+\begin{theorem}
+Let $T$ be an invertible endomorphism of an $n$-dimensional inner-product space over $\mathbb F=\R$ or $\C$. Let $B_{\le} =\{v:\norm v\le1\}$ and $B_{<}=\{v:\norm v<1\}$. In an orthonormal output basis from the SVD,
+\begin{align*}
+ T(B_{\le})&=\left\{\sum_{i=1}^n y_if_i:
+                 \sum_{i=1}^n\frac{|y_i|^2}{s_i^2}\le1\right\},\\
+ T(B_{<})&=\left\{\sum_{i=1}^n y_if_i:
+                 \sum_{i=1}^n\frac{|y_i|^2}{s_i^2}<1\right\}.
+\end{align*}
+
+
+
+
+
+
+Here every $s_i>0$. These are respectively the closed and open ellipsoid with principal directions $f_i$ and lengths $s_i$. More generally, an invertible operator maps every such open (respectively closed) ellipsoid to another open (respectively closed) ellipsoid. Over $\R$, the volume scale is $\prod_i s_i=|\det T|$.
+\end{theorem}
+\begin{proof}\mgWork{312}
+Invertibility makes the SVD rank $r=n$. For $v=\sum_i x_i e_i$, Parseval gives $\norm v^2=\sum_i|x_i|^2$ and $Tv=\sum_i s_i x_i f_i$. Set $y_i=s_i x_i$; division is permitted because every $s_i>0$. The condition $\sum_i|x_i|^2\le1$ is exactly the first ellipsoid inequality, and the condition with $<$ is exactly the second. Conversely each output satisfying the chosen inequality has the preimage with $x_i=y_i/s_i$. This proves both equalities, not merely inclusions. Over $\R$ the endpoints of a principal semiaxis in the closed ellipsoid are $\pm s_i f_i$; over $\C$ the one-complex-dimensional direction has coordinate modulus bounded by $s_i$. The strict-inequality ellipsoid excludes its boundary, so those endpoints are not asserted to lie in it.
+
+For a given ellipsoid in an orthonormal basis $g_i$ with positive lengths $a_i$, define the invertible positive diagonal map $Sg_i=a_i g_i$. The same coordinate calculation makes the ellipsoid $S(B_{<})$ or $S(B_{\le})$. Its image under $T$ is $(TS)(B_{<})$ or $(TS)(B_{\le})$, which has the asserted ellipsoid form by applying the preceding SVD argument to the invertible $TS$. A translated ellipsoid has its center translated by $T$ because $T(c+E)=Tc+T(E)$.
+
+In fact the translation identity holds for every subset $E$. By uniqueness of coordinates the set descriptions are tests on the coordinates of the given vector. On a single axis with length $a_i>0$ they reduce to $|y_i|\le a_i$ and $|y_i|<a_i$, respectively. The coordinate tests themselves make sense for arbitrary real parameters with the zero-inverse convention, although the geometric interpretation requires positive lengths. For fixed parameters the weighted sum of squared coordinate moduli is continuous, as each coordinate is an inner product against a unit vector and hence continuous by Cauchy--Schwarz. The two sets are therefore closed and open respectively, hence Borel. Over $\R$ transport
+completed Lebesgue measure along an orthonormal coordinate map.
+Another such choice differs by an orthogonal transformation of
+absolute determinant one, so \mgSee{100} proves independence of
+the choice. For every completed measurable $E$, $T(E)$ is
+measurable and $\mu(T(E))=|\det T|\mu(E)$ by the same result.
+The determinant identity from \mgSee{293} gives $|\det T|=\prod_i s_i$. In the real case Theorem~\ref{aux:volume-change} applies to either measurable ball and its image and gives the volume scale. This measure bridge is independent of the SVD argument. No real $n$-dimensional volume interpretation is being asserted for a complex $n$-space. For $n=0$, both balls and both ellipsoids consist of the unique zero vector, the products are empty products equal to one, and real zero-dimensional volume is one. No singular ellipsoid formula divides by a zero singular value.
+\end{proof}
+
+\Kentry{14.eigenvalue_frobenius_bound}{Eigenvalue squares and the Frobenius norm}{\mgFlag{313}}
+\begin{theorem}
+For a complex square matrix $A$ with eigenvalues $\lambda_1,\ldots,\lambda_n$ counted with algebraic multiplicity,
+\[
+\sum_i|\lambda_i|^2\le\sum_{i,j}|A_{ij}|^2.
+\]
+Equality holds exactly when $A$ is normal, relative to the standard inner product.
+\end{theorem}
+\begin{proof}\mgWork{313}
+The result applies equally to an endomorphism of any finite-dimensional complex inner-product space by taking its matrix in an orthonormal basis. This preserves characteristic polynomial, normality and Frobenius norm. Schur triangularization gives a unitary change of basis in which the matrix is upper triangular, say $B$. Its characteristic polynomial is the product of $t-B_{ii}$ by the triangular determinant formula, so its diagonal entries list the eigenvalues with algebraic multiplicity. By unitary invariance of the Frobenius norm,
+\[
+\sum_i|\lambda_i|^2=\sum_i|B_{ii}|^2
+\le\sum_{i,j}|B_{ij}|^2=\norm A_F^2.
+\]
+Equality forces every off-diagonal entry of $B$ to vanish, because the omitted summands are nonnegative. Then $B$ is diagonal and hence normal, and unitary conjugation preserves normality, so $A$ is normal. Conversely, if $A$ is normal, the complex spectral theorem gives an orthonormal eigenbasis, in which the squared Frobenius norm is exactly the sum of the squared moduli of the eigenvalues. Basis independence then gives equality for the original matrix. The assertion holds for the empty matrix, with both sums zero.
+\end{proof}
+
+\Kentry{14.positive_det_bound}{A determinant bound from positive diagonal values}{\mgFlag{314}}
+\begin{theorem}
+For a positive $T$ and an orthonormal basis $e_1,\ldots,e_n$,
+\[
+\det T\le\prod_{i=1}^n\ip{Te_i}{e_i}.
+\]
+If $T$ is positive definite, equality holds exactly when this basis is an eigenbasis.
+\end{theorem}
+\begin{proof}\mgWork{314}
+The comparisons below are between real quantities, using their real parts if the field is complex. Let $S=\sqrt T$. Then $T=S^\dagger S$, and the column vectors $Se_i$ in any orthonormal codomain basis satisfy
+$\norm{Se_i}^2=\ip{Te_i}{e_i}$.
+Hadamard's inequality from \kref{05.hadamard} gives
+$|\det S|\le\prod_i\norm{Se_i}$.
+Square both sides. Determinant multiplicativity and the conjugate-transpose determinant formula give $\det T=\overline{\det S}\det S=|\det S|^2$, yielding the desired inequality.
+
+If $T$ is positive definite, then $S$ is invertible, so none of its columns is zero. The equality clause of Hadamard is therefore exactly pairwise orthogonality of the $Se_i$. But
+$\ip{Se_i}{Se_j}=\ip{Te_i}{e_j}$,
+so this says that the matrix of $T$ in the chosen orthonormal basis has zero off-diagonal entries, equivalently that every $e_i$ is an eigenvector. Conversely, such a diagonal matrix gives equality by multiplying its diagonal entries. No equality characterization of this form is asserted for singular $T$, where zero columns can force equality for other reasons. The empty basis again satisfies the assertion with products equal to one.
+\end{proof}
+
+% END modules/M05.14.tex
+
+
+% BEGIN modules/M05.15.tex

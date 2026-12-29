@@ -1,53 +1,53 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.56.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The [guide to v0.57.0](JOINT-057.md) lists the new subjects, source maps and imports. This table includes both current and earlier volumes. Page counts start at the cover.
 
-| Area | Lecture notes | PDF pages | LaTeX entry point |
+| Area | Lecture notes | PDF pages | LaTeX source |
 | --- | --- | ---: | --- |
-| D03 | [Single-variable analysis](notes-revisions/v0.13.0/D03/notes.pdf) | 148 | [`main.tex`](notes-revisions/v0.13.0/D03/main.tex) |
-| D04 | [Multivariable analysis](notes-revisions/v0.13.0/D04/notes.pdf) | 91 | [`main.tex`](notes-revisions/v0.13.0/D04/main.tex) |
-| D05 | [Linear algebra](notes-revisions/v0.13.0/D05/notes.pdf) | 152 | [`main.tex`](notes-revisions/v0.13.0/D05/main.tex) |
-| D07 | [Abstract algebra](notes-revisions/v0.13.0/D07/notes.pdf) | 231 | [`main.tex`](notes-revisions/v0.13.0/D07/main.tex) |
-| D10 | [Point-set topology](notes-revisions/v0.13.0/D10/notes.pdf) | 97 | [`main.tex`](notes-revisions/v0.13.0/D10/main.tex) |
-| D11 | [Real analysis](notes-revisions/v0.13.0/D11/notes.pdf) | 125 | [`main.tex`](notes-revisions/v0.13.0/D11/main.tex) |
-| D12 | [Complex analysis](notes-revisions/v0.13.0/D12/notes.pdf) | 91 | [`main.tex`](notes-revisions/v0.13.0/D12/main.tex) |
-| D13 | [ODEs and dynamical systems](notes-revisions/v0.13.0/D13/notes.pdf) | 89 | [`main.tex`](notes-revisions/v0.13.0/D13/main.tex) |
-| D16 | [Functional analysis](notes-revisions/v0.13.0/D16/notes.pdf) | 341 | [`main.tex`](notes-revisions/v0.13.0/D16/main.tex) |
-| P1-02 | [Fourier analysis and Sobolev spaces](sources/FourierSobolev/revisions/20261112/P1-02_Analysis_Notes.pdf) | 55 | [`paper.tex`](sources/FourierSobolev/revisions/20261112/paper.tex) |
-| P1-03 | [Algebra Core](notes/AlgebraCore/P1-03_Algebra_Notes.pdf) | 65 | [`P1-03_Algebra_Notes.tex`](notes/AlgebraCore/P1-03_Algebra_Notes.tex) |
-| P1-04 | [Smooth manifolds and differential geometry](../provenance/components/SmoothManifolds/delivery/library-documents/002-P1-04_Manifolds_Notes.pdf) | 63 | [`paper.tex`](../provenance/components/SmoothManifolds/delivery/paper.tex) |
-| P1-05 | [Probability foundations](notes/ProbabilityFoundations/P1-05_Probability_Notes.pdf) | 54 | [`P1-05_Probability_Notes.tex`](notes/ProbabilityFoundations/P1-05_Probability_Notes.tex) |
-| P1-06 | [Variational methods, convex analysis, and basic optimality](../provenance/components/VariationalMethods/delivery/library-documents/002-P1-06_Variational_Notes.pdf) | 62 | [`paper.tex`](../provenance/components/VariationalMethods/delivery/paper.tex) |
-| P2-01 | [Classical and weak linear PDE](../docs/notes/LinearPDE/P2-01_Linear_PDE_Notes.pdf) | 60 | [`P2-01_Linear_PDE_Notes.tex`](../docs/notes/LinearPDE/P2-01_Linear_PDE_Notes.tex) |
-| P2-02 | [Algebraic topology and Riemannian geometry](../docs/notes/TopologyRiemannianGeometry/P2-02_Topology_and_Riemannian_Geometry_Notes.pdf) | 70 | [`P2-02_Topology_and_Riemannian_Geometry_Notes.tex`](../docs/notes/TopologyRiemannianGeometry/P2-02_Topology_and_Riemannian_Geometry_Notes.tex) |
+| D03 | [Single-variable analysis](notes/D03/D03.pdf) | 184 | [Source](notes/D03/D03-latex.zip) |
+| D04 | [Multivariable analysis](notes/D04/D04.pdf) | 129 | [Source](notes/D04/D04-latex.zip) |
+| D05 | [Linear algebra](notes/D05/D05.pdf) | 166 | [Source](notes/D05/D05-latex.zip) |
+| D07 | [Abstract algebra](notes/D07/D07.pdf) | 272 | [Source](notes/D07/D07-latex.zip) |
+| D10 | [Point-set topology](notes/D10/D10.pdf) | 114 | [Source](notes/D10/D10-latex.zip) |
+| D11 | [Real analysis](notes/D11/D11.pdf) | 166 | [Source](notes/D11/D11-latex.zip) |
+| D12 | [Complex analysis](notes/D12/D12.pdf) | 149 | [Source](notes/D12/D12-latex.zip) |
+| D13 | [ODEs and dynamical systems](notes/D13/D13.pdf) | 129 | [Source](notes/D13/D13-latex.zip) |
+| D16 | [Functional analysis](notes/D16/D16.pdf) | 494 | [Source](notes/D16/D16-latex.zip) |
+| P1-02 | [Fourier analysis and Sobolev spaces](notes/P1-02/P1-02.pdf) | 83 | [Source](notes/P1-02/P1-02-latex.zip) |
+| P1-03 | [Algebra Core](notes/P1-03/P1-03.pdf) | 94 | [Source](notes/P1-03/P1-03-latex.zip) |
+| P1-04 | [Smooth manifolds and differential geometry](notes/P1-04/P1-04.pdf) | 99 | [Source](notes/P1-04/P1-04-latex.zip) |
+| P1-05 | [Probability foundations](notes/P1-05/P1-05.pdf) | 77 | [Source](notes/P1-05/P1-05-latex.zip) |
+| P1-06 | [Variational methods, convex analysis, and basic optimality](notes/P1-06/P1-06.pdf) | 94 | [Source](notes/P1-06/P1-06-latex.zip) |
+| P2-01 | [Classical and weak linear PDE](notes/P2-01/P2-01.pdf) | 93 | [Source](notes/P2-01/P2-01-latex.zip) |
+| P2-02 | [Algebraic topology and Riemannian geometry](notes/P2-02/P2-02.pdf) | 111 | [Source](notes/P2-02/P2-02-latex.zip) |
 | P2-03 | [Elementary number theory](../docs/notes/ElementaryNumberTheory/P2-03_Elementary_Number_Theory_Notes.pdf) | 43 | [`P2-03_Elementary_Number_Theory_Notes.tex`](../docs/notes/ElementaryNumberTheory/P2-03_Elementary_Number_Theory_Notes.tex) |
-| P2-04 | [Finite combinatorics](../docs/notes/FiniteCombinatorics/P2-04_Finite_Combinatorics_Notes.pdf) | 54 | [`P2-04_Finite_Combinatorics_Notes.tex`](../docs/notes/FiniteCombinatorics/P2-04_Finite_Combinatorics_Notes.tex) |
-| P2-05 | [Extremal methods, networks, and matroid optimization](../docs/notes/ExtremalOptimization/P2-05_Extremal_Methods_and_Optimization_Notes.pdf) | 39 | [`P2-05_Extremal_Methods_and_Optimization_Notes.tex`](../docs/notes/ExtremalOptimization/P2-05_Extremal_Methods_and_Optimization_Notes.tex) |
-| P2-06 | [Foundations of numerical analysis](../docs/notes/NumericalAnalysis/P2-06_Foundations_of_Numerical_Analysis_Notes.pdf) | 45 | [`P2-06_Foundations_of_Numerical_Analysis_Notes.tex`](../docs/notes/NumericalAnalysis/P2-06_Foundations_of_Numerical_Analysis_Notes.tex) |
-| P2-07 | [Discrete Markov chains and martingales](../docs/notes/DiscreteMarkovMartingales/P2-07_Discrete_Markov_Chains_and_Martingales_Notes.pdf) | 37 | [`P2-07_Discrete_Markov_Chains_and_Martingales_Notes.tex`](../docs/notes/DiscreteMarkovMartingales/P2-07_Discrete_Markov_Chains_and_Martingales_Notes.tex) |
-| ALG-05 | [Advanced Commutative Algebra](../docs/notes/AdvancedCommutativeAlgebra/commutative-algebra.pdf) | 79 | [`commutative-algebra.tex`](../docs/notes/AdvancedCommutativeAlgebra/commutative-algebra.tex) |
-| ALG-10 | [Advanced Homological Algebra](notes/AdvancedHomologicalAlgebra/advanced-homological-algebra.pdf) | 62 | [`advanced-homological-algebra.tex`](notes/AdvancedHomologicalAlgebra/advanced-homological-algebra.tex) |
-| ALG-04 | [Advanced Field Theory](notes/AdvancedFieldTheory/advanced-field-theory.pdf) | 22 | [`advanced-field-theory.tex`](notes/AdvancedFieldTheory/advanced-field-theory.tex) |
-| ALG-07 | [Advanced Finite Group Representation Theory](notes/AdvancedFiniteGroupRepresentations/advanced-finite-group-representation-theory.pdf) | 29 | [`advanced-finite-group-representation-theory.tex`](notes/AdvancedFiniteGroupRepresentations/advanced-finite-group-representation-theory.tex) |
-| ALG-08 | [Lie Algebras and Finite-Dimensional Representations](notes/LieAlgebrasAndRepresentations/lie-algebras-and-representations.pdf) | 75 | [`lie-algebras-and-representations.tex`](notes/LieAlgebrasAndRepresentations/lie-algebras-and-representations.tex) |
-| ALG-01 | [Symmetric powers and Witt theory](notes/LinearAlgebraSupplement/linear-multilinear-algebra-matrix-theory.pdf) | 10 | [`linear-multilinear-algebra-matrix-theory.tex`](notes/LinearAlgebraSupplement/linear-multilinear-algebra-matrix-theory.tex) |
-| ALG-02 | [Group theory supplement](notes/GroupTheorySupplement/group-theory.pdf) | 17 | [`group-theory.tex`](notes/GroupTheorySupplement/group-theory.tex) |
-| ALG-03 | [Rings, Modules, and Associative Algebras](notes/RingModuleAssociativeAlgebra/ring-module-associative-algebra.pdf) | 19 | [`ring-module-associative-algebra.tex`](notes/RingModuleAssociativeAlgebra/ring-module-associative-algebra.tex) |
-| ALG-09 | [Linear Algebraic Groups](notes/LinearAlgebraicGroups/linear-algebraic-groups.pdf) | 156 | [`paper.tex`](sources/LinearAlgebraicGroups/paper.tex) |
-| ALG-05-D | [Topics in Commutative Algebra](notes/CommutativeAlgebraDeepening/topics-in-commutative-algebra.pdf) | 56 | [`paper.tex`](sources/CommutativeAlgebraDeepening/paper.tex) |
-| ALG-10-D | [Topics in Homological Algebra](notes/HomologicalAlgebraDeepening/topics-in-homological-algebra.pdf) | 44 | [`paper.tex`](sources/HomologicalAlgebraDeepening/paper.tex) |
-| ALG-04-D | [Topics in Field and Galois Theory](notes/FieldAndGaloisTheoryDeepening/topics-in-field-and-galois-theory.pdf) | 31 | [`paper.tex`](sources/FieldAndGaloisTheoryDeepening/paper.tex) |
-| ALG-07-D | [Topics in Representation Theory](notes/RepresentationTheoryDeepening/topics-in-representation-theory.pdf) | 37 | [`paper.tex`](sources/RepresentationTheoryDeepening/paper.tex) |
-| ALG-08-D | [Topics in Lie Theory](notes/LieTheoryDeepening/topics-in-lie-theory.pdf) | 31 | [`paper.tex`](sources/LieTheoryDeepening/paper.tex) |
-| ALG-06 | [Universal Algebra (Core)](notes/UniversalAlgebra/universal-algebra.pdf) | 43 | [`paper.tex`](sources/UniversalAlgebra/paper.tex) |
-| ALG-06-D | [Topics in Universal Algebra](notes/UniversalAlgebraDeepening/topics-in-universal-algebra.pdf) | 92 | [`paper.tex`](sources/UniversalAlgebraDeepening/paper.tex) |
-| ALG-11-01 | [Algebraic K-Theory](notes/AlgebraicKTheory01/ALG-11-01.pdf) | 62 | [`paper.tex`](sources/AlgebraicKTheory01/paper.tex) |
-| AN-06-01 | [Classical Fourier Methods and Core Estimates](notes/HarmonicAnalysis01/AN-06-01.pdf) | 50 | [`paper.tex`](sources/HarmonicAnalysis01/paper.tex) |
-| AN-06-02 | [Time–Frequency, Group Fourier Analysis, and Further Estimates](notes/HarmonicAnalysis02/AN-06-02.pdf) | 50 | [`paper.tex`](sources/HarmonicAnalysis02/paper.tex) |
+| P2-04 | [Finite combinatorics](notes/P2-04/P2-04.pdf) | 73 | [Source](notes/P2-04/P2-04-latex.zip) |
+| P2-05 | [Extremal methods, networks, and matroid optimization](notes/P2-05/P2-05.pdf) | 53 | [Source](notes/P2-05/P2-05-latex.zip) |
+| P2-06 | [Foundations of numerical analysis](notes/P2-06/P2-06.pdf) | 67 | [Source](notes/P2-06/P2-06-latex.zip) |
+| P2-07 | [Discrete Markov chains and martingales](notes/P2-07/P2-07.pdf) | 53 | [Source](notes/P2-07/P2-07-latex.zip) |
+| ALG-05 | [Advanced Commutative Algebra](notes/ALG-05/ALG-05.pdf) | 94 | [Source](notes/ALG-05/ALG-05-latex.zip) |
+| ALG-10 | [Advanced Homological Algebra](notes/ALG-10/ALG-10.pdf) | 86 | [Source](notes/ALG-10/ALG-10-latex.zip) |
+| ALG-04 | [Advanced Field Theory](notes/ALG-04/ALG-04.pdf) | 29 | [Source](notes/ALG-04/ALG-04-latex.zip) |
+| ALG-07 | [Advanced Finite Group Representation Theory](notes/ALG-07/ALG-07.pdf) | 36 | [Source](notes/ALG-07/ALG-07-latex.zip) |
+| ALG-08 | [Lie Algebras and Finite-Dimensional Representations](notes/ALG-08/ALG-08.pdf) | 100 | [Source](notes/ALG-08/ALG-08-latex.zip) |
+| ALG-01 | [Symmetric powers and Witt theory](notes/ALG-01/ALG-01.pdf) | 16 | [Source](notes/ALG-01/ALG-01-latex.zip) |
+| ALG-02 | [Group theory supplement](notes/ALG-02/ALG-02.pdf) | 25 | [Source](notes/ALG-02/ALG-02-latex.zip) |
+| ALG-03 | [Rings, Modules, and Associative Algebras](notes/ALG-03/ALG-03.pdf) | 29 | [Source](notes/ALG-03/ALG-03-latex.zip) |
+| ALG-09 | [Linear Algebraic Groups](notes/ALG-09/ALG-09.pdf) | 352 | [Source](notes/ALG-09/ALG-09-latex.zip) |
+| ALG-05-D | [Topics in Commutative Algebra](notes/ALG-05-D/ALG-05-D.pdf) | 81 | [Source](notes/ALG-05-D/ALG-05-D-latex.zip) |
+| ALG-10-D | [Topics in Homological Algebra](notes/ALG-10-D/ALG-10-D.pdf) | 84 | [Source](notes/ALG-10-D/ALG-10-D-latex.zip) |
+| ALG-04-D | [Topics in Field and Galois Theory](notes/ALG-04-D/ALG-04-D.pdf) | 48 | [Source](notes/ALG-04-D/ALG-04-D-latex.zip) |
+| ALG-07-D | [Topics in Representation Theory](notes/ALG-07-D/ALG-07-D.pdf) | 75 | [Source](notes/ALG-07-D/ALG-07-D-latex.zip) |
+| ALG-08-D | [Topics in Lie Theory](notes/ALG-08-D/ALG-08-D.pdf) | 40 | [Source](notes/ALG-08-D/ALG-08-D-latex.zip) |
+| ALG-06 | [Universal Algebra (Core)](notes/ALG-06/ALG-06.pdf) | 63 | [Source](notes/ALG-06/ALG-06-latex.zip) |
+| ALG-06-D | [Topics in Universal Algebra](notes/ALG-06-D/ALG-06-D.pdf) | 115 | [Source](notes/ALG-06-D/ALG-06-D-latex.zip) |
+| ALG-11-01 | [Algebraic K-Theory](notes/ALG-11-01/ALG-11-01.pdf) | 95 | [Source](notes/ALG-11-01/ALG-11-01-latex.zip) |
+| AN-06-01 | [Classical Fourier Methods and Core Estimates](notes/AN-06-01/AN-06-01.pdf) | 69 | [Source](notes/AN-06-01/AN-06-01-latex.zip) |
+| AN-06-02 | [Time–Frequency, Group Fourier Analysis, and Further Estimates](notes/AN-06-02/AN-06-02.pdf) | 63 | [Source](notes/AN-06-02/AN-06-02-latex.zip) |
 | TOP-03 | [Algebraic Topology: Products, Local Systems, and Compact Supports](notes/AlgebraicTopologyDeepening/TOP-03.pdf) | 28 | [`paper.tex`](sources/AlgebraicTopologyDeepening/paper.tex) |
-| GEO-06 | [Smooth Manifolds and Manifold Calculus](notes/SmoothManifoldCalculus/GEO-06.pdf) | 71 | [`paper.tex`](sources/SmoothManifoldCalculus/paper.tex) |
-| GEO-01-01 | [Foundations of Algebraic Geometry](notes/AlgebraicGeometry01/GEO-01-01.pdf) | 84 | [`paper.tex`](sources/AlgebraicGeometry01/paper.tex) |
-| GEO-01-02 | Foundations of Algebraic Geometry, Volume 2 · [Part A](notes/AlgebraicGeometry02/GEO-01-02.pdf) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.pdf) | 81 + 38 | [Part A](notes/AlgebraicGeometry02/GEO-01-02.tex) and [Part B](notes/AlgebraicGeometry02/GEO-01-02-etale.tex) |
+| GEO-06 | [Smooth Manifolds and Manifold Calculus](notes/GEO-06/GEO-06.pdf) | 87 | [Source](notes/GEO-06/GEO-06-latex.zip) |
+| GEO-01-01 | [Foundations of Algebraic Geometry](notes/GEO-01-01/GEO-01-01.pdf) | 121 | [Source](notes/GEO-01-01/GEO-01-01-latex.zip) |
+| GEO-01-02 | [Part A](notes/GEO-01-02/GEO-01-02.pdf) | 219 | [Source](notes/GEO-01-02/GEO-01-02-latex.zip) |
 | NT-LU | [Local Uniformity of Multiplicative Functions and Logarithmic Averages](notes/LocalUniformity/LocalUniformity.pdf) | 261 | [LocalUniformity.tex](notes/LocalUniformity/LocalUniformity.tex) |
 | GEO-07-01 | [Riemannian and Pseudo-Riemannian Geometry, Volume 1](notes/RiemannianGeometry01/GEO-07-01.pdf) | 74 | [GEO-07-01.tex](notes/RiemannianGeometry01/GEO-07-01.tex) |
 | GEO-05 | [Metric and Coarse Geometry](notes/MetricAndCoarseGeometry/GEO-05.pdf) | 80 | [GEO-05.tex](notes/MetricAndCoarseGeometry/GEO-05.tex) |
@@ -83,6 +83,21 @@ The table lists the lecture notes accompanying MathGenome v0.56.0. The PDF and L
 | AN-05 | [Several Complex Variables and Analytic Spaces](notes/AN-05/AN-05.pdf) | 149 | [Source](notes/AN-05/AN-05-latex.zip) |
 | EQ-01 | [Partial Differential Equations](notes/EQ-01/EQ-01.pdf) | 149 | [Source](notes/EQ-01/EQ-01-latex.zip) |
 | EQ-02 | [Ordinary Differential Equations](notes/EQ-02/EQ-02.pdf) | 129 | [Source](notes/EQ-02/EQ-02-latex.zip) |
+| AN-13 | [Approximation Theory and Orthogonal Expansions](notes/AN-13/AN-13.pdf) | 111 | [Source](notes/AN-13/AN-13-latex.zip) |
+| AN-14 | [Special Functions](notes/AN-14/AN-14.pdf) | 107 | [Source](notes/AN-14/AN-14-latex.zip) |
+| AN-15 | [Asymptotic and Perturbation Analysis](notes/AN-15/AN-15.pdf) | 78 | [Source](notes/AN-15/AN-15-latex.zip) |
+| AN-19 | [Microlocal and Pseudodifferential Analysis](notes/AN-19/AN-19.pdf) | 140 | [Source](notes/AN-19/AN-19-latex.zip) |
+| AN-16 | [Integral Transforms and Integral Geometry](notes/AN-16/AN-16.pdf) | 85 | [Source](notes/AN-16/AN-16-latex.zip) |
+| AN-18-01 | [Geometric Measure Theory · Volume 1](notes/AN-18-01/AN-18-01.pdf) | 78 | [Source](notes/AN-18-01/AN-18-01-latex.zip) |
+| AN-18-02 | [Geometric Measure Theory · Volume 2](notes/AN-18-02/AN-18-02.pdf) | 95 | [Source](notes/AN-18-02/AN-18-02-latex.zip) |
+| AN-20 | [Optimal Transport and Wasserstein Geometry](notes/AN-20/AN-20.pdf) | 116 | [Source](notes/AN-20/AN-20-latex.zip) |
+| GEO-04 | [Convex and Discrete Geometry](notes/GEO-04/GEO-04.pdf) | 123 | [Source](notes/GEO-04/GEO-04-latex.zip) |
+
+[Download the 51 lectures and sources](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.57.0/MathGenome-Joint-Notes-v0.57.0.zip). Use the LaTeX entry point listed in the [release guide](JOINT-057.md).
+
+## Earlier editions
+
+The following links describe previous editions and their original page references. For current editions, use the table above.
 
 [Download the four analysis and differential equations volumes](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.56.0/MathGenome-Analysis-Equations-Notes-v0.56.0.zip). The [volume guide](ANALYSIS-EQUATIONS.md) lists the imports, maps and Lean examples.
 
@@ -102,13 +117,9 @@ The two volumes of *No Invariant Line Fields* are by Zihao Ye, Zhangchi Chen and
 
 Compile a LaTeX entry point from its own directory with `latexmk -pdf -interaction=nonstopmode -halt-on-error <entry-point>.tex`. The D03 and D07 sources use sibling files and chapter subdirectories.
 
-The [flattened D03 source](../provenance/components/SingleVariableAnalysis/delivery/paper.tex) is included to preserve the line numbers in the result index. The [D16 mathematical errata](sources/FunctionalAnalysis/notes/001/AUTHORIZED_SOURCE_ERRATA.txt) document earlier authorized corrections.
-
 Two [D16 supplementary source entries](sources/FunctionalAnalysis/SUPPLEMENTARY_RESULTS.md) record the Hilbert Moreau envelope and the range identity for bounded normal operators.
 
 The [P1-03 source map](notes/AlgebraCore/SOURCE_MAP.json) records the corrected lecture and its numbered destinations.
-
-The P2-01 table entry uses the corrected notes. Its [source map](../docs/notes/LinearPDE/SOURCE_MAP.json) records the current edition. The original delivery is preserved as [PDF](../provenance/components/LinearPDE/delivery/library-documents/002-P2-01_Linear_PDE_Notes.pdf) and [LaTeX](../provenance/components/LinearPDE/delivery/paper.tex).
 
 The [P2-02 source map](../docs/notes/TopologyRiemannianGeometry/SOURCE_MAP.json) records the lecture's result locations and file hashes.
 
@@ -181,4 +192,3 @@ The [GEO-07-02 lecture index](notes/RiemannianGeometry02/reviewed-source-map.jso
 The [GEO-11 lecture index](notes/LieGroupsAndHomogeneousSpaces/reviewed-source-map.json) links 461 formalization goals to their PDF pages, LaTeX passages and Lean declarations. The companion develops 75 numbered results in detail. To rebuild both volumes, unpack the [source ZIP](notes/LieGroupsAndHomogeneousSpaces/GEO-11-latex.zip) and run pdfLaTeX three times on each of GEO-11.tex and GEO-11-geometry.tex in the directory containing mathgenome-notes.sty.
 
 The original lecture notes are licensed under CC BY 4.0.
-The P1-05 table entry uses the corrected publication copy. Its [source map](notes/ProbabilityFoundations/SOURCE_MAP.json) locates the current TeX and PDF. The accepted delivery remains in [provenance](../provenance/components/ProbabilityFoundations/delivery/paper.tex).

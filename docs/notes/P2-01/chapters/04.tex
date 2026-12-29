@@ -1,0 +1,1420 @@
+\chapter{The Heat Equation and Parabolic Energy}
+\label{chap:heat}
+
+We use the sign convention
+\[
+  P=\partial_t-\Delta,\qquad
+  \Delta=\sum_{j=1}^n\partial_{x_j}^2,\qquad n\geq 1.
+\]
+For an elliptic realization denoted by \(B\geq0\) the evolution
+equation is \(u'+Bu=f\), so the semigroup generator is \(-B\).
+A time-dependent function satisfying \(Pu=0\) is called caloric.
+Integrals taking values in a Banach space are Bochner integrals.
+
+\section{The heat kernel and the Cauchy problem}
+\label{pde:H01}
+
+\mgSet{\mgFlag{065}\mgRule Normalization and derivatives of the heat kernel\\*\mgFlag{066}\mgRule The causal heat distribution\\*\mgFlag{067}\mgRule The heat semigroup}
+\begin{theorem}[Gaussian kernel]\label{pde:heat-gaussian}
+%
+For \(t>0\) define
+\[
+ K_t(x)=(4\pi t)^{-n/2}\exp\bigl(-|x|^2/(4t)\bigr).
+\]
+Then \(K\) is smooth in space and positive time together,
+\(K_t\geq0\), \(\int_{\mathbb R^n}K_t=1\),
+\(\partial_tK_t=\Delta K_t\), and \(K_t*K_s=K_{t+s}\) for \(s,t>0\).
+The locally integrable function \(\Gamma(x,t)=K_t(x)\) for \(t>0\),
+extended by zero for \(t\leq0\), satisfies \(P\Gamma=\delta_{(0,0)}\)
+in distributions. The operators \(S(t)g=K_t*g\), with \(S(0)g=g\),
+give a strongly continuous contraction semigroup on
+\(L^p(\mathbb R^n)\) for \(1\leq p<\infty\).
+They are also contractions on \(L^\infty\).
+For bounded continuous \(g\), \(S(t)g\to g\) locally uniformly
+as \(t\downarrow0\), and the convergence is uniform on \(\mathbb R^n\)
+if \(g\) is bounded and uniformly continuous.
+\end{theorem}
+
+\begin{proof}\mgWork{065}
+The squared norm is polynomial and the powers and exponential
+in the formula are smooth for \(t>0\), giving joint smoothness.
+The one-dimensional Gaussian integral is obtained by squaring it and
+integrating in polar coordinates on \(\mathbb R^2\).
+Applying it in each coordinate proves the mass identity.
+Differentiation gives
+\[
+ \partial_tK_t(x)
+   =\left(-\frac{n}{2t}+\frac{|x|^2}{4t^2}\right)K_t(x)
+   =\Delta K_t(x).
+\]
+For the convolution, complete the square using
+\[
+ \frac{|x-y|^2}{t}+\frac{|y|^2}{s}
+ =\frac{t+s}{ts}\left|y-\frac{s}{t+s}x\right|^2
+     +\frac{|x|^2}{t+s}.
+\]
+The same Gaussian integral gives the normalizing factor of \(K_{t+s}\).
+The scaling \(K_t(x)=t^{-n/2}K_1(x/\sqrt t)\) implies that the mass
+outside every fixed open ball containing zero tends to zero. In particular
+\(\int K_\varepsilon(x)\varphi(x,\varepsilon)\,dx
+\to\varphi(0,0)\) for a compactly supported smooth space-time test.
+\mgWork{066}Integrating by parts in \(t\) from \(\varepsilon\) onwards and in space,
+\[
+ \int_\varepsilon^\infty\int_{\mathbb R^n}
+     K_t(x)(-\partial_t\varphi(x,t)-\Delta\varphi(x,t))\,dx\,dt
+   =\int_{\mathbb R^n}K_\varepsilon(x)\varphi(x,\varepsilon)\,dx .
+\]
+The integral over \(0<t<\varepsilon\) is bounded by \(\varepsilon\)
+times the supremum of the differentiated test. This proves the
+distributional assertion and local integrability follows from the
+mass identity.
+
+\leavevmode\mgWork{067}\ignorespaces On raw scalar functions the convolution formula is
+\(\int K_t(x-y)g(y)\,dy\), assigning zero to an undefined
+integral. The flow uses this formula only for \(t>0\), and at
+\(t=0\) returns \(g\) itself. For real or complex
+\(g\in L^p\), \(1\le p\le\infty\), each positive-time convolution is
+absolutely convergent at every point by H\"older's inequality,
+since \(K_t\) belongs to every conjugate space, and changing
+the representative on a null set leaves this value unchanged.
+Tonelli gives for the iterated convolution with \(|g|\) the
+finite value \((K_{t+s}*|g|)(x)\). Thus Fubini proves
+\(S(t)S(s)=S(t+s)\) in every case including \(p=\infty\).
+At zero use the identity operator.
+Young's inequality proves contraction, including \(p=\infty\).
+For \(p<\infty\),
+\[
+ \|S(t)g-g\|_p
+  \leq \int_{\mathbb R^n}K_t(y)\|g(\cdot-y)-g\|_p\,dy .
+\]
+Translations are norm continuous on \(L^p\), by density of compactly
+supported smooth functions and the translation isometry. Split the
+integral into a small ball, on which the integrand norm is small, and
+its complement, on which it is at most \(2\|g\|_p\). The vanishing
+tail mass proves convergence at zero, and contraction and the
+semigroup law then give continuity at every time. For bounded
+continuous \(g\), on each compact set uniform continuity on its
+fixed compact neighborhood gives the same small-ball argument
+pointwise and uniformly in that set. Global uniform continuity
+permits the argument uniformly in all of space. The two
+bounded continuous recovery estimates first apply to
+real data. For complex data apply them separately to the
+real and imaginary parts, adding the two uniform errors.
+The everywhere convergence of each convolution integral
+at positive time, beyond the a.e. assertion for \(L^p\)
+classes, is also used in \mgSee{070}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Classical Cauchy solution on the whole space]\label{pde:heat-cauchy}\mgFlag{069}\mgRule
+%
+Let \(T>0\), \(g\in C_b(\mathbb R^n)\), and
+\(f\in C([0,T];C_b^2(\mathbb R^n))\), where the latter space has the
+supremum norms of the function and its derivatives through order two.
+Then
+\[
+ u(t,x)=S(t)g(x)+\int_0^t S(t-s)f(s)(x)\,ds
+ \qquad (0<t\leq T)
+\]
+is continuous up to \(t=0\), has \(u(0,x)=g(x)\), and satisfies
+\(Pu=f\) classically for \(0<t\leq T\), with a left derivative at \(T\).
+It is the unique such solution bounded on \(\mathbb R^n\times[0,T]\).
+\end{theorem}
+
+\begin{proof}\mgWork{069}
+Here \(g,f\) are real. A member of \(C_b^2\) can equivalently
+be given by its three bounded continuous fields, the second
+being the differential of the first and the third that of the
+second. At zero the formula returns \(g\) algebraically by
+the identity action and the empty integral, for arbitrary
+initial functions, even in dimension zero.
+The initial-data term is smooth for \(t>0\) by differentiation
+under the Gaussian integral and solves the homogeneous equation.
+It has the asserted initial values by Theorem~\ref{pde:heat-gaussian}.
+Write \(v(t)\) for the integral term. Its absolute value is at most
+\(t\sup_s\|f(s)\|_\infty\). Passing the spatial derivatives to \(f\)
+is allowed by their uniform bounds. In particular
+\(\Delta v(t)=\int_0^t S(t-s)\Delta f(s)\,ds\).
+For \(r>0\), \(\partial_r S(r)f(s)=S(r)\Delta f(s)\), by the
+kernel equation and integration by parts. The decay of the kernel and
+bounded derivatives of \(f\) make the spatial boundary terms tend to
+zero on expanding balls, or one can use smooth cutoffs.
+This derivative is bounded uniformly by \(\sup_s\|\Delta f(s)\|_\infty\).
+It permits differentiation in \(t\) under the integral away from its
+upper endpoint, then across the endpoint by dominated convergence.
+The endpoint contributes \(f(t)\), since \(S(r)f(s)\to f(t)\) locally
+uniformly as \((r,s)\to(0,t)\). Thus \(v_t=\Delta v+f\).
+The same bounds and local uniform convergence give continuity of all
+derivatives needed in the equation, including the one-sided endpoint.
+
+For uniqueness let \(w\) be the bounded difference of two solutions.
+Only equality of initial values and of sources is needed in
+this comparison, without separate regularity hypotheses on
+those common data.
+For \(\epsilon>0\) put
+\(w_\epsilon=w-\epsilon(1+|x|^2+2nt)\). The subtracted function is
+caloric. On the bottom \(w_\epsilon<0\), and for each sufficiently
+large \(R\) the same holds on \(\partial B_R\times[0,T]\), by the
+boundedness of \(w\). The bounded-cylinder maximum principle
+of Section~\ref{pde:H03} gives \(w_\epsilon\leq0\) on that cylinder.
+Every fixed point lies in one of these cylinders. Let
+\(\epsilon\downarrow0\) and then apply the argument to \(-w\).
+\end{proof}
+
+These are the Gaussian representation and uniqueness in a bounded
+growth class. The norm statement at the initial time on \(L^p\) is
+independent of the classical spatial continuity assumptions.
+See \cite[\S\S 2.3.1 and 2.3.3]{Evans},
+\cite[Chapter 6, \S 2]{TaylorI}, and the heat semigroup in \cite{D16}.
+
+\section{Smoothing and local estimates for caloric distributions}
+\label{pde:H02}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Heat smoothing]\label{pde:heat-lp-smoothing}\mgFlag{070}\mgRule
+%
+Let \(1\leq p\leq q\leq\infty\), \(g\in L^p(\mathbb R^n)\), let
+\(\alpha\) be a spatial multi-index, and let \(j\geq0\) be an integer.
+The function \(S(t)g\) has a smooth representative for \(t>0\), and
+\[
+ \bigl\|\partial_t^j D_x^\alpha S(t)g\bigr\|_{q}
+ \leq C(n,\alpha,j,p,q)\,
+ t^{-j-|\alpha|/2-(n/2)(1/p-1/q)}\|g\|_p .
+\]
+Here \(1/\infty=0\). The time derivatives agree with the corresponding
+powers of \(\Delta\).
+\end{theorem}
+
+\begin{proof}\mgWork{070}
+Repeated differentiation writes
+\(\partial_t^jD_x^\alpha K_t(x)\) as
+\(t^{-n/2-j-|\alpha|/2}\) times a polynomial in \(x/\sqrt t\)
+multiplied by a fixed Gaussian in that variable.
+In particular for each fixed \(t>0\) this is a Schwartz
+function of space, since further derivatives have the same
+structure. Every positive power of its absolute value is
+integrable, even for exponents below one. The spatial
+Schwartz and membership assertions and absolute convergence
+of the positive-time convolution include dimension zero,
+where the space has one point of mass one. Exponent zero in
+the membership convention places no size restriction.
+Thus its \(L^r\) norm is at most
+\[
+ C\,t^{-j-|\alpha|/2-(n/2)(1-1/r)}\qquad(1\leq r\leq\infty).
+\]
+On a compact range of positive times and of evaluation points, all
+differentiated kernels are dominated by a polynomial times a
+Gaussian in the integration variable. That majorant belongs to
+the conjugate space of \(L^p\), including both endpoints.
+It justifies differentiation and continuity pointwise.
+Explicitly,
+\(\partial_t^j D_x^\alpha S(t)g=
+(\partial_t^j D_x^\alpha K_t)*g
+=\Delta^j D_x^\alpha S(t)g\)
+pointwise. For \(j=|\alpha|=0\), \(p=q\), the constant is one
+by the mass formula.
+Now apply Young's inequality with \(1+1/q=1/p+1/r\).
+The equality of time and Laplace derivatives follows by differentiating
+the kernel identity. Compare \cite[\S\S 2.3.1 and 2.3.3]{Evans}
+and the convolution estimates of \cite[unit 021]{P102}.
+\end{proof}
+
+\mgSet{\mgFlag{071}\mgRule Interior regularity of caloric distributions\\*\mgFlag{072}\mgRule A local bound for heat derivatives}
+\begin{theorem}[Interior caloric regularity and scaling]\label{pde:heat-local}
+%
+Let \(u\) be a distribution on an open set \(\mathcal O\subset\mathbb
+R^n\times\mathbb R\) and \(Pu=0\) on \(\mathcal O\). Then \(u\) is
+represented there by a smooth caloric function. If
+\(\overline B_r(x_0)\times[t_0-r^2,t_0]\subset\mathcal O\), then
+\[
+ |\partial_t^j D_x^\alpha u(x_0,t_0)|
+ \leq C(n,\alpha,j)\,r^{-n-2-|\alpha|-2j}
+       \int_{t_0-r^2}^{t_0}\int_{B_r(x_0)} |u(y,s)|\,dy\,ds .
+\]
+The estimate holds in particular at each point of a smaller cylinder
+when a larger cylinder is compactly contained in \(\mathcal O\),
+by choosing a common admissible radius at all those points.
+\end{theorem}
+
+\begin{proof}\mgWork{071}
+Fix a smooth compactly supported cutoff \(\chi\) on \(\mathcal O\)
+equal to one near the point to be studied. Extend \(\chi u\) by zero.
+The compact support of this factor permits convolution with
+\(\Gamma\), and the differentiation rule for convolution gives
+\[
+ \chi u=(P\Gamma)*(\chi u)=\Gamma*P(\chi u),\qquad
+ P(\chi u)=(\chi_t+\Delta\chi)u
+                    -2\sum_i\partial_{x_i}\bigl((\partial_{x_i}\chi)u\bigr).
+\]
+The second identity follows from the distributional product rule
+and \(Pu=0\). Its right side is supported where \(\chi\) varies,
+away from a neighborhood of the point. The causal kernel is smooth
+off the space-time origin, including across \(t=0\) at \(x\ne0\):
+all its derivatives there tend to zero from the positive side by
+Gaussian decay. In a smaller neighborhood the convolution can
+therefore be evaluated by applying the compactly supported
+distribution to a smooth translate of this kernel, after multiplying
+by a cutoff equal to one near the distribution's support.
+Differentiation of those smooth tests proves smoothness of the
+convolution there.
+To check the representation, write \(F=P(\chi u)\) and choose
+a cutoff \(\eta=1\) near \(\supp F\) supported away from the
+smaller neighborhood. For a test \(\varphi\) there the
+convolution pairing becomes
+\[
+ \left\langle F(y),\eta(y)\int\Gamma(z-y)\varphi(z)\,dz\right\rangle
+ =\int\langle F(y),\eta(y)\Gamma(z-y)\rangle\varphi(z)\,dz .
+\]
+Here \(y,z\) denote space-time points. One may list time
+as coordinate zero by permuting coordinates, with unit
+absolute Jacobian. The integral passes through the pairing
+because Riemann sums converge with every derivative uniformly
+on a fixed compact test support, by smoothness on the separated
+product. These local representatives agree on overlaps since
+a continuous function defining the zero distribution vanishes
+everywhere. They glue to a smooth representative, real for
+real \(u\), and the same observation applied to its image
+under \(P\) proves the pointwise equation.
+
+\mgWork{072}For the estimate, translate the point to the origin and use the
+parabolic rescaling \(x=rX,\ t=r^2s\). It suffices to estimate at
+the center for \(r=1\). Take a product cutoff supported in
+\(B_1(0)\) and at times later than \(-1\), equal to one on
+\(B_{1/2}(0)\times[-1/4,0]\) and in a neighborhood above time zero.
+The compact containment in the hypothesis permits the latter
+extension, possibly with a short positive-time cutoff. Terms at
+positive times make no contribution by causality, and the
+positive-time cutoff may be disregarded when bounding the
+convolution at time zero. At past times, derivatives of the cutoff
+are supported where \(|y|\geq1/2\) or \(-s\geq1/4\). Move the
+derivatives in the divergence term to the kernel. The derivatives
+of the kernel on these compact separated sets have finite bounds,
+and the fixed spatial and past-time cutoffs have bounded derivatives.
+This gives the estimate with \(r=1\). Rescaling the derivative and
+the space-time integral proves the displayed powers of \(r\).
+Indeed the rescaled left derivative carries
+\(r^{2j+|\alpha|}\) and the rescaled integral \(r^{-n-2}\).
+The integral is finite by continuity on the closed cylinder.
+In fact the slice and iterated integrability and the common
+radius argument alone require no equation, even for zero
+spatial dimension. Nonpositive radii give empty open spatial
+balls.
+For any compact \(K\subset\mathcal O\) choose a uniform positive
+neighborhood width inside \(\mathcal O\) and take \(r+r^2\)
+below it, giving a common radius for all centers in \(K\).
+For \(K=\varnothing\) any radius works. This includes the
+closure of a smaller cylinder. For a classical caloric function
+the cutoff identity applies directly and that function already
+represents its distribution.
+See \cite[\S 2.3.3]{Evans} and the compact-support convolution rules
+of \cite[units 087 and 091]{P102}.
+\end{proof}
+
+
+\section{The classical parabolic maximum principle}
+\label{pde:H03}
+
+For a bounded nonempty open set \(\Omega\) and \(T>0\), the parabolic
+boundary of \(\Omega\times(0,T]\) is
+\[
+ \partial_p Q_T=(\bar\Omega\times\{0\})
+                 \cup(\partial\Omega\times[0,T]).
+\]
+In particular the top over interior spatial points is a time at
+which the comparison can be made.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Classical maximum and comparison]\label{pde:heat-classical-maximum}\mgFlag{068}\mgRule
+%
+Let \(a^{ij},b^i,c\) be continuous real coefficients on
+\(\Omega\times(0,T]\), with \(a\) symmetric uniformly positive
+definite and \(c\leq0\). If
+\(u\in C^{2,1}(\Omega\times(0,T])\cap C(\bar\Omega\times[0,T])\) and
+\[
+ Lu:=u_t-\sum_{i,j}a^{ij}u_{ij}-\sum_i b^i u_i-cu\leq0 ,
+\]
+then
+\[
+ \max_{\bar\Omega\times[0,T]}u
+     \leq \max\bigl(0,\max_{\partial_p Q_T}u\bigr).
+\]
+When \(c=0\) the outer maximum with zero can be dropped.
+If \(Lu\leq Lv\) and \(u\leq v\) on the parabolic boundary, then
+\(u\leq v\) everywhere. In particular classical solutions with
+the same source, initial values, and lateral values are unique.
+\end{theorem}
+
+\begin{proof}\mgWork{068}
+Let \(M=\max(0,\max_{\partial_p Q_T}u)\), or take the boundary
+maximum alone when \(c=0\). The function \(w=u-M-\epsilon t\)
+satisfies \(Lw\leq -\epsilon+cM+c\epsilon t\leq-\epsilon\).
+It is nonpositive on the parabolic boundary. If it were positive
+somewhere, compactness would give a positive maximum at a spatial
+interior point at positive time. Its spatial gradient there is
+zero and its Hessian is negative semidefinite. At an interior
+time the time derivative is zero, and at the top its left
+derivative is nonnegative. Thus \(Lw\geq0\) at the point, since
+\(c\leq0\) and \(w>0\). This is a contradiction. Letting
+\(\epsilon\downarrow0\) gives the bound. Apply it to \(u-v\),
+and then to the opposite difference for uniqueness.
+\end{proof}
+
+The proof uses values of the coefficients only at the candidate
+maximum. In particular continuity up to the lateral boundary is
+required of \(u\), while the pointwise differential inequality is
+imposed only at interior spatial points. See
+\cite[\S 7.1.4]{Evans}, \cite[\S 4.4]{RR}, and
+\cite[Chapter II, \S 1]{Lieberman}.
+
+\section{Heat balls, strong maximum, and Harnack}
+\label{pde:H04}
+
+\mgSet{\mgFlag{073}\mgRule The heat-ball mean value}
+\begin{definition}[Heat ball]
+For \(r>0\) and \(z_0=(x_0,t_0)\), set
+\[
+ E_r(z_0)=\{(y,s):s<t_0,\ K_{t_0-s}(x_0-y)>r^{-n}\}.
+\]
+Its top point is \(z_0\). A closure taken in space-time
+includes that point. The set is open by strict inequality
+and continuity at positive elapsed time. Openness alone
+holds for any constant threshold, hence also for any real
+radius with a totalized integer power (reciprocal zero at
+zero), even in dimension zero. The normalized weight below
+is nonnegative wherever defined for positive radius, with
+value zero assigned at elapsed time zero.
+By classical caloricity on a set we mean continuity there
+of the function and its time and first two spatial derivatives,
+with ordinary differentiability in time and twice continuous
+differentiability in space at each point and the heat equation
+there.
+\end{definition}
+
+\begin{theorem}[Heat-ball mean-value formula]\label{pde:heat-ball} {\small\sffamily\color{MGgreen}\mgSee{073}.}\enspace
+%
+Suppose \(u\) is caloric on a space-time neighborhood of
+\(\overline{E_r(x_0,t_0)}\), or is classical at the points of
+this closure with \(Pu=0\) at times \(s<t_0\) and continuous
+up to the top point.
+Then
+\[
+ u(x_0,t_0)=\frac{1}{4r^n}\iint_{E_r(x_0,t_0)}
+       u(y,s)\frac{|x_0-y|^2}{(t_0-s)^2}\,dy\,ds .
+\]
+In particular the weight with the prefactor shown has total mass one.
+\end{theorem}
+
+\begin{proof}\mgWork{073}
+Write \(\tau=t_0-s\) and \(G(y,s)=K_\tau(x_0-y)\).
+It satisfies \(G_s+\Delta_y G=0\) for \(s<t_0\).
+Fix \(c>r^{-n}\) and let \(B_c(s)=\{y:G(y,s)>c\}\).
+For \(0<\tau<\tau_c=c^{-2/n}/(4\pi)\), this slice is a ball
+of radius
+\[
+ \rho_c(\tau)=\bigl(4\tau\log((4\pi\tau)^{-n/2}/c)\bigr)^{1/2}.
+\]
+For \(\tau\geq\tau_c\) the slice is empty.
+The same slice description holds at \(c=r^{-n}\). Then
+\(0<\tau<r^2/(4\pi)\), and with \(a=4\pi\tau/r^2\) the
+squared radius is \(nr^2 a\log(1/a)/(2\pi)\). Thus it is
+bounded by \(C_n r^2\) and tends to zero at both ends.
+The closure is compact with unique top point \(z_0\), so
+\(u\) is bounded on it. Working at the strict inner levels
+puts every closed slice away from the outer boundary on
+compact subintervals of \(0<\tau<\tau_c\).
+Since \(G=c\) on the moving sphere, the boundary-motion term in
+differentiating \(\int_{B_c(s)}u(G-c)\) vanishes.
+Using \(u_s=\Delta_y u\) and the adjoint equation gives
+\[
+ \frac{d}{ds}\int_{B_c(s)}u(G-c)\,dy
+ =\int_{\partial B_c(s)}
+       \bigl((G-c)\partial_\nu u-u\,\partial_\nu G\bigr)\,d\sigma
+ =\int_{\partial B_c(s)}u\,|\nabla_y G|\,d\sigma .
+\]
+The identity follows from differentiating the radial integral and
+then applying the divergence theorem to
+\((G-c)\nabla u-u\nabla G\).
+At the earlier limiting time \(t_0-\tau_c\) the spatial volume
+tends to zero and the integrand is bounded.
+At the top \(s\uparrow t_0\) the radius tends to zero, whereas
+\(\rho_c(\tau)/\sqrt\tau\to\infty\). Hence the Gaussian mass of
+the slice tends to one. Continuity at \(z_0\) shows that the
+\(uG\) term tends to \(u(z_0)\), and the \(cu\) term tends to zero.
+Integrating the derivative identity with both time endpoints
+truncated and then taking these limits gives
+\[
+ u(z_0)=\int_{t_0-\tau_c}^{t_0}
+           \int_{\partial B_c(s)}u(y,s)|\nabla_y G(y,s)|\,d\sigma\,ds .
+\]
+For \(u=1\) this gives a positive integral equal to one.
+For a bounded \(u\) on the given heat ball it therefore also
+justifies absolute convergence of the flux integral.
+
+Multiply by \(c^{-2}\) and integrate over \(c>r^{-n}\).
+The omitted single level has measure zero.
+The left side becomes \(r^n u(z_0)\).
+On each spatial ray at a fixed \(s\) make the change of variable
+\(c=G(x_0+\rho\omega,s)\), with
+\(|dc/d\rho|=|\nabla_y G|\) and sphere element
+\(\rho^{n-1}d\omega\). This also applies in dimension one, where
+the two rays are counted. Changing integration order is justified
+by the constant-function computation and boundedness of \(u\).
+The right side becomes
+\[
+  \iint_{E_r(z_0)}u\,\frac{|\nabla_y G|^2}{G^2}\,dy\,ds
+   =\frac14\iint_{E_r(z_0)}u\,\frac{|x_0-y|^2}{(t_0-s)^2}\,dy\,ds .
+\]
+This proves the formula and its normalization.
+In particular Tonelli for the constant function proves that
+the normalized nonnegative weight is integrable, and hence so
+is its product with every bounded function measurable up
+to a null set on the heat ball. Removing the constant
+prefactor does not change integrability.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Strong maximum principle for the heat equation]\label{pde:heat-strong-maximum}\mgFlag{074}\mgRule
+%
+Let \(\Omega\) be connected, and let \(u\) be caloric on
+\(\Omega\times(0,T]\), continuous there with the one-sided
+convention at \(T\). In fact it suffices to assume caloricity
+for \(0<t<T\) and continuity through \(T\). If \(u\leq M\) and
+\(u(x_0,t_0)=M\) at \(x_0\in\Omega,\ 0<t_0\leq T\),
+then \(u=M\) throughout \(\Omega\times(0,t_0]\).
+The minimum statement follows by changing the sign.
+\end{corollary}
+
+\begin{proof}\mgWork{074}
+At a maximum point, apply Theorem~\ref{pde:heat-ball} to \(M-u\)
+in a sufficiently small heat ball. Such a radius exists by
+the preceding spatial \(C_n r\) and temporal \(r^2/(4\pi)\)
+bounds and openness of \(\Omega\). The difference is nonnegative and has
+weighted integral zero. The weight is positive except on a
+space-time line of measure zero, so continuity gives \(u=M\)
+on the entire heat ball.
+
+Consider any straight space-time segment inside the cylinder
+starting at such a point and ending at an earlier positive time.
+For backward time difference \(\tau\) the spatial displacement
+along the segment is \(O(\tau)\), whereas
+\(\rho_c(\tau)/\tau\to\infty\). Thus the backward part of the
+segment sufficiently near the point lies in a small heat ball
+and consists of maximum points. Take the infimum of times down
+to which the segment consists of maximum points. Continuity
+gives equality at that infimum, and another heat ball extends
+it further unless the segment's endpoint has been reached.
+
+A connected open subset of \(\mathbb R^n\) is polygonally
+connected, since the set of points reachable by polygonal
+paths is both relatively open and relatively closed.
+Given \(x\in\Omega\) and \(0<t<t_0\), distribute the elapsed
+time among the finitely many segments of a polygonal path from
+\(x_0\) to \(x\), with strictly decreasing times at the vertices.
+When \(x=x_0\) take a vertical segment instead.
+The segment argument gives \(u(x,t)=M\). Let \(t\uparrow t_0\)
+for the final time slice.
+\end{proof}
+
+The heat-ball formula and its backward propagation agree with
+the conclusions of \cite[\S\S 2.3.2--2.3.3]{Evans}.
+For Harnack below we give a kernel proof for constant coefficients.
+
+\mgSet{\mgFlag{075}\mgRule The Dirichlet heat kernel on a cube\\*\mgFlag{076}\mgRule Comparison on nested cubes\\*\mgFlag{077}\mgRule The local parabolic Harnack inequality}
+\begin{theorem}[Local parabolic Harnack inequality]\label{pde:heat-harnack}
+%
+Let \(u\) be nonnegative and caloric on \(\Omega\times(0,T)\).
+If \(V\) is nonempty and connected, with
+\(\bar V\) compact and contained in \(\Omega\), and
+\(0<t_1<t_2<T\), then
+\[
+ \sup_{x\in V}u(x,t_1)\leq C\inf_{y\in V}u(y,t_2).
+\]
+The constant depends on \(n,\Omega,V,t_1,t_2\), independently of \(u\).
+\end{theorem}
+
+\begin{proof}\mgWork{075}
+First consider an open cube \(Q\) whose closure lies in
+\(\Omega\). By translation let \(Q=(0,\ell)^n\).
+The Dirichlet heat kernel on this cube is
+\[
+ k_Q(\tau;x,y)=\left(\frac{2}{\ell}\right)^n
+ \sum_{\mathbf m\in\mathbb N_{\geq1}^n}
+   e^{-\pi^2|\mathbf m|^2\tau/\ell^2}
+   \prod_{j=1}^n\sin(m_j\pi x_j/\ell)\sin(m_j\pi y_j/\ell).
+\]
+For lower corner \(a\) translate each slot by \(-a\).
+The associated closed cube uses the intervals
+\([a_i,a_i+\ell]\), and its closed inner cube at margin
+\(\delta\) uses \([a_i+\delta,a_i+\ell-\delta]\).
+In zero-based indexing the frequency in each factor and
+in the eigenvalue is \(m_j+1\).
+The series and its differentiated series converge uniformly on
+all pairs of ambient spatial points when \(\tau\) stays in a compact positive
+interval. Indeed derivatives of total order \(k\) have summands
+bounded by \(C_k(1+|\mathbf m|)^{2k}e^{-c|\mathbf m|^2}\)
+there, summable by comparison with a product of Gaussian
+series. Translation of both arguments gives the kernel on a
+translated cube. A boundary point in either slot makes each
+term zero. The kernel integrates absolutely against any
+continuous datum on the closed cube at positive time.
+The sum is caloric in \((x,\tau)\) and has zero
+lateral boundary values. For \(g\in C_c^\infty(Q)\),
+\(v(x,\tau)=\int_Q k_Q(\tau;x,y)g(y)\,dy\) converges uniformly
+to \(g\) on \(\overline Q\) as \(\tau\downarrow0\).
+Indeed the sine coefficients of \(g\) decay faster than any
+power by repeated integration by parts. The odd \(2\ell\)-periodic
+extension in each coordinate is smooth. Grouping opposite
+frequencies coordinate by coordinate gives exactly the sine
+series with the displayed normalization, since the squared
+norm of each single sine on \((0,\ell)\) is \(\ell/2\).
+For completeness, take products of the one-dimensional
+Fej\'er kernels of \cite[unit 037]{P102}, scaled to this period.
+These are nonnegative of mass one. Outside any small box
+around the periodic origin, their mass is at most the sum
+of the one-coordinate tail masses, tending to zero. Uniform
+continuity thus gives uniform recovery by these means.
+Absolute summability of the coefficients and convergence
+of the Fej\'er factors to one give the same uniform limit
+for the unweighted series. The heat factors are also bounded
+by one and tend to one, proving the claimed initial convergence.
+%
+%
+%
+%
+%
+
+By Theorem~\ref{pde:heat-classical-maximum}, \(g\geq0\)
+implies \(v\geq0\). Testing against nonnegative smooth \(g\)
+supported near each point and using continuity of the kernel
+shows \(k_Q\geq0\).
+For fixed \(y\in Q\), \(k_Q(\tau;x,y)\) is strictly positive
+at every \(x\in Q\) and every \(\tau>0\).
+Otherwise Corollary~\ref{pde:heat-strong-maximum}, applied to the
+negative of the kernel on a cylinder starting at any smaller
+positive time, would force zero on preceding slices.
+But its integral against the positive first sine mode
+\(\phi_1(x)=\prod_j\sin(\pi x_j/\ell)\) equals
+\(e^{-n\pi^2\tau/\ell^2}\phi_1(y)>0\) by orthogonality.
+This proves strict positivity, and compactness then gives a
+positive lower bound when \(x,y\) stay in a compact inner cube
+and \(\tau\) stays in a compact positive interval.
+The two compact spatial sets may differ. Take the minimum
+on their product with the time interval, or any positive
+bound if that product is empty.
+
+\mgWork{076}Fix nested cubes \(Q^*\Subset Q'\Subset Q\), a time increment
+\(\delta>0\), and \(r>0\) with \(r^2<t_1\) and
+\(B_r(x)\subset Q'\) for all \(x\in Q^*\).
+For \(t\geq t_1,\ t+\delta\leq t_2\) and
+\(s\in[t-r^2,t]\), comparison on \(Q\times[s,t+\delta]\) gives
+\[
+ u(y,t+\delta)\geq \int_Q k_Q(t+\delta-s;y,z)u(z,s)\,dz .
+\]
+The same comparison holds for every \(0<s<q<T\), replacing
+\(t+\delta\) by \(q\), and all \(y\in\bar Q\).
+To see this without imposing a compatibility condition at the
+initial edge, first use initial data
+\(g_m=\eta_m u(\cdot,s)\) with \(0\leq\eta_m\leq1\) smooth,
+compactly supported in \(Q\), and \(\eta_m\to1\) pointwise.
+Indeed \(s\) is an interior time, so
+Theorem~\ref{pde:heat-local} makes \(u(\cdot,s)\) smooth
+there and \(g_m\) is an admissible smooth compact datum.
+The solution with those data has zero lateral values and
+initial values bounded by \(u\). Apply comparison and pass to
+the limit by boundedness of \(u(\cdot,s)\) on \(\bar Q\).
+For \(y\in Q^*,z\in Q'\) and
+\(\tau=t+\delta-s\in[\delta,\delta+r^2]\), the kernel lower
+bound is some \(m>0\). Thus for \(x,y\in Q^*\),
+\[
+ \int_{t-r^2}^t\int_{B_r(x)}u(z,s)\,dz\,ds
+ \leq r^2 m^{-1}u(y,t+\delta).
+\]
+Since \(\bar B_r(x)\subset\overline{Q'}\subset\Omega\)
+and \(t-r^2>0\), the entire closed cylinder is admissible.
+The number \(m\) is taken using \(\overline{Q^*}\) and
+\(\overline{Q'}\), so it depends only on the cubes, \(n,r,\delta\).
+The center estimate of Theorem~\ref{pde:heat-local} gives
+\(u(x,t)\leq C(n)r^{-n}m^{-1}u(y,t+\delta)\).
+
+\mgWork{077}Finally cover \(V\) by finitely many inner cubes \(Q_j^*\)
+with larger cubes \(Q_j\) compactly contained in \(\Omega\).
+Such a cover exists by compact containment, and each inner
+cube can be chosen to meet \(V\).
+Join two indices when their inner cubes intersect in \(V\).
+This finite graph is connected, since a separation of the
+vertices would separate \(V\) into two relatively open sets.
+If the cover has \(N\) cubes, take
+\(\delta=(t_2-t_1)/N\).
+For \(x,y\in V\), follow a path of cubes between a cube
+containing \(x\) and one containing \(y\). Choose intermediate
+points in their successive overlaps. At most \(N\) one-cube
+inequalities are needed, and any unused time steps can repeat
+\(y\) in its final cube. A common bound on the finitely many
+one-cube constants gives \(u(x,t_1)\leq C u(y,t_2)\).
+With \(C_j\) the individual bounds one can take
+\(C=\max(1,C_1,\ldots,C_N)^N\), independent of \(u,T\).
+Both slices are bounded on \(\bar V\) by continuity. Thus
+on the nonempty set \(V\) the supremum and infimum are finite.
+Take the supremum in \(x\) first and then the infimum in \(y\).
+The overlap argument used only relative openness in \(V\).
+\end{proof}
+
+This is the constant-coefficient interior Harnack theorem.
+The time order in the conclusion is essential to the positivity
+argument. For the broader classical formulation see
+\cite[\S 7.1.4, Theorem 10]{Evans}.
+
+
+\section{Weak evolution on a Hilbert triple}
+\label{pde:H05}
+
+Fix \(T>0\).
+Let \(V\hookrightarrow H\) be a dense continuous injection of real
+Hilbert spaces. Identify \(H\) with a subspace of \(V'\) through
+\(\langle h,v\rangle=(h,v)_H\).
+The energy space on \((0,T)\) consists of
+\(u\in L^2(0,T;V)\) with distributional time derivative
+\(u'\in L^2(0,T;V')\). We always use its unique continuous
+\(H\)-representative from Section~\ref{pde:C06}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Coercive and G{\aa}rding parabolic forms]\label{pde:parabolic-form}\mgFlag{078}\mgRule
+%
+For \(0<t<T\), let \(a_t:V\times V\to\mathbb R\) be bilinear,
+write \(\langle A(t)v,w\rangle=a_t(v,w)\), and assume that
+\(t\mapsto A(t)v\) is strongly measurable in \(V'\) for each \(v\).
+Suppose, with a common exceptional null set independent of \(v,w\),
+\[
+ |a_t(v,w)|\leq M\|v\|_V\|w\|_V,\qquad
+ a_t(v,v)\geq\alpha\|v\|_V^2-c_0\|v\|_H^2,\qquad
+ \alpha>0,\quad c_0\geq0 .
+\]
+For \(u_0\in H\) and \(f\in L^2(0,T;V')\) there exists a unique
+\(u\) in the energy space such that
+\[
+ u'+A(t)u=f\quad\text{in }V'\text{ almost everywhere},
+ \qquad u(0)=u_0 .
+\]
+For all \(0\leq t\leq T\) it satisfies
+\[
+ \frac12\|u(t)\|_H^2+\int_0^t a_s(u(s),u(s))\,ds
+ =\frac12\|u_0\|_H^2+\int_0^t\langle f(s),u(s)\rangle\,ds .
+\]
+In particular
+\[
+ \sup_{0\leq t\leq T}\|u(t)\|_H^2+
+ \|u\|_{L^2(0,T;V)}^2+\|u'\|_{L^2(0,T;V')}^2
+ \leq C\bigl(\|u_0\|_H^2+\|f\|_{L^2(0,T;V')}^2\bigr),
+\]
+where \(C\) depends only on the form bounds and \(T\).
+The autonomous bounded coercive case is obtained with \(c_0=0\)
+and \(a_t=a\). In a separable triple, scalar measurability of
+\(a_t(v,w)\) implies the stated strong measurability.
+\end{theorem}
+
+\begin{proof}\mgWork{078}
+Set the forms to zero on the common exceptional set. We use
+strong measurability up to null sets separately for each
+vector, without any measurability in operator norm.
+The map \(v(\cdot)\mapsto A(\cdot)v(\cdot)\) is bounded from
+\(L^2(0,T;V)\) to \(L^2(0,T;V')\). For simple functions this follows
+directly from strong measurability and the uniform bound, and
+approximation by simple functions gives the assertion in general.
+When \(V\) is separable, identify \(V'\) with \(V\) by its Riesz map.
+The finite orthogonal expansions of the representative of \(A(t)v\)
+in a countable orthonormal basis have measurable coefficients.
+Their pointwise norm limit is strongly measurable.
+Finite expansions suffice in finite dimension, with the
+empty sum in dimension zero.
+This justifies the last assertion.
+
+For a finite-dimensional subspace \(F\subset V\), let \(P_F\)
+be its orthogonal projection in \(H\) and solve
+\[
+ (u_F',v)_H+a_t(u_F,v)=\langle f,v\rangle\quad(v\in F),
+ \qquad u_F(0)=P_Fu_0 .
+\]
+In coordinates the mass matrix \(((v_i,v_j)_H)\) is invertible,
+since the injection into \(H\) is one-to-one. The resulting system
+has bounded measurable coefficient matrix and integrable forcing
+on the time interval. Its integral equation has an absolutely
+continuous solution: start with the time primitive of the forcing
+and the initial vector. Iterating the integral operator with the
+bounded matrix gives successive terms bounded in supremum norm
+by a fixed bound times \(C^kT^k/k!\). Thus the series converges
+uniformly and satisfies the integral equation. The same estimates
+on the difference prove uniqueness.
+
+Test the finite-dimensional equation with \(u_F(t)\), use the
+G{\aa}rding bound, and apply
+\(2ab\leq\alpha a^2+\alpha^{-1}b^2\) to the forcing. This gives
+\[
+ \frac{d}{dt}\|u_F\|_H^2+\alpha\|u_F\|_V^2
+       \leq 2c_0\|u_F\|_H^2+\alpha^{-1}\|f\|_{V'}^2.
+\]
+Multiplication by \(e^{-2c_0t}\) and integration bound the
+\(L^\infty(H)\) term uniformly in \(F\). Integrating the same
+inequality gives a uniform \(L^2(V)\) bound.
+
+Direct all finite-dimensional subspaces by inclusion.
+The bounded ball in the Hilbert space \(L^2(0,T;V)\) is
+weakly compact, so a subnet converges weakly to a function \(u\).
+For every fixed \(v\in V\), the subnet eventually contains
+\(v\) in its test space. Multiply the tested equation by
+a smooth \(\psi:[0,T]\to\mathbb R\) vanishing near \(T\),
+and integrate by parts:
+\[
+ -\int_0^T (u_F,v)_H\psi'\,dt
+ +\int_0^T a_t(u_F,v)\psi\,dt
+ =\int_0^T\langle f,v\rangle\psi\,dt+(u_0,v)_H\psi(0).
+\]
+Here \((P_Fu_0,v)_H=(u_0,v)_H\) whenever \(v\in F\).
+The terms on the left are continuous linear functionals on
+\(L^2(0,T;V)\), the form term by the bounded map proved above.
+Hence this identity passes to the weak limit.
+Taking \(\psi\) compactly supported inside the time interval shows
+\(u'=f-A(t)u\) as a \(V'\)-valued distribution. Indeed the
+vector-valued distribution paired with any \(v\in V\) vanishes,
+and these pairings separate \(V'\).
+Its right side is Bochner \(L^2(V')\).
+The Hilbert-triple trace result now gives a continuous
+\(H\)-representative. In the identity with \(\psi(0)\ne0\),
+integrating the tested limit equation in time with that
+representative replaces the boundary term by \((u(0),v)_H\).
+Density of \(V\) identifies \(u(0)=u_0\).
+
+The time energy identity from Section~\ref{pde:C06} justifies
+pairing the equation with \(u(t)\) and integrating to obtain the
+asserted equality. Both products are integrable by the
+\(L^2(V')\) and \(L^2(V)\) bounds and Cauchy--Schwarz.
+Applying to it the same differential inequality
+and integrating factor as above gives the first two norm bounds.
+The equation and the uniform bound on \(A(t)\) give the derivative
+bound. Explicitly, set
+\(D=e^{2c_0T}(\|u_0\|_H^2+\alpha^{-1}\|f\|_{L^2(V')}^2)\).
+The integrated weighted inequality yields
+\[
+ \|u(t)\|_H^2+\alpha\int_0^t\|u(s)\|_V^2\,ds\le D,\qquad
+ \|u'\|_{L^2(V')}^2\le2\|f\|_{L^2(V')}^2+2M^2 D/\alpha .
+\]
+Here the integrating factor on \([0,T]\) is at least
+\(e^{-2c_0T}\). These constants require only the stated
+bounds. Apply the norm bounds to the difference of two solutions
+with identical data to get uniqueness.
+\end{proof}
+
+Using a net in the spatial approximation lets the weak existence
+argument work for a general Hilbert triple. The time derivative
+bound follows from the limiting equation. No uniform estimate on
+the finite-dimensional \(H\)-projections as operators on \(V\)
+is needed. See \cite[\S 7.1.2]{Evans},
+\cite[\S\S 11.1.1--11.1.2]{RR}, and the parabolic forms in \cite{D16}.
+
+\section{Weak Dirichlet heat flow and weak comparison}
+\label{pde:H06}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The energy solution of the Dirichlet heat problem]\label{pde:heat-dirichlet-weak}\mgFlag{079}\mgRule
+%
+For \(T>0\) let \(\Omega\subset\mathbb R^n\) be bounded Lipschitz,
+\(u_0\in L^2(\Omega)\), and
+\(f\in L^2(0,T;H^{-1}(\Omega))\), with
+\(H^{-1}=(H^1_0)'\).
+There is a unique
+\[
+ u\in L^2(0,T;H^1_0(\Omega))\cap C([0,T];L^2(\Omega)),\qquad
+ u'\in L^2(0,T;H^{-1}(\Omega)),
+\]
+satisfying \(u(0)=u_0\) and the weak heat equation
+\[
+ \langle u'(t),v\rangle+
+      \int_\Omega\nabla u(t)\cdot\nabla v
+          =\langle f(t),v\rangle
+ \qquad(v\in H^1_0(\Omega))
+\]
+in \(H^{-1}\) almost everywhere. For every \(t\in[0,T]\),
+\[
+ \frac12\|u(t)\|_2^2+\int_0^t\|\nabla u(s)\|_2^2\,ds
+ =\frac12\|u_0\|_2^2+\int_0^t\langle f(s),u(s)\rangle\,ds .
+\]
+In particular the energy norms are bounded by the corresponding
+norms of the data. The lateral condition means zero Sobolev trace
+for almost every time, and the initial value is in \(L^2\).
+\end{theorem}
+
+\begin{proof}\mgWork{079}
+Take \(H=L^2(\Omega)\), \(V=H^1_0(\Omega)\), and
+\(a(v,w)=\int_\Omega\nabla v\cdot\nabla w\).
+The Poincar\'e inequality of Section~\ref{pde:E01} makes the
+gradient norm equivalent to the \(H^1\) norm on \(V\).
+The embedding is dense since it contains \(C_c^\infty(\Omega)\).
+It is continuous and injective in the full Sobolev norm, and
+the pivot sends \(h\in H\) to \(v\mapsto\int_\Omega hv\).
+With \(\|v\|_2\le C_P\|\nabla v\|_2\), the form bound is one
+and the coercivity constant is \((1+C_P^2)^{-1}\) in this norm.
+Theorem~\ref{pde:parabolic-form} gives the solution and the
+displayed equality. More explicitly, the dual norm for the
+gradient norm on \(V\) gives
+\[
+ |\langle f,u\rangle|
+     \leq \tfrac12\|\nabla u\|_2^2
+                       +\tfrac12\|f\|_{V'}^2.
+\]
+Using the equivalent \(H^1\) norm changes this bound by the
+Poincar\'e constant. The equality and this bound give the
+supremum and integrated energy estimates. The derivative estimate
+comes from the equation in \(V'\).
+The trace characterization of \(H^1_0\) gives the asserted
+lateral interpretation.
+This uses the physical \(H^{1/2}(\partial\Omega)\) trace,
+and \(u(0)\) is evaluated on the continuous \(H\)-representative.
+In particular with a constant chosen independently of the data,
+\[
+ \sup_t\|u(t)\|_2^2+\|u\|_{L^2(H^1_0)}^2+
+ \|u'\|_{L^2(H^{-1})}^2\le
+ C(\Omega,T)(\|u_0\|_2^2+\|f\|_{L^2(H^{-1})}^2).
+\]
+\end{proof}
+
+We next compare weak subsolutions without requiring their
+boundary traces individually to vanish. The positive part of
+their difference is the relevant zero-trace test.
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Time chain rule for an ordered trace]\label{pde:heat-positive-chain}\mgFlag{080}\mgRule
+%
+Let \(T>0\), \(\Omega\) be bounded Lipschitz and
+\(w\in L^2(0,T;H^1(\Omega))\cap C([0,T];L^2(\Omega))\), with
+distributional derivative \(w'\in L^2(0,T;H^{-1}(\Omega))\).
+If its Sobolev boundary trace is nonpositive almost everywhere
+in time and boundary measure, then
+\[
+ w_+\in L^2(0,T;H^1_0(\Omega))\cap C([0,T];L^2(\Omega)),
+ \qquad
+ \frac12\|w_+(t)\|_2^2-\frac12\|w_+(s)\|_2^2
+     =\int_s^t\langle w'(r),w_+(r)\rangle\,dr
+\]
+for \(0\leq s\leq t\leq T\). Here \(w_+=\max(w,0)\).
+\end{lemma}
+
+\begin{proof}\mgWork{080}
+First recall the spatial chain rule
+\(\nabla g_+=\boldsymbol{1}_{\{g>0\}}\nabla g\) for \(g\in H^1\).
+For a smooth scalar composition with bounded derivative,
+the weak chain rule follows by approximating \(g\) in \(H^1\)
+by smooth functions, passing to a pointwise subsequence, and
+using dominated convergence for the derivative factors multiplied
+by the limiting gradient. To see that \(\nabla g=0\) almost
+everywhere on \(\{g=0\}\), take smooth scalar functions with
+derivative equal to one for \(|s|\leq\epsilon\), equal to zero
+for \(|s|\geq2\epsilon\), and between zero and one everywhere.
+Choose their value at zero to be zero. The compositions converge
+to zero in \(L^2\), since their absolute values are at most
+\(2\epsilon\). Their gradients converge in \(L^2\) to
+\(\boldsymbol{1}_{\{g=0\}}\nabla g\).
+The distributional derivative of the limit is zero.
+Now approximate the positive part by smooth uniformly
+Lipschitz scalar functions whose derivatives converge to
+\(\boldsymbol{1}_{\{s>0\}}\) at every nonzero \(s\).
+The chain rule, the zero-gradient fact, and dominated convergence
+give the claimed positive-part formula.
+
+The positive-part map is continuous on \(H^1\), as is seen by
+writing the difference of two gradients as the sum of
+an indicator times the difference of gradients and
+the difference of indicators times the limiting gradient.
+For the latter term pass to a pointwise convergent subsequence
+and use again the zero-gradient fact. The same proof on the
+product measure \(dt\,dx\) proves continuity on \(L^2_tH^1\).
+The trace commutes with the positive part. For smooth
+\(g\) this follows by the same smooth scalar approximations
+and continuity of the trace. For general \(g\), use density
+of smooth restrictions on the Lipschitz domain, continuity
+of the trace into \(L^2(\partial\Omega)\), and the just proved
+continuity in \(H^1\). The trace and density statements are
+the Sobolev results of \cite[units 109, 118 and 122]{P102}.
+The density in unit 109 also identifies any continuous
+trace agreeing with restriction on smooth functions.
+Thus \(w_+(t)\) has zero trace almost everywhere, and the
+trace kernel is \(H^1_0(\Omega)\).
+The scalar positive part is \(1\)-Lipschitz, which gives
+continuity of \(w_+\) in time with values in \(L^2\).
+These are the same gradient and physical trace identities
+as in Section~\ref{pde:E04}. The continuous \(L^2\)-curve
+is identified almost everywhere in time with the image of
+the Sobolev-valued Bochner class. The positive parts agree
+there as well. The composition in \(H^1\) is strongly
+measurable by continuity, and takes values almost everywhere
+in the closed subspace \(H^1_0\). Projecting simple
+approximants onto this subspace proves strong measurability
+there. Its norm is bounded by that of \(w\) almost everywhere.
+Consequently its pairing with any \(L^2(H^{-1})\) trajectory
+belongs to \(L^1\) by Cauchy--Schwarz.
+
+Only the trace and integrability hypotheses, not the time
+derivative identity, entered the membership and pairing
+assertions. The two positive-part continuity statements
+hold on arbitrary open spatial sets by \mgSee{036} and
+the same subsequence argument. For \(T\le0\) the open
+time interval in these assertions is empty.
+
+On a compact subinterval of \((0,T)\) convolve \(w\) in time
+with a smooth nonnegative unit-mass kernel of sufficiently
+small support. Denote the result by \(w_\epsilon\).
+It is smooth in time with values in \(H^1\),
+its derivative converges in \(L^2(H^{-1})\) to \(w'\),
+and \(w_\epsilon\to w\) in \(L^2(H^1)\) and uniformly in
+\(L^2(\Omega)\) on that subinterval.
+Indeed extend the time classes by zero for the convolution.
+On this interior interval the distributional derivative after
+the pivot inclusion is precisely the convolution with \(w'\),
+as testing only samples the original open interval. Translation
+continuity gives both Bochner norm limits and uniform continuity
+of the \(L^2\)-curve gives the uniform limit.
+The trace of \(w_\epsilon\) remains nonpositive, since the
+trace commutes with the Bochner integral and the kernel is
+nonnegative. Here nonpositive functions form a closed convex
+cone in boundary \(L^2\). Hence \((w_\epsilon)_+\) is a zero-trace test
+and converges to \(w_+\) in \(L^2(H^1_0)\).
+For the smooth-in-time function use the \(L^2\) chain rule
+for \(g\mapsto\frac12\|g_+\|_2^2\), whose derivative is
+the \(L^2\) pairing with \(g_+\).
+Indeed the scalar function \(F(a)=\frac12(a_+)^2\) has
+\(1\)-Lipschitz derivative \(a_+\), so its linearization error
+is bounded by \(\frac12|b|^2\) for increment \(b\).
+Integrating gives the derivative on \(L^2\).
+This gives the displayed identity for \(w_\epsilon\), with
+the \(L^2\) pairing agreeing with the \(H^{-1},H^1_0\) pairing.
+Pass to the limit by the strong convergences and Cauchy--Schwarz.
+The identity extends to \(s=0\) or \(t=T\) by time continuity
+and integrability of the dual product.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Comparison for divergence-form weak heat flow]\label{pde:heat-weak-comparison}\mgFlag{081}\mgRule
+%
+Let \(A(t,x)\) be a bounded measurable real matrix field,
+uniformly elliptic in the sense that
+outside a common space-time null set we have
+\(\xi\cdot A(t,x)\xi\geq\nu|\xi|^2\) for every \(\xi\),
+\(\nu>0\). Suppose \(u,v\) are in the class of
+Lemma~\ref{pde:heat-positive-chain} before imposing a trace sign,
+and their difference \(w=u-v\) satisfies
+\[
+ \langle w'(t),\eta\rangle+
+       \int_\Omega A(t,x)\nabla w(t)\cdot\nabla\eta\,dx\leq0
+ \qquad(\eta\in H^1_0(\Omega),\ \eta\geq0)
+\]
+for almost every \(t\). If \(u(0)\leq v(0)\) almost everywhere
+and the lateral traces are ordered in the same direction, then
+\(u(t)\leq v(t)\) almost everywhere for every \(t\in[0,T]\).
+In particular the hypothesis on the difference holds for
+solutions with ordered sources in the positive dual cone.
+\end{theorem}
+
+\begin{proof}\mgWork{081}
+The trace of \(w\) is nonpositive, so
+Lemma~\ref{pde:heat-positive-chain} supplies \(w_+\) as an
+admissible test. The inequality is interpreted as a dual-cone
+inequality almost everywhere. Equivalently, if it is known
+separately for each fixed test, take a countable dense subset
+of the nonnegative cone in the separable \(H^1_0(\Omega)\)
+and then use continuity to choose a common exceptional set.
+Indeed Fubini gives the ellipticity and norm bounds for
+almost every time outside a spatial null set. The resulting
+real bilinear term is bounded by
+\(\|A\|_\infty\|\nabla w(t)\|_2\|\nabla\eta\|_2\).
+This proves the required test continuity with no symmetry.
+Identifying a matrix with its action gives the same principal
+form as in \mgSee{031} by expansion of the Euclidean pairing.
+The common exceptional set argument alone works on every
+open spatial set, since the Sobolev space embeds isometrically
+into a finite product of separable \(L^2\) spaces and the
+nonnegative cone is a separable metric subspace. No time
+derivative identity is required for that equivalence.
+For the time-dependent positive-part test the product is
+measurable using the spatial gradient representatives, and
+the same bound is integrable in time by Cauchy--Schwarz.
+For this test,
+\[
+ \int_\Omega A\nabla w\cdot\nabla w_+
+    =\int_\Omega A\nabla w_+\cdot\nabla w_+
+    \geq\nu\|\nabla w_+\|_2^2,
+\]
+by the spatial chain rule. Integrate from zero to \(t\) and
+use the time chain rule:
+\[
+ \frac12\|w_+(t)\|_2^2+
+    \nu\int_0^t\|\nabla w_+(s)\|_2^2\,ds
+ \leq \frac12\|w_+(0)\|_2^2=0 .
+\]
+This proves the comparison at every time.
+The spatial null set may depend on time. For solutions with
+sources \(f_u,f_v\), subtraction gives the required inequality
+whenever \(\langle f_v-f_u,\eta\rangle\ge0\) for every
+nonnegative test, almost everywhere in time.
+\end{proof}
+
+The spatial locality of the principal part is used when the
+positive part replaces the difference in the form. An abstract
+coercive form by itself gives the energy estimate but does not
+supply this replacement. See \cite[\S\S 7.1.1--7.1.2]{Evans},
+\cite[\S\S 10.1--10.2]{Brezis}, and
+\cite[Chapter IX, \S\S 3--4]{Lieberman}.
+
+
+\section{The self-adjoint heat semigroup and its weak solution}
+\label{pde:H07}
+
+\mgSet{\mgFlag{082}\mgRule The operator of an autonomous form\\*\mgFlag{083}\mgRule The domain of the square root}
+\begin{theorem}[The operator of a symmetric coercive form]\label{pde:heat-form-operator}
+%
+Let \(V\hookrightarrow H\) be a dense continuous injection of real
+Hilbert spaces. Let \(a\) be symmetric, bounded, and coercive on \(V\).
+Write \(B=A_H\) for the operator with
+\[
+ D(B)=\{v\in V:\exists h\in H,\ a(v,w)=(h,w)_H\text{ for all }w\in V\},
+ \qquad Bv=h .
+\]
+Then \(B\) is a densely defined nonnegative self-adjoint operator on
+\(H\). Its form domain is \(D(B^{1/2})=V\), with
+\(a(v,v)=\|B^{1/2}v\|_H^2\).
+If \(V\hookrightarrow H\) is compact, the resolvent is compact.
+\end{theorem}
+
+\begin{proof}\mgWork{082}
+Explicitly, for the injection \(j\) put
+\(\tilde a(jv,jw)=a(v,w)\). This is well defined and
+\[
+ \alpha\|v\|_V^2\le \tilde a(jv,jv)+\|jv\|_H^2
+           \le (M+\|j\|^2)\|v\|_V^2 .
+\]
+Thus the image form is closed and its graph from
+Section~\ref{pde:E10} has exactly the pairs
+\((jv,h)\) with \(a(v,w)=(h,jw)_H\) for every \(w\in V\).
+In the following identifications a solution operator into
+\(V\) is followed by \(j\) when viewed on \(H\).
+Density of \(V\) makes \(h\) unique. The graph and uniqueness
+use no completeness. Completeness of \(V\) alone gives a
+topological linear isomorphism \(v\mapsto jv\) onto the
+shifted energy space by the two norm inequalities above,
+and hence closedness of the form. The Lax--Milgram theorem
+of \cite[unit 074]{P106}, applied to \(a(v,w)+(v,w)_H\),
+gives for each \(h\in H\) a unique solution \(Kh\in V\)
+to
+\[
+  a(Kh,w)+(Kh,w)_H=(h,w)_H\qquad(w\in V).
+\]
+In particular \(K=(I+B)^{-1}\), and \(K:H\to V\) is bounded
+by coercivity and the continuous injection.
+Symmetry and testing two such equations against the two
+solutions give \((Kh,g)_H=(h,Kg)_H\).
+If \(Kh=0\), then \(h\) is orthogonal to the dense space \(V\),
+so \(h=0\). Its range \(D(B)\) is dense in \(H\) because the
+orthogonal complement of the range of the bounded self-adjoint
+\(K\) is its kernel. The definition gives that \(B\) is
+symmetric and nonnegative. For \(w\in D(B^*)\) set
+\(z=K(w+B^*w)\). Then
+\[
+ ((I+B)v,w-z)_H=0\qquad(v\in D(B)),
+\]
+by symmetry of \(B\) and the definition of \(z\).
+Since \(I+B\) is onto, \(w=z\in D(B)\). This proves
+self-adjointness.
+
+\mgWork{083}Apply the self-adjoint spectral theorem, as stated and proved
+in \cite[unit 1060]{D16}. Over a real Hilbert space one can first
+complexify \(B\). Its resolvent construction above complexifies,
+and uniqueness of the spectral measure on the real axis shows
+that its projections commute with conjugation.
+Thus the projections and real functions of \(B\) restrict
+to the real space.
+
+On \(D(B)\), \(a(v,v)=(Bv,v)_H=\|B^{1/2}v\|_H^2\).
+The form defines an inner product on \(V\) with norm
+equivalent to the given one. If a vector \(w\in V\) is
+\(a\)-orthogonal to \(D(B)\), solve
+\(a(v,\cdot)=(h,\cdot)_H\) by Lax--Milgram for each \(h\in H\).
+This yields \(v\in D(B)\), \(Bv=h\), and hence \((h,w)_H=0\).
+It follows that \(D(B)\) is dense in \(V\).
+On the other hand for \(v\in D(B^{1/2})\) its spectral
+cutoffs to \([0,N]\) belong to \(D(B)\) and converge in the
+graph norm of \(B^{1/2}\), by square integrability of the
+spectral weight. The two norm completions of \(D(B)\)
+inside \(H\) therefore agree, and the quadratic equality
+extends. Finally \(K\) is compact when the injection
+\(V\hookrightarrow H\) is compact.
+\end{proof}
+
+\begin{remark}
+The form-domain argument also works for any dense closed
+nonnegative Hermitian form over either scalar field. In its
+shifted energy inner product \(D(B)\) is dense. Indeed a
+vector \(w\) orthogonal to that domain is orthogonal in
+particular to \(v=(I+B)^{-1}h\), and
+\(a(v,w)+(v,w)=(h,w)\) for every \(h\in H\). Thus \(w=0\).
+For any self-adjoint \(R\) with \(R^2=B\), the spectral
+cutoffs of \(R\) to \([-N,N]\) approximate each \(v\in D(R)\)
+in graph norm and belong to \(D(R^2)\). On \(D(B)\) that
+graph norm squared is \(\|v\|^2+(Bv,v)\), exactly the
+shifted form norm squared. Both completions embed in \(H\),
+so \(D(R)\) equals the form domain and
+\(a(v,v)=\|Rv\|^2\) there. In particular take \(R=B^{1/2}\).
+Polarization gives \(a(v,w)=(Rv,Rw)\) in our linear-first
+convention. This applies to every bounded coercive Hermitian
+form on complex \(H_0^1(\Omega)\) in \(L^2(\Omega;\C)\)
+by the density and norm bounds above, without requiring
+a coefficient representation or compactness. For this last
+claim the open set is arbitrary. Test functions give pivot
+density and the full Sobolev norm controls the inclusion
+without any Poincar\'e estimate.
+\end{remark}
+
+In the Dirichlet setting take \(V=H^1_0(\Omega)\),
+\(H=L^2(\Omega)\), and the symmetric elliptic form from
+Section~\ref{pde:E10}. Poincar\'e gives coercivity, and
+Rellich compactness gives the compact injection used above.
+
+\mgSet{\mgFlag{084}\mgRule Spectral smoothing\\*\mgFlag{085}\mgRule Heat flow in an eigenbasis}
+\begin{theorem}[Heat semigroup and spectral smoothing]\label{pde:heat-dirichlet-semigroup}
+%
+Let \(B\) be as in Theorem~\ref{pde:heat-form-operator}.
+Then \(S_B(t)=e^{-tB}\) is a strongly continuous
+self-adjoint contraction semigroup on \(H\) with generator
+\(-B\). For every integer \(m\geq1\) and \(t>0\),
+\[
+ S_B(t)H\subset D(B^m),\qquad
+ \|B^m S_B(t)\|_{\mathcal L(H)}\leq (m/(et))^m .
+\]
+When the resolvent is compact, an orthonormal eigenbasis
+\((\phi_j)\) of \(B\), with eigenvalues \(\lambda_j\),
+gives the norm-convergent expansion
+\[
+ S_B(t)g=\sum_j e^{-t\lambda_j}(g,\phi_j)_H\,\phi_j
+ \qquad (g\in H).
+\]
+The sum has finitely many terms if \(H\) is finite-dimensional.
+\end{theorem}
+
+\begin{proof}\mgWork{084}
+Define \(S_B(t)\) by the bounded spectral function
+\(\lambda\mapsto e^{-t\lambda}\) on \([0,\infty)\).
+Multiplication gives the semigroup law. The function is real
+and bounded by one, so the operators are self-adjoint
+contractions. Dominated convergence in the scalar spectral
+measure of each vector gives strong continuity.
+For \(g\in D(B)\) the difference quotient at zero converges
+to \(-Bg\) by
+\(|(e^{-t\lambda}-1)/t|\leq\lambda\) and dominated convergence.
+Conversely if the difference quotient has a norm limit,
+Fatou's lemma gives integrability of \(\lambda^2\)
+against that vector's spectral measure. Thus its generator
+domain is exactly \(D(B)\). The bound for \(B^m S_B(t)\)
+follows by maximizing \(\lambda^m e^{-t\lambda}\) over
+\(\lambda\geq0\).
+More precisely each \(\lambda^k e^{-t\lambda}\) for
+\(0\le k\le m\) is bounded, with the maximum for positive
+\(k\) at \(k/t\). Given the multiplier at stage \(k-1\),
+multiplication by \(\lambda\) is square integrable against
+each vector's spectral measure by the stage \(k\) bound.
+Thus the preceding vector belongs to \(D(B)\), and induction
+gives the actual iterated domain and the bounded operator
+asserted on all of \(H\).
+
+If \(U\) is another strongly continuous semigroup with the
+same generator, its difference quotients on \(D(B)\)
+commute with \(U(s)\) by the semigroup law. Hence \(U(s)\)
+preserves that domain and has derivative \(-BU(s)\) there.
+For \(x\in D(B)\), differentiate \(U(t-s)S_B(s)x\) on
+\(0<s<t\). The two terms cancel, with the product rule
+justified by local uniform boundedness of the operators.
+Continuity at the endpoints and density give \(U(t)=S_B(t)\).
+\mgWork{085}For the expansion, the compact self-adjoint \(K=(I+B)^{-1}\)
+has an orthonormal eigenbasis since it is injective.
+Each eigenvector with eigenvalue \(\kappa>0\) lies in the
+range of \(K\) and has eigenvalue \(\kappa^{-1}-1\) for \(B\).
+The spectral formula on those basis vectors and Parseval's
+identity give the expansion.
+For every positive integer \(l\) only finitely many basis
+vectors can have \(\kappa\ge1/l\), since their images under
+\(K\) would otherwise violate compactness. This gives a finite
+or countable basis. For all \(t\ge0\), including zero, the
+squared error of each finite sum is at most the sum of
+\(|(g,\phi_j)_H|^2\) over the omitted indices. Thus the
+finite subsets directed by inclusion give norm convergence,
+with the empty sum for \(H=\{0\}\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Agreement of mild and energy solutions]\label{pde:heat-mild-energy}\mgFlag{086}\mgRule
+%
+Let \(B\) and \(a\) be as above, \(u_0\in H\), and
+\(f\in L^1(0,T;H)\). The mild solution in \(H\) is
+\[
+ U(t)=S_B(t)u_0+\int_0^t S_B(t-s)f(s)\,ds .
+\]
+Whenever there is an energy solution of
+\(u'+Au=f\) in \(V'\) with \(u(0)=u_0\), it equals \(U\) at
+every time. In particular this applies to \(f\in L^2(0,T;H)\).
+For arbitrary \(f\in L^2(0,T;V')\), the energy solution is
+given by Theorem~\ref{pde:parabolic-form} in its own spaces.
+\end{proposition}
+
+\begin{proof}\mgWork{086}
+The formula in \(H\) is the variation-of-constants theorem of
+Section~\ref{pde:C07}, using generator \(-B\).
+In particular the integrand is strongly measurable by
+simple approximation and strong continuity and is bounded
+in norm by \(\|f(s)\|_H\). At zero the integral vanishes.
+For any continuous candidate \(U\), the mild formula is
+equivalent to the integrated equation
+\[
+ \int_0^t U(s)\,ds\in D(B),\qquad
+ U(t)=u_0-B\int_0^t U(s)\,ds+\int_0^t f(s)\,ds
+\]
+for every \(t\), by the same variation-of-constants result.
+Let \(u\) be an energy solution. For \(N\geq1\) let
+\(P_N\) be the spectral projection of \(B\) on \([0,N]\).
+It maps \(H\) boundedly into \(V\), since coercivity and the
+form-domain identity give
+\(\alpha\|P_N h\|_V^2\leq N\|h\|_H^2\).
+It thus acts from \(V'\) to \(H\) by
+\[
+ (P_N\ell,h)_H=\langle \ell,P_Nh\rangle \qquad(h\in H).
+\]
+This agrees with the original projection on \(H\).
+The derivative of \(P_Nu\) in \(H\)-valued distributions is
+\(P_Nu'\in L^2(0,T;H)\).
+For \(h\in H\), \(P_Nh\in D(B)\), so symmetry gives
+\[
+ a(u,P_Nh)=a(P_Nh,u)=(BP_Nh,u)_H=(h,BP_Nu)_H .
+\]
+The boundedness of \(B\) on \(P_NH\) and the projected equation
+give \((P_Nu)'+BP_Nu=P_N f\) there.
+Solving this bounded-operator equation by multiplying with
+\(e^{tB}\) on \(P_NH\) gives the projected formula for every
+time, using its initial value \(P_Nu_0\).
+Let \(N\to\infty\). The projections converge strongly to the
+identity on \(H\), and dominated convergence using
+\(\|f\|_{L^1(H)}\) passes the projected integral to the
+integral displayed in the proposition. This proves \(u=U\).
+Existence for \(f\in L^2(H)\) follows from its continuous
+inclusion in \(L^2(V')\) and the energy theorem.
+\end{proof}
+
+The two source spaces serve different purposes.
+The displayed Bochner convolution uses \(H\)-valued data.
+For data given only in \(V'\) the pairing and estimate in
+Theorem~\ref{pde:parabolic-form} remain meaningful.
+For the classical bounded-domain model see
+\cite[Chapter 6, \S 1]{TaylorI}, \cite[\S 10.1]{Brezis}, and
+\cite[\S 7.4]{Evans}. The underlying spectral and closed-form
+results can also be compared with \cite{D16}.
+
+\section{Improved energy regularity}
+\label{pde:H08}
+
+\mgSet{\mgFlag{087}\mgRule An additional time derivative\\*\mgFlag{088}\mgRule Spatial regularity from the elliptic estimate}
+\begin{theorem}[An additional energy derivative]\label{pde:heat-improved}
+%
+Under the symmetric time-independent form assumptions of
+Theorem~\ref{pde:heat-form-operator}, suppose \(u_0\in V\)
+and \(f\in L^2(0,T;H)\). The energy solution satisfies
+\[
+ u'\in L^2(0,T;H),\qquad
+ Bu\in L^2(0,T;H),\qquad
+ u\in L^\infty(0,T;V).
+\]
+Here \(u(t)\in D(B)\) for almost every \(t\), and
+\(u'+Bu=f\) holds in \(H\). Quantitatively,
+\[
+ \|u'\|_{L^2(H)}^2+\|Bu\|_{L^2(H)}^2+
+      \sup_{0\leq t\leq T}\|u(t)\|_V^2
+ \leq C\bigl(\|u_0\|_V^2+\|f\|_{L^2(H)}^2\bigr),
+\]
+with \(C\) depending on the form bounds.
+If \(B\) is the Dirichlet operator of Section~\ref{pde:E06}
+on a bounded \(C^{1,1}\) domain with symmetric uniformly elliptic
+Lipschitz coefficients, then additionally
+\(u\in L^2(0,T;H^2(\Omega))\), with the bound from elliptic
+regularity applied to \(Bu\).
+\end{theorem}
+
+\begin{proof}\mgWork{087}
+Use the spectral projections \(P_N\) from the preceding proof
+and write \(u_N=P_Nu\).
+The projected equation holds in \(H\), with \(B\) bounded on
+\(P_NH\), and \(u_N'\in L^2(H)\).
+Take the inner product with \(u_N'\). Because \(B\) is
+self-adjoint on that spectral subspace,
+\[
+ \|u_N'\|_H^2+\tfrac12\frac{d}{dt}\|B^{1/2}u_N\|_H^2
+        =(P_Nf,u_N')_H
+        \leq \tfrac12\|P_N f\|_H^2+\tfrac12\|u_N'\|_H^2.
+\]
+Integration yields for every \(t\)
+\[
+ \int_0^t\|u_N'\|_H^2\,ds+\|B^{1/2}u_N(t)\|_H^2
+ \leq \|B^{1/2}u_0\|_H^2+\int_0^t\|f\|_H^2\,ds .
+\]
+The equation bounds \(\|Bu_N\|_{L^2(H)}\) by the same data.
+Writing \(D=a(u_0,u_0)+\|f\|_{L^2(H)}^2\), one has
+\(\|u_N'\|_{L^2(H)}^2\le D\) and
+\(\|Bu_N\|_{L^2(H)}^2\le
+2\|P_N f\|_{L^2(H)}^2+2\|u_N'\|_{L^2(H)}^2\le4D\).
+By monotone convergence of the scalar spectral integrals
+with weights \(\lambda\) and \(\lambda^2\), the uniform
+bounds imply \(u(t)\in V\) for all \(t\),
+\(u(t)\in D(B)\) for almost every \(t\), and the stated
+integrability bound for \(Bu\).
+Spectral convergence gives strong convergence
+\(Bu_N\to Bu\) in \(L^2(H)\), and the limit is strongly
+measurable there. Likewise \(u_N\to u\) in \(L^2(H)\)
+and \(P_Nf\to f\) in \(L^2(H)\).
+Pass in the projected distributional derivative equation to
+get \(u'=f-Bu\in L^2(H)\). Use the form-domain identity and
+coercivity to obtain the \(V\) bound.
+In detail \(u_N'=P_Nf-Bu_N\) converges strongly in \(L^2(H)\),
+so its limit has squared norm at most \(D\) and agrees under
+the pivot map with the original distributional derivative.
+At every time the continuous \(H\)-representative has a
+unique lift to \(V\), agreeing almost everywhere with the
+original Bochner class. Its squared norm is bounded by
+\(D/\alpha\) at every time. As \(a(u_0,u_0)\le M\|u_0\|_V^2\),
+these constants are independent of \(T\).
+\par\Needspace{28\baselineskip}
+\mgWork{088}For the last assertion, for almost every \(t\) the weak
+Dirichlet elliptic equation for \(u(t)\) has \(L^2\)
+right-hand side \(Bu(t)\).
+Indeed the graph is exactly the set of \(v\in H^1_0\)
+with \(-\Div(A\nabla v)\in L^2\), by testing first on compact
+smooth functions and then using density as in
+Section~\ref{pde:E10}. This graph identification alone
+holds on any open set for a given coercive form realized
+by a bounded continuous coefficient. No boundary regularity
+enters the test-function argument.
+The \(H^2\) estimate of Section~\ref{pde:E06} bounds
+\(\|u(t)\|_{H^2}\) by \(C(\|Bu(t)\|_2+\|u(t)\|_{H^1})\).
+The resulting map from the graph domain to \(H^2\) is
+continuous, so \(u\) is strongly measurable in \(H^2\)
+as a graph-domain-valued limit of spectral truncations.
+Here one uses the full \(H^1\) norm on \(V\), so that
+\[
+ \alpha\|v\|_V^2\le(Bv,v)\le\|Bv\|_2\|v\|_V,\qquad v\in D(B).
+\]
+Thus the graph norm controls the \(H^1\) term. In fact each
+spectral truncation is a bounded map from \(H\) into the graph
+domain and the truncations converge there at almost every time,
+proving the asserted strong measurability after composition.
+Minkowski's inequality in time now gives
+\[
+ \|u\|_{L^2(H^2)}
+ \le C_{\rm ell}(\|Bu\|_{L^2(L^2)}+\|u\|_{L^2(H^1)})
+ \le 2C_{\rm ell}(1+\alpha^{-1})\sqrt D .
+\]
+\end{proof}
+
+This last implication is a spatial elliptic regularity step.
+The energy estimate alone controls the operator domain.
+Compare \cite[\S 7.1.3, Theorem 5]{Evans} and
+\cite[\S 10.1]{Brezis}.

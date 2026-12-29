@@ -1,0 +1,372 @@
+\chapter{Integrals depending on parameters}
+\label{ch:d04-08}
+\source{Z2, Sections 17.1.2--17.1.4 (printed pp. 406--410), the uniform-tail tests and limit theorems in 17.2.1--17.2.4 (checked pp. 417--425), and 17.5.1--17.5.2 (pp. 471--473). The moving-domain statement below is obtained from the proved substitution theorem and a determinant calculation.}
+
+The useful hypothesis is control on an entire parameter neighborhood. Separate partial-derivative formulas, without that control, neither prove a total derivative nor justify passage to an improper limit. We use finite-dimensional parameter spaces unless a statement explicitly permits more.
+
+\section{A fixed bounded region}
+\family{K04.08.01}
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Continuity and uniform limits]\label{d04:08:continuity}\mgFlag{100}\mgRule
+Let $E\subset\R^n$ be bounded Jordan, $P\subset\R^m$ a parameter set, and $f:E\times P\to\R^k$. Suppose each $f(\cdot,p)$ is Riemann integrable on $E$. If
+\[
+ \sup_{x\in E}\norm{f(x,p)-f(x,p_0)}\longrightarrow0\quad(p\to p_0\text{ in }P),
+\]
+then $F(p)=\int_E f(x,p)\,\dd x$ is continuous at $p_0$. In particular joint continuity on $\cl E\times P$ implies continuity of $F$ for any $P$, in its relative topology. Uniform convergence of integrands on $E\times P$ implies uniform convergence of their parameter integrals.
+\end{theorem}
+\begin{proof}\mgWork{100}
+The vector integral estimate in \cref{d04:06:algebra} gives
+\[
+ \norm{F(p)-F(p_0)}\leq\vol(E)\sup_{x\in E}\norm{f(x,p)-f(x,p_0)}.
+\]
+For uniform limits extend $f_j(\cdot,p)$ and its limit $g(\cdot,p)$
+by zero to the same box containing $E$. The uniform error does not
+increase. Apply \mgSee{072} in each coordinate to see that $g$ is
+integrable on each slice before applying the inequality to $f_j-g$.
+The bound is independent of $p$. For joint continuity take any
+$p_j\to p_0$ in $P$. The sequence together with its limit is compact.
+On its product with $\cl E$, uniform continuity gives convergence
+of the displayed supremum to zero. Slice integrability follows from
+\cref{d04:06:region-test}. On the empty region take the nonnegative
+uniform error as zero; all the integrals there are zero. They also vanish for every region of volume zero by the integral bound.
+\end{proof}
+
+\family{K04.08.02}\family{K04.08.03}
+\par\Needspace{5\baselineskip}
+\begin{theorem}[A total derivative under a proper integral]\label{d04:08:proper-derivative}\mgFlag{101}\mgRule
+Let $P\subset\R^m$ be open and $E$ bounded Jordan. Suppose $f:E\times P\to\R^k$ is integrable in $x$ for each $p$, is differentiable in $p$ for each $x$, and $x\mapsto D_pf(x,p)$ is integrable as a function with values in $\Hom(\R^m,\R^k)$.
+Equivalently integrate each column, forming the operator with those
+integrals as columns. Evaluation on any fixed vector commutes with
+this operation by finite linearity. At $p_0$ suppose
+\[
+ \sup_{x\in E}\norm{D_pf(x,p)-D_pf(x,p_0)}\longrightarrow0\qquad(p\to p_0).
+\]
+Then $F(p)=\int_E f(x,p)\,\dd x$ is totally differentiable at $p_0$, and
+\[
+ DF(p_0)h=\int_E D_pf(x,p_0)h\,\dd x\qquad(h\in\R^m).
+\]
+If $f$ and $D_pf$ admit continuous extensions to $\cl E\times P$, then $F\in C^1(P,\R^k)$ and this formula holds everywhere. No differentiability in $x$ is needed.
+\end{theorem}
+\begin{proof}\mgWork{101}
+For small $r>0$ with $\cl B(p_0,r)\subset P$ put
+\[
+ \omega(r)=\sup_{\substack{x\in E\\\norm{p-p_0}\leq r}}
+ \norm{D_pf(x,p)-D_pf(x,p_0)}.
+\]
+If $E$ is empty all integrals vanish. The case $h=0$ is immediate.
+Otherwise $\omega(r)\to0$ by hypothesis. For fixed $x$ set
+$\gamma(t)=f(x,p_0+th)-tD_pf(x,p_0)h$. Its derivative is
+$[D_pf(x,p_0+th)-D_pf(x,p_0)]h$, of norm at most
+$\omega(\norm h)\norm h$ on $[0,1]$. Apply
+\cref{d04:02:mean-value} in the variable $t$ to obtain
+\[
+ \norm{f(x,p_0+h)-f(x,p_0)-D_pf(x,p_0)h}\leq\omega(\norm h)\norm h.
+\]
+Integrate and use the norm bound to obtain a remainder at most $\vol(E)\omega(\norm h)\norm h=o(\norm h)$. The proposed derivative is a linear map since finite-dimensional integrals are linear. This proves a total derivative, uniformly in all small directions, rather than just separate directional equalities. In the continuous case uniform continuity on compact parameter neighborhoods gives the hypotheses at every point; applying \cref{d04:08:continuity} to the operator-valued integrand $D_pf$ gives continuity of $DF$.
+\end{proof}
+
+\family{K04.08.04}
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Finite repeated differentiation]\label{d04:08:repeated}\mgFlag{102}\mgRule
+If the parameter derivatives $D_p^j f$, $0\leq j\leq r$, exist on $E\times P$ and extend continuously to $\cl E\times P$, then $F\in C^r(P,\R^k)$ and
+\[
+ D^jF(p)[h_1,\ldots,h_j]
+ =\int_E D_p^jf(x,p)[h_1,\ldots,h_j]\,\dd x\quad(0\leq j\leq r).
+\]
+Equivalently $\partial_p^\alpha F=\int_E\partial_p^\alpha f$ for $|\alpha|\leq r$.
+\end{corollary}
+\begin{proof}\mgWork{102}
+The spaces of $j$-linear maps between the fixed finite-dimensional spaces are finite dimensional. Apply \cref{d04:08:proper-derivative} first to $f$, then to the integrand $D_pf$ with this finite-dimensional target, and continue $r$ times. At each step its next parameter derivative is jointly continuous, so the uniform estimate and integrability requirements have already been verified. Evaluation on $h_1,\ldots,h_j$ is a linear map on that target and commutes with finite tagged-sum limits; this yields the displayed formula. Evaluation on coordinate vectors gives the multi-index version, with \cref{d04:03:symmetry,d04:03:factorial-bridge} identifying the coordinate and multilinear derivatives.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Exponential moments]\label{d04:08:exponential-moments}\mgFlag{103}\mgRule \mgWork{103}
+For a possibly signed bounded Riemann integrable density $\rho$ on bounded Jordan $E$, the function $Z(p)=\int_E e^{p\cdot x}\rho(x)\,\dd x$ is $C^r$ for every finite $r$, and
+\[
+ DZ(p)h=\int_E(h\cdot x)e^{p\cdot x}\rho(x)\,\dd x,
+ \quad D^2Z(p)[h,k]=\int_E(h\cdot x)(k\cdot x)e^{p\cdot x}\rho(x)\,\dd x.
+\]
+Let $\norm x\le B,\ |\rho|\le M,\ \norm p\le R$. At order $j$ the proposed integrand evaluated on $v_1,\ldots,v_j$ is
+$e^{p\cdot x}\rho(x)\prod_i(v_i\cdot x)$,
+a continuous weight times an integrable function. Its second
+derivative in the parameter has norm at most
+$C=M e^{RB}B^{j+2}\prod_i\norm{v_i}$.
+On the segment from $p$ to $q$ inside the ball, two applications of
+one-variable calculus bound the change of the first derivative by
+$C\norm{p-q}$ and its first-order remainder by
+$C\norm{p-q}^2/2$. These estimates work uniformly in $x$ and on
+unit vectors. Iterate \cref{d04:08:proper-derivative}. This also
+covers zero weight. This gives the order-$j$ derivative of $Z$ by integrating
+the indicated product for every $j$. Now also assume $\rho\ge0$
+and $\int_E\rho>0$.
+The exponential has a positive minimum on $\cl E$, so $Z(p)>0$ and $\log Z$ is smooth.
+Writing $c=\int_E x e^{p\cdot x}\rho(x)\,\dd x/Z(p)$ gives
+$D\log Z(p)h=\ip{c}{h}$ and $\nabla\log Z=c$.
+The Hessian is nonnegative since
+$D^2\log Z(p)[h,h]=\int_E(h\cdot x-c_h)^2e^{p\cdot x}\rho/Z\geq0$, where $c_h=\int_E(h\cdot x)e^{p\cdot x}\rho/Z$. This follows by the quotient rule and expansion of the square.
+\end{example}
+
+\section{Moving endpoints and bounded moving domains}
+\family{K04.08.05}
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Leibniz rule with vector parameters]\label{d04:08:endpoints}\mgFlag{104}\mgRule
+Let $I\subset\R$ be an open interval and $P\subset\R^m$ be open, $f:I\times P\to\R^k$ and $D_pf$ continuous, and let $a,b:P\to I$ be $C^1$. Then, with oriented scalar integration when $b<a$,
+\[
+ F(p)=\int_{a(p)}^{b(p)}f(t,p)\,\dd t
+\]
+is $C^1$ and
+\[
+ DF(p)h=\int_{a(p)}^{b(p)}D_pf(t,p)h\,\dd t
+ +f(b(p),p)Db(p)h-f(a(p),p)Da(p)h.
+\]
+This formula also holds at parameters where $a(p)=b(p)$.
+\end{theorem}
+\begin{proof}\mgWork{104}
+Locally choose a compact interval $J\subset I$ containing the values of both endpoints in its interior, and fix $c\in\Int J$. The oriented vector integral uses the
+oriented scalar integral in each coordinate. The formal fallback
+zero for a nonintegrable component is never used here. Define $H(s,p)=\int_c^s f(t,p)\,\dd t$. Scalar FTC gives $D_sH=f(s,p)$, and the proper parameter theorem on the fixed interval from $c$ to $s$ gives $D_pH(s,p)=\int_c^sD_pf(t,p)\,\dd t$. These partial derivatives are jointly continuous: the moving piece is bounded by the interval length times a uniform bound, and the fixed piece is controlled by uniform continuity on $J$ times a compact parameter neighborhood. Thus \cref{d04:02:continuous-partials} makes $H$ a $C^1$ map. Now $F(p)=H(b(p),p)-H(a(p),p)$; \cref{d04:02:chain-rule} gives the displayed formula. Oriented integration and subtraction are valid for every order of endpoints, including equality, so no division by $b-a$ or noncrossing assumption has entered the proof.
+\end{proof}
+
+\family{K04.08.06}
+\par\Needspace{5\baselineskip}
+\begin{lemma}[Derivative of a positive Jacobian]\label{d04:08:jacobian-derivative}\mgFlag{105}\mgRule
+For a differentiable family of invertible matrices $A(p)$, $J(p)=|\det A(p)|$ satisfies
+\[
+ DJ(p)h=J(p)\tr(A(p)^{-1}DA(p)h).
+\]
+\end{lemma}
+\begin{proof}\mgWork{105}
+The determinant itself is differentiable everywhere, since it is
+a polynomial. For the displayed formula it suffices that $A$ is
+differentiable at $p$ and $A(p)$ invertible, with any real normed
+parameter space. In dimension zero the determinant is one and the
+trace and derivative vanish.
+Multilinearity of the determinant in columns shows
+$\det(I+tB)=1+t\tr B+O(t^2)$: the linear terms choose one column from $tB$ and the rest from $I$, giving $tB_{ii}$, and every remaining term chooses at least two columns from $tB$. This is a finite polynomial estimate, locally uniform for bounded $B$. Factor
+$A+H=A(I+A^{-1}H)$ to obtain
+$D(\det)(A)H=\det A\tr(A^{-1}H)$. Since the determinant is nonzero, it has constant sign near $A$; differentiating its absolute value multiplies this formula by that sign, proving the claim.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[A bounded moving-domain formula]\label{d04:08:moving-domain}\mgFlag{107}\mgRule
+Let $E\subset\R^n$ be bounded Jordan with compact closure in open $W$, and let $P\subset\R^m$ be open. Suppose $\Phi:P\times W\to\R^n$ is $C^1$, every $\Phi_p=\Phi(p,\cdot)$ is a diffeomorphism onto its open image, and $D_x\Phi$ is differentiable in $p$ with continuous $D_pD_x\Phi$. For example, a jointly $C^2$ family meets these finite-regularity requirements. Let $f(p,y)$ be $C^1$ on an open neighborhood of $\{(p,\Phi(p,x)):p\in P,x\in\cl E\}$. Set $E_p=\Phi_p(E)$ and
+\[
+ F(p)=\int_{E_p}f(p,y)\,\dd y,\quad A(p,x)=D_x\Phi(p,x),\quad J(p,x)=|\det A(p,x)|.
+\]
+Then $F\in C^1(P)$ and
+\begin{align*}
+ DF(p)h=\int_E J(p,x)\big(&D_pf(p,\Phi(p,x))h
+ +D_yf(p,\Phi(p,x))D_p\Phi(p,x)h\\
+ &+f(p,\Phi(p,x))\tr(A(p,x)^{-1}D_pA(p,x)h)\big)\,\dd x.
+\end{align*}
+If, in addition, $D_xD_p\Phi=D_pD_x\Phi$ (in particular for jointly $C^2$ families), define
+$v_h(y)=D_p\Phi(p,\Phi_p^{-1}(y))h$. The same identity becomes
+\[
+ DF(p)h=\int_{E_p}\big(D_pf(p,y)h+D_yf(p,y)v_h(y)+f(p,y)\operatorname{div}v_h(y)\big)\,\dd y.
+\]
+Here $p$ is fixed in the definition of $v_h$. This is a formula for a bounded regular chart family, not an assertion about arbitrary weakly moving domains.
+\end{theorem}
+\begin{proof}\mgWork{107}
+The region theorem \cref{d04:07:regions} makes every $E_p$ Jordan and gives
+\[
+ F(p)=\int_E f(p,\Phi(p,x))J(p,x)\,\dd x .
+\] On the product of $\cl E$ with a sufficiently small compact parameter ball, $A$ remains invertible and its inverse is continuous and bounded: inversion is given by cofactors divided by the nonzero determinant. The hypotheses, the product and chain rules, and \cref{d04:08:jacobian-derivative} show that this pulled-back integrand and its parameter derivative are continuous. Apply \cref{d04:08:proper-derivative} to obtain the first formula and its continuous dependence on $p$.
+
+The mixed-derivative equality means that, for every fixed parameter vector $h$, the map $z\mapsto D_p\Phi(p,z)h$ has derivative at $x$ sending $k$ to $(D_pA(p,x)h)k$. Differentiating an operator-valued map and then evaluating at $h$ gives precisely this statement, since evaluation is bounded linear. Conversely it suffices to check the finitely many parameter basis vectors and assemble the columns, by \cref{d04:01:operator-estimates}. Joint $C^2$ regularity implies the equality by \cref{d04:03:symmetry}.
+Under this hypothesis the spatial derivative of the velocity is
+\[
+ D_yv_h(\Phi(p,x))=(D_xD_p\Phi(p,x)h)A(p,x)^{-1}.
+\]
+Its trace equals $\tr(A^{-1}D_pA[h])$, since the two mixed derivatives agree and $\tr(BC)=\tr(CB)$ by summing matrix entries. Define divergence as this trace, and substitute back from $E$ to $E_p$ with \cref{d04:07:regions}. This proves the second formula. If desired, for the regular boundaries and orientations established in \cref{ch:d04-12}, its last two terms can be expressed as the boundary flux of $fv_h$ by that chapter's divergence theorem. No boundary theorem is used to prove the present result.
+\end{proof}
+
+\begin{example}[Expanding a region]\label{d04:08:expansion} {\small\sffamily\color{MGgreen}\mgSee{107}.}\enspace
+For $t>0$ let $E_t=tE$ and let $f$ be $C^1$ near the relevant closures. Taking $\Phi(t,x)=tx$ gives $v(y)=y/t$, $\operatorname{div}v=n/t$, and
+\[
+ \frac{\dd}{\dd t}\int_{tE}f(y)\,\dd y
+ =\frac1t\int_{tE}\big(Df(y)y+nf(y)\big)\,\dd y.
+\]
+In particular the derivative of volume is $nt^{n-1}\vol(E)$, agreeing with linear volume scaling. A moving-domain formula with only $\int_{E_t}\partial_tf$ would miss this volume term even for $f=1$.
+\end{example}
+
+\section{Improper families and uniform tails}
+\family{K04.08.07}
+\par\Needspace{5\baselineskip}
+\begin{definition}\label{d04:08:uniform-tails}\mgFlag{108}\mgRule \mgWork{108}
+Fix a regular exhaustion $K_j$ of open $\Omega$ as in \cref{d04:06:improper-definition}. For locally Riemann-integrable $f(\cdot,p)$ write $F_j(p)=\int_{K_j}f(x,p)\,\dd x$. The improper family converges uniformly on $B\subset P$ if $F_j$ converges uniformly there. Equivalently, for every $\eps>0$ some $j_0$ satisfies
+\[
+ \sup_{p\in B}\norm{\int_{K_k\setminus K_j}f(x,p)\,\dd x}<\eps
+ \qquad(k\geq j\geq j_0),
+\]
+where unbounded errors have supremum $+\infty$. Equivalently
+for each such pair $k,j$ there is a common real upper bound $c$
+with $0\le c<\eps$ for all parameters. Bounds strict at each
+parameter suffice by starting with $\eps/2$.
+For scalar integrands the norm is an absolute value. Uniform absolute tails mean the stronger assertion with $\int_{K_k\setminus K_j}\norm{f(x,p)}$ in place of that norm. For multiple singular endpoints, each endpoint tail must be controlled separately.
+Finite additivity on the Jordan difference identifies the tail
+with $F_k-F_j$. Uniform convergence implies uniform Cauchy by the
+triangle inequality. Conversely completeness gives a pointwise
+limit. In the common Cauchy bound with $\eps/2$, let $k$ tend
+to infinity for each parameter with the same threshold for $j$.
+This gives uniform convergence. Use zero for the supremum of
+errors over no parameters, and the maximum of finitely many
+thresholds for finitely many end conditions.
+\end{definition}
+
+\begin{theorem}[Uniform improper limits and continuity]\label{d04:08:improper-continuity} {\small\sffamily\color{MGgreen}\mgSee{108}.}\enspace
+For a punctured parameter limit we require an accumulation
+point. More generally one may use any filter not containing the
+empty set, with $B$ eventual and the indicated uniform convergence
+on each $K_j$ along the filter. Integrals below use the specified
+exhaustion limit wherever its existence has been shown.
+Suppose every $F_j$ is continuous on a parameter neighborhood $B$ and the improper family converges uniformly on $B$. Then its limit $F$ is continuous on $B$. More generally, if $f(\cdot,p)\to g$ uniformly on every $K_j$ as $p\to p_0$ and the improper family has uniform Cauchy tails near $p_0$, then $g$ has an improper integral along this exhaustion and
+\[
+ \lim_{p\to p_0}\int_\Omega f(x,p)\,\dd x=\int_\Omega g(x)\,\dd x.
+\]
+A parameter-independent, nonnegative, absolutely integrable locally Riemann function $M$ with $\norm{f(x,p)}\leq M(x)$ implies uniform absolute tails.
+\end{theorem}
+\begin{proof}
+Any compact box in $\Omega$ eventually lies in one $K_j$ by
+compactness of the box and nestedness of the interiors. Thus
+uniform convergence on each truncation gives local integrability
+of $g$ by restricting integrable functions to the box. Indeed for each
+integer $d>0$ choose one parameter from the eventual set in $B$
+giving uniform error below $1/d$ on the given truncation. This
+reduces integrability to the sequence case. The integral estimate
+then gives convergence along the original filter. For two
+fixed large truncations pass to the parameter limit in their
+difference with a common $\eps/2$ bound. The same tail estimate
+holds for $g$.
+For continuity choose $j$ so that $\sup_B\norm{F-F_j}<\eps/3$, then use continuity of $F_j$ at the parameter under consideration; the three-term triangle inequality proves continuity. For the second assertion, uniform convergence on $K_j$ implies integrability of $g$ there and convergence of its proper integrals. Fix $k\geq j$ and pass $p\to p_0$ in the uniform tail inequality to obtain the same Cauchy bound for $\int_{K_k\setminus K_j}g$. Thus its proper integrals have a Cauchy limit. Compare the two improper integrals through their common $K_j$ piece; the two tails are uniformly small and the proper piece tends to zero, proving the equality. Finally domination bounds every tail by $\int_{K_k\setminus K_j}M\leq\int_\Omega M-\int_{K_j}M$, which tends to zero by \cref{d04:06:absolute-exhaustion}.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{lemma}[A uniform $C^1$ limit with vector parameters]\label{d04:08:c1-limit}\mgFlag{109}\mgRule
+Let $B=\{p\in\R^m:\norm{p-p_*}\le r\}$ with $r\ge0$, and let $F_j$ be $C^1$ on a neighborhood of $B$ with values in $\R^k$. If $F_j(p_*)$ converges and $DF_j$ converges uniformly on $B$ to $G$, then $F_j$ converges uniformly on $B$ to $F$, and $F$ is $C^1$ on $\Int B$ with $DF=G$.
+\end{lemma}
+\begin{proof}\mgWork{109}
+If $r=0$ uniform convergence on the singleton is exactly convergence
+at $p_*$. Its interior is empty when $m>0$, and in dimension zero
+it is open with the zero map as unique derivative.
+Along the segment from $p_*$ to $p$, scalar FTC applied to each target coordinate gives
+\[
+ F_j(p)-F_k(p)=F_j(p_*)-F_k(p_*)+
+ \int_0^1(DF_j-DF_k)(p_*+t(p-p_*))(p-p_*)\,\dd t.
+\]
+The norm is at most $\norm{F_j(p_*)-F_k(p_*)}+r\sup_B\norm{DF_j-DF_k}$, so the functions are uniformly Cauchy. Their uniform limit exists because the target is complete. The uniform limit $G$ of continuous maps is continuous. On any short segment from $p$ to $p+h$ inside $B$, take limits in the analogous FTC identity, using the integral norm bound to justify uniform passage, obtaining
+$F(p+h)-F(p)=\int_0^1G(p+th)h\,\dd t$. Subtract $G(p)h$ and use continuity of $G$ to bound the remainder by $\norm h\sup_{0\leq t\leq1}\norm{G(p+th)-G(p)}=o(\norm h)$. This is the required total derivative and its continuity.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Improper differentiation from derivative tails]\label{d04:08:improper-derivative}\mgFlag{110}\mgRule
+Let $P$ be open and $B=\{p:\norm{p-p_*}\le r\}\subset P$,
+$r\ge0$. Suppose each truncated $F_j$ is $C^1$ on an open
+neighborhood of $B$ and satisfies the proper integral formula
+on $B$:
+\[
+ F_j\in C^1,\qquad DF_j(p)=\int_{K_j}D_pf(x,p)\,\dd x.
+\]
+Assume the derivative integrals converge uniformly on $B$ and $F_j(p_*)$ converges at one parameter. Then the improper integrals $F(p)$ converge uniformly on $B$, $F\in C^1(\Int B)$, and
+\[
+ DF(p)h=\lim_{j\to\infty}\int_{K_j}D_pf(x,p)h\,\dd x
+ \qquad(p\in\Int B).
+\]
+A sufficient derivative-tail hypothesis is $\norm{D_pf(x,p)}\leq M(x)$ on $B$, with $M\ge0$ absolutely integrable and locally Riemann integrable. Uniform convergence of the signed derivative integrals also suffices without absolute domination. For orders through $s+1$, assume the truncated formulas hold through that order, and for each $0\le q\le s$ suppose that $D^q F_j$ is $C^1$ on a neighborhood of $B$, converges at $p_*$, and has uniformly Cauchy derivatives on $B$. Then $F$ is $C^{s+1}$ on the interior, and its derivatives there are the limits of the truncated derivatives.
+\end{theorem}
+\begin{proof}\mgWork{110}
+For order one the assumptions are those of \cref{d04:08:c1-limit}; apply that lemma and the proper derivative formula. For the sufficient hypothesis,
+\[
+ \sup_{p\in B}\norm{DF_k(p)-DF_j(p)}
+ \leq\int_{K_k\setminus K_j}M\longrightarrow0
+\]
+uniformly for $k\geq j$, so derivative convergence follows by completeness in the finite-dimensional operator space. The same tail proof applies to any operator integrand on any
+parameter set with integrable truncations and this pointwise
+majorant. Apply the vector bound on each unit vector before taking
+the operator norm.
+The assertion for higher derivatives follows by applying the same lemma in the finite-dimensional spaces of multilinear maps, order by order. Each application requires the stated uniform tails and base-point convergence for the order to which it is applied; it is not a purely formal repeated interchange. Absolute convergence, when present, additionally gives exhaustion independence by \cref{d04:06:absolute-exhaustion}; the proof itself only needs the chosen exhaustion.
+\end{proof}
+In detail, applying \mgSee{109} to $D^qF_j$ gives a uniform limit
+$G_q$ and identifies its derivative on the interior with the
+uniform limit of $D^{q+1}F_j$. Consecutive applications agree by
+uniqueness of the limit. Starting from $G_0=F$ gives each
+successive derivative, also after evaluation on fixed vectors.
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[An improper interchange justified by uniform tails]\label{d04:08:improper-interchange}\mgFlag{111}\mgRule
+Let $A$ be a compact box, $K_j$ a regular exhaustion of open $\Omega$, and suppose $f$ is continuous on $A\times\Omega$. If $H_j(x)=\int_{K_j}f(x,y)\,\dd y$ converges uniformly for $x\in A$, then
+\[
+ \int_A\left(\lim_j\int_{K_j}f(x,y)\,\dd y\right)\dd x
+ =\lim_j\int_{K_j}\left(\int_Af(x,y)\,\dd x\right)\dd y.
+\]
+Both sides exist; the right side is the indicated improper integral. The assertion also holds for vector-valued $f$.
+\end{proposition}
+\begin{proof}\mgWork{111}
+Each $H_j$ is continuous by the proper continuity theorem. On the bounded product $A\times K_j$, zero extend in $y$; its discontinuities are confined to $A\times\partial K_j$, a content-zero set by a product cover. Every inner slice is integrable. Proper Fubini gives equality of the two iterated integrals for
+fixed $j$, equally for any compact Jordan set in place of $K_j$.
+The integral in $x$ is continuous in $y$ by the proper continuity
+theorem and hence locally integrable. Uniform convergence gives an integrable continuous limit $H$ and $\int_AH_j\to\int_AH$ by the integral bound. Passing to the limit in the proper equalities proves both existence and equality as stated. Thus the interchange is justified by an explicit uniform-tail condition, not by reusing proper Fubini at an infinite boundary.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Exponential tails]\label{d04:08:exponential-tail}\mgFlag{112}\mgRule \mgWork{112}
+For all real $x,a$ the parameter derivatives of $e^{-ax}$ of
+order $j$ are $(-x)^je^{-ax}$ by induction. On $x\geq0$ and for
+$a\geq a_0>0$ they are dominated by $x^je^{-a_0x}$. These are absolutely integrable: the scalar exponential series gives $x^j\leq j!(2/a_0)^j e^{a_0x/2}$, leaving an exponentially integrable bound. Thus every finite derivative order has uniform tails on compact subsets of $a>0$. Since $\int_0^\infty e^{-ax}\,\dd x=1/a$, differentiation gives
+\[
+ \int_0^\infty x^je^{-ax}\,\dd x=\frac{j!}{a^{j+1}}.
+\]
+For orders $0\le j\le s$ take the maximum of the finitely many
+constants in the exponential bounds above. Its product with
+$e^{-a_0 x/2}$ has integrable tail, uniformly for all $a\ge a_0$.
+At zero the absolute moment integral over $[0,\delta]$ is at most
+$\delta^{j+1}/(j+1)$. Thus $K_l=[1/l,l]$, $l\ge2$, gives the
+required exhaustion on $(0,\infty)$. Apply \mgSee{110} on each
+compact parameter ball in the positive half-line and cancel
+$(-1)^j$ from the two derivatives of order $j$.
+These absolute limits agree with the integrals for Lebesgue
+measure by \cref{d04:06:measure-bridge} and the one-dimensional
+identification. Adjoining zero changes no integral. Thus integrating
+the signed order-$j$ kernel and differentiating once more gives
+the integral of the signed order-$(j+1)$ kernel as well.
+The interval $a>0$ is the parameter domain; the tail bounds do not assert uniformity as $a\downarrow0$.
+\end{example}
+
+\family{K04.08.08}
+\section{Failures of insufficient hypotheses}
+\par\Needspace{5\baselineskip}
+\begin{example}[Pointwise convergence on a proper interval]\label{d04:08:proper-counterexample}\mgFlag{113}\mgRule \mgWork{113}
+For $0<t<1$ set $f(x,t)=t^{-1}\mathbf1_{(0,t)}(x)$ on $[0,1]$ and $f(x,0)=0$. For every fixed $x$, $f(x,t)\to0$ as $t\downarrow0$, but $\int_0^1f(x,t)\,\dd x=1$. Each proper slice, including the same formula at $t=1$, is integrable, so pointwise convergence alone cannot replace the uniform hypothesis. Nor does altering a null set preserve arbitrary outer Riemann integrals, as \cref{d04:06:exceptions} already demonstrates.
+\end{example}
+
+\begin{example}[Escape of mass at an improper boundary]\label{d04:08:escape} {\small\sffamily\color{MGgreen}\mgSee{113}.}\enspace
+Choose a nonnegative $C^1$ function $\psi$ supported on $[1,2]$ with $\int\psi=1$; for example normalize $(u-1)^2(2-u)^2$ on that interval and set it to zero outside. Put $f(x,t)=t\psi(tx)$ for $t>0$, $x\geq0$, and $f(x,0)=0$. On every bounded $x$ interval, $f(\cdot,t)$ is identically zero for small enough $t$, and hence converges uniformly to zero there. Yet scalar substitution gives $\int_0^\infty f(x,t)\,\dd x=1$ for every $t>0$. The support moves to infinity, preventing uniform tails. For each fixed $x$, the parameter derivative at $t=0$ is zero as well; the parameter integral is not even continuous at $0$. Thus good behavior on every fixed truncation does not justify improper parameter differentiation.
+The normalization factor is $30$ since $\int_0^1 u^2(1-u)^2\,\dd u=1/30$.
+Both endpoint values and first derivatives vanish. For any $N$ take
+$1/t>N$ and $m>2/t$. The tail on $[N,m]$ still has mass one.
+\end{example}
+
+\begin{example}[A translated center and its tails]\label{d04:08:moving-singularity} {\small\sffamily\color{MGgreen}\mgSee{113}.}\enspace
+The scalar integrals $\int_{\R}(1+(x-p)^2)^{-1}\,\dd x=\pi$ have their mass centered at the moving point $p$. On each compact parameter set, comparison with $C/(1+x^2)$ supplies uniform tails. On all of $\R$ as parameter set there are no uniform tails relative to $[-R,R]$: choose $p$ far beyond $R$, and almost all the mass lies outside that interval. Uniformity is therefore always attached to a specified parameter set, even when the value of the integral happens to be constant. The spike formula is understood on the whole real line with
+value zero off its indicated interval. Likewise $t\psi(tx)$ extends
+by the displayed expression to all real $x,t$ and is continuous in
+$x$ for each $t$. The closed-interval computations here use ordered
+endpoints (sort them first for an unoriented box). Their values
+agree with measure integrals by \cref{d04:06:measure-bridge}. The
+nonnegative half-line and whole-line integrals, and their exterior
+tails, therefore have the same values under either construction.
+These integrands have no finite singularity. For actual finite moving singularities a fixed exhaustion may not avoid the singularities uniformly at all; one must supply a change of variables with proved bounds, or a different explicit improper-limit argument.
+Indeed for $|p|\le B$ the estimate
+$1+x^2\le2(1+B^2)(1+(x-p)^2)$ gives the comparison. The full
+integral is $\pi$ by the primitive $\arctan(x-p)$. For $p>R>0$
+the integral over $[-R,R]$ is at most $2R/(1+(p-R)^2)$.
+Make this less than $\pi/4$, then enlarge the truncation until
+it captures more than $3\pi/4$. This contradicts uniform Cauchy.
+\end{example}
+
+\begin{remark}[The measure alternative and the finite-dimensional scope]\label{d04:08:measure-alternative} {\small\sffamily\color{MGgreen}\mgSee{113}.}\enspace
+An integrable dominating function can replace uniform convergence in a Lebesgue dominated-convergence argument when the functions involved are measurable and converge almost everywhere. That is a distinct measure-theoretic theorem, available only under the comparison foundation \cref{base:measure}; it does not manufacture Riemann integrability of a pointwise limit. For Riemann functions already known to satisfy \cref{d04:06:measure-bridge}, one can compare the resulting values, but a measurable non-Riemann limit remains a measure integral. Full general parameter theorems in Banach spaces belong to functional analysis; weak transport, rough boundaries, and flow dependence require their own measure/PDE/ODE foundations. The proper and improper finite-dimensional results proved here use only the hypotheses displayed above.
+\end{remark}
+
+%
+
+

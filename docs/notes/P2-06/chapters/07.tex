@@ -1,0 +1,560 @@
+\chapter{Numerical Differentiation and Quadrature}
+\label{p206:ch07}
+
+Throughout this chapter the error of a quadrature rule \(Q\) is
+the integral minus \(Q\). For \(f\) on a compact interval,
+\(\lVert f\rVert_\infty\) denotes its uniform norm there. Numerical
+differentiation will use separate estimates for the analytic
+stencil and the errors in the sample values.
+As formulas on real-line functions, the three composite rules below
+allow arbitrary real endpoints and natural \(n\), with \(h=0\)
+at \(n=0\), empty sums zero and the Simpson panel count
+\(\lfloor n/2\rfloor\). Their error statements require the
+specified ordered endpoints and admissible counts.
+
+\section{Peano kernels and composite rules}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Peano kernel representation]\label{p206:W55}\mgFlag{093}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{075}, \mgSee{081}.}\enspace
+Let \(a<b\), let \(r\ge2\), and let \(E:C[a,b]\to\mathbb R\)
+be a bounded linear functional vanishing on polynomials of
+degree less than \(r\). Define \(u_+=\max(u,0)\) and
+\[
+ K(t)=E\!\left(\frac{(\,\cdot-t)_+^{r-1}}{(r-1)!}\right),
+ \qquad a\le t\le b.
+\]
+Then \(K\) is continuous and every \(f\in C^r[a,b]\) satisfies
+\[
+ E(f)=\int_a^b f^{(r)}(t)K(t)\,dt,\qquad
+ |E(f)|\le\lVert f^{(r)}\rVert_\infty\int_a^b|K(t)|\,dt.
+\]
+If \(K\) has a constant sign, its \(L^1\) norm is
+\(\left|E((\,\cdot\,)^r/r!)\right|\).
+\end{theorem}
+
+\begin{proof}\mgWork{093}
+Taylor's formula with integral remainder about \(a\) gives
+\[
+ f(x)=\sum_{k=0}^{r-1}\frac{f^{(k)}(a)}{k!}(x-a)^k
+       +\int_a^b f^{(r)}(t)\frac{(x-t)_+^{r-1}}{(r-1)!}\,dt.
+\]
+The integral formula is proved in \cite[unit 231]{d03}.
+The kernel in the integral is jointly continuous on the compact
+square since \(r\ge2\). Consequently \(t\mapsto
+f^{(r)}(t)(\,\cdot-t)_+^{r-1}/(r-1)!\) is uniformly continuous
+into \(C[a,b]\). The Riemann sums converge in the uniform norm
+because for a mesh of size at most \(\delta\), the uniform error is
+at most \(b-a\) times the modulus of continuity at \(\delta\).
+Boundedness of \(E\) allows application to these sums and
+passage to the limit. Its vanishing on the Taylor polynomial
+leaves exactly the representation. The same uniform continuity
+argument shows continuity of \(K\), and integration of absolute
+values gives the error bound. Finally \(f(x)=x^r/r!\) has
+\(f^{(r)}=1\), so \(E(f)=\int K\). Constant sign gives the
+last assertion.
+For the continuity assertion alone the same argument works on
+\([a,b]\) times any compact interval of parameters \(t\), since
+the truncated power is jointly continuous there.
+This uses only compactness of the set of \(x\)'s and
+bounded linearity of \(E\), and includes singleton and empty
+intervals. For \(r=0,1\), using the natural-number
+exponent \(\max(r-1,0)=0\) and \(0!=1\) gives the constant
+slice \(1\), so \(K(t)=E(1)\) is again continuous. The
+representation above retains the hypotheses \(a<b\) and \(r\ge2\).
+\end{proof}
+
+For \(a\le b\), finitely many \(x_i\in[a,b]\) and real \(w_i\),
+define
+\[
+ E(f)=\int_a^b f(x)\,dx-\sum_i w_i f(x_i).
+\]
+Both terms are linear and the triangle inequality gives
+\(|E(f)|\le (b-a+\sum_i|w_i|)\|f\|_\infty\).
+For \(a<b\), \(r\ge2\) and a rule exact through degree \(r-1\),
+this functional annihilates the required polynomials, giving
+the Peano error formula
+%
+%
+of \cite[Section 3.2, Theorem 3.2.3]{stoer}.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Composite midpoint and trapezoidal errors]\label{p206:W56}\mgFlag{094}\mgRule
+Let \(f\in C^2[a,b]\) with \(a<b\), \(n\ge1\), and
+\(h=(b-a)/n\). Put \(t_j=a+jh\) and define
+\[
+ \begin{aligned}
+ M_n(f)&=h\sum_{j=0}^{n-1}f\bigl((t_j+t_{j+1})/2\bigr),\\
+ T_n(f)&=\frac h2\sum_{j=0}^{n-1}\bigl(f(t_j)+f(t_{j+1})\bigr).
+ \end{aligned}
+\]
+Then
+%
+%
+\[
+ \left|\int_a^b f-M_n(f)\right|
+     \le \frac{(b-a)h^2}{24}\lVert f''\rVert_\infty,
+ \qquad
+ \left|\int_a^b f-T_n(f)\right|
+     \le \frac{(b-a)h^2}{12}\lVert f''\rVert_\infty .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{094}
+Translate a subinterval to \([0,h]\). On \(1\) and \(x\)
+both rules give \(h\) and \(h^2/2\), respectively, equal to
+the integrals. Thus Theorem~\ref{p206:W55} applies with \(r=2\).
+%
+%
+For \(0\le t\le h\) the integral of \((x-t)_+\) is
+\((h-t)^2/2\). The midpoint rule subtracts \(h(h/2-t)_+\),
+and its kernel becomes
+\[
+ K_M(t)=
+ \begin{cases}
+ t^2/2 & 0\le t\le h/2,\\
+ (h-t)^2/2 & h/2\le t\le h.
+ \end{cases}
+\]
+Its integral is \(2\int_0^{h/2}t^2/2\,dt=h^3/24\).
+The trapezoidal rule subtracts \(h(h-t)/2\), leaving
+\(K_T(t)=-t(h-t)/2\), whose integral is \(-h^3/12\).
+Thus each local absolute error is bounded by the appropriate
+kernel norm times the uniform second derivative bound.
+The sum of the bounds uses \(nh^3=(b-a)h^2\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Composite Simpson error]\label{p206:W57}\mgFlag{095}\mgRule
+Let \(f\in C^4[a,b]\) with \(a<b\), let \(n\ge2\) be even, and
+let \(h=(b-a)/n\), \(t_j=a+jh\). The panels
+\([t_{2j},t_{2j+2}]\) have length \(2h\) and disjoint interiors.
+Set
+\[
+ S_n(f)=\frac h3\sum_{j=0}^{n/2-1}
+  \bigl(f(t_{2j})+4f(t_{2j+1})+f(t_{2j+2})\bigr).
+\]
+Then
+%
+%
+\[
+ \left|\int_a^b f-S_n(f)\right|
+      \le \frac{(b-a)h^4}{180}\lVert f^{(4)}\rVert_\infty .
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{095}
+On \([0,2h]\), direct substitution into the rule for
+\(1,x,x^2,x^3\) gives \(2h,2h^2,8h^3/3,4h^4\),
+respectively, their exact integrals. Therefore the Peano
+representation uses \(r=4\). On \(h\le t\le2h\), only the
+right node contributes to the rule on \((x-t)_+^3/6\), so
+\[
+ K(t)=\frac{(2h-t)^4}{24}-\frac{h(2h-t)^3}{18}
+      =\frac{(2h-t)^3(2h-3t)}{72}\le0 .
+\]
+Reflection \(x\mapsto2h-x\) preserves \(E\) and takes
+\((x-(2h-t))_+^3\) to \((t-x)_+^3\).
+The difference of \((x-t)_+^3\) and \((t-x)_+^3\) is
+the cubic \((x-t)^3\), which \(E\) annihilates.
+Hence \(K(2h-t)=K(t)\), so the kernel is nonpositive on
+the whole panel. Its mass equals the error on \(x^4/24\).
+\[
+ \int_0^{2h}K(t)\,dt
+ =\left(\frac4{15}-\frac5{18}\right)h^5=-\frac{h^5}{90}.
+\]
+Sum over \(n/2\) panels, using
+\((n/2)h^5/90=(b-a)h^4/180\).
+The composite rules and their error formulas are discussed in
+\cite[Sections 3.1 and 3.2]{stoer}.
+\end{proof}
+
+\section{Gaussian quadrature and the Jacobi matrix}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{096}.}\enspace \par\nobreak
+Let \(\mu\) be a finite positive Borel measure on \(\mathbb R\)
+concentrated on an interval. A finite moment of order \(2n\)
+means \(\int |x|^{2n}\,d\mu<\infty\). All moments of lower
+orders then exist absolutely since
+\(|x|^k\le1+|x|^{2n}\) for \(0\le k\le2n\).
+Finite expansion therefore makes every polynomial product
+of total degree at most \(2n\) integrable. We use the closed support
+of \(\mu\),
+consisting of points all of whose open neighborhoods have
+positive measure. Its complement is null because that open
+complement is a countable union of open intervals of measure
+zero, by the countable rational interval basis.
+This support assertion holds for any Borel measure on the line.
+The interval of concentration can be the entire line. With finite
+measure and the indicated moment, the integrability statements,
+Gram identity, equivalence and strict positivity for nonzero
+polynomial squares under that equivalence's positive condition
+also work for \(n=0\).
+
+\mgSet{\mgFlag{096}\mgRule The moment matrix and support\\*\mgFlag{097}\mgRule A monic orthogonal polynomial\\*\mgFlag{098}\mgRule Location and simplicity of its roots\\*\mgFlag{099}\mgRule The adaptive point-sampling obstruction\\*\mgFlag{100}\mgRule Gaussian nodes, weights, and exactness}
+\begin{theorem}[Gaussian quadrature for a positive measure]\label{p206:W58}
+Let \(n\ge1\). Assume that \(\mu\) has a finite moment of
+order \(2n\) and that the Gram matrix
+\[
+ G_n=\left(\int x^{i+j}\,d\mu(x)\right)_{0\le i,j\le n}
+\]
+is positive definite. Equivalently, the support of \(\mu\)
+contains at least \(n+1\) points. There is a unique monic
+polynomial \(\pi_n\) of degree \(n\) orthogonal to every
+polynomial of degree less than \(n\), and it has \(n\)
+distinct real roots \(x_1,\ldots,x_n\) strictly between the
+infimum and supremum of the support. There are positive
+weights \(w_i\) such that
+\[
+ \int p\,d\mu=\sum_{i=1}^n w_i p(x_i)
+ \qquad\text{for every }p\in\mathcal P_{2n-1}(\mathbb R).
+\]
+No deterministic rule using at most \(n\) point values can be exact on all
+polynomials of degree at most \(2n\).
+\end{theorem}
+
+\begin{proof}\mgWork{096}
+For a vector \(c\), the form \(c^\mathsf{T}G_nc\) equals
+the integral of the square of the associated polynomial.
+If the support contains at least \(n+1\) points, a nonzero
+polynomial of degree at most \(n\) is nonzero at some
+support point. By continuity its square is bounded below
+by a positive number on a neighborhood of positive measure.
+The form is therefore positive for nonzero \(c\).
+If the support has at most \(n\) points, the product of
+the corresponding linear factors is a nonzero polynomial
+of degree at most \(n\) vanishing almost everywhere.
+For the zero measure the product is empty and equals \(1\).
+This proves the equivalence in all cases.
+
+\mgWork{097}Write \(\pi_n(X)=X^n+\sum_{j=0}^{n-1}a_jX^j\). The
+\(n\) orthogonality equations against \(1,x,\ldots,x^{n-1}\)
+have the invertible leading principal Gram block as their
+coefficient matrix. Indeed, extend coefficient vectors by zero
+to see positive definiteness of the block. The right sides are
+finite moments and linearity extends the resulting equations to
+every polynomial of degree below \(n\). This gives existence and uniqueness.
+
+\mgWork{098}Let \(l,u\) be the extended-real infimum and supremum of the
+support. Form the set \(Z\) of distinct real roots of \(\pi_n\)
+of odd multiplicity in \((l,u)\) and put
+\(q(X)=\prod_{z\in Z}(X-z)\). If \(|Z|<n\),
+%
+%
+then \(\deg q<n\), and \(\pi_n q\) has a constant sign on
+the open interval between the extremes because its interior
+roots all have even multiplicity. The sign extends weakly
+to any finite ends. Moreover the distinct zeros of \(\pi_n q\)
+are zeros of \(\pi_n\), so at most \(n\) real points.
+At some support point the product is nonzero. Its absolute
+value is bounded below on a neighborhood of positive measure,
+and the constant sign on the support makes the integral
+nonzero. Integrability follows from the moment assumption
+because \(\deg(\pi_n q)\le2n-1\). This contradicts
+orthogonality. There must therefore be \(n\) such roots,
+and the degree shows they are all simple. Enumerating them as
+\(x_1,\ldots,x_n\), monicity gives
+\(\pi_n(X)=\prod_{i=1}^n(X-x_i)\).
+Since \(l<x_i<u\), there are support points strictly to each
+side of \(x_i\). This remains true for unbounded or disconnected
+support, and permits roots in gaps of the support.
+
+\leavevmode\mgWork{100}\ignorespaces For the cardinal polynomials \(\ell_i\) at these \(n\)
+nodes set \(w_i=\int\ell_i\,d\mu\). The integral formula itself
+is total in the formal convention (zero for a nonintegrable
+integrand and zero inverse for a vanishing denominator).
+For exactness alone, the moment condition and a given monic
+orthogonal polynomial with \(n\) distinct prescribed roots
+suffice, without Gram positivity. Interpolation shows
+exactness through degree \(n-1\). If \(\deg p\le2n-1\),
+divide \(p=\pi_n s+r\) with \(\deg r<n\) and
+\(\deg s\le n-1\). The integral of \(\pi_n s\) is zero,
+and its nodal values vanish, so exactness for \(r\) proves
+the claim. Applying exactness to \(\ell_i^2\) gives
+\(w_i=\int\ell_i^2\,d\mu>0\), by positivity of the Gram form.
+\mgWork{099}For the obstruction allow the next query point to be any function
+of all preceding answers and the output to be any function of the
+transcript. A deterministic early stop can be padded with ignored
+queries. Count those extra queries as well when matching the
+full transcript, so that \(k=n\) for the padded rule. The
+indistinguishable polynomial construction includes \(n=0\)
+under the same positive Gram condition.
+Run the rule on the zero polynomial and write
+\(z_1,\ldots,z_k\), \(k\le n\), for its queries. The monic product
+\(q(X)=\prod_{j=1}^k(X-z_j)\) has degree \(k\) even if points
+repeat, and equals \(1\) for no queries. Its square has degree
+at most \(2n\) and strictly positive integral by the Gram condition.
+On \(q^2\), equal previous answers force the same next query,
+which again returns zero. Induction gives identical transcripts
+and outputs on these two inputs, though their integrals differ.
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+The construction is the general orthogonal-polynomial Gaussian
+rule of \cite[Section 4.1]{gautschi} and
+\cite[Section 3.6]{stoer}. The hypothesis for nondegeneracy
+through degree \(n\) gives positive squared norms even at degree
+\(n\), giving the exactness limit in the theorem.
+
+\mgSet{\mgFlag{101}\mgRule Remainder of Gaussian quadrature\\*\mgFlag{102}\mgRule The orthonormal recurrence\\*\mgFlag{103}\mgRule The Jacobi matrix}
+\begin{theorem}[Gaussian remainder and Jacobi computation]\label{p206:W59}
+Under the hypotheses of Theorem~\ref{p206:W58}, suppose in addition
+for the analytic remainder that the support is contained in
+\([a,b]\) and \(f\in C^{2n}[a,b]\). Then, with
+\(Q_n(f)=\sum_iw_i f(x_i)\),
+\[
+ \left|\int f\,d\mu-Q_n(f)\right|
+ \le\frac{\lVert f^{(2n)}\rVert_\infty}{(2n)!}
+          \int \pi_n^2\,d\mu .
+\]
+In fact the error is \(f^{(2n)}(\xi)\int\pi_n^2\,d\mu/(2n)!\)
+for some \(\xi\in[a,b]\).
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{102}, \mgSee{103}.}\enspace \par\nobreak
+For the exact computation of nodes and weights, let \(p_k\),
+\(0\le k\le n\), be orthonormal polynomials for \(\mu\) with
+\(\deg p_k=k\) and positive leading coefficients.
+The Jacobi matrix of order \(n\)
+represents multiplication by \(x\) followed by orthogonal
+projection onto the span of \(p_0,\ldots,p_{n-1}\). It is real
+symmetric tridiagonal, with positive subdiagonal entries where
+present. Its eigenvalues are the \(x_i\). If \(v_i\) is a unit
+eigenvector for \(x_i\), with coordinates indexed from zero, then
+\[
+ w_i=\mu(\mathbb R)\,|(v_i)_0|^2.
+\]
+These matrix formulas require only the finite moment and
+positive-definite Gram hypotheses of Theorem~\ref{p206:W58}.
+\end{theorem}
+
+\begin{proof}\mgWork{101}
+The support has at least two points, so in the analytic case
+\(a<b\). The support points on either side of each node put
+all \(x_i\) in \([a,b]\). The continuous \(f\) is bounded there
+and \(\mu\) is finite and concentrated there, so the integral
+may be taken on this interval, or using the zero extension.
+For the analytic error, interpolate \(f,f'\) at each \(x_i\)
+by a polynomial \(H\) of degree at most \(2n-1\) using
+Theorem~\ref{p206:W51}. Since \(H\) and \(f\) have the same
+nodal values, \(Q_n(f)=Q_n(H)=\int H\,d\mu\).
+Put \(m_*=\min_{[a,b]} f^{(2n)}\) and
+\(M_*=\max_{[a,b]} f^{(2n)}\).
+The Hermite remainder gives the pointwise bounds
+\[
+  \frac{m_*}{(2n)!}\pi_n(x)^2
+  \le f(x)-H(x)
+  \le\frac{M_*}{(2n)!}\pi_n(x)^2.
+\]
+Integrate these derivative bounds against the positive measure.
+This avoids choosing a measurable intermediate point. Since
+\(\int\pi_n^2\,d\mu>0\), the scaled error is between
+\(m_*\) and \(M_*\), and continuity gives the exact
+intermediate derivative value. The absolute bound follows.
+
+\mgWork{102}For the computation work under the original moment and Gram
+hypotheses. Apply Gram--Schmidt to \(1,X,\ldots,X^n\).
+Subtracting lower-degree projections at step \(k\) leaves a
+monic polynomial of degree \(k\), with positive squared norm
+by the Gram condition. Divide by the positive norm.
+In particular \(p_0=\mu(\mathbb R)^{-1/2}\) and
+\(p_n=\pi_n/(\int\pi_n^2\,d\mu)^{1/2}\) by monic uniqueness.
+
+For any such orthonormal family, the degrees and positive
+leading coefficients imply that the first \(k+1\) polynomials
+form a basis through degree \(k\), by triangularity.
+For \(0\le j<n\), expand \(Xp_j\) in \(p_0,\ldots,p_n\).
+Coefficients at \(i>j+1\) vanish by degree and orthogonality.
+For \(i<j-1\) the coefficient is
+\(\langle Xp_j,p_i\rangle=\langle p_j,Xp_i\rangle=0\)
+since \(\deg(Xp_i)<j\). All products \(Xp_jp_i\)
+used here have degree \(1+j+i\le2n\). Thus we obtain the
+three-term recurrence
+%
+%
+%
+%
+%
+%
+%
+\[
+ Xp_j=\beta_{j+1}p_{j+1}+\alpha_jp_j+\beta_jp_{j-1},
+ \quad
+ \alpha_j=\langle Xp_j,p_j\rangle,\qquad
+ \beta_{j+1}=\frac{\operatorname{lc}(p_j)}
+                   {\operatorname{lc}(p_{j+1})}>0 ,
+\]
+with \(p_{-1}=0,\ \beta_0=0\) and \(\operatorname{lc}\)
+the leading coefficient. The formula for \(\beta_{j+1}\)
+comes from comparing leading coefficients. Symmetry
+identifies the coefficient of \(p_{j-1}\) with \(\beta_j\).
+\mgWork{103}For \(0\le i,j<n\) the projected multiplication matrix is
+\(J_{ij}=\int x p_j(x)p_i(x)\,d\mu(x)\), since these are
+the expansion coefficients retained by the projection.
+More explicitly, for any coefficients \(c_j\),
+\((Jc)_i=\int x(\sum_{j<n} c_jp_j(x))p_i(x)\,d\mu(x)\)
+by finite linearity and the same moment bound. This identity
+needs only that bound and the given family, and is vacuous
+for \(n=0\). The family can be extended arbitrarily above
+index \(n\). As formal arrays, the integral and evaluation
+matrices in this proof use arbitrary polynomial lists and
+nodes, with the total integral convention and real square root
+of a negative argument set to zero.
+For the orthonormal family the recurrence makes \(J\) real symmetric and tridiagonal, with diagonal
+\(\alpha_j\) and off-diagonal
+entries \(\beta_j\) between rows \(j-1,j\) for \(1\le j<n\).
+There are no such entries for \(n=1\).
+The recurrence at a root \(x_i\) of \(p_n\) shows that
+\((p_j(x_i))_{0\le j<n}\) is its eigenvector for \(x_i\),
+since the term in \(p_n\) disappears. The vector is nonzero
+because \(p_0=\mu(\mathbb R)^{-1/2}\).
+
+To normalize these vectors, the matrix \(U\) with entries
+\(U_{ji}=\sqrt{w_i}\,p_j(x_i)\) satisfies
+\[
+ (UU^\mathsf{T})_{jk}=\sum_{i=1}^n w_i p_j(x_i)p_k(x_i)
+                     =\int p_jp_k\,d\mu=\delta_{jk},
+\]
+by exactness through degree \(2n-2\). Thus \(UU^\mathsf T=I\).
+Since \(U\) is square this gives \(U^\mathsf T U=I\) as well.
+The recurrence yields \(JU=U\operatorname{diag}(x_1,\ldots,x_n)\),
+so these are all the eigenvalues. The \(n\) roots are distinct,
+%
+so each eigenspace is one-dimensional, and any unit
+real eigenvector for \(x_i\) agrees with the corresponding
+column up to sign. Its first coordinate is
+\(\sqrt{w_i}\,\mu(\mathbb R)^{-1/2}\) up to that sign.
+This gives the claimed weight formula, the exact
+Jacobi-matrix interface in \cite[Section 4.1]{gautschi}.
+\end{proof}
+
+\section{Finite differences and extrapolation}
+
+\mgSet{\mgFlag{104}\mgRule Finite differences with noisy values\\*\mgFlag{105}\mgRule Choosing a step size}
+\begin{theorem}[Truncation and sample error]\label{p206:W60} {\small\sffamily\color{MGgreen}\mgSee{075}, \mgSee{081}.}\enspace
+Fix \(x\in\mathbb R\) and \(h>0\). Suppose the sampled values
+\(y(t)\) at the stencil points satisfy \(|y(t)-f(t)|\le\eta\).
+If \(f\in C^3[x-h,x+h]\) and
+\(M_3=\sup_{[x-h,x+h]}|f^{(3)}|\), then the central difference
+satisfies
+\[
+ \left|\frac{y(x+h)-y(x-h)}{2h}-f'(x)\right|
+       \le \frac{M_3h^2}{6}+\frac{\eta}{h}.
+\]
+If \(f\in C^2[x,x+h]\) and \(M_2=\sup_{[x,x+h]}|f''|\),
+then the forward difference satisfies
+\[
+ \left|\frac{y(x+h)-y(x)}h-f'(x)\right|
+       \le\frac{M_2h}{2}+\frac{2\eta}{h}.
+\]
+These bounds assume exact subtraction and division of the
+sampled values. The budgets may use any upper bounds for the
+two indicated derivative magnitudes, with \(\eta\ge0\).
+At the forward endpoint the derivative is from the right.
+\end{theorem}
+
+\begin{proof}\mgWork{104}
+For the central formula use Taylor through order two at \(x\)
+for each of \(x+h,x-h\). The quadratic and constant terms
+cancel. Each remaining Taylor error has magnitude at most
+\(M_3h^3/6\), giving \(M_3h^2/6\) after subtraction and
+division by \(2h\). The two sample errors contribute at most
+\(2\eta/(2h)\). For the forward formula Taylor through
+order one has error at most \(M_2h^2/2\). Divide by \(h\)
+and add the two scaled sample errors to get the second bound.
+See \cite[unit 176]{d03} for the Lagrange
+remainder and \cite[Section 5.5]{driscoll} for the
+differentiation error setting.
+\end{proof}
+
+\mgWork{105}For step selection fix \(H>0\) and nonnegative
+\(M_2,M_3,\eta\) independent of \(h\)
+on \(0<h\le H\) by using derivative bounds on the entire
+allowed neighborhood and a uniform sample error bound. If both
+terms in the central bound have positive coefficients, the
+unconstrained minimum occurs at \(h=(3\eta/M_3)^{1/3}\),
+since the derivative of the bound is \(M_3h/3-\eta/h^2\)
+and changes from negative to positive there. For the forward
+bound with both coefficients positive, the derivative is
+\(M_2/2-2\eta/h^2\), changing from negative to positive at
+\(h=(4\eta/M_2)^{1/2}\). In each case the global minimizer
+is the smaller of this unconstrained step and \(H\).
+%
+With positive sample error and zero derivative bound, the bound
+decreases strictly up to \(H\). With zero sample error and
+positive derivative bound, it tends to zero as \(h\downarrow0\),
+but is positive at each allowed step and smaller at \(h/2\)
+than at \(h\). Thus the infimum zero is unattained.
+%
+With both zero the two formal expressions vanish at every
+real step, including zero under the zero-inverse convention. If forming the stencil
+itself involves rounded subtraction or division, the arithmetic
+model of Chapter~\ref{p206:ch01} supplies an additional error
+term beyond the sample-error budget.
+For example, with an exact nonzero denominator, one safe
+subtraction and one safe division, the extra absolute error is
+at most \(\gamma_2\) times the absolute value of the quotient
+of the sampled difference by that denominator, provided \(2u<1\).
+
+%
+\mgSet{\mgFlag{106}\mgRule Richardson extrapolation\\*\mgFlag{107}\mgRule Fourth-order central differences}
+\begin{proposition}[One-step Richardson extrapolation]\label{p206:W61} {\small\sffamily\color{MGgreen}\mgSee{081}.}\enspace
+Suppose \(A(h)=A+c h^p+O(h^{p+q})\) as \(h\downarrow0\),
+where \(p,q>0\), and fix \(\lambda>1\). Then
+\[
+ R(h)=\frac{\lambda^p A(h/\lambda)-A(h)}{\lambda^p-1}
+       = A+O(h^{p+q}).
+\]
+If the two approximations at \(h/\lambda\) and \(h\) have
+absolute data errors at most \(\delta_{h/\lambda}\) and
+\(\delta_h\), the same linear combination in exact arithmetic
+has an additional error at most
+\[
+ \frac{\lambda^p\delta_{h/\lambda}+\delta_h}{\lambda^p-1}.
+\]
+For the central derivative stencil on exact data fix \(H>0\),
+\(f\in C^5[x-H,x+H]\) and
+\(M_5=\max_{[x-H,x+H]}|f^{(5)}|\). For \(0<h\le H\) the
+choice \(p=2,\ \lambda=2\) gives a fourth-order formula.
+%
+\end{proposition}
+
+\begin{proof}\mgWork{106}
+The identity \(\lambda^p(h/\lambda)^p=h^p\) cancels the leading
+error term. The constants leave \(A\), and the remainder is
+\(O(h^{p+q})\) for fixed \(\lambda\). The input error bound follows by the triangle inequality
+for arbitrary real fine and coarse inputs and nonnegative
+budgets, independently of the expansion. The formal linear
+combination is defined by the same quotient for arbitrary real
+parameters with division by zero set to zero.
+\mgWork{107}For the central stencil, Taylor
+through order four gives
+\[
+ A(h)=\frac{f(x+h)-f(x-h)}{2h}
+       =f'(x)+\frac{f^{(3)}(x)}6 h^2+r(h),\qquad
+ |r(h)|\le\frac{M_5}{120}h^4.
+\]
+The even terms cancel, and each Taylor remainder before division
+by \(2h\) is at most \(M_5 h^5/120\). Using this same bound
+on the derivative for the two steps yields
+\[
+ \left|\frac{4A(h/2)-A(h)}3-f'(x)\right|
+ \le \frac{4|r(h/2)|+|r(h)|}{3}
+ \le \frac{(4/16+1)M_5 h^4}{3\cdot120}
+ =\frac{M_5 h^4}{288}.
+\]
+%
+%
+%
+Here the centered and extrapolated quotients as expressions
+are defined also for negative steps and formally zero at step
+zero. The formal \(M_5\) takes the supremum of the absolute
+fifth iterated derivative within the fixed interval, using zero
+for the real supremum of an empty or unbounded-above set.
+Under the hypotheses it is a maximum by compactness, and at the
+interior point \(x\) the within-interval derivatives are ordinary.
+See \cite[Section 3.4]{stoer} for extrapolated quadrature.
+\end{proof}

@@ -1,0 +1,136 @@
+\chapter{Nets, proper filters, and general convergence}\label{ch:d10-04}
+\source{WIL sections 10--12, especially 10A--10C,11B--11C,12D; MUN section 17 for closure and convergence comparisons.}
+
+Sequences test only countably many stages. General neighborhoods need not admit a countable cofinal collection, so topology requires a broader language of convergence. Nets retain ordered stages; filters retain sets on which a process is eventually confined. We use nonempty directed index sets and proper filters, so no empty process converges vacuously to every point.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Nets and Moore--Smith subnets]\label{d10:04:nets}\mgFlag{025}\mgRule
+A directed set is a nonempty set $D$ with a reflexive transitive relation $\le$ such that any two elements have a common upper bound. Antisymmetry is not required. A net in $X$ is a function $d\mapsto x_d$ on a directed set. It is eventually in $A$ if $x_d\in A$ for all $d\ge d_0$ for some $d_0$, and frequently in $A$ if for every $d_0$ some $d\ge d_0$ has $x_d\in A$. It converges to $x$ if eventually in every $N\in\mathcal N(x)$, and clusters at $x$ if frequently in every such $N$. A Moore--Smith subnet is $x_{\phi(e)}$ indexed by a directed set $E$, where $\phi:E\to D$ is order-preserving and has cofinal range: for every $d\in D$ some $e\in E$ has $d\le\phi(e)$.
+\end{definition}
+
+\begin{lemma}[Subnet calculus]\label{d10:04:subnet-calculus} {\small\sffamily\color{MGgreen}\mgSee{025}.}\enspace
+An order-preserving cofinal $\phi$ is eventually above each $d\in D$. A subnet of a convergent net converges to the same point, and a subnet of a subnet is a subnet. If a subnet clusters at $x$, the original net clusters at $x$.
+\end{lemma}
+\begin{proof}\mgWork{025}
+Choose $e_0$ with $\phi(e_0)\ge d$; for $e\ge e_0$, monotonicity gives $\phi(e)\ge d$. This proves preservation of eventual membership and hence of convergence. The index-map arguments here for eventual membership, frequent membership and composition use only the preorder axioms and the stated map conditions, even before imposing nonemptiness and directedness for nets. Composition of order-preserving maps is order-preserving; if $\psi:F\to E$ is cofinal, choose $e$ with $\phi(e)\ge d$ and then $f$ with $\psi(f)\ge e$, which proves cofinality of $\phi\psi$. For the last assertion, given a neighborhood $N$ and $d_0$, take $e_0$ with $\phi(e_0)\ge d_0$. Clustering of the subnet supplies $e\ge e_0$ with $x_{\phi(e)}\in N$, and $\phi(e)\ge d_0$. Replacing $N$ by any set in which the subnet is frequently found proves the same transfer for that set.
+\end{proof}
+
+\begin{theorem}[Cluster points and subnets]\label{d10:04:cluster-subnet} {\small\sffamily\color{MGgreen}\mgSee{025}.}\enspace
+A net clusters at $x$ if and only if it has a Moore--Smith subnet converging to $x$.
+\end{theorem}
+\begin{proof}
+Suppose $(x_d)$ clusters at $x$. Put
+\[
+ E=\{(d,U):d\in D,\ U\text{ an open neighborhood of }x,\ x_d\in U\},
+\]
+with $(d,U)\le(d',U')$ when $d\le d'$ and $U'\subseteq U$. This set is nonempty. Given two elements, choose $d_0$ above their indices and use clustering to choose $d'\ge d_0$ with $x_{d'}\in U_1\cap U_2$; then $(d',U_1\cap U_2)$ is an upper bound. The projection $\phi(d,U)=d$ is order-preserving. It is cofinal since $U=X$ permits any $d$. For an open neighborhood $V$ of $x$, clustering supplies an index $d$ with $x_d\in V$. Every index above $(d,V)$ has its term in $V$. Thus the subnet converges. Conversely a convergent subnet clusters (every sufficiently late term lies in a given neighborhood, and directedness permits also passing any specified stage); \cref{d10:04:subnet-calculus} transfers clustering to the original net.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[An alternative subnet convention]\label{d10:04:subnet-interface}\mgFlag{026}\mgRule
+Some authors call $x_{\phi(e)}$ a subnet whenever $\phi:E\to D$ is eventually above each $d\in D$, without requiring monotonicity. Such a net has a common Moore--Smith refinement with the original net. Consequently its convergence to $x$ still implies that the original net clusters at $x$.
+\end{proposition}
+\begin{proof}\mgWork{026}
+Let $y_e=x_{\phi(e)}$ and put $H=\{(d,e):d\le\phi(e)\}$. Order it by $(d,e)\preceq(d',e')$ if $d\le d'$, $e\le e'$, and $\phi(e)\le\phi(e')$. To find an upper bound of two elements, choose $a\in D$ above $d_1,d_2,\phi(e_1),\phi(e_2)$ and choose $e'$ above $e_1,e_2$ sufficiently late that $\phi(e')\ge a$. Then $(a,e')$ works. The maps $H\to E$, $(d,e)\mapsto e$, and $H\to D$, $(d,e)\mapsto\phi(e)$, are order-preserving and cofinal. Cofinality in $E$ uses $(\phi(e),e)$; cofinality in $D$ uses eventual cofinality of $\phi$. The same net $x_{\phi(e)}$ indexed by $H$ is therefore a Moore--Smith subnet of both $y$ and $x$. If $y$ converges, this refinement converges, and \cref{d10:04:cluster-subnet} applies. We will use the monotone convention throughout; this proposition supplies the interface when the other convention occurs.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Closure by nets]\label{d10:04:closure-net}\mgFlag{027}\mgRule
+For $A\subseteq X$, $x\in\cl_X A$ if and only if a net with all its terms in $A$ converges to $x$. A subset is closed if and only if it contains every limit in $X$ of every net with terms in that subset.
+\end{theorem}
+\begin{proof}\mgWork{027}
+If $x\in\cl A$, index by pairs $(U,a)$ with $U$ an open neighborhood of $x$ and $a\in U\cap A$, ordered by reverse inclusion of $U$, ignoring $a$. This is a nonempty directed preorder: intersections of two neighborhoods meet $A$. The term at $(U,a)$ is $a$. For any open neighborhood $V$, an index with $U=V$ exists and its entire subsequent tail lies in $V$, so this net converges to $x$. This construction makes no simultaneous selection of one point for every neighborhood. Conversely each neighborhood of a limit contains a tail, hence at least one term in $A$, so the closure test applies. The closed-set assertion follows from $A=\cl A$.
+\end{proof}
+
+\begin{theorem}[Continuity by nets]\label{d10:04:continuity-net} {\small\sffamily\color{MGgreen}\mgSee{027}.}\enspace
+A map $f:X\to Y$ is continuous at $x$ if and only if $x_d\to x$ implies $f(x_d)\to f(x)$ for every net in $X$. Thus continuity is equivalent to preservation of all net limits.
+\end{theorem}
+\begin{proof}
+Under continuity at $x$, inverse images of neighborhoods of $f(x)$ are neighborhoods of $x$, and eventual membership pulls forward. If continuity fails, choose a neighborhood $V$ of $f(x)$ whose inverse image is not a neighborhood of $x$. Every open neighborhood $U$ of $x$ then contains a point $a$ with $f(a)\notin V$. The pairs $(U,a)$ with this property, ordered by reverse inclusion of $U$, form a directed set as in \cref{d10:04:closure-net}. The net of their points tends to $x$, while all image terms are outside $V$, so the image does not tend to $f(x)$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Proper filters]\label{d10:04:filters}\mgFlag{028}\mgRule
+A proper filter $\FF$ on $X$ is a nonempty family of subsets, closed under supersets and finite intersections, with $\varnothing\notin\FF$. A filter base is a nonempty family $\mathcal B$ of nonempty subsets such that for $B_1,B_2\in\mathcal B$ some $B_3\in\mathcal B$ is contained in $B_1\cap B_2$. Its generated filter consists of the supersets of its members. A filter $\mathcal G$ is finer than $\FF$ when $\FF\subseteq\mathcal G$. The filter $\FF$ converges to $x$ when $\mathcal N(x)\subseteq\FF$, and clusters at $x$ when every $F\in\FF$ meets every neighborhood of $x$.
+In Lean represent a proper filter by a filter with the condition \texttt{NeBot}.
+Inclusion of the set families $\FF\subseteq\mathcal G$ reads
+$\mathcal G\le\FF$, so convergence reads $\FF\le\NN(x)$
+and the tail filter of a subnet is below the original tail filter.
+\end{definition}
+
+\begin{proposition}[Basic filter facts]\label{d10:04:filter-facts} {\small\sffamily\color{MGgreen}\mgSee{028}.}\enspace
+A filter base generates a proper filter. A family of subsets generates a proper filter by taking finite intersections and supersets exactly when all its finite intersections, including the empty intersection $X$, are nonempty. In particular no proper filter exists on the empty set. Neighborhoods form a proper filter at each point. For a map $f:X\to Y$ its image filter is
+\[
+ f_*\FF=\{B\subseteq Y:f^{-1}(B)\in\FF\};
+\]
+it is the proper filter generated by the sets $f(F)$, $F\in\FF$.
+\end{proposition}
+\begin{proof}\mgWork{028}
+The directed-refinement condition for a base gives closure under intersections for its supersets; no base member is empty, so its generated filter is proper. For a general family, finite intersections constitute such a base precisely under the stated nonemptiness condition. Necessity follows because a proper filter contains each finite intersection and $X$. This also proves the empty-set assertion. The neighborhood assertion is \cref{d10:01:local-tests}, together with the fact that every neighborhood contains its point. Inverse images show the formula for $f_*\FF$ is a proper filter. If $f^{-1}(B)\in\FF$, take $F=f^{-1}(B)$ to get $f(F)\subseteq B$; conversely $f(F)\subseteq B$ gives $F\subseteq f^{-1}(B)$, hence membership. This proves the base description. If one drops properness, the only additional filter is the family of all subsets, since it contains the empty set. The order rule, generation by finite intersections and supersets, and the image membership formulas still hold by the same arguments. The improper filter satisfies every neighborhood inclusion but clusters nowhere, since the empty member meets no neighborhood. The intersection of the closures is empty because one of its factors is the closure of the empty set. No proper filter can refine this filter, since it would have to contain the empty set too. The formal finer-filter criterion below assumes properness of the given filter.
+The upward closure of the finite intersections contains the
+original family and is contained in every filter containing it.
+Consequently the finite intersection property is also equivalent
+to containment in some proper filter. For $X=\varnothing$
+the empty intersection already fails the nonemptiness test.
+\end{proof}
+
+\begin{theorem}[Clustering and finer filters]\label{d10:04:filter-cluster} {\small\sffamily\color{MGgreen}\mgSee{028}.}\enspace
+A proper filter $\FF$ clusters at $x$ exactly when $x\in\bigcap_{F\in\FF}\cl F$, and exactly when some finer proper filter converges to $x$. Also $x\in\cl A$ exactly when $A$ belongs to some proper filter converging to $x$.
+\end{theorem}
+\begin{proof}
+The first equivalence is the neighborhood closure test for each $F$. If $\FF$ clusters, the sets $F\cap N$, $F\in\FF$, $N\in\mathcal N(x)$, are nonempty and form a filter base. Their filter contains both $\FF$ and $\mathcal N(x)$ and thus converges. Conversely if $\mathcal G\supseteq\FF$ converges, $F,N\in\mathcal G$ imply $F\cap N\ne\varnothing$. For the last assertion, if $x\in\cl A$, the nonempty sets $A\cap N$ form a base whose filter contains $A$ and converges. If $A\in\FF\to x$, every neighborhood meets $A$ because both belong to the same proper filter.
+\end{proof}
+
+\begin{theorem}[Continuity by filters]\label{d10:04:continuity-filter} {\small\sffamily\color{MGgreen}\mgSee{028}.}\enspace
+A map is continuous at $x$ if and only if $f_*\FF\to f(x)$ for every proper filter $\FF\to x$. It suffices to test $\FF=\mathcal N(x)$.
+\end{theorem}
+\begin{proof}
+Continuity at $x$ means that for each neighborhood $V$ of $f(x)$, $f^{-1}(V)\in\mathcal N(x)$. If $\FF\supseteq\mathcal N(x)$, this says precisely $V\in f_*\FF$, so that image filter converges. Conversely apply the proposed property to the neighborhood filter itself. The image filter's convergence says $f^{-1}(V)\in\mathcal N(x)$ for each $V$, exactly pointwise continuity.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The net--filter bridge]\label{d10:04:filter-net}\mgFlag{029}\mgRule
+For a net $(x_d)$, the tail sets $T_d=\{x_e:e\ge d\}$ generate a proper filter $\FF_x$. It has exactly the same limits and cluster points as the net. Conversely, for a proper filter $\FF$, the pairs $(F,a)$ with $a\in F\in\FF$, ordered by reverse inclusion of $F$, define a net with value $a$ whose tail filter is exactly $\FF$. A Moore--Smith subnet has a tail filter finer than the original tail filter.
+\end{theorem}
+\begin{proof}\mgWork{029}
+Each tail is nonempty; a common upper bound of two indices gives a tail contained in both. A neighborhood belongs to the tail filter exactly when it contains a tail, proving the limits assertion. It meets every tail exactly when the net is frequently in it, proving the cluster assertion. The canonical pair-index set for $\FF$ is nonempty and directed because $F_1\cap F_2$ is nonempty and belongs to $\FF$. The tail after $(F,a)$ has as its set of values exactly $F$: all subsequent values lie in a member contained in $F$, and each $b\in F$ occurs at $(F,b)\ge(F,a)$. Thus its tail filter equals $\FF$. The pair preorder and the exact tail-set calculation themselves make sense for any filter, even an improper one. Properness ensures the nonemptiness and directedness just used to obtain a net. Finally, for a subnet, every original tail contains a sufficiently late subnet tail by eventual cofinality; hence every member of the original tail filter belongs to the new one.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Refining a tail filter by a subnet]\label{d10:04:finer-subnet}\mgFlag{030}\mgRule
+If a proper filter $\mathcal G$ contains the tail filter of $(x_d)$, there is a Moore--Smith subnet whose tail filter contains $\mathcal G$. In particular, if $\mathcal G\to x$, that subnet converges to $x$.
+\end{lemma}
+\begin{proof}\mgWork{030}
+Use indices $(d,G,e)$ where $G\in\mathcal G$, $e\ge d$, and $x_e\in G$. Order them by increasing $d,e$ and decreasing $G$. Such indices exist: every $G$ meets every tail because both belong to $\mathcal G$. To dominate two indices, first take $a\in D$ above their $d$ and $e$ coordinates. The set $G_1\cap G_2$ meets the tail after $a$, so choose $e'\ge a$ with $x_{e'}\in G_1\cap G_2$; then $(a,G_1\cap G_2,e')$ is an upper bound. Projection onto $e$ is order-preserving and cofinal, and once the $G$ coordinate is contained in a fixed $G_0\in\mathcal G$, every later term lies in $G_0$. Indeed $(d,X,d)$ witnesses cofinality at each $d$. Thus the subnet's tail filter contains $\mathcal G$. Its construction is independent of the topology, so this same subnet converges to every limit of $\mathcal G$ for each possible topology on the underlying set.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Products and unique limits]\label{d10:04:product-convergence}\mgFlag{031}\mgRule
+A net in a product converges to $x$ if and only if every coordinate net converges to $x_i$. A proper filter $\FF$ on that product converges to $x$ if and only if $(\pi_i)_*\FF\to x_i$ for every $i$. A space is Hausdorff if and only if each net has at most one limit, equivalently if and only if each proper filter has at most one limit. Here Hausdorff means that distinct points have disjoint open neighborhoods.
+\end{theorem}
+\begin{proof}\mgWork{031}
+Continuity of projections proves necessity of both coordinate assertions. A basic neighborhood restricts finitely many coordinates. For nets choose a common upper bound of the finitely many stages after which these restrictions hold; for filters intersect their finitely many inverse images, each of which belongs to $\FF$. This proves sufficiency. In a Hausdorff space, two distinct limits would force eventual membership in disjoint neighborhoods, impossible for a net on a nonempty directed set; for a filter their empty intersection would belong to the filter. If distinct $x,y$ have no disjoint neighborhoods, the sets $U\cap V$ for $U\in\mathcal N(x)$, $V\in\mathcal N(y)$ are a nonempty filter base and their filter converges to both. Its canonical net from \cref{d10:04:filter-net} likewise converges to both, proving both converses.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[When sequences suffice]\label{d10:04:first-countable-sequences}\mgFlag{032}\mgRule
+If $X$ is first countable, meaning that every point has a countable local base, then $x\in\cl A$ if and only if some sequence in $A$ converges to $x$. In such a domain, preservation of sequence limits characterizes continuity into any target space. No countability hypothesis on the target is needed.
+Thus $A$ is closed exactly when every ambient limit of every
+sequence in $A$ belongs to $A$. For continuity at one point
+only that point needs a countable local base.
+\end{theorem}
+\begin{proof}\mgWork{032}
+At $x$ a local base is nonempty since $X$ is a neighborhood. List a countable one as $(B_n)_{n\ge1}$, repeating terms if finite. Choose open neighborhoods $U_n\subseteq B_n$ and use the decreasing base $C_n=\bigcap_{k\le n}U_k$. If $x\in\cl A$, choose $a_n\in A\cap C_n$. This uses countable choice and gives $a_n\to x$. The converse follows from the net closure theorem. If $f$ fails continuity at $x$, choose a neighborhood $V$ of $f(x)$ whose inverse image is not a neighborhood of $x$, and choose $a_n\in C_n\setminus f^{-1}(V)$. The sequence tends to $x$ but its image never enters $V$. Continuous maps preserve sequence limits by \cref{d10:04:continuity-net}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Sequence tests can miss the topology]\label{d10:04:sequence-failure}\mgFlag{033}\mgRule \mgWork{033}
+Give any set $X$ the cocountable topology. A convergent sequence $x_n\to x$ is eventually equal to $x$: the countable set $\{x_n:x_n\ne x\}$ is closed and misses $x$, so its complement is a neighborhood that excludes every term unequal to $x$. Conversely eventual equality implies convergence in any topology. Consequently the identity from this space to the discrete topology preserves every convergent sequence, but when $X$ is uncountable this identity is discontinuous since singletons are not cocountable-open. Every uncountable $A\subsetneq X$ is dense, yet no sequence in $A$ converges to a point outside $A$. Nets recover those closure points by \cref{d10:04:closure-net}.
+
+Coordinate cluster points also require care. The sequence alternating $(0,1)$ and $(1,0)$ (respectively at even and odd indices, both occurring arbitrarily late) in $\R^2$ has $0$ as a cluster point in each coordinate, while $(0,0)$ is not a cluster point of the sequence: $(-1/2,1/2)^2$ contains no term. Coordinate convergence, unlike coordinate clustering, includes simultaneous eventual constraints.
+\end{example}
+
+%
+
+
+%

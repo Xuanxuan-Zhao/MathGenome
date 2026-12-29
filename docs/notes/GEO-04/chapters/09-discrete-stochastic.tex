@@ -1,0 +1,512 @@
+\chapter{Discrete, computational, and stochastic geometry}
+
+\par\Needspace{12\baselineskip}
+\section{Triangulations and incidence bounds}
+
+\goalhead{D03.01}{Argument}
+\begin{result}{D03.01}{Planar point triangulations and Euler counts}
+Let \(P\subset\R^2\) be a finite noncollinear set of \(n\) points,
+of which \(h\) lie on the boundary of its convex hull. There is a
+straight-edge triangulation of the hull with vertex set \(P\),
+and every such triangulation has
+\[
+ e=3n-h-3\quad\hbox{edges},\qquad f=2n-h-2
+\quad\hbox{triangles}.
+\]
+Here a triangulation uses nondegenerate triangles and two
+simplices intersect in a common face or have empty intersection.
+\end{result}
+\proofhead{D03.01}
+\begin{proof}
+Triangulate the convex polygon of extreme vertices by drawing
+diagonals from one vertex. Insert each remaining point. An
+interior point of a triangle is joined to its three vertices.
+A point in an edge splits it into two edges and is joined to each
+opposite vertex in the one or two adjacent triangles. Each
+operation replaces the relevant triangles by nondegenerate
+triangles meeting along full faces, and preserves the hull.
+This also inserts collinear boundary points. For the count, sum all triangle angles by vertices.
+A sufficiently small circle about a vertex meets just its incident
+triangles, whose sectors have disjoint interiors and fill the
+angle of the hull there. Interior vertices contribute \(2\pi\)
+each. Boundary angles sum to \((h-2)\pi\), by the fan triangulation
+on the extreme vertices and an extra \(\pi\) per inserted collinear
+boundary point. Hence \(f\pi=2(n-h)\pi+(h-2)\pi\).
+Counting the sides of the triangles gives \(3f=2e-h\), since
+each of the \(h\) boundary edges occurs once and the others occur
+twice, as is seen on a small disk at an interior point of each edge.
+This gives both counts and hence \(n-e+f=1\), in agreement
+with \cite[Theorem \texttt{p204:W62}]{p204}. Compare \cite[Section 6.1]{ethgca}.
+\end{proof}
+
+\goalhead{D03.02}{Argument}
+\begin{result}{D03.02}{Crossing lemma}
+For a simple graph with \(v\geq1\) vertices and \(e\geq4v\)
+edges, every good drawing in the plane has at least
+\(e^3/(64v^2)\) crossings. In a good drawing edges are simple
+polygonal arcs, their interiors avoid vertices, every intersection
+of edge interiors is a transverse crossing of exactly two straight
+segment interiors, and edges with a common endpoint have disjoint
+interiors.
+\end{result}
+\proofhead{D03.02}
+\begin{proof}
+We first justify the planar bound for the polygonal drawings here;
+compare \cite[Theorem \texttt{p204:W62}]{p204}. Consider one connected
+crossing-free component with \(v_0\ge3\) vertices and \(e_0\) edges.
+Permute the directed edges by following the boundary on the left:
+on arrival at a vertex take the first outgoing ray clockwise from
+the reversed incoming ray, returning along the same edge only at
+a leaf. This is a permutation because each local cyclic order is.
+Its \(f_0\) orbits have length at least three. A one-step orbit would
+be a loop, and a two-step orbit would require parallel edges or a
+component consisting of one edge. Thus \(3f_0\le2e_0\).
+
+Associate to each orbit the vector over \(\mathbb F_2\) counting
+its traversals of each undirected edge modulo two. Their sum is
+zero. Every simple cycle vector is a sum of these orbit vectors,
+as follows. Color the complement of the polygonal cycle by the
+parity of crossings of a horizontal ray to the right. Choose axes
+so that all distinct corners and vertices of the cycle have
+different heights. At ordinary heights just count the crossings.
+At a vertex height the two one-sided parities agree away from
+the cycle: passing a corner replaces one crossing by one, or
+adds or removes two, if the corner is to the right. This defines
+a locally constant color off the cycle, changing across the
+interior of each cycle segment.
+
+Along one orbit, points just to the left of the directed edges
+have the same color. Indeed thin strips alongside segment interiors
+connect through the intervening sectors in small disks about bends
+and vertices. Those sectors are free of the drawing by the
+successor rule, and the disks and strips can be taken sufficiently
+small since the drawing is finite with no crossings.
+Sum the vectors of the orbits of color one. Across a cycle edge
+the two colors differ, whereas across any other edge they agree
+by testing at an interior point off the cycle. This gives exactly
+the cycle vector. Adding each edge outside a spanning tree to that
+tree gives \(e_0-v_0+1\) independent simple cycle vectors, each with
+its own unique non-tree edge. Hence \(e_0-v_0+1\le f_0-1\), so
+\(e_0\le3v_0-6\). Summing the relaxed bound over components, including
+one- and two-vertex components, gives at most \(3v\) edges.
+
+Deleting at most one edge per crossing leaves a simple crossing-free
+drawing. Thus a drawing with \(c\) crossings has \(c\ge e-3v\),
+including for the empty induced graph. In a good drawing select vertices independently
+with probability \(p\), and keep edges whose endpoints are both
+selected. The resulting drawing stays good. Its expected
+vertex, edge, and crossing counts are respectively
+\(pv,p^2e,p^4c\), because the endpoints of the two edges in a
+crossing are all distinct. Taking expectations in the relaxed
+bound and setting \(p=4v/e\) gives
+\[
+ p^4c\ge p^2e-3pv,\qquad
+ c\ge \frac{e^3}{64v^2}.
+\]
+This is the sampling argument of \cite[Theorem 3.7]{ethgca}.
+\end{proof}
+
+\goalhead{D03.03}{Argument}
+\begin{result}{D03.03}{Szemer\'edi--Trotter incidence bound}
+For \(n\) distinct planar points and \(m\) distinct real affine
+lines, the number \(I\) of incident point-line pairs satisfies
+\[
+ I\le m+4n+\sqrt[3]{32}\,n^{2/3}m^{2/3}.
+\]
+\end{result}
+\proofhead{D03.03}
+\begin{proof}
+Join consecutive selected points along each line, and take all
+selected points as graph vertices. A pair of distinct points
+lies on at most one given line, so the graph is simple. If a
+line contains \(k\) points, it contributes \(k-1\) edges for
+\(k\ge1\) and zero otherwise. Thus \(I\le e+m\). The segment
+interiors avoid the vertices. At any interior concurrence of
+several segments from distinct lines, choose a disk around
+the concurrence disjoint from all other such points and vertices.
+Its intersecting strands meet the boundary at distinct points.
+Draw straight chords on a slightly smaller concentric circle,
+perturbing their endpoints in the same cyclic order to make
+their crossings transverse and pairwise. Join the new endpoints
+to the original endpoints by disjoint segments in the intervening
+thin annulus, using separate angular neighborhoods of the
+original endpoints. Each pair of strands now crosses at most
+once, and all triple crossings have been removed. No crossing
+is created between edges sharing a vertex, because such edges'
+original segments meet only at that vertex. The resulting
+good drawing has at most \(\binom m2\) crossings, one for each
+pair of lines. For \(e\ge4n>0\), Result~\ref{res:D03.02} yields
+\(e^3\le64 n^2 \binom{m}{2}\le32 n^2m^2\).
+For \(e<4n\) use \(I\le e+m\), and if \(n=0\) then \(I=0\).
+Compare \cite[Theorem 3.10]{ethgca}.
+\end{proof}
+
+\par\Needspace{12\baselineskip}
+\section{Convex hulls, Voronoi diagrams, and arrangements}
+
+\goalhead{D03.04}{Argument}
+\begin{result}{D03.04}{Planar convex hull by a monotone scan}
+The extreme vertices of the convex hull of a finite set \(P\)
+of \(n\) planar points can be output in cyclic order in
+\(O(n\log(n+1))\) operations in the exact real comparison and
+arithmetic model. For an input list with repetitions use the original list length for \(n\) in the cost bound. Specifically, remove duplicates after
+lexicographic sorting. For the lower chain scan the sorted
+points from first to last. Before appending a point \(c\), pop
+the last point \(b\) while the last two stack points \(a,b\)
+exist and
+\(\det(b-a,c-b)\leq0\). Apply the same rule in reverse sorted
+order for the upper chain. The chains together with endpoints
+counted once give the hull vertices. A collinear set gives
+its two distinct extreme endpoints if it has at least two points.
+\end{result}
+\proofhead{D03.04}
+\begin{proof}
+For the proof a sufficiently small positive shear
+\((x,y)\mapsto(x+\varepsilon y,y)\) makes the distinct points have
+distinct first coordinates and preserves their lexicographic
+order and orientation determinants. Existence of the shear
+follows by preserving the finitely many strict first-coordinate
+comparisons. The algorithm implements comparisons directly,
+so it need not compute \(\varepsilon\).
+
+Suppose the portion already scanned has a lower chain with
+strictly increasing successive slopes, and all scanned points
+are on or above it. Append the new segment to the new extreme
+point. The extended broken line still lies at or below all
+processed points. A nonpositive turn means that the last
+two slopes are nonincreasing. Replacing the two segments by
+their chord weakly lowers the graph on that interval. Iterating
+this step restores strictly increasing slopes, so the resulting
+chain is convex and remains below all processed points. Each
+of its segments lies in the convex hull. Its epigraph, restricted
+to the interval of the first coordinates, is convex and contains
+all processed points. Thus the chain is exactly the lower
+boundary of the convex hull. Collinear interior points on a
+horizontal, vertical, or sloping hull edge are discarded by
+the weak pop inequality. Reversing traversal yields the upper
+chain, or equivalently reflects both coordinate directions
+before running the lower-chain proof. This identifies all
+extreme points, with the degenerate empty and one-point sets
+handled by their sorted list. Each point is pushed and popped
+at most once per scan, so the sort dominates the operation
+count. See \cite[Section 5.6]{ethgca}.
+\end{proof}
+
+\goalhead{D03.05}{Argument}
+\begin{result}{D03.05}{Planar Voronoi--Delaunay duality}
+Let \(P\) be a finite noncollinear set of planar points with
+no three collinear. Each Voronoi cell
+\[
+ V_p=\{x:\|x-p\|\leq\|x-q\|\ (q\in P)\}
+\]
+is a convex polygonal region, possibly unbounded, and the
+cells cover the plane with pairwise disjoint interiors.
+Lift the points to \((p,\|p\|^2)\) and project the lower
+faces of their convex hull to the plane. This gives a
+subdivision of \(\operatorname{conv}(P)\) into convex polygons.
+An edge \(pq\) of this subdivision is dual to the
+positive-length intersection \(V_p\cap V_q\). Its polygonal
+faces correspond to finite Voronoi vertices, and their sites
+are exactly the nearest sites at the vertex. Equivalently the
+sites of a face lie on a common circle with no site
+strictly inside it and with all the sites on that circle
+included in the face. If no four sites are cocircular, the
+subdivision is the unique triangulation with vertex set \(P\) whose triangle
+circumdisks contain no site in their interiors. In all cases
+the subdivision and its Voronoi dual have linear combinatorial
+complexity in \(|P|\).
+\end{result}
+\proofhead{D03.05}
+\begin{proof}
+The defining inequalities of \(V_p\) are affine
+half-plane inequalities obtained by subtracting squared
+distances. A nearest site always exists, and a tie between
+two distinct sites is on their bisector. The cells have
+nonempty interiors since \(p\) is uniquely nearest in a
+neighborhood of itself.
+
+An affine support plane for the lifted polytope from below
+has equation \(z=2x\mathbin{\cdot}y+b\), where \(y\) is the
+horizontal variable. Its condition is
+\(\|p-x\|^2\ge \|x\|^2+b\) for every site \(p\), with equality
+at the contacts. Thus the contact sites are exactly the
+nearest sites to \(x\). Each site is a lower vertex, by
+taking \(x=p\). The lower endpoint of each vertical fiber
+over the hull is unique and belongs to a lower polygonal
+face. Indeed, over the interior it lies on a nonvertical
+supporting facet from below, or on the boundary of such a
+facet. The closures cover the boundary of the hull as well,
+since the projected faces are finitely many closed polygons.
+If all lifts are coplanar the plane is nonvertical by
+noncollinearity and gives one polygonal face. The lower
+graph projects injectively, and two projected faces meet
+along the projection of their intersection. This proves
+the subdivision statement.
+
+An intersection \(V_p\cap V_q\) of positive length lies
+on the perpendicular bisector of \(p,q\). For fixed \(p\)
+the bisectors for different other sites are distinct, so
+one can choose a point on the intersection where only
+\(p,q\) tie. The corresponding support plane touches
+only the segment of those two lifts, giving an edge of the
+subdivision. Conversely, for an internal edge use a strict
+convex combination of the support planes of its two adjacent
+lower faces. Only the two endpoints are common contacts. At
+a boundary edge subtract from its incident face plane a
+positive multiple of a supporting affine function of the
+hull that is nonnegative on the hull and zero on that edge.
+Only its two endpoints remain contacts, since no three
+sites are collinear. In either case the strict inequalities
+at the other sites persist for a small movement of \(x\)
+along the bisector. Thus \(V_p\cap V_q\) has positive length.
+
+At a finite vertex of a cell, at least two nonparallel
+active bisectors of that site meet. They give at least
+three equal nearest sites. Conversely a point with at
+least three equal nearest sites is a cell vertex of each
+of those sites, by noncollinearity. The corresponding
+noncollinear contacts span the support plane, giving
+exactly a polygonal face in the lower subdivision.
+This proves the circle characterization and the matching.
+With no four cocircular, each polygon is a triangle.
+Any triangulation with the stated empty-disk property
+must use only those faces, since the circumcenter of each
+of its triangles defines that lower face. Thus it is the
+same triangulation. In the cocircular case the canonical
+faces may be polygonal, and one can triangulate each face
+by its diagonals to refine the subdivision. The resulting
+straight-edge triangulation has \(O(|P|)\) edges and
+faces by Result~\ref{res:D03.01}. The subdivision has no
+more than those counts, so the face and edge
+correspondences and the \(|P|\) Voronoi cells give the
+claimed complexity. See \cite[Sections 6.1--6.4 and 8.2--8.3]{ethgca}.
+\end{proof}
+
+\goalhead{D03.06}{Argument}
+\begin{result}{D03.06}{Counts in a simple arrangement of lines}
+For \(m\ge1\) distinct planar affine lines, assume that no
+two are parallel and no three are concurrent. In their
+arrangement there are \(\binom m2\) vertices, \(m^2\)
+one-dimensional open edges (including unbounded edges), and
+\(1+m+\binom m2\) two-dimensional regions.
+\end{result}
+\proofhead{D03.06}
+\begin{proof}
+Every pair determines a different crossing, and each line
+cut by its \(m-1\) crossings has \(m\) open pieces. Upon
+inserting line \(j\), its \(j-1\) crossings with previous
+lines cut it into \(j\) open pieces. These pieces lie in
+different old regions, because a region is the intersection
+of open half-planes assigned by its sign choices and hence
+is convex. Each visited region is split into two: points
+of the line inside that open region have nearby points on
+both sides, and each intersection with one open half-plane
+is convex and connected. Thus line \(j\) adds \(j\) regions.
+Sum from one initial region. See \cite[Section 9.1]{ethgca}.
+\end{proof}
+
+\par\Needspace{12\baselineskip}
+\section{Lattice polygons and integer dilations}
+
+\goalhead{D03.07}{Argument}
+\begin{result}{D03.07}{Pick's formula for convex lattice polygons}
+If \(Q\subset\R^2\) is a nondegenerate convex polygon with
+integer vertices, and \(I,B\) count its interior and boundary
+integer points respectively, then
+\(\operatorname{area}(Q)=I+B/2-1\).
+\end{result}
+\proofhead{D03.07}
+\begin{proof}
+Triangulate using all the integer points in \(Q\) by
+Result~\ref{res:D03.01}. Each triangle thus contains no
+integer points other than its vertices. Translate one
+vertex to zero and write the other two as \(u,v\).
+If the integer sublattice spanned by \(u,v\) had index
+greater than one, a nonzero integer point \(w=su+tv\)
+would lie in its half-open cell, with \(0\le s,t<1\), by
+Result~\ref{res:C05.01}. If \(s+t\le1\), \(w\) is a
+nonvertex integer point of the triangle. Otherwise
+\(u+v-w\) is one, since its two coefficients are positive
+and have sum less than one. Both contradict the vertex
+condition. Each triangle therefore has area \(1/2\) by
+the determinant formula. The number of triangles is
+\(2(I+B)-B-2\), so their areas sum to the asserted value.
+Compare \cite[Theorem 2.8]{beckrobins}.
+\end{proof}
+
+\goalhead{D03.08}{Argument}
+\begin{result}{D03.08}{Ehrhart polynomial and reciprocity for integral polytopes}
+Let \(Q\subseteq\R^n\) be a nonempty \(d\)-dimensional polytope
+with integer vertices. There is a polynomial \(L_Q\) of
+degree \(d\) such that
+\begin{align*}
+ L_Q(k)&=\#(kQ\cap\Z^n) &&(k\in\Z,\ k\ge0),\\
+ (-1)^d L_Q(-k)&=\#\bigl(\operatorname{relint}(kQ)\cap\Z^n\bigr)
+                                     &&(k\in\Z,\ k>0).
+\end{align*}
+Its leading coefficient is the \(d\)-dimensional volume of \(Q\)
+normalized by the covolume of the lattice in the direction
+space of its affine span. A point has normalized volume one.
+\end{result}
+\proofhead{D03.08}
+\begin{proof}
+Translate by an integer vertex. The new affine span is a
+rational linear subspace, so extending its rational flag as
+in the proof of Result~\ref{res:C05.04} identifies its lattice
+with \(\Z^d\) under a linear coordinate map. This does not
+change the counts, since the integer translation at dilation
+\(k\) is \(k\) times the original vertex. It makes the
+normalized volume ordinary Lebesgue volume. For \(d=0\)
+both counts are one. We may assume that \(Q\) is full
+dimensional in \(\R^d\).
+
+First triangulate \(Q\) using only its vertices. One may order
+all vertices, choosing on each face its first vertex \(v\).
+Triangulate its facets not containing \(v\) by induction and
+cone their simplices from \(v\). Every ray in the face
+starting at \(v\) meets some facet not containing \(v\) at
+its last point: if the last point belonged only to facets
+through \(v\), their equalities would hold all along the ray
+and the strict remaining inequalities would allow extension.
+For a given ray that meets a facet not through \(v\), its
+terminal point in that facet is unique. The facet triangulations
+agree on common faces by induction. This establishes the
+triangulation and its compatibility with all faces: on a
+face without \(v\) the restriction is its induced
+triangulation from any facet not containing \(v\) that
+contains it, and on a face with \(v\) the same ray
+construction restricts to it.
+
+Form the cone \(C=\{(t x,t):t\geq0,\ x\in Q\}\) in
+\(\R^{d+1}\). Write the maximal simplicial cones of this
+triangulation as nonnegative spans of \(v_i=(p_i,1)\),
+\(0\leq i\leq d\), using the vertices of each full-dimensional
+simplex. Fix one vector \(\xi\) in the interior of \(C\)
+outside the finitely many hyperplanes of cone facets. For
+each point \(z\in C\), \(z+\epsilon\xi\) lies in exactly one
+open simplicial cone for all sufficiently small
+\(\epsilon>0\). To see this, the cone's supporting inequalities
+become strict in the shift direction, and each facet hyperplane
+has a nonzero sign along the shifted point with sign constant
+for small \(\epsilon\). The corresponding pieces of \(C\)
+are disjoint half-open simplicial cones. In the coordinates
+of one such cone, \(\xi=\sum_i\eta_i v_i\) with all
+\(\eta_i\ne0\), and a coefficient of \(z\) is allowed to
+be zero only if \(\eta_i>0\). With the opposite shift, the
+complementary choice of open faces partitions
+\(\operatorname{int} C\): an interior point stays in \(C\)
+under a small shift, whereas any boundary point violates
+a supporting inequality when shifted by \(-\epsilon\xi\).
+
+For a positive-shift cone write the nonnegative coefficients
+of a point uniquely as a nonnegative integer plus a
+real remainder in \([0,1)\) for a closed coordinate or
+\((0,1]\) for an open coordinate. Since the \(v_i\) are
+integer, a lattice point is uniquely a lattice remainder
+point in the bounded half-open parallelepiped plus a
+nonnegative integer sum of the \(v_i\). Each \(v_i\) has
+height one. The height \(h\) of a lattice remainder satisfies
+\(0\leq h\leq d\), because at least one coordinate is closed:
+\(\sum_i\eta_i\) is the positive height of \(\xi\).
+Let \(a_h\) sum the number of remainder points of height
+\(h\) over the positive-shift cones. At height \(k\ge0\)
+the count is
+\[
+ L_Q(k)=\sum_{h=0}^d a_h\binom{k+d-h}{d},
+\]
+using the count of nonnegative integer compositions of
+\(k-h\) into \(d+1\) parts. For \(k<h\) the binomial
+vanishes since its upper argument is an integer from
+zero to \(d-1\). Thus the right side is a polynomial.
+The reflection \(z\mapsto\sum_i v_i-z\) exchanges the
+two remainder parallelepipeds and sends height \(h\) to
+\(d+1-h\). For \(k>0\) the count of the interior cone
+therefore equals
+\(\sum_{h=0}^d a_h\binom{k+h-1}{d}\), which is
+\((-1)^d L_Q(-k)\) by the polynomial identity for
+binomial coefficients. The slice of \(\operatorname{int} C\)
+at positive height \(k\) has horizontal part
+\(\operatorname{int}(kQ)\), proving reciprocity.
+Finally \(k^{-d}\#(kQ\cap\Z^d)\) is a grid Riemann sum
+for the indicator of \(Q\). The boundary is contained
+in finitely many hyperplanes and is null, so the sum
+tends to the positive volume of \(Q\). This proves the
+degree and leading coefficient. See
+\cite[Theorems 3.8 and 4.1]{beckrobins}.
+\end{proof}
+
+\par\Needspace{12\baselineskip}
+\section{Finite random geometric graphs and Boolean coverage}
+
+\goalhead{D03.09}{Argument}
+\begin{result}{D03.09}{Expected edge counts for random geometric graphs}
+Let \(d\geq1\) and let \(X_1,\ldots,X_N\) be independent points of \(\R^d\)
+with common nonatomic Borel probability \(\nu\), with
+deterministic \(N\ge0\). Join points whose distance is
+at most \(r\ge0\). The expected edge count is
+\[
+ \binom N2 \int_{\R^d}\!\int_{\R^d}
+ 1_{\{\|x-y\|\le r\}}\,\mathrm d\nu(y)\,\mathrm d\nu(x).
+\]
+If instead the points come from a homogeneous Poisson
+process of intensity \(\gamma\ge0\) restricted to a bounded
+Borel window \(W\subset\R^d\), the expectation is
+\[
+ \frac{\gamma^2}{2}\int_W\operatorname{vol}_d(W\cap B(x,r))
+                 \,\mathrm dx .
+\]
+\end{result}
+\proofhead{D03.09}
+\begin{proof}
+For deterministic \(N\) the points are almost surely
+distinct by nonatomicity. Express the edge count as the
+sum of indicators over pairs \(i<j\), and use the product
+law of each pair. For a Poisson process, if \(\gamma|W|=0\)
+the window is empty almost surely and the formula is zero.
+Otherwise, conditional on the point count \(M\) in \(W\),
+the unordered points have the law of \(M\) independent
+uniform points there \cite[Proposition 3.8]{lastpenrose}.
+Indeed independent Poisson counts on any finite partition,
+conditioned on their sum, have the multinomial law with
+probabilities the part volumes divided by \(|W|\).
+These counts determine the conditional point-process
+law, since counts of finite Borel partitions generate
+its evaluation sigma-algebra. For a Poisson variable of
+mean \(\gamma|W|\), summing its probabilities gives
+\(\mathbb E[M(M-1)]=\gamma^2|W|^2\).
+Take the conditional expectation using the first formula.
+The resulting product of \(\mathbb E[M(M-1)]/2\) and the
+double integral of the distance indicator over \(W\times W\),
+divided by \(|W|^2\), gives the
+displayed expression, retaining the window intersection
+also near the boundary. In the window formula open and closed balls give the same integral because a sphere has zero Lebesgue volume in positive dimension, including at radius zero. In the fixed sample formula the weak inequality is retained.
+\end{proof}
+
+\goalhead{D03.10}{Argument}
+\begin{result}{D03.10}{Coverage probabilities for a Poisson Boolean model}
+Let \(d\geq1\) and let \(\eta\) be a homogeneous Poisson point process on \(\R^d\)
+of intensity \(\gamma\ge0\), and let \(Z\) be the union of
+the closed radius-\(r\) balls around its points, with
+\(r\ge0\) fixed. Write \(\omega_d=\operatorname{vol}_d(B(0,1))\).
+Then for every \(x\in\R^d\) and bounded
+Borel window \(W\),
+\[
+ \Pr(x\in Z)=1-e^{-\gamma\omega_d r^d},\qquad
+ \mathbb E\,\operatorname{vol}_d(W\cap Z)
+      =|W|\bigl(1-e^{-\gamma\omega_d r^d}\bigr).
+\]
+\end{result}
+\proofhead{D03.10}
+\begin{proof}
+A point \(x\) lies in \(Z\) exactly when the count in the
+closed ball \(B(x,r)\) is at least one. This count is
+Poisson with mean \(\gamma\omega_d r^d\), giving the
+probability. The coverage indicator is jointly measurable:
+the count of the ball is the integral of the Borel
+kernel \(1_{\{\|x-u\|\le r\}}\) in the point-counting
+measure in \(u\), which is jointly measurable by
+approximation from measurable rectangles. Integrate the
+indicator over \(W\) and apply Tonelli. These formulas
+are the fixed-radius case of
+\cite[Sections 16.1--16.2]{lastpenrose}.
+\end{proof}

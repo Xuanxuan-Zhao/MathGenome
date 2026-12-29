@@ -1,0 +1,266 @@
+\par\Needspace{12\baselineskip}
+\section{Wasserstein distances and convergence}
+\label{sec:an20-c04}
+
+Transport with the power cost \(d^p\) adds a metric to the space of
+probability laws. The exponent \(1/p\) is essential to the triangle
+inequality. In this section \(1\leq p<\infty\), and \(X\) is a
+nonempty complete separable metric space with metric \(d\).
+
+\goalhead{AN20-C04-01}{Argument}
+\begin{theorem}[The Wasserstein metric]
+\label{an20:c04:wp}
+Fix \(o\in X\) and define
+\[
+ \begin{aligned}
+ \mathcal P_p(X)&=\left\{\mu\in\mathcal P(X):
+                  \int_X d(o,x)^p\,d\mu(x)<\infty\right\},
+ \\[2pt]
+ W_p(\mu,\nu)&=
+ \inf_{\pi\in\Pi(\mu,\nu)}
+       \left(\int_{X^2}d(x,y)^p\,d\pi(x,y)\right)^{1/p}.
+ \end{aligned}
+\]
+The first set is independent of \(o\). The infimum is attained and
+\(W_p\) is a metric on \(\mathcal P_p(X)\). Moreover,
+\[
+ W_p(\mu,\delta_o)^p=\int_X d(o,x)^p\,d\mu(x).
+\]
+\end{theorem}
+\proofhead{AN20-C04-01}
+\begin{proof}
+Changing \(o\) preserves finiteness by the triangle inequality and
+\((a+b)^p\le 2^{p-1}(a^p+b^p)\). The same inequality makes \(d^p\)
+integrable under every coupling of two finite-moment laws, including
+their product. Attainment follows from
+Theorem~\ref{an20:c02:existence} applied to this continuous cost.
+A coupling of cost zero is concentrated on the diagonal, and thus has
+identical marginals. Conversely the diagonal image of \(\mu\) has
+cost zero. Symmetry follows by exchanging coordinates.
+
+Given optimal plans from \(\mu\) to \(\nu\) and from \(\nu\) to
+\(\lambda\), glue them to a law \(\theta\) of \((x,y,z)\) by
+Lemma~\ref{an20:c01:gluing}. The \(xz\) marginal is admissible from
+\(\mu\) to \(\lambda\). On \((X^3,\theta)\) the pointwise triangle
+inequality and integral Minkowski give
+\[
+ W_p(\mu,\lambda)\le \|d(x,z)\|_p
+ \le \|d(x,y)\|_p+\|d(y,z)\|_p
+ =W_p(\mu,\nu)+W_p(\nu,\lambda).
+\]
+For \(\delta_o\), the second coordinate equals \(o\) almost surely
+under every coupling. This fixes the cost as claimed.
+\end{proof}
+
+\goalhead{AN20-C04-02}{Argument}
+\begin{theorem}[The metric topology]
+\label{an20:c04:topology}
+Let \(\mu_j,\mu\in\mathcal P_p(X)\) and put \(r(x)=d(o,x)\).
+The following conditions are equivalent.
+\begin{enumerate}
+\item \(W_p(\mu_j,\mu)\to0\).
+\item \(\mu_j\to\mu\) narrowly and \(\int r^p\,d\mu_j\to\int r^p\,d\mu\).
+\item \(\mu_j\to\mu\) narrowly and
+  \(\lim_{R\to\infty}\sup_j \int_{\{r>R\}} r^p\,d\mu_j=0\).
+\end{enumerate}
+\end{theorem}
+\proofhead{AN20-C04-02}
+\begin{proof}
+For an optimal plan \(\pi_j\) from \(\mu_j\) to \(\mu\), any
+nonempty closed \(F\subset X\), and \(\varepsilon>0\), the event
+\(x\in F\) implies
+\(d(y,F)\le\varepsilon\) or \(d(x,y)>\varepsilon\).
+Consequently
+\[
+ \mu_j(F)\le \mu(\{d(\cdot,F)\le\varepsilon\})
+                 +\varepsilon^{-p}W_p(\mu_j,\mu)^p .
+\]
+Take the upper limit in \(j\), then use continuity from above as
+\(\varepsilon\downarrow0\). The closed-set criterion in Portmanteau
+\cite[Chapter 6, \texttt{thm:p06-\allowbreak{}portmanteau}]{mg-p105}
+gives narrow convergence. The moment assertion follows from the
+triangle inequality for distances to \(\delta_o\).
+
+If condition 2 holds, write \(s=r^p\). For \(A>0\),
+\(\int(s-A)_+\,d\mu_j=\int s\,d\mu_j-\int\min(s,A)\,d\mu_j\)
+converges to \(\int(s-A)_+\,d\mu\). The inequality
+\(s1_{\{s>2A\}}\le2(s-A)_+\) controls the upper limit of the tails.
+The finitely many earlier laws omitted by taking an upper limit have
+vanishing tails individually. This proves condition 3.
+
+Assume condition 3 and fix \(\varepsilon,\eta>0\). Choose
+\(R\ge1\) so that each tail beyond \(R\) is at most \(\eta\) for
+\(\mu\) and all \(\mu_j\). Take compact \(K\) with \(\mu(K^c)<
+\eta/R^p\), using tightness of Borel probabilities on a Polish space
+\cite[\texttt{d11:18:polish-\allowbreak{}tightness-\allowbreak{}regular}]{mg-d11}.
+Cover \(K\) by finitely many open balls of radii less than
+\(\varepsilon/2\) whose spheres have zero \(\mu\)-measure. Such a
+radius can be chosen at each center since only countably many disjoint
+spheres have positive measure. Form disjoint cells \(B_i\) from these
+balls by subtracting earlier balls. Their diameters are at most
+\(\varepsilon\), their boundaries are \(\mu\)-null, and their union
+contains \(K\).
+
+In each \(B_i\times B_i\), couple the normalized restrictions of
+\(\mu_j,\mu\), with mass \(a_{j,i}=\min(\mu_j(B_i),\mu(B_i))\).
+Skip a cell if this minimum equals zero. These parts cost at most
+\(\varepsilon^p\) in total. The remaining subprobability marginals have
+equal mass \(m_j=1-\sum_i a_{j,i}\) with
+\(\limsup_j m_j\le \mu(K^c)\) by Portmanteau for continuity sets.
+Couple the remainders by their product divided by \(m_j\) if \(m_j>0\).
+For either remaining marginal \(\sigma\) its \(r^p\)-integral
+is at most \(R^p m_j+\eta\). The inequality
+\(d(x,y)^p\le2^{p-1}(r(x)^p+r(y)^p)\) now gives
+\[
+ \limsup_j W_p(\mu_j,\mu)^p
+      \le \varepsilon^p+2^p(R^p\mu(K^c)+\eta)
+      \le \varepsilon^p+2^{p+1}\eta .
+\]
+The two free parameters can tend to zero, proving condition 1.
+\end{proof}
+
+\goalhead{AN20-C04-03}{Argument}
+\begin{example}[A moment escaping to infinity]
+\label{an20:c04:escaping}
+For \(X=\mathbb R\) and \(j\ge1\), the laws
+\(\mu_j=(1-j^{-p})\delta_0+j^{-p}\delta_j\) converge narrowly to
+\(\delta_0\), but their \(W_p\)-distance to \(\delta_0\) remains
+\(1\). Thus narrow convergence alone cannot imply condition 1
+in Theorem~\ref{an20:c04:topology}.
+\end{example}
+\proofhead{AN20-C04-03}
+\begin{proof}
+For a bounded continuous \(h\), the difference of its integrals
+against \(\mu_j\) and \(\delta_0\) is
+\(j^{-p}(h(j)-h(0))\), which tends to zero. The \(p\)-moment
+at \(0\) is \(j^{-p}j^p=1\), so Theorem~\ref{an20:c04:wp}
+gives the distance.
+\end{proof}
+
+\goalhead{AN20-C04-04}{Argument}
+\begin{proposition}[Lower semicontinuity and stability of optimal plans]
+\label{an20:c04:lsc}
+If \(\mu_j\) and \(\nu_j\) converge narrowly to \(\mu\) and \(\nu\),
+respectively, then
+\[
+ W_p(\mu,\nu)\le\liminf_j W_p(\mu_j,\nu_j)
+\]
+whenever the laws on both sides belong to \(\mathcal P_p(X)\).
+If convergence of both marginal sequences is in \(W_p\), every
+narrow subsequential limit of optimal couplings is optimal for the
+limiting pair, and the family of couplings is uniformly tight.
+\end{proposition}
+\proofhead{AN20-C04-04}
+\begin{proof}
+The two marginal sequences, together with their limits, are
+each uniformly tight by reverse Prokhorov
+\cite[Chapter 6, \texttt{thm:p06-\allowbreak{}prokhorov-\allowbreak{}reverse}]{mg-p105}.
+If \(K,L\subset X\) are compact, any coupling
+\(\pi_j\) has \(\pi_j((K\times L)^c)\le
+\mu_j(K^c)+\nu_j(L^c)\). Forward Prokhorov on \(X^2\)
+\cite[Chapter 6, \texttt{thm:p06-\allowbreak{}prokhorov-\allowbreak{}forward}]{mg-p105}
+therefore extracts a narrow limit from optimal plans along a subsequence
+that realizes the lower limit. If that lower limit is infinite the
+inequality holds by finiteness of \(W_p(\mu,\nu)\). Integration against
+bounded continuous functions of one coordinate shows that the limit is
+a coupling of \(\mu,\nu\). Portmanteau for the nonnegative continuous
+function \(d^p\) gives the cost inequality and hence lower
+semicontinuity. The \(W_p\)-metric inequality implies convergence of the
+optimal values under \(W_p\)-convergence of both marginals, so the
+inequality for any plan limit proves its optimality. That such marginal
+convergence also gives narrow convergence follows from Theorem~\ref{an20:c04:topology}.
+\end{proof}
+
+\goalhead{AN20-C04-05}{Argument}
+\begin{theorem}[Completeness and separability]
+\label{an20:c04:polish}
+\((\mathcal P_p(X),W_p)\) is Polish.
+\end{theorem}
+\proofhead{AN20-C04-05}
+\begin{proof}
+Let \((\mu_j)\) be Cauchy. We prove uniform tightness even when
+bounded closed subsets of \(X\) need not be compact. Fix
+\(\eta>0\), take \(\varepsilon_k=2^{-k}\) and choose
+\(\eta_k>0\) with \(\sum_k\eta_k<\eta\).
+For each \(k\), choose an index \(N\) so that
+\(W_p(\mu_j,\mu_N)^p<\frac12\eta_k\varepsilon_k^p\) for \(j\ge N\).
+There is a finite set \(F_k\subset X\) such that the union of the
+closed \(\varepsilon_k\)-balls around \(F_k\) has mass at least
+\(1-\eta_k/2\) for each of the finitely many laws \(\mu_1,\ldots,\mu_N\).
+Indeed each of these laws is tight
+\cite[\texttt{d11:18:polish-\allowbreak{}tightness-\allowbreak{}regular}]{mg-d11}
+and its compact set has a finite
+\(\varepsilon_k\)-net. Coupling the tail laws to \(\mu_N\) and using
+Markov's inequality shows that the union \(H_k\) of the closed
+\(2\varepsilon_k\)-balls around \(F_k\) has mass at least
+\(1-\eta_k\) for every \(j\). The set \(\bigcap_k H_k\) is closed and
+totally bounded, hence compact by completeness of \(X\), and it has
+\(\mu_j\)-mass at least \(1-\eta\) for every \(j\).
+
+Forward Prokhorov gives a subsequence converging narrowly to a
+probability \(\mu\). Its \(p\)-moment is finite by Portmanteau, since
+the distances \(W_p(\mu_j,\delta_o)\) of a Cauchy sequence are
+bounded. For fixed \(j\), apply Proposition~\ref{an20:c04:lsc} with
+one marginal fixed at \(\mu_j\) and the other given by the convergent
+subsequence. This yields \(W_p(\mu_j,\mu)\le
+\liminf_k W_p(\mu_j,\mu_{j_k})\). Given \(\varepsilon>0\), the
+Cauchy property bounds this lower limit by \(\varepsilon\) for all
+sufficiently large \(j\), since \(j_k\to\infty\).
+
+For separability choose a countable dense set in \(X\), including
+\(o\), and an arbitrary \(\mu\in\mathcal P_p(X)\). For
+\(\varepsilon>0\), choose \(R\ge1\) with
+\(\int_{\{r>R\}}r^p\,d\mu <\varepsilon^p\). Cover
+\(\{r\le R\}\) by the countably many open \(\varepsilon\)-balls
+centered at dense points. Retain finitely many so that the
+uncovered mass in \(\{r\le R\}\) is less than
+\(\varepsilon^p/R^p\). Send the covered points to the first such center
+that covers them, and the rest to \(o\). This measurable map couples
+\(\mu\) to a finitely supported law at \(p\)-cost at most
+\(3\varepsilon^p\). On any fixed finite support with diameter \(D\),
+matching common masses and coupling the remaining masses arbitrarily
+costs at most \(D^p\) times the unmatched mass. Hence weights may be
+approximated by rational probability vectors. These finitely supported
+rational laws over the fixed countable set form a countable dense set.
+\end{proof}
+
+\goalhead{AN20-C04-06}{Argument}
+\begin{theorem}[Kantorovich--Rubinstein duality]
+\label{an20:c04:kr}
+For \(\mu,\nu\in\mathcal P_1(X)\),
+\[
+ W_1(\mu,\nu)=
+ \sup_{\operatorname{Lip}(h)\leq1}
+              \left(\int_X h\,d\mu-\int_X h\,d\nu\right).
+\]
+The supremum is the same over bounded \(1\)-Lipschitz \(h\).
+It is attained in the full Lipschitz class.
+\end{theorem}
+\proofhead{AN20-C04-06}
+\begin{proof}
+A \(1\)-Lipschitz function is integrable in either marginal
+since \(|h(x)|\leq |h(o)|+d(o,x)\), and integrating
+\(h(x)-h(y)\leq d(x,y)\) along any coupling gives the upper
+bound. By Theorem~\ref{an20:c02:duality} for \(c=d\), it is
+enough for the lower bound to consider any bounded continuous
+feasible pair \(f,g\). Set
+\[
+ h(x)=\inf_{y\in X}\{d(x,y)-g(y)\}.
+\]
+This is finite, since it is bounded below by \(-\|g\|_\infty\)
+and the candidate \(y=x\) bounds it above by \(-g(x)\).
+The triangle inequality gives \(h(x)\leq h(z)+d(x,z)\),
+and interchanging \(x,z\) gives the other direction.
+Feasibility implies \(h\geq f\) and the candidate \(y=x\)
+shows \(-h\geq g\). Thus the single bounded \(1\)-Lipschitz
+function has objective at least that of the dual pair.
+
+Finally subtract \(h(o)\) from each term of an optimizing
+sequence. These functions have absolute value bounded by
+\(d(o,\cdot)\). Diagonal extraction on a countable dense set
+gives a pointwise limit on that set. The common Lipschitz
+bound extends it uniquely to all of \(X\), and convergence at
+every point follows by approximating the point from the dense
+set. Dominated convergence against both marginals passes the
+objective to the limit.
+\end{proof}

@@ -1,0 +1,512 @@
+\chapter{Polynomial, trigonometric, and rational approximation}
+
+Algebraic polynomials on an interval and trigonometric polynomials on a
+circle are finite-dimensional spaces. Rational functions have a degree
+bound in the numerator and denominator. Their class is nonlinear, and
+the number of extreme points that certifies a best approximation depends
+on the degrees that the reduced fraction actually uses.
+
+\par\Needspace{13\baselineskip}
+\section{Polynomial interpolation and minimax}
+
+Write \(\mathcal P_n\) for the real or complex polynomials of degree at
+most \(n\), and \(\mathcal P_{-1}=\{0\}\). Intervals \([a,b]\) in the
+interpolation and minimax results have \(a<b\). Error is measured in the
+uniform norm unless a different norm is displayed.
+
+% MG|an13:c02-chebyshev|main|trefethen Chs. 3 and 10; p206-notes p206:W53|an13:c01-alternation,an13:c01-haar|p206:W53
+\goalhead{AN13-C02-CHEBYSHEV}{Proof}
+\begin{theorem}[The extremal monic polynomial]
+\label{an13:c02-chebyshev}
+On \([-1,1]\) the unique monic polynomial of degree \(m\ge1\) of
+smallest uniform norm is \(2^{1-m}T_m\), where
+\(T_m(\cos\theta)=\cos(m\theta)\). Its norm is \(2^{1-m}\) and its roots
+are \(\cos((j+\tfrac12)\pi/m)\), \(0\le j<m\).
+On \([a,b]\) an affine change of variable multiplies the minimum norm
+by \(((b-a)/2)^m\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-CHEBYSHEV}{}\argumentmark{AN13-C02-CHEBYSHEV}\ignorespaces
+The addition formulas give \(T_0=1\), \(T_1=x\), and
+\(T_{n+1}=2xT_n-T_{n-1}\). Thus \(T_m\) has leading coefficient
+\(2^{m-1}\) and the stated roots and norm. Minimize the error in
+approximating \(x^m\) from \(\mathcal P_{m-1}\). The candidate
+\(x^m-2^{1-m}T_m\) has \(m+1\) alternating extreme errors at the
+cosines of \(j\pi/m\). Apply Theorems~\ref{an13:c01-alternation}
+and \ref{an13:c01-haar}. For \(h=(b-a)/2\) and \(c=(a+b)/2\),
+the map \(P(x)\mapsto h^m P((x-c)/h)\) is a bijection between the
+two monic polynomial classes and scales the norm by \(h^m\).
+For complex monic competitors,
+taking real parts gives the real minimax polynomial at equality.
+On its \(m+1\) extremal nodes the imaginary part must then vanish,
+so the imaginary polynomial of degree at most \(m-1\) is zero.
+\end{proof}
+
+% MG|an13:c02-lebesgue|main|trefethen Ch. 15; p206-notes p206:W52|-|p206:W52
+\goalhead{AN13-C02-LEBESGUE}{Proof}
+\begin{theorem}[Lebesgue's projection principle]
+\label{an13:c02-lebesgue}
+If \(P\) is a bounded projection onto \(V\) in a normed space, then
+\(\lVert f-Pf\rVert\le(1+\lVert P\rVert)d(f,V)\).
+For polynomial interpolation \(I_n\) at distinct
+\(x_0,\dots,x_n\in[a,b]\), this uses precisely the operator norm
+\[
+ \Lambda_n=\max_{x\in[a,b]}\sum_{j=0}^{n}|\ell_j(x)|,\qquad
+ \ell_j(x)=\prod_{k\ne j}\frac{x-x_k}{x_j-x_k}.
+\]
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-LEBESGUE}{}\argumentmark{AN13-C02-LEBESGUE}\ignorespaces
+For \(v\in V\) use \((1-P)f=(1-P)(f-v)\) and take the infimum.
+The cardinal formula \(I_nf=\sum_j f(x_j)\ell_j\) interpolates since
+\(\ell_j(x_k)=\mathbf1_{j=k}\). The difference of two degree-at-most-\(n\)
+interpolants has \(n+1\) zeros and vanishes, so \(I_n\) fixes its range.
+The triangle inequality in the cardinal formula gives the upper norm
+bound. At a maximizer of the displayed sum, prescribe the sign of
+\(\ell_j\) at node \(j\) as the value of \(f(x_j)\), using any value
+of modulus at most one when the coefficient is zero. A continuous
+function of norm at most one with these values is obtained by piecewise
+linear interpolation between the ordered nodes and constant extensions
+to the endpoints. This makes the upper bound an equality, also for
+complex functions since the selected test is real.
+\end{proof}
+
+% MG|an13:c02-chebyshev-lebesgue|main|trefethen Ch. 15; p206-notes p206:W53|an13:c02-chebyshev,an13:c02-lebesgue|p206:W53
+\goalhead{AN13-C02-CHEBYSHEV-LEBESGUE}{Proof}
+\begin{theorem}[The scale of the Chebyshev Lebesgue constant]
+\label{an13:c02-chebyshev-lebesgue}
+For \(m\ge1\), interpolation at the \(m\) zeros of \(T_m\) has
+\(\Lambda_{m-1}\asymp 1+\log m\), with absolute positive constants.
+The same holds at the affine images of the nodes on any interval.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-CHEBYSHEV-LEBESGUE}{}\argumentmark{AN13-C02-CHEBYSHEV-LEBESGUE}\ignorespaces
+Set \(\theta_j=(j+\tfrac12)\pi/m\). At \(x=\cos\theta\) away from
+the nodes, differentiating \(T_m(\cos\theta)\) gives
+\[
+ |\ell_j(\cos\theta)|=
+ \frac{|\cos(m\theta)|}{m}
+ \frac{\sin\theta_j}{|\cos\theta-\cos\theta_j|}.
+\]
+For \(0\le\theta\le\pi\), the denominator is
+\(2\sin((\theta+\theta_j)/2)|\sin((\theta-\theta_j)/2)|\).
+The first sine is at least
+\(\min(\sin(\theta_j/2),\cos(\theta_j/2))\), so the second fraction
+above is at most \(\pi/|\theta-\theta_j|\).
+Choose a nearest \(\theta_{j_0}\), at distance at most \(\pi/(2m)\).
+The mean-value bound
+\(|\cos(m\theta)|\le m|\theta-\theta_{j_0}|\) controls the nearest
+term by \(\pi\). A remaining node at index distance \(k\) is
+at least \((k-\tfrac12)\pi/m\) away. There are at most two at each
+index distance. The harmonic sum is bounded by a constant times
+\(1+\log m\), and the value at a node itself is one. At \(\theta=0\)
+the sum equals \(m^{-1}\sum_j \cot(\theta_j/2)\).
+For \(\theta_j\le\pi/2\), this is bounded below term by term using
+\(\cot t\ge 1/(\sqrt{2}t)\) for \(0<t\le\pi/4\).
+The resulting harmonic sum bounds \(\log m\) from below for \(m\ge2\).
+Also \(\Lambda_{m-1}\ge1\) because constants are reproduced.
+Affine changes preserve every value of the cardinal sum.
+\end{proof}
+
+% MG|an13:c02-faber|main|trefethen Ch. 15 (Lebesgue constants and Faber obstruction)|an13:c02-lebesgue|p102:AN-13-C02-R01; d10:14:baire-metric
+\goalhead{AN13-C02-FABER}{Proof}
+\begin{theorem}[An obstruction to universal interpolation convergence]
+\label{an13:c02-faber}
+Every bounded real projection \(P:C([-1,1],\mathbb{R})\to\mathcal P_n\)
+satisfies \(2\lVert P\rVert+1\ge c\log(n+1)\) for an absolute \(c>0\).
+Consequently, for every choice of \(n+1\) distinct interpolation
+nodes at each degree \(n\), some continuous real function has
+unbounded interpolants in the uniform norm.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-FABER}{}\argumentmark{AN13-C02-FABER}\ignorespaces
+Identify \(C([-1,1],\mathbb{R})\) isometrically with the even
+real continuous functions on the circle via \(x=\cos\theta\).
+This identifies \(\mathcal P_n\) with the span of
+\(1,\cos\theta,\dots,\cos(n\theta)\). Write \(E\) for even
+symmetrization on the circle and extend \(P\) to the circle as
+\(B=PE\) under the identification. Let \(R_t f(\theta)=f(\theta+t)\).
+Average \(R_{-t}BR_t\) over \(0\le t\le2\pi\) with normalized
+Lebesgue measure to obtain \(\overline B\).
+For each fixed \(f\) the integrand applied to \(f\) is continuous in
+the uniform norm. Indeed at \(s\) the difference is bounded by
+\(\|P\|\|R_t f-R_s f\|_\infty+
+\|(R_{-t}-R_{-s})BR_s f\|_\infty\), which tends to zero by uniform
+continuity. Thus one can integrate separately for each \(f\) in the
+closed finite-dimensional trigonometric space of degree at most \(n\).
+The resulting real operator has norm at most \(\lVert P\rVert\).
+
+One can evaluate the average by extending the real operator
+complex-linearly just for the computation. On \(e^{ik\theta}\) only
+the coefficient of frequency \(k\) in \(B(e^{ik\theta})\) survives
+averaging. When \(0<|k|\le n\), even symmetrization gives
+\(\cos(k\theta)\), which is reproduced and has that coefficient
+\(1/2\). For \(k=0\) the surviving coefficient is one and for
+\(|k|>n\) it is zero. Therefore \(2\overline B-P_0=S_n\), where
+\(P_0\) projects onto constants by averaging and \(S_n\) is the
+Fourier partial sum. Equality follows on all continuous functions
+by the density of trigonometric polynomials
+\cite[Theorem p102:AN-13-C02-R01]{p102-notes}.
+The norm estimate is on the real space and so does not require a
+norm bound for complexification.
+
+Indeed \(S_n\) is convolution with
+\(D_n(t)=\sin((n+\tfrac12)t)/\sin(t/2)\), with the continuous
+interpretation at zero. Its operator norm is
+\((2\pi)^{-1}\int_{-\pi}^{\pi}|D_n(t)|\,dt\).
+The upper bound follows by convolution. The reverse bound follows
+by evaluating at zero on the continuous real tests
+\(D_n/(|D_n|+\varepsilon)\). By evenness the tested integrand is
+\(D_n^2/(|D_n|+\varepsilon)\), which differs from \(|D_n|\) by
+at most \(\varepsilon\) uniformly.
+For \(n\ge 2\), \(\sin(t/2)\le t/2\) on \(0<t\le\pi\) gives the
+lower bound by a fixed multiple of
+\(\int_{\pi}^{(n+1/2)\pi} |\sin u|\,du/u\).
+For \(1\le j<n\) this integral contains
+\([j\pi,(j+1)\pi]\), on which the contribution is at least
+\(2/((j+1)\pi)\). The resulting harmonic lower bound applies for
+\(n\ge2\). For \(n=1\) the projection fixes constants and has norm
+at least one, and for \(n=0\) the claimed logarithm vanishes.
+
+Each interpolation operator \(I_n\) is a bounded projection by the
+cardinal formula in Theorem~\ref{an13:c02-lebesgue}. Suppose every
+\(f\) has bounded interpolants \(I_n f\).
+Then the complete space \(C([-1,1],\mathbb{R})\) is the union of
+the closed sets \(\{f:\sup_n\lVert I_n f\rVert\le k\}\) over positive
+integers \(k\). By Baire's theorem
+\cite[Theorem \texttt{d10:14:baire-\allowbreak{}metric}]{d10-notes}, one contains an
+open ball.
+Taking the difference of two functions from that ball shows that
+there is a neighborhood of zero on which all \(I_n\) are bounded by
+\(2k\). By linearity this bounds \(\sup_n\lVert I_n\rVert\),
+contrary to the projection bound.
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{The periodic and complex settings}
+
+% MG|an13:c02-periodic|main|devore-lorentz Chs. 1 and 3; trefethen Appendix B|an13:c01-active,an13:c01-haar,an13:c01-alternation|-
+\goalhead{AN13-C02-PERIODIC}{Proof}
+\begin{theorem}[Periodic alternation]
+\label{an13:c02-periodic}
+Let \(n\ge0\) and \(f\) be a continuous real function on
+\(\mathbb R/2\pi\mathbb Z\). There is a unique best uniform
+approximant in the real degree-\(n\) trigonometric space. A candidate
+\(v\) in that space with \(E=\lVert f-v\rVert_\infty>0\) is best
+exactly when \(f-v\) takes the values \(\pm E\) with alternating
+signs at \(2n+2\) distinct cyclically ordered nodes.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-PERIODIC}{}\argumentmark{AN13-C02-PERIODIC}\ignorespaces
+The space has dimension \(2n+1\). Multiplying its Laurent polynomial
+in \(z=e^{i\theta}\) by \(z^n\) turns it into a polynomial of degree
+at most \(2n\). A nonzero member therefore has at most \(2n\)
+distinct zeros on the circle. Thus the space is Haar.
+For \(2n+1\) ordered representatives in \([0,2\pi)\) the evaluation
+determinant has constant sign, since the ordered simplex is convex
+and Haar makes the determinant nonzero. The same cofactor argument
+as in Theorem~\ref{an13:c01-alternation} gives a unique relation up
+to scaling at any \(2n+2\) ordered nodes, and its coefficients
+alternate. The length is even, so the sign also flips across the
+end of the chosen arc. A positive optimal error has a certificate
+with exactly \(2n+2\) points by Theorem~\ref{an13:c01-haar}, and so
+its signs agree with those of the cofactor relation up to an overall
+sign. Conversely, for any candidate with such an error alternant,
+choose that overall sign to match the error and normalize the sum
+of the absolute coefficients to one. This is a certificate under
+Theorem~\ref{an13:c01-active}, proving optimality. Haar also gives
+uniqueness. Zero error is exact reproduction.
+\end{proof}
+
+% MG|an13:c02-periodic-interpolation|main|trefethen Appendix B (trigonometric interpolation), Ch. 15 (Lebesgue principle)|an13:c02-lebesgue,an13:c02-faber|-
+\goalhead{AN13-C02-PERIODIC-INTERPOLATION}{Proof}
+\begin{theorem}[Periodic interpolation on an odd uniform grid]
+\label{an13:c02-periodic-interpolation}
+Let \(n\geq0\), \(m=2n+1\), and \(t_j=2\pi j/m\) for \(0\leq j<m\).
+Interpolation at these nodes by a degree-\(n\) trigonometric polynomial
+is given by
+\[
+  I_n f(t)=\frac1m\sum_{j=0}^{m-1}f(t_j)D_n(t-t_j),
+  \qquad D_n(u)=\sum_{k=-n}^n e^{iku}.
+\]
+Its operator norm for continuous periodic functions is
+\[
+  \max_t\frac1m\sum_{j=0}^{m-1}|D_n(t-t_j)|\asymp 1+\log(n+1).
+\]
+Consequently its error is at most a constant times \(1+\log(n+1)\)
+times the best uniform error in that degree.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-PERIODIC-INTERPOLATION}{}\argumentmark{AN13-C02-PERIODIC-INTERPOLATION}\ignorespaces
+At a grid point \(t_i\) the geometric sum \(D_n(t_i-t_j)\) equals
+\(m\) when \(i=j\) and zero otherwise. This gives a cardinal
+interpolant and proves uniqueness by dimension. The upper bound on
+the norm by the cardinal sum follows immediately. At a maximizer
+\(t_*\), equality is attained by taking \(f(t_j)\) equal to the
+sign of \(D_n(t_*-t_j)\). Linear interpolation along each grid arc
+supplies a continuous periodic real function with these node values
+and norm at most one.
+
+The average of the cardinal sum in \(t\) is the normalized integral
+of \(|D_n|\), which gives the lower bound by the calculation in the
+proof of Theorem~\ref{an13:c02-faber}. Constants are reproduced, so
+the norm is at least one even for \(n=0\). For the upper bound,
+\(|D_n(u)|\leq\min(m,\pi/\rho(u))\), where \(\rho(u)>0\) is the
+angular distance from zero. This follows from the geometric sum and
+\(|\sin(u/2)|\geq \rho(u)/\pi\) for the representative in
+\([-\pi,\pi]\). For fixed \(t\) choose a nearest node. Its summand
+after division by \(m\) is at most one. The nodes \(k\) grid steps
+away from it in either direction, \(1\leq k\leq n\), have angular
+distance from \(t\) at least \((k-1/2)2\pi/m\) by the triangle
+inequality for angular distance. Their sum is bounded by a harmonic
+sum. The error inequality follows from the projection principle in
+Theorem~\ref{an13:c02-lebesgue}.
+\end{proof}
+
+% MG|an13:c02-runge|main|p102-notes Theorem p102:AN-13-C02-R02|-|p102:AN-13-C02-R02
+\goalhead{AN13-C02-RUNGE}{Proof}
+\begin{theorem}[Runge approximation with prescribed poles]
+\label{an13:c02-runge}
+Let \(K\subset\mathbb{C}\) be compact, \(f\) holomorphic on an open
+neighborhood of \(K\), and \(A\subset\widehat{\mathbb{C}}\setminus K\)
+meet every connected component of the spherical complement of \(K\).
+For every \(\varepsilon>0\) there is a rational \(r\), finite on \(K\)
+and with all its spherical poles in \(A\), for which
+\(\lVert f-r\rVert_{C(K)}<\varepsilon\).
+In particular polynomials suffice if the spherical complement is
+connected.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-RUNGE}{}\argumentmark{AN13-C02-RUNGE}\ignorespaces
+For \(K=\varnothing\), use \(r=0\) with zero uniform error. For
+nonempty \(K\), let \(B\) be the uniform closure of the restrictions
+of the allowed rational functions. They already form an algebra
+containing constants, so \(B\) is a closed unital algebra. We use
+the contour argument of \cite[Theorem \texttt{p102:AN-\allowbreak{}13-\allowbreak{}C02-\allowbreak{}R02}]{p102-notes},
+handling the point at infinity directly.
+
+Call a finite \(c\notin K\) admissible when \(u_c(z)=1/(z-c)\)
+belongs to \(B\), and call \(\infty\) admissible when the function
+\(z\mapsto z\) belongs to \(B\). These points include \(A\).
+At finite points admissibility is relatively closed by norm
+continuity in \(c\), and relatively open because
+\[
+ u_b=\sum_{j\ge0}(b-c)^j u_c^{j+1}
+ \quad\text{uniformly on }K\quad (|b-c|<d(c,K)).
+\]
+At infinity, if the coordinate belongs to \(B\), then so does
+\(u_c=-\sum_{j\ge0}z^j/c^{j+1}\) for all \(|c|>\max_K|z|\).
+Conversely if admissible \(c\) tend to infinity, then
+\(-c^2(u_c+1/c)=z/(1-z/c)\) tends uniformly to the coordinate.
+Hence admissibility is both open and closed in the spherical
+complement and holds on each component by the hypothesis on \(A\).
+
+Choose \(\rho>0\) such that the closed \(2\rho\)-neighborhood of
+\(K\) lies in the domain of holomorphy. Select every square of a
+grid of mesh less than \(\rho/2\) meeting the closed
+\(\rho\)-neighborhood. The union is finite and contains \(K\) in
+its interior. In the sum \(\Gamma\) of counterclockwise boundaries,
+shared edges cancel and the remaining edges avoid \(K\). For any
+interior \(z\) off the grid lines, Cauchy's formula on its square
+and Cauchy's theorem on the others give
+\[
+ f(z)=\frac{1}{2\pi i}\int_\Gamma\frac{f(\zeta)}{\zeta-z}\,d\zeta .
+\]
+Continuity gives the formula on all of \(K\). Since each remaining
+edge is a positive distance from \(K\), the integrand is uniformly
+continuous on its product with \(K\). Thus Riemann sums converge
+uniformly there and are linear combinations of the admissible
+\(u_\zeta\). Hence \(f|_K\in B\), giving the desired approximation.
+The polynomial conclusion is a separate choice of allowed poles.
+In the connected case set \(A=\{\infty\}\).
+A rational function with no finite pole is a polynomial, by
+reducing its numerator and denominator over \(\mathbb{C}\).
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{Real rational minimax}
+
+% MG|an13:c02-rational-definition|support|trefethen Ch. 24 Eq. (24.1); filip Section 1|-|-
+\goalhead{AN13-C02-RATIONAL-DEFINITION}{Explanation}
+\begin{definition}[Type and defect]
+\label{an13:c02-rational-definition}
+For \(a<b\) and integers \(m,n\ge0\), let
+\(\mathcal R_{m,n}([a,b])\) consist of the real rational functions
+\(p/q\) with \(\deg p\le m\), \(\deg q\le n\), and with no pole on
+\([a,b]\). Use a reduced fraction with \(q>0\) on the interval.
+Its defect is \(\delta=\min(m-\deg p,n-\deg q)\) for \(p\ne0\).
+For \(p=0\), take \(q=1\) and set \(\delta=n\).
+\end{definition}
+\par\Needspace{3.6\baselineskip}
+\leavevmode\argumentmark{AN13-C02-RATIONAL-DEFINITION}For nonzero fractions reduction leaves only a common scalar ambiguity.
+After cross multiplication the polynomial identity holds on
+\([a,b]\), hence everywhere since the interval is infinite.
+Coprimality forces the two denominators to divide each other.
+Thus the degrees are intrinsic, and the constant sign of the reduced
+denominator allows the stated normalization.
+
+% MG|an13:c02-rational-existence|main|trefethen Ch. 24 Thm. 24.1 Part 1|an13:c02-rational-definition|-
+\goalhead{AN13-C02-RATIONAL-EXISTENCE}{Proof}
+\begin{theorem}[Existence with no poles on the approximation interval]
+\label{an13:c02-rational-existence}
+Every continuous real \(f\) on \([a,b]\) has a best uniform
+approximant in \(\mathcal R_{m,n}([a,b])\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-RATIONAL-EXISTENCE}{}\argumentmark{AN13-C02-RATIONAL-EXISTENCE}\ignorespaces
+Choose a minimizing sequence \(p_j/q_j\) with \(q_j>0\) and with
+uniform norms bounded by a constant \(M\). Scale each pair so that
+the coefficient vector of \(q_j\) has Euclidean norm one.
+These \(q_j\) are uniformly bounded on the interval by a constant
+depending only on \(n,a,b\). Since \(|p_j|\le Mq_j\), the polynomial
+sup norms of \(p_j\) are bounded. The coefficient norm on
+\(\mathcal P_m\) is bounded by a multiple of the sup norm, because
+this is a norm on a nondegenerate interval and the space is
+finite-dimensional. Thus a subsequence converges in both coefficient
+vectors to \(p,q\) with \(q\ge0\), \(q\not\equiv0\).
+
+Let \(d\) be the infimum of the original errors. For each \(x\)
+with \(q(x)>0\) we have \(|p(x)/q(x)|\le M\) and
+\(|f(x)-p(x)/q(x)|\le d\). At any zero \(x_0\in[a,b]\) of
+\(q\), an order of vanishing of \(p\) smaller than the order
+of \(q\) would make \(p/q\) unbounded on approaching \(x_0\)
+through this interval. The argument uses just a one-sided approach
+at an endpoint and includes \(p\equiv0\), for which all the
+factors can be canceled. Cancel the factors of \(q\) at its
+interval zeros and then reduce the fraction. The denominator now
+has constant nonzero sign and may be made positive. The error
+bound holds everywhere by continuity from the complement of the
+finite zero set. The degrees have only decreased.
+\end{proof}
+
+% MG|an13:c02-rational-perturbation|support|trefethen Ch. 24 Thm. 24.1 Parts 2-3|an13:c02-rational-definition|-
+\goalhead{AN13-C02-RATIONAL-PERTURBATION}{Proof}
+\begin{lemma}[The polynomial space of rational variations]
+\label{an13:c02-rational-perturbation}
+At a reduced \(r=p/q\in\mathcal R_{m,n}\) of defect \(\delta\),
+put \(D=m+n-\delta\).
+The map \((u,v)\mapsto u q-pv\) from
+\(\mathcal P_m\times\mathcal P_n\) onto \(\mathcal P_D\) is
+surjective. For every competing \(r'=\tilde p/\tilde q\) the
+sign of \(r'-r\) on the interval is that of a polynomial of
+degree at most \(D\).
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-RATIONAL-PERTURBATION}{}\argumentmark{AN13-C02-RATIONAL-PERTURBATION}\ignorespaces
+For \(p\ne0\), the degree bound is
+\(\max(m+\deg q,n+\deg p)=D\).
+The kernel consists exactly of \((ph,qh)\) with
+\(\deg h\le\delta\). Indeed \(q u=pv\) implies \(p\mid u\)
+and \(q\mid v\) by coprimality over \(\mathbb{R}\), and the two
+quotients are equal. The kernel has dimension \(\delta+1\), so the
+image has dimension \(m+n+1-\delta=D+1\). When \(p=0,q=1\)
+the map is \((u,v)\mapsto u\), \(D=m\), and the same dimension
+count holds. The sign assertion follows from
+\(r'-r=(\tilde p q-p\tilde q)/(q\tilde q)\), since both
+denominators are positive.
+\end{proof}
+
+% MG|an13:c02-rational-alternation|main|trefethen Ch. 24 Thm. 24.1; filip Section 1 (alternants)|an13:c02-rational-existence,an13:c02-rational-perturbation,an13:c01-active,an13:c02-lebesgue|-
+\goalhead{AN13-C02-RATIONAL-ALTERNATION}{Proof}
+\begin{theorem}[Rational alternation and uniqueness]
+\label{an13:c02-rational-alternation}
+For \(f\in C([a,b],\mathbb R)\), its best uniform approximant
+in \(\mathcal R_{m,n}([a,b])\) is unique. A candidate \(r=p/q\)
+of defect \(\delta\) in this class and of
+positive error \(E=\lVert f-r\rVert_\infty\) is best if and
+only if its error attains \(\varepsilon(-1)^jE\) at
+\(D+2=m+n+2-\delta\) ordered nodes \(x_j\) for a fixed sign
+\(\varepsilon\).
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-RATIONAL-ALTERNATION}{}\argumentmark{AN13-C02-RATIONAL-ALTERNATION}\ignorespaces
+Write \(e=f-r\) and let \(U\) be the union of its two extreme
+sign sets. First suppose there is no alternant of length \(D+2\).
+There is then a polynomial \(h\) of degree at most \(D\)
+with \(\operatorname{sgn}h=\operatorname{sgn}e\) on \(U\).
+To see this, if just one extreme sign occurs, take the corresponding
+constant. Otherwise the two compact sign sets have positive separation.
+Starting with the leftmost extreme point, record the first extreme
+point of the opposite sign to its right, then the first of the sign
+opposite to that recorded point, and continue until none remains.
+Each next point exists whenever the destination sign occurs to the
+right, by compactness and positive separation from the current point.
+Between two consecutive recorded points all extreme points before the
+second have the first sign. There is a gap before the second point
+because the sign sets have positive separation. Place a root in each
+such gap and choose the sign of the product to match the first block.
+The absence of an alternant of length \(D+2\) forces the recursion to
+terminate with at most \(D+1\) points, so at most \(D\) roots are used.
+
+Use Lemma~\ref{an13:c02-rational-perturbation} to write
+\(h=u q-pv\). For small \(t>0\) the rational function
+\((p+tu)/(q+tv)\) is feasible since \(q\) has a positive
+minimum. The exact change from \(r\) is \(t h/[q(q+tv)]\).
+Its difference from \(t h/q^2\) is
+\(-t^2 hv/[q^2(q+tv)]\), which is bounded in norm by a constant
+times \(t^2\) since \(q+tv\ge\min q/2\) for small \(t\).
+The direction \(h/q^2\) has a strictly positive
+signed minimum on \(U\). Use the neighborhood argument in
+Theorem~\ref{an13:c01-active}, whose near-extreme error
+decrease is at least a positive multiple of \(t\) and whose
+other error decrease is bounded away from zero for small \(t\).
+The uniform \(O(t^2)\) error preserves strict improvement.
+Thus optimality requires the alternant.
+
+Now assume the alternant exists, and a competing \(r'\) has error
+at most \(E\). Write \(H=\tilde p q-p\tilde q\).
+At its \(D+2\) nodes we have
+\(\varepsilon(-1)^j H(x_j)\ge0\).
+The Lagrange interpolation formula for \(H\) at these nodes
+gives
+\[
+     0=\sum_{j=0}^{D+1}\frac{H(x_j)}{\prod_{k\ne j}(x_j-x_k)},
+\]
+because the coefficient of degree \(D+1\) vanishes.
+The denominators have signs \((-1)^{D+1-j}\). Consequently all
+nonzero summands have the same sign, so \(H\) vanishes at
+all nodes. The degree bound forces \(H=0\), and \(r'=r\).
+This proves sufficiency as well as uniqueness for positive error.
+Existence is Theorem~\ref{an13:c02-rational-existence}. If the
+minimum error is zero, the only possible best function is \(f\)
+itself.
+\end{proof}
+
+% MG|an13:c02-rational-lower|main|trefethen Ch. 24 Thm. 24.1 Part 2 (zero-count certificate); filip Section 1|an13:c02-rational-perturbation|-
+\goalhead{AN13-C02-RATIONAL-LOWER}{Proof}
+\begin{proposition}[A de la Vall\'ee Poussin lower bound]
+\label{an13:c02-rational-lower}
+Let \(f\in C([a,b],\mathbb R)\) and let \(r\) of defect \(\delta\)
+belong to \(\mathcal R_{m,n}([a,b])\).
+Suppose \(f-r\) has alternating signs at \(m+n+2-\delta\) ordered
+nodes and its magnitude there is at least \(\eta>0\). Then the
+best error in that class is at least \(\eta\).
+\end{proposition}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-RATIONAL-LOWER}{}\argumentmark{AN13-C02-RATIONAL-LOWER}\ignorespaces
+If \(r'\) had uniform error less than \(\eta\), then \(r'-r\)
+would have strictly alternating signs at these nodes. By
+Lemma~\ref{an13:c02-rational-perturbation} the same signs would
+occur for a polynomial of degree at most \(m+n-\delta\).
+Between consecutive nodes there would be \(m+n+1-\delta\)
+distinct zeros, which is impossible.
+\end{proof}
+
+% MG|an13:c02-walsh|support|trefethen Ch. 24 Thm. 24.2 (Walsh table)|an13:c02-rational-definition,an13:c02-rational-alternation|-
+\goalhead{AN13-C02-WALSH}{Proof}
+\begin{corollary}[Repeated entries in the rational degree table]
+\label{an13:c02-walsh}
+Fix \(f\in C([a,b],\mathbb R)\).
+Suppose a nonzero reduced fraction of degrees \((\mu,\nu)\) is best
+for at least one pair \((m,n)\), with error norm \(E>0\), and
+the longest alternant has length \(\mu+\nu+2+s\).
+Then exactly the pairs
+\(\mu\le m\le\mu+s,\ \nu\le n\le\nu+s\) share that best
+fraction. If a nonzero \(f\) itself is rational of reduced degrees
+\((\mu,\nu)\) with no interval pole, its zero-error region is
+\(m\ge\mu,\ n\ge\nu\).
+For the zero fraction the positive-error condition depends only
+on the numerator bound \(m\).
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN13-C02-WALSH}{}\argumentmark{AN13-C02-WALSH}\ignorespaces
+For positive error, the compact extreme sets of opposite sign have
+positive separation when both are nonempty, so the longest
+alternant has finite length. For any pair containing the fraction,
+\[
+ m+n+2-\min(m-\mu,n-\nu)
+   = \mu+\nu+2+\max(m-\mu,n-\nu).
+\]
+Apply Theorem~\ref{an13:c02-rational-alternation}.
+Zero error needs exactly membership. For the zero fraction
+\(\delta=n\), and the required positive-error alternation length
+is \(m+2\), independent of \(n\).
+\end{proof}

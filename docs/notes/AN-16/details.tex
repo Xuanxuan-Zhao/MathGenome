@@ -1,0 +1,1429 @@
+\MGfront{Lean guide}\label{guide}
+\noindent Each entry begins with a numbered result from the text. The links under \emph{Reading} lead to earlier mathematical results. \emph{Inputs} lists the direct dependencies of each formal target. The file paths and line numbers refer to the accompanying Lean sources. The \hyperref[leanindex]{Lean index} lists the targets alphabetically.
+\par Keep the five PDFs in the same folder to follow references across volumes. A volume code before a link identifies the companion book.
+\detail{AN16-C01-01}{Weighted spaces and transform conventions}{Explanation}
+\noindent Both transforms reduce to the same Fourier integral, but the Mellin coordinate reverses frequency. Indeed $x=e^u$ gives $x^{i\tau}=e^{iu\tau}$.\par
+\noindent\textit{Tools.}\enspace Use the change of variables for the measure $dx/x$ and zero extension from the positive half-line.\par
+\noindent\textit{Scope.}\enspace Almost everywhere equality is taken for the input measure. The line formula is used only when the weighted input is integrable.\par
+\techitem{AN16-C01-01}{Definition}{AN16-C01-01}
+\noindent The two weighted spaces use $dt$ and $dx/x$, respectively. Their line integrals converge absolutely at exponent one.\par
+\mathstep{AN16-C01-01}Take the modulus of the exponential and use $x^s=\exp(s\log x)$ on the positive half-line. This also proves invariance under change of representative.\par
+\locate{AN16-C01-01}{JointExpansions/AN16/C01\_01.lean}
+\declrow{2004}{JointExpansions.AN16.Transforms.halfLine}{def\enspace 6}
+\declrow{2005}{JointExpansions.AN16.Transforms.logMeasure}{def\enspace 7}
+\declrow{2006}{JointExpansions.AN16.Transforms.laplaceWeight}{def\enspace 8}
+\declrow{2007}{JointExpansions.AN16.Transforms.mellinWeight}{def\enspace 9}
+\declrow{2008}{JointExpansions.AN16.Transforms.laplaceNorm}{def\enspace 10}
+\declrow{2009}{JointExpansions.AN16.Transforms.mellinNorm}{def\enspace 11}
+\declrow{2010}{JointExpansions.AN16.Transforms.LaplaceMem}{def\enspace 12}
+\declrow{2011}{JointExpansions.AN16.Transforms.MellinMem}{def\enspace 13}
+\declrow{2012}{JointExpansions.AN16.Transforms.LaplaceSpace}{def\enspace 14}
+\declrow{2013}{JointExpansions.AN16.Transforms.MellinSpace}{def\enspace 15}
+\declrow{2014}{JointExpansions.AN16.Transforms.laplace}{def\enspace 16}
+\declrow{2015}{JointExpansions.AN16.Transforms.mellinKernel}{def\enspace 17}
+\declrow{2016}{JointExpansions.AN16.Transforms.mellinTransform}{def\enspace 18}
+\declrow{2017}{JointExpansions.AN16.Transforms.fourier}{def\enspace 19}
+\declrow{2018}{JointExpansions.AN16.Transforms.inverseFourier}{def\enspace 20}
+\declrow{2022}{JointExpansions.AN16.powerConvention}{theorem\enspace 22}
+\declrow{2021}{JointExpansions.AN16.mellinBridge}{theorem\enspace 28}
+\declrow{2019}{JointExpansions.AN16.absoluteLaplace}{theorem\enspace 46}
+\declrow{2020}{JointExpansions.AN16.absoluteMellin}{theorem\enspace 57}
+\declrow{2025}{JointExpansions.AN16.zeroExtension}{theorem\enspace 70}
+\declrow{2027}{JointExpansions.AN16.fourierScale}{theorem\enspace 74}
+\declrow{2023}{JointExpansions.AN16.laplaceCongr}{theorem\enspace 85}
+\declrow{2024}{JointExpansions.AN16.mellinCongr}{theorem\enspace 98}
+\declrow{2026}{JointExpansions.AN16.logSubstitution}{theorem\enspace 126}
+\declrow{2028}{JointExpansions.AN16.plancherelScale}{theorem\enspace 132}
+\techitem{AN16-WeightCoordinates}{Lemma}{AN16-C01-01}
+\noindent The Laplace coordinate has range supported on the positive half-line, whereas the logarithmic Mellin coordinate ranges over the whole line.\par
+\mathstep{AN16-WeightCoordinates}Recover the original representative by removing the positive weight and restricting, or by composing with the logarithm. The two norm identities follow by substitution.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01},\allowbreak{} \hyperref[remote:t.AN19-FourierData]{AN-19 / AN19-FourierData}}
+\locate{AN16-WeightCoordinates}{JointExpansions/AN16/WeightCoordinates.lean}
+\declrow{2032}{JointExpansions.AN16.coordinateMeasures}{theorem\enspace 12}
+\declrow{2035}{JointExpansions.AN16.laplaceFourierLine}{theorem\enspace 18}
+\declrow{2036}{JointExpansions.AN16.mellinFourierLine}{theorem\enspace 30}
+\declrow{2033}{JointExpansions.AN16.laplaceCoordinates}{theorem\enspace 78}
+\declrow{2034}{JointExpansions.AN16.mellinCoordinates}{theorem\enspace 134}
+\detail{AN16-C01-02}{Absolute Laplace convergence and vertical lines}{Proof}
+\noindent For an interior point choose an admissible exponent $b$ strictly to its left. On a sufficiently small neighborhood the excess decay absorbs every power of $t$.\par
+\noindent\textit{Tools.}\enspace Differentiation under an integrable majorant and the Riemann--Lebesgue theorem apply in different parts of the argument.\par
+\noindent\textit{Scope.}\enspace Line estimates include an admissible endpoint. Holomorphic differentiation requires a strict gap.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-01}{AN16-C01-01}}
+\techitem{AN16-C01-02}{Main result}{AN16-C01-02}
+\noindent On any absolutely admissible line the transform is bounded by the weighted norm and vanishes at either end of the line.\par
+\mathstep{AN16-C01-02}Apply the Fourier bound and decay to the weighted zero extension. The normalization change preserves escape from every compact subset of the real line.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LaplaceInterior}{AN16-LaplaceInterior},\allowbreak{} \hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-C01-02}{JointExpansions/AN16/C01\_02.lean}
+\declrow{2037}{JointExpansions.AN16.absoluteLaplaceConvergence}{theorem\enspace 11}
+\techitem{AN16-LaplaceInterior}{Lemma}{AN16-C01-02}
+\noindent The set of absolute exponents is upward closed. On its interior the $k$th derivative has multiplier $(-t)^k$.\par
+\mathstep{AN16-LaplaceInterior}For $\delta>0$, $t^k e^{-\delta t}$ is bounded for $t\ge0$. Dominate at the smaller admissible exponent and differentiate inductively.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01}}
+\locate{AN16-LaplaceInterior}{JointExpansions/AN16/LaplaceInterior.lean}
+\declrow{2029}{JointExpansions.AN16.Transforms.laplaceAbscissa}{def\enspace 9}
+\declrow{2030}{JointExpansions.AN16.laplaceRight}{theorem\enspace 14}
+\declrow{2031}{JointExpansions.AN16.laplaceInterior}{theorem\enspace 95}
+\detail{AN16-C01-03}{Ordinary Laplace convergence from one point}{Proof}
+\noindent Put $w=s-s_0$. The endpoint term $e^{-wR}A(R)$ goes to zero when $\Re w>0$, leaving $w\int_0^\infty e^{-wt}A(t)\,dt$.\par
+\noindent\textit{Tools.}\enspace Use absolute continuity on finite intervals and the absolute-transform theorem for the bounded primitive.\par
+\noindent\textit{Scope.}\enspace The two transform values coincide on the absolute domain. The ordinary value elsewhere is determined by the improper limit.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-01}{AN16-C01-01},\allowbreak{} \hyperlink{r.AN16-C01-02}{AN16-C01-02}}
+\techitem{AN16-C01-03}{Main result}{AN16-C01-03}
+\noindent Convergence at one point gives a holomorphic ordinary transform further to the right and $a_{\rm ord}\le a_{\rm abs}$.\par
+\mathstep{AN16-C01-03}Use the bounded primitive formula locally about each point strictly to the right of the infimum. Absolute convergence implies convergence of the initial-interval integrals.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-OrdinaryLaplace}{AN16-OrdinaryLaplace},\allowbreak{} \hyperlink{t.AN16-ComplexPrimitive}{AN16-ComplexPrimitive},\allowbreak{} \hyperlink{t.AN16-LaplaceInterior}{AN16-LaplaceInterior}}
+\locate{AN16-C01-03}{JointExpansions/AN16/C01\_03.lean}
+\declrow{2050}{JointExpansions.AN16.absoluteToOrdinary}{theorem\enspace 19}
+\declrow{2049}{JointExpansions.AN16.ordinaryFromPoint}{theorem\enspace 114}
+\declrow{2051}{JointExpansions.AN16.ordinaryInterior}{theorem\enspace 135}
+\techitem{AN16-OrdinaryLaplace}{Definition}{AN16-C01-03}
+\noindent Ordinary convergence is existence of a finite limit as the upper cutoff tends to infinity.\par
+\mathstep{AN16-OrdinaryLaplace}Uniqueness of limits makes the chosen value independent of its witness. The empty convergence set has infimum $+\infty$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01}}
+\locate{AN16-OrdinaryLaplace}{JointExpansions/AN16/OrdinaryLaplace.lean}
+\declrow{2038}{JointExpansions.AN16.Transforms.InitialIntegrable}{def\enspace 6}
+\declrow{2039}{JointExpansions.AN16.Transforms.laplacePartial}{def\enspace 7}
+\declrow{2040}{JointExpansions.AN16.Transforms.HasOrdinaryLaplace}{def\enspace 8}
+\declrow{2041}{JointExpansions.AN16.Transforms.OrdinaryConvergent}{def\enspace 9}
+\declrow{2042}{JointExpansions.AN16.Transforms.ordinaryLaplace}{def\enspace 10}
+\declrow{2043}{JointExpansions.AN16.Transforms.ordinaryAbscissa}{def\enspace 11}
+\declrow{2044}{JointExpansions.AN16.ordinaryLaplace\_eq}{theorem\enspace 13}
+\declrow{2045}{JointExpansions.AN16.ordinaryAbscissa\_of\_empty}{theorem\enspace 22}
+\techitem{AN16-ComplexPrimitive}{Lemma}{AN16-C01-03}
+\noindent Finite interval primitives of integrable complex functions are absolutely continuous and admit integration by parts.\par
+\mathstep{AN16-ComplexPrimitive}Apply the real fundamental theorem to both coordinates, then integrate the product derivative. Reversing the limits changes both integral signs.\par
+\locate{AN16-ComplexPrimitive}{JointExpansions/AN16/ComplexPrimitive.lean}
+\declrow{2046}{JointExpansions.AN16.complexPrimitive}{theorem\enspace 12}
+\declrow{2047}{JointExpansions.AN16.complexFTC}{theorem\enspace 36}
+\declrow{2048}{JointExpansions.AN16.complexIntegrationByParts}{theorem\enspace 76}
+\detail{AN16-C01-04}{Different abscissas}{Proof}
+\noindent With $u=e^t$ the cutoff moves to $e^R$ and the new weight is $u^{-s-1}$. Its argument varies by $O_s(k^{-1})$ across a fixed positive part of the $k$th period.\par
+\noindent\textit{Tools.}\enspace Use finite substitution first and then the Cauchy criterion. Absolute integrability uses a positive comparison on disjoint intervals.\par
+\noindent\textit{Scope.}\enspace The two endpoint lines fail their respective tests, including at nonzero imaginary frequencies.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-02}{AN16-C01-02},\allowbreak{} \hyperlink{r.AN16-C01-03}{AN16-C01-03}}
+\techitem{AN16-C01-04}{Auxiliary result}{AN16-C01-04}
+\noindent For $\sin(e^t)$ the ordinary and absolute abscissas are $-1$ and $0$.\par
+\mathstep{AN16-C01-04}Transfer the sine-tail tests back under the increasing substitution and take the two infima separately.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SineTail}{AN16-SineTail},\allowbreak{} \hyperlink{t.AN16-OrdinaryLaplace}{AN16-OrdinaryLaplace},\allowbreak{} \hyperlink{t.AN16-LaplaceInterior}{AN16-LaplaceInterior}}
+\locate{AN16-C01-04}{JointExpansions/AN16/C01\_04.lean}
+\declrow{2053}{JointExpansions.AN16.separateAbscissas}{theorem\enspace 67}
+\techitem{AN16-SineTail}{Lemma}{AN16-C01-04}
+\noindent The weighted sine tail converges for $\Re s>-1$ and converges absolutely for $\Re s>0$, in each case only there.\par
+\mathstep{AN16-SineTail}Integration by parts proves the first sufficient condition. On positive subintervals of each period, rotate the phase to bound the real part below by a constant times $k^{-\Re s-1}$. For the absolute test sum these estimates.\par
+\locate{AN16-SineTail}{JointExpansions/AN16/SineTail.lean}
+\declrow{2052}{JointExpansions.AN16.sineTail}{theorem\enspace 180}
+\detail{AN16-C01-05}{The Mellin strip and logarithmic Fourier transform}{Proof}
+\noindent On $(0,1)$ use the smaller endpoint power and on $(1,\infty)$ the larger one. In logarithmic coordinates the two bounds give exponential domination on opposite tails.\par
+\noindent\textit{Tools.}\enspace Use the logarithmic substitution and Fourier decay, with a smaller closed strip for derivatives.\par
+\noindent\textit{Scope.}\enspace The interval of exponents can be empty or a singleton. The power bounds give an inclusion only.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-01}{AN16-C01-01}}
+\techitem{AN16-C01-05}{Main result}{AN16-C01-05}
+\noindent On the line of real part $c$ the Mellin transform is the Fourier transform of $e^{cu}f(e^u)$ at $-\tau$. The two power estimates give the indicated open strip.\par
+\mathstep{AN16-C01-05}The change of variables preserves the weighted integral. Integrate the majorants with exponents $c-\alpha-1$ near zero and $c-\beta-1$ near infinity.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MellinInterior}{AN16-MellinInterior},\allowbreak{} \hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-C01-05}{JointExpansions/AN16/C01\_05.lean}
+\declrow{2056}{JointExpansions.AN16.mellinStrip}{theorem\enspace 30}
+\techitem{AN16-MellinInterior}{Lemma}{AN16-C01-05}
+\noindent The exponent set is an interval and on its interior the $k$th derivative inserts $(\log x)^k$.\par
+\mathstep{AN16-MellinInterior}Take two admissible exponents bracketing the point. Their strict margins absorb all logarithmic powers and justify differentiation.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01}}
+\locate{AN16-MellinInterior}{JointExpansions/AN16/MellinInterior.lean}
+\declrow{2054}{JointExpansions.AN16.Transforms.mellinExponents}{def\enspace 7}
+\declrow{2055}{JointExpansions.AN16.mellinInterior}{theorem\enspace 120}
+\detail{AN16-C01-06}{Mellin continuation from an expansion at zero}{Proof}
+\noindent Subtract the finite expansion on $(0,1)$. Each removed monomial contributes $A_j/(s+q_j)$ and the remainder is holomorphic for $\Re s>-b$ up to the right boundary.\par
+\noindent\textit{Tools.}\enspace Apply the strip argument on both tails and the gamma identities for positive real part. Uniqueness of continuation joins the overlapping strips.\par
+\noindent\textit{Scope.}\enspace A vanishing coefficient gives a removable singularity. The positive real axis fixes the logarithm for the Laplace formula.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-05}{AN16-C01-05},\allowbreak{} \hyperlink{r.AN16-C01-02}{AN16-C01-02}}
+\techitem{AN16-C01-06}{Main result}{AN16-C01-06}
+\noindent The Mellin transform of $e^{-x}$ continues to the gamma function with residues $(-1)^k/k!$. The Laplace transform of $t^{\nu-1}$ is $\Gamma(\nu)s^{-\nu}$ on the right half-plane.\par
+\mathstep{AN16-C01-06}Use the Taylor expansion with remainder of arbitrarily high order and the general continuation formula. The Laplace identity extends from positive $s$ by holomorphy.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MellinContinuation}{AN16-MellinContinuation},\allowbreak{} \hyperref[remote:t.AN14-C01-GAMMA]{AN-14 / AN14-C01-GAMMA},\allowbreak{} \hyperref[remote:t.AN15-C02-GAMMA-MOMENT]{AN-15 / AN15-C02-GAMMA-MOMENT}}
+\locate{AN16-C01-06}{JointExpansions/AN16/C01\_06.lean}
+\declrow{2058}{JointExpansions.AN16.mellinPoles}{theorem\enspace 9}
+\declrow{2059}{JointExpansions.AN16.gammaIdentities}{theorem\enspace 11}
+\declrow{2060}{JointExpansions.AN16.laplacePower}{theorem\enspace 14}
+\declrow{2061}{JointExpansions.AN16.exponentialMellin}{theorem\enspace 24}
+\declrow{2062}{JointExpansions.AN16.exponentialContinuation}{theorem\enspace 76}
+\techitem{AN16-MellinContinuation}{Lemma}{AN16-C01-06}
+\noindent The only possible new poles in the larger strip are the negatives of the distinct expansion exponents, with the stated residues.\par
+\mathstep{AN16-MellinContinuation}Near one candidate pole remove its rational summand. The remaining summands and the two regular integrals are analytic there.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MellinInterior}{AN16-MellinInterior}}
+\locate{AN16-MellinContinuation}{JointExpansions/AN16/MellinContinuation.lean}
+\declrow{2057}{JointExpansions.AN16.mellinContinuation}{theorem\enspace 86}
+\detail{AN16-C02-01}{Abel, Gaussian, and absolute Fourier inversion}{Proof}
+\noindent The inverse kernels for $e^{-\epsilon\lvert\xi\rvert}$ and $e^{-\epsilon \xi^2}$ are the Poisson and heat kernels with integral one. Their masses outside a fixed neighborhood tend to zero.\par
+\noindent\textit{Tools.}\enspace Fubini uses the integrable multiplier and the integrable input. Translation continuity yields mean convergence.\par
+\noindent\textit{Scope.}\enspace Only the undamped formula requires integrability of the Fourier transform.\par
+\techitem{AN16-C02-01}{Auxiliary result}{AN16-C02-01}
+\noindent Both summation procedures recover the input in $L^1$ and at its Lebesgue values. Vanishing of the transform almost everywhere forces a zero input class.\par
+\mathstep{AN16-C02-01}Pass to the approximate identity limit. For integrable Fourier data dominated convergence identifies the limit with the ordinary inverse.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PointRecovery}{AN16-PointRecovery}}
+\locate{AN16-C02-01}{JointExpansions/AN16/C02\_01.lean}
+\declrow{2071}{JointExpansions.AN16.fourierRecovery}{theorem\enspace 80}
+\techitem{AN16-LebesgueValues}{Definition}{AN16-C02-01}
+\noindent A local average of the absolute deviation tending to zero specifies a Lebesgue value.\par
+\mathstep{AN16-LebesgueValues}Use centered intervals and normalize by their length. Local integrability makes changes on null sets immaterial.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-FourierData]{AN-19 / AN19-FourierData}}
+\locate{AN16-LebesgueValues}{JointExpansions/AN16/LebesgueValues.lean}
+\declrow{2063}{JointExpansions.AN16.LebesgueValues.HasLebesgueValue}{abbrev\enspace 6}
+\declrow{2064}{JointExpansions.AN16.LebesgueValues.HasPositiveLebesgueValue}{abbrev\enspace 9}
+\declrow{2065}{JointExpansions.AN16.LebesgueValues.lineFourier}{abbrev\enspace 12}
+\declrow{2066}{JointExpansions.AN16.LebesgueValues.abelInverse}{abbrev\enspace 15}
+\declrow{2067}{JointExpansions.AN16.LebesgueValues.gaussianInverse}{abbrev\enspace 18}
+\techitem{AN16-DampedKernels}{Lemma}{AN16-C02-01}
+\noindent Each damped inverse is convolution against an even nonnegative probability kernel.\par
+\mathstep{AN16-DampedKernels}Compute the inverse factors in the fixed Fourier convention and use Fubini. Rescaling proves concentration at zero.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LebesgueValues}{AN16-LebesgueValues},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-DampedKernels}{JointExpansions/AN16/DampedKernels.lean}
+\declrow{2068}{JointExpansions.AN16.DampedKernels.abelDamping}{theorem\enspace 232}
+\declrow{2069}{JointExpansions.AN16.DampedKernels.gaussianDamping}{theorem\enspace 238}
+\techitem{AN16-PointRecovery}{Lemma}{AN16-C02-01}
+\noindent The two convolutions tend to the prescribed local Lebesgue value.\par
+\mathstep{AN16-PointRecovery}On a small radius interval the integrated deviation is bounded by an arbitrarily small multiple of the radius. Integrate by parts against the decreasing kernel and estimate the tail separately.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-DampedKernels}{AN16-DampedKernels},\allowbreak{} \hyperlink{t.AN16-ComplexPrimitive}{AN16-ComplexPrimitive}}
+\locate{AN16-PointRecovery}{JointExpansions/AN16/PointRecovery.lean}
+\declrow{2070}{JointExpansions.AN16.PointRecovery.pointRecovery}{theorem\enspace 130}
+\detail{AN16-C02-02}{Laplace and Mellin inversion on absolute lines}{Proof}
+\noindent For Laplace restrict the Fourier recovery to the positive half-line. For Mellin reflect the frequency and then change variables back from $u=\log x$.\par
+\noindent\textit{Tools.}\enspace The weight and the Jacobian are smooth with positive lower bounds on compact neighborhoods of every interior point.\par
+\noindent\textit{Scope.}\enspace The undamped integral is conditional on absolute frequency integrability. The introductory explanation of damping supplies no additional numbered example.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-02}{AN16-C01-02},\allowbreak{} \hyperlink{r.AN16-C01-05}{AN16-C01-05},\allowbreak{} \hyperlink{r.AN16-C02-01}{AN16-C02-01}}
+\techitem{AN16-C02-02}{Main result}{AN16-C02-02}
+\noindent Both line transforms give weighted mean recovery and point recovery with Abel or Gaussian factors. One common line suffices for uniqueness.\par
+\mathstep{AN16-C02-02}Use the Fourier formulas in their respective coordinates, then remove the weights. A common transformed function gives equality of the weighted representatives almost everywhere.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LocalWeights}{AN16-LocalWeights},\allowbreak{} \hyperlink{t.AN16-C02-01}{AN16-C02-01},\allowbreak{} \hyperlink{t.AN16-VerticalIntegral}{AN16-VerticalIntegral}}
+\locate{AN16-C02-02}{JointExpansions/AN16/C02\_02.lean}
+\declrow{2077}{JointExpansions.AN16.absoluteLines}{theorem\enspace 148}
+\techitem{AN16-LocalWeights}{Lemma}{AN16-C02-02}
+\noindent Multiplying by the local weight and applying the logarithmic change preserve the indicated weighted Lebesgue values.\par
+\mathstep{AN16-LocalWeights}Bound the transformed deviation by the original average on an interval with comparable length plus a term from continuity of the weight.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperlink{t.AN16-LebesgueValues}{AN16-LebesgueValues}}
+\locate{AN16-LocalWeights}{JointExpansions/AN16/LocalWeights.lean}
+\declrow{2073}{JointExpansions.AN16.logMeanBound}{theorem\enspace 93}
+\declrow{2072}{JointExpansions.AN16.laplaceLebesgueValue}{theorem\enspace 162}
+\declrow{2074}{JointExpansions.AN16.mellinLebesgueValue}{theorem\enspace 168}
+\techitem{AN16-VerticalIntegral}{Definition}{AN16-C02-02}
+\noindent With upward orientation the inverse line measure is $d\tau/(2\pi)$.\par
+\mathstep{AN16-VerticalIntegral}Parametrize $s=c+i\tau$ and cancel $i$ against the contour factor. Retain finite cutoffs before taking limits.\par
+\locate{AN16-VerticalIntegral}{JointExpansions/AN16/VerticalIntegral.lean}
+\declrow{2075}{JointExpansions.AN16.verticalIntegral}{def\enspace 9}
+\declrow{2076}{JointExpansions.AN16.truncatedVerticalIntegral}{def\enspace 13}
+\detail{AN16-C02-03}{Weighted \(L^2\) inversion and norms}{Proof}
+\noindent Multiplication by the frequency interval indicators converges strongly to the identity on $L^2$. Apply the inverse Fourier operator, then undo the coordinate map.\par
+\noindent\textit{Tools.}\enspace Plancherel in this normalization multiplies the squared norm by $2\pi$. Truncating the input in space and size gives a dense integrable domain.\par
+\noindent\textit{Scope.}\enspace The range restriction concerns the preimage under Fourier transformation. The Mellin range has no such restriction.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-02}{AN16-C01-02},\allowbreak{} \hyperlink{r.AN16-C01-05}{AN16-C01-05}}
+\techitem{AN16-C02-03}{Main result}{AN16-C02-03}
+\noindent The Mellin line map has full $L^2$ range. The Laplace line map has the Fourier image of the half-line support subspace as range.\par
+\mathstep{AN16-C02-03}Transport the norm formula and the cutoff convergence through the two coordinate identifications, using reflection for Mellin.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale},\allowbreak{} \hyperlink{t.AN16-VerticalIntegral}{AN16-VerticalIntegral}}
+\locate{AN16-C02-03}{JointExpansions/AN16/C02\_03.lean}
+\declrow{2078}{JointExpansions.AN16.Weighted.weightedPlancherel}{theorem\enspace 296}
+\detail{AN16-C02-04}{Symmetric vertical truncation at a Dini point}{Proof}
+\noindent Split the symmetric inverse into the two one-sided deviations and the constant terms. The Dini quotient is integrable locally and the distance denominator is bounded away from the center on the tail.\par
+\noindent\textit{Tools.}\enspace Use the Riemann--Lebesgue lemma for the deviations and the Dirichlet integral for the constants.\par
+\noindent\textit{Scope.}\enspace At the Laplace origin the zero extension supplies the left value. No value of a logarithm at zero is used.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C02-02}{AN16-C02-02}}
+\techitem{AN16-C02-04}{Main result}{AN16-C02-04}
+\noindent Under the indicated local condition symmetric truncations recover the half-sum of the two weighted traces, divided by the point weight.\par
+\mathstep{AN16-C02-04}Apply the Fourier limit to the weighted inputs. The reflected Mellin parameter reverses the frequency variable on a symmetric interval without changing the integral.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-DiniInverse}{AN16-DiniInverse},\allowbreak{} \hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperlink{t.AN16-VerticalIntegral}{AN16-VerticalIntegral}}
+\locate{AN16-C02-04}{JointExpansions/AN16/C02\_04.lean}
+\declrow{2083}{JointExpansions.AN16.fourierDini}{theorem\enspace 9}
+\declrow{2084}{JointExpansions.AN16.laplaceDini}{theorem\enspace 39}
+\declrow{2085}{JointExpansions.AN16.laplaceDiniZero}{theorem\enspace 43}
+\declrow{2086}{JointExpansions.AN16.mellinDini}{theorem\enspace 52}
+\techitem{AN16-SineIntegral}{Lemma}{AN16-C02-04}
+\noindent The integral of $\sin w/w$ from zero to infinity is $\pi/2$ as an improper limit.\par
+\mathstep{AN16-SineIntegral}Under exponential damping differentiate in the frequency to get the arctangent formula. The bound $3/B$ on tails beyond $B$ is uniform down to zero damping.\par
+\locate{AN16-SineIntegral}{JointExpansions/AN16/SineIntegral.lean}
+\declrow{2079}{JointExpansions.AN16.dampedSineIntegral}{theorem\enspace 50}
+\declrow{2080}{JointExpansions.AN16.sineIntegralTail}{theorem\enspace 62}
+\declrow{2081}{JointExpansions.AN16.tendsto\_sineIntegral}{theorem\enspace 124}
+\techitem{AN16-DiniInverse}{Lemma}{AN16-C02-04}
+\noindent The integrable sum of the two absolute one-sided deviations divided by distance suffices for the Fourier half-sum limit.\par
+\mathstep{AN16-DiniInverse}Fubini on each finite frequency interval gives the sine kernel. Subtract the two constants on the local part and use oscillatory decay.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SineIntegral}{AN16-SineIntegral},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-DiniInverse}{JointExpansions/AN16/DiniInverse.lean}
+\declrow{2082}{JointExpansions.AN16.diniInverse}{theorem\enspace 150}
+\detail{AN16-C02-05}{Recovery from an ordinary Laplace half-plane}{Proof}
+\noindent The ordinary transform at $s_0+w$ is $w$ times the absolute transform of the bounded primitive at $w$. An agreement set accumulating inside the common domain gives equality throughout that domain.\par
+\noindent\textit{Tools.}\enspace The identity theorem applies on a connected common half-plane or strip. Primitive recovery on a line uses absolute convergence for the primitive.\par
+\noindent\textit{Scope.}\enspace Differentiate the absolutely continuous primitives only almost everywhere. The exponential factor that is then removed never vanishes.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-03}{AN16-C01-03},\allowbreak{} \hyperlink{r.AN16-C02-02}{AN16-C02-02}}
+\techitem{AN16-C02-05}{Main result}{AN16-C02-05}
+\noindent Ordinary transform data recover the primitive and hence the original input almost everywhere. Interior accumulation gives uniqueness also in the Mellin case.\par
+\mathstep{AN16-C02-05}Transfer to the bounded primitive at a common convergence point further left than the line used for recovery. For Mellin use absolute-line uniqueness directly.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-03}{AN16-C01-03},\allowbreak{} \hyperlink{t.AN16-C01-05}{AN16-C01-05},\allowbreak{} \hyperlink{t.AN16-C02-02}{AN16-C02-02}}
+\locate{AN16-C02-05}{JointExpansions/AN16/C02\_05.lean}
+\declrow{2087}{JointExpansions.AN16.ordinaryRecovery}{theorem\enspace 50}
+\declrow{2088}{JointExpansions.AN16.ordinaryUniqueness}{theorem\enspace 93}
+\declrow{2089}{JointExpansions.AN16.mellinUniqueness}{theorem\enspace 130}
+\detail{AN16-C02-06}{A justified inverse-line shift}{Proof}
+\noindent Orient the right edge upward and the left edge downward. The two horizontal contributions vanish since the exponential factor stays bounded over the fixed real interval for fixed output argument.\par
+\noindent\textit{Tools.}\enspace Use the finite-pole residue theorem on rectangles, followed by absolute convergence on both vertical edges.\par
+\noindent\textit{Scope.}\enspace For a pole of order $m$, only powers through $m-1$ of the logarithm can enter the residue.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C02-02}{AN16-C02-02},\allowbreak{} \hyperlink{r.AN16-C01-06}{AN16-C01-06}}
+\techitem{AN16-C02-06}{Main result}{AN16-C02-06}
+\noindent Moving the inverse line from right to left contributes the sum of the enclosed residues. A Mellin pole contributes a power times a polynomial in $\log x$.\par
+\mathstep{AN16-C02-06}Expand $\exp(-(s-\zeta)\log x)$ at the pole and take the coefficient of $(s-\zeta)^{-1}$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RectangleShift}{AN16-RectangleShift},\allowbreak{} \hyperlink{t.AN16-C02-02}{AN16-C02-02}}
+\locate{AN16-C02-06}{JointExpansions/AN16/C02\_06.lean}
+\declrow{2091}{JointExpansions.AN16.inverseLineShift}{theorem\enspace 11}
+\declrow{2092}{JointExpansions.AN16.mellinShift}{theorem\enspace 19}
+\declrow{2093}{JointExpansions.AN16.mellinPole}{theorem\enspace 57}
+\techitem{AN16-RectangleShift}{Lemma}{AN16-C02-06}
+\noindent Uniform decay on the strip makes the weighted vertical integrals absolute and permits a rectangular shift.\par
+\mathstep{AN16-RectangleShift}Separate a compact central interval containing all pole heights. Use the decay majorant on both tails and on horizontal segments of fixed length.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-VerticalIntegral}{AN16-VerticalIntegral}}
+\locate{AN16-RectangleShift}{JointExpansions/AN16/RectangleShift.lean}
+\declrow{2090}{JointExpansions.AN16.rectangleShift}{theorem\enspace 195}
+\detail{AN16-C03-01}{Laplace scaling, delay, and time integration}{Proof}
+\noindent For the primitive, exchange integration over $0<u<t$ after estimating with the positive weight. The inner tail integrates to $e^{-su}/s$.\par
+\noindent\textit{Tools.}\enspace Use the dilation and translation formulas for Lebesgue measure and Tonelli for the weighted bound.\par
+\noindent\textit{Scope.}\enspace The primitive estimate needs $c>0$. Delay uses a nonnegative shift and the causal cutoff.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-02}{AN16-C01-02}}
+\techitem{AN16-C03-01}{Main result}{AN16-C03-01}
+\noindent Dilation scales the Laplace argument inversely, modulation shifts it by subtraction, delay contributes $e^{-ds}$, and integration divides by $s$.\par
+\mathstep{AN16-C03-01}Substitute on the corresponding half-lines. Integrating the absolute majorant over the triangle gives the norm factor $1/c$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01}}
+\locate{AN16-C03-01}{JointExpansions/AN16/C03\_01.lean}
+\declrow{2094}{JointExpansions.AN16.laplaceScaling}{theorem\enspace 30}
+\declrow{2095}{JointExpansions.AN16.laplaceShift}{theorem\enspace 48}
+\declrow{2096}{JointExpansions.AN16.laplaceDelay}{theorem\enspace 61}
+\declrow{2097}{JointExpansions.AN16.laplacePrimitive}{theorem\enspace 146}
+\detail{AN16-C03-02}{Laplace differentiation and the initial trace}{Proof}
+\noindent Apply integration by parts to the weighted function on a finite initial interval. Its value at the far endpoint tends to zero, leaving the negative initial trace.\par
+\noindent\textit{Tools.}\enspace Use absolute continuity up to the origin and integrability of the weighted derivative. Test the zero extension against compactly supported smooth functions.\par
+\noindent\textit{Scope.}\enspace The distributional derivative includes a positive point mass. Ordinary right-hand differentiation does not include it.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-01}{AN16-C01-01}}
+\techitem{AN16-C03-02}{Main result}{AN16-C03-02}
+\noindent Differentiation multiplies the transform by $s$ and subtracts the trace. Iterating produces the polynomial of initial derivatives.\par
+\mathstep{AN16-C03-02}Apply the first-order identity successively. Integrating a test derivative over the positive half-line instead yields the extra term $f(0+)\varphi(0)$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C01-01}{AN16-C01-01},\allowbreak{} \hyperlink{t.AN16-EndpointDecay}{AN16-EndpointDecay},\allowbreak{} \hyperref[remote:t.AN19-DistributionData]{AN-19 / AN19-DistributionData}}
+\locate{AN16-C03-02}{JointExpansions/AN16/C03\_02.lean}
+\declrow{2101}{JointExpansions.AN16.laplaceDerivative}{theorem\enspace 34}
+\declrow{2102}{JointExpansions.AN16.laplaceHigherDerivative}{theorem\enspace 52}
+\declrow{2103}{JointExpansions.AN16.zeroExtensionDerivative}{theorem\enspace 84}
+\techitem{AN16-EndpointDecay}{Lemma}{AN16-C03-02}
+\noindent A locally absolutely continuous function integrable together with its derivative tends to zero at each infinite end of its domain.\par
+\mathstep{AN16-EndpointDecay}The derivative tail makes the values Cauchy. A nonzero limit would force infinite absolute integral. Reflect for the left end.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ComplexPrimitive}{AN16-ComplexPrimitive}}
+\locate{AN16-EndpointDecay}{JointExpansions/AN16/EndpointDecay.lean}
+\declrow{2098}{JointExpansions.AN16.endpointDecayAtTop}{theorem\enspace 8}
+\declrow{2099}{JointExpansions.AN16.endpointDecayAtBot}{theorem\enspace 27}
+\declrow{2100}{JointExpansions.AN16.endpointDecay}{theorem\enspace 47}
+\detail{AN16-C03-03}{Mellin scaling and Euler differentiation}{Proof}
+\noindent Under $x=e^u$ the Euler operator is ordinary differentiation. Both endpoints of the weighted primitive vanish as $u$ tends to either infinity.\par
+\noindent\textit{Tools.}\enspace Use the two-ended decay criterion and invariance of $dx/x$ under positive dilation.\par
+\noindent\textit{Scope.}\enspace Only local absolute continuity inside the positive half-line is used. No ordinary trace at zero is required.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-05}{AN16-C01-05}}
+\techitem{AN16-C03-03}{Main result}{AN16-C03-03}
+\noindent Dilation contributes $\lambda^{-s}$, multiplication by $x^a$ shifts the argument to $s+a$, and the higher derivative factor is $(-1)^m\prod_{k<m}(s+k)$.\par
+\mathstep{AN16-C03-03}Apply the Euler identity to $x^kf^{(k)}$. Subtracting $k$ times the same function leaves the next weighted derivative.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightCoordinates}{AN16-WeightCoordinates},\allowbreak{} \hyperlink{t.AN16-EndpointDecay}{AN16-EndpointDecay}}
+\locate{AN16-C03-03}{JointExpansions/AN16/C03\_03.lean}
+\declrow{2104}{JointExpansions.AN16.mellinScaling}{theorem\enspace 24}
+\declrow{2105}{JointExpansions.AN16.mellinPowerShift}{theorem\enspace 30}
+\declrow{2106}{JointExpansions.AN16.mellinEuler}{theorem\enspace 106}
+\declrow{2107}{JointExpansions.AN16.mellinHigher}{theorem\enspace 132}
+\detail{AN16-C03-04}{Two weighted convolution identities}{Proof}
+\noindent The weight factors across addition or multiplication. Thus the causal convolution becomes convolution of zero extensions, and the multiplicative convolution becomes real convolution on logarithmic coordinates.\par
+\noindent\textit{Tools.}\enspace Use Fubini on integrable data, Young's inequality for the mixed estimate and Plancherel for its limit.\par
+\noindent\textit{Scope.}\enspace Convolution exists absolutely almost everywhere. The mixed transform identity is an equality of square-integrable classes.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-01}{AN16-C01-01},\allowbreak{} \hyperlink{r.AN16-C01-05}{AN16-C01-05},\allowbreak{} \hyperlink{r.AN16-C02-03}{AN16-C02-03}}
+\techitem{AN16-C03-04}{Main result}{AN16-C03-04}
+\noindent For the two weighted convolutions the transform is the product, with the corresponding $L^1$ and mixed $L^2$ norm bounds.\par
+\mathstep{AN16-C03-04}Apply the real convolution laws in each coordinate. Reflection for the Mellin frequency acts on both factors at once.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RealConvolution}{AN16-RealConvolution},\allowbreak{} \hyperlink{t.AN16-C02-03}{AN16-C02-03}}
+\locate{AN16-C03-04}{JointExpansions/AN16/C03\_04.lean}
+\declrow{2111}{JointExpansions.AN16.WeightedConv.Result.causal}{def\enspace 11}
+\declrow{2112}{JointExpansions.AN16.WeightedConv.Result.multiplicative}{def\enspace 12}
+\declrow{2114}{JointExpansions.AN16.WeightedConv.mellinLaw}{theorem\enspace 132}
+\declrow{2113}{JointExpansions.AN16.WeightedConv.laplaceLaw}{theorem\enspace 145}
+\techitem{AN16-RealConvolution}{Lemma}{AN16-C03-04}
+\noindent Convolution by an integrable kernel acts boundedly on $L^1$ and $L^2$ and has Fourier multiplier the transform of the kernel.\par
+\mathstep{AN16-RealConvolution}Prove the identity for two integrable functions. Approximate the second input in $L^2$ by bounded truncations of finite support. The first Fourier factor is bounded.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-RealConvolution}{JointExpansions/AN16/RealConvolution.lean}
+\declrow{2108}{JointExpansions.AN16.RealConvolution.compatibility}{theorem\enspace 28}
+\declrow{2109}{JointExpansions.AN16.RealConvolution.one}{theorem\enspace 43}
+\declrow{2110}{JointExpansions.AN16.RealConvolution.two}{theorem\enspace 94}
+\detail{AN16-C03-05}{Fractional Volterra integrals and Abel inversion}{Proof}
+\noindent Applying $I_{1-\alpha}$ to the equation gives the ordinary primitive. Conversely take the derivative of the prescribed representative and use the semigroup law to recover the equation.\par
+\noindent\textit{Tools.}\enspace The gamma integral, causal convolution and uniqueness on an absolute line yield the semigroup law. The fundamental theorem applies to the representative.\par
+\noindent\textit{Scope.}\enspace The Abel criterion uses $0<\alpha<1$ while the boundedness and semigroup laws allow arbitrary positive orders.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C01-06}{AN16-C01-06},\allowbreak{} \hyperlink{r.AN16-C03-01}{AN16-C03-01},\allowbreak{} \hyperlink{r.AN16-C03-04}{AN16-C03-04}}
+\techitem{AN16-C03-05}{Main result}{AN16-C03-05}
+\noindent The Abel equation is solvable exactly when the complementary integral admits the stated absolutely continuous representative with zero trace and admissible derivative.\par
+\mathstep{AN16-C03-05}The difference of the two proposed right sides has zero complementary integral. Applying $I_\alpha$ gives a vanishing primitive, hence the difference is zero almost everywhere.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FractionalSemigroup}{AN16-FractionalSemigroup},\allowbreak{} \hyperlink{t.AN16-ComplexPrimitive}{AN16-ComplexPrimitive}}
+\locate{AN16-C03-05}{JointExpansions/AN16/C03\_05.lean}
+\declrow{2122}{JointExpansions.AN16.fractionalVolterra}{theorem\enspace 8}
+\declrow{2123}{JointExpansions.AN16.abelInversion}{theorem\enspace 39}
+\techitem{AN16-FractionalSemigroup}{Lemma}{AN16-C03-05}
+\noindent The fractional kernel has weighted norm $c^{-\alpha}$ and its transform is $s^{-\alpha}$. Positive orders add under composition.\par
+\mathstep{AN16-FractionalSemigroup}Integrate the positive kernel at $s=c$ for its norm. Multiply the powers using the same logarithm and use line uniqueness.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN15-C02-GAMMA-MOMENT]{AN-15 / AN15-C02-GAMMA-MOMENT},\allowbreak{} \hyperlink{t.AN16-C03-04}{AN16-C03-04},\allowbreak{} \hyperlink{t.AN16-C02-02}{AN16-C02-02},\allowbreak{} \hyperlink{t.AN16-C03-01}{AN16-C03-01}}
+\locate{AN16-FractionalSemigroup}{JointExpansions/AN16/FractionalSemigroup.lean}
+\declrow{2115}{JointExpansions.AN16.Result.fractionalKernel}{def\enspace 13}
+\declrow{2116}{JointExpansions.AN16.Result.fractionalIntegral}{def\enspace 14}
+\declrow{2117}{JointExpansions.AN16.fractionalKernelLaw}{theorem\enspace 28}
+\declrow{2118}{JointExpansions.AN16.fractionalIntegralLaw}{theorem\enspace 54}
+\declrow{2119}{JointExpansions.AN16.fractionalSemigroup}{theorem\enspace 67}
+\declrow{2120}{JointExpansions.AN16.fractionalOne}{theorem\enspace 79}
+\declrow{2121}{JointExpansions.AN16.fractionalCongr}{theorem\enspace 83}
+\detail{AN16-C03-06}{A first-order causal transfer function}{Proof}
+\noindent Multiplication by $e^{at}$ changes the equation into an ordinary primitive identity. Undo the integrating factor to get the homogeneous term plus a causal convolution.\par
+\noindent\textit{Tools.}\enspace The exponential kernel is admissible because $c+a$ is positive. The derivative is then a difference of two admissible functions.\par
+\noindent\textit{Scope.}\enspace Uniqueness is on nonnegative time. For zero initial state the entire output is the convolution term.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C03-04}{AN16-C03-04},\allowbreak{} \hyperlink{r.AN16-C03-02}{AN16-C03-02}}
+\techitem{AN16-C03-06}{Main result}{AN16-C03-06}
+\noindent For the first-order equation the transfer formula is $(y_0+\mathcal L f(s))/(s+a)$.\par
+\mathstep{AN16-C03-06}Integrate the equation with its integrating factor, then apply the trace formula. The denominator has strictly positive real part.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C03-04}{AN16-C03-04},\allowbreak{} \hyperlink{t.AN16-C03-02}{AN16-C03-02}}
+\locate{AN16-C03-06}{JointExpansions/AN16/C03\_06.lean}
+\declrow{2124}{JointExpansions.AN16.causalODE}{theorem\enspace 155}
+\detail{AN16-C04-01}{Exact Fourier--Laplace bound}{Proof}
+\noindent Derivatives of the plane wave produce powers of the complex frequency. A cutoff supported within distance $(1+\lVert\zeta\rVert)^{-1}$ of the support costs only a polynomial, while the extra exponential factor stays bounded.\par
+\noindent\textit{Tools.}\enspace Use the finite-order distribution estimate on a fixed compact neighborhood. For smooth data integration by parts in a largest frequency coordinate gives arbitrary decay.\par
+\noindent\textit{Scope.}\enspace The exponent uses the support function of the original set. In dimension zero evaluate the constant test directly.\par
+\techitem{AN16-C04-01}{Auxiliary result}{AN16-C04-01}
+\noindent The compactly supported distribution transform is entire of polynomial exponential type. Smooth inputs have rapid decay after removal of the exponential factor.\par
+\mathstep{AN16-C04-01}Rescale the frequency in the Euclidean estimates and identify the integral for the regular distribution. Positive integral decay orders dominate real decay orders below them.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FrequencyScale}{AN16-FrequencyScale}}
+\locate{AN16-C04-01}{JointExpansions/AN16/C04\_01.lean}
+\declrow{2141}{JointExpansions.AN16.Direct.distribution}{theorem\enspace 21}
+\declrow{2142}{JointExpansions.AN16.Direct.smooth}{theorem\enspace 39}
+\declrow{2143}{JointExpansions.AN16.Direct.scalar}{theorem\enspace 51}
+\techitem{AN16-SupportData}{Definition}{AN16-C04-01}
+\noindent The support function controls growth in the imaginary direction for a nonempty compact convex set.\par
+\mathstep{AN16-SupportData}Maximize the real linear functional on the compact set. Take either a fixed polynomial weight or all inverse polynomial weights.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-DistributionData]{AN-19 / AN19-DistributionData}}
+\locate{AN16-SupportData}{JointExpansions/AN16/SupportData.lean}
+\declrow{2125}{JointExpansions.AN16.SupportData.IsSupportSet}{abbrev\enspace 6}
+\declrow{2126}{JointExpansions.AN16.SupportData.ComplexEuclidean}{abbrev\enspace 9}
+\declrow{2127}{JointExpansions.AN16.SupportData.supportFunction}{abbrev\enspace 12}
+\declrow{2128}{JointExpansions.AN16.SupportData.imaginaryPart}{abbrev\enspace 15}
+\declrow{2129}{JointExpansions.AN16.SupportData.complexPairing}{abbrev\enspace 18}
+\declrow{2130}{JointExpansions.AN16.SupportData.supportInterval}{abbrev\enspace 21}
+\declrow{2131}{JointExpansions.AN16.SupportData.fourierLaplaceIntegral}{abbrev\enspace 24}
+\declrow{2132}{JointExpansions.AN16.SupportData.PolynomialExponentialType}{abbrev\enspace 27}
+\declrow{2133}{JointExpansions.AN16.SupportData.RapidExponentialType}{abbrev\enspace 30}
+\techitem{AN16-FrequencyScale}{Lemma}{AN16-C04-01}
+\noindent Changing the Fourier phase by $2\pi$ preserves the two growth classes after the corresponding frequency rescaling.\par
+\mathstep{AN16-FrequencyScale}Use positive homogeneity of the support function and comparability of the two polynomial weights. Apply inverse scaling for the reverse implication.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SupportData}{AN16-SupportData},\allowbreak{} \hyperref[remote:t.AN19-CompactTransform]{AN-19 / AN19-CompactTransform}}
+\locate{AN16-FrequencyScale}{JointExpansions/AN16/FrequencyScale.lean}
+\declrow{2134}{JointExpansions.AN16.FrequencyScale.polynomial}{theorem\enspace 42}
+\declrow{2135}{JointExpansions.AN16.FrequencyScale.rapid}{theorem\enspace 59}
+\declrow{2136}{JointExpansions.AN16.FrequencyScale.integral}{theorem\enspace 85}
+\declrow{2137}{JointExpansions.AN16.FrequencyScale.restriction}{theorem\enspace 103}
+\declrow{2138}{JointExpansions.AN16.FrequencyScale.schwartz}{theorem\enspace 114}
+\declrow{2139}{JointExpansions.AN16.FrequencyScale.distribution}{theorem\enspace 120}
+\declrow{2140}{JointExpansions.AN16.FrequencyScale.regular}{theorem\enspace 126}
+\detail{AN16-C04-02}{Paley--Wiener--Schwartz for compact convex support}{Proof}
+\noindent On the real subspace polynomial growth defines a tempered inverse. To test outside the convex set choose a strictly separating vector on a neighborhood of the test support, then shift the contour in that direction.\par
+\noindent\textit{Tools.}\enspace Apply a finite partition on compact test supports. Equivalently transport the Euclidean distribution theorem through the support-preserving change of convention.\par
+\noindent\textit{Scope.}\enspace Uniqueness concerns distributions, independently of a choice of compact cutoff in the transform.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C04-01}{AN16-C04-01}}
+\techitem{AN16-C04-02}{Main result}{AN16-C04-02}
+\noindent For an entire function the polynomial exponential bound characterizes representation by a unique distribution supported in $K$.\par
+\mathstep{AN16-C04-02}Combine the direct estimate with the inverse support theorem, rescaling the frequency in both directions. Transport uniqueness along the distribution equivalence.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C04-01}{AN16-C04-01},\allowbreak{} \hyperlink{t.AN16-SupportTransport}{AN16-SupportTransport}}
+\locate{AN16-C04-02}{JointExpansions/AN16/C04\_02.lean}
+\declrow{2147}{JointExpansions.AN16.paleyWienerSchwartz}{theorem\enspace 12}
+\techitem{AN16-SupportTransport}{Lemma}{AN16-C04-02}
+\noindent Restriction to the whole-space test model preserves the distribution support and the transform after scaling.\par
+\mathstep{AN16-SupportTransport}Use the equivalence on compact tests to transfer local vanishing in both directions. Evaluate the same cutoff plane wave at the scaled parameter.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SupportData}{AN16-SupportData}}
+\locate{AN16-SupportTransport}{JointExpansions/AN16/SupportTransport.lean}
+\declrow{2144}{JointExpansions.AN16.SupportTransport.wholeDistributionEquiv}{abbrev\enspace 11}
+\declrow{2145}{JointExpansions.AN16.SupportTransport.supportTransport}{theorem\enspace 14}
+\declrow{2146}{JointExpansions.AN16.SupportTransport.fourierLaplaceTransport}{theorem\enspace 21}
+\detail{AN16-C04-03}{Smooth support theorem for the Fourier transform}{Proof}
+\noindent On real frequencies every polynomial multiple of the rapidly decreasing restriction is integrable. Its inverse therefore admits all derivatives.\par
+\noindent\textit{Tools.}\enspace Use distributional uniqueness for the inverse and the support conclusion for distributions. Continuity upgrades local distributional vanishing to pointwise vanishing.\par
+\noindent\textit{Scope.}\enspace For a set with empty interior the only continuous function supported there is zero.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C04-01}{AN16-C04-01},\allowbreak{} \hyperlink{r.AN16-C04-02}{AN16-C04-02}}
+\techitem{AN16-C04-03}{Main result}{AN16-C04-03}
+\noindent Entire functions of rapid exponential type correspond exactly to compactly supported smooth functions with support in $K$.\par
+\mathstep{AN16-C04-03}Identify the smooth inverse and the supported distribution by their Fourier transforms, then apply the direct formula to return to complex frequencies.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FrequencyScale}{AN16-FrequencyScale}}
+\locate{AN16-C04-03}{JointExpansions/AN16/C04\_03.lean}
+\declrow{2148}{JointExpansions.AN16.C04\_03.smoothSupport}{theorem\enspace 9}
+\detail{AN16-C04-04}{Convex support from compact hyperplane data}{Proof}
+\noindent First separate an exterior point and vary the separating direction slightly. Differentiation in the tilt variables recovers the transverse moments of the missing slices. Then smooth the distribution before taking the support limit.\par
+\noindent\textit{Tools.}\enspace Use uniqueness from all compact moments. A compact test disjoint from $K$ has strictly positive distance from it.\par
+\noindent\textit{Scope.}\enspace The one-dimensional projection support is constrained in every direction. The ambient dimension here is at least two.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C04-02}{AN16-C04-02}}
+\techitem{AN16-C04-04}{Main result}{AN16-C04-04}
+\noindent A compactly supported distribution has support in $K$ exactly when every hyperplane projection is supported in the corresponding interval.\par
+\mathstep{AN16-C04-04}For necessity use the image of the support. For sufficiency apply the smooth assertion to mollifications in the enlarged convex sets, and pass to tests disjoint from $K$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-TiltMoments}{AN16-TiltMoments},\allowbreak{} \hyperlink{t.AN16-MollifiedProjections}{AN16-MollifiedProjections}}
+\locate{AN16-C04-04}{JointExpansions/AN16/C04\_04.lean}
+\declrow{2184}{JointExpansions.AN16.C04\_04.radonSupport}{theorem\enspace 79}
+\techitem{AN16-ConvexSeparation}{Lemma}{AN16-C04-04}
+\noindent The range of a linear projection of $K$ is the closed interval between its support extrema. Containing closed balls intersect in $K$.\par
+\mathstep{AN16-ConvexSeparation}Compactness gives the endpoints, convexity fills the interval. To exclude a separated point place a ball center far along the opposite normal.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SupportData}{AN16-SupportData}}
+\locate{AN16-ConvexSeparation}{JointExpansions/AN16/ConvexSeparation.lean}
+\declrow{2150}{JointExpansions.AN16.ConvexSeparation.projectionImage}{theorem\enspace 14}
+\declrow{2149}{JointExpansions.AN16.ConvexSeparation.continuousSupport}{theorem\enspace 26}
+\declrow{2151}{JointExpansions.AN16.ConvexSeparation.nearestSeparation}{theorem\enspace 44}
+\declrow{2152}{JointExpansions.AN16.ConvexSeparation.separatingBall}{theorem\enspace 67}
+\declrow{2153}{JointExpansions.AN16.ConvexSeparation.closedBallIntersection}{theorem\enspace 103}
+\techitem{AN16-MomentUniqueness}{Lemma}{AN16-C04-04}
+\noindent A compactly supported continuous complex function is zero if all its polynomial moments vanish.\par
+\mathstep{AN16-MomentUniqueness}Expand the plane wave uniformly on the compact support. The moments annihilate its Fourier transform, so Fourier uniqueness and continuity give pointwise zero.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-MomentUniqueness}{JointExpansions/AN16/MomentUniqueness.lean}
+\declrow{2154}{JointExpansions.AN16.MomentUniqueness.euclidean}{theorem\enspace 71}
+\declrow{2155}{JointExpansions.AN16.MomentUniqueness.real}{theorem\enspace 88}
+\techitem{AN16-TiltMoments}{Lemma}{AN16-C04-04}
+\noindent A smooth compact function with the projection bounds vanishes off $K$.\par
+\mathstep{AN16-TiltMoments}Differentiate the zero tilted integrals. The derivatives of each transverse moment vanish on the exterior half-line, so compact support forces the moment itself to vanish. Use moment uniqueness on each slice.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ConvexSeparation}{AN16-ConvexSeparation},\allowbreak{} \hyperlink{t.AN16-MomentUniqueness}{AN16-MomentUniqueness},\allowbreak{} \hyperlink{t.AN16-ProjectionFamily}{AN16-ProjectionFamily}}
+\locate{AN16-TiltMoments}{JointExpansions/AN16/TiltMoments.lean}
+\declrow{2182}{JointExpansions.AN16.TiltMoments.support}{theorem\enspace 130}
+\techitem{AN16-MollifiedProjections}{Lemma}{AN16-C04-04}
+\noindent Mollifying by a unit-mass kernel of radius $\epsilon$ enlarges the projected support by at most $\epsilon$ and converges distributionally.\par
+\mathstep{AN16-MollifiedProjections}Project the convolution onto the line. Add the support intervals and test the mollified distribution against a fixed compact test as the radius shrinks.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ProjectionFamily}{AN16-ProjectionFamily},\allowbreak{} \hyperlink{t.AN16-ConvexSeparation}{AN16-ConvexSeparation}}
+\locate{AN16-MollifiedProjections}{JointExpansions/AN16/MollifiedProjections.lean}
+\declrow{2183}{JointExpansions.AN16.MollifiedProjections.mollify}{theorem\enspace 190}
+\detail{AN16-C05-01}{Hyperplane and line data}{Explanation}
+\noindent In the orthogonal decomposition hyperplane reversal changes the offset sign, while line reversal changes the integration variable.\par
+\noindent\textit{Tools.}\enspace Use Euclidean measure on each subspace and compact angular charts.\par
+\noindent\textit{Scope.}\enspace In dimension two a perpendicular unit vector parametrizes the normal line. In higher dimensions the fiber dimensions differ.\par
+\techitem{AN16-C05-01}{Definition}{AN16-C05-01}
+\noindent Both data functions have reversal symmetry and uniform rapid decay in their offsets.\par
+\mathstep{AN16-C05-01}Change the fiber variable by an isometry and differentiate in the local frames.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FrameIntegrals}{AN16-FrameIntegrals}}
+\locate{AN16-C05-01}{JointExpansions/AN16/C05\_01.lean}
+\declrow{2170}{JointExpansions.AN16.C05\_01.R}{abbrev\enspace 10}
+\declrow{2171}{JointExpansions.AN16.C05\_01.X}{abbrev\enspace 11}
+\declrow{2172}{JointExpansions.AN16.C05\_01.hyperplaneSymmetry}{theorem\enspace 20}
+\declrow{2173}{JointExpansions.AN16.C05\_01.lineSymmetry}{theorem\enspace 27}
+\declrow{2175}{JointExpansions.AN16.C05\_01.dimensions}{theorem\enspace 43}
+\declrow{2174}{JointExpansions.AN16.C05\_01.planar}{theorem\enspace 50}
+\declrow{2176}{JointExpansions.AN16.C05\_01.uniformData}{theorem\enspace 159}
+\techitem{AN16-RadonData}{Definition}{AN16-C05-01}
+\noindent The hyperplane integral uses a perpendicular subspace and the line integral a real parameter.\par
+\mathstep{AN16-RadonData}Integrate first in the offset and then over directions with surface measure.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-FourierData]{AN-19 / AN19-FourierData}}
+\locate{AN16-RadonData}{JointExpansions/AN16/RadonData.lean}
+\declrow{1747}{JointExpansions.AN16.RadonData.Direction}{abbrev\enspace 6}
+\declrow{1748}{JointExpansions.AN16.RadonData.surfaceMeasure}{abbrev\enspace 9}
+\declrow{1749}{JointExpansions.AN16.RadonData.perp}{abbrev\enspace 12}
+\declrow{1750}{JointExpansions.AN16.RadonData.subspaceVolume}{abbrev\enspace 15}
+\declrow{1751}{JointExpansions.AN16.RadonData.offsetVolume}{abbrev\enspace 18}
+\declrow{1752}{JointExpansions.AN16.RadonData.R}{abbrev\enspace 21}
+\declrow{1753}{JointExpansions.AN16.RadonData.X}{abbrev\enspace 24}
+\declrow{1754}{JointExpansions.AN16.RadonData.hyperplaneLIntegral}{abbrev\enspace 27}
+\declrow{1755}{JointExpansions.AN16.RadonData.lineLIntegral}{abbrev\enspace 30}
+\declrow{1756}{JointExpansions.AN16.RadonData.hyperplaneIntegral}{abbrev\enspace 33}
+\declrow{1757}{JointExpansions.AN16.RadonData.lineIntegral}{abbrev\enspace 36}
+\techitem{AN16-FiberVolume}{Lemma}{AN16-C05-01}
+\noindent Orthogonal addition preserves product volume.\par
+\mathstep{AN16-FiberVolume}Concatenate orthonormal bases, giving mass one in dimension zero.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RadonData}{AN16-RadonData}}
+\locate{AN16-FiberVolume}{JointExpansions/AN16/FiberVolume.lean}
+\declrow{1758}{JointExpansions.AN16.FiberVolume.addition}{theorem\enspace 15}
+\declrow{1759}{JointExpansions.AN16.FiberVolume.iterateSplit}{theorem\enspace 19}
+\declrow{1760}{JointExpansions.AN16.FiberVolume.zeroVolume}{theorem\enspace 23}
+\declrow{1761}{JointExpansions.AN16.FiberVolume.unitLine}{theorem\enspace 30}
+\declrow{1762}{JointExpansions.AN16.FiberVolume.directionSplit}{theorem\enspace 34}
+\declrow{1763}{JointExpansions.AN16.FiberVolume.fubini}{theorem\enspace 48}
+\declrow{1764}{JointExpansions.AN16.FiberVolume.tonelli}{theorem\enspace 57}
+\declrow{1765}{JointExpansions.AN16.FiberVolume.fiberIsometry}{theorem\enspace 65}
+\techitem{AN16-OrthogonalCoordinates}{Lemma}{AN16-C05-01}
+\noindent Each direction admits a smooth local frame of perpendicular spaces.\par
+\mathstep{AN16-OrthogonalCoordinates}Use local rotations for the volume-preserving identification and compactness for a finite cover.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RadonData}{AN16-RadonData},\allowbreak{} \hyperlink{t.AN16-FiberVolume}{AN16-FiberVolume}}
+\locate{AN16-OrthogonalCoordinates}{JointExpansions/AN16/OrthogonalCoordinates.lean}
+\declrow{1769}{JointExpansions.AN16.OrthogonalCoordinates.cover}{theorem\enspace 9}
+\declrow{1770}{JointExpansions.AN16.OrthogonalCoordinates.integrals}{theorem\enspace 17}
+\declrow{1768}{JointExpansions.AN16.OrthogonalCoordinates.frame}{theorem\enspace 31}
+\techitem{AN16-UniformData}{Definition}{AN16-C05-01}
+\noindent Mixed angular derivatives obey uniform offset estimates on compact chart subsets.\par
+\mathstep{AN16-UniformData}Smooth transition maps there have bounded derivatives.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-OrthogonalCoordinates}{AN16-OrthogonalCoordinates}}
+\locate{AN16-UniformData}{JointExpansions/AN16/UniformData.lean}
+\declrow{2156}{JointExpansions.AN16.UniformData.angularParam}{abbrev\enspace 6}
+\declrow{2157}{JointExpansions.AN16.UniformData.offsetFrame}{abbrev\enspace 9}
+\declrow{2158}{JointExpansions.AN16.UniformData.onAngularCover}{abbrev\enspace 12}
+\declrow{2159}{JointExpansions.AN16.UniformData.offsetSchwartzOn}{abbrev\enspace 15}
+\declrow{2160}{JointExpansions.AN16.UniformData.hyperplaneChart}{abbrev\enspace 18}
+\declrow{2161}{JointExpansions.AN16.UniformData.lineChart}{abbrev\enspace 21}
+\declrow{2162}{JointExpansions.AN16.UniformData.smoothHyperplaneData}{abbrev\enspace 24}
+\declrow{2163}{JointExpansions.AN16.UniformData.smoothLineData}{abbrev\enspace 27}
+\declrow{2164}{JointExpansions.AN16.UniformData.uniformSchwartzHyperplane}{abbrev\enspace 30}
+\declrow{2165}{JointExpansions.AN16.UniformData.uniformSchwartzLine}{abbrev\enspace 33}
+\declrow{2166}{JointExpansions.AN16.UniformData.uniformCompactHyperplane}{abbrev\enspace 36}
+\declrow{2167}{JointExpansions.AN16.UniformData.uniformCompactLine}{abbrev\enspace 39}
+\techitem{AN16-FrameIntegrals}{Lemma}{AN16-C05-01}
+\noindent Fiber integration preserves smoothness and rapid offset decay.\par
+\mathstep{AN16-FrameIntegrals}Absorb the polynomial derivative factors with higher Schwartz seminorms, leaving an integrable radial power.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-UniformData}{AN16-UniformData}}
+\locate{AN16-FrameIntegrals}{JointExpansions/AN16/FrameIntegrals.lean}
+\declrow{2168}{JointExpansions.AN16.FrameIntegrals.changeCover}{theorem\enspace 128}
+\declrow{2169}{JointExpansions.AN16.FrameIntegrals.integrate}{theorem\enspace 288}
+\detail{AN16-C05-02}{Fourier slices for hyperplanes}{Proof}
+\noindent The offset phase $s\sigma$ equals the ambient pairing with $\sigma\omega$ on each hyperplane.\par
+\noindent\textit{Tools.}\enspace Absolute integrability permits Fubini and Fourier uniqueness.\par
+\noindent\textit{Scope.}\enspace Zero frequency is included by setting $\sigma=0$.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-01}{AN16-C05-01}}
+\techitem{AN16-C05-02}{Main result}{AN16-C05-02}
+\noindent The offset transform restricts the ambient transform to the line through the direction.\par
+\mathstep{AN16-C05-02}Use orthogonal coordinates and vary the signed frequency and direction to get injectivity.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-C05-02}{JointExpansions/AN16/C05\_02.lean}
+\declrow{2177}{JointExpansions.AN16.C05\_02.slice}{theorem\enspace 30}
+\declrow{2178}{JointExpansions.AN16.C05\_02.injectivity}{theorem\enspace 56}
+\detail{AN16-C05-03}{Backprojection and the pointwise normal kernel}{Proof}
+\noindent Polar coordinates in the hyperplanes through $x$ give radial weight $r^{n-2}$, hence the inverse distance kernel in ambient volume.\par
+\noindent\textit{Tools.}\enspace Apply the angular averaging formula first to absolute values.\par
+\noindent\textit{Scope.}\enspace The sphere factor is the area of $S^{n-2}$, counting both points for $n=2$.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-01}{AN16-C05-01}}
+\techitem{AN16-C05-03}{Auxiliary result}{AN16-C05-03}
+\noindent The adjoint samples the projected point and the normal kernel is the inverse distance times the fiber sphere area.\par
+\mathstep{AN16-C05-03}Pair against conjugated data and apply the averaged polar formula to the translated input.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FiberPolar}{AN16-FiberPolar},\allowbreak{} \hyperlink{t.AN16-Backprojection}{AN16-Backprojection}}
+\locate{AN16-C05-03}{JointExpansions/AN16/C05\_03.lean}
+\declrow{2221}{JointExpansions.AN16.C05\_03.adjoint}{theorem\enspace 49}
+\declrow{2222}{JointExpansions.AN16.C05\_03.normal}{theorem\enspace 51}
+\techitem{AN16-PolarVolume}{Lemma}{AN16-C05-03}
+\noindent Polar disintegration uses radial power one less than the dimension.\par
+\mathstep{AN16-PolarVolume}Use the punctured chart and split signed radii by sign.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RadonData}{AN16-RadonData}}
+\locate{AN16-PolarVolume}{JointExpansions/AN16/PolarVolume.lean}
+\declrow{1771}{JointExpansions.AN16.PolarVolume.polar}{theorem\enspace 8}
+\declrow{1772}{JointExpansions.AN16.PolarVolume.sphere}{theorem\enspace 13}
+\declrow{1773}{JointExpansions.AN16.PolarVolume.invariant}{theorem\enspace 19}
+\declrow{1776}{JointExpansions.AN16.PolarVolume.signedPolar}{theorem\enspace 60}
+\declrow{1774}{JointExpansions.AN16.PolarVolume.zeroSphere}{theorem\enspace 104}
+\declrow{1775}{JointExpansions.AN16.PolarVolume.chart}{theorem\enspace 265}
+\techitem{AN16-RotationMeasure}{Lemma}{AN16-C05-03}
+\noindent The invariant probability on the sphere is normalized area.\par
+\mathstep{AN16-RotationMeasure}Average continuous tests over the orthogonal group and use transitivity.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume},\allowbreak{} \hyperlink{t.AN16-GroupProbability}{AN16-GroupProbability}}
+\locate{AN16-RotationMeasure}{JointExpansions/AN16/RotationMeasure.lean}
+\declrow{2186}{JointExpansions.AN16.RotationMeasure.regular}{theorem\enspace 59}
+\declrow{2188}{JointExpansions.AN16.RotationMeasure.orbit}{theorem\enspace 95}
+\declrow{2187}{JointExpansions.AN16.RotationMeasure.haar}{theorem\enspace 200}
+\declrow{2189}{JointExpansions.AN16.RotationMeasure.sphere}{theorem\enspace 272}
+\techitem{AN16-FiberPolar}{Lemma}{AN16-C05-03}
+\noindent Rotating subspace averages produce the ratio of sphere areas.\par
+\mathstep{AN16-FiberPolar}Compute the radial part first and identify the angular average by invariance.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PlaneFrames}{AN16-PlaneFrames}}
+\locate{AN16-FiberPolar}{JointExpansions/AN16/FiberPolar.lean}
+\declrow{2214}{JointExpansions.AN16.FiberPolar.planes}{theorem\enspace 217}
+\declrow{2215}{JointExpansions.AN16.FiberPolar.offsets}{theorem\enspace 223}
+\declrow{2216}{JointExpansions.AN16.FiberPolar.hyperplanes}{theorem\enspace 242}
+\declrow{2217}{JointExpansions.AN16.FiberPolar.lines}{theorem\enspace 248}
+\techitem{AN16-Backprojection}{Lemma}{AN16-C05-03}
+\noindent The formal adjoint integrates over directions at offset $x\cdot\omega$.\par
+\mathstep{AN16-Backprojection}Orthogonal splitting in the pairing and uniform decay justify the interchange.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume}}
+\locate{AN16-Backprojection}{JointExpansions/AN16/Backprojection.lean}
+\declrow{2218}{JointExpansions.AN16.Backprojection.formula}{abbrev\enspace 10}
+\declrow{2219}{JointExpansions.AN16.Backprojection.pointwise}{theorem\enspace 122}
+\declrow{2220}{JointExpansions.AN16.Backprojection.adjoint}{theorem\enspace 191}
+\detail{AN16-C05-04}{Filtered backprojection with full orientations}{Proof}
+\noindent Signed radii cover nonzero frequencies twice. Combining this factor with the one-dimensional inverse gives $1/(2(2\pi)^{n-1})$.\par
+\noindent\textit{Tools.}\enspace Use the slice identity, polar integration and Fourier inversion. Extra frequency powers are integrable against the Schwartz transform.\par
+\noindent\textit{Scope.}\enspace In odd dimension the absolute filter power is an even polynomial.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C05-03}{AN16-C05-03}}
+\techitem{AN16-C05-04}{Main result}{AN16-C05-04}
+\noindent Filtered backprojection recovers all derivatives pointwise. The planar coefficient is $1/(4\pi)$.\par
+\mathstep{AN16-C05-04}Write the inverse offset integral and differentiate using a common majorant.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{t.AN16-Backprojection}{AN16-Backprojection},\allowbreak{} \hyperlink{t.AN16-OffsetFilter}{AN16-OffsetFilter}}
+\locate{AN16-C05-04}{JointExpansions/AN16/C05\_04.lean}
+\declrow{2264}{JointExpansions.AN16.C05\_04.offset}{theorem\enspace 85}
+\declrow{2267}{JointExpansions.AN16.C05\_04.odd}{theorem\enspace 147}
+\declrow{2265}{JointExpansions.AN16.C05\_04.inverse}{theorem\enspace 285}
+\declrow{2266}{JointExpansions.AN16.C05\_04.planar}{theorem\enspace 308}
+\techitem{AN16-OffsetFilter}{Definition}{AN16-C05-04}
+\noindent The offset filter acts by frequency powers in the spectral model.\par
+\mathstep{AN16-OffsetFilter}Construct the weighted inverse, pass via regular cutoffs, and identify the limit on tests independently of cutoff.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-OrthogonalCoordinates}{AN16-OrthogonalCoordinates},\allowbreak{} \hyperref[remote:t.AN19-TemperedTransform]{AN-19 / AN19-TemperedTransform}}
+\locate{AN16-OffsetFilter}{JointExpansions/AN16/OffsetFilter.lean}
+\declrow{2223}{JointExpansions.AN16.OffsetFilter.fiberFourier}{abbrev\enspace 12}
+\declrow{2224}{JointExpansions.AN16.OffsetFilter.fiberInverse}{abbrev\enspace 14}
+\declrow{2225}{JointExpansions.AN16.OffsetFilter.weighted}{abbrev\enspace 16}
+\declrow{2226}{JointExpansions.AN16.OffsetFilter.filteredIntegral}{abbrev\enspace 18}
+\declrow{2227}{JointExpansions.AN16.OffsetFilter.powerProduct}{abbrev\enspace 20}
+\declrow{2228}{JointExpansions.AN16.OffsetFilter.absD}{abbrev\enspace 22}
+\declrow{2229}{JointExpansions.AN16.OffsetFilter.offset}{abbrev\enspace 24}
+\declrow{2231}{JointExpansions.AN16.OffsetFilter.symbol}{theorem\enspace 27}
+\declrow{2259}{JointExpansions.AN16.OffsetFilter.commonLimit}{theorem\enspace 119}
+\declrow{2260}{JointExpansions.AN16.OffsetFilter.productAdd}{theorem\enspace 174}
+\declrow{2255}{JointExpansions.AN16.OffsetFilter.productUnique}{theorem\enspace 257}
+\declrow{2256}{JointExpansions.AN16.OffsetFilter.filterUnique}{theorem\enspace 275}
+\declrow{2257}{JointExpansions.AN16.OffsetFilter.compatibleInversion}{theorem\enspace 297}
+\declrow{2261}{JointExpansions.AN16.OffsetFilter.finiteOrderInversion}{theorem\enspace 303}
+\declrow{2262}{JointExpansions.AN16.OffsetFilter.originJet}{theorem\enspace 315}
+\declrow{2263}{JointExpansions.AN16.OffsetFilter.firstJet}{theorem\enspace 321}
+\declrow{2258}{JointExpansions.AN16.OffsetFilter.sumLift}{theorem\enspace 353}
+\declrow{2241}{JointExpansions.AN16.OffsetFilter.cutoffInversion}{theorem\enspace 365}
+\declrow{2249}{JointExpansions.AN16.OffsetFilter.radialCutoffInversion}{theorem\enspace 387}
+\declrow{2242}{JointExpansions.AN16.OffsetFilter.radialInversion}{theorem\enspace 415}
+\declrow{2250}{JointExpansions.AN16.OffsetFilter.regularInversion}{theorem\enspace 420}
+\declrow{2252}{JointExpansions.AN16.OffsetFilter.jetInversion}{theorem\enspace 426}
+\declrow{2253}{JointExpansions.AN16.OffsetFilter.jetLift}{theorem\enspace 431}
+\declrow{2254}{JointExpansions.AN16.OffsetFilter.positiveJets}{theorem\enspace 450}
+\declrow{2246}{JointExpansions.AN16.OffsetFilter.restrictedInversion}{theorem\enspace 482}
+\declrow{2247}{JointExpansions.AN16.OffsetFilter.restrictedLift}{theorem\enspace 497}
+\declrow{2243}{JointExpansions.AN16.OffsetFilter.smoothInversion}{theorem\enspace 516}
+\declrow{2248}{JointExpansions.AN16.OffsetFilter.stableInversion}{theorem\enspace 521}
+\declrow{2244}{JointExpansions.AN16.OffsetFilter.smoothAdd}{theorem\enspace 526}
+\declrow{2245}{JointExpansions.AN16.OffsetFilter.dominatedProduct}{theorem\enspace 558}
+\declrow{2240}{JointExpansions.AN16.OffsetFilter.offsetSymbol}{theorem\enspace 629}
+\declrow{2239}{JointExpansions.AN16.OffsetFilter.spectralGap}{theorem\enspace 633}
+\declrow{2230}{JointExpansions.AN16.OffsetFilter.coordinates}{theorem\enspace 670}
+\declrow{2251}{JointExpansions.AN16.OffsetFilter.filteredIntegral\_induces}{theorem\enspace 705}
+\declrow{2232}{JointExpansions.AN16.OffsetFilter.scaling}{theorem\enspace 726}
+\declrow{2233}{JointExpansions.AN16.OffsetFilter.zeroDim}{theorem\enspace 731}
+\declrow{2234}{JointExpansions.AN16.OffsetFilter.l1}{theorem\enspace 736}
+\declrow{2235}{JointExpansions.AN16.OffsetFilter.schwartz}{theorem\enspace 741}
+\declrow{2236}{JointExpansions.AN16.OffsetFilter.plancherel}{theorem\enspace 746}
+\declrow{2237}{JointExpansions.AN16.OffsetFilter.realCoordinates}{theorem\enspace 751}
+\declrow{2238}{JointExpansions.AN16.OffsetFilter.productCoordinates}{theorem\enspace 756}
+\detail{AN16-C05-05}{Normal multiplier and its order}{Proof}
+\noindent Pairing the two transforms yields radial density $\lVert\xi\rVert^{1-n}$, locally integrable by polar coordinates.\par
+\noindent\textit{Tools.}\enspace Use one-dimensional Plancherel on the full sphere. The low part has integrable polynomial moments of every order.\par
+\noindent\textit{Scope.}\enspace Only the high-frequency piece is assigned a classical order.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C05-03}{AN16-C05-03},\allowbreak{} \hyperlink{r.AN16-C05-04}{AN16-C05-04}}
+\techitem{AN16-C05-05}{Main result}{AN16-C05-05}
+\noindent The normal multiplier is $2(2\pi)^{n-1}\lVert\xi\rVert^{1-n}$.\par
+\mathstep{AN16-C05-05}Test against Schwartz functions and split at the origin. Exterior homogeneity gives the order.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MaskedMultiplier}{AN16-MaskedMultiplier},\allowbreak{} \hyperlink{t.AN16-HomogeneousMultiplier}{AN16-HomogeneousMultiplier},\allowbreak{} \hyperlink{t.AN16-C05-03}{AN16-C05-03}}
+\locate{AN16-C05-05}{JointExpansions/AN16/C05\_05.lean}
+\declrow{2272}{JointExpansions.AN16.C05\_05.normal}{theorem\enspace 24}
+\techitem{AN16-MaskedMultiplier}{Lemma}{AN16-C05-05}
+\noindent With a continuous angular amplitude both signs contribute to the multiplier.\par
+\mathstep{AN16-MaskedMultiplier}Apply signed polar integration to the transformed pairing.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{t.AN16-Backprojection}{AN16-Backprojection},\allowbreak{} \hyperlink{t.AN16-OffsetFilter}{AN16-OffsetFilter}}
+\locate{AN16-MaskedMultiplier}{JointExpansions/AN16/MaskedMultiplier.lean}
+\declrow{2268}{JointExpansions.AN16.MaskedMultiplier.identity}{theorem\enspace 269}
+\techitem{AN16-HomogeneousMultiplier}{Lemma}{AN16-C05-05}
+\noindent A smooth angular factor and radial degree $m>-n$ permit the high and low decomposition.\par
+\mathstep{AN16-HomogeneousMultiplier}Bound derivatives by homogeneity off zero. Integrate all moments of the compact low part.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume},\allowbreak{} \hyperref[remote:t.AN19-KernelLimit]{AN-19 / AN19-KernelLimit},\allowbreak{} \hyperref[remote:t.AN19-CompactTransform]{AN-19 / AN19-CompactTransform}}
+\locate{AN16-HomogeneousMultiplier}{JointExpansions/AN16/HomogeneousMultiplier.lean}
+\declrow{2269}{JointExpansions.AN16.HomogeneousMultiplier.growth}{theorem\enspace 51}
+\declrow{2270}{JointExpansions.AN16.HomogeneousMultiplier.high}{theorem\enspace 180}
+\declrow{2271}{JointExpansions.AN16.HomogeneousMultiplier.kernels}{theorem\enspace 361}
+\detail{AN16-C05-06}{Affine \(d\)-plane slices and normal multipliers}{Proof}
+\noindent The average offset integral gives the sphere area ratio for the orthogonal complement. The normal kernel in physical space uses the original plane dimension instead.\par
+\noindent\textit{Tools.}\enspace Apply Fubini in orthogonal coordinates, then use plane probability and the two polar identities.\par
+\noindent\textit{Scope.}\enspace The inverse acts through the specified Fourier function. At the origin agreement almost everywhere suffices.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperlink{r.AN16-C05-03}{AN16-C05-03}}
+\techitem{AN16-C05-06}{Main result}{AN16-C05-06}
+\noindent The normal multiplier is $c_{n,d}\lVert\xi\rVert^{-d}$ and the inverse divides out that factor.\par
+\mathstep{AN16-C05-06}Apply the slice formula to the pairing with the offset Plancherel constant. Cancel on nonzero frequencies.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PlaneSlices}{AN16-PlaneSlices},\allowbreak{} \hyperlink{t.AN16-OffsetFilter}{AN16-OffsetFilter}}
+\locate{AN16-C05-06}{JointExpansions/AN16/C05\_06.lean}
+\declrow{2279}{JointExpansions.AN16.C05\_06.result}{theorem\enspace 122}
+\techitem{AN16-GrassmannData}{Definition}{AN16-C05-06}
+\noindent An affine plane is represented by its linear part and perpendicular displacement.\par
+\mathstep{AN16-GrassmannData}Take the graph chart for the direction and an orthogonal frame for the offset.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RotationMeasure}{AN16-RotationMeasure},\allowbreak{} \hyperlink{t.AN16-UniformData}{AN16-UniformData}}
+\locate{AN16-GrassmannData}{JointExpansions/AN16/GrassmannData.lean}
+\declrow{2190}{JointExpansions.AN16.GrassmannData.Grassmann}{abbrev\enspace 6}
+\declrow{2191}{JointExpansions.AN16.GrassmannData.planeProjection}{abbrev\enspace 9}
+\declrow{2192}{JointExpansions.AN16.GrassmannData.rotatePlane}{abbrev\enspace 12}
+\declrow{2193}{JointExpansions.AN16.GrassmannData.planeProbability}{abbrev\enspace 15}
+\declrow{2194}{JointExpansions.AN16.GrassmannData.planeOffset}{abbrev\enspace 18}
+\declrow{2195}{JointExpansions.AN16.GrassmannData.planeBundle}{abbrev\enspace 21}
+\declrow{2196}{JointExpansions.AN16.GrassmannData.Td}{abbrev\enspace 24}
+\declrow{2197}{JointExpansions.AN16.GrassmannData.planeIntegral}{abbrev\enspace 27}
+\declrow{2198}{JointExpansions.AN16.GrassmannData.planeLIntegral}{abbrev\enspace 30}
+\declrow{2199}{JointExpansions.AN16.GrassmannData.graphModel}{abbrev\enspace 33}
+\declrow{2200}{JointExpansions.AN16.GrassmannData.graphPlane}{abbrev\enspace 36}
+\declrow{2201}{JointExpansions.AN16.GrassmannData.planeFrame}{abbrev\enspace 39}
+\declrow{2202}{JointExpansions.AN16.GrassmannData.planeChart}{abbrev\enspace 42}
+\declrow{2203}{JointExpansions.AN16.GrassmannData.onPlaneCover}{abbrev\enspace 45}
+\declrow{2204}{JointExpansions.AN16.GrassmannData.smoothPlaneData}{abbrev\enspace 48}
+\declrow{2205}{JointExpansions.AN16.GrassmannData.uniformSchwartzPlane}{abbrev\enspace 51}
+\declrow{2206}{JointExpansions.AN16.GrassmannData.uniformCompactPlane}{abbrev\enspace 54}
+\techitem{AN16-PlaneFrames}{Lemma}{AN16-C05-06}
+\noindent Rotations give local orthogonal sections and an invariant plane probability.\par
+\mathstep{AN16-PlaneFrames}Use compactness for a finite cover. Taking complements commutes with rotations.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-GrassmannData}{AN16-GrassmannData},\allowbreak{} \hyperlink{t.AN16-FrameIntegrals}{AN16-FrameIntegrals}}
+\locate{AN16-PlaneFrames}{JointExpansions/AN16/PlaneFrames.lean}
+\declrow{2212}{JointExpansions.AN16.PlaneFrames.integrals}{theorem\enspace 17}
+\declrow{2207}{JointExpansions.AN16.PlaneFrames.geometry}{theorem\enspace 106}
+\declrow{2209}{JointExpansions.AN16.PlaneFrames.probability}{theorem\enspace 116}
+\declrow{2210}{JointExpansions.AN16.PlaneFrames.complement}{theorem\enspace 143}
+\declrow{2211}{JointExpansions.AN16.PlaneFrames.directions}{theorem\enspace 176}
+\declrow{2208}{JointExpansions.AN16.PlaneFrames.sections}{theorem\enspace 464}
+\declrow{2213}{JointExpansions.AN16.PlaneFrames.regularity}{theorem\enspace 625}
+\techitem{AN16-PlaneSliceIdentity}{Lemma}{AN16-C05-06}
+\noindent The offset transform agrees with the ambient transform on the perpendicular space.\par
+\mathstep{AN16-PlaneSliceIdentity}Factor the plane wave across the orthogonal decomposition. Each frequency lies in a suitable perpendicular space.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PlaneFrames}{AN16-PlaneFrames},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-PlaneSliceIdentity}{JointExpansions/AN16/PlaneSliceIdentity.lean}
+\declrow{2273}{JointExpansions.AN16.PlaneSliceIdentity.uniform}{theorem\enspace 9}
+\declrow{2274}{JointExpansions.AN16.PlaneSliceIdentity.slice}{theorem\enspace 13}
+\declrow{2275}{JointExpansions.AN16.PlaneSliceIdentity.frequency}{theorem\enspace 40}
+\declrow{2276}{JointExpansions.AN16.PlaneSliceIdentity.injective}{theorem\enspace 64}
+\techitem{AN16-PlaneSlices}{Lemma}{AN16-C05-06}
+\noindent The normal transform averages the plane kernels with radial power $d-n$.\par
+\mathstep{AN16-PlaneSlices}Pair first on each fiber, then apply polar coordinates in dimension $d$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FiberPolar}{AN16-FiberPolar},\allowbreak{} \hyperlink{t.AN16-PlaneSliceIdentity}{AN16-PlaneSliceIdentity}}
+\locate{AN16-PlaneSlices}{JointExpansions/AN16/PlaneSlices.lean}
+\declrow{2277}{JointExpansions.AN16.PlaneSlices.adjoint}{theorem\enspace 112}
+\declrow{2278}{JointExpansions.AN16.PlaneSlices.normal}{theorem\enspace 188}
+\detail{AN16-C05-07}{Oriented line data}{Proof}
+\noindent An unoriented line is the image of either of two opposite unit vectors. Switching from normalized direction probability to surface area supplies the missing sphere factor.\par
+\noindent\textit{Tools.}\enspace Specialize the plane formulas at $d=1$.\par
+\noindent\textit{Scope.}\enspace The normal multiplier constant becomes $2\pi$ times the area of $S^{n-2}$.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{r.AN16-C05-05}{AN16-C05-05}}
+\techitem{AN16-C05-07}{Main result}{AN16-C05-07}
+\noindent The line adjoint samples the perpendicular projection, and inversion uses one power of absolute frequency.\par
+\mathstep{AN16-C05-07}Project the base point orthogonally, apply the slice identity and cancel the normal multiplier.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{t.AN16-C05-05}{AN16-C05-05},\allowbreak{} \hyperref[remote:t.AN19-D04-01]{AN-19 / AN19-D04-01},\allowbreak{} \hyperref[remote:t.AN19-D04-02]{AN-19 / AN19-D04-02}}
+\locate{AN16-C05-07}{JointExpansions/AN16/C05\_07.lean}
+\declrow{2280}{JointExpansions.AN16.C05\_07.result}{theorem\enspace 255}
+\detail{AN16-C05-08}{Compactly supported distributions}{Proof}
+\noindent For compact distributions insert a fixed cutoff around the support before applying the distribution to a pulled-back test. The result is independent of cutoff.\par
+\noindent\textit{Tools.}\enspace Smooth parameter dependence permits integrating the tests before applying the continuous functional.\par
+\noindent\textit{Scope.}\enspace The projection is a family of one-dimensional distributions. Pointwise evaluation of the original distribution is unnecessary.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C05-03}{AN16-C05-03}}
+\techitem{AN16-C05-08}{Main result}{AN16-C05-08}
+\noindent The projected transforms obey the slice identity and the family determines the compact distribution.\par
+\mathstep{AN16-C05-08}Test with plane waves using the fixed cutoff. Fourier injectivity applies after varying direction and offset frequency.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ProjectionSmooth}{AN16-ProjectionSmooth}}
+\locate{AN16-C05-08}{JointExpansions/AN16/C05\_08.lean}
+\declrow{2284}{JointExpansions.AN16.C05\_08.pairing}{def\enspace 12}
+\declrow{2285}{JointExpansions.AN16.C05\_08.distribution}{theorem\enspace 14}
+\declrow{2286}{JointExpansions.AN16.C05\_08.transpose}{theorem\enspace 19}
+\declrow{2287}{JointExpansions.AN16.C05\_08.injectivity}{theorem\enspace 23}
+\techitem{AN16-ProjectionFamily}{Lemma}{AN16-C05-08}
+\noindent Projection by a linear functional gives a compactly supported pushforward agreeing with the regular Radon formula.\par
+\mathstep{AN16-ProjectionFamily}Pull back smooth tests and restrict to the compact support. For regular inputs use orthogonal Fubini.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperref[remote:t.AN19-CompactTransform]{AN-19 / AN19-CompactTransform}}
+\locate{AN16-ProjectionFamily}{JointExpansions/AN16/ProjectionFamily.lean}
+\declrow{2179}{JointExpansions.AN16.ProjectionFamily.pullback}{theorem\enspace 39}
+\declrow{2180}{JointExpansions.AN16.ProjectionFamily.family}{theorem\enspace 113}
+\declrow{2181}{JointExpansions.AN16.ProjectionFamily.regular}{theorem\enspace 174}
+\techitem{AN16-ProjectionSmooth}{Lemma}{AN16-C05-08}
+\noindent The family is smooth against tests and its angular integral commutes with the distribution pairing.\par
+\mathstep{AN16-ProjectionSmooth}Choose a common compact cutoff, control all test derivatives there and use continuity.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ProjectionFamily}{AN16-ProjectionFamily},\allowbreak{} \hyperlink{t.AN16-Backprojection}{AN16-Backprojection}}
+\locate{AN16-ProjectionSmooth}{JointExpansions/AN16/ProjectionSmooth.lean}
+\declrow{2282}{JointExpansions.AN16.ProjectionSmooth.cutoff}{theorem\enspace 261}
+\declrow{2281}{JointExpansions.AN16.ProjectionSmooth.smooth}{theorem\enspace 323}
+\declrow{2283}{JointExpansions.AN16.ProjectionSmooth.interchange}{theorem\enspace 426}
+\detail{AN16-C06-01}{Exact full-data norm with the offset filter}{Proof}
+\noindent Squaring the half-order filter cancels the radial density of the offset fibers. For the Radon range use the two signed polar representatives of each nonzero frequency.\par
+\noindent\textit{Tools.}\enspace The scaled norm identity gives a unique extension by density and closed range by completeness.\par
+\noindent\textit{Scope.}\enspace Even data identify the two representatives almost everywhere. Recover the object spectrum off zero by removing the filter, using the norm identity for integrability.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-06}{AN16-C05-06}}
+\techitem{AN16-C06-01}{Main result}{AN16-C06-01}
+\noindent The filtered plane, line and hyperplane transforms extend to scaled isometries. The Radon image is exactly the even subspace.\par
+\mathstep{AN16-C06-01}Insert the three fiber measures in the slice identity. For even data the inverse polar construction yields a preimage and its image agrees in norm.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FilteredExtension}{AN16-FilteredExtension}}
+\locate{AN16-C06-01}{JointExpansions/AN16/C06\_01.lean}
+\declrow{2314}{JointExpansions.AN16.C06\_01.result}{theorem\enspace 140}
+\techitem{AN16-FiberSobolev}{Definition}{AN16-C06-01}
+\noindent Weighted square integrability in the offset Fourier variable defines each data Hilbert space.\par
+\mathstep{AN16-FiberSobolev}Use the dimension of the offset fiber in the Fourier normalization. The simultaneous sign reversal gives the reflection operator.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PlaneFrames}{AN16-PlaneFrames},\allowbreak{} \hyperlink{t.AN16-OffsetFilter}{AN16-OffsetFilter},\allowbreak{} \hyperref[remote:t.AN19-SobolevData]{AN-19 / AN19-SobolevData}}
+\locate{AN16-FiberSobolev}{JointExpansions/AN16/FiberSobolev.lean}
+\declrow{2288}{JointExpansions.AN16.FiberSobolev.lineBundle}{abbrev\enspace 7}
+\declrow{2289}{JointExpansions.AN16.FiberSobolev.offsetDensity}{abbrev\enspace 9}
+\declrow{2290}{JointExpansions.AN16.FiberSobolev.planeBundleMeasure}{abbrev\enspace 11}
+\declrow{2291}{JointExpansions.AN16.FiberSobolev.lineBundleMeasure}{abbrev\enspace 13}
+\declrow{2292}{JointExpansions.AN16.FiberSobolev.planeSobolevMeasure}{abbrev\enspace 15}
+\declrow{2293}{JointExpansions.AN16.FiberSobolev.lineSobolevMeasure}{abbrev\enspace 17}
+\declrow{2294}{JointExpansions.AN16.FiberSobolev.radonSobolevMeasure}{abbrev\enspace 19}
+\declrow{2295}{JointExpansions.AN16.FiberSobolev.PlaneSobolev}{abbrev\enspace 21}
+\declrow{2296}{JointExpansions.AN16.FiberSobolev.LineSobolev}{abbrev\enspace 23}
+\declrow{2297}{JointExpansions.AN16.FiberSobolev.RadonSobolev}{abbrev\enspace 25}
+\declrow{2298}{JointExpansions.AN16.FiberSobolev.antipodal}{abbrev\enspace 27}
+\declrow{2299}{JointExpansions.AN16.FiberSobolev.signedReflection}{abbrev\enspace 29}
+\declrow{2300}{JointExpansions.AN16.FiberSobolev.radonReflection}{abbrev\enspace 31}
+\declrow{2301}{JointExpansions.AN16.FiberSobolev.evenRadon}{abbrev\enspace 33}
+\declrow{2302}{JointExpansions.AN16.FiberSobolev.ObjectSobolev}{abbrev\enspace 35}
+\declrow{2303}{JointExpansions.AN16.FiberSobolev.objectSobolevNorm}{abbrev\enspace 37}
+\techitem{AN16-FiberHilbert}{Lemma}{AN16-C06-01}
+\noindent Local frames identify measurable sections with scalar functions on the data bundles and preserve the integrated squared norm.\par
+\mathstep{AN16-FiberHilbert}Take a measurable choice from a finite frame cover and apply the fiber isometry followed by Fubini.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FiberSobolev}{AN16-FiberSobolev},\allowbreak{} \hyperref[remote:t.AN19-SobolevCore]{AN-19 / AN19-SobolevCore}}
+\locate{AN16-FiberHilbert}{JointExpansions/AN16/FiberHilbert.lean}
+\declrow{2305}{JointExpansions.AN16.FiberHilbert.inversion}{theorem\enspace 113}
+\declrow{2306}{JointExpansions.AN16.FiberHilbert.sections}{theorem\enspace 142}
+\declrow{2307}{JointExpansions.AN16.FiberHilbert.reflection}{theorem\enspace 153}
+\declrow{2308}{JointExpansions.AN16.FiberHilbert.filters}{theorem\enspace 173}
+\declrow{2304}{JointExpansions.AN16.FiberHilbert.frames}{theorem\enspace 303}
+\declrow{2309}{JointExpansions.AN16.FiberHilbert.identification}{theorem\enspace 339}
+\declrow{2310}{JointExpansions.AN16.FiberHilbert.schwartzNorm}{theorem\enspace 381}
+\techitem{AN16-FilteredExtension}{Lemma}{AN16-C06-01}
+\noindent Each filtered slice operator extends uniquely with its specified positive scale factor.\par
+\mathstep{AN16-FilteredExtension}Use the exact norm on Schwartz data. Limits of Cauchy sequences are independent of approximation and preserve the norm equality.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-FiberHilbert}{AN16-FiberHilbert},\allowbreak{} \hyperlink{t.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperref[remote:t.AN19-D04-01]{AN-19 / AN19-D04-01},\allowbreak{} \hyperref[remote:t.AN19-SobolevDensity]{AN-19 / AN19-SobolevDensity}}
+\locate{AN16-FilteredExtension}{JointExpansions/AN16/FilteredExtension.lean}
+\declrow{2311}{JointExpansions.AN16.FilteredExtension.planes}{theorem\enspace 238}
+\declrow{2312}{JointExpansions.AN16.FilteredExtension.lines}{theorem\enspace 262}
+\declrow{2313}{JointExpansions.AN16.FilteredExtension.radon}{theorem\enspace 281}
+\detail{AN16-C06-02}{Inhomogeneous estimate on a fixed compact set}{Proof}
+\noindent The ratio between the shifted inhomogeneous weight and the filtered weight is bounded at high frequency but behaves like $\lVert\xi\rVert^{-d}$ near zero in the squared norm.\par
+\noindent\textit{Tools.}\enspace A cutoff equal to one near the fixed support controls point evaluation of the Fourier transform by Sobolev duality. The residual singularity is integrable since $d<n$.\par
+\noindent\textit{Scope.}\enspace Concentrating smooth Fourier data on shrinking annuli about zero rules out a uniform upper constant on all Schwartz inputs.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{r.AN16-C06-01}{AN16-C06-01}}
+\techitem{AN16-C06-02}{Main result}{AN16-C06-02}
+\noindent The lower estimate holds globally, while the upper estimate holds on a fixed compact support and fails uniformly without it.\par
+\mathstep{AN16-C06-02}Bound the exterior ratio above and below. Use the low-frequency lemma for the remaining integral and a scaling family to contradict a global upper bound.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C06-01}{AN16-C06-01},\allowbreak{} \hyperlink{t.AN16-LowFrequencyControl}{AN16-LowFrequencyControl}}
+\locate{AN16-C06-02}{JointExpansions/AN16/C06\_02.lean}
+\declrow{2316}{JointExpansions.AN16.C06\_02.result}{theorem\enspace 262}
+\techitem{AN16-LowFrequencyControl}{Lemma}{AN16-C06-02}
+\noindent On the unit frequency ball Fourier evaluation on functions supported in $K$ is uniformly bounded by the Sobolev norm.\par
+\mathstep{AN16-LowFrequencyControl}Pair against a cutoff plane wave. The translated cutoff transforms have uniformly bounded dual norms for bounded translations.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-SobolevCore]{AN-19 / AN19-SobolevCore},\allowbreak{} \hyperref[remote:t.AN19-C01-02]{AN-19 / AN19-C01-02}}
+\locate{AN16-LowFrequencyControl}{JointExpansions/AN16/LowFrequencyControl.lean}
+\declrow{2315}{JointExpansions.AN16.lowFrequencyControl}{theorem\enspace 100}
+\detail{AN16-C06-03}{The data norm under angular restriction}{Proof}
+\noindent The positive and negative radial parametrizations contribute the two squared mask values. A null set of directions lifts to an ambient null set by polar integration.\par
+\noindent\textit{Tools.}\enspace Apply the offset Plancherel identity to the bounded mask and the slice formula. Integrate the angular lower bound on the prescribed cone.\par
+\noindent\textit{Scope.}\enspace Invisible data vanish in the data norm. A compact Fourier support away from zero suffices for the stated implication.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C06-01}{AN16-C06-01}}
+\techitem{AN16-C06-03}{Auxiliary result}{AN16-C06-03}
+\noindent The weighted norm uses the sum of the squared mask moduli at opposite directions. Its lower bound controls conical energy.\par
+\mathstep{AN16-C06-03}Split signed frequencies and estimate the integral over the cone. For the zero-weight case the integrand vanishes almost everywhere, so the data class is zero.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C06-01}{AN16-C06-01}}
+\locate{AN16-C06-03}{JointExpansions/AN16/C06\_03.lean}
+\declrow{2317}{JointExpansions.AN16.C06\_03.result}{theorem\enspace 208}
+\detail{AN16-D01-01}{Compact double fibration and its adjoint}{Proof}
+\noindent The stabilizer of the pair of identity cosets is $H\cap K$. Its orbit realizes the incidence space. Pull both quotient integrals back to the common Haar probability.\par
+\noindent\textit{Tools.}\enspace Use the smooth quotient models, compactness of the orbit and normalized integration over closed subgroups.\par
+\noindent\textit{Scope.}\enspace The formulas on smooth representatives extend to contractions on the quotient $L^2$ spaces.\par
+\techitem{AN16-D01-01}{Main result}{AN16-D01-01}
+\noindent Both incidence projections are onto submersions and the incidence map is an embedding. The fiber averages are adjoint equivariant contractions.\par
+\mathstep{AN16-D01-01}Use the quotient differentials for the geometric assertions. Jensen bounds each average, and Haar invariance gives adjointness and commutation with translation.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-IncidenceEmbedding}{AN16-IncidenceEmbedding},\allowbreak{} \hyperlink{t.AN16-CosetAverages}{AN16-CosetAverages}}
+\locate{AN16-D01-01}{JointExpansions/AN16/D01\_01.lean}
+\declrow{2322}{JointExpansions.AN16.doubleFibration}{theorem\enspace 91}
+\techitem{AN16-GroupProbability}{Lemma}{AN16-D01-01}
+\noindent Normalized Haar measure is invariant under right translations and inversion as well as left translations.\par
+\mathstep{AN16-GroupProbability}Push forward the probability and use invariance and uniqueness on a compact group.\par
+\locate{AN16-GroupProbability}{JointExpansions/AN16/GroupProbability.lean}
+\declrow{2185}{JointExpansions.AN16.groupProbability}{theorem\enspace 10}
+\techitem{AN16-CompactHaar}{Lemma}{AN16-D01-01}
+\noindent A compact quotient inherits an invariant probability.\par
+\mathstep{AN16-CompactHaar}Push Haar measure along the quotient map, which intertwines the left actions.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-GroupProbability}{AN16-GroupProbability}}
+\locate{AN16-CompactHaar}{JointExpansions/AN16/CompactHaar.lean}
+\declrow{2318}{JointExpansions.AN16.compactCosetProbability}{theorem\enspace 12}
+\techitem{AN16-CosetGeometry}{Lemma}{AN16-D01-01}
+\noindent Nested subgroups give smooth surjective quotient submersions.\par
+\mathstep{AN16-CosetGeometry}Descend the identity map on the group using quotient charts and lift tangent vectors through the larger space.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-CompactHaar}{AN16-CompactHaar}}
+\locate{AN16-CosetGeometry}{JointExpansions/AN16/CosetGeometry.lean}
+\declrow{2319}{JointExpansions.AN16.cosetGeometry}{theorem\enspace 66}
+\techitem{AN16-IncidenceEmbedding}{Lemma}{AN16-D01-01}
+\noindent The two quotient coordinates determine the intersection coset.\par
+\mathstep{AN16-IncidenceEmbedding}The common tangent kernel is removed by quotienting by the intersection. Use compactness to upgrade an injective immersion to an embedding.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-CosetGeometry}{AN16-CosetGeometry}}
+\locate{AN16-IncidenceEmbedding}{JointExpansions/AN16/IncidenceEmbedding.lean}
+\declrow{2320}{JointExpansions.AN16.incidenceEmbedding}{theorem\enspace 79}
+\techitem{AN16-CosetAverages}{Lemma}{AN16-D01-01}
+\noindent Subgroup averages on lifted functions descend to the indicated coset averages and preserve smoothness.\par
+\mathstep{AN16-CosetAverages}Translation in the integrating subgroup removes the representative choice. Differentiate on local sections under compact integration.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-CosetGeometry}{AN16-CosetGeometry}}
+\locate{AN16-CosetAverages}{JointExpansions/AN16/CosetAverages.lean}
+\declrow{2321}{JointExpansions.AN16.cosetAverages}{theorem\enspace 137}
+\detail{AN16-D01-02}{Fourier projections for closed torus geodesics}{Proof}
+\noindent On a character, integration over one closed orbit gives one for a perpendicular frequency and zero otherwise.\par
+\noindent\textit{Tools.}\enspace Use character completeness. In dimension at least two every integer frequency admits a primitive integer normal.\par
+\noindent\textit{Scope.}\enspace For finitely many directions choose an integer line missing all orthogonal hyperplanes away from zero. Its nonzero multiples give independent kernel modes.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D01-01}{AN16-D01-01}}
+\techitem{AN16-D01-02}{Main result}{AN16-D01-02}
+\noindent The common kernel is characterized by vanishing Fourier coefficients on the union of the perpendicular frequency lattices.\par
+\mathstep{AN16-D01-02}Intersect the diagonal kernels. A finite family cannot cover all modes, while the full primitive family does.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-CircleAverage}{AN16-CircleAverage}}
+\locate{AN16-D01-02}{JointExpansions/AN16/D01\_02.lean}
+\declrow{2325}{JointExpansions.AN16.Geodesic.torus}{theorem\enspace 72}
+\techitem{AN16-CircleAverage}{Lemma}{AN16-D01-02}
+\noindent Averaging along a primitive orbit is the orthogonal projection onto its invariant modes.\par
+\mathstep{AN16-CircleAverage}Parametrize one full period and integrate each character. The diagonal entries are real idempotents.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-PeriodicFourier]{AN-19 / AN19-PeriodicFourier},\allowbreak{} \hyperlink{t.AN16-CompactHaar}{AN16-CompactHaar}}
+\locate{AN16-CircleAverage}{JointExpansions/AN16/CircleAverage.lean}
+\declrow{2323}{JointExpansions.AN16.Geodesic.geometry}{theorem\enspace 17}
+\declrow{2324}{JointExpansions.AN16.Geodesic.average}{theorem\enspace 192}
+\detail{AN16-D01-03}{Spherical harmonic expansion on the two-sphere}{Proof}
+\noindent Homogeneous harmonic polynomials restrict to eigenspaces of the spherical Laplacian. Decomposition of polynomial restrictions and uniform polynomial approximation give completeness.\par
+\noindent\textit{Tools.}\enspace Use the rotational derivative estimates to sum the differentiated series on compact charts. Conversely apply Laplacian powers to a smooth representative.\par
+\noindent\textit{Scope.}\enspace Rapid decay refers to the norm of the whole degree block. Uniform convergence of derivatives identifies the smooth representative.\par
+\techitem{AN16-D01-03}{Auxiliary result}{AN16-D01-03}
+\noindent The degree $l$ block has dimension $2l+1$ and eigenvalue $l(l+1)$ for the negative Laplacian. Rapid decay characterizes smoothness.\par
+\mathstep{AN16-D01-03}Orthogonality follows from the symmetric operator with distinct eigenvalues. The summable chart estimates identify the series with the Hilbert limit.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-HarmonicConvergence}{AN16-HarmonicConvergence}}
+\locate{AN16-D01-03}{JointExpansions/AN16/D01\_03.lean}
+\declrow{2354}{JointExpansions.AN16.sphericalHarmonicExpansion}{theorem\enspace 114}
+\techitem{AN16-HarmonicData}{Definition}{AN16-D01-03}
+\noindent Use area probability on the unit two-sphere and rotation derivatives of radial extensions.\par
+\mathstep{AN16-HarmonicData}Restrict harmonic homogeneous polynomials and differentiate in the three infinitesimal rotation directions.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume}}
+\locate{AN16-HarmonicData}{JointExpansions/AN16/HarmonicData.lean}
+\declrow{2326}{JointExpansions.AN16.HarmonicData.sphereAreaProb}{abbrev\enspace 6}
+\declrow{2327}{JointExpansions.AN16.HarmonicData.polyLaplacian}{abbrev\enspace 9}
+\declrow{2328}{JointExpansions.AN16.HarmonicData.harmonicPolys}{abbrev\enspace 12}
+\declrow{2329}{JointExpansions.AN16.HarmonicData.sphereRestriction}{abbrev\enspace 15}
+\declrow{2330}{JointExpansions.AN16.HarmonicData.sphericalHarmonics}{abbrev\enspace 18}
+\declrow{2331}{JointExpansions.AN16.HarmonicData.unitGreatCircle}{abbrev\enspace 21}
+\declrow{2332}{JointExpansions.AN16.HarmonicData.sphereLaplacian}{abbrev\enspace 24}
+\declrow{2333}{JointExpansions.AN16.HarmonicData.rotationField}{abbrev\enspace 27}
+\declrow{2334}{JointExpansions.AN16.HarmonicData.radialExtension}{abbrev\enspace 30}
+\declrow{2335}{JointExpansions.AN16.HarmonicData.rotationDeriv}{abbrev\enspace 33}
+\techitem{AN16-SphereCalculus}{Lemma}{AN16-D01-03}
+\noindent Rotations preserve each eigenspace and their derivatives give the spherical Laplacian through the sum of squares.\par
+\mathstep{AN16-SphereCalculus}Differentiate orthogonal changes of variables and separate the radial terms on a homogeneous harmonic polynomial.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-HarmonicData}{AN16-HarmonicData}}
+\locate{AN16-SphereCalculus}{JointExpansions/AN16/SphereCalculus.lean}
+\declrow{2336}{JointExpansions.AN16.SphereCalculus.area}{theorem\enspace 15}
+\declrow{2337}{JointExpansions.AN16.SphereCalculus.circleLength}{theorem\enspace 33}
+\declrow{2338}{JointExpansions.AN16.SphereCalculus.invariant}{theorem\enspace 40}
+\declrow{2342}{JointExpansions.AN16.SphereCalculus.rotate}{theorem\enspace 100}
+\declrow{2343}{JointExpansions.AN16.SphereCalculus.differentiate}{theorem\enspace 225}
+\declrow{2339}{JointExpansions.AN16.SphereCalculus.skew}{theorem\enspace 300}
+\declrow{2340}{JointExpansions.AN16.SphereCalculus.sumSquares}{theorem\enspace 454}
+\declrow{2341}{JointExpansions.AN16.SphereCalculus.eigenvalue}{theorem\enspace 523}
+\techitem{AN16-HarmonicAlgebra}{Lemma}{AN16-D01-03}
+\noindent Every homogeneous polynomial splits into a harmonic part and a squared-radius multiple of lower degree.\par
+\mathstep{AN16-HarmonicAlgebra}Apply the radial Laplacian identity inductively and subtract dimensions. Homogeneity recovers the polynomial from its spherical restriction.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-HarmonicData}{AN16-HarmonicData}}
+\locate{AN16-HarmonicAlgebra}{JointExpansions/AN16/HarmonicAlgebra.lean}
+\declrow{2344}{JointExpansions.AN16.HarmonicAlgebra.restrictionInjective}{theorem\enspace 26}
+\declrow{2345}{JointExpansions.AN16.HarmonicAlgebra.laplacianRadial}{theorem\enspace 99}
+\declrow{2346}{JointExpansions.AN16.HarmonicAlgebra.harmonicDecomposition}{theorem\enspace 232}
+\declrow{2347}{JointExpansions.AN16.HarmonicAlgebra.harmonicDimension}{theorem\enspace 285}
+\declrow{2348}{JointExpansions.AN16.HarmonicAlgebra.restrictionSpan}{theorem\enspace 305}
+\techitem{AN16-HarmonicBasis}{Lemma}{AN16-D01-03}
+\noindent The Hilbert sum is complete and each rotation derivative of a block has a polynomial pointwise bound in its degree.\par
+\mathstep{AN16-HarmonicBasis}Use polynomial density and rotation invariance of the sum of squares of an orthonormal basis. Each derivative costs at most the square root of the eigenvalue in norm.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SphereCalculus}{AN16-SphereCalculus},\allowbreak{} \hyperlink{t.AN16-HarmonicAlgebra}{AN16-HarmonicAlgebra},\allowbreak{} \hyperref[remote:t.AN13-C03-LP-DENSITY]{AN-13 / AN13-C03-LP-DENSITY},\allowbreak{} \hyperref[remote:t.AN13-C04-COMPACT-REGULARITY]{AN-13 / AN13-C04-COMPACT-REGULARITY}}
+\locate{AN16-HarmonicBasis}{JointExpansions/AN16/HarmonicBasis.lean}
+\declrow{2350}{JointExpansions.AN16.HarmonicBasis.dimension}{theorem\enspace 53}
+\declrow{2351}{JointExpansions.AN16.HarmonicBasis.uniform}{theorem\enspace 148}
+\declrow{2349}{JointExpansions.AN16.HarmonicBasis.total}{theorem\enspace 189}
+\declrow{2352}{JointExpansions.AN16.HarmonicBasis.estimate}{theorem\enspace 285}
+\techitem{AN16-HarmonicConvergence}{Lemma}{AN16-D01-03}
+\noindent Rapid block decay gives convergence of every chart derivative on compact subsets.\par
+\mathstep{AN16-HarmonicConvergence}Choose the decay exponent larger than the derivative loss plus the summability threshold, and differentiate the series locally.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-HarmonicBasis}{AN16-HarmonicBasis}}
+\locate{AN16-HarmonicConvergence}{JointExpansions/AN16/HarmonicConvergence.lean}
+\declrow{2353}{JointExpansions.AN16.harmonicConvergence}{theorem\enspace 258}
+\detail{AN16-D01-04}{Funk multipliers}{Proof}
+\noindent The joint probability on orthogonal pairs is symmetric. Averaging a spherical harmonic around the pole gives a zonal eigenfunction normalized by its value at that pole.\par
+\noindent\textit{Tools.}\enspace Use the polynomial Legendre equation and evaluate the zonal average at latitude zero.\par
+\noindent\textit{Scope.}\enspace Normalization at one fixes the scalar. The odd blocks vanish.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D01-01}{AN16-D01-01},\allowbreak{} \hyperlink{r.AN16-D01-03}{AN16-D01-03}}
+\techitem{AN16-D01-04}{Main result}{AN16-D01-04}
+\noindent The equatorial average is self-adjoint and has eigenvalue $P_l(0)$, equal to $(-1)^j4^{-j}\binom{2j}{j}$ for $l=2j$.\par
+\mathstep{AN16-D01-04}Use the symmetric pairing, then read the middle coefficient in Rodrigues' formula.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ZonalAverage}{AN16-ZonalAverage},\allowbreak{} \hyperlink{t.AN16-D01-03}{AN16-D01-03}}
+\locate{AN16-D01-04}{JointExpansions/AN16/D01\_04.lean}
+\declrow{2365}{JointExpansions.AN16.Funk.funkMultipliers}{theorem\enspace 28}
+\techitem{AN16-LegendreEquation}{Lemma}{AN16-D01-04}
+\noindent The normalized polynomial solution of the Legendre equation is unique.\par
+\mathstep{AN16-LegendreEquation}Compare leading coefficients and recurse on powers. The differentiated Rodrigues polynomial supplies the normalized solution.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN13-Jacobi]{AN-13 / AN13-Jacobi},\allowbreak{} \hyperref[remote:t.AN13-LegendreEnergy]{AN-13 / AN13-LegendreEnergy}}
+\locate{AN16-LegendreEquation}{JointExpansions/AN16/LegendreEquation.lean}
+\declrow{2355}{JointExpansions.AN16.legendreRodrigues}{theorem\enspace 18}
+\declrow{2356}{JointExpansions.AN16.legendreNormalized}{theorem\enspace 40}
+\declrow{2357}{JointExpansions.AN16.legendreEquation}{theorem\enspace 48}
+\declrow{2358}{JointExpansions.AN16.legendreOddZero}{theorem\enspace 61}
+\declrow{2359}{JointExpansions.AN16.legendreEvenZero}{theorem\enspace 64}
+\declrow{2360}{JointExpansions.AN16.legendreUnique}{theorem\enspace 96}
+\techitem{AN16-EquatorAverage}{Lemma}{AN16-D01-04}
+\noindent Equator averaging preserves continuity and extends contractively to the sphere Hilbert space.\par
+\mathstep{AN16-EquatorAverage}Disintegrate the invariant probability on orthogonal pairs. Jensen and the equal marginals give the norm estimate.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SphereCalculus}{AN16-SphereCalculus},\allowbreak{} \hyperlink{t.AN16-RotationMeasure}{AN16-RotationMeasure},\allowbreak{} \hyperlink{t.AN16-OrthogonalCoordinates}{AN16-OrthogonalCoordinates}}
+\locate{AN16-EquatorAverage}{JointExpansions/AN16/EquatorAverage.lean}
+\declrow{2361}{JointExpansions.AN16.Funk.pairs}{theorem\enspace 147}
+\declrow{2362}{JointExpansions.AN16.Funk.operator}{theorem\enspace 307}
+\techitem{AN16-ZonalAverage}{Lemma}{AN16-D01-04}
+\noindent The latitude average of a degree $l$ harmonic is its pole value times $P_l$ of the latitude.\par
+\mathstep{AN16-ZonalAverage}Invariance about the axis reduces the spherical eigenvalue equation to its polynomial zonal form.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LegendreEquation}{AN16-LegendreEquation},\allowbreak{} \hyperlink{t.AN16-HarmonicBasis}{AN16-HarmonicBasis},\allowbreak{} \hyperlink{t.AN16-EquatorAverage}{AN16-EquatorAverage}}
+\locate{AN16-ZonalAverage}{JointExpansions/AN16/ZonalAverage.lean}
+\declrow{2363}{JointExpansions.AN16.Funk.zonalLaplacian}{theorem\enspace 61}
+\declrow{2364}{JointExpansions.AN16.Funk.zonalAverage}{theorem\enspace 240}
+\detail{AN16-D01-05}{Funk kernel, range, and half-order inverse}{Proof}
+\noindent The even multiplier has size comparable with $(1+l(l+1))^{-1/4}$. Weighting the squared norm by an additional half power compensates exactly.\par
+\noindent\textit{Tools.}\enspace Use the two-sided Wallis estimate and completeness of the weighted Hilbert sum.\par
+\noindent\textit{Scope.}\enspace Recover only the even part, dividing at even degrees. At odd degrees the inverse on the even image has zero coefficient.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D01-03}{AN16-D01-03},\allowbreak{} \hyperlink{r.AN16-D01-04}{AN16-D01-04}}
+\techitem{AN16-D01-05}{Main result}{AN16-D01-05}
+\noindent The Funk kernel is the odd sector. The image is the even sector one half-order higher, with bounded inverse on even inputs.\par
+\mathstep{AN16-D01-05}Construct the two bounded diagonal maps on finite blocks and pass to the completion. The reciprocal even multipliers have at most polynomial growth, preserving rapid decay.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-D01-04}{AN16-D01-04},\allowbreak{} \hyperlink{t.AN16-WallisBounds}{AN16-WallisBounds},\allowbreak{} \hyperlink{t.AN16-SpectralCompletion}{AN16-SpectralCompletion}}
+\locate{AN16-D01-05}{JointExpansions/AN16/D01\_05.lean}
+\declrow{2370}{JointExpansions.AN16.Funk.inverse}{theorem\enspace 92}
+\declrow{2371}{JointExpansions.AN16.Funk.smoothInverse}{theorem\enspace 339}
+\declrow{2372}{JointExpansions.AN16.Funk.spectralAction}{theorem\enspace 362}
+\techitem{AN16-WallisBounds}{Lemma}{AN16-D01-05}
+\noindent The product of the squared even multiplier and the square root of the spectral weight base is bounded above and away from zero.\par
+\mathstep{AN16-WallisBounds}Compare adjacent even and odd sine-power integrals. Treat degree zero directly.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LegendreEquation}{AN16-LegendreEquation},\allowbreak{} \hyperlink{t.AN16-HarmonicData}{AN16-HarmonicData}}
+\locate{AN16-WallisBounds}{JointExpansions/AN16/WallisBounds.lean}
+\declrow{2366}{JointExpansions.AN16.wallisBounds}{theorem\enspace 17}
+\declrow{2367}{JointExpansions.AN16.evenMultiplierBounds}{theorem\enspace 38}
+\techitem{AN16-SpectralCompletion}{Lemma}{AN16-D01-05}
+\noindent Finite block sums are dense in the complete weighted sequence space and parity acts diagonally.\par
+\mathstep{AN16-SpectralCompletion}Absorb the square root weights into the coordinates. The antipodal sign on degree $l$ is $(-1)^l$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-D01-03}{AN16-D01-03}}
+\locate{AN16-SpectralCompletion}{JointExpansions/AN16/SpectralCompletion.lean}
+\declrow{2368}{JointExpansions.AN16.spectralCompletion}{theorem\enspace 41}
+\declrow{2369}{JointExpansions.AN16.spectralParity}{theorem\enspace 106}
+\detail{AN16-D01-06}{Projective reduction and inversion on the hyperbolic plane}{Proof}
+\noindent A geodesic spans a timelike two-plane through the origin. In the disk its image is a chord at signed distance $p$, with arclength density $\sqrt{1-p^2}/(1-\lVert x\rVert^2)$ along the chord.\par
+\noindent\textit{Tools.}\enspace Use the Klein metric obtained from the Lorentz form and the planar filtered inversion formula.\par
+\noindent\textit{Scope.}\enspace The transformed compact support stays strictly inside the disk. Hence the zero extension is smooth and the inverse integrals converge absolutely.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C05-04}{AN16-C05-04}}
+\techitem{AN16-D01-06}{Main result}{AN16-D01-06}
+\noindent After dividing the chord data by $\sqrt{1-p^2}$ the planar Radon inverse recovers the weighted disk object.\par
+\mathstep{AN16-D01-06}Apply the Euclidean formula and multiply by $1-\lVert x\rVert^2$. The frequency inversion and the Radon coefficient give $1/(2(2\pi)^2)$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{t.AN16-C05-04}{AN16-C05-04},\allowbreak{} \hyperlink{t.AN16-ChordMeasure}{AN16-ChordMeasure}}
+\locate{AN16-D01-06}{JointExpansions/AN16/D01\_06.lean}
+\declrow{2405}{JointExpansions.AN16.D01\_06.hyperbolic}{theorem\enspace 61}
+\techitem{AN16-KleinData}{Definition}{AN16-D01-06}
+\noindent Use the upper unit hyperboloid with the restricted Lorentz metric and complete unit-speed curves.\par
+\mathstep{AN16-KleinData}The positive time coordinate selects the required sheet and fixes the inverse disk representative.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RadonData}{AN16-RadonData}}
+\locate{AN16-KleinData}{JointExpansions/AN16/KleinData.lean}
+\declrow{2373}{JointExpansions.AN16.KleinData.Minkowski}{abbrev\enspace 6}
+\declrow{2374}{JointExpansions.AN16.KleinData.lorentz}{abbrev\enspace 9}
+\declrow{2375}{JointExpansions.AN16.KleinData.upperSheet}{abbrev\enspace 12}
+\declrow{2376}{JointExpansions.AN16.KleinData.Hyperboloid}{abbrev\enspace 15}
+\declrow{2377}{JointExpansions.AN16.KleinData.hyperbolicTangent}{abbrev\enspace 18}
+\declrow{2378}{JointExpansions.AN16.KleinData.hyperbolicMetric}{abbrev\enspace 21}
+\declrow{2379}{JointExpansions.AN16.KleinData.kleinDisk}{abbrev\enspace 24}
+\declrow{2380}{JointExpansions.AN16.KleinData.kleinProjection}{abbrev\enspace 27}
+\declrow{2381}{JointExpansions.AN16.KleinData.kappaAmbient}{abbrev\enspace 30}
+\declrow{2382}{JointExpansions.AN16.KleinData.kappa}{abbrev\enspace 33}
+\declrow{2383}{JointExpansions.AN16.KleinData.upperGraph}{abbrev\enspace 36}
+\declrow{2384}{JointExpansions.AN16.KleinData.IsHyperbolicTest}{abbrev\enspace 39}
+\declrow{2385}{JointExpansions.AN16.KleinData.tangentProjection}{abbrev\enspace 42}
+\declrow{2386}{JointExpansions.AN16.KleinData.inducedDerivative}{abbrev\enspace 45}
+\declrow{2387}{JointExpansions.AN16.KleinData.hyperbolicVelocity}{abbrev\enspace 48}
+\declrow{2388}{JointExpansions.AN16.KleinData.IsCompleteUnitGeodesic}{abbrev\enspace 51}
+\declrow{2389}{JointExpansions.AN16.KleinData.CompleteUnitGeodesic}{abbrev\enspace 54}
+\declrow{2390}{JointExpansions.AN16.KleinData.geodesicArclengthIntegral}{abbrev\enspace 57}
+\techitem{AN16-KleinChords}{Lemma}{AN16-D01-06}
+\noindent The Klein map identifies the hyperboloid with the disk and complete geodesics with its open chords.\par
+\mathstep{AN16-KleinChords}Solve the Lorentz normalization and intersect the timelike plane of each geodesic with the affine chart.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-KleinData}{AN16-KleinData}}
+\locate{AN16-KleinChords}{JointExpansions/AN16/KleinChords.lean}
+\declrow{2391}{JointExpansions.AN16.KleinChords.positive}{theorem\enspace 19}
+\declrow{2392}{JointExpansions.AN16.KleinChords.disk}{theorem\enspace 60}
+\declrow{2393}{JointExpansions.AN16.KleinChords.normal}{theorem\enspace 76}
+\declrow{2394}{JointExpansions.AN16.KleinChords.solution}{theorem\enspace 164}
+\declrow{2395}{JointExpansions.AN16.KleinChords.chords}{theorem\enspace 310}
+\techitem{AN16-ChordMeasure}{Lemma}{AN16-D01-06}
+\noindent The reweighted hyperbolic integral equals the Radon transform of the zero-extended disk object.\par
+\mathstep{AN16-ChordMeasure}Differentiate the inverse projection along the chord. Its Lorentz speed supplies the numerator and the disk denominator.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-KleinChords}{AN16-KleinChords},\allowbreak{} \hyperlink{t.AN16-C05-01}{AN16-C05-01}}
+\locate{AN16-ChordMeasure}{JointExpansions/AN16/ChordMeasure.lean}
+\declrow{2401}{JointExpansions.AN16.ChordMeasure.metric}{theorem\enspace 32}
+\declrow{2402}{JointExpansions.AN16.ChordMeasure.speed}{theorem\enspace 55}
+\declrow{2403}{JointExpansions.AN16.ChordMeasure.extension}{theorem\enspace 79}
+\declrow{2404}{JointExpansions.AN16.ChordMeasure.reduction}{theorem\enspace 142}
+\declrow{2396}{JointExpansions.AN16.ChordMeasure.kleinSquare}{abbrev\enspace 164}
+\declrow{2397}{JointExpansions.AN16.ChordMeasure.kleinObject}{abbrev\enspace 165}
+\declrow{2398}{JointExpansions.AN16.ChordMeasure.chordIntegrand}{abbrev\enspace 166}
+\declrow{2399}{JointExpansions.AN16.ChordMeasure.IH}{abbrev\enspace 167}
+\declrow{2400}{JointExpansions.AN16.ChordMeasure.kleinData}{abbrev\enspace 168}
+\detail{AN16-D02-01}{The Schwartz range of the hyperplane transform}{Proof}
+\noindent The offset Fourier transform determines a candidate spectrum away from zero. Evenness identifies the two polar descriptions. The homogeneous moments give precisely the Taylor polynomials required at zero.\par
+\noindent\textit{Tools.}\enspace Taylor estimates persist under angular differentiation. Each Cartesian derivative costs at most one radial power in the polar remainder.\par
+\noindent\textit{Scope.}\enspace The conditions require one ambient polynomial for each order, valid for all directions. The reconstructed spectrum is Schwartz.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperlink{r.AN16-C05-02}{AN16-C05-02}}
+\techitem{AN16-D02-01}{Main result}{AN16-D02-01}
+\noindent Evenness and all homogeneous moment identities characterize the Schwartz Radon range.\par
+\mathstep{AN16-D02-01}Extend the polar jets at zero and apply inverse Fourier transformation. The slice identity recovers the entire offset transform. Use Fourier uniqueness twice.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-NecessaryMoments}{AN16-NecessaryMoments},\allowbreak{} \hyperlink{t.AN16-PolarJets}{AN16-PolarJets},\allowbreak{} \hyperlink{t.AN16-C05-02}{AN16-C05-02}}
+\locate{AN16-D02-01}{JointExpansions/AN16/D02\_01.lean}
+\declrow{2416}{JointExpansions.AN16.D02\_01.schwartzRange}{theorem\enspace 67}
+\techitem{AN16-MomentConditions}{Definition}{AN16-D02-01}
+\noindent Order $j$ requires a homogeneous polynomial of degree $j$ with complex coefficients.\par
+\mathstep{AN16-MomentConditions}Evaluate an ambient multivariate polynomial on the unit sphere and compare with the offset moment.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-UniformData}{AN16-UniformData}}
+\locate{AN16-MomentConditions}{JointExpansions/AN16/MomentConditions.lean}
+\declrow{2406}{JointExpansions.AN16.MomentConditions.isHomogeneousPolynomial}{abbrev\enspace 6}
+\declrow{2407}{JointExpansions.AN16.MomentConditions.hyperplaneRangeConditions}{abbrev\enspace 9}
+\techitem{AN16-NecessaryMoments}{Lemma}{AN16-D02-01}
+\noindent The offset moments of hyperplane data are moments of powers of scalar products.\par
+\mathstep{AN16-NecessaryMoments}Use the orthogonal split and expand the $j$th power. Schwartz decay ensures integrability of every coefficient.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MomentConditions}{AN16-MomentConditions},\allowbreak{} \hyperlink{t.AN16-C05-01}{AN16-C05-01}}
+\locate{AN16-NecessaryMoments}{JointExpansions/AN16/NecessaryMoments.lean}
+\declrow{2408}{JointExpansions.AN16.NecessaryMoments.polynomial}{theorem\enspace 22}
+\declrow{2409}{JointExpansions.AN16.NecessaryMoments.moment}{theorem\enspace 63}
+\declrow{2410}{JointExpansions.AN16.NecessaryMoments.necessary}{theorem\enspace 76}
+\declrow{2411}{JointExpansions.AN16.NecessaryMoments.compact}{theorem\enspace 80}
+\techitem{AN16-OffsetJets}{Lemma}{AN16-D02-01}
+\noindent The offset transform preserves uniform rapid decay and has the prescribed Taylor jets.\par
+\mathstep{AN16-OffsetJets}Differentiate and integrate by parts in the offset. Taylor's integral remainder after $k$ radial derivatives has order $N+1-k$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MomentConditions}{AN16-MomentConditions},\allowbreak{} \hyperref[remote:t.AN19-FourierScale]{AN-19 / AN19-FourierScale}}
+\locate{AN16-OffsetJets}{JointExpansions/AN16/OffsetJets.lean}
+\declrow{2412}{JointExpansions.AN16.OffsetJets.regular}{theorem\enspace 302}
+\declrow{2413}{JointExpansions.AN16.OffsetJets.jets}{theorem\enspace 332}
+\declrow{2414}{JointExpansions.AN16.OffsetJets.remainder}{theorem\enspace 526}
+\techitem{AN16-PolarJets}{Lemma}{AN16-D02-01}
+\noindent Compatible homogeneous jets extend the positive radial spectrum to a smooth Schwartz function on the full space.\par
+\mathstep{AN16-PolarJets}Subtract sufficiently many homogeneous Taylor polynomials. The remainder estimates absorb inverse radial factors in coordinate derivatives.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-OffsetJets}{AN16-OffsetJets}}
+\locate{AN16-PolarJets}{JointExpansions/AN16/PolarJets.lean}
+\declrow{2415}{JointExpansions.AN16.PolarJets.extension}{theorem\enspace 415}
+\detail{AN16-D02-02}{Radial exterior data and a one-sided Abel integral}{Proof}
+\noindent The radial slice at offset $s$ is a positive constant times a right-sided Abel integral starting at $s^2$, of order $(n-1)/2$.\par
+\noindent\textit{Tools.}\enspace Raise the order to a strictly larger integer by composition and differentiate that many times.\par
+\noindent\textit{Scope.}\enspace Only positive squared radii outside $A^2$ are needed. The argument covers $A=0$.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-01}{AN16-C05-01}}
+\techitem{AN16-D02-02}{Auxiliary result}{AN16-D02-02}
+\noindent Exterior vanishing of the radial data implies vanishing of the radial input at the corresponding exterior points.\par
+\mathstep{AN16-D02-02}Polar integration in the hyperplane expresses all the required tails. Recover the profile by integer differentiation.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ExteriorAbel}{AN16-ExteriorAbel},\allowbreak{} \hyperlink{t.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume}}
+\locate{AN16-D02-02}{JointExpansions/AN16/D02\_02.lean}
+\declrow{2421}{JointExpansions.AN16.D02\_02.radialSupport}{theorem\enspace 103}
+\techitem{AN16-ExteriorAbel}{Lemma}{AN16-D02-02}
+\noindent Two tail integrations compose with beta factor $B(b,a)$ and integer order $M$ differentiates back with factor $(-1)^M(M-1)!$.\par
+\mathstep{AN16-ExteriorAbel}Use absolute Fubini, rescale the inner interval to the unit interval and apply the fundamental theorem to successive tails.\par
+\locate{AN16-ExteriorAbel}{JointExpansions/AN16/ExteriorAbel.lean}
+\declrow{2417}{JointExpansions.AN16.ExteriorAbel.convergence}{theorem\enspace 10}
+\declrow{2418}{JointExpansions.AN16.ExteriorAbel.beta\_pos}{theorem\enspace 47}
+\declrow{2419}{JointExpansions.AN16.ExteriorAbel.composition}{theorem\enspace 155}
+\declrow{2420}{JointExpansions.AN16.ExteriorAbel.differentiation}{theorem\enspace 220}
+\detail{AN16-D02-03}{Support from exterior hyperplanes}{Proof}
+\noindent Averaging translations over rotations gives radial Schwartz functions with zero data outside enlarged balls. The resulting vanishing spherical means lead to vanishing polynomial moments on the spheres.\par
+\noindent\textit{Tools.}\enspace Differentiate translated ball integrals and use the flux formula. Approximate continuous rapidly decreasing inputs by convolution with smooth kernels.\par
+\noindent\textit{Scope.}\enspace Pass to the support for every containing ball, then intersect. For negative $A$ all data vanish and the input is zero.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D02-02}{AN16-D02-02},\allowbreak{} \hyperlink{r.AN16-C05-01}{AN16-C05-01},\allowbreak{} \hyperlink{r.AN16-C04-02}{AN16-C04-02}}
+\techitem{AN16-D02-03}{Main result}{AN16-D02-03}
+\noindent All exterior hyperplane integrals determine the compact convex support bound for continuous rapidly decreasing inputs.\par
+\mathstep{AN16-D02-03}First apply the ball criterion to the smooth approximants with enlarged radii. Take the locally uniform limit off the original ball.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-ExteriorMeans}{AN16-ExteriorMeans},\allowbreak{} \hyperlink{t.AN16-SphereMoments}{AN16-SphereMoments},\allowbreak{} \hyperlink{t.AN16-RapidMollification}{AN16-RapidMollification},\allowbreak{} \hyperlink{t.AN16-ConvexSeparation}{AN16-ConvexSeparation}}
+\locate{AN16-D02-03}{JointExpansions/AN16/D02\_03.lean}
+\declrow{2431}{JointExpansions.AN16.exteriorSupport}{theorem\enspace 59}
+\declrow{2432}{JointExpansions.AN16.convexSupport}{theorem\enspace 81}
+\techitem{AN16-ExteriorMeans}{Lemma}{AN16-D02-03}
+\noindent Normalized spherical averages vanish for radii larger than $A+\lVert z\rVert$ at center $z$.\par
+\mathstep{AN16-ExteriorMeans}Average the translated input over orthogonal maps. The shift in offset is bounded by the center norm, so radial inversion applies.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RotationMeasure}{AN16-RotationMeasure},\allowbreak{} \hyperlink{t.AN16-D02-02}{AN16-D02-02}}
+\locate{AN16-ExteriorMeans}{JointExpansions/AN16/ExteriorMeans.lean}
+\declrow{2422}{JointExpansions.AN16.ExteriorMeans.average}{theorem\enspace 194}
+\declrow{2423}{JointExpansions.AN16.ExteriorMeans.vanish}{theorem\enspace 217}
+\techitem{AN16-BallFlux}{Lemma}{AN16-D02-03}
+\noindent Integrating a coordinate derivative over the ball gives its boundary moment against the corresponding normal component.\par
+\mathstep{AN16-BallFlux}Apply the divergence formula to the coordinate vector times the function, including the radius scaling of surface measure.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume}}
+\locate{AN16-BallFlux}{JointExpansions/AN16/BallFlux.lean}
+\declrow{2424}{JointExpansions.AN16.ballFlux}{theorem\enspace 206}
+\techitem{AN16-SphereMoments}{Lemma}{AN16-D02-03}
+\noindent The vanishing family of exterior spherical means forces pointwise vanishing on each exterior sphere.\par
+\mathstep{AN16-SphereMoments}Integrate in radius and differentiate in the center. The flux identity and induction generate angular polynomial tests, which are dense.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-BallFlux}{AN16-BallFlux},\allowbreak{} \hyperref[remote:t.AN13-C03-PRODUCT-POLYNOMIAL]{AN-13 / AN13-C03-PRODUCT-POLYNOMIAL}}
+\locate{AN16-SphereMoments}{JointExpansions/AN16/SphereMoments.lean}
+\declrow{2425}{JointExpansions.AN16.sphereMoments}{theorem\enspace 165}
+\techitem{AN16-RapidMollification}{Lemma}{AN16-D02-03}
+\noindent Positive compact mollifiers preserve the required decay and enlarge the exterior threshold by at most their radius.\par
+\mathstep{AN16-RapidMollification}Use an integrable power bound on each plane and exchange integration. Continuity gives convergence uniformly on compact sets.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-OrthogonalCoordinates}{AN16-OrthogonalCoordinates}}
+\locate{AN16-RapidMollification}{JointExpansions/AN16/RapidMollification.lean}
+\declrow{2427}{JointExpansions.AN16.RapidMollification.kernels}{theorem\enspace 12}
+\declrow{2430}{JointExpansions.AN16.RapidMollification.convergence}{theorem\enspace 20}
+\declrow{2428}{JointExpansions.AN16.RapidMollification.schwartz}{theorem\enspace 94}
+\declrow{2426}{JointExpansions.AN16.RapidMollification.planes}{theorem\enspace 111}
+\declrow{2429}{JointExpansions.AN16.RapidMollification.commute}{theorem\enspace 137}
+\detail{AN16-D02-04}{Compactly supported hyperplane range}{Proof}
+\noindent Smooth data with uniform compact offset support have the required Schwartz bounds. Apply the Schwartz range theorem first and then the exterior support theorem.\par
+\noindent\textit{Tools.}\enspace For necessity, project the compact object support to bound all offsets by one radius.\par
+\noindent\textit{Scope.}\enspace The convex support refinement uses vanishing on every disjoint hyperplane.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D02-01}{AN16-D02-01},\allowbreak{} \hyperlink{r.AN16-D02-03}{AN16-D02-03}}
+\techitem{AN16-D02-04}{Main result}{AN16-D02-04}
+\noindent Evenness and homogeneous moments characterize the smooth compactly supported hyperplane range.\par
+\mathstep{AN16-D02-04}Obtain a unique Schwartz preimage and force its support inside a closed ball. Use the sharper prescribed convex set when available.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-D02-01}{AN16-D02-01},\allowbreak{} \hyperlink{t.AN16-D02-03}{AN16-D02-03}}
+\locate{AN16-D02-04}{JointExpansions/AN16/D02\_04.lean}
+\declrow{2433}{JointExpansions.AN16.D02\_04.compactRange}{theorem\enspace 59}
+\detail{AN16-D02-05}{Compactly supported \(d\)-plane range}{Proof}
+\noindent For each unit normal choose a plane perpendicular to it. Integrating the corresponding offset data along the remaining directions gives a one-dimensional profile. Its moments are independent of that choice.\par
+\noindent\textit{Tools.}\enspace Use compact moment uniqueness and the hyperplane range theorem. Offset Fourier uniqueness then identifies the original plane data.\par
+\noindent\textit{Scope.}\enspace One homogeneous polynomial for each degree must serve all planes. Support containment descends through the hyperplane profiles.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{r.AN16-D02-04}{AN16-D02-04},\allowbreak{} \hyperlink{r.AN16-C05-02}{AN16-C05-02}}
+\techitem{AN16-D02-05}{Main result}{AN16-D02-05}
+\noindent Uniformly compact smooth plane data have a unique compact smooth preimage exactly under the common polynomial moment condition.\par
+\mathstep{AN16-D02-05}Reconstruct from the compatible profiles. For a fixed plane compare all one-dimensional slices in its perpendicular space to recover its offset function.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-06}{AN16-C05-06},\allowbreak{} \hyperlink{t.AN16-D02-04}{AN16-D02-04},\allowbreak{} \hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{t.AN16-PlaneProfiles}{AN16-PlaneProfiles},\allowbreak{} \hyperlink{t.AN16-PlaneMoments}{AN16-PlaneMoments}}
+\locate{AN16-D02-05}{JointExpansions/AN16/D02\_05.lean}
+\declrow{2440}{JointExpansions.AN16.D02\_05.compactPlaneRange}{theorem\enspace 128}
+\techitem{AN16-PlaneMomentData}{Definition}{AN16-D02-05}
+\noindent The moment in an offset direction $u$ must equal the restriction of an ambient homogeneous polynomial evaluated at $u$.\par
+\mathstep{AN16-PlaneMomentData}Integrate the $j$th power of the scalar product over the offset fiber. Uniform compactness and smoothness supply the finite moments.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MomentConditions}{AN16-MomentConditions},\allowbreak{} \hyperlink{t.AN16-GrassmannData}{AN16-GrassmannData}}
+\locate{AN16-PlaneMomentData}{JointExpansions/AN16/PlaneMomentData.lean}
+\declrow{2434}{JointExpansions.AN16.PlaneMomentData.planeMomentDomain}{abbrev\enspace 6}
+\declrow{2435}{JointExpansions.AN16.PlaneMomentData.planeMomentCondition}{abbrev\enspace 9}
+\techitem{AN16-PlaneProfiles}{Lemma}{AN16-D02-05}
+\noindent The induced hyperplane profiles are smooth and independent of the auxiliary plane.\par
+\mathstep{AN16-PlaneProfiles}Compare moments on a common compact interval. On a local smooth frame integrate with a uniform support bound, then glue the identical profiles.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MomentUniqueness}{AN16-MomentUniqueness},\allowbreak{} \hyperlink{t.AN16-MomentConditions}{AN16-MomentConditions},\allowbreak{} \hyperlink{t.AN16-PlaneFrames}{AN16-PlaneFrames},\allowbreak{} \hyperlink{t.AN16-PlaneMomentData}{AN16-PlaneMomentData}}
+\locate{AN16-PlaneProfiles}{JointExpansions/AN16/PlaneProfiles.lean}
+\declrow{2436}{JointExpansions.AN16.PlaneProfiles.profiles}{theorem\enspace 363}
+\techitem{AN16-PlaneMoments}{Lemma}{AN16-D02-05}
+\noindent Integrating the plane data against offset monomials gives the ambient moment of the corresponding scalar product.\par
+\mathstep{AN16-PlaneMoments}Split the ambient integral orthogonally. Each integration variable along the plane is perpendicular to $u$.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-NecessaryMoments}{AN16-NecessaryMoments},\allowbreak{} \hyperlink{t.AN16-PlaneSliceIdentity}{AN16-PlaneSliceIdentity},\allowbreak{} \hyperlink{t.AN16-PlaneMomentData}{AN16-PlaneMomentData}}
+\locate{AN16-PlaneMoments}{JointExpansions/AN16/PlaneMoments.lean}
+\declrow{2437}{JointExpansions.AN16.PlaneMoments.moment}{theorem\enspace 40}
+\declrow{2438}{JointExpansions.AN16.PlaneMoments.necessary}{theorem\enspace 44}
+\declrow{2439}{JointExpansions.AN16.PlaneMoments.compact}{theorem\enspace 53}
+\detail{AN16-D03-01}{Uniqueness from an open set of directions}{Proof}
+\noindent The slice formula gives vanishing on an open real cone. At a real interior point all derivatives of the restriction vanish, hence so do the complex Taylor coefficients.\par
+\noindent\textit{Tools.}\enspace Compact support gives an entire transform. Analytic continuation and Fourier injectivity then apply.\par
+\noindent\textit{Scope.}\enspace A real open cone is a uniqueness set here because the real space is totally real and has full real dimension in the complex coordinates.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C04-01}{AN16-C04-01},\allowbreak{} \hyperlink{r.AN16-C05-08}{AN16-C05-08},\allowbreak{} \hyperlink{r.AN16-C05-02}{AN16-C05-02}}
+\techitem{AN16-D03-01}{Main result}{AN16-D03-01}
+\noindent Data on any nonempty open angular subset determine a compactly supported distribution.\par
+\mathstep{AN16-D03-01}Use the slice identity and holomorphic uniqueness. For smooth compact data identify the induced distribution and then use continuity.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C04-01}{AN16-C04-01},\allowbreak{} \hyperlink{t.AN16-C05-08}{AN16-C05-08},\allowbreak{} \hyperlink{t.AN16-C05-02}{AN16-C05-02}}
+\locate{AN16-D03-01}{JointExpansions/AN16/D03\_01.lean}
+\declrow{2441}{JointExpansions.AN16.D03\_01.distribution}{theorem\enspace 59}
+\declrow{2442}{JointExpansions.AN16.D03\_01.smooth}{theorem\enspace 88}
+\detail{AN16-D03-02}{Invisible cones prevent a Sobolev stability estimate}{Proof}
+\noindent Translate the spectrum of a nonzero test in the given ball to $t\nu$. Its Sobolev norm is comparable with $t^s$. The two missing directions keep every measured signed ray uniformly separated from the translated center.\par
+\noindent\textit{Tools.}\enspace Fourier decay dominates any fixed loss from angular or offset differentiation. For a finite angular partition one may use opposite poles and a smooth scalar cutoff in the pole coordinate, zero near one pole and one near the other, together with its complement.\par
+\noindent\textit{Scope.}\enspace Normalize after the decay estimates. A single normalized family still has every polynomial decay rate.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D03-01}{AN16-D03-01},\allowbreak{} \hyperlink{r.AN16-C05-02}{AN16-C05-02}}
+\techitem{AN16-D03-02}{Main result}{AN16-D03-02}
+\noindent No uniform Sobolev estimate holds for the smooth mask missing both signs of a direction, even on a prescribed ball.\par
+\mathstep{AN16-D03-02}Divide the modulated tests by their nonzero Sobolev norms. Given the desired rate, take the initial decay order large enough to absorb this normalization.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-InvisibleDecay}{AN16-InvisibleDecay}}
+\locate{AN16-D03-02}{JointExpansions/AN16/D03\_02.lean}
+\declrow{2451}{JointExpansions.AN16.unstable}{theorem\enspace 80}
+\techitem{AN16-MixedDataNorm}{Definition}{AN16-D03-02}
+\noindent The mixed norm sums the squared derivative integrals up to the designated order, including order zero.\par
+\mathstep{AN16-MixedDataNorm}Localize by the finite partition and take coordinate derivatives in both offset and angular variables before integrating.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-UniformData}{AN16-UniformData},\allowbreak{} \hyperlink{t.AN16-PolarVolume}{AN16-PolarVolume}}
+\locate{AN16-MixedDataNorm}{JointExpansions/AN16/MixedDataNorm.lean}
+\declrow{2443}{JointExpansions.AN16.MixedDataNorm.chartAxis}{abbrev\enspace 9}
+\declrow{2444}{JointExpansions.AN16.MixedDataNorm.localizedPartial}{abbrev\enspace 11}
+\declrow{2445}{JointExpansions.AN16.MixedDataNorm.mixedDataNorm}{abbrev\enspace 13}
+\techitem{AN16-ModulatedNorm}{Lemma}{AN16-D03-02}
+\noindent Modulation in a fixed unit direction has two-sided Sobolev growth comparable to $t^s$ for $t\ge1$.\par
+\mathstep{AN16-ModulatedNorm}For the lower estimate choose a fixed spectral ball carrying positive mass. For the upper estimate compare weights after frequency translation and use rapid decay.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-SobolevCore]{AN-19 / AN19-SobolevCore},\allowbreak{} \hyperref[remote:t.AN19-C01-02]{AN-19 / AN19-C01-02}}
+\locate{AN16-ModulatedNorm}{JointExpansions/AN16/ModulatedNorm.lean}
+\declrow{2446}{JointExpansions.AN16.modulatedNorm}{theorem\enspace 137}
+\techitem{AN16-InvisibleDecay}{Lemma}{AN16-D03-02}
+\noindent Masked data of the modulated input decay faster than all inverse powers in the fixed mixed norm.\par
+\mathstep{AN16-InvisibleDecay}Compact angular separation bounds the distance below by a positive multiple of the sum of frequency magnitudes. Absorb differentiated factors before integrating in frequency.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MixedDataNorm}{AN16-MixedDataNorm},\allowbreak{} \hyperlink{t.AN16-ModulatedNorm}{AN16-ModulatedNorm},\allowbreak{} \hyperlink{t.AN16-C05-02}{AN16-C05-02}}
+\locate{AN16-InvisibleDecay}{JointExpansions/AN16/InvisibleDecay.lean}
+\declrow{2448}{JointExpansions.AN16.InvisibleDecay.separation}{theorem\enspace 66}
+\declrow{2449}{JointExpansions.AN16.InvisibleDecay.partialDecay}{theorem\enspace 506}
+\declrow{2450}{JointExpansions.AN16.InvisibleDecay.decay}{theorem\enspace 572}
+\declrow{2447}{JointExpansions.AN16.InvisibleDecay.equivalent}{theorem\enspace 988}
+\detail{AN16-D03-03}{Visible Sobolev regularity for a smooth angular mask}{Proof}
+\noindent The normal symbol adds both signed squared masks. A high-frequency cutoff gives a classical operator of order $1-n$ and the omitted low frequencies are smooth after inversion.\par
+\noindent\textit{Tools.}\enspace Apply the microlocal parametrix and mapping theorems to the localized high part. The proper localization error is smooth for compactly supported inputs.\par
+\noindent\textit{Scope.}\enspace One visible sign suffices. Invisibility here requires vanishing in neighborhoods of both directions.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-03}{AN16-C05-03},\allowbreak{} \hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperref[remote:r.AN19-C04-04]{AN-19 / AN19-C04-04},\allowbreak{} \hyperref[remote:r.AN19-C03-02]{AN-19 / AN19-C03-02}}
+\techitem{AN16-D03-03}{Main result}{AN16-D03-03}
+\noindent At a visible covector the normal operator shifts Sobolev order by $n-1$ and has a local inverse modulo smooth errors.\par
+\mathstep{AN16-D03-03}The nonzero coefficient yields ellipticity on a smaller conic neighborhood. Use mapping in one direction and the order $n-1$ parametrix in the other.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-LocalizedMask}{AN16-LocalizedMask},\allowbreak{} \hyperref[remote:t.AN19-C03-02]{AN-19 / AN19-C03-02}}
+\locate{AN16-D03-03}{JointExpansions/AN16/D03\_03.lean}
+\declrow{2454}{JointExpansions.AN16.Visible.multiplier}{theorem\enspace 1011}
+\declrow{2456}{JointExpansions.AN16.Visible.recovery}{theorem\enspace 1013}
+\declrow{2455}{JointExpansions.AN16.Visible.regularity}{theorem\enspace 1015}
+\techitem{AN16-LocalizedMask}{Lemma}{AN16-D03-03}
+\noindent The tempered multiplier and the properly localized high-frequency operator agree modulo smooth output.\par
+\mathstep{AN16-LocalizedMask}Split off a locally integrable compact frequency factor. Localizing the remaining kernel changes it only away from the diagonal.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-MaskedMultiplier}{AN16-MaskedMultiplier},\allowbreak{} \hyperlink{t.AN16-HomogeneousMultiplier}{AN16-HomogeneousMultiplier},\allowbreak{} \hyperref[remote:t.AN19-C02-01]{AN-19 / AN19-C02-01},\allowbreak{} \hyperref[remote:t.AN19-C04-04]{AN-19 / AN19-C04-04}}
+\locate{AN16-LocalizedMask}{JointExpansions/AN16/LocalizedMask.lean}
+\declrow{2452}{JointExpansions.AN16.LocalizedMask.agreement}{theorem\enspace 554}
+\declrow{2453}{JointExpansions.AN16.LocalizedMask.localization}{theorem\enspace 556}
+\detail{AN16-D03-04}{Microlocal inversion for smoothly weighted hyperplanes}{Proof}
+\noindent For the incidence phase $p-x\cdot\omega$, the offset derivative is one. The data covector determines the tangential projection of $x$, and the offset determines its normal component.\par
+\noindent\textit{Tools.}\enspace Change the signed frequency and direction to an ambient frequency. The two inverse branches together give the principal coefficient on the diagonal.\par
+\noindent\textit{Scope.}\enspace The cutoff equals one near the relevant compact set. Positivity of the resulting coefficient at a nonzero covector supplies a microlocal inverse.\par
+\readlinks{Reading}{\hyperlink{r.AN16-D03-03}{AN16-D03-03},\allowbreak{} \hyperref[remote:r.AN19-C04-04]{AN-19 / AN19-C04-04},\allowbreak{} \hyperref[remote:r.AN19-D04-04]{AN-19 / AN19-D04-04},\allowbreak{} \hyperref[remote:r.AN19-C01-04]{AN-19 / AN19-C01-04},\allowbreak{} \hyperref[remote:r.AN19-C03-02]{AN-19 / AN19-C03-02}}
+\techitem{AN16-D03-04}{Main result}{AN16-D03-04}
+\noindent The smooth weighted normal operator is classical of order $1-n$ with the sum of the two squared weight moduli in its principal symbol.\par
+\mathstep{AN16-D03-04}Restrict the leading amplitude to the diagonal, retaining the Fourier factor $(2\pi)^{n-1}$. Apply the local inverse theorem where the coefficient is positive.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightedAmplitude}{AN16-WeightedAmplitude},\allowbreak{} \hyperref[remote:t.AN19-C01-04]{AN-19 / AN19-C01-04},\allowbreak{} \hyperref[remote:t.AN19-C03-02]{AN-19 / AN19-C03-02},\allowbreak{} \hyperlink{t.AN16-WeightedIncidence}{AN16-WeightedIncidence},\allowbreak{} \hyperref[remote:t.AN19-D04-04]{AN-19 / AN19-D04-04},\allowbreak{} \hyperref[remote:t.AN19-C04-04]{AN-19 / AN19-C04-04}}
+\locate{AN16-D03-04}{JointExpansions/AN16/D03\_04.lean}
+\declrow{2474}{JointExpansions.AN16.WeightedHyperplanes.inversion}{theorem\enspace 228}
+\techitem{AN16-WeightedRadonData}{Definition}{AN16-D03-04}
+\noindent The smooth weight is supported in a common compact set in offset and object coordinates.\par
+\mathstep{AN16-WeightedRadonData}Use local smooth extensions around sphere points and restrict the object to the incidence plane.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-RadonData}{AN16-RadonData}}
+\locate{AN16-WeightedRadonData}{JointExpansions/AN16/WeightedRadonData.lean}
+\declrow{2457}{JointExpansions.AN16.WeightedRadonData.IsRadonWeight}{abbrev\enspace 6}
+\declrow{2458}{JointExpansions.AN16.WeightedRadonData.RadonWeight}{abbrev\enspace 9}
+\declrow{2459}{JointExpansions.AN16.WeightedRadonData.weightedRadon}{abbrev\enspace 12}
+\declrow{2460}{JointExpansions.AN16.WeightedRadonData.weightedDataMeasure}{abbrev\enspace 15}
+\declrow{2461}{JointExpansions.AN16.WeightedRadonData.weightedObjectMeasure}{abbrev\enspace 18}
+\techitem{AN16-WeightedAdjoint}{Lemma}{AN16-D03-04}
+\noindent The weighted transform has a Hilbert-space realization and the normal pairing is its squared data pairing.\par
+\mathstep{AN16-WeightedAdjoint}Cauchy--Schwarz on uniformly bounded fiber sections and Fubini give the bound. Expand the sesquilinear pairing to identify the kernel.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightedRadonData}{AN16-WeightedRadonData},\allowbreak{} \hyperlink{t.AN16-Backprojection}{AN16-Backprojection},\allowbreak{} \hyperref[remote:t.AN19-DistributionData]{AN-19 / AN19-DistributionData}}
+\locate{AN16-WeightedAdjoint}{JointExpansions/AN16/WeightedAdjoint.lean}
+\declrow{2462}{JointExpansions.AN16.WeightedAdjoint.result}{theorem\enspace 444}
+\techitem{AN16-WeightedAmplitude}{Lemma}{AN16-D03-04}
+\noindent Signed polar integration produces the normal amplitude with a smooth low-frequency remainder.\par
+\mathstep{AN16-WeightedAmplitude}Use the offset delta pairing and split with an even frequency cutoff. Derivative estimates follow by homogeneity outside the cutoff.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-KernelLimit]{AN-19 / AN19-KernelLimit},\allowbreak{} \hyperlink{t.AN16-WeightedAdjoint}{AN16-WeightedAdjoint}}
+\locate{AN16-WeightedAmplitude}{JointExpansions/AN16/WeightedAmplitude.lean}
+\declrow{2463}{JointExpansions.AN16.WeightedAmplitude.cutoff}{theorem\enspace 16}
+\declrow{2464}{JointExpansions.AN16.WeightedAmplitude.leading}{theorem\enspace 69}
+\declrow{2465}{JointExpansions.AN16.WeightedAmplitude.estimates}{theorem\enspace 230}
+\declrow{2467}{JointExpansions.AN16.WeightedAmplitude.polar}{theorem\enspace 401}
+\declrow{2468}{JointExpansions.AN16.WeightedAmplitude.low}{theorem\enspace 537}
+\declrow{2466}{JointExpansions.AN16.WeightedAmplitude.delta}{theorem\enspace 770}
+\declrow{2469}{JointExpansions.AN16.WeightedAmplitude.result}{theorem\enspace 885}
+\techitem{AN16-WeightedIncidence}{Lemma}{AN16-D03-04}
+\noindent The nonzero data covector uniquely recovers the incidence point, while the object covector gives two signed branches.\par
+\mathstep{AN16-WeightedIncidence}With offset dual variable $\tau\ne0$, solve $x=p\omega-\eta^\sharp/\tau$. Normalize the object frequency and take the two signs.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-WeightedRadonData}{AN16-WeightedRadonData},\allowbreak{} \hyperlink{t.AN16-OrthogonalCoordinates}{AN16-OrthogonalCoordinates},\allowbreak{} \hyperref[remote:t.AN19-ManifoldData]{AN-19 / AN19-ManifoldData}}
+\locate{AN16-WeightedIncidence}{JointExpansions/AN16/WeightedIncidence.lean}
+\declrow{2470}{JointExpansions.AN16.WeightedIncidence.compact}{theorem\enspace 14}
+\declrow{2471}{JointExpansions.AN16.WeightedIncidence.differentials}{theorem\enspace 30}
+\declrow{2472}{JointExpansions.AN16.WeightedIncidence.projection}{theorem\enspace 56}
+\declrow{2473}{JointExpansions.AN16.WeightedIncidence.branches}{theorem\enspace 85}
+\par\Needspace{18\baselineskip}
+\detail{AN16-D03-05}{Streaks from a sharp angular cutoff}{Proof}
+\noindent Off the axes the multiplier is one half of one plus the product of the two signs. The inverse of one sign in the chosen convention is $i/\pi$ times a principal value.\par
+\noindent\textit{Tools.}\enspace Regularize both signs and use cancellation in each coordinate on test functions. Near a nonzero axis point one principal value is a smooth nonzero factor.\par
+\noindent\textit{Scope.}\enspace Axis values of the multiplier do not alter the distribution. The point-source output remains singular along either punctured axis.\par
+\readlinks{Reading}{\hyperlink{r.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{r.AN16-C05-04}{AN16-C05-04}}
+\techitem{AN16-D03-05}{Main result}{AN16-D03-05}
+\noindent The quadrant reconstruction of a point mass is half the point mass minus the tensor of the two principal values divided by $2\pi^2$.\par
+\mathstep{AN16-D03-05}Use the even angular mask in the slice formula and invert the product of signs. Test transversely at nonzero points of each axis.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-C05-02}{AN16-C05-02},\allowbreak{} \hyperlink{t.AN16-C05-04}{AN16-C05-04},\allowbreak{} \hyperlink{t.AN16-SignProduct}{AN16-SignProduct}}
+\locate{AN16-D03-05}{JointExpansions/AN16/D03\_05.lean}
+\declrow{2477}{JointExpansions.AN16.D03\_05.smooth}{theorem\enspace 30}
+\declrow{2479}{JointExpansions.AN16.D03\_05.point}{theorem\enspace 76}
+\declrow{2478}{JointExpansions.AN16.D03\_05.compact}{theorem\enspace 142}
+\declrow{2480}{JointExpansions.AN16.D03\_05.singular}{theorem\enspace 192}
+\techitem{AN16-SignInverse}{Lemma}{AN16-D03-05}
+\noindent The damped sign has inverse $ix/(\pi(\epsilon^2+x^2))$.\par
+\mathstep{AN16-SignInverse}Integrate the positive and negative frequencies separately. Pair opposite spatial points before taking the principal value limit.\par
+\readlinks{Inputs}{\hyperref[remote:t.AN19-TemperedTransform]{AN-19 / AN19-TemperedTransform}}
+\locate{AN16-SignInverse}{JointExpansions/AN16/SignInverse.lean}
+\declrow{1599}{JointExpansions.AN16.SignInverse.damped}{theorem\enspace 45}
+\declrow{1601}{JointExpansions.AN16.SignInverse.identity}{theorem\enspace 251}
+\declrow{1600}{JointExpansions.AN16.SignInverse.principalValue}{theorem\enspace 270}
+\techitem{AN16-SignProduct}{Lemma}{AN16-D03-05}
+\noindent The inverse of the product of signs carries factor $-1/\pi^2$ on the tensor principal value.\par
+\mathstep{AN16-SignProduct}Use double odd cancellation. The alternating test difference is bounded by a constant times the product of the two small coordinates near the origin, and rapid decay controls the exterior.\par
+\readlinks{Inputs}{\hyperlink{t.AN16-SignInverse}{AN16-SignInverse}}
+\locate{AN16-SignProduct}{JointExpansions/AN16/SignProduct.lean}
+\declrow{2475}{JointExpansions.AN16.SignProduct.tensor}{theorem\enspace 126}
+\declrow{2476}{JointExpansions.AN16.SignProduct.identity}{theorem\enspace 290}

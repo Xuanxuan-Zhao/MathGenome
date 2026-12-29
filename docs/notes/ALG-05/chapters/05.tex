@@ -1,0 +1,646 @@
+\MGpart{Local algebra, depth and normality}
+%
+\chapter{Regular Sequences and the Koszul Complex}\label{ch:regular-koszul}
+
+A regular sequence gives two kinds of control over a quotient. Its Koszul
+complex supplies a finite free resolution when the ambient module is the
+ring itself. Its associated graded module describes the successive powers
+of the generated ideal. We develop both descriptions before using Koszul
+homology to measure depth. For complexes, the long exact sequence, cones and the computation of Ext and Tor from resolutions, see \cite[units 137--140, 143, 145, 148--150]{p103}.
+
+\section{Successive nonzerodivisors}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Weak and proper regular sequences]\label{res:RK-01}\mgFlag{067}\mgRule
+Let $R$ be a ring, let $M$ be an $R$-module, and put $I_j=(x_1,\ldots,x_j)$,
+with $I_0=0$ and $I_j=I_r$ for $j\ge r$. The ordered list $x=(x_1,\ldots,x_r)$ is
+\emph{weakly $M$-regular} if multiplication by $x_j$ on
+$M/I_{j-1}M$ is injective for every $j$. It is \emph{$M$-regular} if,
+in addition, $M/I_rM\ne0$. A regular sequence in a ring means an
+$R$-regular sequence.
+\end{definition}
+
+\mgWork{067}The empty list is weakly regular on every module and regular exactly when
+$M\ne0$. Every list is weakly regular on the zero module, and none is
+regular on it. Every list starting with a unit is weakly regular, since its first
+multiplication is invertible and all subsequent quotients are zero.
+Such a list is never regular.
+The properness condition also implies that each of the intermediate
+quotients in a regular sequence is nonzero.
+
+\mgSet{\mgFlag{069}\mgRule Flat base change and descent\\*\mgFlag{078}\mgRule Concatenation and localization}
+\begin{proposition}[Concatenation, scalar extension, and localization]\label{res:RK-02}
+%
+An ordered concatenation $(x,y)$ is weakly $M$-regular if and only if $x$
+is weakly $M$-regular and $y$ is weakly regular on $M/(x)M$. The corresponding
+equivalence holds for regularity. If $N$ is an $R$-flat $S$-module for a ring
+map $R\to S$, a weakly $M$-regular sequence remains weakly regular on
+$M\otimes_R N$, both as an $R$-sequence and through its image in $S$. It is
+regular on that module if the final quotient is nonzero. If $N$ is faithfully
+flat over $R$, both kinds of regularity are reflected. In particular, for a
+finite module $M$ and a prime $\mathfrak p$ containing $(x)$ with
+$M_{\mathfrak p}\ne0$, an $M$-regular sequence remains regular on
+$M_{\mathfrak p}$.
+\end{proposition}
+\begin{proof}\mgWork{078}
+The successive quotients for the concatenation agree with the quotients
+for $x$ followed by those for $y$ on $M/(x)M$.
+\mgWork{069}Give the tensor product its $S$-action by $s(m\otimes n)=m\otimes sn$. For scalar extension, right exactness identifies the intermediate
+quotient with $(M/I_jM)\otimes_R N$, and multiplication by $x_{j+1}$
+is the tensor of the original multiplication map. Flatness preserves
+its injectivity. Under faithful flatness, the kernel before tensoring
+vanishes if it vanishes after tensoring, and so does the final quotient.
+For the prime assertion, $R_{\mathfrak p}$ is flat and the final
+quotient is nonzero by Nakayama's lemma, since the images of all $x_i$
+lie in the maximal ideal of $R_{\mathfrak p}$.
+\end{proof}
+
+\mgSet{\mgFlag{128}\mgRule Order matters outside a local ring}
+\mgWork{128}The order cannot in general be changed. In $R=k[X,Y,Z]$ over a field, the
+list $X,Y(1-X),Z(1-X)$ is regular by reduction modulo $X$. For the order
+$Y(1-X),Z(1-X),X$, the class of $Y$ modulo $Y(1-X)$ is nonzero and is
+killed by $Z(1-X)$. Nonvanishing follows by evaluation at $X=1$.
+
+\section{Construction and comparison maps}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[The Koszul complex]\label{res:RK-03}\mgFlag{129}\mgRule
+For a linear map $u:E\to R$ from an $R$-module, the Koszul complex
+$K(u)$ has degree $q$ term $\bigwedge^q_R E$, in degrees $q\ge0$.
+The differential is the contraction
+\[
+ d(e_1\wedge\cdots\wedge e_q)
+ =\sum_{i=1}^q(-1)^{i-1}u(e_i)\,
+     e_1\wedge\cdots\wedge\widehat{e_i}\wedge\cdots\wedge e_q.
+\]
+For a list $x=(x_1,\ldots,x_r)$, write $K(x)$ for the case
+$E=R^r$ and $u(e_i)=x_i$, where $e_i$ is the $i$th standard basis
+vector. Write $K(x;M)=K(x)\otimes_R M$ and $H_q(x;M)$ for its
+homology. For the empty list the complex consists of $M$ in degree zero.
+\end{definition}
+
+\mgWork{129}The formula is multilinear and alternating. If two arguments agree,
+the two summands that remove one of the equal arguments cancel, while
+the others contain both. The alternating exterior identities are thus
+valid even in characteristic two. In $d^2$, the two ways to delete
+two positions have opposite signs and the same scalar coefficient,
+so $d^2=0$. Splitting the deletion sum at the boundary between a
+$p$-fold wedge and the next wedge gives
+$d(a\wedge b)=da\wedge b+(-1)^p a\wedge db$. In the finite free case
+$K_q(x)$ has the basis of increasing $q$-fold wedges, with
+$\binom rq$ basis elements, and $H_0(x;M)=M/(x)M$.
+Indeed the exterior relations put each wedge into increasing
+order or make it zero. For each increasing index set, the
+determinant of the corresponding coordinate rows of $q$ vectors
+is alternating and takes value one on the chosen wedge and
+zero on the others. These functionals prove independence.
+For $q>r$ there are no such wedges. The degree-zero term with
+coefficients is $M$ and its incoming image is $\sum_i x_i M$,
+zero for the empty list.
+
+\mgSet{\mgFlag{130}\mgRule Koszul maps\\*\mgFlag{131}\mgRule Koszul base change}
+\begin{proposition}[Functoriality and change of coordinates]\label{res:RK-04}
+%
+If $u'\colon E'\to R$ and $\phi\colon E\to E'$ satisfy $u'\phi=u$,
+the exterior powers of $\phi$ give a chain map $K(u)\to K(u')$.
+These maps respect identities and composition. For every ring map $R\to S$,
+there is a natural comparison $S\otimes_R K(u)\simeq K(S\otimes_R u)$.
+In particular permutations and invertible linear changes of a
+generating list give isomorphic Koszul complexes. Flat base change
+also commutes with Koszul homology with coefficients.
+\end{proposition}
+\begin{proof}\mgWork{130}
+Apply the relation $u'\phi=u$ term by term in the contraction sum to verify the chain-map identity.
+\mgWork{131}Extension of scalars sends
+$s\otimes(e_1\wedge\cdots\wedge e_q)$ to
+$s(1\otimes e_1)\wedge\cdots\wedge(1\otimes e_q)$, with the
+scalar multiplying the entire wedge. Its inverse sends
+$\bigwedge_i(s_i\otimes e_i)$ to
+$(\prod_i s_i)\otimes\bigwedge_i e_i$. The formula is balanced
+in each pair and extends multilinearly. It is alternating by
+expanding two equal sums, cancelling the mixed terms in pairs
+and killing repeated pure terms. Thus it descends to exterior
+powers. The maps are inverse on generators, with the identity
+on scalars in degree zero. They commute with contraction and
+with applying $\phi$ to every vector. No flatness is needed
+here. A change of basis $\phi$ and its inverse give inverse chain maps:
+for lists $x,y$ the condition is $x_i=\sum_j\phi_{ji}y_j$. In
+degree $q$ with coefficients the map is
+$(\bigwedge^q\phi)\otimes 1_M$, including for a permutation.
+By tensor associativity the scalar comparison also gives
+$S\otimes_R K(x;M)\simeq K(x_S;S\otimes_R M)$, where $x_S$ is
+the image list.
+For flat extension, tensoring also preserves the kernels,
+images and their quotients that compute homology. All these
+maps commute with coefficient homomorphisms.
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{132}\mgRule Tensor product of Koszul complexes\\*\mgFlag{133}\mgRule Appending one element}
+\begin{proposition}[Direct sums, the cone, and its exact sequence]\label{res:RK-05}
+%
+The complex for $u\oplus v:E\oplus F\to R$ is the tensor product of
+the complexes for $u$ and $v$, with the total differential
+$d(a\otimes b)=da\otimes b+(-1)^{\deg a}a\otimes db$. If $y$ is
+appended to a list $x$, $K(x,y;M)$ is the mapping cone of multiplication
+by $y$ on $C=K(x;M)$. In particular there is a natural long exact
+sequence with segment
+\[
+ H_q(C)\xrightarrow{y}H_q(C)\longrightarrow H_q(x,y;M)
+ \longrightarrow H_{q-1}(C)\xrightarrow{y}H_{q-1}(C).
+\]
+\end{proposition}
+\begin{proof}\mgWork{132}
+Exterior multiplication identifies the tensor product of the two
+exterior algebras, with the graded product, with the exterior algebra
+of the direct sum. To see invertibility, send $e\in E$ and $f\in F$
+to their degree-one images in the tensor product. Their sum for
+$(e,f)$ has square zero, by the exterior relations and the sign in the
+graded product. The universal extension to the exterior algebra is
+inverse on both sets of generators. Both directions commute with maps on the two summands since they do so on generators. The contraction derivation gives
+the asserted tensor differential.
+
+\mgWork{133}For one appended vector $e$ use $a+e\wedge b$ to identify degree $q$
+with $C_q\oplus C_{q-1}$. Its boundary is
+$(da+yb,-db)$. The first summand is the subcomplex $C$, and the
+quotient is the degree shift with sign $-d$. The projection on homology sends a cone cycle $(a,b)$ to the class
+of $b$, since $db=0$ and cone boundaries project to boundaries.
+The connecting map sends the class of a cycle $b$ to the class of $yb$, by taking
+the boundary of the lift $(0,b)$. Thus the homology sequence of this
+short exact sequence gives the stated signs.
+Negative degrees are zero. In degree zero the sequence ends in
+$H_0(C)\xrightarrow{y} H_0(C)\to H_0(x,y;M)\to0$.
+Coefficient maps act on both coordinates and commute with the
+inclusion, projection and connecting map.
+\end{proof}
+
+\mgSet{\mgFlag{134}\mgRule A contracting homotopy for multiplication\\*\mgFlag{135}\mgRule Adjoining redundant generators}
+\begin{proposition}[Homotopies and redundant generators]\label{res:RK-06}
+Multiplication by every element of $I=(x)$ is homotopic to zero on
+$K(x;M)$. The ideal $I$ annihilates its homology and its Koszul
+cohomology with coefficients. If $I=R$ the complex is contractible.
+Appending $s$ redundant elements of $I$ gives an isomorphism of
+complexes with $K(x;M)\otimes_R\bigwedge^\bullet R^s$, where the
+second differential is zero. In particular, for $M/IM\ne0$ the
+quantity $r-\max\{q:H_q(x;M)\ne0\}$ depends only on $I$ and $M$.
+\end{proposition}
+\begin{proof}\mgWork{134}
+For $a=\sum_i b_ix_i$ let $h$ wedge on the left by
+$\sum_i b_i e_i$ in $K(x)$. The product rule gives
+$dh+hd=a\,\mathrm{id}$. Tensoring with $M$ gives the chain
+homotopy with coefficients. On the cochains
+$\operatorname{Hom}_R(K_q(x),M)$, whose differential is
+precomposition by $d$, precomposition by $h$ gives the same
+identity in cochain degrees. Taking $a=1$ contracts the
+complex.
+%
+%
+\mgWork{135}For one extra coordinate $a$, replace its basis vector
+by $e_{r+1}-\sum_i b_ie_i$. This is an invertible change of basis
+and the new coordinate has value zero. Do this for each extra
+coordinate and apply the tensor description. If $M/IM\ne0$, a highest nonzero homology degree exists by
+degree zero and the bound $r$. The zero-differential exterior complex
+is finite free in each degree and has a single basis vector in degree $s$, so adding $s$
+coordinates increases the highest nonzero degree by exactly $s$.
+Given two generating lists, append the second to the first and appeal
+to the coordinate permutation isomorphism to compare in either order.
+\end{proof}
+
+\section{Acyclicity and its converse}
+
+\mgSet{\mgFlag{136}\mgRule Acyclicity of a weakly regular list\\*\mgFlag{137}\mgRule The Koszul resolution and Tor}
+\begin{theorem}[The Koszul resolution]\label{res:RK-07}
+If $x$ is weakly $M$-regular, then $H_q(x;M)=0$ for $q>0$.
+If $x$ is $R$-regular, $K(x)$ augmented to $R/(x)$ is a finite free
+resolution of length $r$. It follows that for every $M$,
+\[
+ H_q(x;M)\simeq \operatorname{Tor}_q^R(R/(x),M).
+\]
+In particular a list regular on $R$ and weakly regular on $M$
+has zero higher Tor on this pair.
+\end{theorem}
+\begin{proof}\mgWork{136}
+Induct on the length. For the preceding list, the only remaining
+homology is its degree-zero quotient. In the long exact sequence of
+\ref{res:RK-05}, the sole possible positive homology is degree one,
+the kernel of the next multiplication map on that quotient. It is zero by weak regularity.
+\mgWork{137}The augmentation onto the final quotient
+then gives the claimed finite free resolution for $M=R$, using the
+basis in \ref{res:RK-03}. Tensor this resolution with $M$ to compute Tor. Keeping the augmented resolution fixed, a coefficient map $f$ acts by $1\otimes f$ in every degree, so this computation is natural in $M$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[The degree-one converse]\label{res:RK-08}\mgFlag{138}\mgRule
+Suppose $R$ is Noetherian, $M$ is finite, and the entries of $x$
+lie in the Jacobson radical of $R$. If $H_1(x;M)=0$, then $x$ is
+weakly $M$-regular. If $M\ne0$, it is $M$-regular. Hence for a
+nonzero finite module over a Noetherian local ring and a list in
+the maximal ideal, regularity, acyclicity in all positive degrees,
+and $H_1(x;M)=0$ are equivalent.
+\end{theorem}
+\begin{proof}\mgWork{138}
+Let $x=(x',y)$ and $C=K(x';M)$. The long exact sequence shows that
+multiplication by $y$ is surjective on $H_1(C)$ and injective on
+$H_0(C)$. The group $H_1(C)$ is finite, as a subquotient of a
+finite module over a Noetherian ring. Nakayama gives $H_1(C)=0$.
+Induction supplies weak regularity of $x'$, and the injection on
+$H_0(C)=M/(x')M$ is the last condition. If $M\ne0$, Nakayama
+also gives $M/(x)M\ne0$. The other implications follow from
+\ref{res:RK-07} and the positive-degree condition itself.
+\end{proof}
+
+\mgSet{\mgFlag{080}\mgRule Products in a regular sequence\\*\mgFlag{139}\mgRule Permutations, powers and minimality}
+\begin{proposition}[Permutations, positive powers, and local generators]\label{res:RK-09}
+%
+For a nonzero finite module over a Noetherian local ring, every
+permutation of a regular sequence in the maximal ideal is regular.
+If $x$ is weakly $M$-regular over an arbitrary ring, replacing its
+entries by positive powers preserves weak regularity, and preserves
+regularity when the original list was regular. More generally,
+if a list remains weakly regular after replacing one coordinate
+$a$ by $b$, then the list with that coordinate $ab$ is weakly
+regular. If both given lists are regular, the product list is regular.
+In the Noetherian
+local case, every regular list in the maximal ideal is a minimal
+generating list of its ideal, and every other minimal generating
+list of that ideal is regular on the same module.
+\end{proposition}
+\begin{proof}\mgWork{139}
+Permutation preserves $H_1$ by \ref{res:RK-04}, and the local converse applies.
+\mgWork{080}For the product statement let $L$ be the quotient
+of $M$ by the fixed prefix. Multiplication by $a$ and by $b$ on $L$
+are injective, as is multiplication by $ab$. The exact sequence
+\[
+ 0\longrightarrow L/aL\xrightarrow{\ b\ }L/abL
+   \longrightarrow L/bL\longrightarrow0
+\]
+is injective on the left because $b$ acts injectively on $L$.
+An element of the middle term mapping to zero on the right is
+represented by $b\ell$, so it is in the image. The remaining suffix
+is weakly regular on the outer terms. It is therefore weakly regular
+on the middle by the extension argument in \ref{res:RK-12}.
+The new ideal is contained in both old ideals, so a nonzero final
+quotient remains nonzero. Iterating products with $a$ gives the
+positive powers, and the procedure applies to each coordinate.
+
+In the local case, a redundant generator could be put last by
+permutation. Its multiplication would be zero on the nonzero
+preceding quotient, which is impossible. Two minimal generating
+lists of the same ideal both reduce to bases of
+$I/\mathfrak m I=\kappa\otimes_R I$, where $\kappa=R/\mathfrak m$,
+by Nakayama. Indeed their residues $1\otimes x_i$ span and a
+dependence would allow one generator to be deleted. Thus the lists
+have equal length. Write $x_i=\sum_j A_{ji}y_j$ for the two lists. Reduction of that matrix is invertible, so its
+determinant is a unit over the local ring. Apply \ref{res:RK-04}
+and \ref{res:RK-08} to transport regularity.
+\end{proof}
+
+\section{Duality and the ideal filtration}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Self-duality and coefficient cohomology]\label{res:RK-10}\mgFlag{140}\mgRule
+%
+Let $E=R^r$, let $D=\bigwedge^r E$, and give
+$\operatorname{Hom}_R(K(x),M)$ the cochain differential
+$\delta(f)=f\circ d$. There is an identification of cochain
+complexes
+\[
+ \operatorname{Hom}_R(K(x),M)^q
+ \simeq K_{r-q}(x;M\otimes_R D^\vee),\qquad
+ D^\vee=\operatorname{Hom}_R(D,R),
+\]
+where the differential on the reversed indexing is $d$ and both
+sides vanish for $q>r$.
+After orienting $E$ by its ordered basis this identifies Koszul
+cohomology $H^q(x;M)$ with $H_{r-q}(x;M)$. For a regular
+sequence on $R$ the cochain complex computes
+$\operatorname{Ext}_R^q(R/I,M)$. In particular for $M=R$ the
+Ext groups vanish except in degree $r$, where the orientation
+identifies the Ext group with $R/I$.
+\end{proposition}
+\begin{proof}\mgWork{140}
+Exterior multiplication into $D$ pairs every increasing basis
+wedge with its unique complementary wedge, with coefficient $1$
+or $-1$. Thus it is perfect, giving the required module identifications
+after applying $D^\vee$ and $M$. For $w$ of degree $q+1$ and
+$v$ of degree $r-q$, the wedge $w\wedge v$ has degree $r+1$
+and is zero. Consequently
+$(dw)\wedge v=(-1)^q w\wedge dv$. The pairing taking $v$ to
+the map $w\mapsto (-1)^{q(q-1)/2}w\wedge v$ in degree $q$,
+with evaluation in $M$ after applying $D^\vee$, therefore
+commutes with the differentials. The ordered basis trivializes
+$D$. For every ideal $I$, resolving $R/I$ and then taking cohomology
+of $\operatorname{Hom}_R(-,M)$ gives ordinary Ext. Equivalently,
+one can left derive this contravariant functor with values in the
+opposite category and then pass back, since kernels and cokernels
+are exchanged. The Ext assertions follow by applying $\operatorname{Hom}_R(-,M)$
+to the resolution in \ref{res:RK-07} and, for $M=R$, using its
+homology.
+\end{proof}
+
+\mgSet{\mgFlag{141}\mgRule The graded comparison map\\*\mgFlag{142}\mgRule The graded module of a regular list\\*\mgFlag{143}\mgRule The separated converse}
+\begin{theorem}[Rees's associated graded description]\label{res:RK-11}
+Put $I=(x_1,\ldots,x_r)$ and define
+$\operatorname{gr}_I M=\bigoplus_{n\ge0} I^nM/I^{n+1}M$.
+\mgWork{141}Evaluation of the variables at the classes of the $x_i$ gives
+a graded surjection
+\[
+ (M/IM)[X_1,\ldots,X_r]\longrightarrow\operatorname{gr}_I M
+\]
+of $(R/I)[X_1,\ldots,X_r]$-modules. If $x$ is weakly
+$M$-regular, this map is an isomorphism. For a weakly
+$R$-regular list and $M=R$ it is an isomorphism of graded
+algebras. In particular an $R$-regular sequence gives an
+$R/I$-basis of $I/I^2$ consisting of the classes of the $x_i$.
+%
+%
+%
+
+Call the list \emph{$M$-quasi-regular} if the graded map is an
+isomorphism and $M/IM\ne0$. If each of
+$M,M/x_1M,\ldots,M/(x_1,\ldots,x_{r-1})M$ is $I$-adically
+separated, quasi-regularity implies regularity. In particular
+when $R$ is Noetherian local, $M\ne0$ is finite, and $I$ lies
+in the maximal ideal, it is equivalent to the conditions in
+\ref{res:RK-08}.
+\end{theorem}
+\begin{proof}
+Put $P=(R/I)[X_1,\ldots,X_r]$. The source is
+$P\otimes_{R/I}(M/IM)$, a direct sum of copies of $M/IM$
+indexed by monomials. On the target, the quotient of
+$\bigoplus_{n\ge0}I^nM T^n$ by its multiple by $I$ has degree
+$n$ component $I^nM/I^{n+1}M$. Each class is a unique finite sum of homogeneous components, with
+$[m]$ in degree $n$ represented by $mT^n$. Thus for every ideal
+$I$ the degree-zero coefficient map $\iota:M/IM\to\operatorname{gr}_I M$
+is injective. Send $X^\alpha\otimes\bar m$ to the class
+of $x^\alpha m$ in degree $|\alpha|$. A change of lift adds
+an element of $I^{|\alpha|+1}M$. All degree-$n$ classes are
+sums of such images with $|\alpha|=n$, since the corresponding
+products generate $I^n$. Adding exponents under multiplication proves compatibility with the
+action through the ring comparison $\rho:X_i\mapsto[x_i]$.
+Explicitly $p\otimes\bar m$ maps to $\rho(p)\iota(\bar m)$, and
+on a finite homogeneous sum we obtain the class of the sum of its
+evaluations.
+For $M=R$, identifying $p\otimes\bar a$ with $\bar a p$ gives
+the same map to the graded ring, preserving products and $1$.
+If the comparison is bijective it also reflects homogeneity,
+by injectivity on every other degree. For the empty list it
+is the identity in degree zero and quasi-regularity means
+$M\ne0$. For the zero module, including all modules over the
+zero ring, the comparison is bijective but $M/IM=0$.
+%
+%
+%
+%
+%
+%
+
+\leavevmode\mgWork{142}For injectivity, induct on $r$. The case $r=0$ is the trivial
+filtration. Set $a=x_r$ and $J=(x_1,\ldots,x_{r-1})$. The induction
+hypothesis identifies $\operatorname{gr}_J M$ with a polynomial
+module over $M/JM$. Multiplication by $a$ is injective on $M/JM$
+by weak regularity and hence on every homogeneous component of
+$\operatorname{gr}_J M$. Thus it is injective on $M/J^nM$ for every
+$n\ge1$. To see this, if $am\in J^nM$, then injectivity modulo $JM$
+first gives $m\in JM$. For $i<n$, injectivity on
+$J^iM/J^{i+1}M$ takes $m\in J^iM$ to $m\in J^{i+1}M$.
+
+Now induct on the degree $n$ of a homogeneous relation $F$ with
+$F(x)\in I^{n+1}M$. When $n=0$ this just says its single coefficient
+is in $IM$. In any degree, express $F(x)$ by a homogeneous degree
+$n+1$ polynomial evaluated at $x$. Write that polynomial as
+$\sum_i X_iG_i$ and subtract $\sum_i x_iG_i$ from $F$.
+This changes each coefficient by an element of $IM$ and reduces
+to $F(x)=0$. Write $F=G+X_rH$, with $G$ in the first $r-1$
+variables. Then $aH(x)=-G(x)\in J^nM$. The preceding injection
+gives $H(x)\in J^nM\subseteq I^nM$, so induction on degree
+shows that all coefficients of $H$ lie in $IM$. Choose a
+homogeneous polynomial $H'$ of degree $n$ in the first $r-1$
+variables evaluating to $H(x)$, using $H(x)\in J^nM$.
+Now $G+aH'$ evaluates to zero on the prefix. Induction on
+length puts its coefficients in $JM$, so the coefficients of
+$G$ lie in $IM$. This proves the graded isomorphism.
+Its degree-one component gives the conormal basis assertion.
+
+\leavevmode\mgWork{143}\ignorespaces Conversely, suppose $x$ is quasi-regular. For a nonempty list, multiplication by the degree-one initial form
+$[x_1]\in I/I^2$ on the graded module is multiplication by the indeterminate $X_1$ under the graded identification. It is injective. If
+$x_1m=0$ in $M$, then degree-by-degree injectivity implies
+$m\in I^nM$ for every $n$, and separatedness gives $m=0$.
+For $n\ge1$, the same argument stopped in degree $n-1$ gives
+$x_1M\cap I^nM=x_1I^{n-1}M$: if $x_1m\in I^nM$, apply
+injectivity in degrees $0$ through $n-2$ to conclude
+$m\in I^{n-1}M$. The degree-$n$ kernel of the map to
+$\operatorname{gr}_I(M/x_1M)$ is consequently the image of
+$I^{n+1}M+x_1 I^{n-1}M$ in $I^nM/I^{n+1}M$, precisely the
+degree-$n$ image of $X_1$. In degree zero the kernel is zero.
+Thus the graded module of the quotient is the polynomial
+module with $X_1$ removed. The remaining list is quasi-regular
+there, with the same nonzero final quotient. Induct on length
+using the stated separatedness of the successive modules.
+In the Noetherian local case this separatedness follows from
+Krull intersection \cite[unit 085]{p103}.
+\end{proof}
+
+\mgSet{\mgFlag{144}\mgRule A conormal basis}
+\mgWork{144}For any surjection $P\twoheadrightarrow B=P/I$ as in
+\ref{res:KD-11} whose kernel is generated by a $P$-regular sequence,
+\ref{res:RK-11} proves that the displayed relation classes are
+a $B$-basis of the conormal term. It does not assert injectivity of the
+conormal map. For example, over any field $k$ the regular element $X^2$ of $k[X]$ gives
+the nonzero conormal class of $X^2$ for $k\to k[X]/(X^2)$, whose
+image is $2X\,dX$. Even when $2$ is invertible, multiplying that
+class by the nonzero element $\bar X$ kills its image without
+killing the class. Thus regular relations alone do not give the
+split criterion of \ref{res:FL-07}.
+
+\mgSet{\mgFlag{079}\mgRule Reduction of exact complexes\\*\mgFlag{145}\mgRule Exact sequences of coefficients}
+\begin{proposition}[Exactness with coefficients and reduction]\label{res:RK-12}
+%
+A short exact sequence of coefficient modules induces a short exact
+sequence of Koszul complexes and hence long exact Koszul homology
+and cohomology sequences. If a list is weakly regular on every
+term of an exact complex, quotienting every term by the generated
+ideal gives an exact complex. For a short exact sequence
+$0\to L\to M\to N\to0$, weak regularity on the two outer
+modules implies weak regularity on the middle.
+\end{proposition}
+\begin{proof}\mgWork{145}
+A coefficient map $f$ acts by $1\otimes f$ on chains and by
+postcomposition with $f$ on cochains. Each $K_q(x)$ is finite free, so tensoring and applying
+$\operatorname{Hom}_R(K_q(x),-)$ are exact on coefficient sequences.
+Write $H_q(M)$ and $H^q(M)$ for the two groups with the list
+fixed. The short exact sequences of complexes yield the segments
+\[
+ \begin{aligned}
+ H_q(L)&\to H_q(M)\to H_q(N)\to H_{q-1}(L)\to H_{q-1}(M),\\
+ H^q(L)&\to H^q(M)\to H^q(N)\to H^{q+1}(L)\to H^{q+1}(M).
+ \end{aligned}
+\]
+At degree zero $H_0(M)\to H_0(N)$ is onto and
+$H^0(L)\to H^0(M)$ is injective. The connecting maps lift a
+cycle to the middle complex and take the class of its differential
+in the left complex. A morphism of short exact sequences carries
+these choices to valid choices, proving naturality.
+\mgWork{079}If one element acts injectively in every degree of an exact complex,
+multiplication by it gives a short exact sequence of complexes with
+quotient the reduced complex. The first two complexes have zero
+homology, so the third does as well. Repeat at each stage of a
+list, using injectivity on the reduced modules.
+For the last assertion, in the short exact sequence an element of
+the middle module killed by the first entry has image zero on the
+right and then preimage zero on the left. Quotienting by the first
+entry keeps the sequence exact on the left since the right module
+has no kernel for that multiplication. The same argument
+iterates along the list.
+\end{proof}
+
+\mgSet{\mgFlag{146}\mgRule The coordinate sequence\\*\mgFlag{147}\mgRule Koszul homology of the dual numbers\\*\mgFlag{148}\mgRule An acyclic list in the wrong order}
+\mgWork{146}\begin{example}[Calculations and boundary cases]\label{res:RK-13}
+For a nonzero ring $A$, the variables $X_1,\ldots,X_r$ form
+a regular sequence in $R=A[X_1,\ldots,X_r]$. The successive
+quotients are polynomial rings in the remaining variables,
+in which the next variable is injective on coefficients. The Koszul complex resolves $A$ as an $R$-module with augmentation given by evaluation at zero. If one also uses $A$ as
+the coefficient module, all variables act as zero and
+$H_q(x;A)=\bigwedge_A^q A^r$.
+
+\mgWork{147}For any ring $R$ a singleton $(a)$ has complex $R\xrightarrow{a}R$
+in degrees one and zero by the standard bases. For a field $k$ put
+$R=k[X]/(X^2)\simeq k[\epsilon]/(\epsilon^2)$ via $\bar X\mapsto\epsilon$
+and take $x=(\epsilon)$. The only differential sends
+$a+b\epsilon$ to $a\epsilon$. Its kernel $(\epsilon)$ is
+nonzero, and its cokernel is $k$ with the quotient action.
+Thus a nonzero nilpotent can give positive Koszul homology.
+For a sequence containing a unit in any position the whole complex is contractible by \ref{res:RK-06}.
+%
+%
+%
+%
+\mgWork{148}A sequence with
+$I$ proper whose Koszul complex is acyclic in positive degrees
+need not be regular in its given order outside the local
+hypotheses. Use the two orderings of the polynomial-ring example
+following \ref{res:RK-02} and apply \ref{res:RK-04} and
+\ref{res:RK-07}.
+\end{example}
+
+\mgSet{\mgFlag{149}\mgRule Top homology and annihilators\\*\mgFlag{150}\mgRule Successive regular reductions}
+\begin{proposition}[Top homology and a regular element in the ideal]\label{res:RK-14}
+%
+The ordered basis identifies $H_r(x;M)$ with $0:_M I$ and
+$H^0(x;M)$ with $\operatorname{Hom}_R(R/I,M)$.
+If $y\in I$ acts injectively on $M$, there are short exact
+sequences
+\[
+ 0\longrightarrow H_q(x;M)\longrightarrow H_q(x;M/yM)
+   \longrightarrow H_{q-1}(x;M)\longrightarrow0.
+\]
+Here homology outside degrees $0,\ldots,r$ is zero. More generally,
+if $M/IM\ne0$ and $y_1,\ldots,y_s\in I$ is an $M$-regular sequence,
+then $s\le r$,
+$H_q(x;M)=0$ for $q>r-s$, and
+\[
+ H_{r-s}(x;M)\simeq
+ 0:_{\,M/(y_1,\ldots,y_s)M}I.
+\]
+\end{proposition}
+\begin{proof}\mgWork{149}
+The differential in degree $r$ has components multiplication
+by each $x_i$, with signs, and there is no incoming boundary.
+The kernel is $0:_M I$, via the coefficient of the ordered top wedge. For $r=0$ this is $M$. Dually the
+degree-zero cochain cycles are the maps from $R$ annihilating $I$,
+which gives the stated Hom group by factoring through $R/I$,
+preserving the value at $1$. For an injective multiplication
+by $y$, apply \ref{res:RK-12} to
+$0\to M\xrightarrow{y}M\to M/yM\to0$. Both homology maps
+labelled $y$ vanish by \ref{res:RK-06}, giving the short exact sequences, with reduction an isomorphism
+in degree zero. Reduction and the connecting map commute with all
+coefficient maps between such sequences by naturality in
+\ref{res:RK-12}, independently of whether $y$ lies in $I$.
+
+\mgWork{150}Put $M_i=M/(y_1,\ldots,y_i)M$. All degree-zero groups are
+$M/IM\ne0$. If the highest nonzero degree for $M_i$ is $h_i$,
+the short exact sequences give vanishing above $h_i+1$ for
+$M_{i+1}$ and a connecting isomorphism from its group in degree
+$h_i+1$ to the old group in degree $h_i$. Thus $h_i=h_0+i$ and
+$h_0+s\le r$, proving both bounds. Since $h_i\le r-s+i$, the
+same short exact sequences give isomorphisms
+\[
+ H_{r-s+i+1}(x;M_{i+1})\longrightarrow H_{r-s+i}(x;M_i)
+ \qquad(0\le i<s)
+\]
+even when both groups vanish. Invert their composite and use
+the top-group formula on $M_s$. For $s=0$ the composite is
+the identity.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\mgSet{\mgFlag{151}\mgRule Products and first homology\\*\mgFlag{152}\mgRule First homology and the graded module}
+\begin{proposition}[Degree-one acyclicity and the graded filtration]\label{res:RK-15}
+%
+Over an arbitrary ring, if $H_1(x;M)=0$ then the graded map in
+\ref{res:RK-11} is an isomorphism. No separation or finiteness
+hypothesis is needed for this direction. Both degree-one acyclicity
+and acyclicity in all positive degrees are preserved under replacing
+a coordinate by a positive power. More generally they are preserved
+under multiplying two possible values of a fixed coordinate, provided
+both resulting lists before multiplication satisfy the same acyclicity.
+\end{proposition}
+\begin{proof}\mgWork{151}
+After a common permutation we may put the coordinate last. Let
+$C$ be the coefficient Koszul complex of the fixed prefix. Use the
+cone signs in \ref{res:RK-05}. In any degree $q$, suppose that the
+cones of multiplication by $a$ and $b$ have zero $q$th homology.
+A cycle $(u,v)$ in the cone of $ab$ gives the cycle $(u,av)$ in the
+cone of $b$. Write $(u,av)=(dw+bz,-dz)$.
+Subtract the boundary $(dw,0)$ from $(u,v)$ to get $(bz,v)$.
+The pair $(z,v)$ is a cycle in the cone of $a$, since
+$dz+av=0$ and $dv=0$. Its expression as a boundary
+$(dW+aZ,-dZ)$ makes $(bz,v)$ the boundary of $(bW,Z)$
+in the cone of $ab$. This proves the product assertion in each
+degree. Iteration and permutation give the assertion about powers, with independent positive exponents in all positions.
+
+\mgWork{152}Now take a homogeneous degree-$n$ polynomial $F$ in the variables
+$X_i$ with coefficients in $M$ and $F(x)\in I^{n+1}M$.
+We may assume $r,n\ge1$ since the empty list and degree zero
+are immediate. Set $a=x_r$ and consider the coefficient $m$ of
+$X_r^n$. Modulo $\sum_{i<r} x_iM$, the evaluation $F(x)$ is
+$a^nm$, while every element of $I^{n+1}M$ is represented by
+$a^{n+1}m'$ modulo that same submodule. Their difference gives a
+relation on the list $(x_1,\ldots,x_{r-1},a^n)$ with last
+coefficient $m-am'$. This list is acyclic in degree one by the
+power assertion. The relation is therefore a Koszul boundary.
+The last coordinate of such a boundary belongs to
+$\sum_{i<r}x_iM$, by the formula for $d(e_i\wedge e_r)$.
+Consequently $m\in IM$.
+
+To detect every coefficient, extend scalars to
+$S=R[t_1,\ldots,t_r,t_r^{-1}]$. This ring is free as an $R$-module
+with its Laurent monomials as basis, so the base-change comparison
+in \ref{res:RK-04} preserves degree-one acyclicity.
+Use the invertible change of coordinates
+\[
+ g_r=x_r/t_r,\qquad g_i=x_i-t_i g_r\quad(1\le i<r).
+\]
+In terms of the $g_i$, the coefficient of the pure power $g_r^n$
+in the expression for $F(x)$ is $\sum_{|\alpha|=n}m_\alpha t^\alpha$.
+The ideal generated by $g$ is $IS$. The pure-power argument just
+proved places this coefficient in $I(M\otimes_R S)$. Independence
+of the Laurent monomials after passing to $M/IM$ gives
+$m_\alpha\in IM$ for each $\alpha$. This is injectivity of the
+graded map in \ref{res:RK-11}.
+\end{proof}

@@ -15,7 +15,7 @@ MathGenome 是一座可查阅、可核验的数学知识库，收录用 Lean 形
 
 [Explore MathGenome](https://mathgenome.org).
 
-In v0.56.0, the [four new volumes on analysis and differential equations](docs/ANALYSIS-EQUATIONS.md) connect 747 entries to 2,353 Lean declarations. [Download the four books](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.56.0/MathGenome-Analysis-Equations-Notes-v0.56.0.zip) with their LaTeX sources and maps from the text to Lean.
+[MathGenome v0.57.0](docs/JOINT-057.md) adds nine volumes on analysis and geometry and updates 42 earlier volumes. The new books link 1,582 results and supporting steps to 4,653 Lean declarations. [Download the lecture notes and sources](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.57.0/MathGenome-Joint-Notes-v0.57.0.zip).
 
 ## Library
 
@@ -82,6 +82,10 @@ In v0.56.0, the [four new volumes on analysis and differential equations](docs/A
 | Differential topology, homotopy, fiber bundles and characteristic classes | `MathGenome.DifferentialTopologyHomotopyBundles` |
 | Mathematical structures, order, sets, models and categories | `MathGenome.FoundationsStructuresOrderSetsModelsCategories` |
 | Real and complex analysis, partial and ordinary differential equations | `MathGenome.AnalysisRealComplexPDEODE` |
+| Approximation, special functions, asymptotics, microlocal analysis and integral transforms | `MathGenome.AnalysisApproximationSpecialAsymptoticMicrolocalTransforms` |
+| Geometric measure theory, optimal transport and convex geometry | `MathGenome.PC2GeometryTransportA056` |
+| Additional results for earlier lectures | `MathGenome.NotesSupplements057` |
+| Hilbert triples and Jacobi fields | `MathGenome.Review057` |
 
 The [lecture notes index](docs/NOTES.md) links the PDF and LaTeX sources for each
 subject. The [revised notes edition registry](docs/notes-revisions/v0.13.0/index.json)
@@ -94,8 +98,8 @@ declaration from the repository root with Python 3:
 python tools/search.py Brouwer
 ```
 
-For full declaration search, download `mathgenome-v0.56.0-declarations.zip`
-from the [v0.56.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.56.0)
+For full declaration search, download `mathgenome-v0.57.0-declarations.zip`
+from the [v0.57.0 Release](https://github.com/Xuanxuan-Zhao/MathGenome/releases/tag/v0.57.0)
 and save it in `catalog/`. The search tool reads the ZIP directly.
 
 ```sh
@@ -126,10 +130,10 @@ dependencies.
 ## Use in a Lean project
 
 Use the same Lean toolchain and pin MathGenome to a release tag in your
-`lakefile.lean`. For v0.56.0, add this dependency and run `lake update`.
+`lakefile.lean`. For v0.57.0, add this dependency and run `lake update`.
 
 ```lean
-require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.56.0"
+require mathGenome from git "https://github.com/Xuanxuan-Zhao/MathGenome.git" @ "v0.57.0"
 ```
 
 Then import the subject you need.

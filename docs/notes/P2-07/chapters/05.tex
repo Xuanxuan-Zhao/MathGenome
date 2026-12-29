@@ -1,0 +1,260 @@
+\chapter{Maximal Inequalities and Upcrossings}
+
+\section{The finite-horizon weak maximal inequality}\label{p207:W26}
+
+On the horizon \(0,\ldots,n\) we require adaptation and
+integrability through \(n\), and the one-step conditional relation
+only at \(k<n\). Any such submartingale extends to all times by
+\(X_{k\wedge n}\). After \(n\), \(X_n\) remains measurable for the
+increasing fields and its conditional expectation is itself.
+The same extension works for a martingale, including when \(n=0\).
+Nonnegativity throughout this chapter may hold almost surely at
+each time, since a finite intersection gives one event of full
+probability on each horizon.
+
+\mgSet{\mgFlag{049}\mgRule A weak maximal inequality}
+\begin{theorem}[Doob's weak maximal inequality]
+Let \(X_0,\ldots,X_n\) be a real submartingale and put
+\(Z=\max_{0\le k\le n}X_k\). For every \(\lambda>0\),
+\[
+ \lambda\mathbb P(Z\ge\lambda)
+ \le \mathbb E[X_n1_{\{Z\ge\lambda\}}]
+ \le \mathbb E X_n^+.
+\]
+If \(X\) is nonnegative, the last term is \(\mathbb E X_n\).
+\end{theorem}
+\begin{proof}\mgWork{049}
+For each \(0\le k\le n\), let \(A_k\) be the event that \(k\)
+is the first time with \(X_k\ge\lambda\). It belongs to
+\(\mathcal F_k\), since it also tests only the values at times
+less than \(k\). The events are disjoint and have union
+\(\{Z\ge\lambda\}\). The two-time submartingale property gives
+\[
+ \lambda\mathbb P(A_k)
+ \le \mathbb E[X_k1_{A_k}]
+ \le \mathbb E[X_n1_{A_k}].
+\]
+Sum over \(k\). The final upper bound follows by comparing
+\(X_n1_{\{Z\ge\lambda\}}\) pointwise to \(X_n^+\).
+\end{proof}
+
+See \cite[Section 14.6]{Williams}, \cite[Theorem 9.16]{Kallenberg},
+and \cite[Theorem 4.4.2]{Durrett}.
+
+\section{The finite-horizon strong maximal inequality}\label{p207:W27}
+
+\mgSet{\mgFlag{050}\mgRule Doob's strong maximal bound}
+\begin{theorem}[Doob's strong \(L^p\) inequality]
+Let \(X_0,\ldots,X_n\) be a nonnegative real submartingale,
+\(1<p<\infty\), and \(X_n\in L^p\). Then
+\(Z=\max_{k\le n}X_k\) belongs to \(L^p\) and
+\[
+     \lVert Z\rVert_p\le \frac{p}{p-1}\lVert X_n\rVert_p .
+\]
+In particular, a real martingale \(M\) with \(M_n\in L^p\) satisfies
+the same bound with \(Z=\max_{k\le n}|M_k|\) and
+\(\lVert X_n\rVert_p\) replaced by \(\lVert M_n\rVert_p\).
+\end{theorem}
+\begin{proof}\mgWork{050}
+For \(k\le n\), \(0\le X_k\le \mathbb E[X_n\mid\mathcal F_k]\).
+Conditional Jensen for \(x\mapsto |x|^p\) gives
+\(\mathbb E X_k^p\le\mathbb E X_n^p\)
+\cite[unit 035]{P105}. Thus \(Z^p\) is integrable,
+since \(Z^p\le\sum_{k\le n}X_k^p\) almost surely.
+In real powers and the nonnegative integrations below we can use
+the positive parts as representatives, unchanged almost surely. On the
+common event of nonnegativity we have
+\(Z^p=\int_0^\infty p\lambda^{p-1}1_{\{Z\ge\lambda\}}\,d\lambda\).
+Use Tonelli and the localized inequality in
+Section~\ref{p207:W26}, and then Tonelli again, to get
+\begin{align*}
+ \mathbb E Z^p
+ &\le \int_0^\infty p\lambda^{p-2}
+                 \mathbb E[X_n1_{\{Z\ge\lambda\}}]\,d\lambda \\
+ &= \frac{p}{p-1}\mathbb E[X_n Z^{p-1}]\\
+ &\le \frac{p}{p-1}\lVert X_n\rVert_p\lVert Z\rVert_p^{p-1}.
+\end{align*}
+The integral at zero is finite for each finite \(Z\) because \(p>1\).
+If \(\lVert Z\rVert_p=0\) the claim holds, and otherwise division
+gives the bound. For a martingale, conditional Jensen for the
+absolute value makes \((|M_k|)\) a nonnegative submartingale.
+\end{proof}
+
+Compare \cite[Section 14.11]{Williams},
+\cite[Theorem 9.17]{Kallenberg}, and \cite[Theorem 4.4.4]{Durrett}.
+
+\section{The finite-horizon upcrossing inequality}\label{p207:W28}
+
+\mgSet{\mgFlag{051}\mgRule Counting completed upcrossings}
+Fix \(a<b\). For a real sequence \(x_0,\ldots,x_n\), an upcrossing
+of \([a,b]\) consists of a time at which \(x\le a\) followed by
+a strictly later time at which \(x\ge b\). The greedy count
+\(U_n(a,b)\) is computed by buying at the first available time
+at or below \(a\), selling at the first later time at or above
+\(b\), and repeating from the time after the sale. It counts
+only completed upcrossings, including a possible sale at \(n\).
+The empty list is allowed, so \(U_0(a,b)=0\).
+For a precise recursion put \(t_0=0\) and assign \(n+1\) to a
+missing time. For \(k\ge0\) let \(s_{k+1}\) be the first \(r\le n\)
+with \(x_r\le a\) and either \(k=0\) or \(r>t_k\).
+Let \(t_{k+1}\) be the first \(r\le n\) with \(r>s_{k+1}\) and
+\(x_r\ge b\). Once a search fails, all later times are \(n+1\).
+Thus \(m\le U_n(a,b)\) exactly when \(t_m\le n\), and the count
+depends only on the displayed prefix.
+
+\begin{lemma}\label{p207:greedy} {\small\sffamily\color{MGgreen}\mgSee{051}.}\enspace
+The greedy count equals the largest \(m\) admitting ordered
+pairs \(0\le s_1<t_1<s_2<t_2<\cdots<s_m<t_m\le n\) with
+\(x_{s_j}\le a\) and \(x_{t_j}\ge b\).
+\end{lemma}
+\begin{proof}\mgWork{051}
+Greedy times themselves satisfy the conditions. Given any
+ordered pairs, the first greedy buy is no later than \(s_1\)
+and the first greedy sale is no later than \(t_1\). If the
+greedy sale at step \(j\) is no later than \(t_j\), the next
+specified buy \(s_{j+1}\) remains available, so the next greedy
+buy and sale are no later than \(s_{j+1}\) and \(t_{j+1}\).
+Induction proves that the greedy algorithm completes at
+least as many pairs as the specified sequence.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Doob's upcrossing inequality]\label{p207:upcross}\mgFlag{052}\mgRule
+Let \(X\) be an integrable real submartingale. For the count
+along \(X_0,\ldots,X_n\),
+\begin{align*}
+ (b-a)\mathbb E U_n(a,b)
+  &\le \mathbb E[(X_n-a)^+]-\mathbb E[(X_0-a)^+]\\
+  &\le \mathbb E[(X_n-a)^+]+\mathbb E[(X_0-a)^-].
+\end{align*}
+\end{theorem}
+\begin{proof}\mgWork{052}
+The process \(Y_k=(X_k-a)^+\) is a nonnegative submartingale:
+conditional Jensen gives the first comparison to
+\((\mathbb E[X_{k+1}\mid\mathcal F_k]-a)^+\), and the increasing
+positive-part map and the submartingale inequality give the
+second comparison to \(Y_k\). Apply the greedy rule to \(Y\)
+with buy threshold \(0\) and sell threshold \(b-a\). These
+events are exactly the buy and sell events for \(X\).
+Let \(H_k=1\) if the rule holds a unit after processing time \(k\)
+and \(H_k=0\) otherwise. Its state depends measurably on the
+values through time \(k\), so \(H\) is predictable in the sense
+of Section~\ref{p207:W03}. The count is also \(\mathcal F_n\)-measurable,
+being determined by finitely many measurable tests. In fact
+adaptation alone suffices for this measurability, and
+\(2U_n\le n+1\) by the strict ordering of the pairs, so
+the count is integrable on every probability space.
+
+The gain \(\sum_{k<n}H_k(Y_{k+1}-Y_k)\) telescopes on each
+holding interval. Every completed interval earns at least
+\(b-a\) because its buy value is zero, and an interval open
+at the cutoff earns \(Y_n\ge0\). A buy made at \(n\) contributes
+zero. Thus the gain is at least \((b-a)U_n(a,b)\).
+The gain of \(1-H\) has nonnegative expectation by the
+predictable transform inequality, and the two gains sum to
+\(Y_n-Y_0\). This gives the first bound. The second follows
+from \(-\mathbb E[(X_0-a)^+]\le \mathbb E[(X_0-a)^-]\).
+\end{proof}
+
+See \cite[Sections 11.2--11.5]{Williams} and
+\cite[Lemma 9.18]{Kallenberg}. The precise cutoff convention
+in \cite{Mathlib} also makes sense for arbitrary real \(a,b\).
+At cutoff \(n+1\) put \(T_0=0\). Let \(S_k\) be the first
+\(r\ge T_k\) with \(x_r\le a\) and \(T_{k+1}\) the first
+\(r\ge S_k\) with \(x_r\ge b\), using only \(r\le n\) and
+returning \(n+1\) on failure. The completed count in
+\mgSee{051} uses the natural-number supremum
+\[
+  \operatorname{sSup}_{\mathbb N}\{k:T_k\le n\}
+   =\operatorname{sSup}_{\mathbb N}\{k:T_k<n+1\}.
+\]
+The second expression is \texttt{upcrossingsBefore} with
+cutoff \(n+1\). The sets agree for any two thresholds,
+even when unbounded (the total natural-number supremum is
+then defined to be zero). The ordered-pairs condition is also
+defined for any thresholds, and the empty list always satisfies it.
+Each step depends only on the
+sample path, so induction also gives this identity for a
+process evaluated at any sample point.
+
+For \(a<b\), a sale cannot coincide with the purchase
+that precedes it, and the next purchase cannot occur at
+that sale. Thus induction in the recursion for \mgSee{051}
+gives \(S_k=s_{k+1}\) and \(T_{k+1}=t_{k+1}\), including
+failed searches. The set in the supremum is now exactly
+\(\{0,\ldots,U_n(a,b)\}\), and only in this strict regime
+do we use the alternating-pairs interpretation.
+%
+%
+
+\section{Azuma--Hoeffding for bounded increments}\label{p207:W29}
+
+\mgSet{\mgFlag{053}\mgRule A conditional exponential bound\\*\mgFlag{054}\mgRule Azuma--Hoeffding tails}
+\begin{theorem}
+Let \(M_0,\ldots,M_n\) be a real martingale and let
+\(a_k\le M_{k+1}-M_k\le b_k\) almost surely for deterministic
+finite bounds \(a_k,b_k\), \(0\le k<n\).
+Set \(V=\sum_{k<n}(b_k-a_k)^2\). If \(V>0\) and \(t>0\), then
+\[
+ \max\{\mathbb P(M_n-M_0\ge t),\,\mathbb P(M_n-M_0\le-t)\}
+       \le e^{-2t^2/V}.
+\]
+Consequently the two-sided probability is bounded by
+\(2e^{-2t^2/V}\). If \(V=0\), both one-sided probabilities are zero
+for every \(t>0\).
+\end{theorem}
+\begin{proof}\mgWork{053}
+Fix an increment \(D=M_{k+1}-M_k\) with bounds \(a,b\).
+At any martingale step, even without increment bounds, linearity
+and adaptation give conditional mean zero for the increment given
+\(\mathcal F_k\). With these bounds we have \(a\le0\le b\),
+and \(a=b\) forces \(D=0\) almost surely.
+For every real \(s\), the random variable \(e^{sD}\) is bounded
+almost surely by \(\max(e^{sa},e^{sb})\), hence integrable.
+For \(a<b\), convexity of the exponential gives the chord bound
+\[
+ e^{sD}\le \frac{b-D}{b-a}e^{sa}+\frac{D-a}{b-a}e^{sb}.
+\]
+Taking conditional expectations removes \(D\) from the weights.
+The bound is the moment-generating function of a two-point
+variable with mass \(b/(b-a)\) at \(a\) and mass \(-a/(b-a)\)
+at \(b\), and mean zero. To see its logarithm \(g(s)\) is at most
+\(s^2(b-a)^2/8\), differentiate the two-term sum: if \(u_s\) is
+the mass at \(b\) after weighting by the exponentials and
+renormalizing, then \(g''(s)=u_s(1-u_s)(b-a)^2\le(b-a)^2/4\).
+The same formula gives zero variance when one mass vanishes.
+Now \(g(0)=g'(0)=0\), so Taylor's integral formula bounds
+\(g(s)\) as stated for either sign of \(s\).
+Exponentiating, and including the case \(a=b\), gives
+\[
+ \mathbb E[e^{sD}\mid\mathcal F_k]\le
+       \exp\!\bigl(s^2(b-a)^2/8\bigr)
+ \quad\text{almost surely}.
+\]
+This is the bounded-variable logarithmic moment estimate of
+\cite[units 042 and 043]{P205} specialized to the chord law.
+
+\leavevmode\mgWork{054}Each partial difference \(M_k-M_0\) is \(\mathcal F_k\)-measurable
+and essentially bounded in absolute value by
+\(\sum_{j<k}\max(|a_j|,|b_j|)\), regardless of \(M_0\).
+Thus its exponential
+factor can be clipped at its essential upper bound without changing
+it almost surely. Pulling out that bounded version gives
+\[
+ \mathbb E e^{s(M_{k+1}-M_0)}
+ \le e^{s^2(b_k-a_k)^2/8}\,\mathbb E e^{s(M_k-M_0)}.
+\]
+Iterating from the value one yields
+\(\mathbb E e^{s(M_n-M_0)}\le e^{s^2 V/8}\).
+%
+%
+%
+For \(s>0\), Markov's inequality bounds the upper tail by
+\(e^{-st+s^2V/8}\), whose value at \(s=4t/V\) is \(e^{-2t^2/V}\).
+Apply the same argument to \(-M\) for the other tail and use the
+union bound. When \(V=0\) every increment is zero almost surely.
+On the finite intersection of these full-probability events
+\(M_n=M_0\), also true for the empty horizon \(n=0\).
+\end{proof}
+
+For the classical martingale bound, see \cite{Azuma}.

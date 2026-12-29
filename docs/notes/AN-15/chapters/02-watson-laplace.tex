@@ -1,0 +1,341 @@
+\chapter{Watson's lemma and Laplace's method}
+
+The scale of an integral comes from the way the phase approaches
+its extremal value. A finite-order minimum at an endpoint yields
+Gamma moments. A nondegenerate interior minimum gives all
+multivariate Gaussian moments, with the determinant of the Hessian
+entering the leading coefficient.
+
+\par\Needspace{13\baselineskip}
+\section{Endpoint integrals and sectors}
+
+% MG|an15:c02-gamma-moment|support|hunter §3.1, printed pp. 29–31; wong Ch. I, Watson's lemma; olver Ch. 3|-|-
+\goalhead{AN15-C02-GAMMA-MOMENT}{Proof}
+\begin{lemma}[The Laplace--Gamma monomial integral]
+\label{an15:c02-gamma-moment}
+For \(\beta>0\), define
+\(\Gamma(\beta)=\int_0^\infty e^{-s}s^{\beta-1}\,ds\).
+For \(\operatorname{Re} z>0\),
+\[
+  \int_0^\infty e^{-zt}t^{\beta-1}\,dt
+    =\Gamma(\beta)z^{-\beta},
+\]
+where \(z^{-\beta}=\exp(-\beta\operatorname{Log}z)\) and
+\(-\pi/2<\operatorname{Im}\operatorname{Log}z<\pi/2\).
+In particular \(\Gamma(n+1)=n!\) for integers \(n\ge0\).
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-GAMMA-MOMENT}{}\argumentmark{AN15-C02-GAMMA-MOMENT}\ignorespaces
+Convergence at zero uses \(\beta>0\), and the exponential gives
+convergence at infinity. On compact subsets of the right half-plane,
+every \(z\)-derivative is dominated by a constant times
+\(e^{-ct}(t^{\beta-1}+t^{\beta+k-1})\) for some \(c>0\).
+Thus the integral \(J(z)\) is holomorphic and can be differentiated
+under the integral. Integrating
+\(\frac{d}{dt}(t^\beta e^{-zt})\) gives \(zJ'(z)=-\beta J(z)\).
+The derivative of \(z^\beta J(z)\) vanishes throughout the half-plane,
+and at \(z=1\) its value is \(\Gamma(\beta)\).
+Integration by parts at \(z=1\) gives
+\(\Gamma(\beta+1)=\beta\Gamma(\beta)\), with \(\Gamma(1)=1\).
+\end{proof}
+
+% MG|an15:c02-watson|main|wong Ch. I, Watson's lemma; hunter §3.1, printed pp. 29–32; bender-orszag §6.4; olver Ch. 3|an15:c01-scale,an15:c02-gamma-moment|-
+\goalhead{AN15-C02-WATSON}{Proof}
+\begin{theorem}[Uniform Watson expansion on closed subsectors]
+\label{an15:c02-watson}
+Let \(\alpha,\delta,\eta>0\) and let \(F_p\) be locally integrable on
+\((0,\infty)\). Suppose there are bounded coefficient functions
+\(c_j(p)\), \(j\ge0\), such that for every \(N\ge1\) and \(0<t\le\eta\),
+\[
+ F_p(t)=\sum_{j<N}c_j(p)t^{\alpha+j\delta-1}
+              +O_P(t^{\alpha+N\delta-1}).
+\]
+Here the \(O_P\) bound holds on the whole indicated interval.
+Suppose also \(\sup_p\int_\eta^\infty e^{-\sigma t}|F_p(t)|\,dt<\infty\)
+for some real \(\sigma\). For \(0<\theta<\pi/2\) and \(|\arg z|\le\theta\),
+as \(|z|\to\infty\) one has
+\[
+ \int_0^\infty e^{-zt}F_p(t)\,dt
+   =\sum_{j<N}
+     c_j(p)\Gamma(\alpha+j\delta)z^{-\alpha-j\delta}
+       +O_{P,\theta}(|z|^{-\alpha-N\delta}).
+\]
+All powers use the right-half-plane branch of
+Lemma~\ref{an15:c02-gamma-moment}.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-WATSON}{}\argumentmark{AN15-C02-WATSON}\ignorespaces
+Put \(c=\cos\theta>0\). The local error is bounded by a constant
+times
+\[
+  \int_0^\infty e^{-c|z|t}t^{\alpha+N\delta-1}\,dt
+  =\Gamma(\alpha+N\delta)(c|z|)^{-\alpha-N\delta}.
+\]
+On \([\eta,\infty)\) use
+\(e^{-(\operatorname{Re}z-\sigma)t}\le e^{-c\eta|z|/2}\)
+for sufficiently large \(|z|\). The resulting bound is uniform
+by hypothesis. Each monomial can also be extended past \(\eta\)
+with an exponentially small error, by the same argument with
+exponential weight \(e^{-t}\). The whole monomial integrals have
+the stated values by Lemma~\ref{an15:c02-gamma-moment}.
+\end{proof}
+
+The proof only uses the expansion up to order \(N\). It applies
+with finitely many local coefficients and a single corresponding
+remainder bound.
+
+% MG|an15:c02-endpoint|main|wong Ch. I, Laplace and Watson; hunter §§3.1,3.5; bender-orszag §6.4|an15:c02-watson,an15:c02-gamma-moment|d04:04:inverse-function; d04:07:improper
+\goalhead{AN15-C02-ENDPOINT}{Proof}
+\begin{corollary}[A finite-order endpoint minimum]
+\label{an15:c02-endpoint}
+Near \(x=0\) on \(x\ge0\), suppose
+\[
+  \phi(x)=\phi(0)+x^m q(x),\qquad m\in\{1,2,\ldots\},\quad
+  q(0)>0,\qquad
+  a(x)=x^{\nu-1}A(x),\quad \nu>0,
+\]
+where the interval starts at zero, both data are measurable,
+\(\phi\) is real and \(q,A\) are smooth on a one-sided
+neighborhood up to \(0\). For some sufficiently small
+\(\epsilon>0\), let \(\phi-\phi(0)\) have a strictly positive lower
+bound on the part of the integration interval with \(x\ge\epsilon\)
+where \(a\ne0\). Require
+\(\int_{x\ge\epsilon}e^{-\sigma(\phi(x)-\phi(0))}|a(x)|\,dx<\infty\)
+for some real \(\sigma\). Then for each \(N\ge1\), on each closed
+subsector of the right half-plane as \(|z|\to\infty\), the result is
+\[
+ e^{z\phi(0)}\int e^{-z\phi(x)}a(x)\,dx
+ =\sum_{j<N}c_j z^{-(\nu+j)/m}+O(|z|^{-(\nu+N)/m}).
+\]
+The powers use the branch of Lemma~\ref{an15:c02-gamma-moment}.
+The coefficient \(c_0\), which may be zero, is
+\[
+     \frac{A(0)}{m\,q(0)^{\nu/m}}\Gamma(\nu/m).
+\]
+\end{corollary}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-ENDPOINT}{}\argumentmark{AN15-C02-ENDPOINT}\ignorespaces
+On \([0,\epsilon]\), set \(u=xq(x)^{1/m}\). Its derivative at zero
+is \(q(0)^{1/m}\), so the derivative is bounded below by a positive
+constant for small \(\epsilon\). Thus it is strictly increasing and
+has a continuous inverse \(x=X(u)\) on its image. On the interior,
+the inverse function theorem
+\cite[Result \texttt{d04:04:inverse-\allowbreak{}function}]{d04-notes}
+gives \(X'(u)=1/u'(X(u))\). This expression and the successive
+expressions obtained by differentiation have finite right limits
+at zero. By the mean value theorem each such limit extends the
+corresponding derivative to the endpoint, so \(X\) is smooth up to
+zero. The quotient
+\(X(u)/u=\int_0^1 X'(s u)\,ds\) extends smoothly and positively
+to zero. Use the change of variable \(t=u^m\) on the open positive
+interval by absolutely convergent substitution
+\cite[Result \texttt{d04:07:improper}]{d04-notes}; convergence at
+zero follows from \(\nu>0\) on the \(x\) side and \(\nu/m>0\) on the
+\(t\) side. The transformed amplitude times \(dt\) is
+\[
+  t^{\nu/m-1}\frac1m
+   \left(\frac{X(u)}{u}\right)^{\nu-1}A(X(u))X'(u)\,dt,
+  \qquad u=t^{1/m}.
+\]
+Writing \(B(u)\) for the factor after \(t^{\nu/m-1}\), its Taylor
+coefficients in \(u\) yield
+\(c_j=\Gamma((\nu+j)/m)B^{(j)}(0)/j!\).
+In particular \(B(0)=A(0)q(0)^{-\nu/m}/m\).
+Apply Theorem~\ref{an15:c02-watson} to the local integral
+after extending its amplitude by zero. On the rest use the
+positive phase gap and the weighted integral bound to obtain
+exponential decay after removing \(e^{-z\phi(0)}\).
+\end{proof}
+
+% MG|an15:c02-euler|main|hunter §§2.2.2, 3.1, printed pp. 23–25, 29–32; bender-orszag §3.8|an15:c01-uniqueness,an15:c02-gamma-moment,an15:c02-watson|-
+\goalhead{AN15-C02-EULER}{Proof}
+\begin{example}[A divergent power expansion with a factorial remainder]
+\label{an15:c02-euler}
+For \(h>0\) define
+\[
+  E(h)=\int_0^\infty \frac{e^{-s}}{1+hs}\,ds.
+\]
+Then
+\(E(h)=\sum_{j<N}(-1)^j j!h^j+R_N(h)\), where
+\((-1)^NR_N(h)\) lies between \(0\) and \(N!h^N\).
+The series diverges for every nonzero \(h\).
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-EULER}{}\argumentmark{AN15-C02-EULER}\ignorespaces
+The exact finite geometric identity with remainder
+\((-hs)^N/(1+hs)\) holds for all \(s\ge0\).
+Integrating it gives the coefficients and the stated inequality
+by Lemma~\ref{an15:c02-gamma-moment}.
+The ratio of absolute successive series terms is \((j+1)|h|\).
+Thus the terms fail to tend to zero for every nonzero \(h\).
+\end{proof}
+
+\par\Needspace{13\baselineskip}
+\section{An interior critical point}
+
+% MG|an15:c02-quadratic-chart|support|vasy pp. 2–4, Morse coordinates; hunter §3.5.1, printed pp. 45–46; d04-notes d04:04:inverse-function|-|d04:04:inverse-function
+\goalhead{AN15-C02-QUADRATIC-CHART}{Proof}
+\begin{lemma}[Real quadratic coordinates with controlled local inverses]
+\label{an15:c02-quadratic-chart}
+Suppose \(\phi\) is real-valued and smooth near \(x_0\in\mathbb R^d\), with
+\(\nabla\phi(x_0)=0\) and real symmetric invertible Hessian \(H\).
+There is a smooth coordinate \(y=Y(x-x_0)\), with \(Y(0)=0\) and
+\(DY(0)=I\), in which
+\[
+       \phi(x)=\phi(x_0)+\tfrac12 y^{T}H y .
+\]
+For a family of phases on balls of one fixed radius about their
+critical points, suppose all spatial derivatives of positive order
+are uniformly bounded there, and \(\|H^{-1}\|\) is uniformly bounded.
+One can then use balls of fixed radii in both coordinates, with all
+derivatives of \(Y\) and \(Y^{-1}\) bounded uniformly on those balls.
+\end{lemma}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-QUADRATIC-CHART}{}\argumentmark{AN15-C02-QUADRATIC-CHART}\ignorespaces
+Write \(z=x-x_0\) and integrate the second derivative on the segment:
+\[
+  \phi(x_0+z)-\phi(x_0)=\tfrac12 z^T S(z)z,\qquad
+  S(z)=2\int_0^1 (1-t)D^2\phi(x_0+t z)\,dt .
+\]
+The matrix \(S\) is symmetric and \(S(0)=H\).
+Put \(E=H^{-1}(S-H)\). It satisfies \(E^TH=HE\).
+For \(\|E\|\le q<1\), define
+\[
+  B=\sum_{n=0}^\infty \binom{1/2}{n}E^n .
+\]
+The series and its spatial derivatives converge on a sufficiently
+small ball. Indeed the terms in a derivative of order \(k\) are
+bounded by \(C_k(n+1)^k q^{n-k}\) for \(n\ge k\) by the product
+rule and bounded derivatives of \(E\). Absolute convergence
+justifies the Cauchy product of the series, so \(B^2=I+E\)
+by the scalar binomial series identity. For a direct check, the
+coefficients of \(f(x)=\sum_{j\ge0}\binom{1/2}{j}x^j\)
+satisfy \((1+x)f'=f/2\) on \(|x|<1\) by the coefficient
+recursion and the ratio test. Thus \(f^2/(1+x)\) has zero derivative
+and value one at zero. Compare coefficients and use powers of the
+single matrix \(E\), which commute with one another. Termwise
+\(B^T H=HB\), hence \(B^T H B=S\).
+The coordinate \(Y(z)=B(z)z\) has the required quadratic identity
+and derivative. The inverse function theorem such as
+\cite[Result \texttt{d04:04:inverse-\allowbreak{}function}]{d04-notes}
+gives a smooth inverse near zero.
+
+Under the uniform hypotheses, the bound for \(D^3\phi\) together
+with the inverse Hessian bound gives \(\|E(z)\|\le C|z|\) on
+a common ball. The matrix series there bounds \(DB\) uniformly
+and gives \(\|B(z)-I\|\le C'|z|\). Since
+\(DY(z)[v]=B(z)v+DB(z)[v]z\), we have
+\(\|DY-I\|\le1/2\) on a smaller common ball. The quantitative
+inverse statement in \cite[Result \texttt{d04:04:inverse-\allowbreak{}function}]{d04-notes}
+then gives the inverse on a ball of half that radius in the output
+coordinates. The uniform inverse derivative bound follows from
+\(\|(DY)^{-1}\|\le2\), and differentiating \(Y\circ Y^{-1}=I\)
+successively bounds all higher derivatives. The relation
+\(|Y(z)|\le 3|z|/2\) also permits uniform cutoffs in these coordinates.
+
+Explicitly, on a closed ball of radius \(b\) where
+\(\|DY-I\|\le1/2\), the map \(z\mapsto y+z-Y(z)\)
+has Lipschitz constant at most \(1/2\) by integration on segments.
+For \(|y|<b/2\) it maps that ball into itself. Iteration yields
+a unique solution of \(Y(z)=y\) since the successive differences
+are bounded by a summable geometric sequence.
+\end{proof}
+
+% MG|an15:c02-laplace|main|hunter §3.5.1, printed pp. 45–46; wong Ch. I, multidimensional Laplace; bender-orszag §6.4|an15:c02-quadratic-chart|d04:07:continuous-substitution; p102:fourier-gaussian
+\goalhead{AN15-C02-LAPLACE}{Proof}
+\begin{theorem}[Full Laplace expansion at a nondegenerate minimum]
+\label{an15:c02-laplace}
+Let \(\phi\) be a real measurable phase and \(a\) a complex measurable
+amplitude on a measurable integration region in \(\mathbb R^d\).
+Assume it contains a ball about \(x_0\) on which they are smooth,
+\(\nabla\phi(x_0)=0\), and \(H=D^2\phi(x_0)>0\).
+Assume that outside each sufficiently small ball about \(x_0\),
+on the support of \(a\), \(\phi-\phi(x_0)\) has a positive gap.
+Require \(\int e^{-\lambda_0(\phi-\phi(x_0))}|a|<\infty\)
+for some \(\lambda_0>0\).
+Use the coordinate
+\(u=H^{1/2}Y(x-x_0)\) of Lemma~\ref{an15:c02-quadratic-chart},
+and let \(b(u)\) be the local amplitude \(a(x(u))|\det D x(u)|\)
+multiplied by a smooth cutoff equal to one near zero.
+For each \(N\ge1\),
+\[
+ \int e^{-\lambda\phi(x)}a(x)\,dx
+ =e^{-\lambda\phi(x_0)}(2\pi/\lambda)^{d/2}
+   \left(\sum_{j=0}^{N-1}
+          \frac{\Delta^j b(0)}{2^j j!\lambda^j}
+     +O(\lambda^{-N})\right).
+\]
+In particular \(b(0)=a(x_0)/\sqrt{\det H}\).
+For a family, assume the integration regions each contain a ball
+of one fixed radius about their corresponding \(x_0\), with the phase
+bounds of Lemma~\ref{an15:c02-quadratic-chart} and uniform bounds
+on \(a\) and its derivatives there. With uniform exterior gaps
+and a uniform integral bound at one common \(\lambda_0>0\), the
+remainder inside the parentheses is uniform over the family.
+\end{theorem}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-LAPLACE}{}\argumentmark{AN15-C02-LAPLACE}\ignorespaces
+In a local ball use a cutoff equal to one on a smaller ball and
+vanishing strictly inside the inverse chart. In the remaining
+integral the phase gap \(c>0\) gives absolute bound
+\[
+ e^{-\lambda\phi(x_0)}e^{-(\lambda-\lambda_0)c}
+        \int e^{-\lambda_0(\phi-\phi(x_0))}|a|.
+\]
+The smooth change of variables in the local integral gives phase
+increment \(|u|^2/2\) in the new coordinates. The substitution is
+justified by \cite[Result \texttt{d04:07:continuous-\allowbreak{}substitution}]{d04-notes}.
+Extend the cutoff amplitude by zero and expand it through degree
+\(2N-1\). Taylor's formula bounds the remainder by
+\(C|u|^{2N}\) throughout \(\mathbb R^d\), using bounded derivatives
+of order \(2N\). Scaling \(u=\lambda^{-1/2}v\) integrates the
+remainder to \(O(\lambda^{-d/2-N})\).
+
+Rescaling the Gaussian normalization from
+\cite[Result \texttt{p102:fourier-\allowbreak{}gaussian}]{p102-notes}
+gives the integral \(\sqrt{2\pi}\) at unit variance. Odd moments vanish by
+reflection and, in one variable, integration by parts gives
+moment \(2k\) equal to \((2k-1)!!\sqrt{2\pi}\lambda^{-k-1/2}\)
+for \(e^{-\lambda u^2/2}\), with \((-1)!!=1\).
+Products of these moments give the
+coefficient after the leading Gaussian factor at degree \(2j\):
+\[
+    \sum_{|\alpha|=j}\frac{\partial^{2\alpha} b(0)}
+          {2^j\alpha!\lambda^j}
+    =\frac{\Delta^j b(0)}{2^j j!\lambda^j}.
+\]
+The linear factor \(H^{1/2}\) and its inverse are bounded uniformly
+under the Hessian bounds. Using fixed radii and cutoffs in the
+translated charts therefore bounds all amplitude derivatives and
+the errors uniformly as claimed.
+\end{proof}
+
+% MG|an15:c02-stirling|main|bender-orszag §5.4, printed p. 218 onward; hunter §§3.1,3.5|an15:c02-gamma-moment,an15:c02-laplace|-
+\goalhead{AN15-C02-STIRLING}{Proof}
+\begin{example}[Stirling's first correction]
+\label{an15:c02-stirling}
+As \(t\to+\infty\) through positive real values,
+\[
+  \Gamma(t+1)
+   = \sqrt{2\pi t}\,(t/e)^t
+       \left(1+\frac1{12t}+O(t^{-2})\right).
+\]
+\end{example}
+\begin{proof}\leavevmode\hypertarget{proof.AN15-C02-STIRLING}{}\argumentmark{AN15-C02-STIRLING}\ignorespaces
+In the defining integral for \(\Gamma(t+1)\) scale the variable
+by \(t\). The remaining integral is
+\(\int_0^\infty e^{-t\phi(s)}\,ds\), multiplied by
+\(t^{t+1}e^{-t}\), where \(\phi(s)=s-1-\log s\).
+The derivative \(1-1/s\) gives a unique minimum at \(1\),
+where \(\phi(1)=0\) and \(\phi''(1)=1\).
+The phase goes to infinity at both endpoints, and
+\(e^{-\phi(s)/2}=e^{1/2}s^{1/2}e^{-s/2}\) is integrable, so the tail hypotheses of
+Theorem~\ref{an15:c02-laplace} hold.
+Put \(x=s-1\) and \(u=\operatorname{sgn}(x)\sqrt{2\phi(1+x)}\).
+Taylor expansion of the logarithm and of the square root gives
+\[
+ u=x-\tfrac13 x^2+\tfrac7{36} x^3+O(x^4),
+ \qquad
+ x=u+\tfrac13u^2+\tfrac1{36}u^3+O(u^4).
+\]
+The second formula follows by inserting an unknown cubic
+expansion into the first and identifying coefficients of like
+degree. In these smooth coordinates the amplitude near zero is
+\(b(u)=dx/du\). Thus \(b(0)=1\) and \(b''(0)=1/6\).
+The sum through \(j=1\) and its remainder give the asserted
+factor \(1+1/(12t)+O(t^{-2})\).
+\end{proof}

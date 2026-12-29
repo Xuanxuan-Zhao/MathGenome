@@ -1,0 +1,594 @@
+\chapter{Differentiable and analytic dependence}\label{ch:d13-06}
+
+The distinction between continuous, $C^k$, smooth, and analytic dependence
+is substantive. This chapter proves the stronger conclusions under their
+corresponding stronger hypotheses. All real solution maps are defined on
+the open maximal domain $\mathcal D$ of Theorem~\ref{d13:05:openness}.
+Differentiability assertions are local on that open domain; no common
+infinite time interval is inferred.
+
+\section{A linear integral equation used in the proof}
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Linear Volterra equations]\label{d13:06:linear-volterra}\mgFlag{050}\mgRule
+Let $A:[a,b]\to\R^{n\times n}$ and
+$B:[a,b]\to\R^{n\times r}$ be continuous, let $s\in[a,b]$, and
+let $Y_s\in\R^{n\times r}$. There is a unique solution on $[a,b]$ of
+\[
+ Y(t)=Y_s+\int_s^t\bigl(A(u)Y(u)+B(u)\bigr)\,\dd u.
+\]
+Use induced operator norms, with \(L\) bounding left
+multiplication also on rectangular matrices.
+If $\norm{A}\leq L$ and $\norm{B}\leq M$ there, then
+$\norm{Y(t)}\leq\norm{Y_s}e^{L|t-s|}+ME_L(|t-s|)$.
+Continuous variation of $A,B,Y_s$, uniform on this interval, gives
+uniform-in-time continuous variation of $Y$; in particular a jointly
+continuous family of coefficients and initial values gives a jointly
+continuous family of solutions locally in its parameters.
+\end{lemma}
+\begin{proof}\mgWork{050}
+In fact take $Y,B$ with values in any real Banach space $E$
+and $A$ continuous in the norm of bounded endomorphisms of $E$.
+Compact-interval integrals of continuous functions exist in $E$,
+since uniform continuity makes fine Riemann sums Cauchy.
+Local averages differ from the integrand by at most its local
+oscillation, proving the fundamental theorem for the primitive.
+Thus the integral identity for a continuous $Y$ is equivalent to
+$Y'=AY+B$, $Y(s)=Y_s$, using relative derivatives at both ends.
+For the reverse implication the difference from the primitive
+has derivative zero, hence is constant by \mgSee{042}. On a
+singleton only the initial value remains.
+
+For the forward interval, start $Y_0(t)=Y_s$ and iterate the displayed
+integral operator. Put $C=L\norm{Y_s}+M$. Induction, by integrating
+the previous difference, gives
+\[
+ \norm{Y_{j+1}(t)-Y_j(t)}
+       \leq \frac{CL^j(t-s)^{j+1}}{(j+1)!}.
+\]
+The bound remains valid when $L=0$ by interpreting the zeroth power
+as $1$; subsequent differences then vanish. The exponential series
+converges uniformly, so the iterates converge uniformly to a continuous
+solution and the integral passes to the limit. Reverse time for the
+backward interval and paste at $s$. Gronwall applied to the difference
+of two solutions proves uniqueness, and applied to the integral norm
+inequality gives the asserted bound.
+
+For varying coefficients indexed by $q$, subtract the equations for
+$Y_q,Y_{q_0}$ and write the integrand difference as
+\[
+ A_q(Y_q-Y_{q_0})+(A_q-A_{q_0})Y_{q_0}+(B_q-B_{q_0}).
+\]
+If $L,R,\delta_A,\delta_B$ are nonnegative uniform bounds for
+$A_q,Y_{q_0},A_q-A_{q_0},B_q-B_{q_0}$ respectively, Gronwall gives,
+with $v=|t-s|$,
+\[
+ \|Y_q(t)-Y_{q_0}(t)\|
+ \le e^{Lv}\|Y_q(s)-Y_{q_0}(s)\|
+       +(\delta_A R+\delta_B)E_L(v).
+\]
+For uniformly convergent coefficient sequences one common $L$
+suffices and $\delta_A,\delta_B$ can tend to zero. For a jointly
+continuous family the same uniform closeness at $q_0$ holds even
+on an arbitrary topological parameter space. Around each $(q_0,t)$
+take a product neighborhood where each coefficient changes by less
+than half a prescribed tolerance from its central value. Cover
+$[a,b]$ by finitely many of these time neighborhoods and intersect
+their parameter neighborhoods. Comparison through the central
+values now bounds changes at equal times. Thus continuity of the
+initial data and the same estimate make
+$\norm{Y_q-Y_{q_0}}_\infty$ tend to zero. Continuous dependence on
+$t$ together with this uniform convergence proves the joint assertion.
+
+For rectangular matrices take $A$ to act by left multiplication.
+Entrywise continuity suffices in finite dimension. Under any
+continuous linear identification $e$ with a normed realization,
+replace this action by its conjugate under $e$ and replace $Y,B,Y_s$
+by their images. Applying $e$ or $e^{-1}$ to Riemann sums proves
+equivalence of the integral identities. Use the norm of this
+transported action in the estimate. In particular on bounded
+operators from a normed space to a Banach space, left composition
+by $A$ has norm at most $\|A\|$. This operator space is complete
+because a norm-Cauchy sequence converges pointwise and uniformly
+on the unit ball to a bounded linear map.
+\end{proof}
+
+\section{First derivatives without assuming their existence}
+\mgSet{\mgFlag{141}\mgRule The state derivative\\*\mgFlag{151}\mgRule Joint continuous differentiability}
+\begin{theorem}[$C^1$ dependence and the first variational equations]\label{d13:06:c1-dependence}
+Let $f\in C^1(U,\R^n)$, where
+$U\subset\R\times\R^n\times\R^m$ is open. Then
+$\Phi(t,s,\xi,p)$ is jointly $C^1$ on $\mathcal D$. With the
+initial time, state, and parameter fixed, put
+\[
+ A(t)=D_xf(t,\Phi(t,s,\xi,p),p),\qquad
+ Y(t)=D_\xi\Phi(t,s,\xi,p),\quad
+ Z(t)=D_p\Phi(t,s,\xi,p).
+\]
+These derivatives are the uniquely determined solutions of
+\[
+ Y'=AY,\quad Y(s)=I_n,\qquad
+ Z'=AZ+D_pf(t,\Phi(t,s,\xi,p),p),\quad Z(s)=0.
+\]
+Also $\partial_t\Phi=f(t,\Phi,p)$.
+\end{theorem}
+\begin{proof}\mgWork{141}
+First consider an autonomous $C^1$ field $F$ and its flow
+$\psi(t,\xi)$, with initial time zero. Fix a solution and a compact
+time interval $J$ containing zero inside its maximal interval. By
+Theorem~\ref{d13:05:common-interval}, all initial states in a small
+neighborhood of $\xi$ have solutions on the same $J$, in a common
+compact tube. Shrink that neighborhood and the tube if necessary so
+state segments used below stay inside a compact subset of the domain.
+On this set let $\norm{DF}\leq L$, and write
+$T=\max_{t\in J}|t|$. The initial-value estimate gives
+\[
+ \norm{\psi(t,\xi+h)-\psi(t,\xi)}\leq e^{LT}\norm h.
+\]
+Let $Y(t,\xi)$ be the solution of
+$Y'=DF(\psi(t,\xi))Y$, $Y(0)=I_n$, furnished by the preceding
+lemma, not by assuming a derivative of $\psi$.
+
+Write $\Delta_h(t)=\psi(t,\xi+h)-\psi(t,\xi)$. Uniform
+continuity of $DF$ on the compact tube and integration along state
+segments imply
+\[
+ F(\psi(t,\xi)+\Delta_h(t))-F(\psi(t,\xi))
+   =DF(\psi(t,\xi))\Delta_h(t)+R_h(t),
+\]
+where $\norm{R_h(t)}\leq
+\omega(e^{LT}\norm h)e^{LT}\norm h$ for a modulus
+$\omega(\delta)\to0$ as $\delta\to0$. Subtract the integral equation
+for $Yh$ from that for $\Delta_h$. The error
+$E_h=\Delta_h-Yh$ has zero initial value and satisfies
+\[
+ \norm{E_h(t)}\leq
+ L\left|\int_0^t\norm{E_h(r)}\,\dd r\right|
+ +T e^{LT}\omega(e^{LT}\norm h)\norm h.
+\]
+In upper bounds for norms, use the absolute value of a reversed integral
+of a nonnegative function. Integral identities retain their orientation.
+Applying Gronwall on
+%
+either side of zero yields
+\[
+ \sup_{t\in J}\frac{\norm{E_h(t)}}{\norm h}
+       \leq T e^{2LT}\omega(e^{LT}\norm h)\longrightarrow0.
+\]
+This is the Frechet derivative in the initial state, uniformly on $J$.
+The coefficient $DF(\psi(t,\xi))$ is jointly continuous by
+Theorem~\ref{d13:05:openness}; the linear Volterra dependence lemma
+makes $Y$ jointly continuous. The time derivative is
+$F(\psi(t,\xi))$, also jointly continuous. All first partial derivatives
+therefore exist continuously, so $\psi$ is jointly $C^1$. The argument
+applies around any point of its maximal solution domain by taking
+$J$ with zero and that time in its interior. For every compact interval $J$
+through zero, the variations on $J$ agree on overlaps by uniqueness
+in \mgSee{050}. Thus the derivative solves the variation on the
+whole maximal interval and is unique there.
+
+\mgWork{151}For the stated nonautonomous, parameter-dependent equation, apply this
+autonomous result to
+\[
+ F(\tau,x,p)=(1,f(\tau,x,p),0)
+\]
+on the given open set. This field is $C^1$, and its elapsed-time flow
+$\Psi$ gives
+\[
+ \Phi(t,s,\xi,p)=\pi_x\Psi(t-s,(s,\xi,p)).
+\]
+Composition with these linear coordinate maps proves joint $C^1$
+dependence in all the stated variables. Finally differentiate the
+integral equation for $\Phi$ with respect to $\xi$ and $p$. On every
+compact subinterval the integrands and their first data derivatives
+are continuous and uniformly bounded, so difference quotients may be
+integrated and the limit taken uniformly. This gives
+\[
+ Y(t)=I_n+\int_s^t A(r)Y(r)\,\dd r,
+ \qquad Z(t)=\int_s^t\bigl(A(r)Z(r)+D_pf(r,\Phi(r),p)\bigr)\,\dd r.
+\]
+The fundamental theorem of calculus gives their differential equations.
+The initial values follow by differentiating $\Phi(s,s,\xi,p)=\xi$.
+Uniqueness follows on each compact segment through $s$ from
+\mgSee{050}, hence on the whole maximal interval. Both variations
+are jointly continuous there as partial derivatives of the jointly
+$C^1$ map.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Derivative in the starting time]\label{d13:06:initial-time}\mgFlag{157}\mgRule
+Under the preceding hypotheses,
+\[
+ \partial_s\Phi(t,s,\xi,p)
+    =-D_\xi\Phi(t,s,\xi,p)f(s,\xi,p).
+\]
+In particular, this is not in general the negative of the terminal
+velocity $-f(t,\Phi(t,s,\xi,p),p)$ for a nonautonomous field.
+\end{proposition}
+\begin{proof}\mgWork{157}
+The rebasing identity from Proposition~\ref{d13:04:rebase} gives, for
+small $h$ on a common domain,
+\[
+ \Phi(t,s+h,\Phi(s+h,s,\xi,p),p)=\Phi(t,s,\xi,p).
+\]
+Differentiate in $h$ at zero. Joint $C^1$ dependence just proved
+justifies the chain rule, and
+$\partial_h\Phi(s+h,s,\xi,p)|_{h=0}=f(s,\xi,p)$.
+The derivative of the right side is zero, giving the formula. For
+example, the smooth field $x'=t$, with any unused real parameter,
+has the global solution $\Phi(t,s,\xi,p)=\xi+(t^2-s^2)/2$ by
+integration. Its starting-time derivative $-s$ differs from the
+negative terminal velocity $-t$ whenever $s\ne t$.
+\end{proof}
+
+\section{Higher derivatives and regular perturbation}
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[$C^k$ and smooth dependence]\label{d13:06:ck-dependence}\mgFlag{158}\mgRule
+If $f\in C^k(U,\R^n)$ for an integer $k\geq1$, then $\Phi$ is
+jointly $C^k$ on $\mathcal D$, and its terminal-time derivative
+$\partial_t\Phi=f(t,\Phi,p)$ is itself jointly $C^k$. If $f$ is
+$C^\infty$, so is $\Phi$.
+\end{theorem}
+\begin{proof}\mgWork{158}
+It suffices, by autonomization, to prove the autonomous result for $F$.
+The case $k=1$ is the preceding theorem. Assume the assertion of
+$C^k$ dependence is known for every finite-dimensional $C^k$ vector
+field, and let $F\in C^{k+1}$. The first variational system can itself
+be written as the autonomous system
+\[
+ (y,V)'=(F(y),DF(y)V).
+\]
+Its vector field is $C^k$ on the product of the state domain with
+$\R^{n\times n}$. By the inductive assertion its solution starting
+at $(\xi,I_n)$ is $C^k$ in elapsed time and initial state. Its
+components are $\psi(t,\xi)$ and $D_\xi\psi(t,\xi)$, by the
+already proved first variational equation and uniqueness. Thus the
+state partial derivatives of $\psi$ are $C^k$. Also $\psi$ is
+$C^k$ by the inductive assertion applied to $F$, so
+$\partial_t\psi=F\circ\psi$ is $C^k$. A map whose first partial
+derivatives are all $C^k$ is $C^{k+1}$, by the finite-dimensional
+calculus criterion. This completes the induction. The variational
+solutions exist on every compact part of the original solution
+interval, since their linear Volterra bounds preclude a new finite
+endpoint there.
+
+Returning to $f$, autonomization includes both the clock and constant
+parameters as state coordinates, so the induction proves the full
+joint statement, not just derivatives with respect to $\xi$.
+The identity $\partial_t\Phi=f(t,\Phi,p)$ and composition of
+$C^k$ maps give the additional regularity of that derivative.
+Applying the conclusion for every finite $k$ proves the smooth case.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Higher variational equations]\label{d13:06:variations}\mgFlag{164}\mgRule
+For \(k\ge1\) let $F\in C^k(\Omega,\R^n)$ and
+$H_j(t,\xi)=D_\xi^j\psi(t,\xi)$ for $1\leq j\leq k$.
+For vectors $v_1,\ldots,v_j$, $H_1(0)=I_n$,
+$H_j(0)=0$ for $j\geq2$, and
+\[
+ \frac{\dd}{\dd t}H_j(t)[v_1,\ldots,v_j]
+ =\sum_{\pi}
+ D^{|\pi|}F(\psi(t))
+ \left[H_{|B|}(t)[v_i:i\in B]:B\in\pi\right],
+\]
+where the sum is over all partitions $\pi$ of $\{1,\ldots,j\}$.
+The partition with one block contributes $DF(\psi)H_j$; all other
+terms use variations of order less than $j$. In particular,
+\[
+ \begin{split}
+ (H_2[v,w])'&=DF(\psi)H_2[v,w]
+             +D^2F(\psi)[H_1v,H_1w],\\
+ H_2(0)[v,w]&=0.
+ \end{split}
+\]
+Thus each new-order variation solves a linear inhomogeneous equation
+once the lower-order variations are known.
+\end{theorem}
+\begin{proof}\mgWork{164}
+Differentiate the integral identity
+$\psi(t,\xi)=\xi+\int_0^t F(\psi(r,\xi))\,\dd r$ a total of
+$j$ times in the initial state. Theorem~\ref{d13:06:ck-dependence}
+makes every required state derivative continuous. On a smaller compact
+data neighborhood, these derivatives are uniformly bounded; successive
+difference quotients and the fundamental theorem for differentiation
+under a continuous integral justify each interchange. The higher chain
+rule follows inductively by placing a newly differentiated direction
+either into one existing block or into its own block; this enumerates
+each partition exactly once and yields the displayed sum. One
+may record each block in increasing order and order the blocks
+by their largest elements. This represents each set partition
+once. The combinatorial decomposition into the single full block
+and smaller blocks holds independently of any smoothness, for
+arbitrary multilinear entries. The initial
+map is $\xi\mapsto\xi$, giving the stated initial derivatives.
+The resulting integral equation has a continuous integrand, so its
+time derivative exists and equals that sum. In a partition with at
+least two blocks every block is smaller than $j$, which proves the
+linear dependence on the highest-order variation. The formula for
+$H_2$ is the two-partition case. Symmetry of these multilinear
+derivatives and equality of their mixed components are supplied by
+the $C^j$ calculus theorem, not by an unproved formal differentiation.
+The second-order formula assumes \(k\ge2\). Once lower orders
+are fixed, two candidates at the highest order differ by a
+solution with coefficient \(DF(\psi)\) and zero initial data.
+On each compact segment through zero, \mgSee{050} forces it
+to vanish, proving uniqueness on the whole interval.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[First-order regular perturbation]\label{d13:06:perturbation-expansion}\mgFlag{165}\mgRule
+Let $f(t,x,\varepsilon)$ be $C^1$ near the graph of a reference
+solution $x_0$ on a compact interval $J$ containing $s$. Suppose
+\(\xi(\varepsilon)\) is \(C^1\) near zero,
+\(x_0'=f(t,x_0,0)\), \(\xi(0)=\xi_0=x_0(s)\), and
+let $x_\varepsilon(s)=\xi(\varepsilon)$. For all sufficiently small
+$\varepsilon$, $x_\varepsilon$ exists on the same $J$ and
+\[
+ x_\varepsilon(t)=x_0(t)+\varepsilon z(t)+o(\varepsilon)
+\]
+uniformly for $t\in J$, where
+\[
+ z'=D_xf(t,x_0,0)z+\partial_\varepsilon f(t,x_0,0),
+ \qquad z(s)=\xi'(0).
+\]
+If the field and initial curve are $C^2$, the remainder is
+$O(\varepsilon^2)$ uniformly on $J$.
+\end{corollary}
+\begin{proof}\mgWork{165}
+Use as field domain an open neighborhood of the compact graph
+where the stated regularity holds. First extend the reference
+solution slightly past the endpoints
+in the open \(C^1\) domain by local existence and unique pasting.
+Openness of the actual solution domain and compactness give a
+product of \(J\) with a single small parameter interval by
+Theorem~\ref{d13:05:common-interval}.
+On this product the maximal solution at $\varepsilon=0$ restricts
+to $x_0$, and every perturbed solution restricts to an IVP on $J$
+with the prescribed data. By \mgSee{151} the chain rule gives
+$z(t)=Y(t)\xi'(0)+Z(t)[1]$, evaluated at $(s,\xi_0,0)$.
+Differentiating this identity in time gives the inhomogeneous
+equation and its initial value. On $J$ times a small closed parameter
+interval the parameter derivative of $x_\varepsilon(t)$
+is uniformly continuous. The integral form of the one-variable Taylor
+formula therefore gives a remainder divided by $|\varepsilon|$ that
+tends uniformly to zero. In the $C^2$ case the second parameter
+derivative is uniformly bounded on this compact set; integrating its
+bound twice gives the asserted quadratic remainder.
+One can take \(C=\frac12\sup\|\partial_\varepsilon^2
+x_\varepsilon(t)\|\) over the smaller closed product. Uniqueness
+of the linear variation follows from~\mgSee{050}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Invertibility of the solution map]\label{d13:06:local-diffeomorphism}\mgFlag{166}\mgRule
+For fixed $s,t,p$, let
+$\Omega_{s,t,p}=\{\xi:(t,s,\xi,p)\in\mathcal D\}$. If $f$ is
+$C^k$, $k\geq1$, the map
+$\xi\mapsto\Phi(t,s,\xi,p)$ is a $C^k$ diffeomorphism from the
+open set $\Omega_{s,t,p}$ onto $\Omega_{t,s,p}$, with inverse
+$\eta\mapsto\Phi(s,t,\eta,p)$. In particular its state derivative
+is invertible at every allowed datum. These sets need not be all of
+$\R^n$.
+\end{corollary}
+\begin{proof}\mgWork{166}
+The sets are open by Theorem~\ref{d13:05:openness}. Rebasing the
+maximal solution at time $t$ gives both inverse identities and shows
+that each image lies in the stated reverse-time domain. Both maps are
+$C^k$ by Theorem~\ref{d13:06:ck-dependence}. Differentiating the two
+inverse identities makes their derivatives inverse linear maps.
+\end{proof}
+
+\section{Analytic dependence requires analytic hypotheses}
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Uniform limits on complex polydiscs]\label{d13:06:polydisc-limit}\mgFlag{005}\mgRule
+A locally uniform limit of holomorphic maps on an open subset of
+$\C^d$ is holomorphic. Here holomorphic means locally represented by
+an absolutely convergent power series in the $d$ complex variables.
+The assertion applies componentwise to maps with values in $\C^n$.
+\end{lemma}
+\begin{proof}\mgWork{005}
+There is nothing to prove for an empty target index set or
+zero-dimensional source, where every map is constant on its
+domain. Otherwise fix a closed polydisc of radii $r_1,\ldots,r_d$ strictly inside the
+domain, with center $a$. Iterating the one-variable Cauchy formula
+expresses each member $g_j$ of the sequence on its interior as
+\[
+ g_j(z)=\frac{1}{(2\pi i)^d}
+ \int_{|\zeta_1-a_1|=r_1}\cdots
+ \int_{|\zeta_d-a_d|=r_d}
+ \frac{g_j(\zeta)}{\prod_{\nu=1}^d(\zeta_\nu-z_\nu)}
+ \,\dd\zeta_d\cdots\dd\zeta_1.
+\]
+Local uniform convergence includes uniform convergence on the compact
+integration torus, so the formula passes to the limit $g$. On a
+smaller concentric polydisc of radii $r'_\nu<r_\nu$, expand each
+denominator in its geometric series. The resulting product series
+converges absolutely and uniformly, bounded by a constant times
+$\prod_\nu(1-r'_\nu/r_\nu)^{-1}$. Its integrals may therefore be
+taken term by term and give a convergent power series for $g$ there.
+All Cauchy formulas used are the one-variable formulas from the prior
+complex-analysis foundation. The displayed argument supplies the
+several-variable uniform-limit bridge needed here.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Holomorphic local dependence]\label{d13:06:analytic-dependence}\mgFlag{025}\mgRule
+Let $f(z,w,\lambda)$ be holomorphic on an open neighborhood of
+$(z_0,w_0,\lambda_0)\in\C\times\C^n\times\C^m$. The complex
+initial value problem
+\[
+ \partial_z w=f(z,w,\lambda),\qquad w(z_0)=\xi
+\]
+has, for $(z,\xi,\lambda)$ in sufficiently small product
+neighborhoods of $(z_0,w_0,\lambda_0)$, a solution jointly
+holomorphic in these variables and unique as a local solution germ.
+The initial complex time may also vary near $z_0$, with joint
+holomorphic dependence on that time, the terminal time, initial state,
+and parameters.
+\end{theorem}
+\begin{proof}\mgWork{025}
+Translate $z_0$ to zero. Choose a closed time disc, a closed convex
+complex state ball $\overline B(w_0,b)$, and a closed parameter
+polydisc whose product lies inside the domain, with a slightly larger
+product still inside it. Holomorphic differentiation and compactness
+give bounds $M$ for $\norm f$ and $L$ for $\norm{D_w f}$ on that
+product. Integrating $D_wf$ along straight state segments gives the
+complex state Lipschitz bound $L$. Restrict initial states to
+$B(w_0,b/4)$ and choose $h>0$ inside the time-disc radius with
+$hM\leq b/4$ and $hL<1/2$.
+
+Start $u_0(z,\xi,\lambda)=\xi$ and iterate
+\[
+ u_{j+1}(z,\xi,\lambda)=\xi+
+       \int_0^z f(\zeta,u_j(\zeta,\xi,\lambda),\lambda)
+                   \,\dd\zeta.
+\]
+The integrals are on the straight segment. The integrands are
+holomorphic in $\zeta$ on a disc, so the one-variable Cauchy theorem
+also makes them independent of the path inside that disc. Each
+iterate has distance at most $b/2$ from the fixed state center $w_0$,
+since its initial-state distance is at most $b/4$ and its integral
+has norm at most $hM\leq b/4$. This also verifies inductively that
+every evaluation of $f$ stays inside the product where $M,L$ apply.
+
+The supremum norm over this whole product of variables gives a
+contraction factor at most $hL<1/2$ between successive iterates.
+The geometric-series argument of Lemma~\ref{d13:03:contraction}
+therefore gives uniform convergence to a continuous map $w$.
+Every iterate is jointly holomorphic. To compose locally absolutely
+convergent power series, center the outer expansion at the value
+of the inner map. The inner increments have zero constant terms,
+so on a smaller polydisc their absolute sums fall below the
+outer radii. Absolute convergence then permits regrouping the
+substituted series by monomials. Writing the integral as
+$z\int_0^1 f(\theta z,u_j(\theta z,\xi,\lambda),\lambda)\,\dd\theta$
+shows holomorphy by locally uniform Riemann sums. Those sums are
+holomorphic and their convergence is uniform on each smaller compact
+product; Lemma~\ref{d13:06:polydisc-limit} applies.
+The same lemma makes the uniform limit $w$ jointly holomorphic.
+Uniform convergence and uniform state Lipschitz control pass the
+integral equation to the limit. Differentiating it in $z$ gives the
+complex differential equation and the initial value.
+
+For any two complex differentiable solutions on open sets
+containing their common initial time $\eta$, take a small closed
+disc about $\eta$ in their intersection. By continuity both graphs
+lie in a common product neighborhood with a state Lipschitz
+bound $L$. Integrate along radii and take the supremum of the
+difference. Shrinking the disc radius to $d$ with $dL<1$
+bounds this supremum by $dL$ times itself, proving germ uniqueness.
+For variable initial time, autonomize with the holomorphic vector
+field $(1,f(\tau,w,\lambda),0)$ and evaluate its elapsed-time solution
+at $z-\eta$, starting from $(\eta,\xi,\lambda)$. The preceding
+argument applies to this larger finite-dimensional state. This
+proves joint holomorphy in the varying initial time $\eta$ as well.
+Indeed choose terminal and initial radii $a,e$ with $0<e\le a$
+and sum less than the elapsed-time radius, keeping initial data
+inside their product neighborhood. The clock is $\eta+(z-\eta)=z$
+and the parameter stays $\lambda$, so every graph point belongs to
+the given domain and the value at $z=\eta$ is $\xi$.
+\end{proof}
+
+\mgSet{\mgFlag{142}\mgRule Real-analytic dependence\\*\mgFlag{229}\mgRule A local analytic extension\\*\mgFlag{230}\mgRule Propagation of real analyticity}
+\begin{corollary}[Real-analytic dependence]\label{d13:06:real-analytic}
+If a real field $f(t,x,p)$ is real analytic on its open domain, its
+real maximal solution map is real analytic on $\mathcal D$.
+\end{corollary}
+\begin{proof}\mgWork{142}
+\mgWork{229}Use coordinates $(t,x,p)$ for the field and
+$(t,s,\xi,p)$ for the solution. Real analyticity means that
+each component has a locally absolutely convergent real power
+series on a common open coordinate box. Shrink the radii of
+such a series for any real map. Its absolute majorant at the
+positive radii controls the complex series on the smaller closed
+polydisc. Around interior points binomial expansion and absolute
+convergence permit recentering, since the center shift plus the
+new radii in each coordinate can be kept below the old radii.
+This yields a holomorphic extension agreeing at real points.
+Real coefficients give conjugation symmetry, retained everywhere
+if we assign zero outside this conjugation-invariant polydisc.
+The series also gives a $C^1$ real field by termwise differentiation
+on smaller boxes, where geometric decay absorbs the degree factors.
+Hence \mgSee{072} gives the uniform local state condition, and
+\mgSee{133} gives openness of the actual solution domain.
+Apply Theorem~\ref{d13:06:analytic-dependence} to this
+complexification. For real initial data and parameters the
+holomorphic function \(z\mapsto\overline{w(\overline z)}\)
+solves the same equation on a symmetric disk. Uniqueness of
+germs and the identity theorem identify the two throughout
+the disk. The restriction is real and agrees with the maximal
+real solution by local Lipschitz continuity of the analytic
+field. Restriction gives real power series by taking real parts of
+the expansions at real centers. A sufficiently small real open ball
+about the initial diagonal point lies in this common product and in
+the actual domain.
+%
+%
+%
+%
+%
+%
+
+\mgWork{230}The remaining propagation uses only the local
+state-Lipschitz hypothesis and analyticity of the canonical map
+in actual open neighborhoods of all diagonal points. Fix allowed
+data $(t,s,\xi,p)$ and write $x(r)=\Phi(r,s,\xi,p)$. At each
+time $r$ between $s$ and $t$, continuity gives an interval about
+$r$ such that for any $u,v$ in its intersection with the segment,
+$(v,u,x(u),p)$ belongs to the same diagonal neighborhood about
+$(r,r,x(r),p)$. A finite subdivision from $s$ to $t$, in either
+direction, has each piece in one such interval by compactness.
+Indeed otherwise pieces of lengths tending to zero with no
+containing member would accumulate at a covered point.
+%
+%
+Keep the interior division times fixed. Vary the first time,
+last time, initial state and parameter together. Successively
+apply each short analytic transition using the previous output
+as state. By continuity and openness, each step remains defined
+on some neighborhood of the original data, and finitely many
+steps leave a neighborhood. Rebasing by \mgSee{116} proves that
+the composition is the canonical value throughout this neighborhood.
+For zero elapsed time the diagonal hypothesis applies directly.
+Thus the solution map is real analytic around every
+point of $\mathcal D$. This proof uses no global assertion about
+single-valued continuation around complex singularities.
+\end{proof}
+\par\Needspace{26\baselineskip}
+\par\Needspace{5.3\baselineskip}
+\begin{example}[A smooth equation with a nonanalytic solution]\label{d13:06:smooth-not-analytic}\mgFlag{079}\mgRule \mgWork{079}
+Set $g(t)=e^{-1/t^2}$ for $t>0$ and $g(t)=0$ for $t\leq0$.
+Each positive-side derivative is a polynomial in $1/t$ times
+$e^{-1/t^2}$ and tends to zero at zero, because the exponential
+decays faster than every power. Induction therefore shows that the
+extension is $C^\infty$ and every derivative at zero vanishes.
+The equation $x'=g(t)$, $x(0)=0$, has the smooth solution
+$x(t)=\int_0^t g(r)\,\dd r$. All its derivatives at zero vanish,
+but it is positive for every $t>0$. Its Taylor series at zero is
+identically zero and does not represent it on any neighborhood.
+Indeed the series sums to zero for all real $t$, whereas for
+$t>0$ the integrand has positive minimum on $[t/2,t]$ and is
+nonnegative elsewhere. Every neighborhood contains such a $t$.
+Indeed, on the positive half-line the derivatives of the flat forcing have the
+form $P(u)e^{-u^2}$ with $u=1/t$. Differentiation replaces $P$ by
+$2u^3P-u^2P'$, so each derivative extends by zero, as does its quotient
+by $t$. Uniqueness on every interval containing zero follows by
+integration, since the forcing is independent of $x$.
+Thus the smooth-dependence theorem cannot be used as an
+analytic-dependence theorem.
+\end{example}
+
+\paragraph{Sources and coverage.}
+The real variational arguments develop [T, Sections~2.4--2.5,
+especially Theorems~2.10--2.12] and [HSD, Section~17.6].
+[CL, Chapter~1, Sections~7--8, and Chapter~2, Section~4] is a
+complementary source for parameter variations and complex systems.
+The holomorphic Picard proof expands the uniformity step in [T,
+Section~4.1, especially Theorem~4.2] and treats vector states and
+parameters explicitly. No assertion about analytic dependence is
+derived merely from $C^\infty$ regularity.
+
+%
+
+
+%

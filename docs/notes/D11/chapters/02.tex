@@ -1,0 +1,285 @@
+\chapter{Outer Measures, Extension and Completion}\label{ch:d11-02}
+
+There are two distinct tasks in extending an elementary notion of size.
+First one constructs a countably additive measure on a suitable domain.
+One then asks whether the extension is unique. Neither task should be
+confused with adjoining all subsets of null sets.
+
+\section{Outer measures and the splitting test}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Outer measure]\family{D11.02.outer_measure}\label{d11:02:outer-measure}\mgFlag{012}\mgRule \mgWork{012}
+%
+An outer measure is a function $m^*:\mathcal P(X)\to\Eplus$ that is zero
+on the empty set, monotone, and countably subadditive. Its domain is every
+subset of $X$; countable additivity on that whole domain is not required.
+\end{definition}
+
+\begin{proposition}[Covering costs]\family{D11.02.cover_outer_measure}\label{d11:02:cover-outer-measure} {\small\sffamily\color{MGgreen}\mgSee{012}.}\enspace
+%
+Let $\mathcal C\subseteq\mathcal P(X)$ contain $\varnothing$ and $X$, and
+let $\rho:\mathcal C\to\Eplus$ satisfy $\rho(\varnothing)=0$. Then
+\[
+ m^*(E)=\inf\left\{\sum_n\rho(C_n):C_n\in\mathcal C,
+                  \ E\subseteq\bigcup_n C_n\right\}
+\]
+is an outer measure. The cost formula itself makes sense for any family, with an empty infimum interpreted as infinity. Equivalently extend $\rho$ by infinity off $\mathcal C$ and take all sequence covers: a cover using an inadmissible term costs infinity.
+\end{proposition}
+\begin{proof}
+The cover by empty sets gives $m^*(\varnothing)=0$, and every cover of a
+larger set covers a smaller one, proving monotonicity. For subadditivity the
+case $\sum_jm^*(E_j)=\infty$ needs no argument. Otherwise, for $\eps>0$
+choose for each \(j\ge1\) a cover $C_{j,n}$ of $E_j$ with total cost at most
+$m^*(E_j)+\eps2^{-j}$. These choices exist by the definition of an infimum;
+all the relevant infima are finite. Enumerate the countable family indexed
+by pairs $(j,n)$ as one sequence. It covers $\bigcup_jE_j$ and its cost is
+at most $\sum_jm^*(E_j)+\eps$. Let $\eps\downarrow0$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Caratheodory measurability]\family{D11.02.caratheodory_measurable}\label{d11:02:caratheodory-measurable}\mgFlag{013}\mgRule
+%
+A set $A\subseteq X$ is $m^*$-measurable if
+\[
+ m^*(E)=m^*(E\cap A)+m^*(E\setminus A)\qquad(E\subseteq X).
+\]
+The quantifier tests all subsets $E$. Subadditivity already gives the
+$\leq$ direction. To prove the reverse direction it is enough to test
+$m^*(E)<\infty$, since an infinite left side makes it automatic.
+\end{definition}
+
+\begin{theorem}[Caratheodory construction]\family{D11.02.caratheodory_theorem}\label{d11:02:caratheodory-theorem} {\small\sffamily\color{MGgreen}\mgSee{013}.}\enspace
+%
+The $m^*$-measurable sets form a sigma-algebra $\mathcal M(m^*)$.
+The restriction of $m^*$ to it is a complete measure.
+\end{theorem}
+\begin{proof}\mgWork{013}
+The empty set and $X$ pass the splitting test, which is symmetric in a set
+and its complement. If $A,B$ pass the test, split $E$ first by $A$ and then
+split $E\cap A$ by $B$. This gives
+\[
+ m^*(E)=m^*(E\cap A\cap B)+m^*(E\cap A\setminus B)+m^*(E\setminus A).
+\]
+Subadditivity bounds the last two terms below by
+$m^*(E\setminus(A\cap B))$. Thus $A\cap B$ passes the test.
+The class is consequently an algebra.
+
+For disjoint $A_j$ in this algebra, repeated splitting gives, for every $n$,
+\[
+ m^*(E)=\sum_{j\leq n}m^*(E\cap A_j)
+          +m^*\left(E\setminus\bigcup_{j\leq n}A_j\right)
+ \geq\sum_{j\leq n}m^*(E\cap A_j)
+          +m^*\left(E\setminus\bigcup_jA_j\right).
+\]
+Take the supremum in $n$, then use subadditivity on $E\cap\bigcup_jA_j$.
+The result is the reverse splitting inequality for $\bigcup_jA_j$.
+Hence that union is measurable. General countable unions are disjointified
+inside the algebra, so the class is a sigma-algebra. Taking
+$E=\bigcup_jA_j$ in the same inequality proves the reverse countable
+additivity inequality; subadditivity proves the other one.
+
+Finally, if $m^*(N)=0$ and $Z\subseteq N$, monotonicity gives $m^*(Z)=0$.
+For any $E$, subadditivity and monotonicity imply
+\[
+ m^*(E)\leq m^*(E\setminus Z)+m^*(E\cap Z)
+           =m^*(E\setminus Z)\leq m^*(E).
+\]
+Thus $Z$ is measurable and null. This proves completeness without any
+sigma-finiteness assumption.
+\end{proof}
+
+\section{Premeasures and their extensions}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Premeasure]\family{D11.02.premeasure}\label{d11:02:premeasure}\mgFlag{014}\mgRule
+%
+A premeasure on an algebra $\calA$ is a function $p:\calA\to\Eplus$ with
+$p(\varnothing)=0$ such that
+$p(\bigcup_n A_n)=\sum_n p(A_n)$ whenever the $A_n$ are disjoint members
+of $\calA$ and their union belongs to $\calA$. It is sigma-finite when $X$
+has a countable cover by members of $\calA$ of finite $p$-value.
+\end{definition}
+
+\begin{theorem}[Agreement of the covering construction]\family{D11.02.premeasure_outer_agreement}\label{d11:02:premeasure-outer-agreement} {\small\sffamily\color{MGgreen}\mgSee{014}.}\enspace
+%
+For a premeasure $p$ define
+\[
+ p^*(E)=\inf\left\{\sum_n p(A_n): A_n\in\calA,
+                               \ E\subseteq\bigcup_nA_n\right\}.
+\]
+Then $p^*$ is an outer measure, $\calA\subseteq\mathcal M(p^*)$, and
+$p^*(A)=p(A)$ for $A\in\calA$.
+\end{theorem}
+\begin{proof}\mgWork{014}
+The preceding covering proposition applies. A premeasure is finitely additive,
+and hence monotone on its algebra by the same disjoint-difference argument as
+for measures. If $A\subseteq\bigcup_n A_n$ with $A,A_n\in\calA$, put
+$B_n=A\cap(A_n\setminus\bigcup_{j<n}A_j)$. These are disjoint algebra
+members with union $A$, so
+$p(A)=\sum_np(B_n)\leq\sum_np(A_n)$. Taking the infimum gives
+$p(A)\leq p^*(A)$; covering $A$ by itself and empty sets gives the reverse.
+
+For fixed $A\in\calA$, split every covering set $C_n$ of an arbitrary $E$
+into $C_n\cap A$ and $C_n\setminus A$. Finite additivity gives
+\[
+ \sum_n p(C_n)=\sum_n p(C_n\cap A)+\sum_n p(C_n\setminus A)
+ \geq p^*(E\cap A)+p^*(E\setminus A).
+\]
+The inequality remains valid for infinite costs. Its infimum proves the
+Caratheodory test for $A$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Existence and the precise uniqueness assertion]\family{D11.02.extension_existence_uniqueness}\label{d11:02:extension-existence-uniqueness}\mgFlag{015}\mgRule
+%
+The measure $\mu=p^*|_{\sigma(\calA)}$ extends $p$. If $\nu$ is another
+extension on $\sigma(\calA)$, then $\nu(E)\leq\mu(E)$ for every measurable
+$E$, with equality whenever $\mu(E)<\infty$. If $p$ is sigma-finite, the
+extension on $\sigma(\calA)$ is unique.
+\end{theorem}
+\begin{proof}\mgWork{015}
+Existence follows from Caratheodory's theorem because the measurable class
+contains $\calA$ and hence $\sigma(\calA)$. For any algebra cover of $E$,
+$\nu(E)\leq\sum_np(A_n)$; take its infimum.
+
+Suppose $\mu(E)<\infty$ and choose a cover with cost less than
+$\mu(E)+\eps$. Let $B=\bigcup_nA_n$. Disjointify this union within the
+algebra. Since both measures extend $p$, countable additivity shows
+$\nu(B)=\mu(B)<\infty$. Also $\mu(B\setminus E)<\eps$. Therefore
+\[
+ \mu(E)\leq\mu(B)=\nu(B)=\nu(E)+\nu(B\setminus E)
+ \leq\nu(E)+\mu(B\setminus E)<\nu(E)+\eps.
+\]
+Let $\eps\downarrow0$ and combine with $\nu(E)\leq\mu(E)$.
+For a sigma-finite premeasure, finite unions of a finite-valued algebra cover
+give an increasing finite-valued exhaustion in $\calA$. Apply
+\cref{d11:01:measure-uniqueness-generators} to the pi-system $\calA$.
+No sigma-finiteness was used for existence.
+\end{proof}
+
+\section{Completion is a separate operation}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Completion]\family{D11.02.completion}\label{d11:02:completion}\mgFlag{016}\mgRule
+%
+For a measure $\mu$ on $\Sigma$, let
+\[
+ \overline\Sigma=\{E\subseteq X:\ A\subseteq E\subseteq B
+       \text{ for some }A,B\in\Sigma,\ \mu(B\setminus A)=0\}.
+\]
+Then $\overline\mu(E)=\mu(A)=\mu(B)$ is well-defined and is a complete
+measure extending $\mu$. Its sigma-algebra is generated by $\Sigma$ and all
+subsets of measurable $\mu$-null sets. Every complete extension contains
+this sigma-algebra and agrees with $\overline\mu$ there.
+\end{proposition}
+\begin{proof}\mgWork{016}
+Finite additivity with a null difference gives $\mu(A)=\mu(B)$ without
+subtracting infinite quantities. For two sandwiches, $A_1\subseteq B_2$
+and $A_2\subseteq B_1$, so these common values agree by monotonicity.
+Sandwiches with $A=B$ give back all original measurable sets and their values. Equivalently $E$ agrees with a measurable set off a measurable null set: take $A$ and the exception $B\setminus A$; conversely agreement with $C$ off $N$ gives $C\setminus N\subseteq E\subseteq C\cup N$. Complementing a sandwich gives
+$B^c\subseteq E^c\subseteq A^c$ with null difference. Taking countable
+unions of sandwiches gives
+\[
+ \bigcup_n A_n\subseteq\bigcup_n E_n\subseteq\bigcup_n B_n,
+ \qquad
+ (\bigcup_nB_n)\setminus(\bigcup_nA_n)
+       \subseteq\bigcup_n(B_n\setminus A_n),
+\]
+whose last set is null. Thus $\overline\Sigma$ is a sigma-algebra.
+For disjoint $E_n$ their inner sets $A_n$ are disjoint, and the union
+sandwich shows
+$\overline\mu(\bigcup_nE_n)=\mu(\bigcup_nA_n)=\sum_n\overline\mu(E_n)$.
+If $\overline\mu(E)=0$, an outer sandwich set $B$ is $\mu$-null;
+every subset of $E$ is sandwiched between $\varnothing$ and $B$.
+Hence the extension is complete.
+
+Every sandwich set is $E=A\cup(E\setminus A)$, where the second piece is a
+subset of the measurable null set $B\setminus A$. This proves the claimed
+generation, including the reverse inclusion. A complete extension must
+contain those generators. On a sandwich its value is trapped between the
+equal values of $A$ and $B$, proving agreement and minimality.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Induced outer measure and sigma-finite completion]\family{D11.02.induced_outer_completion}\label{d11:02:induced-outer-completion}\mgFlag{017}\mgRule
+%
+For any measure $\mu$ on $\Sigma$ put
+$\mu^*(E)=\inf\{\mu(A):E\subseteq A,\ A\in\Sigma\}$.
+This is an outer measure agreeing with $\mu$ on $\Sigma$.
+Every set in $\Sigma$ passes its Carath\'eodory test and every
+outer-null set admits a measurable null superset. If in addition
+$\mu$ is sigma-finite, then $\mathcal M(\mu^*)=\overline\Sigma$
+and the induced measure there is $\overline\mu$.
+%
+\end{theorem}
+\begin{proof}\mgWork{017}
+Countable subadditivity follows by choosing measurable supersets with
+summable errors, just as for covering costs. On $\Sigma$ the value equals
+$\mu$. Every $A\in\Sigma$ is $\mu^*$-measurable: split each measurable
+superset of an arbitrary $E$ by $A$ and take its infimum. The resulting
+Caratheodory measure is complete, so it contains and agrees with the
+completion by the preceding proposition.
+
+Whenever $\mu^*(H)<\infty$, choose
+measurable $B_j\supseteq H$ with
+$\mu(B_j)<\mu^*(H)+1/j$. Their intersection $B$ contains $H$ and has
+$\mu(B)=\mu^*(H)$ by monotonicity and the defining infimum.
+In particular every outer-null set has a measurable null envelope.
+For the reverse inclusion assume sigma-finiteness. Let $F_n\in\Sigma$ be a finite-measure exhaustion and let $E$ pass the
+Caratheodory test. The set $H_n=E\cap F_n$ also passes that test and has
+finite outer measure. Choose its measurable envelope $B_n\subseteq F_n$
+as above, intersecting the envelope with $F_n$ to preserve its measure and contain $H_n$. Splitting $B_n$ by $H_n$ gives
+\[
+ \mu(B_n)=\mu^*(H_n)+\mu^*(B_n\setminus H_n).
+\]
+The first term equals the finite left side, so the remainder is outer-null
+and has a measurable null envelope $N_n$. Thus
+$B_n\setminus N_n\subseteq H_n\subseteq B_n$ is a measurable
+sandwich with null gap. Each $H_n$ belongs to the completion,
+and taking their union gives $E\in\overline\Sigma$.
+%
+The equality of measures follows from extension agreement on each sandwich.
+The exhaustion, and therefore the sigma-finite hypothesis, was used exactly
+in this reverse inclusion.
+\end{proof}
+
+\section{Two failures worth retaining}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Nonunique extensions]\family{D11.02.extension_nonuniqueness}\label{d11:02:extension-nonuniqueness}\mgFlag{020}\mgRule \mgWork{020}
+%
+Let $\calA$ be the algebra of finite unions of intervals $(a,b]$, $(-\infty,b]$
+and $(a,\infty)$, together with $\varnothing$ and $\R$; all displayed finite
+endpoints are real and $a<b$. Sort the finitely many endpoints
+in any finite list of such sets. The resulting two rays and
+left-open right-closed intervals between consecutive endpoints
+partition the line; without endpoints take just the whole line.
+Unions and complements are unions of these pieces, and every nonempty member contains some $(a,b]$ with $a<b$. This algebra is generated as an algebra by the closed left rays: right rays are their complements and $(a,b]$ is the difference of two closed left rays. Set $p(\varnothing)=0$ and $p(A)=\infty$ otherwise.
+It is a premeasure: a disjoint union in the algebra is nonempty exactly when
+at least one of its members is nonempty, and both sides of the premeasure
+identity are then infinity. Its generated sigma-algebra is $\BB(\R)$.
+Indeed its members are Borel and the left rays already generate
+the Borel sets by \cref{d11:03:borel-generators}. The same
+nonemptiness test proves countable additivity of the assignment
+$0,\infty$ on the whole Borel sigma-algebra.
+Counting measure and the measure that is infinity on every nonempty Borel
+set both extend $p$, but have values $1$ and infinity at each singleton.
+Thus extension existence does not imply uniqueness.
+\end{example}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[An outer measure that is not additive]\family{D11.02.outer_not_additive}\label{d11:02:outer-not-additive}\mgFlag{018}\mgRule \mgWork{018}
+%
+On $X=\{a,b\}$ (the two Boolean values $a=\mathrm{false}$, $b=\mathrm{true}$) let $m^*(E)=1$ for nonempty $E$, and $m^*(\varnothing)=0$.
+It is monotone; if a countable union is nonempty some member is nonempty,
+so it is subadditive. But $m^*(X)=1\ne2=m^*(\{a\})+m^*(\{b\})$.
+The empty set and $X$ pass the splitting test; each singleton fails it when
+tested against $E=X$. Thus its Caratheodory sigma-algebra is precisely
+$\{\varnothing,X\}$.
+\end{example}
+\source{COH 1.3 and 1.5; FOL 1.4, including its extension and completion exercises.}
+
+%
+
+
+%

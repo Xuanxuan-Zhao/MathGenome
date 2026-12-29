@@ -1,0 +1,670 @@
+\par\Needspace{12\baselineskip}
+\section{Metric velocities and gradient flows}
+\label{sec:an20-flows}
+
+The distance between two measures describes a single transport problem. A curve of
+measures adds a question about time: how much kinetic energy is needed to realize
+its motion? In Euclidean space the continuity equation answers this question.
+We then use the distance, without first choosing a velocity field, to construct a
+diffusion by repeated minimization.
+
+\goalhead{AN20-C06-01}{Argument}
+\begin{lemma}[Metric speed]
+\label{an20:c06:metric-speed}
+A curve \(u:[a,b]\to (Z,d)\) is \(AC^2\) if there exists \(g\in L^2(a,b)\),
+\(g\ge0\), with \(d(u(s),u(t))\le \int_s^t g(r)\,dr\) for \(s\le t\).
+It has metric speed
+\[
+ |u'|(t)=\lim_{h\to0}\frac{d(u(t+h),u(t))}{|h|}
+\]
+at almost every interior time. This speed is the a.e.\ smallest such \(g\).
+\end{lemma}
+\proofhead{AN20-C06-01}
+\begin{proof}
+Choose a countable dense set \(z_i\) in the compact image of the curve and
+write \(f_i(t)=d(u(t),z_i)\). Each \(f_i\) is absolutely continuous with
+\(|f_i'|\le g\). On the common full-measure set of differentiability
+where all these inequalities hold and \(g\) is finite put
+\(q=\sup_i|f_i'|\), and set \(q=0\) elsewhere. The identity
+\(d(u(s),u(t))=\sup_i|f_i(t)-f_i(s)|\) shows that \(q\) itself controls all
+increments. At a Lebesgue point of \(q\) where all \(f_i\) are differentiable
+the upper limit of the proposed quotient is at most \(q(t)\), and the lower
+limit is at least each \(|f_i'(t)|\). This identifies the limit and also
+proves its minimality. The same argument with an integrable
+control gives the speed and minimality on absolutely continuous
+curves with \(L^1\) control as well.
+\end{proof}
+
+\goalhead{AN20-C06-02}{Argument}
+\begin{lemma}[The quadratic dual and a Hamilton--Jacobi test]
+\label{an20:c06:hopf-lax}
+For \(r>0\) and bounded Lipschitz \(f:\mathbb R^n\to\mathbb R\) set
+\[
+ Q_r f(x)=\inf_z\left(f(z)+\frac{|x-z|^2}{2r}\right),\qquad Q_0f=f .
+\]
+For \(\mu,\nu\in\mathcal P_2(\mathbb R^n)\),
+\[
+ \frac{W_2^2(\mu,\nu)}{2r}
+  =\sup_{f\in\operatorname{Lip}_b}
+       \left(\int Q_r f\,d\nu-\int f\,d\mu\right).
+\]
+The operators \(Q_r\) form a semigroup in \(r\) and retain the Lipschitz bound
+of \(f\), and satisfy
+\(\partial_r Q_r f+\tfrac12|\nabla Q_r f|^2=0\) almost everywhere for \(r>0\).
+\end{lemma}
+\proofhead{AN20-C06-02}
+\begin{proof}
+Apply Theorem~\ref{an20:c02:duality} to the continuous nonnegative cost
+\(|x-z|^2/(2r)\), writing its dual inequality as
+\(h(x)-f(z)\le |x-z|^2/(2r)\).
+The second moments make this optimal cost finite. Thus the same
+duality theorem provides bounded Lipschitz pairs \((-f,h)\)
+arbitrarily close to the value. Since \(h\le Q_rf\), replacing
+\(h\) by \(Q_rf\) increases the objective and preserves feasibility.
+This transform lies between \(\inf f\) and \(\sup f\) and is
+Lipschitz as shown below. The converse
+inequality follows by integrating the defining inequality against a plan.
+
+Minimizing the sum of the two quadratic costs over an intermediate point
+gives the cost with the sum of the times, proving the semigroup law.
+Translating both spatial variables gives the same Lipschitz bound \(L\).
+The inequality \(f(x)-rL^2/2\le Q_rf(x)\le f(x)\) follows by completing
+the square, and the semigroup law yields the same time Lipschitz bound
+\(L^2/2\). By the Euclidean Rademacher theorem, joint differentiability
+holds almost everywhere (AN-18, \texttt{an18:c02-\allowbreak{}lipschitz-\allowbreak{}jacobians}).
+At such a point with \(r>0\), choose a
+minimizer \(z\), which exists by the quadratic coercivity. The smooth
+function of \((r,x)\) given by this fixed \(z\) touches \(Q_rf(x)\) from
+above. Its time derivative is \(-|x-z|^2/(2r^2)\) and its spatial gradient
+is \((x-z)/r\); both agree with the derivatives of the touched function.
+\end{proof}
+
+\goalhead{AN20-C06-03}{Argument}
+\begin{theorem}[Continuity equation, least speed, and dynamic transport]
+\label{an20:c06:dynamic}
+Let \(\mu_t\) be narrowly continuous in \(\mathcal P_2(\mathbb R^n)\),
+\(a\le t\le b\). It is \(AC^2\) for \(W_2\) precisely when there is a Borel
+velocity \(v\in L^2(dt\,d\mu_t;\mathbb R^n)\) such that
+\(\partial_t\mu+\operatorname{div}(v\mu)=0\) in distributions on
+\((a,b)\times\mathbb R^n\). In that case the least-norm admissible velocity
+satisfies \(\|v(t,\cdot)\|_{L^2(\mu_t)}=|\mu'|(t)\) a.e.
+In particular, for prescribed endpoints at times 0 and 1 the minimum of
+\(\int_0^1\int |v_t|^2\,d\mu_t\,dt\) equals their squared \(W_2\) distance.
+\end{theorem}
+\proofhead{AN20-C06-03}
+\begin{proof}
+Narrow continuity makes \(t\mapsto\mu_t\) a Borel probability
+kernel. Indeed the integral of an indicator of an open set
+is a limit of integrals of bounded continuous distance cutoffs,
+and the generated Borel class follows by the monotone class
+argument. Use the resulting measure \(dt\,d\mu_t\).
+Write \(H(t)=\int |v_t|^2\,d\mu_t\). For fixed \(s<t\) use
+\(Q_{r-s}f\) on \(s<r<t\) as a test, initially convoluted in space and
+time on a compact subinterval of \((s,t)\). By the Hamilton--Jacobi
+equality and Jensen's inequality the smooth convolution \(F\) satisfies
+\(\partial_rF+\frac12|\nabla F|^2\le0\). Thus
+\[
+ \partial_r F+\nabla F\cdot v_r\le \tfrac12|v_r|^2 .
+\]
+To justify the unbounded spatial support, first test with
+\(\chi_R(x)F\), with \(0\le\chi_R\le1\) equal to 1 on the ball of radius
+\(R\), supported in the ball of radius \(2R\), and
+\(\|\nabla\chi_R\|_\infty\le C/R\). The extra flux is bounded by
+\(C\|F\|_\infty R^{-1}\int_s^t H^{1/2}\), which tends to zero.
+Narrow continuity gives the integrated test inequality up to any interior
+endpoints. Uniform convergence of the convolutions there, and then
+continuity at \(s,t\), yield
+\[
+ \int Q_{t-s}f\,d\mu_t-\int f\,d\mu_s
+ \le \tfrac12\int_s^t H(r)\,dr .
+\]
+Taking the dual supremum gives \(W_2^2(\mu_s,\mu_t)\le
+(t-s)\int_s^t H\). Apply this on all equal subdivisions of \([s,t]\) and
+sum the square roots. The piecewise mean of \(H\) converges in \(L^1\)
+as the mesh tends to zero, by approximation by continuous functions.
+The estimate \(|\sqrt x-\sqrt y|^2\le|x-y|\) gives
+\(W_2(\mu_s,\mu_t)\le\int_s^t\sqrt H\). Thus \(|\mu'|\le\sqrt H\).
+
+Conversely, for smooth compactly supported \(\phi\), the function
+\(m_\phi(t)=\int\phi\,d\mu_t\) is absolutely continuous. Let \(\pi_h\)
+be an optimal coupling from \(\mu_t\) to \(\mu_{t+h}\).
+Taylor expansion in the first variable of
+\(\phi(y)-\phi(x)\) gives, with \(C_\phi=\tfrac12\|D^2\phi\|_\infty\),
+\[
+ |m_\phi(t+h)-m_\phi(t)|
+ \le \|\nabla\phi\|_{L^2(\mu_t)} W_2(\mu_t,\mu_{t+h})
+      +C_\phi W_2^2(\mu_t,\mu_{t+h}).
+\]
+At differentiability times
+\(|m_\phi'(t)|\le|\mu'|(t)\|\nabla\phi\|_{L^2(\mu_t)}\). Take a
+countable rational vector space of smooth tests dense for the
+uniform norm of derivatives through order two on each fixed
+closed ball of integer radius, among tests supported there.
+Such a family exists by embedding the tests on each ball into
+the finite product of separable continuous-function spaces
+via their derivatives. The estimate holds on one common
+full-measure set and extends to finite real linear combinations
+of these tests by continuity in the coefficients. On finite sums of the
+space gradients with bounded measurable time coefficients define the
+functional
+\[
+ \sum_i a_i(t)\nabla\phi_i
+ \ \longmapsto\ \int_a^b \sum_i a_i(t)m_{\phi_i}'(t)\,dt .
+\]
+The pointwise estimate makes the functional well defined on equivalence
+classes and bounded in \(L^2(dt\,d\mu_t)\). On the closure of these
+gradients it is represented by a velocity \(v\). Indeed, for a nonzero
+functional, subtract from a vector outside its kernel its nearest
+point in the closed kernel. The nearest point exists by the
+parallelogram identity and completeness, and the resulting vector is
+orthogonal to the kernel. A multiple of that vector represents the
+functional. For the zero functional take \(v=0\).
+Choose a Borel representative for \(v\): completed-measurable simple
+approximants admit Borel versions, and their almost-everywhere limit
+can be made zero on the Borel exceptional set where it fails to exist.
+The closed subspace
+is invariant under multiplying by time indicators. Restricting the norm
+estimate to any measurable set of times gives
+\(\int_I\|v_t\|_2^2\,dt\le\int_I|\mu'|^2\,dt\), so
+\(\|v_t\|_2\le|\mu'|(t)\) almost everywhere. Testing against time functions
+gives the continuity equation on separated smooth tests. Finite sums of
+those tests approximate a general compactly supported smooth test
+with its first derivatives uniformly on a common compact set.
+Indeed, first convolve in time with a smooth mollifier of
+sufficiently small radius, keeping the support in the open time
+interval. At fixed radius approximate the convolution by Riemann
+sums in the integration variable. Uniform continuity on the common
+compact set also controls the sums after one time or space
+derivative. Approximate each spatial slice in a sum by members
+of the test family to the required accuracy. This gives the full equation. The first half of
+the proof gives the reverse bound for every admissible velocity.
+
+The dynamic cost is at least the squared endpoint distance by
+Cauchy--Schwarz. The displacement interpolation on the straight
+segments of an optimal plan has constant speed by
+Theorem~\ref{an20:c05:euclidean}. Applying the velocity
+construction to it attains the lower bound.
+\end{proof}
+
+\goalhead{AN20-C06-04}{Argument}
+\begin{lemma}[Relative entropy and tight lower bounds]
+\label{an20:c06:relative}
+For Borel probabilities \(\mu,m\) on a Polish space set
+\(\mathcal H(\mu\mid m)=\int u\log u\,dm\) if \(\mu=u m\), and \(+\infty\)
+otherwise, with \(0\log 0=0\). Then
+\[
+ \mathcal H(\mu\mid m)=
+ \sup_{\phi\in C_b}\left(\int\phi\,d\mu-\log\int e^\phi\,dm\right).
+\]
+It is jointly narrowly lower semicontinuous in \((\mu,m)\).
+For \(\mu=\rho\,dx\in\mathcal P_2(\mathbb R^n)\) let
+\(\operatorname{Ent}(\mu)=\int\rho\log\rho\,dx\), and set this to
+\(+\infty\) for a singular component. For each \(\alpha>0\),
+\[
+ \operatorname{Ent}(\mu)\ge -\alpha\int |x|^2\,d\mu-\log Z_\alpha,
+ \qquad Z_\alpha=\int_{\mathbb R^n} e^{-\alpha |x|^2}\,dx .
+\]
+In particular the Lebesgue entropy is narrowly lower semicontinuous
+along sequences with uniformly bounded second moments.
+\end{lemma}
+\proofhead{AN20-C06-04}
+\begin{proof}
+Jensen's inequality for \(s\log s\) shows that relative entropy is
+nonnegative. Applying this to the probability with density
+\(e^\phi/\int e^\phi\,dm\) gives the upper bound for the variational
+expression. If \(\mu=u m\), choose for \(\phi\) the truncation of \(\log u\)
+between \(-M\) and \(M\), assigning \(-M\) where \(u=0\). The negative part is integrable against \(\mu\)
+since \(u(\log u)^-\le e^{-1}\); the positive part converges monotonically,
+and \(e^\phi\) is dominated by \(1+u\) and tends to \(u\). A singular part
+is detected by \(M\) times the indicator of an \(m\)-null set having
+positive \(\mu\)-measure. These bounded measurable tests can be
+approximated in \(L^1(\mu+m)\) by bounded continuous tests with the same
+bound. Indeed, regularity gives closed and open approximations to each
+set in a simple function (D11, \texttt{d11:18:polish-\allowbreak{}tightness-\allowbreak{}regular}),
+and continuous distance cutoffs interpolate
+between them. Truncation and simple approximation finish the argument,
+since the exponential is Lipschitz on bounded intervals. The supremum
+of the displayed continuous functions is lower semicontinuous.
+
+For the Lebesgue integral, writing \(g_\alpha=Z_\alpha^{-1}
+e^{-\alpha|x|^2}\), one has
+\[
+ \operatorname{Ent}(\mu)=\mathcal H(\mu\mid g_\alpha dx)
+             -\alpha\int |x|^2\,d\mu-\log Z_\alpha .
+\]
+In the absolutely continuous case the negative part is integrable:
+decompose \(\rho\log\rho=\rho\log(\rho/g_\alpha)+\rho\log g_\alpha\)
+and use the finite second moment. Nonnegativity gives the lower bound.
+For narrowly converging measures whose moments are bounded by \(M_2\),
+the joint lower semicontinuity implies
+\(\liminf_j \operatorname{Ent}(\mu_j)\ge
+\operatorname{Ent}(\mu)-\alpha M_2\) for each \(\alpha>0\);
+let \(\alpha\downarrow0\).
+\end{proof}
+
+\goalhead{AN20-C06-05}{Construction}
+\proofhead{AN20-C06-05}
+\begin{definition}[Slope, energy dissipation, and evolution variational inequality]
+\label{an20:c06:forms}
+For a lower semicontinuous energy \(F:Z\to(-\infty,\infty]\), its descending
+slope at a finite-energy point is
+\[
+ |\partial F|(x)=\limsup_{y\to x,\ y\ne x}
+               \frac{(F(x)-F(y))^+}{d(x,y)} .
+\]
+It is zero at an isolated finite-energy point and infinite off the domain.
+Here the numerator is zero for \(F(y)=+\infty\) when \(F(x)\)
+is finite. A Borel function \(g:Z\to[0,+\infty]\) is a strong
+upper gradient if increments of \(F\) along absolutely continuous
+curves of finite energy are bounded in absolute value by the
+integral of \(g|u'|\), with \(0\cdot\infty=0\).
+A curve of maximal slope for such \(g\) is a locally absolutely
+continuous curve of finite energy satisfying the energy inequality
+\[
+ F(u(t))+\tfrac12\int_s^t \bigl(|u'|^2+g^2(u)\bigr)\,dr\le F(u(s))
+ \quad(s<t).
+\]
+The upper-gradient inequality and Young's inequality make this an
+equality whenever the integrals are finite. An \(\mathrm{EVI}_\lambda\)
+solution is a curve locally absolutely continuous on \((0,\infty)\),
+of locally integrable energy there, satisfying, for each finite-energy \(y\),
+\[
+ \tfrac12\frac{d}{dt}d^2(u(t),y)+\tfrac{\lambda}{2}d^2(u(t),y)
+ \le F(y)-F(u(t)) \quad\text{for a.e. }t>0 .
+\]
+\end{definition}
+
+\goalhead{AN20-C06-06}{Argument}
+\begin{proposition}[Contraction of EVI curves]
+\label{an20:c06:evi-contraction}
+If \(u\) and \(v\) satisfy the same \(\mathrm{EVI}_\lambda\) and have
+continuous initial traces, then \(d(u(t),v(t))\le
+e^{-\lambda(t-s)}d(u(s),v(s))\) for \(t\ge s\ge0\).
+\end{proposition}
+\proofhead{AN20-C06-06}
+\begin{proof}
+Set \(D(t,r)=\frac12 d^2(u(t),v(r))\). On a compact positive-time
+rectangle the distributional derivatives in the two variables are the
+derivatives of absolutely continuous slices. Distances are bounded there,
+and the slice derivatives are bounded in absolute value by a fixed
+constant times the respective metric speeds, so they are integrable.
+For almost every \(r\), apply the inequality for \(u\) with \(y=v(r)\);
+for almost every \(t\), apply the reversed comparison to \(v\).
+Adding the two inequalities by Fubini cancels the energy terms and gives
+\((\partial_t+\partial_r)D\le-2\lambda D\).
+In the coordinates \((t,r-t)\) the continuous function
+\(e^{2\lambda t}D(t,t+h)\) is therefore nonincreasing in \(t\) for almost
+every \(h\), on every smaller rectangle along the diagonal. This follows
+by testing the distributional inequality against products and using
+absolute continuity along almost all slices. By continuity the same
+monotonicity holds at \(h=0\). Take a square root and let \(s\downarrow0\)
+for the initial trace.
+\end{proof}
+
+\goalhead{AN20-C06-07}{Argument}
+\begin{theorem}[Minimizing movements on compact energy sublevels]
+\label{an20:c06:minimizing-movement}
+Let \(F\) be proper, lower semicontinuous, bounded below, and have compact
+sublevels in a metric space. Suppose that its slope is lower semicontinuous
+and is a strong upper gradient. For \(x^0\) of finite energy choose
+\[
+ x^k_\tau\in\arg\min_y\left(F(y)+\frac{d^2(x^{k-1}_\tau,y)}{2\tau}\right).
+\]
+Along a sequence \(\tau\downarrow0\), the piecewise constant iterates
+converge uniformly on each bounded interval to an \(AC^2\) curve of
+maximal slope starting from \(x^0\).
+\end{theorem}
+\proofhead{AN20-C06-07}
+\begin{proof}
+Set \(x_\tau^0=x^0\), using \(x_\tau^k\) on
+\([k\tau,(k+1)\tau)\). After shifting the energy assume
+\(F\ge0\), and write \(g=|\partial F|\).
+The minimizing problem at
+each step has a minimizer by compactness; the same argument applies to
+a step of any length \(r>0\). For a fixed start \(x\) at one step denote
+the minimum at length \(r\) by \(m(r)\). Every minimizer \(y_r\) satisfies
+\(d^2(x,y_r)\le2rF(x)\), and by comparison of the minimum at two nearby
+lengths, \(m\) is locally Lipschitz for \(r>0\). At a differentiability
+time, comparison with the fixed competitor \(y_r\) on both sides gives
+\(m'(r)=-d^2(x,y_r)/(2r^2)\), independently of the minimizer. Lower
+semicontinuity at \(x\) gives \(m(0+)=F(x)\).
+For a finite-energy \(z\) near \(y_r\), minimality and the triangle
+inequality give
+\[
+ F(y_r)-F(z)\le
+ \frac{d(x,y_r)}r d(y_r,z)+\frac{d^2(y_r,z)}{2r}.
+\]
+Consequently \(|\partial F|(y_r)\le d(x,y_r)/r\).
+
+For \((k-1)\tau<t<k\tau\) define
+\(a_\tau(t)=d(x_\tau^{k-1},x_\tau^k)/\tau\) and
+\(b_\tau(t)=\sqrt{-2m'(t-(k-1)\tau)}\) from that step's envelope,
+setting it to zero on its null exceptional set. Set both
+functions to zero on the mesh. The fundamental
+theorem of calculus on \([\varepsilon,\tau]\), followed by
+\(\varepsilon\downarrow0\), gives the exact identity
+\[
+ F(x_\tau^k)+\tfrac12\int_0^{k\tau}
+          \bigl(a_\tau^2+b_\tau^2\bigr)\,dt=F(x^0).
+\]
+The iterates lie in a fixed compact sublevel, and distances along the
+stepwise curve are bounded by the integral of \(a_\tau\) over the
+interval enlarged by at most one step at each end. The resulting
+modulus is at most \(\sqrt{2F(x^0)(|t-s|+2\tau)}\). By extracting
+on rational times and using the modulus, the curves converge uniformly
+on bounded intervals to a continuous \(u\). The identity over all mesh points bounds the squared
+\(L^2(0,\infty)\) norm of \(a_\tau\) by \(2F(x^0)\).
+Weak compactness there gives a nonnegative subsequential limit \(a\) of \(a_\tau\) by the reflexive
+weak-subsequence theorem in D16
+(\texttt{fa2:p1:c14:weak-\allowbreak{}subsequence}). Its interval integrals
+control the increments of \(u\), since the added endpoint intervals
+contribute \(O(\sqrt{\tau})\). In particular \(|u'|\le a\).
+
+Every \(y_r\) used in the envelope lies within \(\sqrt{2\tau F(x^0)}\)
+of the start of its step. Exclude the countable union of all mesh points. At each remaining time where the envelopes are
+differentiable along the entire countable subsequence, lower
+semicontinuity yields \(g(u(t))\le\liminf b_\tau(t)\).
+Fatou, weak lower semicontinuity for \(a_\tau^2\), and lower
+semicontinuity of the energy in the identity at the next mesh point
+give
+\[
+ F(u(t))+\tfrac12\int_0^t (|u'|^2+g^2(u))\,dr\le F(x^0).
+\]
+The strong upper gradient gives the reverse inequality by
+\(g|u'|\le (g^2+|u'|^2)/2\). Equality for every \(t\), and subtraction
+at two times, yield the asserted energy dissipation.
+\end{proof}
+
+\par\Needspace{12\baselineskip}
+\subsection{Entropy minimization in the space of measures}
+
+Let \(V:\mathbb R^n\to[0,\infty)\) be \(C^1\), and write
+\(\mathcal F(\mu)=\operatorname{Ent}(\mu)+\int V\,d\mu\).
+All the time-step results below use the entire Euclidean space.
+The normalization of the diffusion coefficient in the equation is one.
+
+\goalhead{AN20-C06-08}{Argument}
+\begin{theorem}[The JKO step and its a priori bounds]
+\label{an20:c06:jko}
+Let \(\mu^0\in\mathcal P_2(\mathbb R^n)\) have finite \(\mathcal F\).
+For each \(\tau>0\), the minimization
+\[
+ \mu^k=\arg\min_{\mu\in\mathcal P_2}
+       \left(\frac{W_2^2(\mu^{k-1},\mu)}{2\tau}+\mathcal F(\mu)\right)
+\]
+has a unique solution. Put \(A_k=\sum_{j=1}^k W_2^2(\mu^{j-1},\mu^j)/(2\tau)\).
+For \(k\tau\le T\), both \(A_k\) and the second moments of the iterates
+are bounded in terms of \(T,\mathcal F(\mu^0)\) and its second moment,
+uniformly in \(\tau,k\).
+\end{theorem}
+\proofhead{AN20-C06-08}
+\begin{proof}
+Writing \(M_2(\mu)=\int|x|^2\,d\mu\), the triangle inequality with
+\(\delta_0\) gives
+\(M_2(\mu)\le2W_2^2(\mu^{k-1},\mu)+2M_2(\mu^{k-1})\).
+With \(\alpha=1/(8\tau)\), Lemma~\ref{an20:c06:relative} therefore
+bounds the objective below by
+\[
+ \frac{W_2^2(\mu^{k-1},\mu)}{4\tau}
+         -2\alpha M_2(\mu^{k-1})-\log Z_\alpha .
+\]
+The trial \(\mu^{k-1}\) has finite energy, and every minimizing sequence
+has bounded second moments. It is tight, so has a narrowly convergent
+subsequence (P1-05, \texttt{thm:p06-\allowbreak{}prokhorov-\allowbreak{}forward}). The limit has finite
+second moment. Lower semicontinuity of the squared cost
+(Proposition~\ref{an20:c04:lsc}), Lemma~\ref{an20:c06:relative},
+and \(V\ge0\) give
+attainment. Squared transport cost from a fixed first endpoint is convex
+under ordinary mixtures of the second endpoint, by mixing plans.
+Integration of \(V\) is affine on finite-energy measures, and
+\(\rho\mapsto\int\rho\log\rho\) is strictly convex on distinct densities.
+This proves uniqueness.
+
+Comparison with the previous iterate gives
+\(A_k+\mathcal F(\mu^k)\le\mathcal F(\mu^0)\).
+The triangle inequality and Cauchy--Schwarz give
+\(M_2(\mu^k)\le2M_2(\mu^0)+4(k\tau) A_k\).
+For \(T>0\) take \(\alpha=1/(8T)\) in the entropy lower bound:
+\[
+ A_k\le \mathcal F(\mu^0)+2\alpha M_2(\mu^0)
+                    +\tfrac12 A_k+\log Z_\alpha .
+\]
+After absorbing half the action, the moment bound follows too.
+\end{proof}
+
+\goalhead{AN20-C06-09}{Argument}
+\begin{proposition}[First variation and discrete Euler equation]
+\label{an20:c06:discrete-fp}
+For an optimal plan \(\pi^k\) from the new iterate \(\mu^k\) to the
+previous one \(\mu^{k-1}\),
+\[
+ \frac1\tau\int(x-y)\cdot\zeta(x)\,d\pi^k(x,y)
+       =\int(\operatorname{div}\zeta-\nabla V\cdot\zeta)\,d\mu^k
+       \qquad(\zeta\in C_c^\infty(\mathbb R^n;\mathbb R^n)).
+\]
+In particular, for \(\phi\in C_c^\infty(\mathbb R^n)\) and
+\(L\phi=\Delta\phi-\nabla V\cdot\nabla\phi\),
+\[
+ \left|\int\phi\,d(\mu^k-\mu^{k-1})-\tau\int L\phi\,d\mu^k\right|
+ \le\tfrac12\|D^2\phi\|_\infty W_2^2(\mu^k,\mu^{k-1}).
+\]
+\end{proposition}
+\proofhead{AN20-C06-09}
+\begin{proof}
+For small \(|h|\), \(S_h(x)=x+h\zeta(x)\) is a diffeomorphism
+with positive Jacobian. Its global inverse is obtained by solving
+\(x=z-h\zeta(x)\) by contraction since \(|h|\|D\zeta\|_\infty<1\).
+In the transport term use the competitor \((S_h,\mathrm{id})_\#\pi^k\).
+The inverse function theorem gives the smooth inverse locally,
+and \(\det(I+hD\zeta)>0\) by continuity from \(h=0\) and
+invertibility. By the area formula with multiplicity one
+(AN-18-01, \texttt{AN18-\allowbreak{}C02-\allowbreak{}AREA}, with volume normalized by
+\texttt{AN18-\allowbreak{}C01-\allowbreak{}LEBESGUE-\allowbreak{}NORMALIZATION}), the new density
+at \(S_h(x)\) is the old density at \(x\) divided by this determinant.
+Consequently
+\(\operatorname{Ent}((S_h)_\#\mu^k)-\operatorname{Ent}(\mu^k)
+ =-\int\log\det(I+hD\zeta)\,d\mu^k\).
+The determinant polynomial and boundedness of \(D\zeta\) give
+\(\log\det(I+hD\zeta)=h\operatorname{div}\zeta+O(h^2)\)
+uniformly. The derivative at zero is
+\(-\int\operatorname{div}\zeta\,d\mu^k\).
+For \(V\) the derivative is \(\int\nabla V\cdot\zeta\,d\mu^k\), by
+boundedness of \(\nabla V\) on the affected compact set.
+The quadratic plan derivative is
+\(\tau^{-1}\int(x-y)\cdot\zeta(x)\,d\pi^k\).
+The sum of these three differentiable expressions has a minimum at
+zero: the exact minimum is bounded above by the comparison cost,
+with equality at zero. Its two-sided derivative vanishes, giving the
+first identity. For \(\zeta=\nabla\phi\), compare
+\(\phi(x)-\phi(y)\) with \(\nabla\phi(x)\cdot(x-y)\) inside the plan.
+The Taylor remainder is bounded by
+\(\tfrac12\|D^2\phi\|_\infty|x-y|^2\), which proves the estimate.
+\end{proof}
+
+\goalhead{AN20-C06-10}{Argument}
+\begin{theorem}[JKO converges subsequentially to weak Fokker--Planck solutions]
+\label{an20:c06:jko-limit}
+For the JKO iterates use \(\mu^k\) on \([k\tau,(k+1)\tau)\).
+Under the preceding hypotheses, any sequence of step sizes tending
+to zero admits a subsequence whose discrete curves converge narrowly,
+uniformly on bounded time intervals, to a continuous curve in
+\(\mathcal P_2\). Every such curve satisfies the initial condition
+\(\mu_0=\mu^0\), has finite entropy and locally bounded second moments,
+and solves
+\[
+ \partial_t\mu=\Delta\mu+\operatorname{div}(\mu\nabla V).
+\]
+It is \(AC^2\) for \(W_2\) on bounded intervals.
+\end{theorem}
+\proofhead{AN20-C06-10}
+\begin{proof}
+Use the right-continuous piecewise constant curve equal to \(\mu^k\)
+on \([k\tau,(k+1)\tau)\). The action and moment bounds of
+Theorem~\ref{an20:c06:jko} put its values in a uniformly tight family
+on bounded intervals. The triangle inequality and Cauchy--Schwarz
+bound its \(W_2\) increments by \(C_T\sqrt{|t-s|+\tau}\).
+Narrow compactness on the tight closure gives a subsequence at rational
+times (P1-05, \texttt{thm:p06-\allowbreak{}prokhorov-\allowbreak{}forward}). The bounded Lipschitz
+distance metrizes narrow convergence (P1-05, \texttt{thm:p06-\allowbreak{}weak-\allowbreak{}metrics}).
+It is at most \(W_2\), by testing
+against couplings and Cauchy--Schwarz; the same modulus then gives
+uniform narrow convergence in this distance by using a finite rational
+net of times. Narrow lower semicontinuity gives finite second moment
+and \(\mathcal F(\mu_t)\le\mathcal F(\mu^0)\) at every \(t\); the
+upper bound on moments and Lemma~\ref{an20:c06:relative} give finite
+entropy. Let \(a_\tau=W_2(\mu^{k-1},\mu^k)/\tau\) on
+\(((k-1)\tau,k\tau)\). Its squared \(L^2\) norm up to \(k\tau\) is \(2A_k\).
+Extract a weak limit \(a\) on bounded intervals (D16,
+\texttt{fa2:p1:c14:weak-\allowbreak{}subsequence}), using a diagonal subsequence.
+The increment of the step curve on \([s,t]\) is bounded by
+\(\int_s^t a_\tau\) plus the integral of \(a_\tau\) over at most two
+endpoint intervals of length at most \(\tau\). Those endpoint terms
+tend to zero by the \(L^2\) bound. Proposition~\ref{an20:c04:lsc}
+then gives \(W_2(\mu_s,\mu_t)\le\int_s^t a\), proving \(AC^2\).
+
+For \(\phi\in C_c^\infty\), sum the estimate of
+Proposition~\ref{an20:c06:discrete-fp} up to a mesh point tending to \(t\).
+The sum of the Taylor errors is bounded by
+\(\|D^2\phi\|_\infty\tau A_k\), which goes to zero. The sum uses \(\mu^j\) on \(((j-1)\tau,j\tau]\),
+which has the same narrow limit by the modulus estimate. Since \(L\phi\) is bounded and continuous, its integrals
+converge, and bounded convergence in time yields
+\[
+ \int\phi\,d\mu_t-\int\phi\,d\mu_0=\int_0^t\int L\phi\,d\mu_s\,ds .
+\]
+Integration against smooth time tests gives the equation on
+separated tests. The time convolution and Riemann sums in the
+proof of Theorem~\ref{an20:c06:dynamic}, now retaining two
+space derivatives, give the full distributional equation since
+\(\nabla V\) is bounded on the common spatial compact set.
+\end{proof}
+
+\goalhead{AN20-C06-11}{Argument}
+\begin{theorem}[The heat and quadratic-drift flows]
+\label{an20:c06:heat-ou}
+For \(V(x)=\kappa|x|^2/2\), \(\kappa\ge0\), the unique narrowly
+continuous distributional solution with locally bounded second moments
+and initial probability \(\mu_0\in\mathcal P_2\) is the law of
+\[
+ e^{-\kappa t}X_0+\sqrt{q_\kappa(t)}\,G,\qquad
+ q_0(t)=2t,\quad
+ q_\kappa(t)=\frac{1-e^{-2\kappa t}}{\kappa}\quad(\kappa>0).
+\]
+Here \(X_0\) has law \(\mu_0\), and \(G\) is an independent standard
+Gaussian. For finite initial energy the full JKO family converges
+narrowly to it uniformly on compact time intervals. These solution
+operators contract \(W_2\) by \(e^{-\kappa t}\).
+\end{theorem}
+\proofhead{AN20-C06-11}
+\begin{proof}
+For a weak solution use spatial tests
+\(e^{i\xi\cdot x}\chi_R(x)\) in the integrated equation. Passing to the
+limit is valid by the locally bounded second moments, which also give
+uniform integrability of \(|x|\). The cutoff derivatives are uniformly
+bounded, their supports escape, and the drift grows only linearly.
+The characteristic function \(h(t,\xi)\) therefore satisfies
+\[
+ \partial_t h=-|\xi|^2 h-\kappa\xi\cdot\nabla_\xi h .
+\]
+The derivatives in \(\xi\) are continuous by dominated convergence,
+and joint continuity on compact time intervals follows by truncating
+\(|x|\) and using the uniform moment bound. The integrated equation
+then gives continuous time differentiation. Along
+\(\xi(s)=e^{-\kappa(t-s)}\xi\) integrate the scalar linear equation:
+\[
+ h(t,\xi)=h(0,e^{-\kappa t}\xi)
+             \exp\bigl(-q_\kappa(t)|\xi|^2/2\bigr).
+\]
+This identifies the measure. Indeed if two characteristic functions
+agree, convolving each measure with a Gaussian of variance
+\(\varepsilon>0\) gives the same continuous density, by representing
+that Gaussian by its integrable Fourier transform and using Fubini.
+Let \(\varepsilon\downarrow0\).
+
+For existence let \(P_t\phi(x)\) be the expectation of
+\(\phi(e^{-\kappa t}x+\sqrt{q_\kappa(t)}G)\). Differentiation of the
+Gaussian integral and Gaussian integration by parts give
+\(\partial_tP_t\phi=P_t(\Delta\phi-\kappa x\cdot\nabla\phi)\):
+the coefficient of \(\Delta\phi\) in the time derivative is
+\(q_\kappa'(t)/2=1-\kappa q_\kappa(t)\); the remaining term is the
+derivative of \(e^{-\kappa t}x\). Integrating against \(\mu_0\)
+verifies the weak equation and initial trace. Couple two solutions
+using a common Gaussian and an optimal initial pair. The difference
+of the transported points is the initial difference multiplied by
+\(e^{-\kappa t}\), giving contraction. Uniqueness and the
+subsequence compactness of the JKO construction give convergence for
+all step sizes tending to zero.
+\end{proof}
+
+\goalhead{AN20-C06-12}{Argument}
+\begin{corollary}[EVI interpretation of the heat and quadratic-drift flows]
+\label{an20:c06:heat-evi}
+For every initial probability of finite second moment, the flow of
+Theorem~\ref{an20:c06:heat-ou} satisfies \(\mathrm{EVI}_\kappa\) for
+\(\mathcal F=\operatorname{Ent}+\int \kappa|x|^2/2\). For a compactly
+supported initial probability it also has, at positive times, the
+classical free-energy identity
+\[
+ \frac{d}{dt}\mathcal F(\mu_t)
+ =-\int\big|\nabla(\log\rho_t+V)\big|^2\,\rho_t\,dx .
+\]
+\end{corollary}
+\proofhead{AN20-C06-12}
+\begin{proof}
+First consider compactly supported initial data. On each positive
+compact time interval the density is a smooth positive mixture of
+equal-variance Gaussians with bounded means. Differentiating the
+mixture gives
+\(\nabla\log\rho_t(x)=-(x-\overline m_t(x))/q_\kappa(t)\)
+with bounded posterior mean \(\overline m_t(x)\). The derivative of the
+posterior mean is the posterior covariance divided by \(q_\kappa(t)\),
+so the log gradient is uniformly Lipschitz there. The mixture gives
+Gaussian upper tails and a lower bound of the form
+\(c e^{-C(1+|x|^2)}\). Thus \(\log\rho\) grows at most quadratically in absolute value.
+The spatial and time derivatives of the density used below are
+bounded by a polynomial times a Gaussian, by differentiating the
+explicit Gaussian mixture. The weak equation is the
+classical continuity equation with velocity
+\(v_t=-\nabla(\log\rho_t+V)\).
+Differentiating the energy and integrating by parts on large balls,
+using smooth cutoffs and these bounds, gives the energy identity.
+
+On each such time interval the globally Lipschitz field \(v\) has a
+flow \(S_{t,t+h}\) with at most linear growth. This follows by
+successive approximation for the integral equation on short
+intervals, with extension by the linear growth bound. The continuity
+equation yields \((S_{t,t+h})_\#\mu_t=\mu_{t+h}\). To see this, pull back a smooth, compactly supported terminal test by the flow.
+The spatial variational equation and flow law give a \(C^1\) pullback with zero derivative along \((1,v)\).
+Its integral is constant by the continuity equation and integration by parts, since the pullback has bounded
+support on each bounded interval by the inverse flow growth bound.
+Fix a comparator \(\nu\) of finite energy. Comparison with the plan
+\((S_{t,t+h},\mathrm{id})_\#\pi\), where \(\pi\) is optimal from
+\(\mu_t\) to \(\nu\), gives the upper right Dini derivative bound
+\[
+ \tfrac12\frac{d^+}{dt}W_2^2(\mu_t,\nu)
+ \le\int (x-y)\cdot v_t(x)\,d\pi(x,y).
+\]
+Here the flow difference quotient converges to \(v_t\) in
+\(L^2(\mu_t)\) by the growth bound. The support inequality
+of Lemma~\ref{an20:d02:entropy-subgradient} bounds the right
+side by \(\mathcal F(\nu)-\mathcal F(\mu_t)-\kappa W_2^2(\mu_t,\nu)/2\).
+The linear growth bound and bounded second moments on compact
+positive-time intervals make \(v\) square-integrable there.
+Theorem~\ref{an20:c06:dynamic} yields local absolute continuity in
+\(W_2\), so the left hand side is the ordinary derivative almost
+everywhere.
+
+For general \(\mu_0\), move the mass outside each ball to zero.
+These compact approximants converge in \(W_2\), uniformly along
+the flows by contraction. Integrate the EVI on a compact positive-time
+interval and pass to the limit using Fatou and the uniform entropy
+lower bound from the moment bound. The Gaussian coupling with common
+\(X_0,G\) in Theorem~\ref{an20:c06:heat-ou} gives local time Lipschitz
+continuity at positive times. It also gives absolute continuity
+up to zero on bounded intervals: the two scalar coefficients
+\(e^{-\kappa t}\) and \(\sqrt{q_\kappa(t)}\) are absolutely
+continuous there, the latter with derivative \(O(t^{-1/2})\)
+near zero, and both random vectors have finite second moments.
+At positive times the densities are bounded above
+with finite second moments, so the energies are finite and locally
+bounded. Differentiating the integrated inequality gives the EVI.
+\end{proof}

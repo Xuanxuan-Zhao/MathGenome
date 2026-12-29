@@ -1,0 +1,624 @@
+\chapter[Random Walks]{Random Walks on Intervals, Lattices, and Graphs}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{034}.}\enspace \par\nobreak
+We use \(\mathbb P_i\) and \(\mathbb E_i\) for the law and expectation
+with starting point \(i\). In this chapter
+\(T_A=\inf\{n\geq 0:X_n\in A\}\), with \(\inf\varnothing=\infty\).
+For a single point \(a\) write \(T_a=T_{\{a\}}\).
+The first positive return to the starting point is
+\(T_i^+=\inf\{n\geq 1:X_n=i\}\).
+
+\section{Gambler's ruin}\label{p207:W20}
+
+\mgSet{\mgFlag{034}\mgRule Absorption in a finite interval\\*\mgFlag{035}\mgRule Gambler's ruin probabilities}
+\begin{theorem}\label{p207:thm:ruin}
+Let \(N\geq 1\) and \(0<p<1\), and put \(q=1-p\).
+On \(\{0,\ldots,N\}\), move right with probability \(p\) and left with
+probability \(q\) at each interior point, and absorb at both endpoints.
+Then \(T=T_{\{0,N\}}\) is almost surely finite and has finite mean.
+For every \(i\in\{0,\ldots,N\}\), the upper exit probability is
+\[
+ h_i=\mathbb P_i(T_N<T_0)=
+ \begin{cases}
+  i/N, & p=q,\\[2pt]
+  \displaystyle\frac{1-(q/p)^i}{1-(q/p)^N}, & p\ne q .
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}\mgWork{034}
+The kernel and time definitions make sense even for \(N=0\),
+when the sole state absorbs and the boundary time is zero. The
+definition of the upper exit probability still uses the strict
+comparison \(T_N<T_0\), then an empty event. The theorem and its
+formulas concern \(N\ge1\).
+Realize the moves by independent right or left choices even after the
+walk has reached the boundary, where further choices leave it unchanged.
+These choices give the stated kernel relative to the natural
+filtration, so the trajectory has the canonical law. The event that
+the \(N\) choices after time \(kN\) are all left has probability
+\(q^N\) and is independent of \(\{T>kN\}\). On that event every
+surviving walk is absorbed by \((k+1)N\). Thus the next survival
+probability is at most \(1-q^N\) times the previous one, even when
+the previous one is zero. Induction yields
+%
+%
+\[
+ \mathbb P_i(T>kN)\leq (1-q^N)^k\qquad(k\geq 0).
+\]
+The tail probabilities tend to zero. Their sum over all integer times
+is at most \(N\sum_{k\geq 0}(1-q^N)^k\). By summing the indicators
+\(1_{\{T>m\}}\), this tail sum equals \(\mathbb E_i T\).
+
+\mgWork{035}The endpoint values are \(h_0=0\) and \(h_N=1\).
+At an interior point, conditioning on the first step gives
+\(h_i=p h_{i+1}+q h_{i-1}\). For \(d_i=h_i-h_{i-1}\) this becomes
+\(d_{i+1}=(q/p)d_i\) for \(1\leq i<N\). Thus
+\[
+ h_i=d_1\sum_{j=0}^{i-1}(q/p)^j,\qquad
+ 1=d_1\sum_{j=0}^{N-1}(q/p)^j.
+\]
+The second sum is positive, so the solution is unique. Evaluating the
+two sums when \(p=q\) and when \(p\ne q\) gives the formulas.
+For \(N=1\) there are only the prescribed endpoint values, and the
+same formulas hold.
+\end{proof}
+
+For textbook treatments of the first-step equations and ruin,
+see \cite[\S\S1.3 and 1.6]{Norris} and \cite[\S4.8.1]{Durrett}.
+
+\section{Absorption times and biased walks}\label{p207:W21}
+
+\mgSet{\mgFlag{036}\mgRule The mean duration of the game\\*\mgFlag{037}\mgRule Hitting on the integer line\\*\mgFlag{038}\mgRule Infinite means in the symmetric case}
+\begin{theorem}\label{p207:thm:ruin-time}
+Under the assumptions of Theorem~\ref{p207:thm:ruin}, the mean absorption
+time is
+\[
+ \mathbb E_i T=
+ \begin{cases}
+  i(N-i), & p=q,\\[2pt]
+  (N h_i-i)/(p-q), & p\ne q.
+ \end{cases}
+\]
+For the same independent right or left increments on the whole integer
+line, the probability of reaching zero from \(i>0\) is
+\[
+ \mathbb P_i(T_0<\infty)=
+ \begin{cases}
+  (q/p)^i, & p>q,\\
+  1, & p\leq q .
+ \end{cases}
+\]
+For \(i<0\) the corresponding probability is \((p/q)^{-i}\) if \(p<q\),
+and \(1\) if \(p\geq q\). Starting from zero, the probability of a
+positive return to zero is \(2\min(p,q)\). In the symmetric case,
+\(\mathbb E_1 T_0=\mathbb E_{-1} T_0=\mathbb E_0 T_0^+=\infty\).
+\end{theorem}
+
+\begin{proof}\mgWork{036}
+Write \(g_i=\mathbb E_i T\), which is finite by
+Theorem~\ref{p207:thm:ruin}. The first-step equation is
+\(g_i=1+p g_{i+1}+q g_{i-1}\) at interior points, and
+\(g_0=g_N=0\). With \(L f(i)=p f(i+1)+q f(i-1)-f(i)\) on the interior,
+it suffices to solve \(L g=-1\) with these boundary values.
+The difference of two solutions satisfies \(L f=0\) and vanishes at
+the endpoints, so the difference recurrence in the preceding proof
+gives \(f=0\). If \(p=q\), the centered second difference of
+\(i(N-i)\) is \(-2\), giving \(L g=-1\).
+If \(p\ne q\), \(Lh=0\) and \(L(i\mapsto i)=p-q\). The displayed
+expression then solves the equation and takes value zero at each
+endpoint.
+Thus the real expressions are nonnegative and also give the
+extended nonnegative expectations under the usual inclusion.
+
+\mgWork{037}For a fixed integer start, take the product law of independent
+increments with probabilities \(p,q\) at \(+1,-1\) respectively.
+The next increment is independent of the positions observed so far,
+so the partial-sum path is Markov in its natural filtration with
+\(P_{x,x+1}=p\), \(P_{x,x-1}=q\) and all other masses zero.
+Its law is the canonical law by Section~\ref{p207:W06}. Taking
+successive differences \(X_{n+1}-X_n\), \(n\ge0\), recovers
+the independent increments, so
+these also have the stated joint law on canonical paths.
+From zero, \(T_0=0\) almost surely.
+
+For \(0\le i\le N\), use these same increments for the absorbing
+walk, ignoring them after the first boundary hit. Up to and including
+that hit the two paths agree by induction, including for endpoint
+starts. Thus the first boundary time has the same law in both walks,
+and \(T_N<T_0\) has probability \(h_i\) in either walk.
+
+Fix \(i>0\). For \(N>i\) the events \(\{T_0<T_N\}\) for the walk on the
+line increase as \(N\) increases, since a nearest-neighbor path that
+hits \(N+1\) must have hit \(N\). Their union is \(\{T_0<\infty\}\),
+because every finite path before the first hit of zero has a finite
+maximum. Their probabilities equal \(1-h_i\) by
+Theorem~\ref{p207:thm:ruin}. In the symmetric case \(1-h_i=1-i/N\)
+tends to \(1\). With \(r=q/p\ne 1\), the value is
+\[
+ 1-h_i=\frac{r^i-r^N}{1-r^N}.
+\]
+It tends to \(r^i\) if \(r<1\) and to \(1\) if \(r>1\).
+Reflection of the walk exchanges \(p\) and \(q\) and yields the
+formula from negative points. From zero, condition on the first move.
+When \(p>q\), the positive return probability is \(p(q/p)+q=2q\).
+When \(p<q\) it is \(p+q(p/q)=2p\), and in the symmetric case it is \(1\).
+
+\leavevmode\mgWork{038}When \(p=q\), \(T_{\{0,N\}}\leq T_0\) from \(1\) and the mean of the left
+side equals \(N-1\) for every \(N>1\). Thus
+\(\mathbb E_1T_0=\infty\). Reflection gives the same result from \(-1\),
+and conditioning on the first step gives
+\(\mathbb E_0 T_0^+=\infty\).
+All three times are nevertheless finite almost surely by the
+hitting and return probabilities just proved.
+\end{proof}
+
+\section{Pólya's lattice recurrence criterion}\label{p207:W22}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{039}.}\enspace \par\nobreak
+Fix \(d\geq 1\). The simple symmetric walk on \(\mathbb Z^d\) is
+\(X_n=X_0+\xi_1+\cdots+\xi_n\), where the \(\xi_i\) are independent and
+each of the \(2d\) points \(\pm e_j\) has probability \(1/(2d)\).
+For a fixed start \(X_0=x\), choose a coordinate uniformly and a
+sign independently with equal probabilities. The coordinate and
+sign are recovered from the unique nonzero entry of the step, so
+this gives precisely the stated step masses and zero elsewhere.
+Take their countable product for the increments. Independence of
+each new increment from all earlier ones gives the stochastic
+kernel \(P_{xy}=\mathbb P(\xi_1=y-x)\) relative to the natural
+filtration. Thus the partial-sum map sends the increment product
+law to the canonical law \(\mathbb P_x\), with time-\(n\) marginal
+\(P^n(x,\cdot)\).
+Write \(\mathbb T^d=(\mathbb R/(2\pi\mathbb Z))^d\) and denote by \(m\)
+its Lebesgue probability measure, that is, ordinary Lebesgue measure
+on a fundamental cube divided by \((2\pi)^d\).
+This is the product of the normalized length measures of the
+circles. Translating a fundamental cube and cutting it at the
+period boundaries merely rearranges pieces by translations through
+multiples of \(2\pi\) in each coordinate, preserving their volumes.
+Thus the measure is translation invariant.
+Here a sequence \(z_0,z_1,\ldots\) of increments gives the path
+\(n\mapsto x+\sum_{k<n}z_k\), with \(z_k=\xi_{k+1}\).
+The lattice and torus as products are defined even for \(d=0\).
+Each is then a singleton, the product measure on the torus has
+mass one, and the coordinate-sign choice set is empty, so its
+step map is vacuously injective. There is no uniform step law
+in that case. The cosine formula below is independent of the
+representatives by periodicity. It may be extended in dimension
+zero by setting the empty sum and the reciprocal of zero to zero.
+All walk results require \(d\ge1\).
+The Fourier argument below follows the lattice-walk framework in
+\cite[\S5.4]{Durrett} and \cite[\S3.8]{Knill}.
+
+\mgSet{\mgFlag{039}\mgRule The Fourier formula for a lattice walk\\*\mgFlag{040}\mgRule Extrema and quadratic bounds on the torus}
+\begin{lemma}\label{p207:lem:lattice-fourier} {\small\sffamily\color{MGgreen}\mgSee{078}, \mgSee{079}.}\enspace
+Set
+\[
+ \phi(t)=\frac1d\sum_{j=1}^d\cos t_j .
+\]
+The origin return probability at time \(n\) is
+\(\displaystyle P^n_{00}=\int_{\mathbb T^d}\phi(t)^n\,dm(t)\).
+It is zero for odd \(n\). The points with \(\lvert\phi\rvert=1\) are
+precisely \(0\) and \(\boldsymbol\pi=(\pi,\ldots,\pi)\) in \(\mathbb T^d\).
+For each of these two points \(t_*\) there is a local Euclidean
+coordinate \(u\) centered at \(t_*\) and positive constants \(a,b,\eta\)
+such that, whenever \(\lVert u\rVert\leq\eta\),
+\[
+ a\lVert u\rVert^2\leq 1-\lvert\phi(t_*+u)\rvert
+                  \leq b\lVert u\rVert^2 .
+\]
+\end{lemma}
+
+\begin{proof}\mgWork{039}
+For \(z\in\mathbb Z^d\), the integral of
+\(e^{\mathrm i\langle t,z\rangle}\) equals \(1\) for \(z=0\) and \(0\)
+otherwise. This follows by taking the product of the one-dimensional
+integrals of \(e^{\mathrm i t_j z_j}\) over a period. In particular,
+when the walk starts at the origin, integrating the characteristic
+function of \(X_n\) retains precisely its mass at zero. This
+interchange uses only a finite sum at each time. The independence of
+the increments gives the \(n\)th power of their one-step characteristic
+function, which is \(\phi\). The sum of the integer coordinates
+changes parity at every step, so the walk cannot return to zero at an
+odd time.
+
+\mgWork{040}The average of the \(d\) cosines is \(1\) only if all of them are \(1\).
+It is \(-1\) only if all of them are \(-1\). These two cases give the
+specified points on the torus. The all-\(\pi\) point and the map
+\(u\mapsto t_*+u\bmod 2\pi\) for any center \(t_*\) and \(u\in\mathbb R^d\)
+make sense in every dimension, including zero. For the chart at
+either point restrict this map to the open cube \((-\pi,\pi)^d\).
+It is injective there, continuous and open, since the inverse image
+of the projection of any open set is the union of its period
+translates. It is therefore a homeomorphism onto an open neighborhood.
+The chart contains the image of each closed Euclidean ball centered
+at zero with radius less than \(\pi\). In these coordinates the
+measure is exactly \((2\pi)^{-d}\,du\), using the translated
+fundamental cube and the preceding volume argument.
+For a sufficiently small positive radius, \(\phi(u)>0\) near zero.
+The inequalities
+%
+\(a_0 s^2\leq 1-\cos s\leq b_0 s^2\) for small \(\lvert s\rvert\)
+follow from \(\lim_{s\to0}(1-\cos s)/s^2=1/2\) on choosing
+\(0<a_0<1/2<b_0\). Shrink the radius so this applies to each
+coordinate throughout the closed ball. Summing gives the claimed bounds
+%
+at \(0\), with constants \(a_0/d,b_0/d\).
+The identity \(\phi(\boldsymbol\pi+u)=-\phi(u)\) gives the same
+bounds in the translated chart.
+\end{proof}
+
+\mgSet{\mgFlag{041}\mgRule P\'olya's recurrence theorem\\*\mgFlag{078}\mgRule The divergent integral in dimensions one and two\\*\mgFlag{079}\mgRule The finite integral in higher dimensions}
+\begin{theorem}[Pólya's classification]\label{p207:thm:polya}
+The simple symmetric walk on \(\mathbb Z^d\) is recurrent for \(d=1,2\)
+and transient for \(d\geq3\).
+\end{theorem}
+
+\begin{proof}\mgWork{041}
+Using the same increments from \(x\) and \(a+x\) translates every
+position by \(a\). Hence
+\((P^n)_{a+x,a+y}=(P^n)_{x,y}\) for all \(x,y,a,n\), and the first
+positive return to the starting point occurs at exactly the same
+time in both paths, including the possibility of no return.
+Thus every starting point has the same first return probability
+and the same Green series. By Section~\ref{p207:W10}, it suffices
+to study this series at the origin.
+%
+%
+The formula and parity statement in
+Lemma~\ref{p207:lem:lattice-fourier} and monotone convergence give
+\[
+ \sum_{n\geq 0}P^n_{00}
+ =\sum_{n\geq 0}\int_{\mathbb T^d}\phi(t)^{2n}\,dm(t)
+ =\int_{\mathbb T^d}\frac{1}{1-\phi(t)^2}\,dm(t),
+\]
+where the integrand takes the extended value \(+\infty\) at the two
+specified points. Choose \(\eta>0\) small enough that the two
+closed chart balls of radius \(\eta\) are disjoint and the local
+estimates hold on both. The complement of the two \emph{open}
+balls is compact and contains neither peak. By continuity,
+\(\lvert\phi\rvert\le\theta<1\) there, so its integral contribution
+is at most \((1-\theta^2)^{-1}\). In either ball,
+\(1-\phi^2=(1-\lvert\phi\rvert)(1+\lvert\phi\rvert)\), so for
+\(0<\lVert u\rVert\le\eta\)
+\[
+ \frac{1}{2b\lVert u\rVert^2}
+ \le \frac{1}{1-\phi(t_*+u)^2}
+ \le \frac{1}{a\lVert u\rVert^2}.
+\]
+The center itself has measure zero since \(d\ge1\), so its
+infinite integrand contributes zero to the nonnegative integral.
+%
+%
+%
+%
+%
+%
+%
+
+\mgWork{078}\mgWork{079}To decide the local integral, use the annuli
+\(\eta2^{-(j+1)}<\lVert u\rVert\leq \eta2^{-j}\), \(j\geq0\).
+Each has ordinary volume
+\(\omega_d\eta^d(1-2^{-d})2^{-jd}\) by scaling the unit ball of
+volume \(\omega_d\). The chart measure is this volume divided by
+\((2\pi)^d\). On the annulus, \(\lVert u\rVert^{-2}\) lies between
+\(\eta^{-2}2^{2j}\) and \(4\eta^{-2}2^{2j}\).
+Thus its contribution to the spectral integral lies between
+two positive constants times \(2^{j(2-d)}\), independently of \(j\).
+For \(d=1,2\), the origin annuli alone give divergence, with a
+constant positive lower bound per annulus when \(d=2\).
+For \(d\ge3\) the geometric upper bounds sum to a finite value
+in each of the two charts, and the compact remainder has finite
+integral as shown above. The Green criterion now gives the stated
+classification at every state.
+%
+%
+%
+%
+%
+\end{proof}
+
+\section{Even return probabilities}\label{p207:W23}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{p207:thm:lattice-return-rate}\mgFlag{042}\mgRule
+For each \(d\geq1\) there are finite constants \(0<c_d\leq C_d\) such
+that
+\[
+ c_d\,n^{-d/2}\leq P^{2n}_{00}\leq C_d\,n^{-d/2}
+ \qquad(n\geq1)
+\]
+for the walk of Section~\ref{p207:W22}.
+\end{theorem}
+
+\begin{proof}\mgWork{042}
+Use the disjoint chart balls of radius \(\eta\) from the previous
+proof. In either ball, Lemma~\ref{p207:lem:lattice-fourier} gives
+\[
+ \lvert\phi(t_*+u)\rvert^{2n}
+ \leq (1-a\lVert u\rVert^2)^{2n}
+ \leq \exp(-2an\lVert u\rVert^2).
+\]
+The first base on the right is nonnegative by the same local estimate.
+The integral of the last expression over either ball is bounded by
+the integral over \(\mathbb R^d\), times \((2\pi)^{-d}\).
+The change of variables \(v=\sqrt n\,u\) makes this bound a constant
+times \(n^{-d/2}\). The integral of \(e^{-2a\lVert v\rVert^2}\) is
+finite by its product form and the one-dimensional bound
+\(e^{-2a s^2}\leq e^{-2a\lvert s\rvert}\) when \(\lvert s\rvert\geq1\).
+On the complement of the two balls there is a uniform bound
+\(\lvert\phi\rvert\leq\theta<1\). If \(\theta=0\) this region contributes
+zero for \(n\geq1\). If \(0<\theta<1\), \(n^{d/2}\theta^{2n}\) is
+bounded, so the complement satisfies the same order bound. Integrating
+the nonnegative even power proves the upper estimate.
+
+Choose \(s>0\) with \(s\leq\eta\) and \(b s^2\leq1/4\). On the ball
+\(\lVert u\rVert\leq s/\sqrt n\) about zero, the other local inequality
+gives \(\lvert\phi(u)\rvert\geq 1-1/(4n)\). Bernoulli's inequality
+\((1-x)^k\geq1-kx\) for \(0\leq x\leq1\), which follows by induction
+on \(k\), gives
+\[
+ \lvert\phi(u)\rvert^{2n}\geq \bigl(1-1/(4n)\bigr)^{2n}\geq \tfrac12 .
+\]
+The ball has \(m\)-measure
+\((2\pi)^{-d}\omega_d s^d n^{-d/2}\), proving the lower estimate.
+\end{proof}
+
+\section{Walks on finite connected graphs}\label{p207:W24}
+
+\mgSet{\mgFlag{043}\mgRule The degree law on a graph\\*\mgFlag{044}\mgRule Bipartiteness, period and lazy walks}
+\begin{theorem}\label{p207:thm:graph-walk}
+Let \(G=(V,E)\) be a finite connected undirected simple graph with
+at least two vertices. The kernel that chooses a neighbor uniformly is
+\[
+ P_{uv}=
+ \begin{cases}
+  1/\deg(u), & \{u,v\}\in E,\\
+  0, & \{u,v\}\notin E.
+ \end{cases}
+\]
+The kernel is reversible with unique stationary probability
+\[
+ \pi(u)=\frac{\deg(u)}{2\#E}.
+\]
+The period is \(2\) when \(G\) is bipartite and \(1\) when \(G\) is
+nonbipartite. In the second case the walk converges to \(\pi\) in
+total variation from every starting law.
+For any \(0<\alpha<1\), the kernel \(\alpha I+(1-\alpha)P\)
+has the same stationary probability and is aperiodic, so its laws
+converge to \(\pi\) in total variation from every starting law.
+\end{theorem}
+
+\begin{proof}\mgWork{043}
+Connectivity and the size assumption ensure that all degrees are
+positive, so there is at least one edge. Each row of \(P\) sums
+to one because exactly \(\deg(u)\) entries equal \(1/\deg(u)\).
+Graph paths give positive transition paths and hence irreducibility.
+Since each edge contributes
+twice to the sum of degrees, the displayed formula defines a
+probability. Across an edge \(\{u,v\}\), both \(\pi(u)P_{uv}\)
+and \(\pi(v)P_{vu}\) equal \(1/(2\#E)\). For all other pairs both
+are zero. Thus detailed balance holds. By the results of
+Sections~\ref{p207:W13} and~\ref{p207:W14}, \(\pi\) is reversible
+and is the unique stationary probability.
+
+\leavevmode\mgWork{044}Every vertex has a two-step return through one of its neighbors.
+In a bipartite graph every closed walk has even length, since each
+step exchanges the two parts. Thus the period is \(2\).
+Conversely, if all closed walks have even length, fix a root and
+give each vertex the parity of the length of a path from the root.
+Two paths to the same vertex have the same parity, since one
+followed by the reverse of the other is a closed walk. An edge
+changes parity, yielding a bipartition. Therefore a nonbipartite
+graph has an odd closed walk. From any vertex one can walk to a
+vertex of that closed walk, traverse it, then reverse the access
+path. The resulting return has odd length and positive
+probability. Together with a length-two return this gives period
+\(1\). The total variation convergence claim now follows from
+Section~\ref{p207:W16}. In the bipartite case take any two-coloring
+with parts \(D_0,D_1\). An edge guarantees both colors occur, and
+each step switches colors, so this is a cyclic partition of period
+two. Section~\ref{p207:W17} gives \(\pi(D_0)=\pi(D_1)=1/2\).
+From \(i\in D_\ell\), the time-\(2m+r\) law for \(r=0,1\) is
+supported on \(D_{\ell+r}\) and converges in total variation to
+\(2\pi(\cdot\cap D_{\ell+r})\), with indices modulo two.
+In either graph case the Ces\`aro laws converge to \(\pi\) from
+every initial probability by the same section.
+%
+%
+
+For any stochastic matrix on any set the lazy kernel has entries
+\(\alpha\mathbf 1_{\{i=j\}}+(1-\alpha)P_{ij}\), a convex mixture
+of two probability rows. For the graph walk, the same detailed balance identity
+holds by linearity. The kernel remains irreducible because every
+original edge keeps positive transition probability. Its
+one-step return at every vertex has positive probability, so
+Section~\ref{p207:W16} applies again.
+\end{proof}
+
+The detailed-balance and period arguments use the finite-chain
+framework of \cite[\S\S1.8--1.9]{Norris} and
+\cite[\S\S5.5--5.6]{Durrett}.
+
+\section{Dirichlet forms and spectral mixing}
+\label{p207:W25}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{045}.}\enspace \par\nobreak
+Let \(P\) be an irreducible reversible kernel on a finite state space
+\(S\), and let \(\pi\) denote its stationary probability, which is
+strictly positive by Section~\ref{p207:W13}. Write
+\(\langle f,g\rangle_\pi=\sum_{x\in S}\pi(x)f(x)g(x)\) for the real
+\(\ell^2(\pi)\) inner product, and
+\(\lVert f\rVert_{2,\pi}^2=\langle f,f\rangle_\pi\).
+The action on functions is \(P f(x)=\sum_y P_{xy}f(y)\).
+The weighted pairing is symmetric and bilinear. Its diagonal
+vanishes only for the zero function because every weight is positive.
+Thus it defines an inner product on all real functions on \(S\).
+The displayed action is linear and continuous since the space
+has finite dimension.
+The underlying vector space of real functions is defined on any
+set. For finite \(S\) the inner product, norm and transition action
+above require only a strictly positive probability \(\pi\) and a
+stochastic matrix \(P\). So does the definition
+\(\mathcal E(f,g)=\langle f,g-Pg\rangle_\pi\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{p207:thm:reversible-form}\mgFlag{045}\mgRule
+The operator \(P\) is self-adjoint and has norm at most \(1\) on
+\(\ell^2(\pi)\). For all real \(f,g\), its Dirichlet form is
+\[
+ \mathcal E(f,g)=\langle f,(I-P)g\rangle_\pi
+   =\frac12\sum_{x,y\in S}
+       \pi(x)P_{xy}\bigl(f(x)-f(y)\bigr)\bigl(g(x)-g(y)\bigr).
+\]
+The nullspace of \(I-P\) consists of the constant functions.
+\end{theorem}
+
+\begin{proof}\mgWork{045}
+By detailed balance, switching the indices \(x,y\) in the finite sum
+for \(\langle f,Pg\rangle_\pi\) turns it into
+\(\langle Pf,g\rangle_\pi\). For each \(x\), the weighted Cauchy--Schwarz
+inequality gives \((Pf(x))^2\leq\sum_yP_{xy}f(y)^2\). Multiplying by
+\(\pi(x)\), summing over \(x\), and using stationarity gives
+\(\lVert Pf\rVert_{2,\pi}^2\leq \lVert f\rVert_{2,\pi}^2\).
+To expand the Dirichlet sum, the terms involving \(f(x)g(x)\)
+use the row sums \(1\), and those involving \(f(y)g(y)\)
+use the column stationarity sums \(\sum_x\pi(x)P_{xy}=\pi(y)\).
+The two mixed terms agree by detailed balance. This gives the
+formula. In particular the diagonal is a sum of nonnegative
+weighted squares, and \(\mathcal E(f,f)=0\) only if
+\(f(x)=f(y)\) whenever \(P_{xy}>0\). Irreducibility then makes \(f\)
+constant on \(S\). Constant functions have \(P f=f\), proving
+the nullspace assertion.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}\label{p207:thm:spectral-tv}\mgFlag{046}\mgRule
+Suppose \(S\) has at least two states, and let \(r\) be the maximum
+absolute value of the eigenvalues of \(P\) on the mean-zero subspace
+\[
+ H_0=\Bigl\{f:\sum_x\pi(x)f(x)=0\Bigr\}.
+\]
+Then for every \(i\in S\) and every \(n\geq0\),
+\[
+ d_{\mathrm{TV}}\bigl(P^n(i,\cdot),\pi\bigr)
+ \leq \tfrac12\sqrt{\pi(i)^{-1}-1}\,r^n ,
+\]
+with \(r^0=1\). In the half-lazy kernel \((I+P)/2\), every eigenvalue
+is nonnegative and the spectral radius on \(H_0\) is strictly less
+than \(1\).
+\end{theorem}
+
+\begin{proof}\mgWork{046}
+For any strictly positive \(\pi\) on a finite set, \(H_0\) is
+a linear subspace. The restriction as an endomorphism is defined
+when \(P(H_0)\subseteq H_0\). For any real linear endomorphism
+\(T\) we can form \((I+T)/2\) and the set of absolute values of its
+original real eigenvalues, with real supremum taken as zero by
+convention if the set is empty or unbounded. We will use this
+supremum only for nonempty finite sets of eigenvalues.
+The space \(H_0\) is invariant under \(P\) by stationarity.
+It is the orthogonal complement of the constants, of dimension
+\(\#S-1\ge1\). By the
+finite-dimensional real spectral theorem
+\cite[unit 269]{D05}, the self-adjoint restriction
+has an orthonormal eigenbasis. Its finite, nonempty list of
+eigenvalues exhausts the spectrum, since comparing coefficients
+of any eigenvector gives the eigenvalue at each nonzero coordinate.
+The supremum of their absolute values is therefore a maximum.
+The norm bound of the preceding theorem places all eigenvalues
+in \([-1,1]\). Expanding in the
+%
+eigenbasis gives
+\(\lVert P^n f\rVert_{2,\pi}\leq r^n\lVert f\rVert_{2,\pi}\)
+for all \(f\in H_0\).
+
+For \(\mu_n=P^n(i,\cdot)\), define the density
+\(\rho_n(x)=\mu_n(x)/\pi(x)\). This ratio and its centered version
+\(\rho_n-1\) make sense for any finite \(P\) and positive \(\pi\).
+Detailed balance gives
+\[
+ \rho_{n+1}(x)=\sum_y \frac{\pi(y)}{\pi(x)} P_{yx}\rho_n(y)
+             =\sum_y P_{xy}\rho_n(y)=P\rho_n(x).
+\]
+Consequently \(\rho_n-1=P^n(\rho_0-1)\), with \(\rho_0-1\in H_0\).
+Since \(\rho_0(x)=1_{\{i\}}(x)/\pi(i)\), direct summation yields
+\(\lVert \rho_0-1\rVert_{2,\pi}^2=\pi(i)^{-1}-1\).
+The finite-state total variation formula of Section~\ref{p207:W15}
+and Cauchy--Schwarz for the probability \(\pi\) give
+\[
+ d_{\mathrm{TV}}(\mu_n,\pi)
+  =\tfrac12\sum_x\pi(x)\lvert \rho_n(x)-1\rvert
+  \leq\tfrac12\lVert \rho_n-1\rVert_{2,\pi}.
+\]
+This proves the stated bound. Adjoining the unit constant function
+to this basis gives an eigenbasis of the full space. Each eigenvalue
+\(\lambda\) becomes
+\((1+\lambda)/2\) under half-lazification, so the new eigenvalues
+are in \([0,1]\). The preceding nullspace result excludes
+\(\lambda=1\) on \(H_0\). Finiteness of the spectrum makes the
+largest transformed eigenvalue on \(H_0\) strictly less than \(1\).
+\end{proof}
+
+\mgSet{\mgFlag{047}\mgRule Harmonic extension from the boundary\\*\mgFlag{048}\mgRule The Dirichlet minimizer}
+\begin{theorem}[Dirichlet principle]\label{p207:thm:dirichlet-principle}
+For a nonempty boundary \(B\subseteq S\) and prescribed real boundary
+values \(g:B\to\mathbb R\), there is a unique \(h:S\to\mathbb R\)
+satisfying \(h=g\) on \(B\) and \(Ph=h\) on \(S\setminus B\).
+It is given by \(h(x)=\mathbb E_x[g(X_{T_B})]\) and is the unique
+minimizer of \(\mathcal E(f,f)\) among functions \(f\) with \(f=g\)
+on \(B\).
+\end{theorem}
+
+\begin{proof}\mgWork{047}
+From each point of \(S\setminus B\) choose a finite positive-probability
+path to \(B\). If the complement is nonempty, there is a common bound
+\(m\geq1\) on path length and a positive common lower bound
+\(\varepsilon\) on path probability. By the deterministic-time
+Markov property, on \(\{T_B>km\}\) the conditional probability
+given \(\mathcal F_{km}\) of hitting \(B\) during the next \(m\)
+steps is at least \(\varepsilon\) almost surely. Testing on that
+survival event and iterating gives
+\(\mathbb P_x(T_B>km)\leq(1-\varepsilon)^k\), so \(T_B\) is
+almost surely finite. If \(B=S\), \(T_B=0\).
+This finiteness uses only irreducibility of the finite chain.
+
+Extend \(g\) by zero outside \(B\). On a finite hitting layer
+\(T_B=k\), use \(g(X_k)\), since \(X_k\in B\). On the infinite
+layer assign any fixed \(c\in\mathbb R\). Both formulas are
+pointwise for arbitrary state sets, including \(B=\varnothing\)
+(always take \(c\)) and \(B=S\) (always hit at time zero).
+On countable discrete states define the candidate \(h(x)\) by
+the expectation for \(c=0\) with the real integral convention of
+Section~\ref{p207:W06}. The boundary and interior equations make
+sense on every finite state space. Pasting over the layers
+gives a measurable function bounded by the largest of \(|c|\)
+and the absolute boundary values. It is integrable for any finite
+chain. Here the infinite layer is null, so the expectation \(h(x)\)
+does not depend on \(c\).
+%
+%
+%
+%
+%
+At points of \(B\) it equals \(g\), and at other points the first-step
+equation gives \(Ph=h\).
+
+\mgWork{048}If \(f=h+w\) with \(w=0\) on \(B\), self-adjointness gives
+\(\mathcal E(h,w)=\mathcal E(w,h)=\langle w,(I-P)h\rangle_\pi=0\).
+Each summand vanishes because \(w=0\) on \(B\) and \(h\) is harmonic
+on \(S\setminus B\). Hence
+\(\mathcal E(f,f)=\mathcal E(h,h)+\mathcal E(w,w)\).
+The last term is nonnegative and, if zero, makes \(w\) constant by
+the formula in Theorem~\ref{p207:thm:reversible-form}. Since \(B\)
+is nonempty, the constant is zero. Thus
+\(\mathcal E(h,h)\le\mathcal E(f,f)\), with equality if and only
+if \(f=h\). This includes the case \(B=S\).
+Any other function harmonic off \(B\) and equal to \(g\)
+%
+on \(B\) gives the same orthogonality argument and so must be that
+minimizer.
+\end{proof}
+
+For the boundary hitting equations underlying this representation,
+see \cite[\S1.3]{Norris}.

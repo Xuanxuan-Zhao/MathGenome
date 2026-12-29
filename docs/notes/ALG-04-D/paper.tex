@@ -1,0 +1,2928 @@
+\MGfront[Conventions]{Conventions and prerequisites}
+%
+\phantomsection
+%
+%
+
+These notes continue the field theory and profinite group theory developed
+in \emph{Infinite Galois Theory} and \emph{Topics in Group Theory}.
+The opening chapters study linear systems over differential and difference
+fields. We construct their Picard--Vessiot rings and explain how
+automorphisms of a solution ring determine intermediate objects. The
+total quotient ring matters in the difference setting: even over a field,
+a solution ring can have several connected components.
+
+We then study the continuous cohomology of the absolute Galois group with
+discrete coefficients. The comparison with finite quotients gives concrete
+descriptions of classes by field elements and by finite extensions.
+The last chapter relates extensions of finite groups to lifting problems
+for the absolute Galois group and proves explicit specialization results.
+
+Chapter 4 proves specialization at a specified separable fibre and
+full-group specialization in explicit families. For general
+embedding problems, see Malle--Matzat~\cite[Chapter IV, Sections 1--2]{mallematzat}.
+For Hilbert irreducibility, regular realization and rigidity, see
+D\`ebes~\cite[Sections 5.2--5.3 and 8.2]{debes}.
+Haran--Jarden~\cite[Sections 1 and 5]{haranjarden} treats regular split
+embedding problems over complete valued fields.
+
+Unless another convention is specified, actions are on the left and
+\(st\) acts by first applying \(t\), then \(s\). A fixed separable
+closure \(k^{\mathrm s}\) of a field \(k\) carries the discrete topology
+when used as a coefficient group, and
+\(\operatorname{Gal}(k^{\mathrm s}/k)\) carries the Krull topology.
+The first two chapters state their characteristic and constant-field
+assumptions separately from those used in ordinary Galois theory.
+
+The opening problem gives a route into the theory. Use the numbered
+links to locate the arguments and their Lean declarations.
+%
+%
+%
+
+\chapter{Picard--Vessiot Rings}
+
+For an algebraic polynomial one adjoins roots. For a linear differential
+or difference system one adjoins an invertible matrix of solutions,
+and the role of the splitting field is played initially by a ring.
+This chapter explains why the difference ring can have zero divisors,
+why no new constants appear under the stated hypotheses, and how to
+recognize the resulting extension. The two theories will use the same
+formalism in the next chapter.
+
+\section{The operator and the system}
+
+\mgSet{\mgWork{001}\mgFlag{001}\mgRule Operator rings and constants}
+\begin{definition}[Operator rings and constants]
+\label{res:PV01}
+All rings in these chapters are commutative and have an identity. In
+the differential case an operator is a derivation \(\partial\), an
+additive map satisfying \(\partial(ab)=a\partial b+b\partial a\).
+In the difference case it is a ring automorphism \(\sigma\).
+An operator subring is closed under \(\partial\), or under both
+\(\sigma\) and \(\sigma^{-1}\), respectively. An operator ideal is
+defined by the same stability condition. An operator ring is
+\emph{simple} if it is nonzero and its only operator ideals are \(0\)
+and the whole ring. Its constants are the kernel of \(\partial\), or
+the fixed ring of \(\sigma\), respectively, and will be denoted
+\(S^{\mathrm{const}}\) for either kind of operator on \(S\).
+An operator field is a field with the indicated operator.
+A map \(f\) of operator rings is a unital ring homomorphism
+satisfying \(f(Dx)=E(f(x))\) for the two operators \(D,E\) of
+the same kind. For an operator algebra this condition holds for
+the structure map, which must also be injective for an extension.
+Maps and isomorphisms over a base must preserve its scalars.
+Operator subalgebras satisfy the same stability condition as subrings.
+
+The constants carry the trivial operator (zero derivation or
+identity automorphism). The product rule gives \(\partial 1=0\)
+and closure of the kernel under products. In either case the
+constants form a unital subring whose inclusion commutes with
+the operator, and every operator map restricts to the constants.
+In a field the constants form a subfield, since for \(x\ne0\)
+we have \(\partial(x^{-1})=-x^{-2}\partial x\) or
+\(\sigma(x^{-1})=(\sigma x)^{-1}\).
+These definitions require no characteristic assumption.
+\end{definition}
+
+\mgSet{\mgWork{002}\mgFlag{002}\mgRule Operators on tensor products}
+Except where explicitly stated, \(k\) is an operator field of
+characteristic zero and \(C=k^{\mathrm{const}}\) is algebraically
+closed. For operator algebras \(S,T\) over any common operator
+ring \(A\), the formulas on \(S\otimes_A T\) are
+\[
+ \partial(s\otimes t)=\partial s\otimes t+s\otimes\partial t,
+ \qquad
+ \sigma^{\pm1}(s\otimes t)=\sigma^{\pm1}s\otimes\sigma^{\pm1}t .
+\]
+These rules are biadditive in \(s,t\). For \(a\in A\) the two presentations of
+\(as\otimes t=s\otimes at\) have the same derivative, since
+the extra term in both is \((\partial a)s\otimes t\).
+The formula then satisfies Leibniz on pairs of pure tensors.
+Applying \(\sigma\) preserves balancing with \(a\) replaced by
+\(\sigma a\), preserves products and has the analogous inverse.
+Both formulas commute with the two canonical maps, which also
+force uniqueness since pure tensors are products of their images.
+Precomposing \(A\to S\) with an operator automorphism of \(A\)
+preserves compatibility, so the formulas work for this twisted
+tensor product too. If \(A\) acts by constants and has trivial
+operator, any \(A\)-algebra with trivial operator can serve as \(T\).
+Finite-type algebras over a noetherian base are noetherian
+by the Hilbert basis theorem in~\cite{mg-d07}.
+
+\mgSet{\mgWork{004}\mgFlag{004}\mgRule Linear systems and fundamental matrices\\*\mgFlag{005}\mgRule Companion systems and solution columns}
+\begin{lemma}[Fundamental matrices and scalar equations]
+\label{res:PV02}
+The system and solution definitions apply to any operator
+field \(k\) and any \(n\ge0\). In the differential case let
+\(A\in M_n(k)\) and consider
+\(\partial Y=AY\). In the difference case let \(A\in GL_n(k)\)
+and consider \(\sigma(Y)=AY\). Over an operator \(k\)-algebra
+\(S\), write \(A\) also for its image under the structure map,
+and apply the operator \(D=\partial\) or \(\sigma\) entrywise.
+A solution column is a \(v\in S^n\) with \(D(v)=Av\).
+A fundamental matrix is a \(Y\in GL_n(S)\) with \(D(Y)=AY\).
+Its determinant is a unit with inverse \(\det(Y^{-1})\).
+If \(Y\) is fundamental in an extension \(S\),
+every solution column in \(S^n\) is uniquely of the form \(Yc\) with
+\(c\in(S^{\mathrm{const}})^n\). Two fundamental matrices in \(S\)
+differ on the right by a unique member of \(GL_n(S^{\mathrm{const}})\).
+
+For \(n>0\) and \(a_i\in k\), the monic scalar equation
+\[
+ D^n y+\sum_{i=0}^{n-1}a_i D^i y=0
+\]
+corresponds to the companion system via the column
+\((y,Dy,\ldots,D^{n-1}y)^{\mathsf T}\), where \(D^0y=y\).
+In the difference case this is an invertible system precisely
+when \(a_0\ne0\).
+\end{lemma}
+
+\begin{proof}\mgWork{005}
+In the differential case, differentiating \(Y^{-1}Y=1\)
+gives \(\partial(Y^{-1})=-Y^{-1}A\). For a solution column
+\(v\) this yields \(\partial(Y^{-1}v)=-Y^{-1}Av+Y^{-1}Av=0\). In the difference case
+\(\sigma(Y^{-1}v)=(AY)^{-1}Av=Y^{-1}v\).
+The converse follows by applying the operator to \(Yc\).
+Apply this to the columns of a second fundamental matrix and then
+interchange the two matrices to obtain constant inverses.
+The multiplier taking \(Y\) to \(Y'\) must be \(Y^{-1}Y'\).
+For the scalar equation, the first \(n-1\) rows of its system shift the
+entries of the column by one. The last row is the negative of the
+coefficients in increasing order, giving exactly the scalar equation.
+Expansion along the first column leaves the entry \(-a_0\)
+with identity minor and cofactor sign \((-1)^{n+1}\).
+Thus the determinant is \((-1)^n a_0\) over any commutative ring,
+giving the asserted criterion over \(k\).
+The shift rows successively force every entry from the first,
+so taking the first entry is inverse to forming the column.
+At order zero, over any operator \(k\)-algebra, the monic equation
+is \(y=0\). Its unique solution corresponds to the empty column,
+and the only matrix is the empty identity, which is fundamental.
+\end{proof}
+
+\section{Simplicity, constants and the total ring}
+\mgSet{\mgWork{003}\mgFlag{003}\mgRule Operators on quotients and localizations}
+\mgLead{Quotients and fractions.}
+For a stable ideal \(I\) of an operator ring \(S\), the formula
+\(\overline D(x+I)=D(x)+I\) is independent of representatives
+since \(D(x)-D(y)=D(x-y)\). It inherits the operator laws and
+is forced by surjectivity of the quotient map. In the difference
+case the same construction for \(\sigma^{-1}\) gives its inverse.
+At any multiplicative set a derivation extends uniquely by
+\[
+ \partial(r/s)=(s\partial r-r\partial s)/s^2 .
+\]
+Indeed the map \(r\mapsto r+\epsilon\partial r\) into dual
+numbers (\(\epsilon^2=0\)) over the localization inverts each
+denominator by \(s^{-1}-\epsilon s^{-2}\partial s\).
+The unique extended homomorphism reduces modulo \(\epsilon\)
+to the identity. Its \(\epsilon\)-coefficient is therefore a
+derivation by multiplicativity, and any extending derivation
+would give the same homomorphism.
+
+Write \(Q(S)\) for the localization at all non-zero-divisors.
+An isomorphism preserves non-zero-divisors in both directions
+by transporting the multiplication kernels. Hence it extends
+uniquely to total fractions by acting on both entries. This
+applies to \(\sigma\) and its inverse. The extension of any
+operator isomorphism commutes with the extended operators by
+the fraction formulas, and its inverse extends the inverse map. The original ring embeds because
+its denominators have zero annihilator.
+\mgSet{\mgFlag{006}\mgRule Simplicity in the differential case\\*\mgFlag{007}\mgRule Components in the difference case\\*\mgFlag{008}\mgRule Constants in the total ring}
+\begin{lemma}[The components of a simple operator ring]
+\label{res:PV03}
+A simple noetherian differential ring containing \(\mathbb Q\) is a
+domain. A simple noetherian difference ring is a finite product of
+domains whose factors are permuted transitively by the automorphism.
+In either case the operator extends to the total ring of fractions,
+obtained by inverting the non-zero-divisors. This ring is a field in
+the differential case and a finite product of fields with a transitive
+permutation in the difference case. For every simple operator
+ring \(S\), without noetherian or characteristic assumptions,
+\(Q(S)\) is simple and the inclusion identifies their constants,
+which form a field.
+\end{lemma}
+
+\begin{proof}\mgWork{006}
+If \(x^m=0\), applying a derivation \(m\) times shows that
+\(m!(\partial x)^m\in(x)\), because the terms other than the one
+with one derivative in each factor have an undifferentiated factor.
+Since \(m!\) is a unit in a \(\mathbb Q\)-algebra,
+\((\partial x)^{m^2}=0\). Thus the nilradical is a differential
+ideal. Choose a minimal prime \(P\), which exists since \(S\ne0\).
+The primes of \(S_P\) correspond to primes contained in \(P\),
+so \(PS_P\) is the only prime and hence the nilradical.
+Applying the same argument to the extended derivation and
+contracting shows that \(P\) is a differential ideal.
+Simplicity gives \(P=0\), so \(S\) is a domain and \(Q(S)\)
+is its fraction field.
+
+\mgWork{007}In the difference case the nilradical is a proper stable ideal, so
+the ring is reduced. The automorphism permutes its finite set of
+minimal primes. To recall finiteness, a minimal counterexample
+among closed sets of a noetherian spectrum would split into two
+smaller closed sets, each a finite union of irreducible sets.
+Applied to the whole spectrum, this gives finitely many
+irreducible components and hence finitely many minimal primes.
+The intersection of any proper subset of the
+minimal primes is nonzero: choose an omitted minimal prime \(P\)
+and multiply elements, one in each prime of the subset and outside
+\(P\). This also applies to the empty subset, using the product \(1\).
+If an orbit were a proper subset, the intersection over it
+would be a nonzero proper stable ideal, contradicting simplicity. For the minimal primes
+\(P_i\), the sum of the ideals \(J_i=\bigcap_{j\ne i}P_j\) is nonzero
+and is stable, so it equals the ring. Write \(1=\sum_i e_i\) with
+\(e_i\in J_i\). The image of \(e_i\) modulo \(P_j\) is \(1\) for
+\(i=j\) and \(0\) otherwise. The intersection of the \(P_j\) is zero,
+so the \(e_i\) are orthogonal idempotents. The map \(S\to\prod_i S/P_i\)
+is injective and sends \(\sum_i e_i x_i\) to the tuple
+\((x_i+P_i)_i\), proving surjectivity. With \(P_{p(i)}=\sigma P_i\),
+the isomorphism from factor \(i\) to factor \(p(i)\) sends
+\(x+P_i\) to \(\sigma x+P_{p(i)}\). This works in any characteristic.
+In the product of domains a tuple is a non-zero-divisor exactly
+when each coordinate is nonzero. Taking the tuple of denominators
+therefore realizes every tuple of fractions by a single fraction,
+and coordinatewise equality detects equality of fractions.
+Thus \(Q(S)\cong\prod_i\operatorname{Frac}(S/P_i)\) with the
+same permutation and the induced fraction field isomorphisms.
+
+\mgWork{008}The quotient rule extends \(\partial\), and
+\(\sigma(r/s)=\sigma(r)/\sigma(s)\) extends the automorphism.
+Now let \(S\) be any simple operator ring. A nonzero operator
+ideal of \(Q(S)\) contracts to a stable ideal containing a
+nonzero numerator, hence contains \(1\). This proves simplicity.
+A nonzero constant of a simple ring generates a nonzero stable
+ideal, hence is a unit with constant inverse. If \(q\) in its total
+ring of fractions is constant, the ideal
+\(\{a\in S:aq\in S\}\) is stable and contains a denominator of \(q\).
+It therefore contains \(1\), so \(q\) was already a constant of \(S\).
+\end{proof}
+
+\mgSet{\mgFlag{009}\mgRule Specializing a transcendental element\\*\mgFlag{010}\mgRule Points over a closed field}
+\begin{lemma}[Specialization in a finitely generated domain]
+\label{res:PV04}
+Suppose that \(B\) is a finitely generated domain over an infinite
+field \(F\) and \(t\in B\) is transcendental over \(F\).
+Then \(t-a\) is a nonunit of \(B\) for all but finitely many \(a\in F\).
+Consequently a field finitely generated as an algebra over \(F\)
+is finite algebraic over \(F\), as is every maximal residue
+field of a nonzero finite-type \(F\)-algebra. If \(F\) is
+algebraically closed, every such algebra admits an \(F\)-algebra
+map to \(F\). If the algebra is also reduced, each nonzero
+element is nonzero under at least one such map.
+\end{lemma}
+
+\begin{proof}\mgWork{009}
+Extend \(t\) to a transcendence basis \(t,u_1,\dots,u_j\) of
+\(\operatorname{Frac}(B)/F\) by choosing some of the generators of
+\(B\). Each generator satisfies a monic polynomial over
+\(F(t,u_1,\dots,u_j)\). Choose a single nonzero polynomial \(d(t,u)\)
+clearing all the denominators in their coefficients. Then
+\(B[d^{-1}]\) is integral over
+\(D=F[t,u_1,\dots,u_j,d^{-1}]\).
+For all but finitely many \(a\in F\), \(d(a,u)\ne0\):
+view the coefficients in the \(u_i\) as polynomials in \(t\) and take
+one nonzero coefficient. At such \(a\), specialization at \(t=a\)
+exhibits \(t-a\) as a nonunit in \(D\). It is still a nonunit in
+\(B[d^{-1}]\): an inverse integral over \(D\) would belong to \(D\),
+by multiplying its monic relation by a suitable power of \(t-a\).
+It follows that \(t-a\) is a nonunit in \(B\).
+
+\mgWork{010}A finitely generated \(F\)-algebra that is a field can therefore
+have no transcendental element, and finitely many algebraic
+generators give a finite extension. Every quotient by a maximal
+ideal is again of finite type and is a field, so the same conclusion
+applies. Over algebraically closed \(F\) its structure map from
+\(F\) is then an isomorphism. Choosing a maximal ideal gives a
+point even before assuming reducedness. If \(b\ne0\) in a reduced
+algebra \(B\), no power of \(b\) vanishes, so \(B[b^{-1}]\)
+is nonzero. It is still finitely generated. A point of this
+algebra restricts to a point of \(B\) at which \(b\) is a unit.
+\end{proof}
+
+\mgSet{\mgFlag{011}\mgRule No new constants}
+\begin{proposition}[No new constants in a simple finite-type algebra]
+\label{res:PV05}
+Let \(S\) be a simple operator \(k\)-algebra of finite type.
+The structure map identifies \(C\) with \(S^{\mathrm{const}}\)
+and hence also with \(Q(S)^{\mathrm{const}}\).
+\end{proposition}
+
+\begin{proof}\mgWork{011}
+The map from \(k\) is injective since \(S\ne0\), and \(S\)
+is noetherian by finite generation. By Lemma~\ref{res:PV03},
+\(S\) is a finite product of domains of finite type over \(k\),
+with one factor in the differential case. Suppose a
+constant \(c\in S\) is transcendental over \(k\). Some component
+of \(c\) is transcendental, since otherwise the product of
+polynomial relations in the finitely many components would give a
+relation in \(S\). For every \(a\in C\) the difference \(c-a\) is a
+nonzero constant, hence a unit in \(S\). Its component in the
+chosen domain is a unit as well. As \(C\) is infinite, this
+contradicts Lemma~\ref{res:PV04} with \(F=k\).
+
+Thus \(c\) has a monic relation of least degree in \(k[T]\).
+In the differential case, applying \(\partial\) to that relation
+gives a relation of lower degree with coefficients the derivatives of
+the original coefficients. In the difference case, applying
+\(\sigma\) and subtracting the original relation gives one whose
+coefficients are the differences of the coefficients and their
+images. In both cases the lower-degree relation is zero, hence the
+original coefficients lie in \(C\). Since \(S^{\mathrm{const}}\)
+is a field and \(C\) is algebraically closed, \(c\) belongs to
+\(C\). The statement about the total ring follows from
+Lemma~\ref{res:PV03}.
+\end{proof}
+
+\section{Construction and uniqueness}
+
+\mgSet{\mgWork{012}\mgFlag{012}\mgRule Picard--Vessiot rings}
+\begin{definition}[Picard--Vessiot ring and its total extension]
+\label{res:PV06}
+For an invertible matrix \(Y\) over a commutative \(K\)-algebra
+write \(K[Y_{ij},\det(Y)^{-1}]\) for the subalgebra generated
+by its entries and the inverse of its determinant.
+For either system of Lemma~\ref{res:PV02} over an operator field
+\(k\), a Picard--Vessiot ring is a simple operator extension \(R\)
+of \(k\) containing a fundamental matrix \(Y\) such that
+\(R=k[Y_{ij},\det(Y)^{-1}]\). Its total extension is \(Q(R)\)
+with the unique operator extending that on \(R\), as constructed
+above. The composite \(k\to R\to Q(R)\) is an operator embedding.
+This total extension is a Picard--Vessiot field when it is a field.
+\end{definition}
+
+\mgSet{\mgFlag{013}\mgRule The generic solution matrix\\*\mgFlag{014}\mgRule Existence with fixed constants}
+\begin{theorem}[Existence with prescribed constants]
+\label{res:PV07}
+Every system of Lemma~\ref{res:PV02} over \(k\) has a
+Picard--Vessiot ring. Both the ring and its total extension have
+exactly the constants \(C\).
+\end{theorem}
+
+\begin{proof}\mgWork{013}
+The generic construction works over any operator field \(k\).
+Let \(P=k[X_{ij}]\) with \(X\) an indeterminate square matrix
+and put \(U=P[(\det X)^{-1}]\). In the differential case the
+substitution \(a\mapsto a+\epsilon\partial a\) for \(a\in k\)
+and \(X\mapsto X+\epsilon AX\) defines a ring map
+\(P\to P[\epsilon]/(\epsilon^2)\). Its linear coefficient defines
+a derivation extending that on \(k\) with \(\partial X=AX\).
+Extend it to \(U\) by the quotient rule.
+
+In the difference case set \(\sigma(X)=AX\) and apply \(\sigma\)
+to coefficients. For the inverse, apply \(\sigma^{-1}\) to
+coefficients and send \(X\) to \(BX\) with \(B=\sigma^{-1}(A^{-1})\).
+The two composites fix \(X\) since
+\(\sigma(B)A=\sigma^{-1}(A)B=1\).
+The substitutions send \(\det X\) to \(\det A\det X\) and
+\(\det B\det X\), respectively, so they extend to inverse
+automorphisms of \(U\).
+
+Evaluation at the identity splits \(k\to U\) even at rank zero.
+The generic matrix is invertible in \(U\) by the adjugate formula
+and is fundamental by construction. Its entries and its inverse
+determinant generate \(U\), so \(U\) is of finite type and noetherian.
+\mgWork{014}By the ascending chain condition, a maximal proper operator
+ideal exists, and its quotient is simple. A proper ideal does
+not meet \(k\) nontrivially, so the quotient is an extension
+of \(k\). The image of \(X\) is fundamental and together with
+its inverse determinant generates the
+required algebra. Proposition~\ref{res:PV05} supplies its constants.
+\end{proof}
+
+\mgSet{\mgFlag{015}\mgRule Descent of ideals with constant variables}
+\begin{lemma}[Descent of ideals with constant variables]
+\label{res:PV08}
+Here \(C\) may be any field. Let \(S\) be a simple operator
+ring in which the structure map identifies \(C\) with the full
+ring of constants. If \(D\) is any \(C\)-algebra, equip \(S\otimes_C D\) with the
+operator from the first factor only. Every operator ideal is extended
+from its contraction to \(D\), and the constants equal \(1\otimes D\).
+In particular, if an operator extension \(B\) of \(S\) is generated
+as an \(S\)-algebra by a \(C\)-subalgebra \(D\subseteq
+B^{\mathrm{const}}\), multiplication \(s\otimes d\mapsto sd\)
+gives an isomorphism of operator \(S\)-algebras
+\(S\otimes_C D\cong B\).
+\end{lemma}
+
+\begin{proof}\mgWork{015}
+For an operator ideal \(I\), put \(J=\{d:1\otimes d\in I\}\).
+By exactness over \(C\), the kernel of the map to
+\(S\otimes_C(D/J)\) is the ideal generated by \(1\otimes J\),
+which is contained in \(I\). Thus if \(1\otimes\bar d\)
+belongs to the image of \(I\), then \(1\otimes d\in I\) and
+\(\bar d=0\). It suffices to show that this image is zero.
+
+Rename the quotient \(D\) and the image \(I\). If \(I\ne0\),
+choose a nonzero \(\sum_{i=1}^m s_i\otimes d_i\in I\) with
+\(m\) minimal. The \(d_i\) are linearly independent over \(C\),
+since a dependence would shorten the expression. Extending them
+to a basis shows that coefficients on this list are unique.
+The possible first coefficients in elements of \(I\) whose
+expressions use only \(d_1,\dots,d_m\) form a nonzero operator
+ideal of \(S\), since multiplication by \(s\otimes1\) and
+the operator (also its inverse in the difference case) act
+coefficientwise. By simplicity it is the whole ring. Thus we
+can choose a nonzero such element with first coefficient \(1\). Applying \(\partial\),
+or subtracting the element from its image under \(\sigma\), now
+gives an element of \(I\) with at most \(m-1\) terms. By minimality
+it is zero, so all the coefficients are constants. This gives
+a nonzero element of the contraction, a contradiction.
+Expanding an arbitrary element of the tensor product in a finite
+linearly independent set in \(D\) also shows directly that a
+constant has constant coefficients. The multiplication map in
+the last assertion is surjective with an operator kernel
+whose contraction to \(D\) is zero. The first assertion gives
+injectivity.
+\end{proof}
+
+\mgSet{\mgFlag{016}\mgRule Recognition and uniqueness}
+\begin{theorem}[Uniqueness and recognition inside a simple extension]
+\label{res:PV09}
+Any two Picard--Vessiot rings for the same system over \(k\) are
+isomorphic over \(k\) as operator rings, and any such isomorphism
+extends uniquely to their total extensions. More generally, if a simple
+operator extension \(S/k\) has constants \(C\) and contains a
+fundamental matrix \(Y\), the subalgebra
+\(k[Y_{ij},\det(Y)^{-1}]\) is a Picard--Vessiot ring.
+\end{theorem}
+
+\begin{proof}\mgWork{016}
+By Theorem~\ref{res:PV07}, take a Picard--Vessiot ring
+\(R'\) with a generating fundamental matrix \(Y'\).
+In \(S\otimes_k R'\) put
+\(Z=(Y\otimes1)^{-1}(1\otimes Y')\). Its entries and inverse
+determinant are constant by Lemma~\ref{res:PV02}.
+Tensoring \(k\hookrightarrow R'\) over the field \(k\) embeds
+\(S\) into this tensor product. The second matrix is
+\((Y\otimes1)Z\), so its entries and inverse determinant lie
+in the algebra generated over \(S\) by \(D=C[Z_{ij},\det(Z)^{-1}]\).
+They generate the whole tensor product over \(S\).
+By Lemma~\ref{res:PV08} it is \(S\otimes_C D\) by multiplication.
+The algebra \(D\) is nonzero and of finite type, so choose a
+\(C\)-algebra map \(D\to C\) by Lemma~\ref{res:PV04}.
+Evaluation on this factor fixes \(S\) and defines an operator map
+\(R'\to S\) taking \(Y'\) to \(YB\) for some \(B\in GL_n(C)\).
+It is injective by simplicity of \(R'\), and its image is
+exactly the algebra generated by \(Y\) and its inverse
+determinant, since \(B,B^{-1}\) have entries in \(k\).
+The image is therefore simple with the restricted operator.
+It contains \(Y^{-1}=\det(Y)^{-1}\operatorname{adj}(Y)\),
+so \(Y\) itself is fundamental there. This proves recognition.
+For a second Picard--Vessiot ring \(S\), finite generation and
+Proposition~\ref{res:PV05} give the required constants, and we
+take \(Y\) to be a generating fundamental matrix. Then the image
+is all of \(S\). Any such isomorphism extends uniquely by acting
+on numerators and denominators.
+\end{proof}
+
+\mgSet{\mgFlag{017}\mgRule Constants of a dilation\\*\mgFlag{018}\mgRule A two-component solution ring}
+\begin{example}[A difference Picard--Vessiot ring that is not a field]
+\label{res:PV10}
+Let \(k=C(z)\), where \(C\) is algebraically closed of
+characteristic zero, and set
+\(\sigma(f)(z)=f(qz)\) for a fixed \(q\in C^\times\) of infinite
+multiplicative order. The constants are \(C\). For
+\(\sigma(y)=-y\), a Picard--Vessiot ring is
+\(k[u]/(u^2-1)\) with \(\sigma(u)=-u\). It is already its
+own total ring of fractions and has no embedding into a field.
+\end{example}
+
+\begin{proof}\mgWork{017}
+The substitution acts on both numerator and denominator,
+has inverse \(z\mapsto q^{-1}z\) and fixes the coefficients.
+A rational function fixed by the substitution \(z\mapsto qz\)
+has its zeros and poles invariant under multiplication by \(q\).
+Any orbit of a point in \(C^\times\) is infinite, so a nonzero
+fixed rational function is \(az^m\) with \(a\in C^\times\) and
+\(m\in\mathbb Z\). Invariance gives \(q^m=1\), so \(m=0\).
+The fixed-field calculation even works over any coefficient
+field \(F\) with \(q\in F^\times\) of infinite order. Factor
+over an algebraic closure to obtain the same conclusion there.
+A constant quotient of two polynomials over \(F\) belongs to
+\(F\) by comparing coefficients at a nonzero denominator term.
+\mgWork{018}The idempotents \((1+u)/2,(1-u)/2\) exhibit the asserted ring
+as \(k\times k\) by evaluation at \(1,-1\). Indeed the
+inverse sends \((a,b)\) to \(a(1+u)/2+b(1-u)/2\), as one
+checks on the two coordinate vectors and on \(1,u\).
+The base field maps diagonally and \(u\) maps to \((1,-1)\).
+The automorphism \((a,b)\mapsto(\sigma b,\sigma a)\) thus extends
+the base operator and sends \(u\) to \(-u\). It interchanges
+the two coordinate idempotents, so the only stable ideals are
+zero and the whole ring. Since \(u^{-1}=u\), the matrix \((u)\)
+is fundamental and generates the ring, which is Picard--Vessiot.
+The remaining assertions use only the product description,
+valid over any characteristic-zero coefficient field. Every
+non-zero-divisor is already a unit, and the two nonzero
+orthogonal idempotents preclude an embedding into any field.
+\end{proof}
+
+\paragraph{Sources.}
+The differential construction follows the subject of
+van der Put--Singer~\cite[Chapter 1, Sections 1.1--1.3]{vps-differential}
+and Singer~\cite[Sections 1.2--1.3]{singer}. For the difference
+construction see van der Put--Singer~\cite[Chapter 1, Section 1.1]{vps-difference}
+and Roques~\cite[Definitions 7--8, Propositions 9 and 12, Theorems 13 and 17]{roques}.
+The operator-ring viewpoint also connects to the treatment of Ore
+operators in~\cite[Chapter 4]{mg-rm03d}.
+\chapter{Linear Operator Galois Correspondence}
+
+Fix a Picard--Vessiot ring \(R/k\), its fundamental matrix \(Y\),
+and its total extension \(Q=Q(R)\), under the hypotheses of the
+previous chapter. In this chapter an automorphism of an operator
+ring always commutes with the operator. The difference case requires
+intermediate total rings because even the simplest nontrivial
+example in the preceding chapter can have orthogonal idempotents.
+
+\section{The algebra of the Galois group}
+
+\mgSet{\mgFlag{019}\mgRule Reducedness under field extension\\*\mgFlag{020}\mgRule Reducedness over a product of fields}
+\begin{lemma}[Reduced operator tensors in characteristic zero]
+\label{res:PV11}
+If \(A\) is a reduced finite-type algebra over a characteristic-zero
+field \(F\), and \(L/F\) is any field extension, then
+\(L\otimes_F A\) is reduced. The same conclusion holds when the base
+is a finite product of such fields, \(A\) is again reduced and
+of finite type, and \(L\) is a finite product of field extensions
+of the base components.
+\end{lemma}
+
+\begin{proof}\mgWork{019}
+The zero algebra is immediate. Otherwise the minimal primes
+\(P\) of \(A\) are finite in number by noetherianity and have
+zero intersection by reducedness. Hence \(A\) embeds in the finite
+product of the fields \(\operatorname{Frac}(A/P)\), each finitely
+generated as a field over \(F\). Tensoring with \(L\) over \(F\)
+preserves this injection and commutes with the finite product. For one such
+fraction field \(M\), choose a transcendence basis \(t\) of
+\(M/F\). Then \(M/F(t)\) is finite since it is finitely
+generated and algebraic, and separable by characteristic zero.
+By the primitive element theorem~\cite{mg-d07} choose a generator
+with monic separable minimal polynomial \(p\). The algebra
+\(L\otimes_F F(t)\) embeds in \(L(t)\), as it is the localization
+of \(L[t]\) at the nonzero polynomials of \(F[t]\).
+The algebra \(L\otimes_F M\) is obtained from that localization
+by adjoining a root of \(p\). Since \(p\) is monic, the powers
+\(1,T,\dots,T^{\deg p-1}\) are a basis modulo \(p\) both before
+and after passing to \(L(t)\), giving an injection into
+\(L(t)[T]/(p)\). A B\'ezout identity for \(p,p'\) persists over
+\(L(t)\), so the irreducible factors are distinct and this last
+quotient is a product of fields. This proves the field case.
+
+\mgWork{020}For \(F=\prod_i F_i\) and \(L=\prod_j L_j\), let
+\(e_i\) be the base idempotents. Exactly one, \(e_{i(j)}\), maps
+to \(1\) in each \(L_j\), so the structure map there is projection
+followed by a field embedding. Distributing over the finite product
+and using \(l\otimes a=l\otimes e_{i(j)}a\) in factor \(j\) gives
+\[
+ L\otimes_F A\cong\prod_j \bigl(L_j\otimes_{F_{i(j)}} e_{i(j)}A\bigr) .
+\]
+Each \(e_iA\) is reduced as a direct factor, possibly zero, and
+is generated over \(F_i\) by the projections of generators of
+\(A\) over \(F\). Thus every tensor factor is reduced by the field
+case, and their product is reduced.
+\end{proof}
+\mgSet{\mgWork{021}\mgFlag{021}\mgRule Coordinates on matrix groups}
+\mgLead{Coordinates.}
+Put \(P=C[X_{ij},u]\), with \(u\) recording the inverse
+determinant. For a commutative \(C\)-algebra \(B\), evaluation
+at \(g\in GL_n(B)\) sends \(X\) to \(g\) and \(u\) to
+\(\det(g)^{-1}\). It kills \(u\det X-1\). For any ideal \(I\)
+containing this relation, evaluation gives a bijection
+\[
+ \{g\in GL_n(B):p(g)=0\text{ for all }p\in I\}
+ \ \longrightarrow\ \operatorname{Hom}_{C\text{-alg}}(P/I,B).
+\]
+Indeed, a homomorphism gives the matrix of images of the \(X_{ij}\).
+The relation makes its determinant a unit, so the matrix is
+invertible and the image of \(u\) is forced. These constructions
+are inverse on the generators.
+
+For any subset \(H\subseteq GL_n(C)\) let \(I(H)\) be the
+intersection of the kernels of evaluation on \(H\). Thus
+\(C[H]=P/I(H)\) is precisely the algebra of restrictions of
+coordinate polynomials. These are the regular scalar functions,
+and their values on \(H\) determine them uniquely. The \(B\)-points
+are the \(C\)-algebra maps \(C[H]\to B\) just described.
+These algebraic conventions work over any commutative base ring.
+A matrix map is regular if each entry is regular, with regularity
+of the inverse determinant also required for a general linear
+target. A regular representation is a group homomorphism from
+a matrix subgroup to a general linear group satisfying this condition.
+
+Over a field \(C\) the Zariski closed sets are the common zero
+loci \(V(J)\) of families of coordinate polynomials. This is
+the topology induced from the prime spectrum of \(P\) by sending
+each matrix to its evaluation kernel. On any subset the closed
+sets are the intersections with such loci. An algebraic subgroup
+is a closed subgroup. If \(H=V(J)\), then \(J\subseteq I(H)\),
+so \(V(I(H))=H\). Thus the \(C\)-points of a closed set are
+exactly its original matrices. A descending chain of closed
+sets gives an ascending chain of vanishing ideals, which stabilizes
+by the Hilbert basis theorem. The closed sets therefore stabilize
+too, so the topology is noetherian.
+\mgSet{\mgFlag{022}\mgRule The tensor algebra of a torsor\\*\mgFlag{023}\mgRule Automorphisms and matrix points}
+\begin{theorem}[The torsor of a fundamental matrix]
+\label{res:PV12}
+Write \(Y_1=Y\otimes1\), \(Y_2=1\otimes Y\) in \(R\otimes_k R\),
+and let \(Z=Y_1^{-1}Y_2\). Then \(R\otimes_k R\) is reduced,
+\(Z\) is constant and \(D=C[Z_{ij},\det(Z)^{-1}]\) is the
+full algebra of constants. There is a natural isomorphism
+of operator \(R\)-algebras
+\[
+ R\otimes_C D \ \xrightarrow{\ \sim\ }\ R\otimes_k R
+\]
+given by \(r\otimes d\mapsto(r\otimes1)d\), with trivial
+operator on \(D\). The \(C\)-algebra maps \(D\to C\) correspond
+bijectively, by evaluation of \(Z\), to the algebraic subgroup
+\[
+ G=\{g\in GL_n(C):Y\mapsto Yg
+                   \text{ gives an operator automorphism of }R/k\}.
+\]
+In particular \(D=C[G]\). Every such automorphism extends uniquely
+to \(Q\), and every operator automorphism of \(Q/k\) restricts to
+\(R\). Replacing \(Y\) by another fundamental matrix conjugates
+the matrix realization of \(G\).
+\end{theorem}
+
+\begin{proof}\mgWork{022}
+By Proposition~\ref{res:PV05} we have \(R^{\mathrm{const}}=C\).
+Any fundamental matrix \(Y\) differs from a generating one by
+right multiplication by an element of \(GL_n(C)\) by
+Lemma~\ref{res:PV02}. Hence \(R=k[Y_{ij},\det(Y)^{-1}]\)
+for this \(Y\) too. Equip \(T=R\otimes_k R\) with the tensor
+operator. Both factor maps are injective since multiplication
+retracts them, and they carry \(Y\) to fundamental matrices.
+Lemma~\ref{res:PV02} makes \(Z\) invertible over the constants
+of \(T\), so its entries and inverse determinant are constant.
+By the adjugate formula \(Z\) is already invertible over \(D\).
+
+Since \(Y_2=Y_1Z\) and
+\(\det(Y_2)^{-1}=\det(Y_1)^{-1}\det(Z)^{-1}\), the algebra
+\(D\) generates \(T\) over its first factor. Lemma~\ref{res:PV08}
+gives both the multiplication isomorphism and \(T^{\mathrm{const}}=D\).
+The product of the copies of \(Y\) and \(Z\) in \(R\otimes_C D\)
+maps to \(Y_2\). Finally \(R\) is of finite type and by
+Lemma~\ref{res:PV03} embeds into a finite product of fields
+\(\prod_i L_i\), so it is reduced. Tensoring this embedding
+over \(k\) embeds \(T\) into \(\prod_i(L_i\otimes_k R)\).
+Each factor is reduced by Lemma~\ref{res:PV11}, hence so are
+\(T\) and its subalgebra \(D\).
+
+\mgWork{023}For a \(C\)-algebra map \(f:D\to C\), write
+\(g=f(Z)\in GL_n(C)\). Via the isomorphism above,
+\(r\otimes d\mapsto r f(d)\) defines an operator map \(T\to R\)
+fixing the first factor. Its restriction to the second factor
+sends \(Y\) to \(Yg\). This map is injective by simplicity.
+It is surjective since \(Y=(Yg)g^{-1}\) and
+\(\det(Y)^{-1}=\det(g)\det(Yg)^{-1}\).
+Thus it is the unique operator \(k\)-automorphism \(\tau_g\)
+with this value on \(Y\), since the value on its inverse
+determinant is forced.
+
+Conversely an operator \(k\)-automorphism \(\tau\) gives the
+operator map \(T\to R\), \(a\otimes b\mapsto a\,\tau(b)\).
+It sends \(D\) into \(R^{\mathrm{const}}=C\) and sends \(Z\)
+to \(Y^{-1}\tau(Y)\). The two constructions are inverse because
+the images of \(Z\) and \(Y\) determine the respective maps.
+Since \(\tau_g(\tau_h(Y))=\tau_g(Yh)=Ygh\), the correspondence
+identifies \(G\) with the automorphism group under composition.
+
+Evaluation at \(Z\) gives a surjection \(P\to D\) with kernel
+\(I\). The matrix description of maps \(P/I\to C\) gives
+\(G=V(I)\), so \(G\) is closed. If \(p\in P\) vanishes on
+\(G\), then every \(C\)-point of \(D\) kills \(p(Z)\).
+Since \(D\) is nonzero, reduced and of finite type,
+Lemma~\ref{res:PV04} gives \(p(Z)=0\). Hence \(I=I(G)\),
+and the isomorphism \(C[G]\to D\) takes each class of \(p\)
+to \(p(Z)\).
+
+Each \(\tau_g\) extends uniquely to \(Q\) by acting on both
+entries of a fraction. Conversely for an operator \(k\)-automorphism
+\(\tau\) of \(Q\), Lemma~\ref{res:PV02} and
+\(Q^{\mathrm{const}}=C\) give \(\tau(Y)=Yg\) for some
+\(g\in GL_n(C)\). Thus \(\tau(R)=k[(Yg)_{ij},\det(Yg)^{-1}]=R\).
+Restriction and extension are inverse group isomorphisms.
+For another fundamental matrix \(Yb\), \(b\in GL_n(C)\),
+the same automorphism sends \(Yb\) to \((Yb)(b^{-1}gb)\).
+The new group is therefore \(b^{-1}Gb\).
+\end{proof}
+
+\section{Intermediate rings and invariant elements}
+
+\mgSet{\mgFlag{024}\mgRule Projection kernels and regular elements\\*\mgFlag{025}\mgRule Intermediate total rings}
+\begin{lemma}[Structure of an intermediate total ring]
+\label{res:PV13}
+Let \(F\subseteq Q\) be an operator subring containing \(k\)
+such that every non-zero-divisor of \(F\) is a unit of \(F\).
+In the differential case \(F\) is a field. In the difference
+case \(F\) is a finite product of fields with the operator permuting
+its factors transitively. In either case \(F^{\mathrm{const}}=C\).
+If \(R_F=F[Y_{ij},\det(Y)^{-1}]\) inside \(Q\), then \(R_F\)
+is noetherian and its total ring of fractions is \(Q\).
+\end{lemma}
+
+\begin{proof}\mgWork{024}
+If \(Q\) is a field, the subring \(F\) is a domain and the
+unit condition makes it a field. In the difference case
+Lemma~\ref{res:PV03} gives a finite nonempty product of fields
+\(Q=\prod_i Q_i\) with a transitive permutation \(p\) of the factors.
+The argument applies to any such product and any unital subring
+\(F\) stable under \(\sigma^{\pm1}\). For the kernels
+\(P_i=\ker(F\to Q_i)\), one has \(\sigma(P_i)=P_{p(i)}\).
+Thus the distinct kernels are permuted transitively.
+No two distinct such kernels are comparable: any strict inclusion
+would, by a power of the operator carrying one kernel to the other,
+lead to a cycle of strict inclusions in a finite set.
+For each distinct kernel \(P\) choose an element \(t_P\) that
+belongs to every other kernel and does not belong to \(P\).
+It exists as a product of elements supplied by incomparability.
+The argument so far applies to any unital difference subring,
+without a condition on units. An element with a zero coordinate
+belongs to the corresponding kernel \(P\), hence annihilates
+\(t_P\ne0\), while an element with no zero coordinate is a unit
+in \(Q\) and so a non-zero-divisor in the subring.
+Now impose the unit condition. The sum \(s=\sum_P t_P\)
+has no zero coordinate in \(Q\), hence is a unit of \(F\).
+Each \(e_P=t_P/s\) is the characteristic idempotent of the
+coordinates with kernel \(P\). These idempotents are pairwise
+orthogonal and sum to \(1\). The map
+\(F\to\prod_P F/P\) given by simultaneous reduction is injective
+since the projections separate elements. Its inverse sends
+\((x_P\bmod P)_P\) to \(\sum_P e_Px_P\), as seen in each coordinate.
+Each quotient embeds in a field, and \(\sigma\) induces the
+isomorphisms \(F/P\to F/\sigma(P)\) between these domains.
+If an element in one domain component is nonzero, add the
+identity of all other components to obtain a non-zero-divisor
+of \(F\), then use its inverse to invert the original element
+in that component. The components are therefore fields.
+In our extension \(k\subseteq F\subseteq Q\), the outer rings
+both have constants \(C\) by Proposition~\ref{res:PV05}, hence so does \(F\).
+
+\leavevmode\mgWork{025}\ignorespaces As \(R\) is generated by the entries of \(Y\)
+and its inverse determinant over \(k\), the subrings \(F\) and \(R\)
+generate \(R_F\). It is therefore stable under the operator
+(and its inverse in the difference case), with all inclusions
+commuting with the operators. It is finite type over a finite
+product of fields, hence noetherian. The factor idempotents
+of \(R\) from Lemma~\ref{res:PV03} lie in \(R_F\). An element
+vanishing in any coordinate annihilates the corresponding nonzero
+idempotent. Thus the non-zero-divisors of \(R_F\) are precisely
+the elements invertible in \(Q\), including all non-zero-divisors
+of \(R\). Every fraction from \(R\) can
+therefore be formed from \(R_F\), and every fraction from \(R_F\)
+can be formed in \(Q\). The two total rings agree.
+\end{proof}
+
+\mgSet{\mgFlag{026}\mgRule The relative torsor\\*\mgFlag{027}\mgRule The fixed ring of a stabilizer}
+\begin{theorem}[Fixed ring over an intermediate total ring]
+\label{res:PV14}
+For \(F\) as in Lemma~\ref{res:PV13}, let \(G_F\) consist of the
+elements of \(G\) fixing \(F\) pointwise. Then \(G_F\) is an
+algebraic subgroup of \(G\) and \(Q^{G_F}=F\).
+\end{theorem}
+
+\begin{proof}\mgWork{026}
+The product \(Q\otimes_F R_F\), with the operator in both
+factors, contains its first factor faithfully. In fact, on
+each component of \(F\) both algebras contain the component
+field, and tensoring over a field preserves injections.
+Both copies of \(Y\) solve the same system. By
+Lemma~\ref{res:PV02}, \(Z_F=(Y\otimes1)^{-1}(1\otimes Y)\)
+and its inverse are constant. Thus
+\(D_F=C[(Z_F)_{ij},\det(Z_F)^{-1}]\) is a finite type algebra
+of constants. Since \(1\otimes Y=(Y\otimes1)Z_F\), it generates
+the tensor product over \(Q\).
+The ring \(Q\) is simple as an operator ring, since it is a
+field or a transitive product of fields. Lemma~\ref{res:PV08}
+therefore gives the operator isomorphism
+\[
+ Q\otimes_C D_F \longrightarrow Q\otimes_F R_F,\qquad
+ q\otimes d\longmapsto(q\otimes1)d,
+\]
+with the operator on the first factor of \(Q\otimes_C D_F\) alone.
+The algebra on the right is reduced by
+Lemma~\ref{res:PV11}, since \(R_F\subseteq Q\) is reduced and
+Lemma~\ref{res:PV13} identifies the base components. Thus
+its subalgebra \(D_F\) is reduced.
+
+Its \(C\)-valued evaluations induce operator maps \(R_F\to Q\)
+fixing \(F\) and sending \(Y\) to \(Yg\), \(g\in GL_n(C)\).
+Such a map has image exactly \(R_F\) and is a surjective
+endomorphism of a noetherian ring. It is injective: the ascending
+sequence of kernels of its powers stabilizes, and surjectivity
+then forces the first kernel to be zero. It extends to an
+automorphism of \(Q/F\) by Lemma~\ref{res:PV13}; by
+Theorem~\ref{res:PV12} it belongs to \(G_F\). Conversely every
+element \(g\) of \(G_F\) gives such an evaluation by
+\(q\otimes r\mapsto qg(r)\), balanced since \(g\) fixes \(F\).
+This sends \(Z_F\) to \(g\), so the constructions are inverse
+on the generators. This realizes \(G_F\)
+as the algebraic subgroup of \(G\) cut out by the relations of
+\(Z_F\).
+
+\mgWork{027}Suppose that \(u=r/s\in Q\), with \(r,s\in R\) and \(s\)
+a non-zero-divisor, is fixed by \(G_F\). The element
+\(1\otimes r-u\otimes s\) of \(Q\otimes_F R_F\) vanishes under
+every evaluation of the constant algebra. Express this element
+as a finite sum with \(C\)-linearly independent coefficients in
+\(Q\). Lemma~\ref{res:PV04} implies that each of its constant
+algebra coefficients is zero. Its image in \(Q\otimes_F Q\)
+is therefore zero. Since \(1\otimes s\) is invertible there,
+\(1\otimes u=u\otimes1\).
+To see that \(u\in F\), decompose over the field factors of \(F\)
+and choose in each component an \(F\)-linear map from the
+corresponding component of \(Q\) to that of \(F\), sending \(1\)
+to \(1\). Applying this map in the first factor to the last
+tensor equality gives \(u\) in the corresponding copy of \(F\).
+This proves the fixed-ring claim.
+\end{proof}
+
+\section{Separation of subgroups}
+
+\mgSet{\mgFlag{028}\mgRule A line with prescribed stabilizer\\*\mgFlag{029}\mgRule Realizing a normal subgroup as a kernel}
+\begin{lemma}[A representation detecting a closed subgroup]
+\label{res:PV15}
+For a closed subgroup \(H\subseteq G\), there exist a finite
+dimensional regular representation \(\rho\) of \(G\) over \(C\)
+and a line \(\ell\) in its space whose stabilizer is exactly \(H\).
+If \(H\) is normal, there is a finite dimensional regular
+linear representation of \(G\) with kernel exactly \(H\).
+\end{lemma}
+
+\begin{proof}\mgWork{028}
+For this representation argument \(G\) can be any closed
+matrix subgroup over \(C\).
+The ideal of functions vanishing on \(H\) in \(C[G]\) is
+finitely generated. Take a common power of the determinant in
+the denominators of representatives of the generators and bound
+the degrees of all their numerators. The functions with those
+bounds form a finite dimensional vector space \(V\) stable
+under right translation, \(\rho_0(g)f(x)=f(xg)\).
+The representation is regular: translating affects each bounded
+monomial by polynomial coefficients in entries of \(g\) and
+\(\det(g)^{-1}\). Taking a basis of \(V\) expresses the translation
+in regular matrix coefficients. The inverse matrix is given by
+translation by \(g^{-1}\), also regular by the cofactor formula,
+so the inverse determinant is regular too. This argument applies
+to exterior powers and the conjugation representation below.
+Let \(W\subseteq V\) consist of
+the functions vanishing on \(H\). Every \(h\in H\) preserves
+\(W\). Conversely, if \(g\) preserves \(W\), each of the chosen
+ideal generators \(f\in W\) satisfies \(f(g)=(\rho_0(g)f)(1)=0\),
+so \(g\in H\). If \(d=\dim W\), take
+\(\rho=\bigwedge^d\rho_0\) and \(\ell=\bigwedge^d W\).
+For a nonzero \(w\in\ell\) the equality \(v\wedge w=0\) in
+\(\bigwedge^{d+1}V\) characterizes \(v\in W\), including when
+\(W=0\) or \(W=V\). Thus the stabilizer of \(\ell\) is \(H\).
+
+\mgWork{029}Assume now \(H\) is normal. For each irreducible component
+\(X\) of \(G\), let \(U_X\) be the span of the vectors
+\(\rho(g)w\) with \(g\in X\). For \(h\in H\), normality
+makes each such vector an eigenvector of \(\rho(h)\).
+The locus where the eigenvalue is a given scalar is closed
+in \(X\), and there are only finitely many eigenvalues.
+Irreducibility forces one eigenvalue throughout \(X\).
+Hence \(h\) acts as a scalar on \(U_X\).
+Left translation by \(g\) permutes the components, so
+\(\rho(g)\) permutes the finite set of distinct spaces \(U_X\).
+On the direct sum of the spaces \(\operatorname{End}_C(U_X)\),
+one summand for every distinct \(U_X\), act by transport and
+conjugation using \(\rho(g)\). This is regular. For each possible
+permutation of the summands, the set realizing it is
+closed, as transport of specified subspaces is given by linear
+conditions on the matrix. Its complement is a finite union of such
+closed sets, so the locus is open as well. Functions regular on
+these finitely many closed-and-open pieces combine into regular
+functions on \(G\): the vanishing ideals of distinct pieces are
+comaximal by Lemma~\ref{res:PV04}, and their intersection is zero.
+For two comaximal ideals \(I,J\), write \(1=i+j\) with \(i\in I,j\in J\).
+The element \(aj+bi\) then combines \(a\bmod I\) and \(b\bmod J\).
+Iterating gives the finite decomposition.
+On each piece, the formulas come from the regular matrices of
+\(\rho(g)\) and \(\rho(g^{-1})\).
+This action kills \(H\). If it kills \(g\), then \(g\)
+preserves every summand and acts by a scalar on each \(U_X\):
+commuting with coordinate projections makes a matrix diagonal,
+and commuting with all matrix units makes the diagonal entries equal.
+One of the \(U_X\) contains \(w\), so \(g\) preserves \(\ell\)
+and belongs to \(H\). This is the asserted representation.
+\end{proof}
+
+\mgSet{\mgFlag{030}\mgRule Separating two cosets\\*\mgFlag{032}\mgRule Extracting a moved invariant}
+\begin{lemma}[Separating a coset by a rational invariant]
+\label{res:PV16}
+Suppose \(H\subseteq G\) is closed and \(g\in G\setminus H\).
+Then some \(u\in Q^H\) satisfies \(g(u)\ne u\).
+\end{lemma}
+
+\begin{proof}\mgWork{030}
+For any matrix subgroup over a field, use the coordinate
+algebra of polynomial functions in the entries and inverse determinant
+restricted to the subgroup. Right translation
+\((T_g f)(x)=f(xg)\) preserves this algebra by the matrix product
+formula. Since \(T_gT_h=T_{gh}\) and \(T_1=1\), these maps act
+by automorphisms and extend to the total ring of fractions.
+A function nonzero somewhere on each irreducible component is a
+non-zero-divisor. Any annihilator vanishes on a dense open subset
+of each component and hence everywhere.
+
+Now work with \(C[G]\). Take \(\rho,\ell=Cw\) as in
+Lemma~\ref{res:PV15}. Choose a linear functional \(a\)
+nonzero on \(w\), on \(\rho(g)w\), and on at least one vector
+\(\rho(x)w\) from each irreducible component of \(G\).
+This is possible over the infinite field \(C\) by avoiding
+finitely many proper hyperplanes. Indeed the product of their
+defining nonzero linear forms cannot vanish on all tuples over an
+infinite field, by induction on the number of variables. Thus
+\(a(\rho(x)w)\)
+is a non-zero-divisor in \(C[G]\) by the preceding criterion. Since the lines of
+\(w\) and \(\rho(g)w\) are distinct, choose a linear functional
+\(b\) that takes different values on their vectors normalized
+by \(a=1\). The rational function
+\[
+ f(x)=\frac{b(\rho(x)w)}{a(\rho(x)w)}
+\]
+is invariant under right translations by \(H\), because those
+translations multiply numerator and denominator by the same
+nonzero scalar. It has distinct values at \(1\) and \(g\).
+Consequently right translation by \(g\) does not fix \(f\).
+Otherwise cross-multiplication followed by evaluation at \(1\)
+would give equality of these values, since both denominators
+are nonzero there.
+
+\mgSet{\mgWork{031}\mgFlag{031}\mgRule Trivializing a torsor at a finite point}
+We transport this separation from \(G\) to \(Q\). For any
+field extension \(E/k\) and any \(k\)-algebra map \(R\to E\),
+with no operator condition, base change in the first factor of
+Theorem~\ref{res:PV12} gives
+\[
+ E\otimes_k R\cong E\otimes_C C[G].
+\]
+Here an element \(g\in G\) acts on the first algebra by its
+action on \(R\) and on the second by right translation,
+because \(Y_1^{-1}Y_2\) specializes to \(U^{-1}Y\) for the image
+\(U\) of \(Y\) and changes to \(U^{-1}Yg\). Thus the inverse
+isomorphism sends \(1\otimes f\) to \(f(U^{-1}Y)\) for every
+coordinate function \(f\).
+Choose now a maximal ideal of \(R\) and take its residue field
+as \(E\). It is finite over \(k\) by Lemma~\ref{res:PV04} and
+separable in characteristic zero. Composing the residue map with
+an embedding into a finite Galois extension gives the same
+comparison over that extension.
+\mgWork{032}The total ring of fractions on the left is \(E\otimes_k Q\).
+Indeed this tensor is a product of fields, since
+\(E/k\) is finite separable and each factor of \(Q\) is a field.
+A separable defining polynomial of \(E\) stays square-free
+over each factor, giving the product by the Chinese remainder theorem.
+Also \(E\otimes_k Q\) is the localization of \(E\otimes_k R\)
+at the non-zero-divisors from \(R\), which remain regular by
+exactness of tensoring over \(k\). Any non-zero-divisor of \(E\otimes_k R\) remains
+a non-zero-divisor after localization and hence is a unit
+in the resulting product of fields. On the right, the
+denominator of \(f\) stays a non-zero-divisor after extension
+from \(C\) to \(E\), by exactness of tensoring over a field.
+Thus \(f\) gives an \(H\)-invariant element of \(E\otimes_k Q\)
+moved by \(g\); the distinct evaluations at \(1,g\) persist
+over \(E\). As \(G\) acts only on the second factor,
+the \(H\)-invariants of \(E\otimes_k Q\) are
+\(E\otimes_k Q^H\), as one sees by expanding in a \(k\)-basis
+of \(E\). At least one such coefficient is moved by \(g\).
+There is no need for \(g\) to preserve \(Q^H\) as a ring.
+\end{proof}
+
+\mgSet{\mgFlag{033}\mgRule The operator Galois correspondence}
+\begin{theorem}[Differential and difference Galois correspondence]
+\label{res:PV17}
+The maps
+\[
+ H\longmapsto Q^H,\qquad
+ F\longmapsto G_F
+\]
+are inverse inclusion-reversing bijections between closed
+subgroups of \(G\) and intermediate operator subrings \(F\)
+in which every non-zero-divisor is a unit. In the differential
+case the latter are precisely the intermediate differential
+fields. In particular \(Q^G=k\).
+\end{theorem}
+
+\begin{proof}\mgWork{033}
+For any subgroup \(H\), its fixed subring is stable under the
+operator and contains \(k\). If an element \(u\in Q^H\) vanishes
+in some component of \(Q\), the characteristic idempotent
+of its zero components is nonzero, belongs to \(Q^H\), and
+annihilates \(u\). Indeed every element of \(H\) permutes
+the field factors and preserves this zero-component set.
+Thus a non-zero-divisor of \(Q^H\) has no zero component;
+its inverse in \(Q\) is fixed by \(H\). This proves that
+\(Q^H\) is an intermediate ring of the indicated kind.
+For such a ring \(F\), Theorem~\ref{res:PV14} gives \(Q^{G_F}=F\).
+For a closed subgroup \(H\), each element of \(G\setminus H\)
+is excluded from \(G_{Q^H}\) by Lemma~\ref{res:PV16}, and
+\(H\subseteq G_{Q^H}\) by definition. The inclusion reversal
+is immediate from the two definitions. Taking \(F=k\) gives
+the full fixed-ring equality.
+\end{proof}
+
+\section{Normal subgroups and Picard--Vessiot quotients}
+
+\mgSet{\mgFlag{034}\mgRule Semilinear descent of a matrix}
+\begin{lemma}[Finite semilinear descent of a matrix]
+\label{res:PV18}
+Over a field \(k\) of arbitrary characteristic, suppose \(E/k\) is
+finite Galois, with group \(\Gamma\), and \(a_\gamma\in GL_m(E)\) obeys
+\(a_{\gamma\eta}=a_\gamma\gamma(a_\eta)\).
+Then for some \(B\in GL_m(E)\) one has
+\(\gamma(B)=B a_\gamma\) for all \(\gamma\in\Gamma\).
+\end{lemma}
+
+\begin{proof}\mgWork{034}
+On row vectors in \(E^m\) put \(T_\gamma(v)=\gamma(v)a_\gamma^{-1}\).
+The cocycle identity makes this an action by semilinear maps.
+The sums \(P(v)=\sum_\gamma T_\gamma(v)\) are invariant.
+They span \(E^m\) over \(E\): if a column \(c\) annihilates all
+of them, substitute \(v=x e_i\) for each coordinate row \(e_i\).
+Then \(\sum_\gamma \gamma(x)e_i a_\gamma^{-1}c=0\) for all \(x\).
+Distinct field automorphisms are linearly independent over \(E\)
+as functions on \(E\) (see also~\cite{mg-d07}). Indeed a shortest
+nontrivial relation would involve at least two automorphisms
+\(\alpha,\beta\). Choose \(t\) with \(\alpha(t)\ne\beta(t)\).
+Subtracting \(\alpha(t)\) times the relation at \(x\) from the one
+at \(tx\) eliminates \(\alpha\) and retains \(\beta\), a contradiction.
+Since \(a_1=I\) by the cocycle law, the identity coefficient gives
+\(e_i c=0\) for all \(i\).
+Taking \(m\) independent invariant rows gives \(B\) as required.
+\end{proof}
+
+\mgSet{\mgFlag{035}\mgRule Descending an equivariant matrix\\*\mgFlag{036}\mgRule Realizing a fixed ring\\*\mgFlag{038}\mgRule Restriction to a normal quotient}
+\begin{theorem}[The normal subgroup criterion and quotient]
+\label{res:PV19}
+Let \(H\) be a closed subgroup of \(G\). The intermediate total
+ring \(F=Q^H\) of Theorem~\ref{res:PV17} is stable under \(G\)
+if and only if \(H\) is normal. In that case \(F\) is the total extension of a
+Picard--Vessiot ring for a system over \(k\), and restriction
+is a regular morphism in the matrix realizations and gives an
+isomorphism of groups of \(C\)-points
+\[
+ G/H \ \cong\ \operatorname{Aut}_{\mathrm{op}}(F/k).
+\]
+Conversely, any intermediate total ring that is a
+Picard--Vessiot total extension over \(k\) is stable under \(G\).
+\end{theorem}
+
+\begin{proof}\mgWork{038}
+Conjugation by a fixed \(g\) is a homeomorphism, so \(gHg^{-1}\)
+is closed. Since \(g(Q^H)=Q^{gHg^{-1}}\), Theorem~\ref{res:PV17}
+identifies stability with \(gHg^{-1}=H\) for all \(g\).
+\mgWork{035}Start with any regular representation
+\(\rho:G\to GL_m(C)\). For now write \(Y_H\) for the matrix
+associated with \(\rho\), where \(H\) denotes its kernel.
+There is a finite Galois extension \(E/k\) over which the
+torsor has an \(E\)-point. Take a finite residue
+extension as in Lemma~\ref{res:PV16} and then a splitting
+field of its separable defining polynomial. If \(U\in GL_n(E)\)
+denotes the image of \(Y\) at this point, the torsor coordinates
+on \(E\otimes_k R\) are \(Z=U^{-1}Y\). For
+\(\gamma\in\Gamma=\operatorname{Gal}(E/k)\), evaluate the two
+copies of \(R\) in Theorem~\ref{res:PV12} at this point and its
+\(\gamma\)-conjugate. The ratio becomes
+\(c_\gamma=U^{-1}\gamma(U)\in G(E)\). Substituting this formula
+gives \(c_{\gamma\eta}=c_\gamma\gamma(c_\eta)\). Here \(G(E)\)
+means the \(E\)-valued solutions of the relations for \(G\).
+The multiplication law and the regular representation extend
+to points valued in any \(C\)-algebra. Indeed their polynomial identities on
+\(C\)-points are identities in the coordinate algebras,
+by Lemma~\ref{res:PV04}, also for products. For the latter
+assertion, successive evaluation in each factor of a
+tensor product of coordinate algebras detects any nonzero
+element by independence of coefficients.
+
+As \(\Gamma\) fixes \(C\), it commutes with evaluation of
+\(\rho\), so \(\rho(c_\gamma)\) is a matrix cocycle.
+By Lemma~\ref{res:PV18} take \(B\) with
+\(\gamma(B)=B\rho(c_\gamma)\). Then
+\[
+ Y_H=B\rho(Z)\in GL_m(E\otimes_k R)
+\]
+is invariant under \(\Gamma\), since
+\(\gamma(Z)=c_\gamma^{-1} Z\).
+Expanding tensor elements in a \(k\)-basis of \(R\) proves
+that \((E\otimes_k R)^\Gamma=R\), so \(Y_H\) and its inverse
+are in \(R\). The action of an element \(g\in G\) on this
+matrix is \(Y_H\mapsto Y_H\rho(g)\). Its entries are therefore
+fixed by \(H\). The coefficient matrix
+\(\partial(Y_H)Y_H^{-1}\) or \(\sigma(Y_H)Y_H^{-1}\) is
+fixed by all of \(G\), as the right factors \(\rho(g)\)
+are constant. By Theorem~\ref{res:PV17} it lies in \(M_m(k)\);
+in the difference case it is invertible there, by applying
+the same argument to its inverse. Therefore \(Y_H\) is a
+fundamental matrix for a system over \(k\).
+
+\mgWork{036}Now given a closed normal \(H\), choose \(\rho\) with this
+kernel by Lemma~\ref{res:PV15}.
+Its ring \(R_H=k[(Y_H)_{ij},\det(Y_H)^{-1}]\) is
+Picard--Vessiot by Theorem~\ref{res:PV09}, applied to \(Q\).
+Each non-zero-divisor of \(R_H\) is invertible in \(Q\).
+For the difference case, use the distinct projection kernels
+from \(R_H\) to the field factors of \(Q\). They are
+transitively permuted and hence incomparable, as in the proof
+of Lemma~\ref{res:PV13}. If an element vanishes in one
+projection, it annihilates the nonzero product belonging to
+all other distinct kernels and outside that kernel. Thus
+every non-zero-divisor has nonzero image in each factor.
+The induced localization map \(Q(R_H)\to Q\) is injective,
+since a fraction mapping to zero has zero numerator. It commutes
+with the operators by the quotient rule or the automorphism law.
+Its image is an intermediate total ring by Lemma~\ref{res:PV03},
+contained in \(Q^H\) because \(H\) fixes the generators.
+An automorphism fixes \(Q(R_H)\) precisely if it
+fixes \(Y_H\), or equivalently if it belongs to \(H\).
+Theorem~\ref{res:PV17} now yields \(Q(R_H)=F\).
+
+\mgSet{\mgWork{037}\mgFlag{037}\mgRule Lifting an intermediate automorphism}
+Via \(Q(R_H)=F\), Theorem~\ref{res:PV12} identifies the matrix
+Galois group defined by \(Y_H\) with
+\(\operatorname{Aut}_{\mathrm{op}}(F/k)\).
+Since \(g(Y_H)=Y_H\rho(g)\), restriction in these matrix
+realizations is the regular map \(g\mapsto\rho(g)\) with kernel \(H\).
+The following lifting argument works for every intermediate
+total ring \(F\), without global stability. Let \(\tau\) be an operator
+automorphism of \(F/k\). Form \(Q\otimes_F R_F\) with the
+map \(F\to Q\) on the first side twisted by \(\tau\).
+It is nonzero and contains \(Q\) by the field-component
+argument of Theorem~\ref{res:PV14}, since the twist merely
+permutes the field components and is compatible with the operator.
+The tensor product is generated over
+\(Q\) by the same constant ratios of fundamental matrices.
+Their nonzero finite type constant algebra has a \(C\)-point
+by taking a maximal ideal and applying Lemma~\ref{res:PV04}.
+Evaluating via Lemma~\ref{res:PV08} fixes the first factor and
+gives an operator map \(R_F\to Q\) sending \(Y\) to \(Yg\)
+for some \(g\in GL_n(C)\). It extends \(\tau\) since
+\(1\otimes x=\tau(x)\otimes1\) for \(x\in F\).
+Its image is \(R_F\), as \(\tau(F)=F\) and \(g\) is invertible
+over \(C\). It is an isomorphism by the noetherian kernel argument
+in Theorem~\ref{res:PV14}. It extends to \(Q\), yielding
+the desired lift in \(G\). For stable \(F\) this proves
+surjectivity of restriction and hence the asserted quotient
+on points. Finally, if an intermediate ring is
+given as a Picard--Vessiot total extension, a fundamental
+matrix for it is carried by every \(g\in G\) to another
+fundamental matrix for the same system. Its constant ratio
+lies in \(GL_m(C)\). The ring of entries and its total ring
+are preserved, proving the converse.
+\end{proof}
+
+\mgSet{\mgFlag{039}\mgRule The identity component\\*\mgFlag{040}\mgRule Algebraic elements and finite orbits\\*\mgFlag{041}\mgRule The finite Galois part}
+\begin{corollary}[The algebraic part of a differential extension]
+\label{res:PV20}
+In the differential case, let \(G^0\) be the connected component
+of the identity in the Zariski topology of \(G\). Then \(Q^{G^0}\)
+is the relative algebraic closure of \(k\) in \(Q\),
+and it is a finite Galois extension of \(k\) with group \(G/G^0\).
+\end{corollary}
+
+\begin{proof}\mgWork{039}
+Let \(G\) for the moment be any matrix subgroup over any field,
+with the induced Zariski topology. This space is noetherian as a
+subspace of affine matrix space. Translations, inversion and
+conjugation by a fixed element are homeomorphisms by the regular
+coordinate formulas and their inverses. The identity component
+is closed because closure preserves connectedness.
+Inversion and conjugation preserve it, and for \(g\in G^0\) the
+connected set \(gG^0\) meets \(G^0\) at \(g\), hence lies in
+\(G^0\). Thus \(G^0\) is itself a normal subgroup and equals
+the subgroup it generates. The component of any \(g\in G\) is
+\(gG^0=G^0g\) by translation. There are finitely many components,
+since each is a union of irreducible components of a noetherian
+space. Every closed subgroup of finite index is open as well,
+since its complement is a finite union of closed cosets.
+By connectedness it therefore contains \(G^0\).
+\mgWork{040}Return now to the differential extension, where \(Q\)
+is a field. For \(u\in Q\) algebraic over \(k\), its orbit is finite because
+all its translates are roots of its minimal polynomial.
+If \(p\) is its minimal polynomial, then
+\(\partial u=-(\partial_{\rm coeff}p)(u)/p'(u)\) by differentiating
+the relation. Separability makes the denominator nonzero,
+so \(k(u)\) is a differential field.
+Its stabilizer is the closed subgroup \(G_{k(u)}\) by
+Theorem~\ref{res:PV14}. Its index is the finite orbit size,
+so the stabilizer contains \(G^0\), proving \(u\in Q^{G^0}\).
+
+\mgWork{041}Conversely, every \(u\in Q^{G^0}\) has finite \(G\)-orbit of
+cardinality at most \(d=|G/G^0|\). The polynomial whose roots are its
+distinct translates has coefficients in \(Q^G=k\) by
+Theorem~\ref{res:PV17}. Normality of \(G^0\) puts all these
+distinct roots in \(Q^{G^0}\). The minimal polynomial of \(u\)
+divides this orbit polynomial, hence splits there and has degree
+at most \(d\). Any finite subextension is separable and has a
+primitive element (see~\cite{mg-d07}). Indeed, over the infinite
+field \(k\) choose a linear combination of basis elements on
+which all distinct embeddings into an algebraic closure differ,
+by avoiding the finitely many proper subspaces of coincidence.
+Its number of conjugates is the degree of the subextension,
+so it generates that field. This bounds the degree by \(d\). A finite subextension of largest degree must contain
+every \(u\), since adjoining any further element would increase the
+degree. Hence \(Q^{G^0}/k\) is finite, normal, and separable. The
+automorphisms in Theorem~\ref{res:PV19} are all its field
+automorphisms, since a derivation extends uniquely to a finite
+separable field extension. Uniqueness follows by differentiating
+the minimal polynomial of each element, whose derivative at that
+element is nonzero. Conjugating the derivation by a field
+automorphism over \(k\) thus leaves it unchanged.
+\end{proof}
+
+\section{Two rank-one calculations}
+
+\mgSet{\mgFlag{042}\mgRule The rank-one criterion}
+\begin{corollary}[The rank-one multiplicative group]
+\label{res:PV21}
+Consider \(\partial y=a y\), \(a\in k\), or
+\(\sigma(y)=a y\), \(a\in k^\times\). The Galois group is
+either \(C^\times\) or the group \(\mu_m(C)\) of \(m\)-th roots
+of unity. The finite case occurs exactly when there is some
+positive \(m\) and \(b\in k^\times\) with
+\[
+ \partial b=ma b \quad\text{or}\quad \sigma(b)=a^m b,
+\]
+respectively. The least such \(m\) is the order of the group.
+\end{corollary}
+
+\begin{proof}\mgWork{042}
+Every element \(g\in G\) acts on a fundamental unit \(y\) by
+\(y\mapsto gy\). By Theorem~\ref{res:PV12}, \(G\) is a
+closed subgroup of \(C^\times\), so it is finite unless it is
+all of \(C^\times\), since a nonzero Laurent polynomial has
+finitely many roots. A finite subgroup of order \(m\) lies
+in \(\mu_m(C)\) by the group order theorem, hence equals it
+since \(T^m-1\) has \(m\) distinct roots. For any positive
+exponent \(e\) killing this subgroup, \(T^e-1\) has at least
+\(m\) roots, so the least such exponent is \(m\). The subgroup
+is cyclic as well. For each prime power exactly dividing the
+exponent, take a power of an element whose order contains that
+prime power to obtain precisely that order. Multiplying these
+commuting elements of coprime orders gives order \(m\).
+
+Now for any \(m>0\), the unit \(y^m\) is fixed exactly when
+\(G\subseteq\mu_m(C)\),
+so by Theorem~\ref{res:PV17} this condition is equivalent to
+\(y^m\in k^\times\). Then \(b=y^m\) satisfies the required
+equation. Conversely, \(y^m/b\) is constant for any such
+\(b\) and belongs to \(C^\times\), hence \(y^m\in k^\times\).
+This proves both the criterion and its minimality assertion.
+\end{proof}
+
+\mgSet{\mgFlag{043}\mgRule The two-point difference group\\*\mgFlag{044}\mgRule An exponential differential equation}
+\begin{example}[A disconnected difference Galois group]
+\label{res:PV22}
+The extension of Example~\ref{res:PV10} has Galois group
+\(\{1,-1\}\), acting by \(u\mapsto\pm u\), and its full fixed
+ring is \(k\). For the differential field \(C(z)\) with
+\(\partial z=1\), the equation \(\partial y=y\) has Galois
+group \(C^\times\).
+\end{example}
+
+\begin{proof}\mgWork{043}
+In Example~\ref{res:PV10}, the relation \(u^2=1\) forces the
+multiplier to have square \(1\); both choices give
+automorphisms. The nonidentity automorphism interchanges the
+two factors of \(k\times k\) and fixes precisely its diagonal.
+Each of the two group points is closed and has closed complement,
+so the group is disconnected.
+\mgWork{044}Over any field \(C\) the derivation killing \(C\) and
+sending \(z\) to \(1\) is uniquely determined on \(C[z]\) by
+the product rule. The quotient rule extends it uniquely to \(C(z)\),
+since differentiating \(ps=rq\) gives agreement on equal fractions
+\(p/q=r/s\). For any nonzero polynomials \(p,q\) we have
+\[
+ \frac{\partial(p/q)}{p/q}=\frac{p'q-pq'}{pq},
+ \qquad \deg(p'q-pq')<\deg(pq),
+\]
+as each differentiated factor has lower degree, with
+\(\deg 0=-\infty\). In characteristic zero this rules out
+every positive integer as a logarithmic derivative. Moreover,
+if \(p,q\) are coprime and \(p'q=pq'\), then \(p\mid p'\)
+and \(q\mid q'\), so both derivatives vanish. In characteristic
+zero both polynomials are then constant, proving that the
+constant field is \(C\). When \(C\) is also algebraically closed,
+Theorem~\ref{res:PV07} gives a Picard--Vessiot extension for
+\(\partial y=y\) and Corollary~\ref{res:PV21} gives the full
+group \(C^\times\) for every such extension.
+\end{proof}
+
+\paragraph{Sources.}
+For differential Galois groups and the correspondence see
+van der Put--Singer~\cite[Chapter 1, Section 1.4]{vps-differential}
+and Singer~\cite[Sections 1.3 and 1.5]{singer}. For the total
+ring and difference correspondence see van der Put--Singer
+\cite[Chapter 1, Sections 1.2--1.3]{vps-difference} and
+Roques~\cite[Sections 5.2--8]{roques}.
+\chapter{Galois Cohomology and Field Arithmetic}
+\label{ch:galois-cohomology}
+
+\mgSet{\mgWork{046}\mgFlag{046}\mgRule Continuous inhomogeneous cochains}
+Throughout, \(\operatorname{Gal}(L/k)\) for a possibly infinite Galois
+extension has the Krull topology. Fix a separable closure \(k^{\mathrm s}\)
+and write \(G_k=\operatorname{Gal}(k^{\mathrm s}/k)\). Superscript
+\({}^{+}\) denotes an additive group. The coefficient groups and matrix
+groups attached to a field in this chapter have the discrete topology.
+For any topological group \(G\) acting continuously on a discrete
+abelian group \(M\) by automorphisms, take continuous functions
+\(f:G^q\to M\) with pointwise addition. They form a
+\(\mathbb Z\)-submodule \(C^q_{\mathrm{cts}}(G,M)\) of all
+functions. For \(q=0\) evaluation on the empty tuple identifies
+this module with \(M\). Set
+\[
+\begin{aligned}
+ df(g_1,\ldots,g_{q+1})
+   &=g_1 f(g_2,\ldots,g_{q+1})\\
+   &\quad+\sum_{i=1}^q(-1)^i
+     f(g_1,\ldots,g_i g_{i+1},\ldots,g_{q+1})\\
+   &\quad+(-1)^{q+1}f(g_1,\ldots,g_q).
+\end{aligned}
+\]
+Continuity and additivity follow termwise. In \(d^2\), doing two face operations
+in opposite orders with the later index lowered by one gives the
+same result with opposite sign. Adjacent operations agree by the
+action law or associativity, and the last face drops an argument.
+Write \(Z^q=\ker d^q\), \(B^{q+1}=\operatorname{im}d^q\)
+and \(B^0=0\). Thus \(H^q_{\mathrm{cts}}(G,M)=Z^q/B^q\).
+This quotient identifies canonically with the homology object
+of the complex of \(\mathbb Z\)-modules in degree \(q\), since
+the latter is the cokernel of the incoming map into \(Z^q\).
+The comparison sends a class to the projection of its same
+cocycle. Thus every class has a representative, and in positive
+degree \(c,c'\) represent the same class exactly when
+\(c'-c=dt\) for a continuous cochain \(t\). In degree zero
+representatives must coincide, and \(db(g)=gb-b\)
+identifies \(H^0_{\mathrm{cts}}(G,M)\) with \(M^G\).
+At degree one
+\(dc(g,h)=gc(h)-c(gh)+c(g)\). A two-cocycle satisfies
+\(g z(h,t)-z(gh,t)+z(g,ht)-z(g,h)=0\).
+
+For a continuous homomorphism \(\phi:H\to G\) and an additive
+map \(u:M\to N\) to a discrete \(H\)-module, put
+\[
+ c\longmapsto\bigl((h_i)_i\longmapsto u(c((\phi(h_i))_i))\bigr).
+\]
+This is an additive map on continuous cochains. If
+\(u(\phi(h)m)=h\,u(m)\), it commutes with every face and so
+sends \([c]\) to the class of the indicated cochain. Substitution
+gives the identity and composition laws both on cochains and on
+classes. For a subgroup inclusion and \(u=\mathrm{id}\) we obtain
+restriction. For discrete groups all functions are continuous,
+so identification with the ordinary inhomogeneous complex is
+the identity on functions and on representatives of classes.
+It is natural for the maps above since their formulas coincide.
+
+For abelian coefficients written multiplicatively we use the
+same complex and class maps in multiplicative notation. In degree
+one \(c(gh)=c(g)\,g(c(h))\), and the coboundary attached to \(b\)
+is \(g\mapsto b^{-1}g(b)\).
+\mgSet{\mgFlag{047}\mgRule Pointed degree-one cohomology}
+Let \(G\) act continuously by automorphisms on a discrete,
+possibly nonabelian group \(B\). Take continuous maps
+\(c:G\to B\) satisfying the same degree-one cocycle law.
+Two such maps \(c,c'\) represent the same class if and only if
+some \(b\in B\) satisfies
+\[
+ c'(g)=b^{-1}c(g)\,g(b).
+\]
+The resulting \(H^1\) is a pointed set in this case, with the identity
+\mgWork{047}cocycle as base point.
+The transformation preserves continuity by continuity of the
+orbit map of \(b\) and of multiplication in \(B\).
+Substituting the transformed cocycle in the product cancels the
+two middle factors \(g(b),g(b)^{-1}\). Successive changes by
+\(b,b'\) give the change by \(bb'\), proving equivalence by the
+identity and inverse. For a discrete \(G\) this gives ordinary
+pointed \(H^1\) by forgetting continuity, with the same cocycles,
+classes and base point. For \(\phi:H\to G\) as above and a
+compatible coefficient homomorphism \(u:B\to A\), the formula
+\(h\mapsto u(c(\phi(h)))\) transports a change by \(b\) to
+one by \(u(b)\). Thus it induces a pointed map on classes,
+including restriction for subgroup inclusions.
+
+In either theory, for \(U\triangleleft G\) the subgroup \(B^U\)
+of elements fixed by every element of \(U\) is stable, since
+\(v(g(b))=g((g^{-1}vg)(b))\) for \(v\in U\).
+The action on it factors through \(G/U\), with \((gU)(b)=g(b)\).
+Each orbit map is continuous by the quotient topology, giving
+continuity of the action because \(B^U\) is discrete.
+Pullback along \(G\to G/U\) with inclusion of fixed coefficients
+gives inflation, preserving the identity class. For an additive
+module the same construction uses \(M^U\subseteq M\).
+
+\section{Finite layers and Hilbert's Theorem 90}
+
+\mgSet{\mgFlag{045}\mgRule Finite layers in the Krull topology\\*\mgFlag{049}\mgRule Abelian cohomology by inflation\\*\mgFlag{050}\mgRule Pointed classes by inflation}
+\begin{proposition}[Finite Galois layers and fixed coefficients]
+\label{res:GH01}
+Let \(L/k\) be Galois and put \(G=\operatorname{Gal}(L/k)\).
+For each finite Galois intermediate field \(E\) put
+\(U_E=\operatorname{Gal}(L/E)\) and
+\(G_E=\operatorname{Gal}(E/k)\). For a discrete continuous abelian
+\(G\)-module \(M\) there are identifications
+\[
+ H^q_{\mathrm{cts}}(G,M)
+   \ \cong\ \varinjlim_E H^q(G_E,M^{U_E})\qquad(q\geq 0).
+\]
+They use inflation along restriction of field automorphisms and inclusion
+of fixed coefficients. For a discrete group \(B\) with continuous
+\(G\)-action, the analogous identification holds for the pointed sets
+\(H^1_{\mathrm{cts}}(G,B)\).
+\end{proposition}
+\begin{proof}\mgWork{045}
+We recall the finite-layer argument (see Results F04, T02,
+T06 and C02 of \emph{Infinite Galois Theory}~\cite{mg-aft}).
+The layers include \(k\) and are directed by compositum.
+Every finite subset of \(L\) lies in such a layer by adjoining
+all roots of the minimal polynomials of its elements. Thus the
+\(U_E\) form a neighborhood basis of \(1\) in the Krull topology.
+Restriction \(\pi_E:G\to G_E\) has open normal kernel \(U_E\).
+It is onto by extension of embeddings and normality of \(L/k\),
+and the same holds for restriction \(\pi_{FE}:G_F\to G_E\)
+when \(E\subseteq F\). These maps act by ordinary restriction
+on field elements and units, hence compose along towers and are
+identities for equal layers. The groups \(G_E\) are finite discrete.
+The unique isomorphism \(G/U_E\to G_E\) carrying \(gU_E\) to
+\(\pi_E(g)\) is topological, as both sides are discrete.
+Compatible restrictions give an automorphism on the union \(L\),
+with inverse obtained from the compatible inverses. Thus \(G\)
+is the inverse limit of these finite groups with its Krull
+topology, in particular profinite.
+
+We have \(L^{U_E}=E\) by the fixed-field theorem for \(L/E\).
+Thus \(U_F\subseteq U_E\) if and only if \(E\subseteq F\).
+Conversely an open normal subgroup contains some \(U_E\) and
+is the preimage of a normal subgroup of \(G_E\). Finite Galois
+correspondence identifies it with the kernel for its fixed field.
+This is the desired order-reversing correspondence. In particular
+\(U_k=G\) and \(L^G=k\). Stabilizers of elements of \(L\) contain
+layer kernels, proving continuity on discrete \(L\) and \(L^\times\).
+Field inclusion identifies \(E^\times\) with
+\((L^\times)^{U_E}\), including \(k^\times=(L^\times)^G\).
+\mgSet{\mgWork{048}\mgFlag{048}\mgRule Factoring a finite family of cochains}
+\par
+Given a continuous map \(G^q\to X\) to any discrete continuous
+\(G\)-set, cover the compact domain by finitely many products
+of open cosets on each of which the map is constant. Refine all
+their subgroups and the open stabilizers of the finitely many
+values by a single \(U_E\). This can be done simultaneously for
+finitely many maps of possibly different arities and above any
+given stage by taking composita. Tuples with the same restrictions
+to \(E\) belong to the same covering boxes, so the value on any
+lift defines a function \(G_E^q\to X^{U_E}\). This also works
+for \(q=0\), when there is just one tuple. Conversely the inflation
+\(f_E\mapsto ((g_i)_i\mapsto f_E((\pi_E(g_i))_i))\), viewed in
+\(X\), is continuous since the restriction map is continuous
+and the intermediate tuple space discrete. This continuity holds
+for any topology on \(X\). Inflation is injective on functions
+by surjectivity on tuples and inclusion on values.
+\mgWork{049}The action on \(M^{U_E}\) is given by
+\(\pi_E(g)m=gm\). For \(E\subseteq F\) pull back along
+\(\pi_{FE}\) and include \(M^{U_E}\) into \(M^{U_F}\).
+The actions are compatible by lifting automorphisms to \(G\).
+These maps on ordinary cohomology form a directed system by
+composition of restrictions and inclusions. Every stage class
+has a cocycle representative \(c_E\), and inflation sends its
+image in the direct limit to the class of the function just
+displayed. This is well defined by the same composition law.
+Conversely every continuous abelian cocycle descends to a finite
+stage, where it is closed by injectivity in the next degree.
+Two such classes equal after inflation become equal at a common
+stage by also descending a primitive of their difference and
+using the same injectivity. In degree zero compare elements
+directly. Thus inflation with fixed coefficient inclusion gives
+the claimed additive isomorphism.
+\mgWork{050}With \(B^{U_E}\) in place of \(M^{U_E}\) the same
+transition formulas preserve the identity class and commute
+with inflation to \(G\). Thus the pointed limit consists of
+stage classes identified when they agree at a common later stage,
+and maps to the continuous pointed set by inflation.
+Every continuous nonabelian cocycle factors through some \(G_E\)
+with \(U_E\) fixing its image by the finite-family argument.
+Then the cocycle identity descends by surjectivity of restriction.
+If two cocycles are related by some \(b\in B\), enlarge the common
+layer once more so that \(U_E\) fixes \(b\). Their equivalence now
+holds at that stage. These two finite-layer assertions give
+surjectivity and injectivity of the pointed-set comparison,
+which preserves the identity class by construction.
+\end{proof}
+
+\mgSet{\mgFlag{051}\mgRule An element of trace one}
+\begin{lemma}[A trace-one element]
+\label{res:GH02}
+If \(E/k\) is finite Galois, there exists \(t\in E\) with
+\(\sum_{\sigma\in\operatorname{Gal}(E/k)}\sigma(t)=1\).
+\end{lemma}
+\begin{proof}\mgWork{051}
+Independence of the distinct automorphisms, proved in
+Lemma~\ref{res:PV18} (see also D07, Unit 268~\cite{mg-d07}),
+makes their sum a nonzero function in every characteristic.
+It is \(k\)-linear. Left multiplication permutes the summands,
+so its values are fixed by the Galois group and hence
+are in \(k\) by the finite fixed-field theorem (Result F01 of
+\emph{Infinite Galois Theory} \cite{mg-aft}).
+Divide an element of nonzero trace by its trace.
+\end{proof}
+
+\mgSet{\mgFlag{052}\mgRule Matrix Hilbert 90}
+\begin{theorem}[Matrix Hilbert 90]
+\label{res:GH03}
+For \(n\geq 1\) and a Galois extension \(L/k\), with entrywise action,
+\[
+ H^1_{\mathrm{cts}}\bigl(\operatorname{Gal}(L/k),
+                         \operatorname{GL}_n(L)\bigr)=\{*\}.
+\]
+In particular \(H^1_{\mathrm{cts}}(\operatorname{Gal}(L/k),L^\times)=0\).
+\end{theorem}
+\begin{proof}\mgWork{052}
+For a finite Galois extension \(E/k\) and a cocycle with values in
+\(\operatorname{GL}_n(E)\), Lemma~\ref{res:PV18} gives an invertible
+matrix \(b\) with \(A_\sigma=b^{-1}\sigma(b)\) in any characteristic.
+The stated equivalence applied to the identity cocycle shows
+that this cocycle represents the base point.
+In the infinite case each matrix has open stabilizer, the
+intersection of the open stabilizers of its finitely many entries.
+Thus the action is continuous. Moreover
+\(\operatorname{GL}_n(L)^{U_E}=\operatorname{GL}_n(E)\), since
+fixed entries lie in \(E\) and a determinant nonzero in \(L\)
+is nonzero in \(E\). The factorization in the proof of
+Proposition~\ref{res:GH01} therefore descends the cocycle itself
+to \(\operatorname{GL}_n(E)\) at some finite layer. The matrix
+\(b\) constructed there, viewed over \(L\), satisfies
+\(A_g=b^{-1}g(b)\) for all \(g\), by restriction on the entries.
+Taking determinants at rank one gives this formula for every
+unit-valued cocycle. The same coboundary formula identifies
+the pointed quotient with the underlying set of the abelian
+cohomology group, which consequently vanishes.
+\end{proof}
+
+\mgSet{\mgFlag{053}\mgRule Cocycles on a cyclic group}
+\begin{proposition}[Evaluation at a generator in degree one]
+\label{res:GH04}
+For \(C=\langle s\rangle\) of finite order \(d\) acting on an abelian
+group \(A\), evaluation at \(s\) gives an isomorphism
+\[
+ H^1(C,A)\ \cong\ \ker(N:A\to A)/(s-1)A,\qquad
+ N=1+s+\cdots+s^{d-1}.
+\]
+\end{proposition}
+\begin{proof}\mgWork{053}
+For any element \(s\) of order \(r\) in a finite group,
+\(\sum_{i=0}^{r-1}s^i(s-1)b=(s^r-1)b=0\).
+Here \(s\) generates \(C\), so \(r=d\).
+If \(c(s)=a\), the cocycle law gives \(c(1)=0\) and by induction
+\(c(s^i)=S_i=\sum_{j=0}^{i-1}s^j a\) for every \(i\geq0\).
+In particular \(S_d=Na=0\). Conversely,
+\(S_{i+j}=S_i+s^i S_j\), so if \(Na=0\) these sums are periodic
+modulo \(d\) and give a unique cocycle with value \(a\) at \(s\).
+Evaluation is additive and carries coboundaries precisely onto
+\((s-1)A\), giving the asserted isomorphism. For \(d=1\)
+the norm is the identity and the only cocycle is zero.
+\end{proof}
+
+\mgSet{\mgWork{061}\mgFlag{061}\mgRule Cyclic Hilbert 90}
+Let \(E/k\) be finite cyclic Galois, with group \(C=\langle s\rangle\)
+of order \(d\). Under the inclusion of \(k\) in \(E\),
+\[
+ \operatorname{Tr}_{E/k}(x)=\sum_{i=0}^{d-1}s^i(x),\qquad
+ \operatorname{N}_{E/k}(x)=\prod_{i=0}^{d-1}s^i(x).
+\]
+Indeed the powers enumerate the embeddings, and multiplication
+by \(x\) becomes diagonal with these entries after scalar extension
+to \(E\), by splitting a separable primitive polynomial and applying
+the Chinese remainder theorem.
+For \(E^\times\), Proposition~\ref{res:GH04} and
+Theorem~\ref{res:GH03} make the norm-kernel quotient trivial.
+Thus norm one is equivalent to \(x=s(b)/b\), \(b\in E^\times\).
+
+For \(E^+\), a trace-zero \(x\) gives a cocycle \(c\) with
+\(c(s)=x\) by Proposition~\ref{res:GH04}. Choose \(t\) of trace
+one by Lemma~\ref{res:GH02} and put
+\(b=-\sum_{h\in C}c(h)h(t)\).
+Since \(g(c(h))=c(gh)-c(g)\), reindexing gives
+\(g(b)=b+c(g)\). Thus \(x=s(b)-b\), proving that the additive
+quotient vanishes as well. Conversely every such difference has
+trace zero by telescoping. This is the degree-one trace contraction
+of \mgSee{059}. Compare D07, Units 449 and 450.
+%
+%
+%
+%
+
+\section{Kummer theory}
+
+\mgSet{\mgFlag{054}\mgRule The connecting homomorphism}
+\begin{proposition}[Exact coefficient sequences for continuous cochains]
+\label{res:GH05}
+Let \(G\) be a topological group, in particular a profinite group.
+A short exact sequence \(0\to A\xrightarrow{i}B\xrightarrow{p}C\to0\)
+of discrete continuous abelian \(G\)-modules gives a long exact
+sequence. Writing \(H^q(M)=H^q_{\mathrm{cts}}(G,M)\), it begins
+\[
+ 0\to H^0(A)\xrightarrow{i_*}H^0(B)\xrightarrow{p_*}H^0(C)
+ \xrightarrow{\delta_0}H^1(A)\xrightarrow{i_*}H^1(B)\to\cdots .
+\]
+In every degree \(q\geq0\), the maps induced by \(i,p\) are followed
+by \(\delta_q:H^q(C)\to H^{q+1}(A)\). For any continuous lift
+\(\widetilde c\) of a cocycle \(c\), this sends \([c]\) to \([a]\),
+where \(a\) is the unique cochain satisfying \(i a=d\widetilde c\).
+\end{proposition}
+\begin{proof}\mgWork{054}
+Choose a set section of \(p\). It is continuous since \(C\) is
+discrete, so composing with it lifts any continuous cochain. For
+profinite \(G\), only finitely many choices are needed per cochain
+since \(G^q\) is compact. The two other exactness assertions hold pointwise, with the
+induced topology on each subgroup still discrete. This gives a
+short exact sequence of cochain complexes. Since
+\(p\,d\widetilde c=dc=0\), exactness gives \(a\) and injectivity
+of \(i\) gives uniqueness and \(da=0\) by \(i\,da=d^2\widetilde c\).
+Adding lifts proves additivity. Two lifts differ by \(i b\), so
+their resulting cocycles differ by \(db\). A change by a boundary
+in \(C\) can be lifted by a boundary in \(B\). The connecting class
+vanishes exactly when the lift can be corrected by an \(A\)-cochain
+to a cycle. An \(A\)-cycle bounding in \(B\) arises from the image
+in \(C\) of that primitive. A \(B\)-cycle bounding after projection
+can be reduced to an \(A\)-cycle by subtracting a lifted boundary.
+These are the three exactness checks, with injection on invariants
+at the start.
+%
+\end{proof}
+
+\mgSet{\mgFlag{055}\mgRule The power sequence\\*\mgFlag{056}\mgRule The Kummer isomorphism}
+\begin{theorem}[Kummer isomorphism with its Galois action]
+\label{res:GH06}
+Let \(m\geq 1\) and assume that \(m\) is invertible in \(k\). Give
+\(\mu_m\subset(k^{\mathrm s})^\times\) its natural \(G_k\)-action.
+Then there is an isomorphism
+\[
+ k^\times/k^{\times m}
+   \ \xrightarrow{\ \sim\ }\ H^1_{\mathrm{cts}}(G_k,\mu_m),
+ \qquad
+ a\longmapsto [\,g\mapsto g(\alpha)/\alpha\,],\quad \alpha^m=a.
+\]
+If \(\mu_m\subset k^\times\), this identifies the quotient with
+\(\operatorname{Hom}_{\mathrm{cts}}(G_k,\mu_m)\).
+\end{theorem}
+\begin{proof}\mgWork{055}
+Write \(S=k^{\mathrm s}\). The coefficient sequence is
+\[
+ 1\longrightarrow\mu_m\lhook\joinrel\longrightarrow S^\times
+ \xrightarrow{u\mapsto u^m}S^\times\longrightarrow1.
+\]
+The power map is surjective.
+Indeed \(X^m-u\) is separable for \(u\ne0\), by its derivative, and
+splits over the separably closed \(k^{\mathrm s}\). Its kernel on
+units is \(\mu_m\), cyclic as a finite subgroup of a field's
+multiplicative group, with \(m\) elements by the distinct roots
+of \(X^m-1\). A generator is a primitive root in \(S\). If \(k\)
+has a primitive root, its \(m\) distinct powers exhaust the roots
+in \(S\), also when \(m=1\).
+The maps are equivariant for the natural action restricted to the
+roots. The maps are continuous by discreteness and the actions by
+open stabilizers. Writing each group law additively gives the same
+exact sequence of discrete modules. By \mgSee{045} the scalar
+inclusion identifies \(k^\times\) with \((S^\times)^{G_k}\).
+Thus the action on \(\mu_m\) is trivial exactly when all roots
+of unity of order dividing \(m\) lie in \(k\).
+
+\mgWork{056}Proposition~\ref{res:GH05} gives the connecting
+map of the short exact sequence, and Theorem~\ref{res:GH03} makes it
+surjective onto \(H^1_{\mathrm{cts}}(G_k,\mu_m)\), with kernel
+the \(m\)-th powers of \(k^\times\) by exactness. Its formula follows
+from the coboundary of \(\alpha\). Changing \(\alpha\) by an element of
+\(\mu_m\) multiplies the cocycle by that element's coboundary.
+Replacing \(a\) by \(ab^m\) with \(b\in k^\times\) allows the lift
+\(b\alpha\), whose ratio is unchanged. For trivial action the
+cocycle identity is the homomorphism condition and
+every coboundary is the identity.
+\end{proof}
+
+\mgSet{\mgFlag{057}\mgRule Radical fields and character kernels\\*\mgFlag{058}\mgRule Finite Kummer duality}
+\begin{theorem}[Finite Kummer duality]
+\label{res:GH07}
+Let \(m\geq1\) be invertible in \(k\) and suppose
+\(\mu_m\subset k^\times\). Inside \(k^{\mathrm s}\), the finite Galois
+extensions with abelian group of exponent dividing \(m\)
+correspond to the finite subgroups \(D\subset k^\times/k^{\times m}\).
+The field \(L_D\) is obtained by adjoining \(m\)-th roots of
+representatives of \(D\). If \(L\) is one of the extensions, its
+subgroup is
+\[
+ D_L=\bigl(k^\times\cap (L^\times)^m\bigr)/k^{\times m}.
+\]
+The pairing \((g,[a])\mapsto g(\alpha)/\alpha\), with \(\alpha^m=a\),
+identifies either of \(\operatorname{Gal}(L_D/k)\) and \(D\) with the
+group of homomorphisms from the other to \(\mu_m\).
+\end{theorem}
+\begin{proof}\mgWork{058}
+Any finite subgroup of the units of a field is cyclic. Its exponent
+\(e\) is realized as the order of an element: choose the prime-power
+parts of elements having maximal such parts and multiply them.
+Then the polynomial \(X^e-1\) bounds the order of the subgroup by \(e\).
+In particular \(\mu_m\) is cyclic of order \(m\), since \(X^m-1\) is
+separable and split in \(k^{\mathrm s}\).
+
+For a finite abelian group \(A\) of exponent dividing \(m\), its
+\(\mu_m\)-valued characters separate elements and number \(|A|\).
+Indeed, a character \(\chi\) on a subgroup \(H\) extends across
+an element \(x\) of order \(d\) modulo \(H\). Since \(d\mid m\),
+\(\chi(x^d)^{m/d}=1\). In the cyclic group \(\mu_m\) the elements
+killed by \(m/d\) are precisely the \(d\)-th powers. Choose
+\(\zeta\in\mu_m\) with \(\zeta^d=\chi(x^d)\). The prescription
+\(hx^i\mapsto\chi(h)\zeta^i\) respects multiplication and is
+well defined since any two such exponents for the same element
+differ by a multiple of \(d\). Repeating proves
+surjectivity of restriction to any subgroup. This extends a faithful
+character of each cyclic subgroup. Counting the characters by
+restriction to a nontrivial cyclic subgroup and using the quotient
+for the kernel gives the count by induction on \(|A|\).
+Indeed a cyclic group of order \(n\mid m\) has exactly \(n\)
+characters, one for each possible image in \(\mu_n\) of a generator,
+including the case \(n=1\).
+
+\mgWork{057}For any subgroup \(D\), let \(L_D\) be generated by all
+roots of all representatives. Choose one root per member of any
+generating family of classes. Each \([a]\in D\) is a finite product
+of powers of these classes. The same product of the chosen roots,
+times a scalar in \(k^\times\), is an \(m\)-th root of \(a\).
+Every other root differs by a factor in \(\mu_m\subset k^\times\).
+Thus the chosen roots alone generate \(L_D\).
+
+Write \(\chi_a\) for the character of \([a]\) in \mgSee{056}.
+By its ratio formula, fixing \(\alpha\) with \(\alpha^m=a\) is
+equivalent to lying in \(\ker\chi_a\), so this kernel fixes
+\(k(\alpha)\) pointwise and is its full fixing subgroup. Hence
+\[
+ U_D=\operatorname{Gal}(k^{\mathrm s}/L_D)
+    =\bigcap_{[a]\in D}\ker\chi_a,\qquad
+ (k^{\mathrm s})^{U_D}=L_D .
+\]
+For the last equality, \(k^{\mathrm s}/L_D\) is Galois and
+\mgSee{045} applies over \(L_D\). For finite \(D\), the intersection
+is open normal since each character is continuous with discrete
+target. Thus \(L_D/k\) is finite Galois by \mgSee{045}. Evaluation
+\(\sigma\mapsto(\chi_a(\sigma))_{[a]\in D}\) has kernel \(U_D\)
+and induces an injection of \(\operatorname{Gal}(L_D/k)\) into
+\(\mu_m^D\). Its group is therefore abelian of exponent dividing
+\(m\).
+The pairing is independent of roots and representatives and is
+multiplicative in both variables. Its right kernel is trivial by
+the fixed-field theorem: if each \(g\) fixes \(\alpha\), then
+\(\alpha\in k\), so \([a]=1\). The left kernel is trivial because
+the chosen roots generate \(L_D\). Since the power quotient is
+killed by \(m\), the character counts apply to both groups.
+The injections give opposite inequalities on their orders and
+hence both maps are isomorphisms.
+
+For any intermediate field \(L\), the same scalar and root-of-unity
+argument gives \([a]\in D_L\) exactly when any chosen root
+\(\alpha\) of \(a\) lies in \(L\). By fixed-field recovery this is
+equivalent to \(\chi_a\) being trivial on the fixing subgroup of \(L\).
+When \(L/k\) is finite Galois, restriction \(r:G_k\to A\), with
+\(A=\operatorname{Gal}(L/k)\), is onto with this subgroup as kernel.
+Thus \(\chi_a\) descends uniquely to a character \(\bar\chi_a\) of
+\(A\), given by the same ratio in \(L\). Conversely every character
+of \(A\) pulls back along \(r\) to a continuous character, hence by
+\mgSee{056} comes from exactly one such class. Consequently
+\(D_L\cong\operatorname{Hom}(A,\mu_m)\) and \(D_L\) is finite.
+
+For \(L=L_D\) the inclusion \(D\subseteq D_L\) is equality by
+the perfect pairing. Conversely, when \(A\) is abelian of exponent
+dividing \(m\), its characters separate points. Hence the subgroup
+of \(A\) fixing all roots for \(D_L\) is trivial. As these roots
+lie in \(L\), finite Galois correspondence gives \(L_{D_L}=L\).
+Empty generating families give \(k\), as also
+happens for \(m=1\).
+\end{proof}
+
+\section{Artin--Schreier theory}
+
+\mgSet{\mgFlag{059}\mgRule A trace contraction\\*\mgFlag{060}\mgRule Additive vanishing at all layers}
+\begin{proposition}[Trace contraction for semilinear coefficients]
+\label{res:GH08}
+Let \(E/k\) be finite Galois with group \(H\), and let \(V\) be an
+\(E\)-vector space on which \(H\) acts semilinearly, so
+\(\sigma(av)=\sigma(a)\sigma(v)\). Its additive group has
+\(H^q(H,V^+)=0\) for all \(q>0\). For any Galois extension \(L/k\),
+\[
+ H^q_{\mathrm{cts}}\bigl(\operatorname{Gal}(L/k),L^+\bigr)=0
+ \qquad(q>0).
+\]
+\end{proposition}
+\begin{proof}\mgWork{059}
+Use equivariant homogeneous cochains \(f:H^{q+1}\to V^+\),
+with differential the alternating sum of omissions.
+The change to inhomogeneous cochains evaluates \(f\) at
+\((1,g_1,g_1g_2,\ldots,g_1\cdots g_q)\); its inverse takes
+\(F\) to \(g_0 F(g_0^{-1}g_1,\ldots,g_{q-1}^{-1}g_q)\).
+Deleting the first variable yields the action term and deleting
+an interior variable multiplies adjacent increments. These formulas
+intertwine the two differentials.
+Choose trace-one \(t\) by Lemma~\ref{res:GH02}. For \(q\geq1\) put
+\[
+ (s f)(g_0,\ldots,g_{q-1})
+   =\sum_{h\in H}h(t)\,f(h,g_0,\ldots,g_{q-1}).
+\]
+The reindexing \(h=\sigma h'\) and semilinearity prove
+equivariance. In \(s d f\), omitting \(h\) gives
+\(\sum_h h(t)f=f\); each of the remaining terms cancels its
+counterpart in \(d s f\) by the shift of signs. Hence \(d s+s d=1\)
+\mgWork{060}on positive degrees. For \(L/k\) the fixed coefficients at stage
+\(E\) are \(E^+\), so use Proposition~\ref{res:GH01}.
+\end{proof}
+
+\mgSet{\mgFlag{063}\mgRule Artin--Schreier characters}
+\begin{theorem}[The Artin--Schreier connecting isomorphism]
+\label{res:GH09}
+If \(\operatorname{char}k=p>0\) and \(\wp(x)=x^p-x\), then
+\[
+ k/\wp(k)
+   \ \cong\ H^1_{\mathrm{cts}}(G_k,\mathbb F_p)
+   \cong\operatorname{Hom}_{\mathrm{cts}}(G_k,\mathbb F_p).
+\]
+For every representative \(a\) and every root \(\alpha\) in
+\(k^{\mathrm s}\), the composite is
+\[
+ [a]\longmapsto \bigl(g\mapsto g(\alpha)-\alpha\bigr)
+ \quad(\wp(\alpha)=a).
+\]
+The coefficient action on \(\mathbb F_p\) is trivial.
+\end{theorem}
+\begin{proof}\mgWork{063}
+The polynomial \(X^p-X-u\) is separable, since its derivative is
+\(-1\), so \(\wp:k^{\mathrm s}\to k^{\mathrm s}\) is surjective.
+\mgSet{\mgWork{062}\mgFlag{062}\mgRule The Artin--Schreier sequence}
+In any field of characteristic \(p\), Frobenius is additive and
+fixes the prime field. Hence \(\wp\) is \(\mathbb F_p\)-linear.
+Its kernel is the embedded prime field, which already gives
+\(p\) distinct roots of \(X^p-X\). Both the prime-field inclusion
+and \(\wp\) commute with field embeddings. Thus for \(S=k^{\mathrm s}\)
+the sequence
+\[
+ 0\longrightarrow\mathbb F_p^+\longrightarrow S^+
+ \xrightarrow{\wp}S^+\longrightarrow0
+\]
+is exact and \(G_k\)-equivariant. The maps are continuous by
+discreteness and the actions by open stabilizers. As a sequence
+of prime-field vector spaces it splits by lifting a basis, so it
+remains exact after tensoring with any such vector space.
+
+By \mgSee{045}, \(S^{G_k}=k\). Proposition~\ref{res:GH05} now
+gives a connecting map from \(k\) with kernel \(\wp(k)\), and
+Proposition~\ref{res:GH08} makes it onto since
+\(H^1_{\mathrm{cts}}(G_k,S^+)=0\). Trivial action on
+\(\mathbb F_p\) makes every one-cocycle a homomorphism and every
+one-coboundary zero. Thus evaluation of a representative gives the
+character itself. Lifting \(a\) to \(\alpha\) gives the displayed
+difference in the embedded prime field. Changing the parameter
+by \(\wp(b)\), \(b\in k\), changes a
+chosen root by \(b\) and a prime-field constant, both fixed.
+The character is continuous by open stabilizers and is independent
+of these choices. The additive identification is automatically
+linear over the prime field.
+\end{proof}
+
+\mgSet{\mgWork{064}\mgFlag{064}\mgRule Lines and cyclic extensions}
+For a nonzero class its character has kernel
+\(\operatorname{Gal}(k^{\mathrm s}/k(\alpha))\), since the value at
+\(g\) is zero exactly when \(g\) fixes \(\alpha\). This realizes
+the cyclic degree-\(p\) extensions of D07,
+\texttt{K07.20.artin\_schreier} \cite{mg-d07},
+as the lines in the character space: changing the isomorphism from
+the cyclic quotient to \(\mathbb F_p^+\) rescales the character.
+Indeed every nonzero character is surjective and its open normal
+kernel cuts out \(k(\alpha)\) by \mgSee{045}. Conversely,
+restriction to any cyclic degree-\(p\) extension followed by an
+isomorphism to the additive prime field gives such a character.
+Equal kernels give isomorphisms of the same quotient, differing
+by a nonzero scalar. This proves bijectivity even for empty sets.
+
+\mgSet{\mgFlag{065}\mgRule The diagonal tensor sequence\\*\mgFlag{067}\mgRule Vanishing for primary torsion}
+\begin{theorem}[Vanishing for \(p\)-primary coefficients in characteristic \(p\)]
+\label{res:GH10}
+In characteristic \(p>0\), every discrete continuous \(G_k\)-module
+\(M\) with \(p\)-primary torsion underlying group satisfies
+\[
+ H^q_{\mathrm{cts}}(G_k,M)=0\qquad(q\geq2).
+\]
+\end{theorem}
+\begin{proof}\mgWork{065}
+First suppose \(pM=0\), and put
+\(W=k^{\mathrm s}\otimes_{\mathbb F_p}M\), with diagonal action and
+the discrete topology. Here \(M\) is a prime-field vector space
+by repeated addition, and \(g(s\otimes x)=g(s)\otimes g(x)\)
+gives a semilinear action for scalar multiplication on the first
+factor by balancing over the fixed prime field. It is continuous
+because each tensor is a
+finite sum of elementary tensors, and each factor has an open
+stabilizer. The Artin--Schreier sequence tensored over \(\mathbb F_p\)
+with \(M\) gives
+\[
+ 0\longrightarrow M\xrightarrow{m\mapsto 1\otimes m}W
+ \xrightarrow{\wp\otimes 1}W\longrightarrow0.
+\]
+Exactness follows by choosing a vector-space basis of \(M\), which
+turns the tensor sequence into a direct sum of copies of the
+Artin--Schreier sequence from Theorem~\ref{res:GH09}. The maps in the
+display are equivariant because \(\wp\) commutes with field
+automorphisms.
+
+\mgSet{\mgWork{066}\mgFlag{066}\mgRule Acyclicity of the diagonal tensor}
+Let \(q>0\). At every finite Galois layer \(E\), the fixed
+coefficients \(W^{U_E}\) form an \(E\)-vector space since \(U_E\)
+fixes \(E\). Normality makes this space stable, and lifting elements
+of \(G_E\) shows that the induced action is semilinear over \(E\).
+Thus Propositions~\ref{res:GH08} and~\ref{res:GH01} give
+\(H^q_{\mathrm{cts}}(G_k,W)=0\).
+
+One can also descend a given continuous \(q\)-cocycle to a smaller
+space. Finitely many field elements and vectors occur in expressions for its
+finitely many values. A vector in the discrete \(M\) has finite
+orbit by compactness of \(G_k\). Thus there is a finite-dimensional
+stable \(\mathbb F_p\)-subspace \(M_0\) containing those vectors.
+Choose a finite Galois layer \(E\) containing the field elements,
+large enough that \(U_E\) fixes \(M_0\) and the cocycle factors
+through \(G_E^q\). For the latter use the cochain factorization in
+the proof of Proposition~\ref{res:GH01}. For the former use the
+intersection of the stabilizers of a finite basis. The cocycle
+then takes values in \(E\otimes_{\mathbb F_p} M_0\), on which
+\(G_E\) acts semilinearly. The natural map of this space into \(W\)
+is equivariant along restriction and injective since tensoring
+over a field preserves injections. As restriction is surjective
+on tuples, the cocycle identity holds at that stage.
+Proposition~\ref{res:GH08} supplies a primitive there, which
+inflates continuously.
+
+The sequence above and
+Proposition~\ref{res:GH05} prove the assertion for \(pM=0\)
+because \(q-1,q\) are both positive when \(q\ge2\).
+
+\leavevmode\mgWork{067}\ignorespaces Suppose \(p^r M=0\).
+For \(r=0\) the module is zero. For \(r>0\), the equivariant
+exact sequence \(0\to M[p]\to M\xrightarrow{p}pM\to0\) has
+outer terms killed by \(p\) and \(p^{r-1}\), respectively.
+The first case and induction give zero cohomology in degree
+\(q\geq2\) for both, hence also for \(M\) by exactness.
+For general \(p\)-primary torsion \(M\), each continuous cocycle
+has finite image by compactness. Taking the largest of the
+exponents needed for these values puts the cocycle in the stable
+submodule \(M[p^r]=\ker(p^r:M\to M)\). Its differential is zero
+there by injectivity of inclusion. A primitive in that submodule
+also works in \(M\).
+\end{proof}
+
+\section{Cyclic \texorpdfstring{\(H^2\)}{H2} and arithmetic calculations}
+
+\mgSet{\mgFlag{068}\mgRule Cyclic degree two and the carry cocycle}
+\begin{proposition}[Second cohomology of a finite cyclic group]
+\label{res:GH11}
+Let \(C=\langle s\rangle\) have order \(d\geq1\) and \(A\) be an
+abelian \(C\)-module. For \(N=1+s+\cdots+s^{d-1}\), one has
+\[
+ H^2(C,A)\cong A^C/N(A).
+\]
+For \(a\in A^C\) the inverse sends \([a]\) to the class of
+\[
+ c_a(s^i,s^j)=
+ \begin{cases}
+  0 & i+j<d,\\
+  a & i+j\geq d,
+ \end{cases}
+ \qquad 0\leq i,j<d.
+\]
+In particular for a finite cyclic field extension \(E/k\),
+\[
+ H^2\bigl(\operatorname{Gal}(E/k),E^\times\bigr)
+     \cong k^\times/N_{E/k}(E^\times).
+\]
+\end{proposition}
+\begin{proof}\mgWork{068}
+At order one \(N=1\), and the value at \((1,1)\) of any
+two-cocycle is the coboundary of that value viewed as a
+one-cochain. Thus both groups are trivial and the carry rule gives
+the zero cocycle. For all orders \(sN=N\), so the norm takes
+values in the invariants.
+For \(d\geq2\) use additive notation. Every class has a normalized
+cocycle \(c\), with \(c(1,g)=c(g,1)=0\). In fact the cocycle identity
+implies \(c(1,g)=c(1,1)\) and \(c(g,1)=g c(1,1)\); subtract the
+coboundary of the constant one-cochain \(c(1,1)\).
+Define a group on \(A\times C\) by
+\((a,g)(b,h)=(a+g b+c(g,h),gh)\).
+Associativity is the cocycle identity, the normalized values give
+the identity \((0,1)\), and inverse elements are obtained by first
+solving the equation in \(C\) and then in \(A\).
+The element \(u=(0,s)\) conjugates \(A\) by \(s\), and
+\(u^d=(a,1)\) for some \(a\in A^C\), because \(u\) commutes with
+\(u^d\). A different lift \(b u\), for \(b\in A\), replaces
+\(a\) by \(a+N b\) after moving the \(d\) copies of \(b\) to the
+left. For normalized cocycles differing by \(df\), one has
+\(f(1)=0\). Replacing \(c\) by \(c+df\) induces the isomorphism
+\((b,g)\mapsto (b+f(g),g)\) from the new group to the old one, so the
+class of \(a\) is well defined.
+
+Use the section \(s^i\mapsto u^i\) for \(0\leq i<d\).
+Changing a section changes its factor set by a coboundary:
+if each section element is multiplied on the left by \(f(g)\in A\),
+its factor set at \((g,h)\) changes by
+\(f(g)+g f(h)-f(gh)\). The factor set of this section has value \(0\)
+at \((s^i,s^j)\) when \(i+j<d\) and \(a\) otherwise.
+Conversely, for every \(a\in A^C\) this carry rule defines a
+cocycle: adding \(i,j,\ell\) and reducing modulo \(d\) in either
+order gives the same total carry because \(a\) is invariant.
+Its \(d\)-th power computation gives \(a\), and its cohomology
+class depends additively on \(a\). If two such cocycles have
+parameters differing by \(N b\), the section defined by the
+new lift \(b u\) changes one into the other. These checks give the
+isomorphism. The field formula follows by the finite fixed-field
+theorem and the product formula for the norm. Indeed \(s^i\)
+for \(0\leq i<d\) runs through the automorphisms of \(E/k\), so
+in multiplicative notation \(N(x)=\prod_{i=0}^{d-1}s^i(x)=N_{E/k}(x)\).
+\end{proof}
+\mgSet{\mgWork{069}\mgFlag{069}\mgRule Frobenius in the chosen closure}
+\mgLead{Frobenius coordinates.}
+A finite field \(k\) of order \(q\) is perfect since Frobenius
+is injective and hence onto. Its chosen separable closure
+\(S=k^{\mathrm s}\) is therefore algebraically closed. The
+arithmetic Frobenius \(\phi(x)=x^q\) is an automorphism of \(S\)
+fixing \(k\). For \(d\geq1\), the roots of \(X^{q^d}-X\) form
+the fixed field \(E_d\) of \(\phi^d\). The polynomial splits
+with distinct roots, so \(|E_d|=q^d\). Every degree-\(d\)
+intermediate field has \(q^d\) elements and hence equals \(E_d\).
+For \(0<i<d\), the polynomial \(X^{q^i}-X\) has too few roots
+to contain \(E_d\) in its zero set. Thus \(\phi|_{E_d}\) has
+order \(d\) and generates \(\operatorname{Gal}(E_d/k)\). In
+particular \(\phi\) has infinite order in \(G_k\).
+
+Define \(\rho_d(\sigma)\in\mathbb Z/d\mathbb Z\) by
+\[
+ \rho_d(\sigma)=a\bmod d
+ \quad\Longleftrightarrow\quad
+ \sigma|_{E_d}=(\phi|_{E_d})^a \qquad(a\in\mathbb Z).
+\]
+This is a continuous homomorphism by restriction to the finite
+layer, and it is onto since \(\rho_d(\phi)=1\bmod d\), also
+for \(d=1\). If \(d\mid e\) then \(E_d\subseteq E_e\), so
+\(\rho_e\) reduces to \(\rho_d\) modulo \(d\). The family defines
+a continuous homomorphism \(G_k\to\widehat{\mathbb Z}\), where
+the target is the inverse limit over divisibility. It is injective
+since every element of \(S\) lies in a finite layer. For any
+compatible family, finitely many coordinates are matched by
+\(\phi^a\) with \(a\) representing its coordinate at the least
+common multiple of the moduli. Thus the image of the powers
+is dense. Compactness of \(G_k\) and the Hausdorff property of
+the limit give surjectivity and continuity of the inverse.
+This is the unique isomorphism with coordinates \(\rho_d\).
+It sends \(\phi\) to \(1\), and \(\langle\phi\rangle\) is dense
+in \(G_k\).
+\mgSet{\mgFlag{070}\mgRule Kummer classes over finite fields\\*\mgFlag{071}\mgRule Evaluating a character at Frobenius\\*\mgFlag{072}\mgRule The finite-field degree-two group}
+\begin{example}[Finite fields]
+\label{res:GH12}
+For \(k=\mathbb F_q\) of characteristic \(p\) and \(m\geq1\) with
+\(p\nmid m\),
+\(H^1_{\mathrm{cts}}(G_k,\mu_m)\) is cyclic of order
+\(\gcd(m,q-1)\). The Artin--Schreier quotient \(k/\wp(k)\)
+is identified with \(\mathbb F_p\) by the trace, and the
+character of \(a\) takes the trace value at the arithmetic
+Frobenius \(x\mapsto x^q\). Also
+\[
+ H^2_{\mathrm{cts}}\bigl(G_k,(k^{\mathrm s})^\times\bigr)=0.
+\]
+\end{example}
+\begin{proof}\mgWork{070}
+Since \(m\) is invertible, apply Theorem~\ref{res:GH06}.
+By the cyclicity argument in Theorem~\ref{res:GH07}, \(k^\times\)
+has a generator \(u\). Its \(m\)-th powers form the subgroup
+generated by \(u^m\), of index \(\gcd(m,q-1)\).
+The quotient is cyclic of that order even for nontrivial action
+on the roots. It is trivial when the gcd is one, including \(m=1\).
+
+\mgWork{071}Put \(r=[k:\mathbb F_p]\), so \(q=p^r\). Applying
+\mgSee{069} over \(\mathbb F_p\), the Galois conjugates give
+\[
+ \operatorname{Tr}_{k/\mathbb F_p}(a)=\sum_{i=0}^{r-1}a^{p^i}
+\]
+after embedding the prime field in \(k\).
+The trace is onto by \mgSee{051} and kills
+\(\wp(k)\) by telescoping. Both the trace kernel and
+\(\wp(k)\) have \(q/p\) elements since \(\ker\wp\) has \(p\).
+This proves the quotient formula. For a root \(\wp(\alpha)=a\),
+raising the defining equation to \(p^i\) and summing in the chosen
+closure gives
+\[
+ \phi(\alpha)-\alpha=\alpha^q-\alpha
+ =\sum_{i=0}^{r-1} a^{p^i}=\operatorname{Tr}_{k/\mathbb F_p}(a).
+\]
+The final value lies in the embedded prime field. This gives
+the stated evaluation by Theorem~\ref{res:GH09}.
+\mgWork{072}If \(E=\mathbb F_{q^d}\), its norm on units is the power
+\(1+q+\dots+q^{d-1}=(q^d-1)/(q-1)\). A generator therefore has norm
+of order \(q-1\), so the norm is onto. The finite-layer
+\(H^2(G_E,E^\times)\) vanishes by Proposition~\ref{res:GH11}.
+At each layer the fixed units
+\(\bigl((k^{\mathrm s})^\times\bigr)^{U_E}\) are \(E^\times\)
+with the usual \(G_E\)-action by restriction. Thus
+Proposition~\ref{res:GH01} gives the last equality.
+\end{proof}
+
+\mgSet{\mgFlag{073}\mgRule The real sign obstruction\\*\mgFlag{074}\mgRule A pole of order one\\*\mgFlag{075}\mgRule A radical of the variable}
+\begin{example}[A real norm obstruction and two rational-function classes]
+\label{res:GH13}
+For \(\mathbb C/\mathbb R\), the relative group
+\(H^2(\operatorname{Gal}(\mathbb C/\mathbb R),\mathbb C^\times)\)
+has order two, with nonzero class represented by a cyclic cocycle
+carrying the value \(-1\).
+Over \(k=\mathbb F_q(t)\) of characteristic \(p\), \(a=t\) gives a
+nonzero Artin--Schreier class. If \(m>1\) divides \(q-1\), the Kummer
+class of \(t\) has order \(m\). Adjoining any \(m\)-th root of
+\(t\) in \(k^{\mathrm s}\) gives a cyclic Galois extension of degree
+\(m\).
+\end{example}
+\begin{proof}\mgWork{073}
+An automorphism of \(\mathbb C=\mathbb R(i)\) over \(\mathbb R\)
+sends \(i\) to \(i\) or \(-i\), so conjugation generates the
+group of order two. The norm \(z\bar z\) is positive for
+\(z\ne0\), and every positive real number is the norm of its
+positive square root. Thus sign identifies the norm quotient
+with \(\{1,-1\}\). By Proposition~\ref{res:GH11}, the unique
+nontrivial class is represented by the carry cocycle for
+\(-1\). With \(d=2\), it takes the value \(-1\) on the pair
+of complex conjugations and \(1\) elsewhere.
+
+\mgWork{074}For \(t\), put \(v_\infty(f/g)=\deg g-\deg f\) for
+nonzero polynomials \(f,g\), and \(v_\infty(0)=+\infty\).
+Cancelling a common factor preserves this difference. Degrees
+add on products, so \(v_\infty(xy)=v_\infty(x)+v_\infty(y)\)
+for nonzero \(x,y\). A common denominator shows
+\(v_\infty(f+g)\geq\min(v_\infty(f),v_\infty(g))\), with equality
+for unequal values because the leading terms cannot cancel.
+We have \(\wp(0)=0\). For nonzero \(x\) of nonnegative valuation,
+\(v_\infty(\wp(x))\geq0\). If \(v_\infty(x)<0\), then
+\(p v_\infty(x)<v_\infty(x)\), so \(v_\infty(\wp(x))=p v_\infty(x)\).
+Neither gives the value \(-1\) of \(t\). Hence \([t]\ne0\)
+in \(k/\wp(k)\) and also in cohomology by Theorem~\ref{res:GH09}.
+
+\mgWork{075}If \(t^j=x^m\) for \(x\in k^\times\), then
+\(-j=m v_\infty(x)\), so \(m\mid j\). As \(t^m\) is itself an
+\(m\)-th power, the power class of \(t\) has order exactly \(m\).
+Since \(m\mid q-1\), we have \(p\nmid m\), and the cyclic group
+\(\mathbb F_q^\times\) contains a primitive \(m\)-th root of unity.
+Thus \(\mu_m\subset k^\times\), and \mgSee{055} gives a root
+\(\alpha^m=t\) in \(k^{\mathrm s}\). For \(D=\langle[t]\rangle\),
+any such \(\alpha\) gives \(L_D=k(\alpha)\) by \mgSee{057}.
+Theorem~\ref{res:GH07} identifies its Galois group with
+\(\operatorname{Hom}(D,\mu_m)\), which is isomorphic to \(\mu_m\)
+by evaluation at \([t]\). This proves cyclicity and degree \(m\).
+\end{proof}
+
+\section{Inflation and restriction}
+
+\mgSet{\mgFlag{076}\mgRule Inflation and restriction in degree one}
+\begin{proposition}[Continuous inflation--restriction in degree one]
+\label{res:GH14}
+For a profinite group \(G\), a closed normal subgroup \(N\), and a
+discrete continuous abelian \(G\)-module \(M\), the sequence
+\[
+ 0\longrightarrow H^1_{\mathrm{cts}}(G/N,M^N)
+ \xrightarrow{\mathrm{inf}} H^1_{\mathrm{cts}}(G,M)
+ \xrightarrow{\mathrm{res}} H^1_{\mathrm{cts}}(N,M)^{G/N}
+\]
+is exact at its first two cohomology groups. The action on the last
+group comes from \((g\cdot f)(n)=g f(g^{-1}ng)\).
+\end{proposition}
+\begin{proof}\mgWork{076}
+For exactness it suffices that \(G\) be a topological group and
+\(N\) a normal subgroup. The rule \((gN)m=gm\) on \(M^N\) is
+well defined, since \(N\) fixes \(m\) and normality ensures
+\(gm\in M^N\). Each point stabilizer is open in \(G/N\) since its
+preimage is the open stabilizer in \(G\). Thus the action on
+the discrete fixed coefficients is continuous. Inflation sends
+a cocycle \(b\) to \(g\mapsto b(gN)\) via \(M^N\subseteq M\),
+and restriction sends \(c\) to \(c|_N\). Both preserve continuous
+cocycles and coboundaries by the defining formulas.
+
+For a cocycle \(f\) on \(N\), the displayed formula for \(g\cdot f\)
+is continuous in \(n\) and gives a left action by composition.
+The identity \(g((g^{-1}ng)m)=n(gm)\) shows that it preserves
+the cocycle identity and sends the coboundary of \(b\in M\)
+to that of \(gb\).
+For any cocycle \(c\) on \(G\), expanding the three factors in
+\(g^{-1}ng\) gives
+\[
+ g c(g^{-1}ng)=c(n)+(n-1)c(g).
+\]
+The same identity within \(N\), for any cocycle on \(N\), shows
+that inner action by elements of \(N\) is trivial on cohomology.
+Thus the action factors through \(G/N\), and the identity for
+\(c\) on \(G\) places its restriction class among the invariants.
+
+An inflated cocycle vanishes on \(N\). If it is a coboundary
+\(g\mapsto(g-1)b\) on \(G\), then \(b\in M^N\), so its original
+class was already zero. Conversely a class restricting to zero
+has a representative \(c\) vanishing on \(N\), obtained by subtracting
+a coboundary whose restriction is the given restriction cocycle.
+The cocycle rule gives \(c(gn)=c(g)\) and \(c(ng)=n c(g)\).
+Normality gives \(ng\in gN\), so \(n c(g)=c(g)\). Hence \(c\)
+descends to a cocycle on \(G/N\) with values in \(M^N\).
+It is continuous by the quotient topology, proving exactness.
+
+For profinite \(G\) and closed \(N\), the quotient is compact
+Hausdorff. The quotient map is open since the preimage of the
+image of an open set is a union of translates. Thus images of
+open normal basis subgroups form an open normal basis at the
+identity, so the quotient is profinite.
+%
+\end{proof}
+
+\paragraph{Sources.}
+The finite-layer and degree-one arithmetic constructions are in
+\cite[Sections 2.2, 2.4--2.5]{sharifi} and
+\cite[Chapter~I, Sections 2--3 and 5]{serregc}.
+For field-theoretic independence, norm and radical expressions,
+see \cite[Chapter~5]{milneft}.
+\chapter{Embedding problems and regular realizations}
+\label{ch:inverse-galois}
+
+An inverse Galois question asks for a Galois extension with a specified
+group. An embedding problem also prescribes a quotient extension and
+the map to its Galois group. We first treat finite embedding problems,
+including both the obstruction to a lift and the extra requirement for
+surjectivity. We then pass from rational-function fields to residue
+fields by specialization at an explicitly good point.
+
+We use the finite and infinite Galois correspondences of
+the earlier field-theory volume~\cite[Results F01, F07, T02,
+C04, C06, C08--C10]{mg-aft}. In particular, the absolute Galois
+group \(\Gamma_k=\operatorname{Gal}(k^{\mathrm{s}}/k)\) carries
+the Krull topology, and finite groups have the discrete topology.
+
+\section{Finite embedding problems}
+
+\mgSet{\mgWork{077}\mgFlag{077}\mgRule Finite embedding problems}
+\begin{definition}[Weak and proper solutions]
+\label{res:IG01}
+A finite embedding problem for a profinite group \(\Gamma\)
+consists of continuous surjections
+\[
+   \rho\colon\Gamma\twoheadrightarrow Q,\qquad
+   \pi\colon B\twoheadrightarrow Q
+\]
+with \(Q\) and \(B\) finite. Write \(A=\ker\pi\). A weak solution is
+a continuous homomorphism \(\lambda\colon\Gamma\to B\) satisfying
+\(\pi\lambda=\rho\). It is proper if it is surjective. The problem is
+split if \(\pi\) has a homomorphic section and central if \(A\) is
+contained in the centre of \(B\).
+\end{definition}
+
+\mgSet{\mgFlag{078}\mgRule Realizing a prescribed quotient}
+\begin{proposition}[The prescribed quotient extension]
+\label{res:IG02}
+Let \(\Gamma=\Gamma_k\), and let \(\rho\) be restriction to a prescribed
+finite Galois extension \(E/k\) in \(k^{\mathrm{s}}\), with the
+identification \(Q=\operatorname{Gal}(E/k)\). A weak solution produces
+a finite Galois extension \(L/k\) containing \(E\) and an injection
+\(\iota\colon\operatorname{Gal}(L/k)\hookrightarrow B\) for which
+\(\pi\iota\) is restriction to \(E\). Conversely such an extension
+and injection give a weak solution. This is a proper solution exactly
+when \(\iota\) is an isomorphism. In particular, when \(Q=1\),
+proper solutions are finite Galois realizations of \(B\) over \(k\).
+\end{proposition}
+
+\begin{proof}\mgWork{078}
+The kernel of \(\lambda\) is open and normal and is contained in
+\(\ker\rho\). The fixed field \(L\) of this kernel is finite and
+Galois over \(k\) and contains \(E\). Restriction gives the
+isomorphism from the quotient \(\Gamma_k/\ker\lambda\) to
+\(\operatorname{Gal}(L/k)\), and \(\lambda\) identifies this
+quotient with its image in \(B\). The equation
+\(\pi\lambda=\rho\) checks the restriction diagram. Conversely,
+compose the surjective restriction to \(L\) with \(\iota\).
+Consequently the lift is onto exactly when \(\iota\) is
+bijective. Since \([E:k]=|\operatorname{Gal}(E/k)|\), a trivial
+quotient here means \(E=k\). Any abstract finite Galois
+realization embeds over \(k\) into the chosen separable closure:
+adjoin a primitive generator by choosing a root there of its
+separable minimal polynomial. Conjugating by this embedding
+identifies the two groups and gives the required realization
+inside that same closure.
+\end{proof}
+
+\section{Abelian kernels and properness}
+
+In this section cochains with values in an abelian kernel are written
+additively. The coefficients in \(H^i_{\mathrm{cts}}\) have the
+discrete topology. We use the actual cochain convention of
+\mgSee{046} in both degrees.
+%
+
+\mgSet{\mgFlag{079}\mgRule Conjugation on an abelian kernel\\*\mgFlag{080}\mgRule The extension class}
+\begin{lemma}[The class of an abelian extension]
+\label{res:IG03}
+For an abelian kernel \(A\) in Definition~\ref{res:IG01}, conjugation
+by representatives in \(B\) defines an action of \(Q\) on \(A\).
+Let \(s\colon Q\to B\) be a set section with \(s(1)=1\).
+The factor set \(c(q,r)=s(q)s(r)s(qr)^{-1}\), valued in \(A\),
+is a normalized \(2\)-cocycle for this action. Its class
+\([c]\in H^2(Q,A)\) is independent of \(s\), and it vanishes
+exactly when \(\pi\) splits.
+\end{lemma}
+
+\begin{proof}\mgWork{079}
+Representatives of \(q\) differ by an element of \(A\), whose
+conjugation on \(A\) is trivial. Also \(s(q)s(r)\) represents \(qr\),
+so the resulting conjugations give an action. They preserve
+the kernel by normality and are additive automorphisms in its
+additive notation. This action and its pullback along \(\rho\)
+are continuous by discreteness and continuity of \(\rho\).
+Both are trivial for a central kernel. In the coordinates
+\((a,q)\leftrightarrow a\,s(q)\), multiplication has the rule
+\[
+ (a,q)(b,r)=(a+q\cdot b+c(q,r),\,qr).
+\]
+\mgWork{080}Associativity implies
+\[
+ c(q,r)+c(qr,u)=q\cdot c(r,u)+c(q,ru).
+\]
+Normalization follows from \(s(1)=1\). Replacing \(s(q)\) by
+\(b(q)s(q)\) adds the coboundary
+\(\delta b(q,r)=b(q)+q\cdot b(r)-b(qr)\) to \(c\).
+If \(c\) is a coboundary, changing the section by the negative of a
+cochain representing it makes the new factor set zero. A section
+with zero factor set is a homomorphism.
+Conversely a homomorphic section has zero factor set, proving
+vanishing for every choice. Since \(Q\) is finite discrete, all the cochains here are
+continuous. The ordinary and continuous classes on \(Q\)
+therefore agree in the same coordinates. A normalized section always exists
+by choosing lifts and using the identity above the identity.
+\end{proof}
+
+\mgSet{\mgFlag{081}\mgRule Coordinates of a weak lift\\*\mgFlag{082}\mgRule A torsor of weak lifts\\*\mgFlag{083}\mgRule The obstruction in degree two}
+\begin{theorem}[Obstruction and classification of weak lifts]
+\label{res:IG04}
+Give \(A\) the \(\Gamma\)-action through \(\rho\).
+For an abelian kernel, a weak solution exists exactly when
+\[
+        \rho^*[c]=0\quad\text{in }H^2_{\mathrm{cts}}(\Gamma,A).
+\]
+If a weak solution exists, the set of weak solutions modulo
+conjugation by \(A\) has a free transitive action of
+\(H^1_{\mathrm{cts}}(\Gamma,A)\).
+For a central kernel the action on \(A\) is trivial.
+\end{theorem}
+
+\begin{proof}\mgWork{081}
+A continuous map lifting \(\rho\) has the unique form
+\(\lambda(\gamma)=z(\gamma)s(\rho\gamma)\) with a continuous
+map \(z\colon\Gamma\to A\). By Lemma~\ref{res:IG03}, it is a
+homomorphism exactly when
+\[
+   z(\gamma)+\gamma\cdot z(\eta)-z(\gamma\eta)
+           =-c(\rho\gamma,\rho\eta).
+\]
+\mgWork{083}The equation at \((1,1)\) forces \(z(1)=0\).
+Thus a lift makes the pulled-back cocycle the coboundary
+of \(-z\). Conversely, if that cocycle is \(\delta b\)
+for a continuous cochain \(b\), take \(z=-b\) to obtain
+the required continuous homomorphism.
+\mgWork{082} Once one such \(z_0\) is fixed, all
+solutions are \(z_0+w\) for continuous \(1\)-cocycles \(w\).
+Conjugation by \(a\in A\) adds the cochain
+\(\gamma\mapsto a-\gamma\cdot a\) to \(z\); these cochains are
+exactly the \(1\)-coboundaries. Intrinsically let \([w]\) act by
+left multiplying each \(\lambda(\gamma)\) by \(w(\gamma)\).
+The calculation shows that this descends under both changes of
+representative. Addition gives composition, and the difference of
+the coordinates of any two lifts gives the unique translating
+class. Thus the action is independent of the chosen starting lift.
+\end{proof}
+
+\mgSet{\mgFlag{084}\mgRule Detecting a lift at a finite stage}
+\begin{corollary}[Detection on finite stages]
+\label{res:IG05}
+Let \(U\) range over the open normal subgroups of \(\Gamma\) contained
+in \(\ker\rho\), and write \(\rho_U\colon\Gamma/U\to Q\) for
+the induced map. For abelian kernel \(A\), a weak solution exists
+exactly when \(\rho_U^*[c]\) vanishes at one finite stage
+\(H^2(\Gamma/U,A)\). Inflation along
+\(\Gamma/V\to\Gamma/U\), for \(V\leq U\), carries the class
+for \(U\) to the class for \(V\). In an absolute Galois group these
+are the stages obtained by restriction to the finite Galois
+extensions containing \(E\).
+\end{corollary}
+
+\begin{proof}\mgWork{084}
+The proof of Theorem~\ref{res:IG04} applied to the finite group
+\(\Gamma/U\) gives the equivalence between vanishing at this
+stage and a weak lift from this stage. Inflation acts by
+precomposition on each cochain, giving the asserted transition.
+Every continuous lift to the finite group \(B\) factors through
+the finite quotient by its open normal kernel, which is contained
+in \(\ker\rho\). For \(\Gamma_k\), open normal kernels are exactly
+the kernels of restriction to finite Galois subextensions, by
+the earlier correspondence~\cite[Results C06 and C08--C09]{mg-aft}.
+Containment in the prescribed kernel means that the corresponding
+field contains \(E\), and the quotient maps are exactly restrictions
+in those towers by \mgSee{045}.
+\end{proof}
+
+\mgSet{\mgFlag{085}\mgRule Properness and split problems}
+\begin{proposition}[Proper solutions of split problems]
+\label{res:IG06}
+Put \(N=\ker\rho\). A weak solution of any finite embedding problem
+is proper if and only if \(\lambda(N)=A\).
+Suppose \(\pi\) splits and identify \(B=A\rtimes Q\) using a
+homomorphic section. Weak solutions are the maps
+\[
+ \lambda(\gamma)=(z(\gamma),\rho\gamma),\qquad
+ z(\gamma\eta)=z(\gamma)\bigl(\rho\gamma\cdot z(\eta)\bigr),
+\]
+for continuous \(z\colon\Gamma\to A\); \(A\) may be nonabelian
+in this assertion. The restriction \(z|_N\) is a homomorphism,
+and this weak solution is proper exactly when \(z(N)=A\).
+\end{proposition}
+
+\begin{proof}\mgWork{085}
+The image \(H\) of any weak solution maps onto \(Q\).
+The equality \(H\cap A=\lambda(N)\) follows by applying \(\pi\)
+and using \(\pi\lambda=\rho\). If \(H\cap A=A\), then for
+any \(b\in B\) choose \(h\in H\) over \(\pi(b)\) and write
+\(b=(bh^{-1})h\in H\). The converse is immediate.
+For a split problem use \(a\,s(q)\leftrightarrow(a,q)\), with
+inverse coordinates \(q=\pi(b)\), \(a=bs(q)^{-1}\). Conjugation
+by \(s(q)\) acts on the kernel and the homomorphism law for \(s\)
+gives multiplication \((a,q)(b,r)=(a\,s(q)b s(q)^{-1},qr)\).
+All finite coordinate changes are continuous.
+The displayed equation for \(z\) is exactly
+the multiplication condition in the semidirect product. On \(N\),
+the action through \(\rho\) is trivial and \(z\) is the
+restriction of \(\lambda\) with values in \(A\).
+\end{proof}
+
+\mgSet{\mgWork{086}\mgFlag{086}\mgRule Two central embedding problems}
+\begin{example}[A central obstruction and a split weak solution]
+\label{res:IG07}
+Take \(\Gamma=Q=C_2\) and \(\rho\) the identity. The epimorphism
+\(C_4\to C_2\) has no weak solution. Indeed the two possible
+images of the generator both have order four. The lift from the
+normalized set section has \(c(\bar 1,\bar 1)=2\in\{0,2\}\subset C_4\)
+since either odd lift doubles to \(2\). The extension is central.
+For a normalized cochain \(z\) with values in this trivial-action
+kernel, \(\delta z(\bar 1,\bar 1)=2z(\bar 1)=0\). Thus the
+factor set represents a nonzero obstruction in the notation of
+Theorem~\ref{res:IG04}. In comparison, projection
+\(C_2\times C_2\to C_2\) admits the section in the first
+factor. Its embedding problem has weak solutions, and
+Proposition~\ref{res:IG06} rules out a proper one since \(N=1\).
+\end{example}
+
+\mgSet{\mgFlag{087}\mgRule Embedding problems over a finite field}
+\begin{proposition}[Finite-field embedding problems]
+\label{res:IG08}
+Every finite embedding problem for the absolute Galois group of
+a finite field has a weak solution. It has a proper solution
+exactly when \(B\) is cyclic.
+\end{proposition}
+
+\begin{proof}\mgWork{087}
+The absolute Galois group is \(\widehat{\mathbb Z}\) with
+arithmetic Frobenius the topological generator
+\cite[Results E04, E06 and E07]{mg-aft}. The element
+\(q=\rho(1)\) therefore generates \(Q\). Any \(b\in\pi^{-1}(q)\)
+of order \(m\) defines a weak lift by reducing
+\(\widehat{\mathbb Z}\) modulo \(m\) and sending \(1\) to \(b\).
+The composite with \(\pi\) agrees with \(\rho\) on the dense
+integer subgroup and hence everywhere. Since the image of
+\(\widehat{\mathbb Z}\) in any finite group is generated by
+the image of \(1\), properness requires \(B\) cyclic.
+
+Conversely, suppose \(B=\langle x\rangle\) has order \(m\) and
+\(Q\) has order \(n\mid m\). We have
+\(q=\pi(x)^a\) for some \(a\) prime to \(n\).
+Choose \(a'\equiv a\pmod n\) and \(a'\equiv1\pmod p\) for
+each prime \(p\mid m\) with \(p\nmid n\), using the Chinese
+remainder construction. Then \(a'\) is prime to \(m\), and
+\(x^{a'}\) is a generator of \(B\) lifting \(q\).
+The resulting lift is onto, including the case of the trivial
+group with reduction modulo one.
+\end{proof}
+
+\section{Specialization at a good point}
+
+Let \(k\) be any field and \(u\) an indeterminate. For a field
+\(\ell\) containing \(k\), write \(v_u\) for the order of a nonzero
+Laurent series over \(\ell\). The leading terms of nonzero
+series multiply, so orders add under multiplication, and the order of
+a sum is at least the lesser order. The residue of a series of
+nonnegative order is its constant term.
+\mgSet{\mgWork{088}\mgFlag{088}\mgRule Specialization and the induced valuation}
+\mgLead{The point and the place.}
+Set the order of zero to \(+\infty\). Call a rational coefficient
+regular at \(a\) when its reduced denominator does not vanish
+there, and specialize \(f(t,X)\) by evaluating the coefficients
+in this subring, leaving \(X\) unchanged. Use the substitution
+\(t\mapsto a+u\) over \(k\) into \(\ell((u))\), with \(u\)
+the power series variable. For a field embedding \(i\) over
+this substitution put \(w(x)=v_u(i(x))\). Its valuation ring
+\(w\ge0\) has maximal ideal \(w>0\) since elements of order
+zero have inverses of order zero. Reduction embeds its residue
+quotient into \(\ell\) by constant coefficient, with precisely
+that ideal as kernel before quotienting. A root match means
+all generic roots have power series images whose reductions
+give a bijection to the specialized roots. Explicitly, the
+inclusion of the power series keeps the coefficients in
+nonnegative degrees and supplies zero coefficients in negative
+degrees. It is injective by coefficient comparison, and a Laurent
+series has nonnegative order precisely when its negative
+coefficients all vanish. Thus the power series representative
+used for reduction is unique.
+\mgSet{\mgFlag{089}\mgRule Lifting a simple root}
+\begin{lemma}[Simple-root lifting in power series]
+\label{res:IG09}
+If \(f\in k[[u]][X]\), \(\ell/k\) is a field extension, and
+\(r\in\ell\) is a simple root of the reduction \(\overline f\),
+there is exactly one \(\alpha\in\ell[[u]]\) with
+\(\alpha(0)=r\) and \(f(\alpha)=0\).
+\end{lemma}
+
+\begin{proof}\mgWork{089}
+Begin with \(\alpha_1=r\), which solves the equation modulo \(u\).
+Given a polynomial \(\alpha_j\equiv r\pmod u\) with
+\(f(\alpha_j)\equiv0\pmod{u^j}\) for \(j\geq1\),
+every extension of its coefficients through degree \(j\) has
+the form \(\alpha_j+b u^j\) modulo \(u^{j+1}\).
+Expansion gives
+\[
+ f(\alpha_j+b u^j)\equiv f(\alpha_j)+b u^j\overline f'(r)
+          \pmod{u^{j+1}},
+\]
+since \(2j\geq j+1\). The coefficient \(b\in\ell\) that kills the
+degree-\(j\) term is unique because \(\overline f'(r)\ne0\).
+The successive coefficients define a series \(\alpha\).
+Its evaluation in \(f\) is zero modulo every \(u^j\), so it
+is zero. The same coefficient recursion proves uniqueness.
+\end{proof}
+
+\mgSet{\mgFlag{091}\mgRule Matching generic and specialized roots\\*\mgFlag{092}\mgRule The decomposition subgroup\\*\mgFlag{093}\mgRule Conjugacy of the specialization map}
+\begin{theorem}[Good specialization as a decomposition subgroup]
+\label{res:IG10}
+Let \(f(t,X)\in k(t)[X]\) be monic, with coefficients regular at
+\(t=a\in k\), and assume \(f(a,X)\) is separable. Let \(L\) be a
+splitting field over \(k(t)\) and \(\ell\) a splitting field of
+\(f(a,X)\) over \(k\). There is an embedding
+\(L\hookrightarrow\ell((u))\) extending \(t\mapsto a+u\)
+which matches the generic roots with their distinct reductions.
+For the valuation \(w\) induced by \(v_u\), its residue field is
+\(\ell\), its value group is \(\mathbb Z\) with \(w(t-a)=1\),
+and the map
+\[
+ \{\sigma\in\operatorname{Gal}(L/k(t)):
+           w(\sigma x)=w(x)\ \text{for every }x\in L^\times\}
+       \longrightarrow \operatorname{Gal}(\ell/k)
+\]
+given by reduction is an isomorphism. In particular the subgroup
+stabilizing \(w\) has trivial inertia kernel, and the specialized
+Galois group embeds into the generic Galois group up to conjugacy.
+\end{theorem}
+
+\begin{proof}
+\mgSet{\mgWork{090}\mgFlag{090}\mgRule Translated coefficients}
+Substitution on \(k[t]\) is translation followed by inclusion
+in the series ring. Translation is invertible on polynomials,
+so the map extends injectively to fractions, fixes \(k\) and
+takes \(t-a\) to \(u\). For \(P/Q\) with \(Q(a)\ne0\), the
+denominator becomes invertible in \(k[[u]]\) by coefficient
+recursion. Thus the resulting series has constant term
+\(P(a)/Q(a)\), independently of the presentation. Such fractions
+form a subring and agree with the reduced-denominator criterion
+since the reduced denominator divides \(Q\). Lifting each
+coefficient gives a polynomial in \(X\) over \(k[[u]]\), with
+the prescribed Laurent image and reduction, retaining the leading
+unit \(1\) and the degree. These constructions commute with
+every further extension of coefficient fields. Indeed a
+coefficient map respects addition and the finite convolution
+at each Laurent degree, sends \(a+u\) to \(a+u\), and sends
+the inverse of a regular denominator to the inverse of its
+image. Apply this equality to each coefficient in \(X\).
+%
+%
+%
+\mgWork{091}By Lemma~\ref{res:IG09}, each root of \(f(a,X)\) lifts to a root
+of \(f(a+u,X)\) in \(\ell[[u]]\). The lifted roots are distinct
+by their reductions. Since the polynomial is monic of unchanged
+degree, the lifts are all of its roots. They generate a splitting
+field over the embedded \(k(t)\); uniqueness of the splitting field
+gives the required embedding. The degree count proves generic
+separability, including the constant monic case with no roots.
+Write \(L\) for its image.
+
+\mgWork{092}The residue field of \(L\) lies in \(\ell\) and contains every
+specialized root, so equals \(\ell\). The value group lies in
+\(\mathbb Z\) and contains \(1=w(t-a)\), hence all integer
+powers of the uniformizer realize every integer value. An automorphism preserving
+\(w\) preserves the ring of nonnegative order and its maximal
+ideal, as does its inverse, so reduction is a group homomorphism
+into the automorphisms of the residue field over \(k\).
+If such an automorphism induces the identity, it
+fixes the reduction of each lifted root. The reductions are distinct,
+and the automorphism permutes these roots, so it fixes all of them
+and is the identity. For surjectivity, extend any
+\(\tau\in\operatorname{Gal}(\ell/k)\) coefficientwise to
+\(\ell((u))\), fixing \(u\). This automorphism preserves order.
+It takes the lift of \(r\) to the lift of \(\tau(r)\) by uniqueness,
+and hence preserves \(L\). Its restriction induces \(\tau\) on
+the residue field.
+
+\mgWork{093}Finally, a different embedding into
+\(\ell((u))\) over the same \(t\mapsto a+u\) has the same image,
+since its roots must be the same full set of lifted roots.
+Thus it changes the induced valuation by an automorphism of \(L\),
+which conjugates the displayed subgroup. In detail, if
+\(j=i\circ\sigma\), then \(w_j=w_i\circ\sigma\), and hence
+\(\sigma D_j\sigma^{-1}=D_i\) for the two decomposition
+groups.
+\end{proof}
+
+\mgSet{\mgFlag{094}\mgRule Specializing a tower}
+\begin{corollary}[Specialization in a tower]
+\label{res:IG11}
+In Theorem~\ref{res:IG10}, let \(L_0\subseteq L\) be a splitting
+field over \(k(t)\) of another monic polynomial \(f_0(t,X)\)
+regular at \(a\) with separable reduction. Under the valuation
+induced from \(L\), the residue field \(\ell_0\) of \(L_0\) is
+the splitting field of \(f_0(a,X)\) inside \(\ell\).
+Under the decomposition group isomorphisms of
+Theorem~\ref{res:IG10}, restriction from the subgroup for \(L\)
+to the subgroup for \(L_0\) is exactly the surjective map
+\(\operatorname{Gal}(\ell/k)\to\operatorname{Gal}(\ell_0/k)\).
+\end{corollary}
+
+\begin{proof}\mgWork{094}
+Every root of \(f_0(a+u,X)\) in \(L_0\) is integral for the
+series valuation. If a root had negative order, its leading monic
+term in the polynomial equation would have strictly lower order
+than each of the other terms, which cannot sum to zero.
+Reducing the monic factorization gives all the roots of \(f_0(a,X)\)
+in \(\ell\), and they are distinct by separability. Let \(\ell_0\)
+be the field they generate. The same roots lift in
+\(\ell_0[[u]]\) by Lemma~\ref{res:IG09}, and uniqueness of the
+lifts inside \(\ell[[u]]\) identifies these with the original
+roots. Consequently \(L_0\) embeds into \(\ell_0((u))\), and its
+residue field is exactly \(\ell_0\). Reduction commutes with
+restriction to \(L_0\). The residue restriction is surjective
+by finite Galois restriction, and the two vertical identifications
+are those of Theorem~\ref{res:IG10}.
+\end{proof}
+
+\section{Regular realizations and arithmetic examples}
+
+A finite Galois realization \(L/k(t)\) is called regular over
+\(k\) when \(k\) is algebraically closed in \(L\): every element
+of \(L\) algebraic over \(k\) lies in \(k\).
+Here the finite extension of \(k(t)\) is separable already.
+The criterion below works over imperfect fields as well.
+
+\mgSet{\mgFlag{095}\mgRule Intersecting with the constant extension\\*\mgFlag{096}\mgRule Regularity and the geometric group}
+\begin{proposition}[Regularity and the geometric group]
+\label{res:IG12}
+For a finite Galois extension \(L/k(t)\), work in a common algebraic
+closure of \(k(t)\) and write \(\overline k\) for its algebraic
+closure of constants. Restriction embeds
+\(\operatorname{Gal}(L\overline k(t)/\overline k(t))\) into
+\(\operatorname{Gal}(L/k(t))\). It is onto exactly when \(L/k(t)\)
+is regular over \(k\).
+\end{proposition}
+
+\begin{proof}\mgWork{096}
+Let \(M=L\cap\overline k(t)\). Restriction identifies the geometric
+group with \(\operatorname{Gal}(L/M)\) by Galois base change
+\cite[Result C10]{mg-aft}. We show \(M=C(t)\) for a finite
+extension \(C/k\) inside \(L\cap\overline k\).
+
+\mgWork{095}In characteristic \(p>0\), each member of \(\overline k(t)\)
+has some \(p\)-power in \(k^{\mathrm{s}}(t)\): take an exponent
+making all its finitely many algebraic coefficients separable over
+\(k\). For an algebraic constant \(\beta\), write its monic minimal
+polynomial as \(g(X^{p^r})\) with \(g'\ne0\) by collecting successive
+\(p\)-th powers in the exponents. Irreducibility of \(g\) follows
+from that of the original polynomial, so \(\beta^{p^r}\) is
+separable. Any \(x\in M\) is separable over \(k(t)\), and hence
+separable over \(k^{\mathrm{s}}(t)\), since its minimal polynomial
+over the larger field divides a separable polynomial. It is also
+purely inseparable over \(k^{\mathrm{s}}(t)\), so it belongs there.
+In characteristic zero \(k^{\mathrm{s}}=\overline k\) already.
+Since \(M/k(t)\) is finite, its finitely many generators have
+their coefficients in some finite Galois extension \(k'/k\)
+inside \(k^{\mathrm{s}}\), using Result F03 of
+\cite{mg-aft}.
+
+The extension \(k'(t)/k(t)\) has group \(\operatorname{Gal}(k'/k)\)
+acting on coefficients. Indeed any constant basis over \(k\)
+remains independent over \(k(t)\) by clearing denominators and
+comparing powers of \(t\). The resulting span over \(k(t)\)
+is a finite-dimensional domain containing \(k'\) and \(k(t)\).
+Multiplication by a nonzero element is injective and hence
+surjective, so this span is a field and equals \(k'(t)\).
+Thus the coefficient actions already supply as many automorphisms
+as the extension degree. Let \(H\) be the subgroup fixing \(M\),
+and put \(C=(k')^H\). Then \(C(t)\subseteq M\); the same
+basis argument gives \([k'(t):C(t)]=[k':C]=|H|\), which is
+also \([k'(t):M]\) by finite Galois correspondence. Hence
+\(M=C(t)\), with \(C\subseteq L\cap\overline k\).
+Every element of \(L\cap\overline k\) thus belongs to \(C(t)\)
+and is constant there. Clearing its denominator and comparing
+coefficients over \(\overline k\) shows it belongs to \(C\).
+Hence \(C=L\cap\overline k\) is finite over \(k\).
+If \(L\cap\overline k=k\), this forces \(M=k(t)\).
+Conversely if \(M=k(t)\), an algebraic constant in \(L\) is
+a constant rational function in \(k(t)\), thus lies in \(k\)
+by comparison of coefficients after clearing the denominator.
+\end{proof}
+
+\mgSet{\mgFlag{098}\mgRule The geometric cubic\\*\mgFlag{100}\mgRule A regular cubic with full fibres}
+\begin{theorem}[A regular \(S_3\)-family over \(\mathbb Q\)]
+\label{res:IG13}
+The splitting field of \(X^3-X-t\) over \(\mathbb Q(t)\)
+is regular over \(\mathbb Q\) with group \(S_3\).
+Every odd integer \(a\) gives a good specialization with
+Galois group \(S_3\) over \(\mathbb Q\).
+\end{theorem}
+
+\begin{proof}\leavevmode\mgWork{098}\ignorespaces 
+There is no root in \(\overline{\mathbb Q}(t)\).
+For a putative root \(P(t)/Q(t)\) in lowest terms, the equation
+\(P^3-PQ^2=tQ^3\) forces \(Q\mid P^3\) in
+\(\overline{\mathbb Q}[t]\). Thus \(Q\) is constant, and
+a nonconstant polynomial \(h\) with \(h^3-h=t\) is impossible
+by degree. A reducible cubic over a field would have a root.
+
+\mgSet{\mgFlag{097}\mgRule The sign test for a cubic}
+For a monic cubic with roots \(r_1,r_2,r_3\) counted with multiplicity,
+a square root of its discriminant is
+\(d=\prod_{i<j}(r_i-r_j)\). Permuting the roots acts on \(d\)
+by the sign. For \(f=X^3-X-t\) one has
+\[
+ d^2=-\prod_i f'(r_i)
+     =-27f(b)f(-b)=4-27t^2,\qquad b^2=1/3 .
+\]
+The first equality follows by taking each ordered pair of
+distinct indices in the derivative product; the second follows
+from \(f'(X)=3(X-b)(X+b)\). The displayed polynomial is
+nonzero, so the cubic is separable, and it has two distinct
+simple zeros in \(\overline{\mathbb Q}\), so it is no square
+in \(\overline{\mathbb Q}(t)\).
+
+\mgWork{097}For an irreducible separable
+cubic in characteristic zero, its Galois group is a transitive
+subgroup of \(S_3\). Indeed the embeddings carrying one root
+to another extend to automorphisms of the splitting field and
+the roots generate it. The order is divisible by three and it
+lies in \(A_3\) exactly when \(d\) lies in the ground field.
+Indeed this is the fixed-field criterion for \(d\), and
+\(d^2\) is a square in the ground field exactly when \(d\) is
+in it. Thus a nonsquare discriminant gives even order and
+therefore order six. In the square case the transitive
+subgroup lies in \(A_3\), and its order is divisible by three,
+so it is all of \(A_3\).
+\mgWork{100}The compositum with \(\overline{\mathbb Q}(t)\) is generated
+by the very same roots and so is a splitting field over the
+larger base. This proves that the geometric group is \(S_3\).
+The arithmetic
+group also acts faithfully on the three roots and contains the
+geometric group. Regularity follows by Proposition~\ref{res:IG12}.
+
+\mgSet{\mgWork{099}\mgFlag{099}\mgRule Odd integral fibres}
+If \(a\) is odd, the specialization \(X^3-X-a\) reduces to
+\(X^3+X+1\) modulo \(2\), which has neither \(0\) nor \(1\)
+as a root. A rational root of a monic integer cubic is an
+integer, as its denominator in lowest terms divides the cube
+of its numerator. There is no such root here. Its discriminant
+\(4-27a^2\) is negative, so it is nonzero and nonsquare over
+\(\mathbb Q\). The same transitivity and sign argument gives
+group \(S_3\). Theorem~\ref{res:IG10} identifies this specialized
+group with the full generic group, since coefficients are
+polynomial and every root match gives a subgroup of order six.
+\end{proof}
+
+\mgSet{\mgWork{101}\mgFlag{101}\mgRule A cyclic radical family\\*\mgFlag{102}\mgRule Prime fibres of a quadratic\\*\mgFlag{103}\mgRule Regularity of the radical family}
+\begin{example}[A regular cyclic family]
+\label{res:IG14}
+Let \(n\geq2\) be invertible in \(k\), and suppose \(k\) contains a
+primitive \(n\)-th root of unity \(\zeta\). The
+splitting field of \(X^n-t\) over \(k(t)\) is a regular realization
+of \(C_n\). The exponent of the factor \(t\) in a rational
+function, with poles counted negatively, is additive under
+multiplication. Hence \(t^i\) can be an \(n\)-th power in \(k(t)\)
+only if \(n\mid i\), and the class of \(t\) has order \(n\).
+Kummer duality (Theorem~\ref{res:GH07}) gives the cyclic group.
+For clarity, the polynomial is irreducible for every field
+and \(n\ge2\), without either extra hypothesis. By Gauss's lemma
+a proper monic factorization over \(k(t)\) descends to \(k[t]\).
+Modulo \(t\) both monic factors are positive powers of \(X\), so
+their constant terms would have product divisible by \(t^2\).
+When \(n\) is invertible the derivative \(nX^{n-1}\) has no
+common root with the polynomial. Under the stated root-of-unity
+hypothesis the argument applies over any field extension of
+\(k\), since the order of \(\zeta\) is preserved by an embedding.
+\mgWork{103}The compositum after extending constants is again generated
+by the same roots and is the geometric splitting field. The
+same exponent argument over \(\overline k(t)\) gives the
+full geometric group, so regularity follows from
+Proposition~\ref{res:IG12}. In every degree the coefficients
+are regular at all \(a\in k\) and the specialization is
+\(X^n-a\).
+
+\mgWork{102}For instance \(n=2\) over \(\mathbb Q\) gives full group at each positive prime \(t=p\),
+including \(2\). Indeed the coefficients are regular there and
+\(X^2-p\) has distinct roots. The exponent at \(p\) in any
+nonzero rational square is even, so \(p\) is nonsquare and the
+specialized group has order two. By Theorem~\ref{res:IG10}
+its decomposition subgroup is the whole generic group.
+%
+%
+\end{example}
+
+\mgSet{\mgFlag{104}\mgRule Primes for a cyclic factor}
+\begin{lemma}[Fresh primes for prescribed cyclic factors]
+\label{res:IG15}
+Given \(n\geq2\) and a finite set of primes, there is a prime
+\(p\) outside the set with \(n\mid p-1\).
+\end{lemma}
+
+\begin{proof}\mgWork{104}
+Use the monic integral cyclotomic polynomials and their product
+formula from \cite[Result K07.15.cyclotomic\_polynomials]{mg-d07}.
+In that formula \(\Phi_1(0)=-1\); evaluation at zero and induction
+on \(n\) give \(\Phi_n(0)=1\) for \(n>1\).
+Choose an integer \(b\geq3\) divisible by \(n\) and all the
+excluded primes. Since each primitive complex \(n\)-th root
+\(\xi\) has modulus \(1\), each factor \(|b-\xi|\) is at least
+\(b-1\). Thus \(|\Phi_n(b)|>1\). Choose a prime divisor \(p\)
+of \(\Phi_n(b)\); it does not divide \(b\), since
+\(\Phi_n(b)\equiv 1\) modulo every prime dividing \(b\).
+In particular \(p\nmid n\). Modulo \(p\) the polynomial
+\(X^n-1\) has no repeated root, since its derivative is
+\(nX^{n-1}\). The factors \(\Phi_d\) for \(d\mid n\) therefore
+have disjoint root sets. The class of \(b\) has \(n\)-th power
+one; if its order were \(d<n\) with \(d\mid n\), it would
+also be a root of a factor of \(X^d-1\), a contradiction.
+Hence it has order \(n\) in \(\mathbb F_p^\times\), and
+\(n\mid p-1\).
+\end{proof}
+
+\mgSet{\mgFlag{105}\mgRule Disjoint cyclotomic realizations\\*\mgFlag{106}\mgRule Avoiding a prescribed extension}
+\begin{theorem}[Abelian realizations disjoint from a prescribed field]
+\label{res:IG16}
+Every finite abelian group \(A\) occurs as a Galois group over
+\(\mathbb Q\). More precisely, for any finite Galois extension
+\(E/\mathbb Q\) there is a finite Galois extension \(F/\mathbb Q\)
+with group \(A\) and \(F\cap E=\mathbb Q\). Consequently the
+split embedding problem
+\[
+   A\times\operatorname{Gal}(E/\mathbb Q)
+             \longrightarrow \operatorname{Gal}(E/\mathbb Q)
+\]
+over the restriction to \(E\) has a proper solution through \(EF\).
+\end{theorem}
+
+\begin{proof}\mgWork{105}
+Write \(A=\prod_{i=1}^r C_{n_i}\) with \(n_i\geq2\),
+using \cite[Result K07.07.invariant\_factor\_existence]{mg-d07}.
+Work in the chosen separable closure. The case \(r=0\) takes
+\(F=\mathbb Q\) and every \(F_j=\mathbb Q\). Choose any positive
+number \(s\) of disjoint prime lists \(p_{j,i}\), with
+\(n_i\mid p_{j,i}-1\), by Lemma~\ref{res:IG15}. For \(s=0\)
+take the empty family.
+Let \(m\) be the product of all selected primes. The cyclotomic
+group of \(\mathbb Q(\zeta_m)\) is
+\((\mathbb Z/m\mathbb Z)^\times\) by
+\cite[Result K07.15.cyclotomic\_galois]{mg-d07}.
+By the Chinese remainder isomorphism it is the product of
+the groups \(\mathbb F_{p_{j,i}}^\times\), each cyclic of
+order \(p_{j,i}-1\) by
+\cite[Result K07.13.multiplicative\_cyclic]{mg-d07}.
+For list \(j\), project to its factors and take their respective
+quotients of order \(n_i\), giving a surjection onto a copy
+of \(A\). The fixed field \(F_j\) of its kernel is Galois
+with group \(A\). For two distinct lists the joint map onto
+\(A\times A\) is surjective; thus
+\([F_jF_h:\mathbb Q]=|A|^2\) for \(j\ne h\), by the
+fixed-field correspondence. Galois base change
+\cite[Result C10]{mg-aft} now gives \(F_j\cap F_h=\mathbb Q\).
+
+\mgWork{106}The finite Galois extension \(E/\mathbb Q\) has only finitely
+many intermediate fields, since its Galois group has finitely
+many subgroups. Take \(s\) greater than this number. If all
+intersections \(F_j\cap E\) were nontrivial over \(\mathbb Q\),
+they would be pairwise different because the \(F_j\) have
+trivial pairwise intersection. This is impossible, so some
+\(F=F_j\) has \(F\cap E=\mathbb Q\). Restriction from
+\(\operatorname{Gal}(EF/\mathbb Q)\) to the product for \(F\)
+and \(E\) is injective since the two fields generate \(EF\);
+it is surjective by the degree formula from Result C10.
+The resulting isomorphism has second projection equal to
+restriction to \(E\). Proposition~\ref{res:IG02} gives the
+proper solution.
+\end{proof}

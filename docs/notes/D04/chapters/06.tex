@@ -1,0 +1,378 @@
+\chapter{Multiple Riemann integrals and iterated integration}
+\label{ch:d04-06}
+\source{SPI, Chapter 3, Theorems 3-1--3-10, and Addenda 2 (printed pp. 145--146); HUB, Theorem 4.5.10 and Appendix A.17.}
+
+Throughout this chapter dimensions are positive integers unless explicitly stated otherwise. The integrals constructed here are Riemann integrals. A null set will mean a set admitting arbitrarily small countable box covers; this definition does not presuppose a measure integral.
+
+\section{Boxes, Darboux sums, and tags}
+\family{K04.06.01}\family{K04.06.02}
+\par\Needspace{5\baselineskip}
+\begin{definition}\label{d04:06:boxes}\mgFlag{070}\mgRule \mgWork{070}
+A box is $Q=\prod_{i=1}^n[a_i,b_i]$, $a_i\leq b_i$, with content $|Q|=\prod_i(b_i-a_i)$. A grid partition is obtained by finitely partitioning each coordinate interval; its cells are the resulting closed boxes and its mesh is the largest cell diameter. Different cells meet on faces. A tagged sum for a bounded $f:Q\to\R$ is
+\[
+ S(f,P,\xi)=\sum_{C\in P}f(\xi_C)|C|,\qquad \xi_C\in C.
+\]
+Write $m_C=\inf_C f$, $M_C=\sup_C f$ and
+$L(f,P)=\sum_C m_C|C|$, $U(f,P)=\sum_C M_C|C|$.
+The lower and upper integrals are $\underline{\int}_Q f=\sup_P L(f,P)$ and $\overline{\int}_Qf=\inf_P U(f,P)$. Equality defines integrability and the common value $\int_Q f$.
+On a degenerate box all sums and integrals of bounded functions
+are zero. Even for an unbounded function the empty sums and their
+extremal values are zero, though our definition of integrability
+still requires boundedness. In dimension zero the sole box is the point $\R^0$, its content is the empty product $1$, and integration is evaluation; subsequent positive-dimensional null-set assertions are not assertions about this point.
+Use strictly increasing division points along each positive side
+and a single point on a collapsed side. A collapsed side therefore
+leaves no cells. Both the empty sum and the empty mesh are zero.
+In dimension zero there is one cell, the empty tuple. On a
+nondegenerate box with $n>0$, cutting each side into $N\ge1$ equal
+parts gives mesh $\norm{b-a}/N$. In dimension one the map
+$t\leftrightarrow(t)$ and its inverse carry partitions and tags to
+one another. Each diameter is the interval length, and ranges on
+corresponding cells are equal. Thus every lower, upper and tagged
+sum, both extremal integrals and the mesh limit agree with D03,
+including the zero integral when the endpoints coincide.
+\end{definition}
+
+\begin{theorem}[Equivalent integral criteria]\label{d04:06:criteria} {\small\sffamily\color{MGgreen}\mgSee{070}.}\enspace
+For bounded $f$ on a nondegenerate box, the following are equivalent: Darboux integrability; for every $\eps>0$ some grid has $U-L<\eps$; and existence of a number $I$ such that for every $\eps>0$ there is a $\delta>0$ for which every grid of mesh less than $\delta$ and every choice of tags give $|S-I|<\eps$. In the last condition $I=\int_Q f$.
+\end{theorem}
+\begin{proof}
+Refinement increases lower sums and decreases upper sums: split each old cell and use $m_C\leq m_{C'}\leq M_{C'}\leq M_C$ and additivity of products of interval lengths. Any two grids have a common refinement, so every lower sum is at most every upper sum. Completeness of $\R$ gives the lower and upper integrals, and a common refinement proves their equality equivalent to arbitrarily small gaps.
+
+Fix a grid $P_0$ with gap less than $\eps/2$ and put $|f|\leq M$. For any other grid of mesh $\delta$, call a cell bad if it crosses an internal coordinate face of $P_0$. The union of bad cells is contained in the $\delta$ neighborhood of the finite union of those faces. Its total cell content tends to zero with $\delta$: a face $x_i=c$ inside $Q$ contributes at most $2\delta\prod_{j\ne i}(b_j-a_j)$, with harmless enlargement at the exterior faces. All other cells lie in a $P_0$ cell. Refine by $P_0$ and keep the original tag on every uncut cell. The change of a tagged sum under this refinement has absolute value at most $2M$ times the total bad content. The refined sum lies between $L(f,P_0)$ and $U(f,P_0)$. The Darboux integral lies between the same bounds. For sufficiently fine mesh the change is less than $\eps/2$, hence the original sum differs from the integral by less than $\eps$.
+
+Conversely choose a grid of mesh below the asserted threshold. Since there are finitely many cells, tags can be chosen so that its tagged sum is arbitrarily close to its upper sum, and other tags so that it is arbitrarily close to its lower sum (suprema need not be attained). Thus $U-L\leq2\eps$. The gap criterion proves integrability. Taking each of the two
+tag choices arbitrarily close to the corresponding extremum puts
+both $L$ and $U$ within $\eps$ of $I$ in the weak sense. The
+integral between them is therefore $I$.
+\end{proof}
+
+\family{K04.06.03}\family{K04.06.04}
+\mgSet{\mgFlag{071}\mgRule Algebra and estimates for the box integral\\*\mgFlag{072}\mgRule Subdivision, uniform limits and vector values}
+\begin{proposition}[Integral calculus on a box]\label{d04:06:algebra}
+Integrable functions form a real algebra; the integral is linear, preserves order, and satisfies
+\[
+ \left|\int_Q f\right|\leq\int_Q|f|\leq |Q|\sup_Q|f|.
+\]
+A bounded function is integrable on $Q$ if and only if its restrictions to the cells of any fixed grid are integrable; then its integral is the sum of their integrals. Uniform limits of integrable functions are integrable, with convergence of integrals.
+For bounded $f:Q\to\R^k$, coordinatewise integration is equivalent to convergence of vector tagged sums, and $\norm{\int_Q f}\leq\int_Q\norm f$.
+\end{proposition}
+\begin{proof}\mgWork{071}
+For a cell let $\operatorname{osc}_C f=M_C-m_C$. The estimates
+\[
+ \operatorname{osc}_C(f+g)\leq\operatorname{osc}_C f+\operatorname{osc}_C g,
+ \quad\operatorname{osc}_C(fg)\leq\norm f_\infty\operatorname{osc}_C g+\norm g_\infty\operatorname{osc}_C f
+\]
+and $\operatorname{osc}_C|f|\leq\operatorname{osc}_C f$ prove all integrability assertions by common refinements. Constant $c$ gives $c|Q|$ on every grid by multiplying the
+telescoping side sums. Linearity follows by combining tagged sums
+and taking limits, including finite sums by induction. Positivity follows from nonnegative tagged sums; applying it to $-|f|\leq f\leq|f|$ gives the displayed bounds.
+\mgWork{072}If $f$ is integrable, refine any good grid by the fixed grid; the nonnegative Darboux gap on each fixed cell is at most the total gap. Conversely take good grids on the finitely many cells and refine their coordinate cuts to a grid of $Q$. Lower and upper sums add on the fixed cells, proving integrability and additivity. Faces are duplicated only as possible tags; they have zero cell content and the same refinement argument already handles their values. For uniform limits use
+$U(f,P)-L(f,P)\leq U(g,P)-L(g,P)+2|Q|\norm{f-g}_\infty$ and then the integral bound. For vectors finite coordinate convergence is equivalent to norm convergence. The triangle inequality for vector sums gives the norm inequality after taking limits; continuity of the norm and the oscillation estimate make $\norm f$ integrable.
+In the uniform limit argument one approximant at uniform distance
+less than one supplies a bound. For the norm, the reverse triangle
+inequality and the coordinate bound give
+$\operatorname{osc}_C\norm f\le\sum_i\operatorname{osc}_C f_i$.
+Take a common refinement of good grids for the finitely many
+coordinates. A fixed linear map commutes with each tagged sum,
+so continuity gives commutation with the integral. The empty
+coordinate list gives the zero vector when $k=0$.
+\end{proof}
+
+\section{Null sets, oscillation, and Jordan regions}
+\family{K04.06.05}\family{K04.06.06}
+\par\Needspace{5\baselineskip}
+\begin{definition}\label{d04:06:null}\mgFlag{073}\mgRule \mgWork{073}
+A subset of $\R^n$ is null if for every $\eps>0$ a countable
+cover by boxes has total content below $\eps$. It has content
+zero if finite covers suffice. For a countable family its nonnegative total is the supremum of
+finite subsums, possibly infinite. Replacing open boxes by closed
+boxes with the same endpoints retains their costs. Conversely start with closed boxes costing less
+than $\eps/2$ and enlarge each box $j\ge1$ to an open one for
+less than $\eps 2^{-j-1}$ extra, using continuity of the product
+of the side lengths. In dimension zero every cover of the point
+costs at least one. The oscillation of bounded $f:Q\to\R$ at
+$x\in Q$ is
+\[
+ \omega_f(x)=\inf_{r>0}\sup\{|f(y)-f(z)|:y,z\in Q\cap B(x,r)\}.
+\]
+\end{definition}
+
+\begin{lemma}[Elementary cover facts]\label{d04:06:cover-facts} {\small\sffamily\color{MGgreen}\mgSee{073}.}\enspace
+Countable unions of null sets are null. Compact null sets have content zero. Finite unions of coordinate faces in a bounded box have content zero. A nondegenerate box is not null. A set of content zero has closure of content zero; bounded null sets need not have content zero.
+\end{lemma}
+\begin{proof}
+Cover the $j$th null set with total content less than $\eps2^{-j}$ and enumerate all boxes. An open cover of a compact null set has a finite subcover, with the same upper bound for total content. A face is covered by a slab of arbitrarily small thickness; finitely many such slabs suffice.
+For a finite cover of a box by boxes, insert all endpoints in one grid, clipping to the covered box. Each open grid cell is in at least one covering box; sum cell contents to obtain $|Q|\leq\sum|Q_j|$. A countable open cover of a compact box has a finite subcover, so a countable cover cannot have sum less than $|Q|$ either (first enlarge with arbitrarily small additional content). Finite closed box covers also cover the closure. Finally $\Q\cap[0,1]$ is countable and null, but any finite closed interval cover covers its closure $[0,1]$ and has total length at least $1$. This proves the last distinction.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Riemann's discontinuity criterion]\label{d04:06:riemann-criterion}\mgFlag{074}\mgRule
+A bounded $f:Q\to\R$ is integrable if and only if its relative discontinuity set is null.
+\end{theorem}
+\begin{proof}\mgWork{074}
+On a collapsed box every bounded function is integrable and its
+discontinuities lie in a box of content zero. In dimension zero
+the only point is isolated and integration is evaluation. Otherwise
+continuity at $x$ gives a ball on which all values are within
+$\eps/3$ of $f(x)$, hence oscillation zero as $\eps$ varies.
+Conversely, in a ball of oscillation below $\eps$ fix one argument
+at $x$ to get continuity.
+The set $D_\eta=\{x\in Q:\omega_f(x)\geq\eta\}$ is closed in $Q$: an oscillation bound on a ball persists on smaller balls about nearby points. It is compact, and the discontinuity set is $\bigcup_{k\geq1}D_{1/k}$.
+
+Suppose $f$ is integrable. Choose a grid with gap less than $\eta\eps$. Away from its faces, any point of $D_\eta$ is in the interior of a cell with oscillation at least $\eta$. Such cells have total content at most $(U-L)/\eta<\eps$. Cover all grid faces by boxes of total content less than $\eps$. These two finite collections cover $D_\eta$, proving it has content zero. Notice that a cell merely touching $D_\eta$ at its boundary need not have oscillation at least $\eta$; the separate face cover is essential. This is the repair in Spivak's Addenda.
+
+Conversely suppose the discontinuity set is null and $|f|\leq M$. Fix $\eta,\delta>0$. Cover the compact set $D_\eta$ by finitely many open boxes of total content less than $\delta$. Consider all relative open balls on which the oscillation of
+$f$ is less than $\eta$. These neighborhoods and the boxes cover $Q$. A finite subcover has a Lebesgue number: if none existed, a sequence of subsets with diameters tending to zero and lying in no member would have points converging in $Q$, contradicting openness of a member containing that limit. A sufficiently fine grid therefore has each cell either inside one covering box or in one small-oscillation neighborhood. Assign ambiguous cells in either way. Inserting all cell and covering box faces into one common
+grid counts each assigned cell interior once and every such piece
+at least once among the covering boxes, as in \cref{d04:06:cover-facts}.
+Thus the total content of cells assigned to the boxes is at most their summed contents, less than $\delta$. Hence
+\[
+ U(f,P)-L(f,P)\leq 2M\delta+\eta|Q|.
+\]
+Letting both parameters tend to zero proves integrability.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Continuity and changes on exceptional sets]\label{d04:06:exceptions}\mgFlag{075}\mgRule
+Continuous functions on a box are integrable. If two bounded integrable functions agree off a null set, their integrals agree. If a bounded function vanishes off a set of content zero, it is integrable with integral zero. Replacing values on a null set alone does not guarantee preservation of integrability.
+\end{corollary}
+\begin{proof}\mgWork{075}
+The first assertion follows from the criterion. For the second let $h=f-g$. The complement of a null set is dense in every nonempty open box, since such a box is not null. Thus every cell has $\inf h\leq0\leq\sup h$. Integrability forces $\int h=0$. In the third assertion the closure of the exceptional set has content zero; cover it by small open boxes and take a sufficiently fine grid whose cells meeting the closure lie in that cover. More precisely, take the open boxes together with the
+complement of the closure and use a Lebesgue number. Cells meeting
+the closure lie individually in one box, and their total content
+is bounded by the covering cost. Upper sums of $|h|$ tend to zero.
+Applying this to a bounded difference shows that bounded changes
+on a set of content zero preserve integrability and the integral. For the last assertion change the zero function on $\Q\cap[0,1]$ to $1$ there: its indicator has oscillation $1$ everywhere.
+\end{proof}
+
+\family{K04.06.07}\family{K04.06.08}
+\par\Needspace{5\baselineskip}
+\begin{definition}\label{d04:06:jordan}\mgFlag{076}\mgRule \mgWork{076}
+A bounded set $E\subset\R^n$ is Jordan measurable if its indicator, extended by zero to a box containing $\cl E$ in its interior, is Riemann integrable. Its volume is $\vol(E)=\int\mathbf1_E$. For bounded $f:E\to\R$, $\int_Ef$ means the integral of its zero extension, when this extension is integrable. The same definition applies to any function on an open set having bounded support, provided its zero extension is integrable; the open set itself need not be Jordan measurable.
+On an open domain the support is the relative closure of the
+nonzero set. Compact support means that this closure is a compact subset of the domain.
+The nonzero set of the ambient zero extension has the same
+ambient closure as the relative support. For bounded sets an
+enclosing box always exists by taking large coordinate bounds,
+and containment conversely implies boundedness. For total notation
+the formal model chooses an enclosing box when one exists,
+otherwise the box with both endpoints zero. It uses the lower
+integral of the indicator or zero extension there, even before
+integrability has been established. Only the indicated hypotheses
+give these symbols their integral meanings.
+\end{definition}
+
+\begin{proposition}[Boundary and extension tests]\label{d04:06:region-test} {\small\sffamily\color{MGgreen}\mgSee{076}.}\enspace
+A bounded set $E$ is Jordan measurable exactly when $\partial E$ has content zero. This integral is independent of the enclosing box. Finite unions, nonempty finite intersections, and differences of Jordan sets are Jordan sets, and integrals are finitely additive on disjoint such sets whenever the zero extensions are integrable. If $E$ is Jordan and bounded $f:E\to\R$ is relatively continuous except on a null subset of $E$, its zero extension is integrable. In particular continuous functions on $\cl E$ are integrable over $E$.
+\end{proposition}
+\begin{proof}
+The discontinuities of the indicator, in a box whose interior contains $\cl E$, are exactly $\partial E$: every neighborhood of a boundary point meets $E$ and its complement. This boundary is compact, so the criterion and the compact-null lemma prove the first equivalence. Add a larger enclosing box and subdivide along the old box faces; the integral over added cells is zero, proving independence. Products, sums, and differences of indicators prove the Boolean and additivity assertions using \cref{d04:06:algebra}. A discontinuity of the zero extension lies either in $\partial E$ or at an interior discontinuity of $f$. Their union is null, proving the extension assertion. This is a sufficient condition; integrability of an arbitrary function on an arbitrary subset is always checked on its actual zero extension.
+If $E$ is empty the zero extension is zero. For every Jordan
+set, the integral of one over it is its nonnegative volume, so
+volume too is finitely additive on disjoint families.
+If $E$ has Jordan volume zero and $\abs f\le M$, the zero extension
+lies between $\pm M\mathbf{1}_E$ with both bounding integrals zero.
+For vector values extend by zero coordinatewise. Norms and fixed
+linear maps commute with this extension. Consequently on any bounded region where the vector extension
+is integrable, the norm is integrable, its integral bounds the norm
+of the integral, and a fixed linear map commutes with integration.
+This includes the scalar absolute value bound. Thus on a Jordan region,
+$\norm{\int_E f}\le\int_E\norm f\le M\vol E$ if $\norm f\le M$, $M\ge0$ and the components are integrable. For bounded support use a box
+whose interior contains the closure of the support. Enlarging it
+adds zero integrals after subdivision, without requiring the whole
+domain to be Jordan. In dimension zero the empty set has volume
+and integral zero, and the singleton has volume one with its point
+value as integral.
+\end{proof}
+
+\section{Fubini with lower and upper slice integrals}
+\family{K04.06.09}\family{K04.06.10}
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Darboux Fubini]\label{d04:06:fubini}\mgFlag{077}\mgRule
+Let $A\subset\R^p$, $B\subset\R^q$ be compact boxes and let $f$ be Riemann integrable on $A\times B$. Define, for every $x\in A$,
+\[
+ \ell(x)=\underline{\int}_B f(x,y)\,\dd y,
+ \qquad u(x)=\overline{\int}_B f(x,y)\,\dd y.
+\]
+Both functions are Riemann integrable on $A$ and
+\[
+ \int_A\ell=\int_{A\times B}f=\int_Au.
+\]
+The analogous assertions with the two coordinate blocks interchanged hold. In particular, if every inner slice is integrable, its ordinary integral defines an integrable outer function and gives the product integral.
+\end{theorem}
+\begin{proof}\mgWork{077}
+Identify $(x,y)$ by concatenating the coordinate lists.
+The content of the product is $|A||B|$, and a side collapses exactly
+when one of the factors has a collapsed side. In that case both
+orders give zero, either by the inner or the outer zero integral.
+A zero-dimensional factor imposes just point evaluation.
+If $|f|\le M$ both outer functions are bounded by $M|B|$ in
+absolute value. For grids $P_A,P_B$ write $P=P_A\times P_B$. For $x\in C\in P_A$,
+\[
+ \sum_{D\in P_B}\inf_{C\times D}f\,|D|
+ \leq \ell(x)\leq u(x)\leq
+ \sum_{D\in P_B}\sup_{C\times D}f\,|D|.
+\]
+Take the infimum or supremum over $C$ and sum after multiplying by $|C|$. It follows that
+\[
+ L(f,P)\leq L(\ell,P_A)\leq U(\ell,P_A)\leq U(u,P_A)\leq U(f,P)
+\]
+and also
+$L(f,P)\leq L(\ell,P_A)\leq L(u,P_A)\leq U(u,P_A)\leq U(f,P)$.
+Every grid of the product box is a product of coordinate grids. Choose such grids with $U(f,P)-L(f,P)$ tending to zero. These inequalities prove that the Darboux gaps for both outer functions tend to zero and trap their integrals at $\int f$. Interchanging blocks proves the other order; equality $\ell=u$ pointwise gives the ordinary-slice conclusion.
+\end{proof}
+
+\begin{example}[An exceptional slice]\label{d04:06:bad-slice} {\small\sffamily\color{MGgreen}\mgSee{078}.}\enspace
+On $[0,1]^2$ put $f(x,y)=\mathbf1_{\{0\}}(x)\mathbf1_{\Q}(y)$. Its support is contained in a line of content zero, so $\int f=0$, but its $x=0$ slice is not Riemann integrable. Here $\ell=0$ everywhere whereas $u=\mathbf1_{\{0\}}$. Both outer integrals are zero, exactly as the theorem states. Repeated ordinary integration at every parameter value is therefore a stronger hypothesis than product integrability.
+\end{example}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Size of the exceptional slice set]\label{d04:06:exceptional-slices}\mgFlag{078}\mgRule
+In \cref{d04:06:fubini}, the parameters with a nonintegrable slice form a null set.
+\end{proposition}
+\begin{proof}\mgWork{078}
+If the parameter box is collapsed the bad set already has content
+zero. If only the slice box collapses every bounded slice is integrable.
+In dimension zero for either block use point evaluation.
+The nonnegative integrable function $w=u-\ell$ has integral zero.
+The next estimate applies to every such function. In the collapsed
+case cover the level set by the whole box, and in dimension zero
+the function must vanish. Otherwise proceed as follows. For $\eta>0$ and a grid whose upper sum for $w$ is less than $\eps\eta$, all cells meeting $\{w\geq\eta\}$ have supremum at least $\eta$, so their total content is less than $\eps$. Thus this level set has content zero. Their countable union for $\eta=1/k$ is precisely $\{w>0\}$. This argument proves nullity without a measure-theoretic Fubini theorem. It does not license arbitrary definitions on that null set: such definitions may destroy outer Riemann integrability.
+For instance enumerate the distinct rationals $r_j$ of $[0,1]$,
+$j\ge1$, and put $f(r_j,y)=2^{-j}\mathbf1_{\Q}(y)$ on the square,
+with zero elsewhere. Every finite truncation is supported on finitely
+many vertical lines, and the tails tend uniformly to zero. Thus $f$
+is integrable. The bad parameters are exactly the rationals, since
+each nonzero slice oscillates on every positive-length interval.
+Assigning one as its inner value at every bad parameter would give
+the nonintegrable rational indicator as outer integrand.
+\end{proof}
+
+\family{K04.06.11}\family{K04.06.12}
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Slicing and geometric integrals]\label{d04:06:cavalieri}\mgFlag{079}\mgRule
+Suppose $A\subset\R^{n-1}$ is Jordan and $a,b:\cl A\to\R$ are continuous, $a\leq b$. The bounded region
+$E=\{(x,t):x\in A,\ a(x)\leq t\leq b(x)\}$ is Jordan, and for continuous $f$ on $\cl E$,
+\[
+ \int_E f(x,t)\,\dd(x,t)=\int_A\left(\int_{a(x)}^{b(x)}f(x,t)\,\dd t\right)\dd x.
+\]
+Endpoint inclusion choices have no effect. In particular $\vol(E)=\int_A(b-a)$. If $\rho\geq0$ is integrable on bounded Jordan $E$, its mass, first moments, and center of mass are
+\[
+ m=\int_E\rho,\qquad m_i=\int_E x_i\rho(x)\,\dd x,\qquad c_i=m_i/m\quad(m>0).
+\]
+The moment of inertia about a fixed nonempty affine axis $L$ is $\int_E\dist(x,L)^2\rho(x)\,\dd x$.
+\end{proposition}
+\begin{proof}\mgWork{079}
+For $n=1$ the base is empty or a single point. Apply the
+empty-integral convention or the ordinary interval formula,
+respectively. Changing endpoint inclusion affects only finitely
+many points in this case. In higher dimensions the two bounding
+graphs are negligible by the following argument.
+If a base box has a collapsed side, the graph on it is contained in the product of that box and a bounded closed interval, of content zero. On a nondegenerate compact box a continuous scalar function also has graph of content zero: subdivide its base finely enough that its oscillation on each cell is less than $\eta$, and cover each graph piece by the cell times an interval of length at most $2\eta$; the total content is at most $2\eta$ times the base content. For a compact base $\cl A$ the same argument uses uniform continuity only on that base; cells meeting it have total content bounded by an enclosing box, and each such graph piece has arbitrarily small vertical oscillation. Taking the enclosing box $B$ nondegenerate gives a covering of total content at most $2\eta\vol(B)$, even for a degenerate base. Changing inclusion of the bounding endpoints changes the indicator and any bounded zero extension only on the two graphs, hence leaves the integrals unchanged by \mgSee{075}. Also $\partial A$ times a bounded interval has content zero by multiplying a small cover by that interval. The boundary of $E$ is contained in this latter set together
+with the two graphs. Indeed any limit point projects into $\cl A$
+and its height lies between the two bounds by continuity. Over
+$\Int A$ both inequalities cannot be strict at a boundary point,
+since then a product neighborhood would lie in $E$. This proves
+Jordan measurability. The zero extension of $f$ is continuous except on that boundary. Its slices are continuous on their intervals and zero elsewhere, with at most endpoint jumps. Apply the ordinary-slice corollary of \cref{d04:06:fubini}. The same argument for $f=1$ proves the volume formula. The formal ambient representatives of functions on closures
+are extended by zero elsewhere. A slice box sorts its two heights,
+already ordered where the slice is used. The formal center is
+assigned zero when the mass vanishes. In general multiplying a
+zero extension on a bounded set by a continuous ambient weight
+preserves integrability, by the box product rule.
+The moment integrands are integrable because coordinate and squared-distance functions are continuous and bounded on an enclosing box, and products preserve integrability. These quantities are applications of this integral, not new definitions of integration; for instance $\int_E(x_i-c_i)\rho=0$ follows from linearity.
+\end{proof}
+
+\section{Improper integrals and a measure comparison}
+\family{K04.06.13}
+\par\Needspace{5\baselineskip}
+\begin{definition}\label{d04:06:improper-definition}\mgFlag{080}\mgRule \mgWork{080}
+On an open $\Omega\subset\R^n$, call $f$ locally Riemann integrable if its restriction to each compact box in $\Omega$ is integrable. Let $\mathcal K$ be the compact Jordan subsets of $\Omega$. The restriction of such an $f$ to each $K\in\mathcal K$ is integrable: cover $K$ by the interiors of finitely many closed boxes in $\Omega$, obtain boundedness and a null discontinuity set on their interiors, and apply the zero-extension criterion. Define
+\[
+ \int_\Omega |f|=\sup_{K\in\mathcal K}\int_K|f|\in[0,\infty].
+\]
+When this number is finite we call the integral absolutely convergent. A regular exhaustion is a nested sequence $K_j\in\mathcal K$ with $K_j\subset\Int K_{j+1}$ and $\bigcup_j\Int K_j=\Omega$. Conditional convergence along a specified exhaustion means convergence of $\int_{K_j}f$ without absolute convergence; the exhaustion is part of that assertion.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Absolute convergence and exhaustions]\label{d04:06:absolute-exhaustion}\mgFlag{081}\mgRule  {\small\sffamily\color{MGgreen}\mgSee{080}.}\enspace
+Regular exhaustions exist. For $f\geq0$, the integrals along every regular exhaustion increase to the displayed supremum, possibly infinity. For absolutely convergent $f$, $\int_{K_j}f$ has the same finite limit for every regular exhaustion, denoted $\int_\Omega f$, and
+\[
+ \left|\int_\Omega f-\int_K f\right|\leq
+ \int_\Omega|f|-\int_K|f|\qquad(K\in\mathcal K).
+\]
+\end{theorem}
+\begin{proof}\mgWork{081}
+For each $j$ the compact set $\{x:\norm x\leq j,\ \dist(x,\R^n\setminus\Omega)\geq1/j\}$ can be covered by finitely many closed cubes contained in $\Omega$. Inductively cover it together with the previous chosen union by the interiors of finitely many such cubes. The choices may be made recursively by using the first suitable
+finite list in an enumeration of cubes with rational centers and
+positive rational radii, ordered as finite lists. Such cubes have
+interiors covering the open set by density, and each has boundary
+of content zero. Their finite union is compact Jordan and produces
+a regular exhaustion. For the whole space omit the distance condition. Use the constant empty exhaustion for the empty set. In dimension zero any nonempty case eventually consists of the single point, of absolute mass $\abs{f(0)}$. Every compact subset of $\Omega$ is contained in one exhaustion member by a finite subcover and nestedness. Thus positive exhaustion integrals have the required supremum.
+Write $A=\sup_K\int_K|f|<\infty$. Given $\eps>0$ choose $K$ with $\int_K|f|>A-\eps$. For any $L\supset K$ in $\mathcal K$, finite additivity gives $\int_{L\setminus K}|f|<\eps$. For any two $L,H\supset K$, compare their integrals through $L\cup H$ to obtain $|\int_Lf-\int_Hf|\leq\int_{(L\cup H)\setminus K}|f|<\eps$. This proves a common Cauchy limit along all exhaustions. Comparing $K$ with large exhaustion members containing it and taking limits proves the bound.
+The formal scalar operator takes the common limit if one exists
+and is set to zero otherwise. Existence of an exhaustion makes
+the common limit unique. For locally integrable vector values
+(meaning coordinatewise), set $A=\sup_{K\in\mathcal K}\int_K\norm f$.
+If $A$ is finite each coordinate converges absolutely by
+$\abs{f_i}\le\norm f$, giving a common vector limit $I$.
+For all large $j$, $K\subset K_j$, so
+\[
+ \left\|\int_{K_j} f-\int_K f\right\|
+ \le\int_{K_j}\norm f-\int_K\norm f .
+\]
+Pass to the limit for the precise bound
+$\norm{I-\int_K f}\le A-\int_K\norm f$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Conditional order dependence]\label{d04:06:conditional-order}\mgFlag{082}\mgRule \mgWork{082}
+On $(0,1)^2$ let $f(x,y)=(x^2-y^2)/(x^2+y^2)^2$. Since
+$\partial_y[y/(x^2+y^2)]=f$ and $\partial_x[x/(x^2+y^2)]=-f$,
+the iterated improper integrals are respectively $\pi/4$ and
+$-\pi/4$. The kernel is continuous on the open square and hence locally
+integrable. For each positive outer parameter the inner integrand
+extends continuously to the closed interval. Its integral is
+$1/(1+x^2)$ or $-1/(1+y^2)$ respectively. The resulting outer functions
+also extend continuously to $[0,1]$, so the two separate endpoint
+limits split at $1/2$ agree in sum with the limit of the one-variable outer truncations
+$\int_\delta^{1-\delta}(\pm1)/(1+t^2)\,\dd t$ after the inner
+integral has already been evaluated.
+Integration of the arctangent derivative gives the stated values. Square truncations
+$[\delta,1-\delta]^2$, $0<\delta<1/2$, instead have integral zero by
+variable interchange and antisymmetry. Any strictly decreasing sequence
+$\delta\downarrow0$ gives a regular exhaustion. To test absolute
+convergence, use the compact Jordan regions
+$\delta\le x\le1/2$, $\delta/4\le y\le x/2$, contained in the open
+square. Here $x^2-y^2\ge3x^2/4$ and $(x^2+y^2)^2\le25x^4/16$,
+and the slice length is at least $x/4$. The integral of $\abs f$ is
+therefore at least $(3/25)\int_\delta^{1/2}\dd x/x$, unbounded as
+$\delta\downarrow0$. A sufficient uniform-tail condition for
+interchange appears in \cref{d04:08:improper-interchange}.
+\end{example}
+
+\family{K04.06.14}
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Explicit Riemann--Lebesgue bridge]\label{d04:06:measure-bridge}\mgFlag{083}\mgRule
+Using only the admitted basic Lebesgue measure and dominated/monotone integration foundation, a bounded Riemann-integrable function on a compact box is Lebesgue measurable and integrable, and the two integrals agree. Applying this to the zero extension gives the same conclusion
+for every integrable function on a bounded region. In particular
+Jordan content agrees with Lebesgue measure, by taking indicators. The same agreement holds for absolutely convergent locally Riemann-integrable functions on open sets. This comparison supplies no multivariable change-of-variables theorem.
+\end{proposition}
+\begin{proof}\mgWork{083}
+On a collapsed box the assertion follows at once by completeness
+of the measure, and in dimension zero by evaluation. Otherwise
+choose nested grids $P_j$ with Darboux gaps tending to zero, by refining successive good grids. Let $s_j,t_j$ equal the lower and upper cell values off grid faces, assigning zero on faces, where $|f|\leq M$. They are measurable simple functions; their measure integrals are the Darboux sums, because grid faces have measure zero by their slab covers. Let $Z$ be the countable union of these faces. Off $Z$, $s_j$ increases and $t_j$ decreases. Define their limits $s,t$ there and extend both by zero on $Z$. These are measurable, $s\leq f\leq t$ almost everywhere, and $s_j\to s$, $t_j\to t$ almost everywhere; no convergence of the arbitrarily assigned face values is claimed. Dominated convergence gives $\int(t-s)=0$, so $s=t$ outside a measurable null set. Here Lebesgue measurability means measurability for the completion of
+Borel volume. Indeed a function agreeing almost everywhere with a
+measurable function is measurable for that completion, since the
+preimages of each Borel set differ by a subset of a null set.
+Null-cover sets have measure zero since box volumes agree with measure and countable subadditivity holds. Therefore $f$, equal almost everywhere to $s$, is measurable, and its integral is squeezed between the equal limits of the two Darboux sums. For an absolutely convergent function on an open set, apply the box comparison to its restrictions on each compact Jordan exhaustion member (zero extended), and monotone convergence to $|f|\mathbf1_{K_j}$. Dominated convergence then gives the asserted agreement for $f$ itself.
+For clarity, the extension by zero on the whole open domain is
+measurable before the last two convergence theorems are used. It is
+the pointwise limit of the measurable zero extensions from $K_j$.
+Apply monotone convergence to their norms and use the resulting
+integrable majorant for each component. Changes on exceptional null
+sets are measurable by completeness. A collapsed box has measure
+zero, whereas in dimension zero the measure is unit point mass.
+\end{proof}
+
+%
+
+

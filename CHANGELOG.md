@@ -1,3 +1,9 @@
+# 0.57.0 — Analysis and geometry
+
+- Add [nine volumes](docs/JOINT-057.md) with 531 numbered results and 1,051 supporting targets. Their 4,653 public declarations include 1,384 definitions with value comparisons.
+- Update 42 earlier lecture volumes with portable LaTeX sources and references to Lean declarations.
+- Add interfaces for time derivatives in a Hilbert triple and for Jacobi fields. Keep the prior interfaces available.
+
 # 0.56.0 — Four volumes on analysis and differential equations
 
 - Add [AN-01, AN-05, EQ-01 and EQ-02](docs/ANALYSIS-EQUATIONS.md) covering real and complex analysis, partial and ordinary differential equations.

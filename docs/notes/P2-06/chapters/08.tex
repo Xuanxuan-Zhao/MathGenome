@@ -1,0 +1,389 @@
+\chapter[Brackets, Fixed Points, and Stopping]{Bracketing, Fixed Points, and Certified Stopping}
+
+A small residual and a small error are different quantities. A bracket
+controls the location of a scalar root geometrically. A contraction
+provides a different certificate, in which the residual is divided by a
+positive distance from the limiting contraction factor \(1\). We first
+develop both certificates in exact arithmetic, then specify what must be
+verified when an evaluation is approximate. The scalar bracketing method
+is discussed in \cite[Section~2.1]{persson}, and the fixed-point method in
+\cite[Section~5.2]{stoer} and \cite[Section~4.2]{driscoll}.
+
+\section{Brackets and safeguarded updates}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Root existence in a bracket]\label{p206:W62}\mgFlag{108}\mgRule
+Let \(a<b\) and let \(f\colon[a,b]\to\mathbb R\) be continuous. If
+\(f(a)f(b)\le 0\), there is a root in \([a,b]\). If both endpoint values
+are nonzero and have opposite signs, there is a root in \((a,b)\).
+\end{theorem}
+\begin{proof}\mgWork{108}
+A zero endpoint is already a root. In the remaining case, zero lies
+strictly between the endpoint values, so the intermediate value theorem
+\cite[unit 062]{d03} gives a root
+strictly between the endpoints. For example, \(x(x^2-1)\) takes values \(-6\) and \(6\) of opposite
+signs at \(-2\) and \(2\) and has all three roots \(-1,0,1\) in the
+bracket. Factoring \(x(x-1)(x+1)\) excludes any others.
+\end{proof}
+
+\mgSet{\mgFlag{109}\mgRule Bisection invariants\\*\mgFlag{110}\mgRule Convergence of nested brackets}
+\begin{theorem}[Bisection and its bracket invariant]\label{p206:W63}
+Let \(a<b\), let \(f\) be continuous on \([a,b]\), and
+assume \(f(a)f(b)\le0\). Set
+\(I_0=[a_0,b_0]=[a,b]\). For a current interval \(I_n\) form its exact
+midpoint \(m_n=(a_n+b_n)/2\). Either return an endpoint or midpoint
+known to be a root, or keep a half interval whose endpoint values
+have product at most zero. After \(n\) completed updates,
+\(a_n<b_n\), and \(I_{n+1}\subseteq I_n\) whenever the next
+update exists. At every available index,
+\[
+  f(a_n)f(b_n)\le 0,\qquad b_n-a_n=2^{-n}(b-a).
+%
+%
+%
+\]
+Every midpoint is within \(2^{-n-1}(b-a)\) of a root in its bracket.
+If the process continues indefinitely, the endpoints and midpoints
+converge to a root \(x_*\), and the same bound holds for
+\(\lvert m_n-x_*\rvert\) at every \(n\).
+\end{theorem}
+\begin{proof}\mgWork{109}
+For strictly opposite endpoint signs, a nonzero midpoint value shares
+the sign of one endpoint. Replacing that endpoint by the midpoint
+keeps the product negative. A midpoint root can be returned or retained
+as an endpoint of either half. If an endpoint already is a root, the
+half containing it keeps the product at most zero. This proves the
+invariant. Neither availability of a half nor its containment,
+sign and width properties require continuity. Any allowed early
+return is in its current interval, hence also in the original
+one by nesting. Each completed update halves the positive interval
+width, giving \(b_n-a_n=2^{-n}(b-a)>0\) at every available
+index, including zero and the final index of a finite run.
+Theorem~\ref{p206:W62} supplies a root in every bracket, so its distance
+from the midpoint is at most half the width.
+
+\mgWork{110}For an infinite run the left endpoints are nondecreasing and the
+right endpoints are nonincreasing. They are bounded, and their
+difference tends to zero, so they have the same limit \(x_*\).
+Continuity gives
+\(f(x_*)^2=\lim_{n\to\infty}f(a_n)f(b_n)\le0\).
+The limit lies in every interval by nesting and closedness.
+Any two points common to all intervals have distance at most
+\(2^{-n}(b-a)\) for every \(n\), hence coincide.
+The midpoint is within half the width of this root and
+therefore also converges to it. Other roots may lie in the
+initial interval.
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Step count and certified signs]\label{p206:W64}\mgFlag{111}\mgRule
+For the initial bracket of Theorem~\ref{p206:W63} with \(a<b\)
+and \(\epsilon>0\), exact bisection may return a known root
+early. Otherwise it needs at most
+\[
+ N_\epsilon=\max\left(0,\left\lceil
+      \log_2\frac{b-a}{2\epsilon}\right\rceil\right)
+\]
+half-interval updates before its current midpoint certifies an absolute
+root error of at most \(\epsilon\). Evaluating that final midpoint is
+unnecessary if the bracket and the midpoint alone are the desired
+certificate.
+
+If a function evaluation at a point \(x\) returns a certified enclosure
+\([l,u]\ni f(x)\), then \(l>0\) certifies a positive sign, \(u<0\)
+certifies a negative sign, and \([l,u]=[0,0]\) certifies a root. A
+strict-sign update requires a certified sign.
+\end{proposition}
+\begin{proof}\mgWork{111}
+By Theorem~\ref{p206:W63}, half the width after \(n\) updates is
+\((b-a)2^{-n-1}\). This is at most \(\epsilon\) exactly when
+\(n\ge\log_2((b-a)/(2\epsilon))\), with \(n\) an integer and \(n\ge0\).
+The natural ceiling is the integer ceiling clamped at zero
+for every real input. Thus the formal count identity alone
+uses arbitrary real parameters under total division and logarithm
+(\(\log_2 0=0\) formally and the absolute value is used at
+negative arguments). For the positive ratio here the threshold is equivalent to
+\(n\ge N_\epsilon\), and \(N_\epsilon=0\) precisely
+when the initial half-width is at most \(\epsilon\).
+In exact arithmetic one can reach this count by retaining a
+half containing a known root if one is encountered earlier.
+For a nonempty enclosure, membership proves the stated signs
+or zero. Conversely, testing its two endpoints shows that a
+positive sign throughout requires \(l>0\), a negative sign
+throughout requires \(u<0\), and zero throughout requires
+\(l=u=0\). A certified strict sign can be paired with either
+endpoint of opposite sign, since their product is negative.
+If the enclosure contains zero and differs from \([0,0]\),
+both zero and a nonzero endpoint are possible values. In that case
+%
+%
+%
+the existing bracket remains available, and a sharper enclosure may
+allow another update. An interior representable point must also be
+available when implementing a step with a fixed number format.
+\end{proof}
+
+With directed rounding, the enclosure hypotheses can be proved using
+the containment properties from Chapter~1. The step-count formula
+applies to completed exact halvings. In an implementation, if a stored
+output \(z\) is inside a verified bracket \([a',b']\), any certified upper
+bound on \(\max(z-a',b'-z)\) is a valid error radius for \(z\).
+Indeed any point \(p\) of that interval satisfies either \(p\le z\) and
+\(z-p\le z-a'\), or \(p\ge z\) and \(p-z\le b'-z\).
+When \(a'<b'\) the exact midpoint is strictly interior, so
+it is unavailable in any format with no interior point.
+If the midpoint cannot be represented or the new sign cannot
+be certified, the existing enclosure still supplies a certificate.
+%
+%
+
+\mgSet{\mgFlag{112}\mgRule A safeguarded step\\*\mgFlag{113}\mgRule Convergence with a safeguard}
+\begin{theorem}[Safeguarded bracketing]\label{p206:W65}
+Let \(a<b\), \(f\colon[a,b]\to\mathbb R\) be continuous,
+\(f(a)f(b)<0\), and \(0<\alpha\le\tfrac12\).
+Start with \([a_0,b_0]=[a,b]\).
+If the current bracket is \([a_n,b_n]\) of width \(w_n\), a proposed
+point from another method may be used when it is in the central
+interval
+\[
+ [a_n+\alpha w_n,\ b_n-\alpha w_n].
+\]
+If the proposal is absent, undefined or outside this interval,
+use the exact midpoint. If the chosen point has a certified
+nonzero sign, replace the endpoint with the same sign. If it is a
+certified root, return it. Each successful update preserves a sign
+bracket and satisfies \(w_{n+1}\le(1-\alpha)w_n\). Consequently an
+infinite sequence of successful updates converges to a root, and
+its \(n\)-th bracket midpoint has error at most
+\((b-a)(1-\alpha)^n/2\) with respect to that root.
+\end{theorem}
+\begin{proof}\mgWork{112}\mgWork{113}
+Distinguish the ideal choice from its implementation. The
+specified selector takes a central proposal whenever supplied,
+with the exact midpoint as fallback. An actual attempt can
+use any certified central point. Directly by the rule, an
+absent or noncentral selected point or an unknown sign leaves
+the bracket unchanged. A root return and a retention both leave
+the update count unchanged, and only a replacement increments
+it by one. These failure and counting conventions require no
+interval or sign hypotheses.
+The central interval is strictly inside the bracket because
+\(\alpha w_n>0\), and it contains the midpoint since
+\(\alpha\le1/2\). Replacing the endpoint of like sign keeps a
+nested strict-sign bracket, discarding at least \(\alpha w_n\)
+of the width. These sign and width facts use only the chosen
+point and endpoint data, without continuity. With continuity,
+Theorem~\ref{p206:W62} gives a root in either the retained
+or the updated bracket, and a certified zero is itself an
+interior root. Induction yields
+\(w_n\le(b-a)(1-\alpha)^n\). Along infinitely many successful
+updates the monotone endpoint sequences have a common limit
+in every bracket. Continuity makes the product of the endpoint
+values tend to the square of the limiting value, which must
+therefore be zero. The midpoint lies within \(w_n/2\) of that
+root and converges to it.
+If a proposed Newton or secant step is undefined, the midpoint
+%
+%
+%
+%
+%
+is an admissible choice. If the sign cannot be certified, or if
+finite representation prevents selecting a point certified to be in
+the central interval, the old bracket is retained. The stated
+geometric bound counts only successful updates.
+\end{proof}
+
+\section{Exact and inexact fixed-point iterations}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Banach's fixed-point theorem]\label{p206:W66}\mgFlag{114}\mgRule
+Let \((X,d)\) be a nonempty complete metric space and let
+\(T\colon X\to X\) satisfy
+\[
+ d(Tx,Ty)\le q\,d(x,y)\quad\text{for all }x,y\in X,\qquad
+ 0\le q<1.
+\]
+Then \(T\) has a unique fixed point \(p\), and \(x_n=T^n x_0\)
+converges to \(p\) from every \(x_0\in X\).
+\end{theorem}
+\begin{proof}\mgWork{114}
+Inductively, \(d(x_{j+1},x_j)\le q^j d(x_1,x_0)\), with \(q^0=1\)
+also when \(q=0\). For \(m>n\), the triangle inequality yields
+\[
+ d(x_m,x_n)\le
+ d(x_1,x_0)\sum_{j=n}^{m-1}q^j
+ \le\frac{q^n}{1-q}d(x_1,x_0).
+\]
+The right-hand side tends to zero, so the iterates converge to
+some \(p\in X\). The contraction inequality implies continuity of
+\(T\). Passing to the limit in \(x_{n+1}=Tx_n\) gives \(Tp=p\).
+For any other fixed point \(p'\), the inequality
+\(d(p,p')\le qd(p,p')\) forces \(p=p'\).
+This is the contraction argument also used in \cite{d10}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[A closed invariant domain]\label{p206:W67}\mgFlag{115}\mgRule
+Let \(D\) be a nonempty closed subset of a complete metric space.
+If \(T(D)\subseteq D\) and the contraction inequality holds for
+points in \(D\), then there is a unique fixed point in \(D\), and the
+iterates from any point of \(D\) converge to it.
+\end{corollary}
+\begin{proof}\mgWork{115}
+With the restricted metric, every Cauchy sequence in \(D\) is Cauchy
+in the ambient space, and its ambient limit lies in \(D\) by closedness.
+Invariance makes the restriction of \(T\) a self-map of this complete
+space, so Theorem~\ref{p206:W66} applies there. The iterates of this
+restriction agree with the ambient iterates because all their points
+stay in \(D\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Sensitivity of a fixed point]\label{p206:W68}\mgFlag{116}\mgRule
+Suppose \(T\) has fixed point \(p\), satisfies the contraction
+inequality with \(0\le q<1\), and \(\widetilde T\) has a fixed point
+\(\tilde p\) in the same space. If
+\(d(Tx,\widetilde T x)\le\delta\) for all \(x\) in that space, then
+\[
+ d(p,\tilde p)\le\frac{\delta}{1-q}.
+\]
+In fact the perturbation bound at \(\tilde p\) suffices.
+\end{proposition}
+\begin{proof}\mgWork{116}
+Use \(T\tilde p\) as the intermediate point in the triangle
+inequality.
+\[
+ d(p,\tilde p)
+ \le d(Tp,T\tilde p)+d(T\tilde p,\widetilde T\tilde p)
+ \le qd(p,\tilde p)+\delta.
+\]
+Rearrangement gives the claim. To supply the existence premise,
+one can prove that \(\widetilde T\) is itself a contraction on a
+nonempty closed invariant subset of the complete domain. The resulting
+fixed point then comes from Corollary~\ref{p206:W67}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[A priori and a posteriori bounds]\label{p206:W69}\mgFlag{117}\mgRule
+For the iteration of Theorem~\ref{p206:W66}, the bounds
+\[
+ d(x_n,p)\le\frac{q^n}{1-q}d(x_1,x_0),\qquad
+ d(x_n,p)\le\frac{d(x_{n+1},x_n)}{1-q}
+\]
+hold for all \(n\ge0\).
+\end{proposition}
+\begin{proof}\mgWork{117}
+Take \(m\to\infty\) in the geometric-tail bound in the proof of
+Theorem~\ref{p206:W66}. This gives the first inequality.
+Starting that estimate with the new initial point \(x_n\) gives the
+second. When \(q=0\), \(T\) is constant, hence \(x_1=p\) and the bounds
+hold with \(q^0=1\). When \(x_0=p\), both right-hand sides are zero.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Fixed-point residual as a stopping certificate]\label{p206:W70}\mgFlag{118}\mgRule
+Let \(D\) be a subset of a metric space, \(T(D)\subseteq D\),
+\(0\le q<1\), and \(d(Tu,Tv)\le qd(u,v)\) for \(u,v\in D\).
+Given \(p\in D\) with \(Tp=p\), for every \(x\in D\) we have
+%
+\[
+ d(x,p)\le \frac{d(x,Tx)}{1-q}.
+\]
+In particular, for \(\epsilon>0\), a verified upper bound on
+\(d(x,Tx)\) of at most
+\((1-q)\epsilon\) certifies \(d(x,p)\le\epsilon\).
+\end{proposition}
+\begin{proof}\mgWork{118}
+The triangle inequality gives
+\(d(x,p)\le d(x,Tx)+d(Tx,Tp)\le d(x,Tx)+q\,d(x,p)\).
+Since \(1-q>0\), we can move the last term to the left and divide.
+The conclusion continues to hold with any upper bound substituted
+for the exact residual. This argument requires no completeness
+once the fixed point is given.
+\end{proof}
+
+\mgSet{\mgFlag{119}\mgRule Inexact iteration\\*\mgFlag{120}\mgRule Limits under inexact evaluation}
+\begin{theorem}[Inexact contraction iteration]\label{p206:W71}
+In the contraction domain \(D\) of Proposition~\ref{p206:W70},
+let \(p\in D\) be the given fixed point. Suppose \(x_j\in D\)
+and \(d(x_{j+1},Tx_j)\le\delta_j\) for every \(j\ge0\).
+%
+%
+%
+Then
+\[
+ d(x_n,p)\le q^n d(x_0,p)+
+             \sum_{j=0}^{n-1}q^{n-1-j}\delta_j .
+\]
+For a common bound \(\delta_j\le\delta\) the upper limit of these
+distances is at most \(\delta/(1-q)\). If \(\delta_j\to0\), then
+\(x_n\to p\).
+\end{theorem}
+\begin{proof}\mgWork{119}\mgWork{120}
+The triangle and contraction inequalities yield
+\(d(x_{j+1},p)\le\delta_j+q\,d(x_j,p)\). Induction gives the
+displayed estimate with empty sum at \(n=0\) and \(q^0=1\)
+even for \(q=0\). If \(\delta_j\le\delta\) for all \(j\),
+summing the geometric progression gives
+\[
+ d(x_n,p)\le q^n d(x_0,p)+\delta\frac{1-q^n}{1-q}.
+\]
+The right side tends to \(\delta/(1-q)\), proving the upper
+limit bound. If \(\delta_j\to0\),
+%
+given \(\varepsilon>0\) choose \(J\) so that \(\delta_j\le
+(1-q)\varepsilon/2\) for all \(j\ge J\). The corresponding tail
+of the sum is at most \(\varepsilon/2\). The contribution of the
+finitely many terms \(j<J\) and of the initial distance tends to
+zero. This proves convergence, including \(q=0\).
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{118}.}\enspace \par\nobreak
+If \(y\) is an approximation to \(Tx\) with certified error at most
+\(\delta_x\), the triangle inequality gives
+\(d(x,Tx)\le d(x,y)+\delta_x\).
+For \(x\in D\) and \(d(x,y)\le R\), Proposition~\ref{p206:W70}
+therefore gives \(d(x,p)\le(R+\delta_x)/(1-q)\).
+One may stop at tolerance \(\epsilon>0\) when
+\(R+\delta_x\le(1-q)\epsilon\). This one test allows \(y\)
+anywhere in the ambient space. Using \(y\) as the next iterate
+requires verifying \(y\in D\).
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Inverse-slope certificate for a scalar root]\label{p206:W72}\mgFlag{121}\mgRule
+Let \(x,x_*\) lie in an interval, with \(f(x_*)=0\). Assume \(f\)
+is continuous on the closed segment between \(x\) and \(x_*\),
+differentiable in its interior, and \(\lvert f'(t)\rvert\ge m>0\)
+there. Then
+\[
+ \lvert x-x_*\rvert\le\frac{\lvert f(x)\rvert}{m}.
+\]
+\end{proposition}
+\begin{proof}\mgWork{121}
+When \(x=x_*\) the claim is immediate. Otherwise the real mean value
+theorem \cite[unit 162]{d03} gives
+\(f(x)-f(x_*)=f'(\xi)(x-x_*)\) for an interior point \(\xi\).
+Taking absolute values proves the estimate. The assumptions include
+the usual continuously differentiable case. A verified lower slope bound
+on an entire certified bracket containing both \(x\) and a root also
+suffices, even when the root location is unknown.
+
+For \(f(x)=x^2\) at its root zero the residual is the square of the
+error, so no fixed linear inverse-residual bound holds on a
+neighborhood of that root. Indeed for any finite \(C\) and
+\(r>0\), choosing \(0<x<\min(r,1/(1+|C|))\) gives
+\(Cx^2<x\). Even at simple roots, a bound uniform in the
+function cannot follow from a small residual alone.
+%
+The functions \(f_\sigma(x)=\sigma x\) with \(\sigma>0\) have
+residual \(\sigma\) at \(x=1\) and root error \(1\).
+Here \(f_\sigma'(0)=\sigma\ne0\) and \(\sigma\) can be
+smaller than any prescribed positive tolerance.
+For any real \(C\) and \(\varepsilon>0\), take
+\(0<\sigma<\min(\varepsilon,1/(1+|C|))\). The residual is
+less than \(\varepsilon\) although \(C\sigma<1\).
+\end{proof}

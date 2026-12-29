@@ -1,0 +1,250 @@
+\chapter[Baire category and contractions]{Baire category and contraction fixed points}\label{ch:d10-14}
+\source{MUN \S48, including exercises 48.3--8,48.10, and exercise 43.5; WIL \S25 and 24.14--24.16.}
+
+\section{Small sets and residual sets}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}\label{d10:14:category-definitions}\mgFlag{152}\mgRule \mgWork{152}
+A subset $A$ of $X$ is \emph{nowhere dense in $X$} if $\Int_X\cl_XA=\varnothing$. It is \emph{meager in $X$}, or of first category in $X$, if it is a countable union of nowhere dense subsets of $X$. It is \emph{residual in $X$}, or comeager, if its complement is meager. A set is of second category in $X$ when it is not meager in $X$. All these statements refer to the named ambient space.
+
+A \emph{Baire space} is a space in which every countable intersection
+of dense open subsets is dense. On the empty space this holds because
+the empty set is dense. We can always index such intersections by
+positive integers by padding finite families with $X$. For countable
+unions we pad with $\varnothing$.
+\end{definition}
+
+\begin{proposition}[Equivalent Baire conditions]\label{d10:14:category-equivalences} {\small\sffamily\color{MGgreen}\mgSee{152}.}\enspace
+For any space $X$, the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item $X$ is Baire;
+\item no nonempty open subset of $X$ is meager in $X$;
+\item every countable union of closed sets with empty interiors has empty interior;
+\item every residual subset of $X$ is dense.
+\end{enumerate}
+Every residual set contains a $G_\delta$ set obtained as an intersection of open dense sets. That contained $G_\delta$ is dense when $X$ is Baire. Conversely, any set containing a dense $G_\delta$ subset of $X$ is residual.
+\end{proposition}
+\begin{proof}
+Subsets of nowhere dense sets are nowhere dense, since their closures are smaller. Every meager set is contained in a countable union of closed nowhere dense sets by taking closures of its defining pieces; intersecting these pieces with the given set also shows that subsets of meager sets are meager. Thus (b) and (c) are equivalent. Taking complements converts the union in (c) into an intersection of open dense sets, proving equivalence with (a).
+
+If (b) holds and $R$ is residual, a nonempty open set cannot be contained in $X\setminus R$, so it meets $R$; this proves (d). If (d) holds and a nonempty open $O$ were meager, $X\setminus O$ would be residual and not dense, a contradiction.
+
+Write $X\setminus R=\bigcup_n A_n$ with $A_n$ nowhere dense.
+Then $\bigcap_n(X\setminus\cl A_n)\subseteq R$ is the promised
+intersection of open dense sets. Conversely, if $R$ contains such
+an intersection, $X\setminus R$ lies in the union of the closed
+nowhere dense complements, hence is meager. This is precisely the
+membership test for the residual filter, which need not be proper.
+In particular the covering description of \texttt{IsMeagre} agrees
+with our countable-union definition by intersecting each covering
+piece with the set itself. The countable dense-intersection test
+is the condition \texttt{BaireSpace}. In a Baire space the displayed
+intersection is dense. In any space a dense $G_\delta$ is an
+intersection of open dense sets, since each open set in its
+representation contains it. Thus every superset of a dense
+$G_\delta$ is residual.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Ambient and logical distinctions]\label{d10:14:category-boundaries}\mgFlag{156}\mgRule \mgWork{156}
+Every nonempty open real interval contains a rational, so $\Q$ is
+dense in $\R$. Since real singletons are closed with empty interior,
+$\Q$ is meager there and $\R\setminus\Q$ is residual.
+If $\Q$ were also residual, interleaving the two countable families
+of nowhere dense sets covering $\Q$ and its complement would make
+$\R$ meager in itself. This contradicts
+\cref{d10:14:category-equivalences,d10:14:baire-metric}, since
+$\R$ is nonempty and complete.
+
+In $\Q$ each singleton is still closed with empty interior, since
+every rational interval around its point contains other rationals.
+Thus $\Q$ is meager in itself and $\varnothing$ is residual there
+but is not dense. A real singleton, nowhere dense in $\R$, is of
+second category in itself, since the only nowhere dense subset of
+a one-point space is empty.
+
+In $S=\R\sqcup\Q$ a set is open precisely when its traces on the
+two summands are open there. Both summands are clopen. Rational
+singletons remain closed with empty interior in $S$, so the open
+copy of $\Q$ is nonempty and meager in $S$. Hence $S$ fails to be
+Baire. Yet $S$ is of second category in itself. Indeed, for an
+open subspace $O\subseteq S$ and a nowhere dense $A\subseteq S$,
+\[
+ \cl_O(A\cap O)\subseteq O\cap\cl_S A.
+\]
+A nonempty relatively open set on the left would be open in $S$
+and contained in $\cl_S A$, which is impossible. Restricting a
+meager decomposition of $S$ to the open copy of $\R$ would
+therefore make $\R$ meager in itself, the contradiction above.
+\end{example}
+
+\section{Two nested-set proofs}
+
+\begin{lemma}[The shrinking-diameter intersection principle]\label{d10:14:nested-closed} {\small\sffamily\color{MGgreen}\mgSee{091}, \mgSee{153}.}\enspace
+In a complete metric space, if $F_1\supseteq F_2\supseteq\cdots$ are nonempty closed sets and $\diam F_n\to0$, then their intersection is a singleton.
+\end{lemma}
+\begin{proof}
+Choose $x_n\in F_n$. For $m,n\geq N$, both points belong to $F_N$, so $d(x_m,x_n)\leq\diam F_N$. The sequence is Cauchy, and completeness gives a limit $x$. Each $F_N$ contains the entire tail and is closed, so it contains $x$. If $y$ were another point of the intersection, $d(x,y)\leq\diam F_N$ for all $N$, forcing $y=x$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Baire for complete metric spaces]\label{d10:14:baire-metric}\mgFlag{153}\mgRule
+Every complete metric space is Baire. Hence every completely metrizable space is Baire, regardless of whether a particular compatible metric is complete.
+\end{theorem}
+\begin{proof}\mgWork{153}
+Let $G_n$ be dense open sets and let $O$ be any nonempty open set. Choose $x_1\in O\cap G_1$ and $0<r_1<1/2$ so that the closed ball $F_1=\{y:d(y,x_1)\leq r_1\}$ lies in $O\cap G_1$; openness supplies a larger open ball first, so such a closed ball exists. Given $x_n,r_n$, the nonempty open ball $B(x_n,r_n)$ meets $G_{n+1}$. Choose $x_{n+1}$ in that intersection and a radius $0<r_{n+1}<2^{-(n+1)}$ whose closed ball $F_{n+1}$ lies in $B(x_n,r_n)\cap G_{n+1}$. Then $F_{n+1}\subseteq F_n$ and $\diam F_n\leq2r_n\to0$. By \cref{d10:14:nested-closed}, some point lies in every $F_n$, and hence in $O\cap\bigcap_nG_n$. This proves density. If the space is empty there is no nonempty $O$ to check. Complete metrizability means exactly that such a complete compatible metric exists, and the Baire property refers only to the topology.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Baire for locally compact Hausdorff spaces]\label{d10:14:baire-lch}\mgFlag{154}\mgRule
+Every LCH space is Baire. In particular every compact Hausdorff space is Baire.
+\end{theorem}
+\begin{proof}\mgWork{154}
+Given dense open $G_n$ and nonempty open $O$, use \cref{d10:11:compact-shrinking} to choose a nonempty open $V_1$ with compact closure $F_1\subseteq O\cap G_1$. Inductively, $V_n\cap G_{n+1}$ is nonempty open; choose a nonempty open $V_{n+1}$ with compact closure $F_{n+1}\subseteq V_n\cap G_{n+1}$. The closed sets $F_n$ are nested nonempty subsets of the compact space $F_1$. They have the finite intersection property, so \cref{d10:05:fip} gives $\bigcap_nF_n\ne\varnothing$. Any point of this intersection lies in $O$ and in all $G_n$. No bound on diameters is used in this proof. Hausdorffness enters the compact-neighborhood shrinking lemma; no Hausdorff assumption is built into the definition of a Baire space.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Open and dense $G_\delta$ subspaces]\label{d10:14:baire-subspaces}\mgFlag{155}\mgRule
+Open subspaces of a Baire space are Baire. Dense $G_\delta$ subspaces of a Baire space are Baire. Every $G_\delta$ subspace of a complete metric space or of an LCH space is Baire, even when it is not dense in the original space.
+\end{proposition}
+\begin{proof}\mgWork{155}
+First let $O\subseteq X$ be open. If $A$ is nowhere dense in $O$, then it is nowhere dense in $X$. Indeed $\cl_XA\subseteq\cl_XO$. If a nonempty open $W$ were contained in $\cl_XA$, it would meet $O$, since a nonempty open subset of $\cl_XO$ meets $O$. The nonempty open set $W\cap O$ would then lie in $\cl_OA$, a contradiction. Thus meager subsets of $O$ lift to meager subsets of $X$. A nonempty relatively open subset of $O$ is open in $X$, so cannot be meager. The criterion of \cref{d10:14:category-equivalences} proves $O$ Baire.
+
+Suppose next that $D=\bigcap_nH_n$ is dense in Baire $X$, with $H_n$ open. Let $G_n$ be open dense subsets of $D$, and write $G_n=D\cap U_n$ with $U_n$ open in $X$. Each $H_n$ is dense because it contains $D$. Each $U_n$ is dense as well: if a nonempty open $W\subseteq X$ missed $U_n$, then $W\cap D$ would be a nonempty relatively open set missing $G_n$. The Baire property makes $\bigcap_nH_n\cap\bigcap_nU_n=\bigcap_nG_n$ dense in $X$, and hence dense in $D$.
+
+Finally let $D$ be an arbitrary $G_\delta$ in an indicated ambient space and put $F=\cl D$. The closed subspace $F$ is complete metric in the first case and LCH in the second, so it is Baire by the preceding theorems. The set $D$ is a dense $G_\delta$ in $F$, so the second part applies. This is a direct category argument; the stronger complete-metrizability theorem for metric $G_\delta$ subspaces is proved in \cref{d10:10:complete-gdelta}.
+\end{proof}
+
+\begin{corollary}\label{d10:14:countable-dense} {\small\sffamily\color{MGgreen}\mgSee{156}.}\enspace
+The irrationals are Baire. No countable dense subset of $\R$ is a $G_\delta$ subset of $\R$.
+\end{corollary}
+\begin{proof}
+The irrationals are the intersection of the open sets $\R\setminus\{q\}$ for $q\in\Q$, so are Baire by \cref{d10:14:baire-subspaces}. If a countable dense $D\subseteq\R$ were $G_\delta$, it would be Baire by the same proposition. It has no isolated points: every real neighborhood contains a smaller nonempty open interval avoiding its center, which meets $D$. Thus each singleton is nowhere dense in $D$, and countability would make the nonempty space $D$ meager in itself, contradicting its Baire property.
+\end{proof}
+
+\section{Consequences for pointwise limits}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Continuity on a residual set]\label{d10:14:baire-one}\mgFlag{157}\mgRule
+Let $X$ be Baire, $Y$ metric, and $f_n:X\to Y$ continuous with $f_n(x)\to f(x)$ for every $x$. Then the set of continuity points of $f$ is a dense $G_\delta$ and is residual in $X$.
+\end{theorem}
+\begin{proof}\mgWork{157}
+For $\eps>0$ and $N\geq1$ put
+\[
+ A_N(\eps)=\bigcap_{n,m\geq N}\{x:d(f_n(x),f_m(x))\leq\eps\}.
+\]
+Each $A_N(\eps)$ is closed by continuity, and their union is $X$ because every convergent sequence is Cauchy. The open set $U_\eps=\bigcup_N\Int A_N(\eps)$ is dense. To see this, let $V$ be nonempty open. It is Baire by \cref{d10:14:baire-subspaces}. The closed sets $V\cap A_N(\eps)$ cover $V$, so at least one has nonempty interior in $V$; otherwise $V$ would be meager in itself. Since $V$ is open in $X$, that relative interior is an open subset of $X$ lying in $A_N(\eps)$, and meets $U_\eps$.
+
+Let $x\in\bigcap_{k\geq1}U_{1/k}$. Given $\eta>0$, choose $k$ with $1/k<\eta/3$ and $N$ with $x\in\Int A_N(1/k)$. On a neighborhood $W$ of $x$ contained in that interior, shrink further so that $d(f_N(y),f_N(x))<\eta/3$. Passing to the limit in $m$ in the defining inequality for $A_N(1/k)$ gives $d(f_N(y),f(y))\leq1/k$ for $y\in W$, including $x$. The triangle inequality gives $d(f(y),f(x))<\eta$. Thus $f$ is continuous at $x$.
+
+For $k\ge1$ let $W_k$ be the union of all open $O\subseteq X$
+with $\diam f(O)<1/k$. At a continuity point $x$ there is an
+open neighborhood whose image lies in $B(f(x),1/(3k))$, with
+diameter at most $2/(3k)<1/k$. Thus $x\in W_k$ for every $k$.
+Conversely, if $x$ belongs to all $W_k$, choose $1/k<\eps$ and
+an open $O$ witnessing $x\in W_k$. Then $d(f(y),f(x))<\eps$
+for $y\in O$. Hence the full continuity set is the $G_\delta$
+$\bigcap_k W_k$. It contains $\bigcap_k U_{1/k}$, dense by the
+Baire hypothesis, and is residual by
+\cref{d10:14:category-equivalences}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[A local uniform bound]\label{d10:14:local-uniform-boundedness}\mgFlag{158}\mgRule
+If $X$ is a nonempty Baire space and $\mathcal A\subseteq C(X,\R)$ is pointwise bounded, there are a nonempty open $U\subseteq X$ and an integer $M\geq1$ with $|f(x)|\leq M$ for all $f\in\mathcal A,x\in U$.
+\end{proposition}
+\begin{proof}\mgWork{158}
+For $M\ge1$ the set
+$F_M=\bigcap_{f\in\mathcal A}\{x:|f(x)|\le M\}$ is closed.
+For each $x$ choose an integer $M\ge1$ at least as large as its
+pointwise bound. This gives $X=\bigcup_M F_M$. If the family is
+empty each $F_M$ is $X$. The Baire property and nonemptiness
+imply that some $F_M$ has nonempty interior. Take this interior
+as $U$. The conclusion only concerns this open set.
+\end{proof}
+
+\section{Contraction iteration}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Banach contraction principle with estimates]\label{d10:14:banach}\mgFlag{159}\mgRule
+Let $(X,d)$ be a nonempty complete metric space and $T:X\to X$ satisfy
+\[
+ d(Tx,Ty)\leq qd(x,y)\qquad(x,y\in X),\qquad 0\leq q<1.
+\]
+There is a unique fixed point $p$. For every $x_0\in X$, define $x_{n+1}=Tx_n$ for $n\geq0$. Then $x_n\to p$, and
+\begin{align*}
+ d(x_n,p)&\leq\frac{q^n}{1-q}d(x_1,x_0) &&(n\geq0),\\
+ d(x_n,p)&\leq\frac{1}{1-q}d(x_{n+1},x_n) &&(n\geq0),\\
+ d(x_n,p)&\leq\frac{q}{1-q}d(x_n,x_{n-1}) &&(n\geq1).
+\end{align*}
+Here $q^0=1$, including $q=0$. More generally $d(z,p)\leq d(z,Tz)/(1-q)$ for every $z\in X$.
+\end{theorem}
+\begin{proof}\mgWork{159}
+Choose any $x_0$ using nonemptiness. The real $q$ is nonnegative
+and so may equally be used as the nonnegative real Lipschitz
+constant. Starting with $q^0=1$, induction in the contraction
+inequality gives $d(x_{n+1},x_n)\le q^n d(x_1,x_0)$.
+For $m>n$, summing successive distances gives
+\[
+ d(x_m,x_n)\leq\sum_{k=n}^{m-1}q^kd(x_1,x_0)
+ \leq\frac{q^n}{1-q}d(x_1,x_0).
+\]
+For $0<q<1$ the right side tends to zero, so the sequence is Cauchy; if $q=0$, it is constant from $x_1$ onward and is also Cauchy. Completeness gives a limit $p$. The contraction inequality makes $T$ continuous, so $Tx_n\to Tp$, whereas $Tx_n=x_{n+1}\to p$. Uniqueness of metric limits gives $Tp=p$. If $p'$ is another fixed point, $d(p,p')\leq qd(p,p')$, forcing equality of the points.
+
+Letting $m\to\infty$ in the displayed sum gives the first estimate. Starting the sum at the current step instead gives $d(x_n,p)\leq d(x_{n+1},x_n)/(1-q)$. Apply $d(x_{n+1},x_n)\leq qd(x_n,x_{n-1})$ for the third. Finally
+\[
+ d(z,p)\leq d(z,Tz)+d(Tz,Tp)\leq d(z,Tz)+qd(z,p),
+\]
+and rearrange. None of this uses Baire category; completeness supports the direct iteration proof.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[An iterate suffices]\label{d10:14:iterate-contraction}\mgFlag{160}\mgRule
+If $X$ is nonempty complete metric and $T^m$ is a contraction for some integer $m\geq1$, then $T$ has a unique fixed point. No separate continuity assumption on $T$ is needed for this conclusion.
+\end{corollary}
+\begin{proof}\mgWork{160}
+Let $p$ be the unique fixed point of $T^m$. Since $T^m(Tp)=T(T^mp)=Tp$, the point $Tp$ is another fixed point of $T^m$, so $Tp=p$. Every fixed point of $T$ is fixed by $T^m$ and must equal $p$.
+\end{proof}
+
+\begin{proposition}[Stability under perturbation]\label{d10:14:fixed-point-stability} {\small\sffamily\color{MGgreen}\mgSee{160}.}\enspace
+Suppose $S,T:X\to X$ on a nonempty complete metric space have a
+common Lipschitz bound $0\le q<1$, and $d(Sx,Tx)\le\delta$ for
+all $x\in X$, equivalently $\sup_x d(Sx,Tx)\le\delta$ with
+finite supremum. Then their unique fixed points $p_S,p_T$ satisfy
+$d(p_S,p_T)\le\delta/(1-q)$.
+\end{proposition}
+\begin{proof}
+Apply \cref{d10:14:banach} to each map. The fixed-point identities give
+\[
+ d(p_S,p_T)=d(Sp_S,Tp_T)
+ \leq d(Sp_S,Tp_S)+d(Tp_S,Tp_T)
+ \leq\delta+qd(p_S,p_T).
+\]
+Rearrangement proves the estimate.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Why each hypothesis matters]\label{d10:14:contraction-boundaries}\mgFlag{161}\mgRule \mgWork{161}
+In the usual distance, $1/(n+1)$ for $n\ge1$ is Cauchy in $(0,1)$
+but has its unique real limit $0$ outside, proving incompleteness.
+The map $T(x)=x/2$ takes values in $(0,1/2)$ and halves all
+distances, yet a fixed point would be $0$. On the complete space
+$\R$, translation by $1$ preserves distances, with Lipschitz
+constant $1$, and always increases the input.
+
+The closed ray $[1,\infty)$ is complete as a closed subset of
+$\R$. Here $T(x)=x+1/x>x$ stays on the ray and has no fixed
+point. For $x>y\ge1$,
+\[
+ T(x)-T(y)=(x-y)\left(1-\frac1{xy}\right),
+\]
+which lies strictly between $0$ and $x-y$ since $xy>1$. Thus every distinct pair has smaller image distance, while the ratio $1-1/(xy)$ tends to one for $x=y+1$ and $y\to\infty$. Hence no single $q<1$ bounds all these ratios, as also follows from the contraction principle and the absence of a fixed point.
+Finally, the empty metric space has no sequences, so is complete.
+Its unique self-map satisfies every contraction inequality
+vacuously and has no point to fix.
+\end{example}
+
+%
+
+
+%

@@ -1,0 +1,590 @@
+\chapter{Linear, Quadratic, and Conic Programs}
+
+\section{Linear programs, attainment, and duality}
+\label{v05-01}
+For a minimization problem we take the infimum of the set
+of feasible objective values in the extended reals. For
+maximization we take the supremum. Thus an empty feasible
+set gives \(+\infty\) and \(-\infty\), respectively. A
+minimization value is \(-\infty\) exactly when a feasible
+value lies below every prescribed real threshold, with
+the point allowed to depend on the threshold. Reversing
+the inequalities gives the criterion for a maximization
+value \(+\infty\). Attainment here means that a feasible
+point realizes the finite optimal value.
+\mgSet{\mgFlag{059}\mgRule A linear program and its gap\\*\mgFlag{076}\mgRule Primal attainment in linear programming\\*\mgFlag{094}\mgRule Strong duality for linear programs}
+\begin{theorem}[Linear programming duality]\label{thm:linear-programming-duality}
+For a real matrix \(A\) and vectors \(b,c\), consider
+\[
+ \inf\{c^{\mathsf T}x:Ax=b,\ x\ge0\},\qquad
+ \sup\{b^{\mathsf T}y:A^{\mathsf T}y\le c\}.
+\]
+If the primal program is feasible and has finite value,
+both optima are attained and their values agree.
+For any feasible pair, the gap equals
+\(\sum_i x_i(c-A^{\mathsf T}y)_i\); it is zero
+exactly when every summand is zero.
+\end{theorem}
+
+\begin{proof}\mgWork{059}
+For primal feasible \(x\) and arbitrary \(y\), substitute \(b=Ax\) to get
+\[
+ c^{\mathsf T}x-b^{\mathsf T}y
+ =x^{\mathsf T}(c-A^{\mathsf T}y)
+ =\sum_i x_i(c-A^{\mathsf T}y)_i .
+\]
+If \(y\) is dual feasible, each summand is nonnegative, so
+equality means that each vanishes. The primal value is at most
+each feasible primal cost, and the dual value at least each
+feasible dual return. All such numbers are real, so the primal
+value is \(+\infty\) exactly for infeasibility, and the dual
+value is \(-\infty\) exactly for dual infeasibility. A feasible
+cost equals the infimum exactly when it is no larger than
+all feasible costs, by the greatest lower bound property.
+The reversed statement holds for returns and the supremum. Every dual objective is bounded above by every
+primal one. Taking bounds gives weak duality, also for
+infeasible problems and for matrices with no rows or columns.
+%
+\mgWork{076}Suppose the primal has finite infimum \(p\).
+The set
+\[
+ \{(Ax,c^{\mathsf T}x+t):x\ge0,\ t\ge0\}
+\]
+is a linear image of a polyhedron and is closed by
+Section~\ref{v01-08}. A minimizing sequence shows that
+\((b,p)\) belongs to this image. A preimage satisfies
+\(Ax=b,\ x\ge0\) and \(c^{\mathsf T}x+t=p\).
+The definition of \(p\) gives \(c^{\mathsf T}x=p\)
+and \(t=0\).
+
+\mgWork{094}At a primal minimizer \(x_*\), the vector \(-c\)
+is normal to the feasible polyhedron. By the exact
+normal cone formula of Section~\ref{v01-10}, there are
+a free vector \(\xi\) and \(\mu\ge0\) such that
+\[
+ -c=A^{\mathsf T}\xi-\mu,\qquad
+ \mu_i=0\quad\text{if }(x_*)_i>0.
+\]
+With \(y=-\xi\) this says \(c-A^{\mathsf T}y=\mu\),
+so \(y\) is dual feasible. The gap identity and
+\(\mu_i(x_*)_i=0\) give the dual maximum. Indeed, at any feasible pair of
+zero gap, both objectives equal their respective optima
+by weak duality.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Feasibility alternatives]\label{cor:lp-alternatives}\mgFlag{107}\mgRule
+If both programs are feasible, both have finite attained
+optima. If precisely one is feasible, that side is unbounded
+in its optimizing direction. Both sides can be infeasible.
+\end{corollary}
+
+\begin{proof}\mgWork{107}
+With both sides feasible, a single dual feasible value
+bounds the primal infimum below, and any primal feasible
+value bounds it above. Apply the theorem.
+If the primal is feasible and the dual is infeasible,
+the theorem rules out a finite primal value.
+If the primal is infeasible and \(y_0\) is dual feasible,
+Farkas' alternative (Section~\ref{v01-09}) gives \(z\)
+with \(A^{\mathsf T}z\ge0\) and \(b^{\mathsf T}z<0\).
+Then \(y_0-tz\) is dual feasible for every \(t\ge0\),
+and \(b^{\mathsf T}(y_0-tz)\to+\infty\).
+For two infeasible sides take the one-dimensional data
+\(A=0,\ b=1,\ c=-1\).
+\end{proof}
+
+\mgSet{\mgFlag{077}\mgRule Reduction to standard form}
+\mgWork{077}To minimize \(c^{\mathsf T}x\) in free variables subject to
+\(Ax\le b,\ Dx=e\), introduce \(u,v,s\ge0\) and impose
+\[
+ A(u-v)+s=b,\qquad D(u-v)=e,
+ \qquad \text{cost } c^{\mathsf T}u-c^{\mathsf T}v .
+\]
+A feasible \(x\) lifts using its positive and negative parts
+and \(s=b-Ax\). Every feasible triple gives \(x=u-v\) with
+the same cost. Decoding this chosen lift returns \(x\)
+even without feasibility, and the cost identity holds for
+every triple. Conversely a nonnegative triple with feasible
+decoded point and the stated slack satisfies both equations.
+Lifts of a given feasible point may be nonunique. For row variables
+\(y,z\) the opposite column pairs force
+\(A^{\mathsf T}y+D^{\mathsf T}z=c\) and the slack columns
+give \(y\le0\). These conditions are also sufficient for
+dual feasibility, with \(z\) free and objective
+\(b^{\mathsf T}y+e^{\mathsf T}z\). The feasible objective
+sets on each side are thus preserved, as are optimal values,
+attainment and optimality of corresponding feasible points.
+Every coordinate polyhedron can be used here with the
+equality family empty. Write its finitely many defining
+halfspaces as matrix rows by evaluating their linear parts
+on the coordinate vectors, moving constants to the right
+and splitting any equality into opposite inequalities.
+%
+%
+%
+%
+%
+See \cite[Theorem 13.1]{NocedalWright} and
+\cite[Section 4.3]{Boyd}.
+
+\section{Convex quadratic programs and reduced Hessians}
+\label{v05-02}
+
+\mgSet{\mgFlag{060}\mgRule Attainment in quadratic programming\\*\mgFlag{095}\mgRule Optimality in quadratic programming}
+\begin{theorem}[Convex quadratic programming]\label{thm:convex-qp}
+Let \(Q\) be symmetric positive semidefinite, and let \(P\)
+be a nonempty polyhedron. If
+\[
+ p=\inf_{x\in P}\{\tfrac12 x^{\mathsf T}Qx+c^{\mathsf T}x\}
+\]
+is finite, it is attained. At any feasible \(x_*\), global
+optimality is equivalent to the normal cone condition
+\[
+ -(Qx_*+c)\in N_P(x_*).
+\]
+For an affine description of \(P\), the latter condition is
+equivalent to the existence of KKT multipliers with
+complementarity on the inequalities.
+\end{theorem}
+
+\begin{proof}\mgWork{060}
+Write \(Q=R^{\mathsf T}R\). To see this, if every diagonal
+entry is zero, testing sums and differences of coordinate
+vectors gives \(Q=0\). Otherwise complete the square at a
+positive diagonal entry. The remainder in one fewer variable
+is nonnegative by setting the square to zero. Inductively the
+form is a sum of squares of linear forms, whose rows give \(R\)
+(with zero rows appended as needed). Use the closed polyhedron
+from Section~\ref{v01-08}
+\(S=\{(Rx,c^{\mathsf T}x):x\in P\}\).
+The objective on \(S\) is \(\tfrac12\|u\|^2+t\)
+in the coordinates \((u,t)\).
+The direction \((0,-1)\) cannot be a recession direction
+of \(S\), since otherwise the infimum would be \(-\infty\).
+Write \(S\) as an intersection of finitely many halfspaces
+\(\alpha_i\cdot u+\beta_i t\le \gamma_i\), representing
+an equality by two inequalities when necessary.
+If all \(\beta_i\ge0\), moving down vertically would
+preserve every inequality. Hence some \(\beta_i<0\),
+which gives a lower affine bound \(t\ge \ell(u)\).
+In any finite sublevel of the objective, the inequality
+\(\tfrac12\|u\|^2+\ell(u)\le M\) bounds \(u\),
+and then \(\ell(u)\le t\le M-\tfrac12\|u\|^2\)
+bounds \(t\). A minimizing sequence lies in a nonempty
+compact sublevel, since \(S\) is closed. Its limit point
+with value \(p\) lifts to a minimizer in \(P\).
+
+\mgWork{095}If \(x_*\) minimizes, differentiate the objective along
+each feasible segment from \(x_*\); the derivative
+\((Qx_*+c)\cdot(x-x_*)\) is nonnegative.
+Conversely the exact quadratic expansion at \(x_*\)
+has this linear part plus a nonnegative quadratic
+part. Thus the normal condition implies optimality.
+The formula in Section~\ref{v01-10} decomposes the
+normal into a free equality combination and a
+nonnegative combination of active inequality
+normals. Extending the active coefficients by zero
+gives the multiplier and complementarity conditions.
+Explicitly, for \(P=\{x:Ax\le b,\ Dx=e\}\) they are
+\[
+ Qx_*+c+A^{\mathsf T}\lambda+D^{\mathsf T}\nu=0,\qquad
+ \lambda\ge0,\qquad \lambda_i(Ax_*-b)_i=0\quad\forall i ,
+\]
+where \(\nu\) is free. Conversely every inactive row has
+zero coefficient by complementarity, so this equation puts
+\(-(Qx_*+c)\) in the normal cone without further qualification. This
+last equivalence between cone membership and the multiplier
+system works for any vector in place of \(Qx_*+c\), even for
+an arbitrary matrix \(Q\). Symmetry and positive semidefiniteness
+are used for the link to optimality.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Equality constraints and the reduced Hessian]\label{prop:reduced-hessian}\mgFlag{002}\mgRule
+Let \(A\) be a real \(m\times n\) matrix of full row rank and \(Q\)
+a real symmetric \(n\times n\) matrix, allowing zero dimensions.
+Assume \(u^{\mathsf T}Qu>0\) for each nonzero
+\(u\in\ker A\). For every \(b,c\) the system
+\[
+ \begin{pmatrix}Q&A^{\mathsf T}\\ A&0\end{pmatrix}
+ \begin{pmatrix}x\\ \nu\end{pmatrix}
+ =
+ \begin{pmatrix}-c\\ b\end{pmatrix}
+\]
+has a unique solution. Its \(x\) is the unique global
+minimizer of \(\tfrac12 x^{\mathsf T}Qx+c^{\mathsf T}x\)
+on \(Ax=b\).
+\end{proposition}
+
+\begin{proof}\mgWork{002}
+In the homogeneous system \(Au=0\) and
+\(Qu+A^{\mathsf T}\eta=0\). Pairing the latter with \(u\)
+gives \(u^{\mathsf T}Qu=0\), so \(u=0\). Full row rank
+then gives \(\eta=0\), proving invertibility.
+For any other feasible \(x+u\), the objective difference
+is \((Qx+c)^{\mathsf T}u+\tfrac12u^{\mathsf T}Qu\).
+The first term vanishes because \(Qx+c=-A^{\mathsf T}\nu\)
+and \(Au=0\). The second is strictly positive for
+nonzero \(u\), proving the claim.
+\end{proof}
+
+Positivity of the reduced Hessian is positivity of the
+quadratic form only on feasible differences.
+If the other assumptions are dropped, global semidefiniteness
+alone still permits an infeasible
+constraint system or an unbounded linear objective on
+the kernel of \(Q\). Take \(Q=0\) on the line, with \(0x=1\)
+in the first case and no constraints and objective \(x\) in
+the second. Compare
+\cite[Sections 16.1 and 16.3]{NocedalWright} and
+\cite[Section 4.4]{Boyd}.
+
+\section{Conic duality and relative strict feasibility}
+\label{v05-03}
+
+\mgSet{\mgFlag{078}\mgRule Primal and dual conic programs}
+\mgWork{078}Let \(X,Y\) be finite-dimensional real inner-product
+spaces and \(K\subset X\) a closed convex cone.
+Its positive dual is
+\(K^*=\{s:\langle s,x\rangle\ge0\text{ for all }x\in K\}\).
+The Riesz identification converts this cone into the cone
+of continuous functionals nonnegative on \(K\).
+For a linear map \(A:X\to Y\) write \(A^*\) for the adjoint,
+so \(\langle A^*y,x\rangle=\langle y,Ax\rangle\).
+The programs associated to \(A\), \(b\in Y\),
+and \(c\in X\) are
+\begin{equation}\label{eq:conic-primal-dual}
+ \inf_{x\in K,\ Ax=b}\langle c,x\rangle,\qquad
+ \sup_{c-A^*y\in K^*}\langle b,y\rangle .
+\end{equation}
+For a feasible pair, \(Ax=b\) gives the gap
+\[
+ \langle c,x\rangle-\langle b,y\rangle
+ =\langle c-A^*y,x\rangle\ge0 .
+\]
+The identity uses only primal feasibility. The inequality
+uses dual feasibility as well. Both arguments work for any
+subset \(K\), since they only use nonnegative pairings.
+The pairing description of the positive dual itself makes
+sense in any real inner-product space by pulling back the
+dual cone along the map sending a vector to its functional.
+Taking the supremum over feasible \(y\) and the infimum
+over feasible \(x\) yields weak duality.
+%
+Thus zero gap at a feasible pair is equivalent to
+the complementary pairing \(\langle c-A^*y,x\rangle=0\).
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Conic Slater condition]\label{thm:conic-slater}\mgFlag{134}\mgRule
+If the primal value in \eqref{eq:conic-primal-dual}
+is finite and \(Ax_0=b\) for some
+\(x_0\in\operatorname{ri}K\), then the dual maximum
+is attained and equals the primal value.
+\end{theorem}
+
+\begin{proof}\mgWork{134}
+Let \(V=\operatorname{span}K\) and \(W=A(V)\).
+On \(W\) consider the convex value
+\(v(u)=\inf\{\langle c,x\rangle:x\in K,\ Ax=b+u\}\).
+Choose a linear right inverse \(R:W\to V\) to \(A|_V\).
+Since \(x_0\) is relatively interior in \(V\),
+\(x_0+Ru\in K\) for all sufficiently small \(u\).
+These feasible perturbations bound \(v\) above
+near zero by \(\langle c,x_0+Ru\rangle\).
+Lemma~\ref{lem:local-value-support} gives a supporting
+linear functional at zero in \(W\), represented by
+\(y\in Y\) after extension to \(Y\).
+Writing \(p=v(0)\), the support gives
+\[
+ \langle c-A^*y,x\rangle\ge p-\langle y,b\rangle
+ \qquad(x\in K).
+\]
+Taking \(x=0\) gives \(\langle y,b\rangle\ge p\).
+Scaling any \(x\in K\) by arbitrarily large
+positive numbers forces \(c-A^*y\in K^*\).
+Weak duality gives the opposite inequality
+\(\langle y,b\rangle\le p\), proving the result.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Strict feasibility on the dual side]\label{cor:dual-slater}\mgFlag{145}\mgRule
+If the dual value is finite and \(c-A^*y_0\in
+\operatorname{ri}K^*\) for some \(y_0\), the primal
+minimum is attained and equals that dual value.
+\end{corollary}
+
+\begin{proof}\mgWork{145}
+Rewrite the dual as a minimization of
+\(-\langle b,y\rangle\) over
+\((y,s)\in Y\times K^*\) with \(A^*y+s=c\).
+The pair \((y_0,c-A^*y_0)\) belongs to the
+relative interior of the product cone.
+Apply Theorem~\ref{thm:conic-slater} to that problem.
+The product cone has positive dual \(\{0\}\times K\)
+by the bipolar theorem of Section~\ref{v01-05}.
+With multiplier \(z\in X\), feasibility of the
+new dual says
+\((-b,0)-(Az,z)\in\{0\}\times K\), or \(Az=-b\)
+and \(-z\in K\). Its maximized objective is
+\(\langle c,z\rangle\). Changing variables to
+\(x=-z\) gives exactly the claimed primal attainment.
+\end{proof}
+
+A relative interior witness on a given side provides
+attainment on the opposite side under the finite-value
+hypothesis. See \cite[Section 5.9]{Boyd}.
+
+\section{Standard cones and quadratic epigraphs}
+\label{v05-04}
+
+\mgSet{\mgFlag{096}\mgRule Self-duality of two cones\\*\mgFlag{108}\mgRule Self-duality of the semidefinite cone}
+\begin{proposition}[Self-dual cones]\label{prop:standard-self-dual-cones}
+The nonnegative orthant is self-dual under the Euclidean
+pairing. The Lorentz cone
+\[
+ \mathcal Q=\{(t,u):t\ge \|u\|_2\}
+\]
+is self-dual under the product Euclidean pairing.
+The cone \(\mathbb S^n_+\) of positive semidefinite
+symmetric matrices is self-dual under
+\(\langle S,T\rangle=\operatorname{tr}(ST)\).
+\end{proposition}
+
+\begin{proof}\mgWork{096}
+The orthant is an intersection of homogeneous closed
+halfspaces. The Lorentz argument works for \(u\) in any real inner-product
+space with the product pairing \(at+\langle b,u\rangle\)
+and the positive dual taken inside that product.
+The Lorentz cone is closed by continuity of the norm, and is closed under addition and nonnegative
+scaling by the triangle inequality and homogeneity. On
+its axis the condition is \(t\ge0\), also when the vector
+coordinate has dimension zero.
+For the orthant, nonnegative vectors pair nonnegatively
+with each other, and testing on coordinate vectors
+recovers nonnegativity. For the Lorentz cone,
+if \(a\ge\|b\|\) and \(t\ge\|u\|\) then
+\(at+b\cdot u\ge at-\|b\|\|u\|\ge0\).
+If \(a<\|b\|\) and \(b\ne0\), the test
+\((1,-b/\|b\|)\in\mathcal Q\) pairs negatively.
+If \(b=0\) and \(a<0\), use \((1,0)\).
+The ambient matrix space here is the space of symmetric
+matrices. On it \(\operatorname{tr}(ST)=\sum_{i,j}S_{ij}T_{ij}\)
+is an inner product. Positive semidefiniteness means exactly
+\(v^{\mathsf T}Sv\ge0\) for all \(v\), so these homogeneous
+closed halfspaces define a closed convex cone. This includes
+the zero space for \(n=0\) and the earlier matrix cone for \(n=2\).
+\mgWork{108}For positive semidefinite matrices \(S,T\),
+write \(T=R^{\mathsf T}R=\sum_j v_jv_j^{\mathsf T}\)
+by the square completion in Theorem~\ref{thm:convex-qp},
+where \(v_j^{\mathsf T}\) are the rows of \(R\).
+The trace pairing equals \(\sum_j v_j^{\mathsf T}Sv_j\ge0\).
+Conversely, testing \(vv^{\mathsf T}\) recovers
+\(v^{\mathsf T}Sv\ge0\) for every \(v\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[A Schur complement with a singular block]\label{prop:singular-schur}\mgFlag{117}\mgRule
+Let \(R\) be symmetric positive semidefinite. Then
+\[
+ \begin{pmatrix}t&w^{\mathsf T}\\w&R\end{pmatrix}\succeq0
+ \quad\Longleftrightarrow\quad
+ w\in\operatorname{ran}R,\qquad t\ge w^{\mathsf T}R^\dagger w ,
+\]
+where \(R^\dagger\) acts as the inverse on
+\(\operatorname{ran}R\) and as zero on \(\ker R\).
+\end{proposition}
+
+\begin{proof}\mgWork{117}
+As in Proposition~\ref{prop:conjugate-basic}, the range is
+the orthogonal complement of the kernel. On the range the
+inverse of the symmetric restriction is symmetric, since
+\(\langle R^{-1}u,v\rangle=\langle u,R^{-1}v\rangle\)
+there. Its extension by zero on the orthogonal summand
+is therefore symmetric as well.
+If the block matrix is positive semidefinite, test
+\((1,sv)\) for \(v\in\ker R\) and all \(s\in\R\).
+The resulting affine expression in \(s\) is
+nonnegative, so \(w\cdot v=0\).
+Thus \(w\in(\ker R)^\perp=\operatorname{ran}R\).
+Put \(z=R^\dagger w\). For arbitrary \(r,v\) the
+quadratic form is
+\[
+ r^2(t-z^{\mathsf T}Rz)+(v+rz)^{\mathsf T}R(v+rz).
+\]
+Taking \(r=1,\ v=-z\) gives necessity of \(t\ge z^{\mathsf T}Rz\).
+This condition also makes the expression nonnegative
+for all \(r,v\), proving sufficiency.
+Finally \(z^{\mathsf T}Rz=w^{\mathsf T}R^\dagger w\).
+For \(R=0\) the two requirements reduce to \(w=0,\ t\ge0\).
+\end{proof}
+
+\mgSet{\mgFlag{135}\mgRule Representations by cone constraints}
+\mgWork{135}A constraint \(\|Bx+d\|_2\le a^{\mathsf T}x+\beta\)
+is therefore an affine Lorentz-cone constraint.
+For the squared norm epigraph
+\(t\ge\|Bx+d\|_2^2\), take the block matrix above
+with \(w=Bx+d\) and \(R=I\).
+Explicitly, for a closed convex cone \(K\subset Y\), the
+constraint \(Ax+d\in K\) on a free variable \(x\in X\)
+becomes
+\[
+ (x,s)\in X\times K,\qquad s-Ax=d.
+\]
+The product is a closed convex cone by continuity of the
+second projection and componentwise vector operations, even
+in arbitrary real inner-product spaces. Lifting by \(s=Ax+d\)
+and projecting onto \(x\) are inverse on the feasible sets.
+Replacing \(c\) by \((c,0)\) preserves every feasible cost
+and hence the infimum. In fact the lift correspondence works
+for any subset \(K\), and the cost identity holds at every
+pair by the product inner product. This applies to both
+representations.
+%
+%
+%
+%
+%
+See \cite[Sections 2.6 and 4.4--4.6 and Appendix A]{Boyd}.
+
+\section{Closure, weak infeasibility, and nonattainment}
+\label{v05-05}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Nonclosed image and weak infeasibility]\label{prop:sdp-weak-infeasibility}\mgFlag{097}\mgRule
+The projection of \(\begin{pmatrix}a&b\\b&c\end{pmatrix}\in\mathbb S^2_+\)
+to \((a,b)\) has image \(\{(a,b):a>0\}\cup\{(0,0)\}\).
+The target \((0,1)\) is weakly infeasible. It lies in the closure of the
+image, and there is no strict separating conic Farkas certificate.
+\end{proposition}
+
+\begin{proof}\mgWork{097}
+For \(a>0\), every \(b\) is possible
+by taking \(c=b^2/a\). For \(a=0\), positivity
+forces \(b=0\), by testing \((r,1)\) and varying \(r\).
+The image is consequently
+\(\{(a,b):a>0\}\cup\{(0,0)\}\).
+The target \((0,1)\) is infeasible but is approached
+by the images of
+\(\begin{pmatrix}1/n&1\\1&n\end{pmatrix}\).
+The matrices are positive semidefinite by the
+Schur complement. A continuous linear functional
+nonnegative on the image remains nonnegative on
+its closure. Hence no such functional can be
+strictly negative on this infeasible target,
+as a strict Farkas certificate would require.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Strict feasibility with an unattained primal infimum]\label{prop:sdp-nonattainment}\mgFlag{146}\mgRule
+The problem of minimizing \(a\) subject to
+\(X=\begin{pmatrix}a&1\\1&c\end{pmatrix}\succeq0\) is strictly feasible.
+Its finite primal infimum is unattained and equals its attained dual maximum.
+\end{proposition}
+
+\begin{proof}\mgWork{146}
+The point \(a=c=2\) has eigenvalues \(1,3\). Its quadratic
+form is at least \(\norm{v}^2\) on every vector \(v\), so
+every symmetric perturbation of operator norm below one
+keeps it positive definite. This is interior in the space of
+symmetric matrices, hence relative interior in the full matrix
+space (the displayed ball spans the symmetric subspace).
+Every feasible \(a\) is positive by the preceding projection
+formula. Conversely every \(a>0\) lifts by \(c=1/a\).
+The infimum is zero and is unattained.
+
+With the trace pairing, the adjoint of \(X\mapsto X_{12}\)
+sends a scalar \(y\) to the symmetric matrix with diagonal
+zero and off-diagonal entries \(y/2\), since both off-diagonal
+terms contribute to the trace pairing. In fact, if \(E\) has
+only entry \(E_{11}=1\) nonzero and \(T_y\) is this adjoint, then
+\[
+ a+y(1-X_{12})=y+\operatorname{tr}((E-T_y)X).
+\]
+Over the semidefinite cone the infimum is \(y\) if \(E-T_y\)
+belongs to its trace dual, and is \(-\infty\) otherwise by
+scaling a negative pairing. By self-duality the dual maximizes
+\(y\) subject to
+\[
+ \begin{pmatrix}1&-y/2\\-y/2&0\end{pmatrix}\succeq0 .
+\]
+Testing on \((1,t)\) for every real \(t\) forces \(y=0\),
+and that value is feasible and optimal.
+%
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\section{Finite matrix minimax}
+\label{v05-06}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Finite matrix game]\label{thm:matrix-minimax}\mgFlag{003}\mgRule
+For a real \(m\times n\) payoff matrix \(M\) with
+\(m,n\ge1\), let \(\Delta_m,\Delta_n\) be the
+probability simplexes
+\(\Delta_k=\{r\in\R^k:r\ge0,\ \sum_i r_i=1\}\) for the
+respective dimensions. Then
+\[
+ \max_{p\in\Delta_m}\min_{q\in\Delta_n}p^{\mathsf T}Mq
+ =
+ \min_{q\in\Delta_n}\max_{p\in\Delta_m}p^{\mathsf T}Mq .
+\]
+There are maximizing and minimizing mixed strategies
+forming a saddle at the common value.
+\end{theorem}
+
+\begin{proof}\mgWork{003}
+For fixed \(p\), the minimum over \(q\) is
+\(\min_j(M^{\mathsf T}p)_j\), since every mixed
+payoff is a convex combination of the pure payoffs.
+A pure column attaining the least entry realizes this minimum.
+For fixed \(q\) the same convex combination argument on rows
+gives \(\max_p p^{\mathsf T}Mq=\max_i(Mq)_i\), attained by
+a pure row. All mixed payoffs lie between the smallest and
+largest entries of \(M\).
+Thus the negative of the left-hand value is the
+LP minimum of \(-\alpha\) subject to
+\[
+ p\ge0,\quad \mathbf1^{\mathsf T}p=1,\quad
+ \alpha\mathbf1-M^{\mathsf T}p\le0.
+\]
+Its value is finite and it is feasible, because all
+matrix entries are finite and at least one mixed
+strategy exists. Use a nonnegative multiplier \(q\)
+for the inequality and a free multiplier \(\beta\)
+for the equality. Infimizing the Lagrangian
+\[
+ -\alpha+q^{\mathsf T}(\alpha\mathbf1-M^{\mathsf T}p)
+       +\beta(\mathbf1^{\mathsf T}p-1)
+\]
+over \(\alpha\in\R,\ p\ge0\) gives \(-\beta\) if
+\(q\in\Delta_n\) and \(Mq\le\beta\mathbf1\),
+and \(-\infty\) otherwise.
+This is exactly the standard linear-program dual
+after adding slack variables for the inequalities
+and splitting \(\alpha\) into its positive and
+negative parts. Indeed for the slack equations followed by
+the normalization equation take row variables \((-q,-\beta)\).
+The slack columns give \(q\ge0\), the opposite columns of
+\(\alpha\) force \(\mathbf1^{\mathsf T}q=1\), and the \(p\)
+columns give \(Mq\le\beta\mathbf1\). The dual objective is
+\(-\beta\). Theorem~\ref{thm:linear-programming-duality}
+therefore identifies the primal minimum with
+\(-\min_{q\in\Delta_n}\max_i(Mq)_i\), with both
+optima attained. If \(p_*,q_*\) attain the values,
+then \(p_*^{\mathsf T}Mq\) is at least the value
+for all \(q\), and \(p^{\mathsf T}Mq_*\) is at most
+the value for all \(p\). Taking \(p=p_*,q=q_*\)
+gives the claimed saddle.
+\end{proof}
+
+This is the finite polyhedral minimax result. The
+general topological minimax problem has different
+compactness and continuity assumptions.
+See \cite[Sections 36--37]{Rockafellar} and
+\cite[Chapter VI]{EkelandTemam}.

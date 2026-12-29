@@ -1,0 +1,568 @@
+\chapter{Local and Semilocal Newton Methods}
+
+Local theorems assume that a root is already known to exist and
+describe a neighborhood from which Newton's method converges.
+A semilocal theorem uses data at the proposed starting point and
+bounds on a specified ball to prove existence as well as convergence.
+This distinction is important when the goal is a certificate.
+
+\section{Scalar Newton and secant iterations}
+\mgSet{\mgFlag{122}\mgRule Newton and secant maps}
+\mgWork{122}A step \(S\colon X\to X\) and an initial state \(z_0\) determine
+the exact iterates by \(z_{n+1}=S(z_n)\). An exact run satisfies
+this recurrence for all \(n\ge0\), and a run of \(N\) steps need
+satisfy it only for \(0\le n<N\). Every run restricts to such
+a prefix. Induction from the common initial state shows that
+each prefix agrees with the recursive construction through index
+\(N\). Step validity is a separate condition at the indices
+where the recurrence is used.
+
+For a function \(f\) with a distinguished zero in its range space,
+a successful stop at \(N\) means \(f(z_N)=0\). Use the stopped
+step \(z\mapsto z\) at a root and \(z\mapsto S(z)\) elsewhere.
+It is valid at roots and otherwise requires the original step
+to be valid. Induction gives \(z_{N+k}=z_N\) for every \(k\ge0\)
+after success. Over the real or complex scalars, with \(m\in\mathbb N\), the steps
+\[
+ N_f(x)=x-\frac{f(x)}{f'(x)},\qquad
+ N_{f,m}(x)=x-\frac{m f(x)}{f'(x)}
+\]
+require differentiability at \(x\) and \(f'(x)\ne0\) whenever
+a division is used. For a differentiable map \(F\colon U\to Y\)
+on an open subset of a real or complex Banach space \(X\), with
+\(Y\) Banach, use \(N_F(x)=x-F'(x)^{-1}F(x)\). A step away
+from a root requires \(x\in U\) and \(F'(x)\) a bounded linear
+isomorphism, so the inverse is its genuine bounded inverse.
+More generally, the pointwise validity test for an unstopped
+step on any specified set is membership, differentiability at
+that point and invertibility there. The raw inverse formula
+uses only the derivative at that point.
+Represent \(F\) on all of \(X\) by arbitrary values outside \(U\).
+At points in \(U\) the value and derivative are independent of
+this extension since \(U\) is open. Set a missing scalar or
+Fr\'echet derivative equal to zero for evaluating the formulas.
+One may totalize these expressions by assigning zero to
+division by zero and to an unavailable operator inverse.
+Their values at roots then agree with the stopped steps, but
+the validity requirements at nonroots remain in force.
+
+Over a field, a secant state is an ordered pair \((u,v)\).
+Success means \(f(u)=0\) or \(f(v)=0\). In the first case
+use \((u,u)\) as the next state, and in the second, if the
+first test failed, use \((v,v)\). Otherwise require \(u\ne v\)
+and \(s=f[u,v]=(f(v)-f(u))/(v-u)\ne0\), using
+Theorem~\ref{p206:W48}. The step then returns
+\((v,v-f(v)/s)\). This defines the stopped pair iteration
+starting at \((x_0,x_1)\). At repeated nodes the raw divided
+difference is still defined and equals \(0/0=0\) by the two-node
+recursion. Evaluating the raw formula gives \(v\) there and also
+for any zero slope. Neither case gives a valid secant step at
+two nonroots.
+\mgSet{\mgFlag{123}\mgRule The scalar Newton error\\*\mgFlag{124}\mgRule Local quadratic convergence}
+\begin{theorem}[Local quadratic convergence at a simple root]\label{p206:W73} {\small\sffamily\color{MGgreen}\mgSee{122}.}\enspace
+Let \(f\) be real and \(C^2\) on a neighborhood of
+\([x_*-R,x_*+R]\), where \(R>0\) and \(f(x_*)=0\). Suppose that on this
+interval \(\lvert f'\rvert\ge m>0\) and \(\lvert f''\rvert\le M\).
+Let \(0<r\le R\) with \(Mr/(2m)<1\). From
+\(\lvert x_0-x_*\rvert\le r\), the exact Newton iterates
+\(x_{n+1}=x_n-f(x_n)/f'(x_n)\) stay in the closed radius-\(r\) interval
+and converge to \(x_*\). With \(e_n=x_n-x_*\),
+\[
+ \lvert e_{n+1}\rvert\le\frac{M}{2m}\lvert e_n\rvert^2 .
+\]
+If \(M=0\) then one step suffices.
+\end{theorem}
+\begin{proof}\leavevmode\mgWork{123}\ignorespaces \leavevmode\mgWork{124}\ignorespaces 
+First take any \(x\) in the entire radius-\(R\) interval.
+Its derivative has modulus at least \(m>0\). Taylor's formula
+at \(x\) with endpoint \(x_*\) gives
+\[
+ 0=f(x)+f'(x)(x_*-x)+R_x,\qquad
+ |R_x|\le \tfrac12 M|x-x_*|^2 .
+\]
+Use \cite[unit 176]{d03} for \(x\ne x_*\)
+and \(R_x=0\) for \(x=x_*\). Thus
+\[
+ N_f(x)-x_*=\frac{R_x}{f'(x)},\qquad
+ |N_f(x)-x_*|\le\frac{M}{2m}|x-x_*|^2.
+\]
+Within the smaller interval the right side is at most
+\(q|x-x_*|\) with \(q=Mr/(2m)<1\). Starting there, induction
+proves step validity, invariance and
+\(|e_n|\le q^n|e_0|\) for all \(n\), hence convergence.
+When \(M=0\) the first step reaches the root. The root stays
+fixed.
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+See also \cite[Section~2.3]{persson}.
+\end{proof}
+
+\mgSet{\mgFlag{125}\mgRule Expansion at a multiple root\\*\mgFlag{126}\mgRule The multiplicity correction}
+\begin{proposition}[Newton iteration at a multiple root]\label{p206:W74} {\small\sffamily\color{MGgreen}\mgSee{122}.}\enspace
+On a real neighborhood of \(x_*\), let \(f,g\) be real-valued with
+\(f(x)=(x-x_*)^m g(x)\), where \(m\ge2\) is an integer,
+\(g\in C^2\), and \(g(x_*)\ne0\). The usual Newton map, defined
+away from the root in a sufficiently small neighborhood, satisfies
+\[
+ e_{\mathrm{new}}=(1-1/m)e+O(e^2),\qquad e=x-x_*.
+\]
+The corrected step \(x-mf(x)/f'(x)\) satisfies
+\(e_{\mathrm{new}}=O(e^2)\). Both maps give convergent iterations
+from a sufficiently small neighborhood, with an iterate at the
+root interpreted as a successful stop. For a nonterminating
+ordinary Newton iteration the absolute error ratio tends to
+\(1-1/m\).
+\end{proposition}
+\begin{proof}\mgWork{125}\mgWork{126}
+The product rule gives \(f'(x)=e^{m-1}(mg(x)+eg'(x))\)
+throughout the neighborhood. In particular \(f'(x_*)=0\).
+By continuity, on a sufficiently small closed interval about
+\(x_*\) we have \(g(x)\ne0\), \(|mg(x)+eg'(x)|\ge c>0\)
+and \(|g'(x)|\le K\) for finite \(K\). Thus \(x_*\) is the
+only root there, and for \(e\ne0\) the derivative is nonzero.
+Cancelling the common factor gives
+%
+%
+%
+%
+\[
+ \frac{f(x)}{f'(x)}
+ =\frac{e\,g(x)}{m g(x)+e g'(x)}
+ =\frac{e}{m}-\frac{e^2 g'(x)}{m(m g(x)+e g'(x))}.
+\]
+With \(C=K/(mc)\), the ordinary error differs from
+\((1-1/m)e\) by at most \(C|e|^2\), and the corrected error
+is at most \(mC|e|^2\) in modulus. These bounds hold at
+the root by stopping. Choose a common radius \(r>0\) within
+the interval so that
+\[
+ q=\max\{1-1/m+Cr,\ mCr\}<1.
+\]
+For either iteration starting with \(|e_0|<r\), induction gives
+\(|e_n|\le q^n|e_0|<r\), justifying every nonroot step and
+proving convergence. In a nonterminating ordinary run,
+\(|e_n|>0\), so the reverse triangle inequality gives
+\[
+ \left|\frac{|e_{n+1}|}{|e_n|}-(1-1/m)\right|
+ \le C|e_n|\longrightarrow0.
+\]
+%
+%
+%
+%
+%
+%
+%
+This correction uses the specified multiplicity
+\cite[Section~2.4]{persson}.
+\end{proof}
+
+\mgSet{\mgFlag{127}\mgRule A secant error identity\\*\mgFlag{128}\mgRule Local secant convergence\\*\mgFlag{129}\mgRule The golden-ratio order}
+\begin{theorem}[Local convergence and order of the secant method]\label{p206:W75} {\small\sffamily\color{MGgreen}\mgSee{122}.}\enspace
+Let \(f\) be real and \(C^2\) near a simple root \(x_*\).
+Take two distinct initial points \(x_0,x_1\) sufficiently close to
+\(x_*\). Test both starting points for a root before any
+division, and stop at any root encountered. Otherwise the exact
+secant iterates
+\[
+ x_{n+1}=x_n-\frac{f(x_n)}{f[x_{n-1},x_n]}
+ \qquad (n\ge1)
+\]
+are well defined and converge to \(x_*\). Here \(f[u,v]\) is
+the first divided difference and \(e_n=x_n-x_*\).
+If the iteration does not terminate
+and \(f''(x_*)\ne0\), let
+\[
+ \varphi=\frac{1+\sqrt5}{2},\qquad
+ C=\left|\frac{f''(x_*)}{2 f'(x_*)}\right|.
+\]
+Then
+\(\lim_{n\to\infty}\lvert e_{n+1}\rvert/\lvert e_n\rvert^\varphi
+ =C^{1/\varphi}>0\).
+\end{theorem}
+\begin{proof}\mgWork{127}
+Since \(f'(x_*)\ne0\), continuity gives \(R>0\) such that on
+\([x_*-R,x_*+R]\) we have \(|f'|\ge m>0\) and
+\(|f''|\le M\) for finite \(M\ge0\). In fact the following
+bounds use only the order-two interval derivative data with
+these bounds on any closed interval containing the nodes.
+Obtaining the local derivative bounds does not require the
+center to be a root. The mean value theorem gives \(|f[u,v]|\ge m\)
+for any distinct points of this interval (the slope inequality
+alone allows any real lower bound and needs no curvature bound).
+With \(m>0\) this implies uniqueness
+of its root. For one step write any two such nonroot points
+as \(x_{n-1},x_n\). Consider the affine interpolant
+%
+%
+%
+\(\ell\) through \(x_{n-1},x_n\). Its root is \(x_{n+1}\), and
+\(\ell(x_*)=-f[x_{n-1},x_n]e_{n+1}\).
+The divided-difference interpolation identity
+(Theorem~\ref{p206:W48}) gives
+\[
+ f(x_*)-\ell(x_*)
+   = f[x_{n-1},x_n,x_*](x_*-x_{n-1})(x_*-x_n).
+\]
+Since \(f(x_*)=0\), we obtain
+\[
+ e_{n+1}
+ =\frac{f[x_{n-1},x_n,x_*]}{f[x_{n-1},x_n]}\,e_n e_{n-1}.
+\]
+The identity itself uses only distinct nodes, a nonzero
+secant slope and \(f(x_*)=0\). With the interval derivative
+data, the affine interpolation remainder
+(Theorem~\ref{p206:W50}) identifies the second divided difference
+with \(f''(\xi)/2\) for some \(\xi\) in the convex hull of the three
+points. In particular
+\(\lvert e_{n+1}\rvert\le (M/(2m))\lvert e_n e_{n-1}\rvert\).
+\mgWork{128}For any \(0<r\le R\) with \(q=Mr/(2m)<1\), start with both
+errors of modulus at most \(r\). At each nonroot pair the
+bound gives \(|e_{n+1}|\le q|e_n|\), keeping the new point
+in the ball. Since \(f(x_n)\ne0\) and the slope is nonzero,
+\(x_{n+1}\ne x_n\). Induction thus keeps both entries in the
+ball and justifies every used slope until a root is found.
+A successful pair becomes the repeated root and stays there.
+In particular a root in the current slot is returned without
+division. Indeed the raw secant step at any current root
+also returns it by total division, regardless of the first slot.
+Conversely, subtracting a nonzero value divided by a nonzero
+slope changes the current point without any smoothness assumption.
+If no success occurs, \(|e_n|\le q^{n-1}|e_1|\) for \(n\ge1\), so both
+entries tend to \(x_*\). For \(M=0\) a root is present
+initially or is obtained in the first secant step.
+%
+%
+%
+%
+%
+%
+
+\mgWork{129}For a nonterminating run write \(E_n=\lvert e_n\rvert\) and
+\[
+ C_n=\left|\frac{f[x_{n-1},x_n,x_*]}{f[x_{n-1},x_n]}\right|.
+\]
+More generally, for any \(u_n,v_n\to x_*\) with
+\(u_n,v_n,x_*\) eventually pairwise distinct, the first
+difference is \(f'(\zeta_n)\) and the second is
+\(f''(\xi_n)/2\). Both intermediate points lie in the
+shrinking convex hull of the three nodes, hence tend to
+\(x_*\). Continuity and \(f'(x_*)\ne0\) give
+\[
+ \left|\frac{f[u_n,v_n,x_*]}{f[u_n,v_n]}\right|
+ \longrightarrow \left|\frac{f''(x_*)}{2f'(x_*)}\right|,
+\]
+even when the numerator tends to zero. On the present run
+with \(f''(x_*)\ne0\) this gives \(C_n\to C>0\).
+Each \(C_n>0\), since \(E_{n+1}=C_nE_nE_{n-1}\) and all the errors
+are positive. For \(r_n=E_n/E_{n-1}^{\varphi}\), the identity
+\(\varphi(\varphi-1)=1\) gives
+\[
+ r_{n+1}=C_n r_n^{-1/\varphi}.
+\]
+Thus \(s_n=\log r_n\) satisfies
+\(s_{n+1}=\log C_n-s_n/\varphi\). Subtract
+\(s=(\log C)/\varphi\), the fixed point of the limiting recursion.
+The resulting recurrence has coefficient of magnitude \(1/\varphi<1\)
+and a forcing term tending to zero. Unfolding it gives a decaying
+initial term and a geometric convolution of the forcing terms.
+Splitting the convolution at a fixed index shows it tends to zero,
+as in Theorem~\ref{p206:W71}. Hence \(s_n\to s\), proving the asserted
+error order. Compare \cite[Section~2.3]{persson} and
+\cite[Section~4.4]{driscoll}.
+\end{proof}
+
+\section{Banach-space Newton estimates}
+
+We take the derivative to be the Fr\'echet derivative. For complex
+spaces the line parameter in the following argument is real. A ball
+on which estimates are imposed will be contained in an open domain
+of differentiability.
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Remainder on a segment]\label{p206:newton-segment}\mgFlag{130}\mgRule
+Let \(F\colon U\to Y\) be differentiable, with \(U\) open in a
+Banach space \(X\) and \(Y\) Banach. Let \(D\subset U\) be convex and
+suppose \(F'\) is Lipschitz with constant \(L\) on \(D\).
+For \(x,y\in D\),
+\[
+ \|F(y)-F(x)-F'(x)(y-x)\|\le\tfrac12 L\|y-x\|^2 .
+\]
+\end{lemma}
+\begin{proof}\mgWork{130}
+For \(d=y-x\), the segment path \(s\mapsto F(x+sd)\) has continuous
+derivative \(F'(x+sd)d\) on \([0,1]\). The difference
+of these derivatives at \(s,t\) is bounded in norm by
+\(L|s-t|\|d\|^2\), using real convexity. The integral of the path derivative is
+\(F(y)-F(x)\). Indeed the continuous Banach-valued derivative has a
+Riemann integral by completeness (compare any two sums on
+a common refinement, bounding each change by the modulus of
+continuity at its mesh). The scalar fundamental theorem
+applied after each bounded linear functional gives this identity,
+since bounded functionals commute with Riemann sums and separate
+points by Hahn--Banach \cite[unit 049]{d16}. Subtracting \(F'(x)d\) inside the integral
+bounds the integrand in norm by \(Ls\|d\|^2\), giving the
+factor \(1/2\).
+\end{proof}
+
+\mgSet{\mgFlag{131}\mgRule The Banach space Newton step\\*\mgFlag{132}\mgRule The local Newton theorem}
+\begin{theorem}[Local Newton in Banach spaces]\label{p206:W76} {\small\sffamily\color{MGgreen}\mgSee{122}.}\enspace
+Let \(F\colon U\to Y\) be differentiable on an open subset of
+a Banach space \(X\), with \(Y\) Banach. Suppose \(F(x_*)=0\),
+\(F'(x_*)\colon X\to Y\) is a bounded isomorphism, and \(F'\) is
+Lipschitz with constant \(L\) on \(\overline B(x_*,R)\subset U\).
+Set \(b=\|F'(x_*)^{-1}\|\). For \(0<r\le R\) with
+\[
+ bLr<1,\qquad \frac{bLr}{2(1-bLr)}<1 ,
+\]
+Newton's method from any \(x_0\in\overline B(x_*,r)\) is defined,
+stays in this ball, and converges to \(x_*\) with the bound
+\[
+ \|x_{n+1}-x_*\|\le \frac{bL}{2(1-bLr)}\|x_n-x_*\|^2.
+\]
+\end{theorem}
+\begin{proof}\mgWork{131}\mgWork{132}
+When \(R>0\) and for any nonnegative \(b,L\), a valid choice is
+\(r=\min\{R,1/[2(1+bL)]\}\), since \(bLr<1/2\).
+For the single-step estimate let \(0<r\le R\) satisfy only
+\(bLr<1\). For every \(x\) in the smaller closed ball,
+%
+\(\|F'(x_*)^{-1}(F'(x)-F'(x_*))\|\le bLr<1\).
+Factor \(F'(x)\) as
+\[
+ F'(x_*)\bigl[I+F'(x_*)^{-1}(F'(x)-F'(x_*))\bigr].
+\]
+The Neumann-series inverse estimate (Theorem~\ref{p206:W10})
+gives invertibility of \(F'(x)\) and
+\(\|F'(x)^{-1}\|\le b/(1-bLr)\). At the Newton point
+\(N_F(x)=x-F'(x)^{-1}F(x)\), use \(F(x_*)=0\) to write
+\[
+ N_F(x)-x_*
+  =F'(x)^{-1}\bigl[F(x_*)-F(x)-F'(x)(x_*-x)\bigr].
+\]
+Lemma~\ref{p206:newton-segment} now proves the single-step
+quadratic estimate. With the additional inequality
+\(q=bLr/[2(1-bLr)]<1\), it bounds the next error by
+\(q\|x-x_*\|\). Inductively every iterate stays in the ball,
+has the indicated inverse bound and satisfies
+\(\|x_n-x_*\|\le q^n\|x_0-x_*\|\). The root stays fixed,
+and \(L=0\) gives one-step convergence. A finite-dimensional account
+%
+%
+%
+appears in \cite[Section~5.3]{stoer}.
+\end{proof}
+
+\section{The Newton--Kantorovich theorem}
+
+\mgSet{\mgFlag{133}\mgRule The scalar majorant\\*\mgFlag{134}\mgRule Majorization of all Newton steps\\*\mgFlag{135}\mgRule Existence within a certified radius\\*\mgFlag{136}\mgRule Rates and uniqueness in the small ball\\*\mgFlag{137}\mgRule Uniqueness in the larger ball\\*\mgFlag{138}\mgRule The Newton--Kantorovich theorem}
+\begin{theorem}[Semilocal radius, error, and uniqueness]\label{p206:W77} {\small\sffamily\color{MGgreen}\mgSee{122}.}\enspace
+Let \(X,Y\) be Banach spaces, let \(U\subseteq X\) be open, and
+let \(F\colon U\to Y\) be differentiable. At a starting point
+\(x_0\in U\) assume that \(F'(x_0)\) is a bounded isomorphism,
+and put \(B=F'(x_0)^{-1}\). Suppose \(\eta,L>0\), \(2\eta L\le1\),
+and
+\[
+ \|BF(x_0)\|\le\eta,\qquad
+ \|B(F'(x)-F'(y))\|\le L\|x-y\|
+ \quad (x,y\in\overline B(x_0,t_*)),
+\]
+where \(\overline B(x_0,t_*)\subset U\) and
+\[
+ D=\sqrt{1-2\eta L},\qquad
+ t_*=\frac{1-D}{L},\qquad t_{**}=\frac{1+D}{L}.
+\]
+For \(m(t)=\eta-t+\tfrac12 Lt^2\), define
+\(t_0=0\) and \(t_{n+1}=t_n-m(t_n)/m'(t_n)\).
+Then the Newton sequence \(x_{n+1}=N_F(x_n)\) is well defined,
+\(\|x_n-x_0\|\le t_n<t_*\), and it converges to the unique zero
+\(x_*\) of \(F\) in the closed ball \(\overline B(x_0,t_*)\).
+The estimates
+\[
+ \|x_{n+1}-x_n\|\le t_{n+1}-t_n,\qquad
+ \|x_*-x_n\|\le t_*-t_n,\qquad
+ \|x_*-x_{n+1}\|\le \tfrac12\|x_*-x_n\|
+\]
+hold also when \(2\eta L=1\). If \(2\eta L<1\), the last estimate
+can be supplemented by
+\[
+ \|x_*-x_{n+1}\|\le\frac{L}{2D}\|x_*-x_n\|^2 .
+\]
+If \(2\eta L<1\) and the domain and derivative bound extend
+to \(\overline B(x_0,\rho)\) for \(t_*\le\rho<t_{**}\), the zero
+is unique on that larger closed ball as well.
+\end{theorem}
+\begin{proof}\mgWork{133}\mgWork{138}
+\emph{Scalar majorant.}
+The assumptions give \(0\le D<1\), hence \(0<t_*\le t_{**}\).
+Direct expansion gives
+\[
+ m(t)=\tfrac12 L(t-t_*)(t-t_{**}),\qquad m'(t)=Lt-1 .
+\]
+Thus \(m\) vanishes at both indicated points and is negative
+strictly between them when \(D>0\).
+For \(0\le t<t_*\), we have \(m(t)>0\) and \(1-Lt=-m'(t)>0\).
+Write \(s=m(t)/(1-Lt)>0\). Expanding the quadratic at \(t\) gives
+\[
+ \begin{split}
+ m(t+s)&=\tfrac12 Ls^2,\\
+ t_*-(t+s)&=\frac{L}{2(1-Lt)}(t_*-t)^2 .
+ \end{split}
+\]
+The second identity uses \(m(t_*)=0\) and implies \(t<t+s<t_*\).
+Consequently the scalar iterates increase and are bounded by \(t_*\).
+If their limit were below \(t_*\), continuity of the scalar update
+there would force \(m\) to vanish at that limit. Thus \(t_n\uparrow t_*\).
+Writing \(d_n=t_*-t_n>0\) and
+\(c_n=L/(2(1-Lt_n))\) gives \(d_{n+1}=c_n d_n^2\).
+Since \(1-Lt_n=D+Ld_n\), we have
+\(c_nd_n\le\tfrac12\), with equality at the critical case \(D=0\).
+For \(D>0\), \(c_n\le L/(2D)\).
+
+\mgWork{134}\emph{Majorization of the Newton steps.}
+Set \(G=BF\colon U\to X\). Then \(G'(x_0)=I\) and the stipulated
+Lipschitz constant for \(G'\) is \(L\).
+By the chain rule \(G'(x)=BF'(x)\). Since \(B\) is an
+isomorphism, the derivatives are invertible at exactly the
+same points. There \(G'(x)^{-1}=F'(x)^{-1}B^{-1}\),
+so \(G'(x)^{-1}G(x)=F'(x)^{-1}F(x)\).
+If inverses are totalized by zero at singular maps, the two
+expressions for the Newton point there both return \(x\).
+These preconditioning identities hold throughout \(U\) using
+just differentiability and the initial isomorphism, independently
+of the residual and Lipschitz estimates. We verify actual
+invertibility at every finite iterate below.
+%
+At step \(n\), assume
+\(\|x_n-x_0\|\le t_n\) and \(\|G(x_n)\|\le m(t_n)\), as holds at
+\(n=0\). The estimate
+\(\|G'(x_n)-I\|\le Lt_n<1\) and Theorem~\ref{p206:W10} yield
+\[
+ \|G'(x_n)^{-1}\|\le\frac1{1-Lt_n},\qquad
+ \|x_{n+1}-x_n\|\le\frac{m(t_n)}{1-Lt_n}=t_{n+1}-t_n .
+\]
+The triangle inequality gives
+\(\|x_{n+1}-x_0\|\le t_{n+1}<t_*\). In particular the segment between
+the two iterates lies in the required ball. The defining Newton
+equation cancels the first-order terms in
+Lemma~\ref{p206:newton-segment}, giving
+\[
+ \|G(x_{n+1})\|
+ \le \tfrac12 L\|x_{n+1}-x_n\|^2
+ \le \tfrac12 L(t_{n+1}-t_n)^2
+ = m(t_{n+1}).
+\]
+\mgWork{135}This closes the induction. For \(j\ge n\), summing step bounds
+gives \(\|x_j-x_n\|\le t_j-t_n\). The sequence is Cauchy, and
+completeness gives a limit \(x_*\) in the closed ball with
+\(\|x_*-x_n\|\le d_n\). Since \(m(t_n)\to0\), continuity of \(G\)
+gives \(G(x_*)=0\) and hence \(F(x_*)=0\).
+
+\mgWork{136}\emph{Rates and uniqueness.}
+For any zero \(y\) in \(\overline B(x_0,t_*)\) we have
+\(G(y)=0\). The Newton equation at \(x_n\) gives
+\[
+ x_{n+1}-y
+ =G'(x_n)^{-1}\bigl[G(y)-G(x_n)-G'(x_n)(y-x_n)\bigr].
+\]
+The only derivative inverted here is at \(x_n\).
+Its bound and Lemma~\ref{p206:newton-segment} on the segment
+from \(x_n\) to \(y\) yield
+%
+%
+\[
+ \|y-x_{n+1}\|\le c_n\|y-x_n\|^2 .
+\]
+At \(n=0\) we have \(\|y-x_0\|\le d_0\).
+Induction with \(d_{n+1}=c_nd_n^2\) shows \(\|y-x_n\|\le d_n\),
+so \(y=x_*\). For \(y=x_*\) the same inequality and
+\(c_nd_n\le1/2\) give the stated linear estimate, while the uniform
+bound on \(c_n\) for \(D>0\) gives the quadratic estimate.
+All inverses used here are taken at finite iterates with
+\(Lt_n<1\), including when \(D=0\).
+For example take \(F=m\) on \(\mathbb R\), \(x_0=0\).
+Then \(F'(0)=-1\), \(B=-1\), \(|BF(0)|=\eta\), and
+\(|B(F'(x)-F'(y))|=L|x-y|\) everywhere. At \(2\eta L=1\)
+the two roots coincide and \(m(t)=L(t-t_*)^2/2\), so
+\(m'(t_*)=0\). Since \(c_nd_n=1/2\), the scalar error
+halves at each step from zero.
+%
+%
+
+\mgWork{137}Finally, if \(D>0\) and the assumptions hold on the larger ball,
+take a zero \(y\) there and set \(s=\|y-x_0\|\le\rho\).
+Taylor's estimate at \(x_0\) gives
+\[
+ s-\eta\le\|G(x_0)+(y-x_0)\|\le\tfrac12 Ls^2 .
+\]
+Thus \(m(s)\ge0\). The two distinct roots of \(m\) are \(t_*\) and
+\(t_{**}\), and \(m<0\) strictly between them. Since \(s<t_{**}\),
+we have \(s\le t_*\), reducing to the uniqueness already proved.
+In the scalar quadratic example with \(2\eta L<1\), \(t_{**}\)
+is a second zero, so the open upper bound on the radius is
+necessary in general. The majorant argument is based on
+\cite[Theorem~1 and Corollaries~10--12]{ferreira}.
+\end{proof}
+
+\mgSet{\mgFlag{139}\mgRule Degenerate initial bounds\\*\mgFlag{140}\mgRule A stable radius formula}
+\begin{proposition}[Degenerate data and a stable radius expression]\label{p206:W78}
+Let \(F\colon U\to Y\) be differentiable on an open subset of
+a Banach space \(X\), with \(Y\) Banach. Suppose \(x_0\in U\),
+\(F'(x_0)\) is a bounded isomorphism with inverse \(B\),
+\(\eta\ge0\) and \(\|BF(x_0)\|\le\eta\).
+For \(\eta=0\) the point \(x_0\) is already a zero and
+its certified existence radius is zero.
+For the case \(L=0\) suppose
+\(\overline B(x_0,\eta)\subset U\) and
+\(\|B(F'(x)-F'(y))\|\le0\) for every pair in this ball.
+Then a single Newton step gives a zero in that
+%
+%
+%
+%
+ball, and the zero is unique there. For \(L>0\) and
+\(0\le 2\eta L\le1\), the exact identity
+\[
+ t_*=\frac{2\eta}{1+\sqrt{1-2\eta L}}
+\]
+avoids subtracting two nearly equal numbers in the numerator.
+\end{proposition}
+\begin{proof}\mgWork{139}
+If \(\eta=0\), then \(BF(x_0)=0\). Invertibility of \(B\) implies
+\(F(x_0)=0\). Thus \(\overline B(x_0,0)=\{x_0\}\) contains
+a root and the Newton step fixes it.
+If \(L=0\), the derivative of \(G=BF\) is \(I\)
+throughout the specified ball. Applying
+Lemma~\ref{p206:newton-segment} with zero constant, for any
+\(d\) in that ball centered at the origin we obtain
+\(G(x_0+d)=G(x_0)+d\). The Newton displacement from \(x_0\) is
+\(-G(x_0)\), whose norm is at most \(\eta\). Its endpoint is the
+unique zero by the affine formula. This also covers the intersection of the two degenerate cases.
+\mgWork{140}For \(L>0\) and \(0\le2\eta L\le1\) the denominator
+\(1+\sqrt{1-2\eta L}\) is at least one. Multiplying numerator
+and denominator by this conjugate gives the asserted identity
+since \(1-(1-2\eta L)=2\eta L\), also at both endpoints.
+At \(L=0\) the rationalized formula has value \(\eta\).
+For fixed real \(\eta\), even the extension
+\[
+ L\longmapsto \frac{2\eta}{1+\sqrt{\max(0,1-2\eta L)}}
+\]
+is continuous on the whole real line by composition and the
+positive denominator. The radius identity uses the stated
+discriminant range. Numerical certification still requires
+certified bounds on the data and the computed radius.
+%
+%
+%
+%
+\end{proof}
+

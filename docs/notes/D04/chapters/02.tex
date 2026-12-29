@@ -1,0 +1,393 @@
+\chapter{Total derivatives and the chain rule}
+\label{ch:d04-02}
+
+\section{One derivative object}
+\family{K04.02.01}\family{K04.02.02}\family{K04.02.03}\family{K04.02.04}
+
+Throughout this chapter $U\subset\R^n$ is open, $n,m\geq0$, and
+$f:U\to\R^m$. The openness requirement ensures that all sufficiently small
+increments, in every direction, are available.
+
+\par\Needspace{5\baselineskip}
+\begin{definition}[Directional, partial, and total derivatives]\label{d04:02:derivative}\mgFlag{017}\mgRule \mgWork{017}
+The directional derivative in the vector $v$ at $a\in U$ is
+\[
+ \partial_vf(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}t
+\]
+when it exists. Write $\partial_jf=\partial_{e_j}f$. The map is totally
+differentiable at $a$ if there is a linear map $A:\R^n\to\R^m$ such that
+for $r(h)=f(a+h)-f(a)-Ah$ one has
+\[
+ \forall\eps>0\ \exists\delta>0\ \forall h,\quad
+ a+h\in U,\ \norm h<\delta\ \Longrightarrow\ \norm{r(h)}\le\eps\norm h.
+\]
+Write $Df(a)=A$ on an open domain and $r(h)=o(\norm h)$.
+The value $r(0)=0$ is automatic. When zero is an accumulation
+point of available increments this says that $\norm{r(h)}/\norm h$
+has punctured limit zero, by division off zero and rescaling
+$\eps$. At an isolated point the estimate holds for every $A$.
+%
+%
+%
+%
+For a general subset the same remainder can be required only for available
+increments, but it need not determine $A$ uniquely. We will use that relative
+condition only when explicitly stated, and will not identify it with this open-domain derivative.
+In the formal version, extend a domain map by zero off its domain,
+or take any ambient extension. For an ambient map one may even test
+the relative estimate with a prescribed $f(a)$ at an exterior point.
+Translation $x=a+h$ identifies the two punctured filters. Their
+zero-limit condition on the quotient is the same estimate, vacuous
+if no nonzero increments are available near zero. The remainder need
+only agree on available increments and may always be set to zero at zero.
+This is exactly the derivative within the set. On an open set at an
+interior point it is the ordinary derivative, independent of the
+extension. A derivative operator evaluated where the derivative fails
+is assigned zero in the formal notation. Such a value does not
+establish differentiability.
+
+The same definitions and remainder proofs, without coordinates,
+work in real normed spaces with bounded linear derivatives.
+Here bounded means $\norm{Ah}\le C\norm h$ for some finite $C$,
+equivalently continuity, by scaling a ball mapped into the unit
+ball. For finite-dimensional inputs and any normed target this
+bound follows by expanding in a basis and summing the norms of
+the finitely many coefficients, also for multilinear maps.
+Differences in the domain of a derivative field are measured in
+operator norm.
+\end{definition}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Uniqueness, continuity, and coordinates]\label{d04:02:derivative-bridge}\mgFlag{018}\mgRule
+The total derivative is unique. Differentiability implies continuity and
+$\partial_vf(a)=Df(a)v$ for every $v$. If $f=(f_1,\ldots,f_m)$,
+then $f$ is differentiable exactly when all $f_i$ are, and the unique matrix
+of $Df(a)$ in the standard column bases is
+\[
+ Jf(a)_{ij}=\partial_jf_i(a).
+\]
+Conversely a proposed matrix $J$ is the Jacobian of the total derivative
+exactly when the map $h\mapsto Jh$ has the stated small remainder.
+For scalar $f$, its gradient is the column $\nabla f(a)$ characterized by
+$Df(a)h=\ip{\nabla f(a)}{h}$.
+\end{proposition}
+\begin{proof}\mgWork{018}
+If $A,B$ both work, putting $h=tv$ gives
+$\norm{(A-B)v}=o(1)$ for each fixed nonzero $v$ as $t\to0$.
+Thus $A=B$. Also
+$\norm{f(a+h)-f(a)}\leq(\norm{A}+1)\norm{h}$ for sufficiently
+small $h$, proving continuity. Dividing the remainder at $tv$ by $t$ proves
+the directional formula; for $v=0$ it is immediate. Coordinate projection
+of a small vector remainder is small, and conversely finitely many small
+coordinate remainders give a small vector remainder by
+\cref{d04:01:coordinate-estimates}. The columns of a linear map are its
+values on $e_j$, proving the matrix statement and its converse. The gradient identity follows by expanding the scalar linear map in its basis coefficients.
+It gives a unique representing vector, with entries the partials
+when differentiable. With the formal zero convention the representing
+vector of the zero operator is zero even at other points.
+For $n=0$ the only linear map has zero domain; for $m=0$ every assertion is
+the unique zero assertion. There is no uniqueness problem in these cases.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Why the domain is part of the definition]\label{d04:02:relative-derivative}\mgFlag{019}\mgRule \mgWork{019}
+On $A=\{(x,0):x\in\R\}$ the function $f(x,0)=x$ satisfies the relative
+linear-approximation condition at zero both with $A_1(h)=h_1$ and with
+$A_2(h)=h_1+h_2$. On an isolated domain point every linear map satisfies
+the relative condition. Open-domain uniqueness cannot be exported to these
+situations. Derivatives along regular submanifolds will instead be defined
+on their tangent spaces through charts.
+\end{example}
+
+\section{Algebra and composition}
+\family{K04.02.05}\family{K04.02.06}\family{K04.02.07}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Chain rule]\label{d04:02:chain-rule}\mgFlag{020}\mgRule
+Let $V\subset\R^m$ be open, $f:U\to V$ differentiable at $a$, and
+$g:V\to\R^p$ differentiable at $b=f(a)$. Then
+\[
+ D(g\circ f)(a)=Dg(f(a))\circ Df(a),\qquad
+ J(g\circ f)(a)=Jg(f(a))Jf(a).
+\]
+The assertion requires no continuity of either derivative near its basepoint.
+For ambient representatives it suffices that $f(a)\in V$,
+since then $f$ maps a neighborhood of $a$ into $V$.
+\end{theorem}
+\begin{proof}\mgWork{020}
+Write $f(a+h)=b+Ah+r(h)$ and $g(b+k)=g(b)+Bk+s(k)$ with small
+remainders, both set to zero at zero. Put $k=Ah+r(h)$. For small $h$,
+$\norm{k}\leq(\norm{A}+1)\norm{h}$, so $k\to0$. Substitution gives
+\[
+ g(f(a+h))=g(b)+BAh+Br(h)+s(Ah+r(h)).
+\]
+The first error is $o(\norm{h})$. Given $\eps>0$, choose a neighborhood
+where $\norm{s(k)}\leq\eps\norm{k}$, including $k=0$. Its contribution
+is at most $\eps(\norm{A}+1)\norm{h}$ for sufficiently small $h$.
+Thus the second error is small also, including increments for which the
+inner increment vanishes. Openness of $V$ and continuity of $f$ ensure that
+all expressions are defined nearby. The matrix identity follows from
+\cref{d04:02:derivative-bridge} and ordinary composition of column matrices.
+\end{proof}
+\source{HUB Appendix A.4, printed pp. 715--716, physical PDF pp. 732--733:
+the two-remainder proof and the zero-inner-increment issue were checked.
+The proof above is an original formulation of that argument.}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Linear and bilinear rules]\label{d04:02:bilinear-rule}\mgFlag{021}\mgRule
+Linear maps have themselves as derivatives. Derivatives commute with finite
+sums and constant scalar multiplication. If $B:E\times F\to G$ is a fixed
+bilinear map between finite-dimensional real spaces and $u,v$ are
+differentiable, then
+\[
+ D(B(u,v))(a)h=B(Du(a)h,v(a))+B(u(a),Dv(a)h).
+\]
+This includes multiplication of scalars or matrices, the inner product,
+and the cross product in $\R^3$ with their declared orders.
+For the last operation our convention is
+$\ip{w}{u\times v}=\det[w,u,v]$. Testing on the three coordinate
+vectors determines the signed minors, hence a unique vector.
+Expansion in $w$ verifies the identity and multilinearity of the
+determinant gives bilinearity in $u,v$.
+\end{proposition}
+\begin{proof}\mgWork{021}
+For a linear map the remainder is identically zero; finite sums of small
+remainders are small. Set $\Delta u=u(a+h)-u(a)$ and similarly for $v$.
+Bilinearity gives
+\[
+ B(u+\Delta u,v+\Delta v)-B(u,v)
+ =B(\Delta u,v)+B(u,\Delta v)+B(\Delta u,\Delta v).
+\]
+The first two terms have the stated linear parts and small remainders by
+\cref{d04:01:operator-estimates}. Differentiability bounds both increments
+by a constant times $\norm{h}$, so the final term is $O(\norm{h}^2)$,
+hence $o(\norm{h})$. Matrix order is preserved because $B$ need not be commutative.
+The proof permits any normed parameter and output spaces if the
+bilinear inputs are finite dimensional, or more generally whenever
+$\norm{B(y,z)}\le C\norm y\norm z$. In particular scalar action on
+any real normed space has $C=1$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Scalar reciprocal and quotient]\label{d04:02:quotient-rule}\mgFlag{022}\mgRule
+If scalar $q$ is differentiable at $a$ and $q(a)\ne0$, then $1/q$ is defined
+on a neighborhood and
+\[
+ D(q^{-1})(a)h=-\frac{Dq(a)h}{q(a)^2}.
+\]
+If $u$ is vector-valued and differentiable, then
+$D(u/q)(a)h=Du(a)h/q(a)-u(a)Dq(a)h/q(a)^2$.
+There is no entrywise-matrix reciprocal in this assertion.
+\end{proposition}
+\begin{proof}\mgWork{022}
+Continuity of $q$ keeps $\abs{q}$ bounded below nearby. For $c\ne0$,
+\[
+ \frac1{c+t}=\frac1c-\frac t{c^2}+
+ \frac{t^2}{c^2(c+t)}.
+\]
+The last term is $O(t^2)$. Substitute $t=q(a+h)-q(a)=O(\norm{h})$
+and use the chain rule, then the scalar-vector bilinear rule for the quotient.
+Matrix inversion and its derivative will be proved in
+\cref{d04:04:inverse-stability,d04:04:matrix-inversion}.
+\end{proof}
+
+\section{Mean-value bounds and continuous derivatives}
+\family{K04.02.08}\family{K04.02.09}\family{K04.02.10}\family{K04.02.11}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Segment mean-value estimate]\label{d04:02:mean-value}\mgFlag{023}\mgRule
+Let $[a,b]\subset U$ and suppose $f$ is continuous along this
+segment and differentiable in the ambient open set at each
+$x\in[a,b]\setminus\{a,b\}$. For scalar $f$ and $a\ne b$, some
+$t\in(0,1)$ satisfies $f(b)-f(a)=Df(a+t(b-a))(b-a)$.
+No derivative bound is needed here. For scalar or vector $f$,
+if $\norm{Df(x)}\le M$ throughout $[a,b]\setminus\{a,b\}$, then
+\[
+ \norm{f(b)-f(a)}\le M\norm{b-a}.
+\]
+A common intermediate point giving the exact vector identity need
+not exist.
+%
+%
+%
+%
+%
+%
+%
+%
+\end{theorem}
+\begin{proof}\mgWork{023}
+The scalar assertion is the one-variable mean-value theorem applied to
+$t\mapsto f(a+t(b-a))$, whose derivative is supplied by
+\cref{d04:02:chain-rule}. If the vector difference is nonzero, put
+$w=(f(b)-f(a))/\norm{f(b)-f(a)}$ and apply that scalar assertion to
+$\ip{w}{f(a+t(b-a))}$. Its endpoint difference equals the norm of the
+vector difference, and its derivative has absolute value at most
+$M\norm{b-a}$. For $a\ne b$ the midpoint bound forces $M\ge0$, so a zero
+difference is immediate. For $a=b$ both sides vanish.
+The continuous polynomial curve $f(t)=(t^2,t^3)$ on $\R$, tested on $[0,1]$, disproves the vector equality:
+$(1,1)=(2c,3c^2)$ would require simultaneously $c=1/2$ and $c^2=1/3$.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{corollary}[Constancy and Lipschitz bounds]\label{d04:02:zero-derivative}\mgFlag{024}\mgRule
+Suppose $f$ is differentiable throughout an open set. On a convex
+such set, $\norm{Df}\le M$ with $M\ge0$ implies $M$-Lipschitz
+continuity. On a connected such set, $Df=0$ implies that all pairs
+of points have equal values, including vacuously the empty domain.
+A $C^1$ map on an open set is locally Lipschitz.
+%
+%
+\end{corollary}
+\begin{proof}\mgWork{024}
+Apply \cref{d04:02:mean-value} on each segment. When $Df=0$, concatenate
+the finitely many segments supplied by \cref{d04:01:connectedness}.
+For a $C^1$ map, continuity of $Df$ bounds it on a sufficiently small closed
+ball about any given point; the open ball is convex.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{theorem}[Continuous partial derivatives]\label{d04:02:continuous-partials}\mgFlag{025}\mgRule
+Suppose every $\partial_jf$ exists throughout a neighborhood of $a$ and is
+continuous at $a$. Then $f$ is differentiable at $a$, with columns
+$\partial_jf(a)$. In particular, if all first partials are continuous on
+$U$, then $f$ has a continuous total derivative on $U$.
+\end{theorem}
+\begin{proof}\mgWork{025}
+It suffices to prove the scalar assertion and then use
+\cref{d04:02:derivative-bridge}. Choose a coordinate box about $a$ inside
+the neighborhood. For $h$ small set
+$a^{(j)}=a+\sum_{i\leq j}h_ie_i$. Telescoping and the scalar mean-value
+theorem on each coordinate segment give
+\[
+ f(a+h)-f(a)=\sum_{j=1}^nh_j\partial_jf(c_j),
+\]
+where $c_j$ lies on $[a^{(j-1)},a^{(j)}]$; if $h_j=0$ its summand is
+zero and choose either endpoint. Each $\norm{c_j-a}\leq\norm{h}$.
+After subtracting $\sum_jh_j\partial_jf(a)$, the absolute error is at most
+\[
+ \sum_j\abs{h_j}\abs{\partial_jf(c_j)-\partial_jf(a)}
+ \leq\sqrt n\norm{h}\max_j\abs{\partial_jf(c_j)-\partial_jf(a)}.
+\]
+The maximum tends to zero by finitely many continuity assertions. This proves
+the remainder condition. Continuity of the resulting derivative follows from
+the coordinate/operator-norm bridge in \cref{d04:01:operator-estimates}.
+For $n=0$ the assertion needs no summation.
+\end{proof}
+
+\begin{definition}[Finite differentiability classes]\label{d04:02:cr} {\small\sffamily\color{MGgreen}\mgSee{017}.}\enspace
+On an open set, $C^0$ means continuous. Recursively $f$ is $C^{r+1}$ if
+it is differentiable everywhere and $x\mapsto Df(x)$, as a map to the
+finite-dimensional space $\Hom(\R^n,\R^m)$, is $C^r$.
+Here $r$ is a nonnegative integer. The class $C^\infty$ means $C^r$ for
+every finite $r$. Existing derivatives without continuity are not the same
+condition. A map is real analytic if near each $a$ it is given by a power series
+$\sum_{j\ge0}P_j(h,\ldots,h)$ in $h=x-a$, with bounded
+$j$-linear coefficients and $\sum_j\norm{P_j}\rho^j<\infty$
+for some $\rho>0$. Membership in every $C^r$ alone does not imply analyticity, as \cref{d04:03:flat-example} shows.
+\end{definition}
+On an open domain any two ambient extensions coincide in a ball
+at each point. They have identical remainders there for every
+candidate $A$, so uniqueness gives identical derivatives whenever
+they exist. Applying this argument to successive derivatives, and
+using the locality of continuity at each order, proves by induction
+that the $C^r$ conditions agree, including extension by zero outside
+the domain. This does not give relative uniqueness at boundary points.
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Coordinate criterion and closure of $C^r$]\label{d04:02:cr-calculus}\mgFlag{026}\mgRule
+For finite $r\geq0$, counting the empty list of partials as $f$, $f$ is $C^r$ exactly when every iterated coordinate
+partial of order at most $r$ exists and is continuous. The order of iteration
+is retained in this criterion until symmetry is proved in
+\cref{d04:03:symmetry}. Sums, fixed multilinear operations, composition,
+and scalar quotients with nonvanishing denominator preserve $C^r$,
+including $r=0$ and $r=\infty$.
+\end{proposition}
+\begin{proof}\mgWork{026}
+The case $r=0$ is the definition. For $r=1$ combine \cref{d04:02:continuous-partials} with the coordinate
+representation of $Df$. Inductively, the entries of $Df$ are the first
+partials, and taking their iterated derivatives is exactly taking iterated
+partials of $f$ of one additional order. Coordinate identification is a
+linear isomorphism, so \cref{d04:02:bilinear-rule,d04:02:chain-rule} show
+that this identification preserves differentiability; continuity was proved
+in \cref{d04:01:operator-estimates}. This proves the criterion by induction.
+For closure, the case $r=0$ is
+\cref{d04:01:continuous-operations}. For the step from $r$ to $r+1$, the
+first derivative formulas already proved express the derivative of each
+operation as sums or products of the original maps and their first
+derivatives. Apply the order-$r$ closure statement. In the composition case
+the formula is $(Dg\circ f)Df$, with both factors of class $C^r$.
+The quotient uses $-q^{-2}Dq$ and a neighborhood on which $q\ne0$.
+A fixed higher multilinear operation can be treated one slot at a time by
+its finite expansion, or by the same increment expansion as for a bilinear
+map. For clarity, the closure induction also works for arbitrary
+normed parameter and output spaces, keeping multilinear operations
+bounded. In the induction step each differentiated slot gives a
+fixed bounded multilinear operation with values in operators, by
+inserting $Lh$ in that slot and taking the supremum over $\norm h\le1$.
+All terms with two or more increments are quadratic or smaller.
+This proves closure simultaneously in all target spaces, including the
+bounded bilinear composition of operators. Applying every finite-order
+conclusion proves the smooth case.
+\end{proof}
+
+\par\Needspace{5\baselineskip}
+\begin{proposition}[Integration along a segment]\label{d04:02:segment-ftc}\mgFlag{027}\mgRule
+For $f\in C^1(U,\R^m)$ and $[a,a+h]\subset U$,
+\[
+ f(a+h)-f(a)=\int_0^1Df(a+th)h\,\dd t.
+\]
+On any compact interval the vector Riemann integral exists
+by definition when all the coordinate Riemann integrals exist, and has
+these as coordinates. This construction commutes with sums, scalar
+multiplication and pairing with any fixed vector, by finite linearity.
+For a continuous vector function the integral exists. It satisfies
+$\norm{\int v}\leq\int\norm{v}$.
+\end{proposition}
+\begin{proof}\mgWork{027}
+The chain rule and the scalar fundamental theorem of calculus apply to each
+coordinate of $t\mapsto f(a+th)$. For the norm inequality let $z=\int v$.
+If $z\ne0$, pair the integral with $z/\norm{z}$; scalar linearity and
+Cauchy--Schwarz give $\norm{z}\leq\int\norm{v}$. If $z=0$ it is immediate.
+Thus only one-variable integration from \cref{base:scalar} has been used.
+\end{proof}
+
+\section{Separating the hypotheses}
+\family{K04.02.12}
+
+\par\Needspace{5\baselineskip}
+\begin{example}[Partials, directions, and differentiability]\label{d04:02:counterexamples}\mgFlag{028}\mgRule \mgWork{028}
+Define all the following functions to be zero at the origin.
+First, $u(x,y)=xy/(x^2+y^2)$ away from the origin has both coordinate
+partials equal to zero there but is discontinuous: on $y=x$ it equals $1/2$.
+Second, $v(x,y)=x^3/(x^2+y^2)$ is continuous because
+$\abs{v(x,y)}\leq\norm{(x,y)}$. Every directional derivative exists,
+but in direction $(a,b)\ne0$ its value is $a^3/(a^2+b^2)$, which is
+not linear in $(a,b)$ (use $(1,0),(0,1),(1,1)$). Thus $v$ is not totally
+differentiable. Third,
+\[
+ w(x,y)=\frac{x^3y}{x^4+y^2}
+\]
+is continuous since $2\abs{x^2y}\leq x^4+y^2$ gives
+$\abs{w}\leq\abs{x}/2$. In a fixed direction $(a,b)$ with $b\ne0$,
+\[
+ \frac{w(ta,tb)}t=\frac{t a^3b}{t^2a^4+b^2}\longrightarrow0;
+\]
+if $b=0$ it is zero. Thus even all directional derivatives assembling to
+the zero linear map do not imply total differentiability. Indeed on
+$(x,x^2)$ its value is $x/2$, whose ratio to $\norm{(x,x^2)}$ does not tend to zero,
+since its absolute value for $x\ne0$ is $1/(2\sqrt{1+x^2})$. Finally the scalar function
+$z(x)=x^2\sin(1/x)$ for $x\ne0$, $z(0)=0$, is differentiable at zero
+with derivative zero, but $z'(x)=2x\sin(1/x)-\cos(1/x)$ does not tend to zero, taking the value $-1$ at $x=1/(2\pi j)$ for positive integers $j$. Total differentiability does not imply continuous partials.
+All formulas follow by direct substitution and one-variable differentiation.
+\end{example}
+
+\source{Original exposition and proofs. Comparison passages actually checked:
+HUB Appendix A.4; SPI Theorem 2-10 and Theorem 2-11, printed p. 35
+(PDF p. 48), for coordinate mean-value estimates and the total-derivative
+interface. Stronger local solvability conclusions are proved next rather
+than assumed from those references.}
+
+%
+
+

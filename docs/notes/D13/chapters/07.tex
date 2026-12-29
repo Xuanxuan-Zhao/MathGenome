@@ -1,0 +1,258 @@
+\chapter{Linear systems and matrix exponentials}\label{ch:d13-07}
+
+Throughout this chapter \(\mathbb K=\R\) or \(\C\), \(I\) is a real interval,
+and each matrix norm is the operator norm induced by the
+fixed vector norm. Time is real, even for complex
+unknowns. The distinction matters when complex eigenvalues describe a real
+system.
+
+\section{The exponential and constant coefficients}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Matrix exponential]\label{d13:07:exp-definition}\mgFlag{006}\mgRule \mgWork{006}
+For \(A\in\mathbb K^{n\times n}\) put
+\[
+ e^{tA}=\sum_{j=0}^{\infty}\frac{t^j A^j}{j!},\qquad t\in\R .
+\]
+Passing between matrices and endomorphisms in a fixed basis is
+a continuous algebra isomorphism, so it carries this absolutely
+convergent series over term by term.
+Indeed, with coordinate map \(c:E\to\mathbb K^n\), the operator
+\(T_A=c^{-1}Ac\) has \(c(T_Ax)=Ac(x)\) and
+\(\|T_Ax\|\le\|A\|\,\|x\|\) for \(\|A\|=\|T_A\|\).
+Thus the sum represents the normed-algebra exponential
+\(\exp(tT_A)\), with the real scalar embedded in \(\mathbb K\).
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Exponential calculus]\label{d13:07:exp}\mgFlag{026}\mgRule
+The series is locally uniformly convergent, is infinitely differentiable,
+and satisfies
+\[
+ \frac{\dd}{\dd t}e^{tA}=Ae^{tA}=e^{tA}A,\quad e^{0A}=I,\quad
+ \norm{e^{tA}}\le e^{|t|\norm A}.
+\]
+Moreover \(e^{(s+t)A}=e^{sA}e^{tA}\), so \((e^{tA})^{-1}=e^{-tA}\).
+If \(AB=BA\), then \(e^{A+B}=e^Ae^B\); no such conclusion is asserted for
+noncommuting matrices.
+\end{theorem}
+\begin{proof}\mgWork{026}
+On \(|t|\le R\) the \(j\)-th term has norm at most
+\((R\norm A)^j/j!\), and its differentiated series is bounded by the
+corresponding exponential series times \(\norm A\). Repeated derivatives
+are treated in the same way. Uniform convergence therefore justifies
+termwise differentiation, and summing the norm majorant gives the bound.
+The absolutely convergent product of the series for \(sA,tA\) can be
+regrouped by total degree. Its coefficient of \(A^k\) is
+\(\sum_{j=0}^k s^j t^{k-j}/(j!(k-j)!)=(s+t)^k/k!\).
+For commuting \(A,B\), the same calculation uses the binomial identity for
+commuting matrices. Setting \(s=-t\) proves invertibility.
+\end{proof}
+
+\mgSet{\mgFlag{103}\mgRule Solutions from Jordan blocks\\*\mgFlag{112}\mgRule Spectral decay}
+\begin{proposition}[Jordan blocks and real solutions]\label{d13:07:jordan}
+Over \(\C\), a block \(J=\lambda I+N\), \(N^m=0,\ m\ge1\), has
+\[
+ e^{tJ}=e^{\lambda t}\sum_{j=0}^{m-1}\frac{t^jN^j}{j!}.
+\]
+Consequently every component of a constant-coefficient solution is a finite
+sum of polynomials times exponentials. For a real matrix, a conjugate pair
+\(\alpha\pm i\beta\) gives real combinations of
+\(t^j e^{\alpha t}\cos(\beta t)\) and
+\(t^j e^{\alpha t}\sin(\beta t)\).
+If every complex eigenvalue (after complexification for a real matrix)
+has real part less than \(-a<0\), then for each
+\(0<b<a\) some \(0\le C_b<\infty\) satisfies
+\(\norm{e^{tA}}\le C_b e^{-bt}\) for \(t\ge0\).
+\end{proposition}
+\begin{proof}\mgWork{103}
+The scalar part commutes with \(N\), so the preceding theorem and nilpotence
+give the formula. Similarity transports it to \(A\), using the Jordan
+decomposition supplied by linear algebra. Taking real and imaginary parts
+produces real solutions since \(A\) is real, with sine and
+cosine paired by Euler's identity. Conversely differentiating
+\(e^{-(t-s)A}x(t)\) gives zero for every solution, so
+\(x(t)=e^{(t-s)A}x(s)\). The exponential calculus also shows that
+this is a smooth global solution for arbitrary data at \(s\).
+In the block expansion use \(t-s\) as the time variable, with
+the same finite list of exponents for all components.
+
+More explicitly, if \(A\) is real and \(v\) is complex with
+\((A-\lambda I)^mv=0\), set \(\lambda=\alpha+i\beta\) and
+\[
+ p(t)+iq(t)=\sum_{j=0}^{m-1}\frac{t^j}{j!}(A-\lambda I)^jv
+\]
+with real vector polynomials \(p,q\). Commuting exponentials and
+truncation on \(v\) give the real and imaginary parts of \(e^{tA}v\)
+as
+\[
+ e^{\alpha t}(p\cos\beta t-q\sin\beta t),\qquad
+ e^{\alpha t}(p\sin\beta t+q\cos\beta t).
+\]
+Taking a single monomial gives the corresponding formula for each term.
+\mgWork{112}Finally each polynomial \(t^j\) times
+\(e^{-(a-b)t}\) is bounded on \([0,\infty)\), and there are finitely many
+blocks. The similarity matrix only changes the constant.
+For real \(A\) the complex exponential restricts to the real one by
+the series. The restricted vector norm is equivalent to the fixed
+real norm, so this too changes only the constant.
+\end{proof}
+
+\section{Fundamental matrices on a whole interval}
+
+\mgSet{\mgFlag{125}\mgRule Existence for linear systems\\*\mgFlag{130}\mgRule The evolution matrix}
+\begin{theorem}[Evolution matrix]\label{d13:07:fundamental}
+Let \(A:I\to\mathbb K^{n\times n}\) be continuous and \(s\in I\).
+There is a unique matrix \(U(t,s)\), defined for all \(t\in I\), with
+\[
+ \partial_tU(t,s)=A(t)U(t,s),\qquad U(s,s)=I .
+\]
+It is invertible and, whenever the indicated times belong to \(I\),
+\[
+ U(t,r)U(r,s)=U(t,s),\quad U(t,s)^{-1}=U(s,t),\quad
+ \partial_sU(t,s)=-U(t,s)A(s).
+\]
+In particular
+\(\norm{U(t,s)}\le\exp(\int_{\min(s,t)}^{\max(s,t)}\norm{A(r)}\,\dd r)\).
+Every fundamental matrix is \(X(t)=U(t,s)C\) for a fixed invertible \(C\).
+\end{theorem}
+\begin{proof}\mgWork{125}
+In fact, take any real or complex Banach space \(E\), with a
+norm-continuous family of bounded linear operators \(A\). Regard
+complex spaces as real for differentiation and integration.
+On each compact subinterval containing \(s\), \mgSee{050} gives
+the unique continuous solution
+\[
+ Y(t)=\xi+\int_s^t A(r)Y(r)\,\dd r .
+\]
+Any two such solutions agree on the intersection by uniqueness.
+Each \(t\in I\) has a compact relative neighborhood in \(I\) containing
+\(s\), obtained by extending the segment between them a little past
+\(t\) on each available side. Thus the glued solution is \(C^1\)
+on \(I\) and solves the equation with relative derivatives, which
+impose no condition on a singleton. Uniqueness on segments gives
+uniqueness on \(I\).
+
+More generally, for a continuous \(Y\) satisfying this integral
+identity, suppose only that \(\|A(r)Y(r)\|\le b(r)\|Y(r)\|\)
+for continuous \(b\ge0\). Taking norms and applying forward or
+backward Gronwall gives
+\[
+ \|Y(t)\|\le \|\xi\|\exp\left(\int_{\min(s,t)}^{\max(s,t)}
+ b(r)\,\dd r\right).
+\]
+This estimate requires no continuity of \(A\) itself. Even with the
+convention of assigning zero to an undefined vector integral the
+norm bound by the integral of \(b\|Y\|\) holds on each segment.
+For an integrable function it follows from the triangle inequality
+on simple functions by passage to the limit in \(L^1\).
+Normally take \(b=\|A\|\). In a real Banach algebra use left
+multiplication by \(A(r)\), of operator norm at most \(\|A(r)\|\).
+In particular the algebra of bounded endomorphisms is complete,
+since an operator-norm Cauchy sequence converges pointwise and
+uniformly on the unit ball to a bounded linear map. With identity
+data of norm at most one this proves the asserted evolution
+estimate also for such operators.
+
+For matrices apply \mgSee{050} to each column on any compact subinterval
+containing \(s\), taking any initial vector or, columnwise, any
+\(n\times r\) initial matrix \(Y_s\). Over \(\mathbb C\), write
+\(A=B+iD\) and use the real system on real and imaginary parts with
+block rows \((B,-D)\), \((D,B)\). Uniqueness gives agreement on overlaps,
+including relative derivatives at included endpoints. This yields the
+unique solution on \(I\). With identity data it gives \(U\), and by linearity
+the general matrix solution is \(U(t,s)Y_s\). For each vector \(v\)
+Gronwall on the segment joining \(s,t\) bounds \(\|U(t,s)v\|\) by
+\(\|v\|\) times the stated exponential. Take the operator norm.
+The same estimate holds with both matrices interpreted as
+\(M\mapsto eMe^{-1}\) for any real-linear isomorphism
+\(e:\mathbb K^n\to E\), since this intertwines their equations and
+preserves identity data. Choose \(U(\cdot,s)\) by the normalized
+equation on \(I\). Any choices of extensions outside \(I\) give
+the same values on \(I\).
+%
+%
+%
+%
+%
+%
+\mgWork{130}If \(U(t,s)v=0\), the solution through zero at \(t\), traced back to \(s\),
+is identically zero by uniqueness; hence \(v=0\). Finite dimensionality
+gives invertibility. Both sides of the composition formula solve the same
+initial-value problem at \(r\). It also gives
+\(U(t,s)=U(t,s_0)U(s,s_0)^{-1}\); differentiating the inverse proves the
+\(s\)-derivative formula. If \(X\) is fundamental, uniqueness applied to its
+columns yields \(X(t)=U(t,s)X(s)\), which proves the last assertion.
+Here fundamental means a \(C^1\) matrix solving \(X'=AX\) and
+invertible at every time. Conversely \(U(t,s)C\) has both
+properties for every invertible constant \(C\), uniquely
+recovered at \(s\). Indeed any identity \(X(t)=U(t,s)C\) on \(I\)
+forces \(C=X(s)\), even without invertibility.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Variation of constants]\label{d13:07:variation}\mgFlag{134}\mgRule
+For continuous \(b:I\to\mathbb K^n\), the unique solution of
+\(x'=A(t)x+b(t)\), \(x(s)=x_0\), is
+\[
+ x(t)=U(t,s)x_0+\int_s^t U(t,r)b(r)\,\dd r
+     =X(t)\left(X(s)^{-1}x_0+\int_s^t X(r)^{-1}b(r)\,\dd r\right).
+\]
+\end{theorem}
+\begin{proof}\mgWork{134}
+For any fundamental matrix, \(U(t,r)=X(t)X(r)^{-1}\) by
+uniqueness, so the two expressions agree with oriented integrals
+also for \(t<s\). The product rule gives
+\((X^{-1}x)'=X^{-1}(x'-Ax)=X^{-1}b\). Integration proves necessity.
+Conversely differentiating the displayed expression, including the endpoint
+term in the integral, proves the equation and the initial value. The same
+calculation applied to a difference proves uniqueness.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Liouville's formula]\label{d13:07:liouville}\mgFlag{135}\mgRule
+For every fundamental matrix,
+\[
+ \det X(t)=\det X(s)\,
+   \exp\left(\int_s^t\operatorname{tr} A(r)\,\dd r\right).
+\]
+For a real system this determinant never changes sign.
+\end{theorem}
+\begin{proof}\mgWork{135}
+By multilinearity the derivative is the coefficient of \(h\)
+in \(\det(X+hAX)=\det(I+hA)\det X\). From the permutation
+expansion this coefficient is \((\operatorname{tr}A)\det X\).
+Multiplying by \(\exp(-\int_s^t\operatorname{tr}A(r)\,\dd r)\)
+therefore gives a constant. For real \(A\) the exponential is
+positive and \(\det X(s)\ne0\).
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[Polynomial growth is not exponential growth]\label{d13:07:nilpotent-example}\mgFlag{051}\mgRule \mgWork{051}
+For \(A=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)\),
+\(e^{tA}=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)\).
+Indeed \(A^2=0\) and \(Ae_1=0\), proving both the formula and the
+fact that the only eigenvalue is zero over either field.
+The real solution from \((x,y)\) at zero is \((x+ty,y)\), smooth
+with derivative \((y,0)\). The origin is Lyapunov unstable since
+initial data \((0,\varepsilon)\) reach first component \(1\) at
+\(t=1/\varepsilon\). Thus a nonpositive real-part condition alone does not
+guarantee bounded solutions.
+In any fixed norm use the threshold \(1/\|\pi_1\|\) for first
+coordinate projection \(\pi_1\). Given \(\delta>0\), choose
+\(0<\varepsilon<\delta/\|e_2\|\). The indicated time reaches
+that threshold. For the fixed datum \(e_2\) the first coordinate
+is \(t\), giving an unbounded trajectory.
+\end{example}
+
+\paragraph{Source and coverage.}
+Teschl, Chapter 3, supplies the principal comparison; the linear-system
+chapters of Coddington--Levinson and Perko provide the classical and geometric
+viewpoints. Jordan decomposition is an existing linear-algebra foundation.
+The results above apply to arbitrary finite dimension, not only planar
+examples.
+
+%
+
+
+%

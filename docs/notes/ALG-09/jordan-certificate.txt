@@ -1,0 +1,192 @@
+"""Exact dyadic calculations for the two Jordan laws and degree-seven bound."""
+
+from collections import Counter
+from fractions import Fraction
+from functools import lru_cache
+from itertools import product
+
+
+def split(degree, parts):
+    """Ordered tuples of nonzero multidegrees with the given sum."""
+    if parts == 1:
+        if sum(degree):
+            yield (degree,)
+        return
+    for left in product(*(range(n + 1) for n in degree)):
+        if sum(left):
+            right = tuple(n - k for n, k in zip(degree, left))
+            for tail in split(right, parts - 1):
+                yield (left,) + tail
+
+
+def word(x, y):
+    """Canonical word in the free commutative nonassociative algebra."""
+    left, right = sorted((x, y), key=lambda w: (len(w), w))
+    return f"({left},{right})"
+
+
+@lru_cache(None)
+def words(degree):
+    if sum(degree) == 1:
+        return ("xyz"[degree.index(1)],)
+    return tuple(sorted({
+        word(x, y)
+        for left, right in split(degree, 2) if left <= right
+        for x, y in product(words(left), words(right))
+    }))
+
+
+def add(polynomial, other, scalar):
+    for monomial, coeff in other.items():
+        value = polynomial.get(monomial, 0) + scalar * coeff
+        if value:
+            polynomial[monomial] = value
+        else:
+            polynomial.pop(monomial, None)
+    return polynomial
+
+
+def multiply(left, right):
+    result = {}
+    for x, a in left.items():
+        for y, b in right.items():
+            add(result, {word(x, y): a * b}, 1)
+    return result
+
+
+def associator(x, y, z):
+    return add({word(word(x, y), z): 1}, {word(x, word(y, z)): 1}, -1)
+
+
+@lru_cache(None)
+def relations(degree):
+    """Rows given by the Jordan identity, its polarizations, and products."""
+    rows = {}
+
+    def save(row):
+        if row:
+            entries = tuple(sorted(row.items()))
+            sign = 1 if entries[0][1] > 0 else -1
+            rows[tuple((key, sign * value) for key, value in entries)] = None
+
+    for a in product(*(range(n + 1) for n in degree)):
+        if not sum(a):
+            continue
+        b = tuple(n - 3 * k for n, k in zip(degree, a))
+        if min(b) >= 0 and sum(b):
+            for x, t in product(words(a), words(b)):
+                save(associator(x, t, word(x, x)))
+        rest = tuple(n - 2 * k for n, k in zip(degree, a))
+        if min(rest) >= 0:
+            for b, c in split(rest, 2):
+                for x, t, y in product(words(a), words(b), words(c)):
+                    # (y,t,x^2)+2(x,t,xy)=0
+                    partial = associator(y, t, word(x, x))
+                    save(add(partial, associator(x, t, word(x, y)), 2))
+
+    for a, b, c, d in split(degree, 4):
+        if a > b or b > c:
+            continue
+        for x, y, z, t in product(words(a), words(b), words(c), words(d)):
+            # (x,t,yz)+(y,t,zx)+(z,t,xy)=0
+            full = associator(x, t, word(y, z))
+            add(full, associator(y, t, word(z, x)), 1)
+            save(add(full, associator(z, t, word(x, y)), 1))
+
+    for left, right in split(degree, 2):
+        for row in relations(left):
+            for w in words(right):
+                save(multiply(dict(row), {w: 1}))
+    return tuple(rows)
+
+
+def echelon(rows):
+    rows = [{w: Fraction(c) for w, c in row.items()} for row in rows if row]
+    pivots = []
+    while rows:
+        frequency = Counter(w for row in rows for w in row)
+        order = (
+            ((len(row) - 1) * (frequency[w] - 1), i, w)
+            for i, row in enumerate(rows)
+            for w, c in row.items() if abs(c.numerator).bit_count() == 1
+        )
+        choice = min(order, default=None)
+        if choice is None:
+            break
+        _, index, lead = choice
+        pivot = rows.pop(index)
+        pivots.append((lead, pivot))
+        for row in rows:
+            if lead in row:
+                add(row, pivot, -row[lead] / pivot[lead])
+        rows = [row for row in rows if row]
+    return pivots
+
+
+def quadratic(x, y):
+    result = {}
+    add(result, multiply(x, multiply(x, y)), 2)
+    return add(result, multiply(multiply(x, x), y), -1)
+
+
+def polar(x, z, y):
+    left = add(x.copy(), z, 1)
+    return add(add(quadratic(left, y), quadratic(x, y), -1), quadratic(z, y), -1)
+
+
+def jordan_laws():
+    x, y, z = ({"x": 1}, {"y": 1}, {"z": 1})
+    ff = quadratic(quadratic(x, y), z)
+    add(ff, quadratic(x, quadratic(y, quadratic(x, z))), -1)
+    cf = quadratic(x, polar(y, z, x))
+    add(cf, polar(quadratic(x, y), x, z), -1)
+    for degree, target in (((4, 2, 1), ff), ((3, 1, 1), cf)):
+        remainder = {w: Fraction(c) for w, c in target.items()}
+        for lead, pivot in echelon(dict(row) for row in relations(degree)):
+            if lead in remainder:
+                add(remainder, pivot, -remainder[lead] / pivot[lead])
+        if remainder:
+            raise ArithmeticError((degree, remainder))
+        print(degree, "operator identity verified")
+
+
+@lru_cache(None)
+def associative(w):
+    """Associative expansion with the common factor 2^(-degree+1) omitted."""
+    if len(w) == 1:
+        return {w: 1}
+    depth = 0
+    for i, char in enumerate(w[1:-1], 1):
+        depth += (char == "(") - (char == ")")
+        if char == "," and depth == 0:
+            left, right = w[1:i], w[i + 1:-1]
+            break
+    result = {}
+    for x, a in associative(left).items():
+        for y, b in associative(right).items():
+            add(result, {x + y: a * b}, 1)
+            add(result, {y + x: a * b}, 1)
+    return result
+
+
+def degree_seven():
+    for n in range(1, 8):
+        for a in range(n, 0, -1):
+            for b in range(min(a, n - a), -1, -1):
+                c = n - a - b
+                if c > b:
+                    continue
+                degree = (a, b, c)
+                pivots = echelon(dict(row) for row in relations(degree))
+                leads = {lead for lead, _ in pivots}
+                remaining = [w for w in words(degree) if w not in leads]
+                images = echelon(associative(w) for w in remaining)
+                if len(images) != len(remaining):
+                    raise ArithmeticError((degree, len(remaining), len(images)))
+                print(degree, len(words(degree)), len(pivots), len(images))
+
+
+if __name__ == "__main__":
+    jordan_laws()
+    degree_seven()
+

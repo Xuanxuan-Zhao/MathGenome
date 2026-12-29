@@ -1,0 +1,343 @@
+\chapter{Conditioning and Backward Error}
+
+\section{Local sensitivity}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{013}.}\enspace \par\nobreak
+A condition number is assigned to a mathematical problem and a
+choice of input and output scales. Throughout this chapter a matrix
+norm used with a vector norm is subordinate to it. Different input
+and output spaces may carry different vector norms.
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Absolute and relative condition numbers]\label{p206:W09}\mgFlag{013}\mgRule \mgWork{013}
+Let \(X,Y\) be normed spaces over \(\mathbb R\) or \(\mathbb C\),
+with \(X\) finite dimensional. Let \(U\subseteq X\) be open
+and \(f\colon U\to Y\) be Fr\'echet differentiable at \(x\in U\).
+Set
+%
+%
+\[
+ \kappa_{\mathrm{abs}}(f,x)=\|Df(x)\|,\qquad
+ \kappa_{\mathrm{rel}}(f,x)
+   =\|Df(x)\|\frac{\|x\|}{\|f(x)\|}\quad (x\ne0,\ f(x)\ne0).
+\]
+The latter definition uses the indicated relative scales.
+At a zero scale the absolute condition number remains defined.
+A singular problem that fails to define a differentiable solution
+map lies outside this derivative formula.
+When convenient extend \(f\) arbitrarily to all of \(X\).
+The derivative is unchanged since \(x\) is interior.
+\end{definition}
+\mgSet{\mgFlag{014}\mgRule Worst perturbations at small radii}
+The first number has a worst-case interpretation. For sufficiently
+small \(r>0\) define
+\[
+ K(r)=r^{-1}\sup_{\|v\|\le r}\|f(x+v)-f(x)\|.
+\]
+\mgWork{014}Choose a positive radius with \(\overline B(x,r)\subseteq U\).
+Let \(\omega(r)\) be the supremum of zero and all ratios
+\[
+ \frac{\|f(x+v)-f(x)-Df(x)v\|}{\|v\|},
+ \qquad 0<\|v\|\le r .
+\]
+Given any positive tolerance, differentiability puts every such
+ratio below it once \(r\) is small enough. Thus the supremum
+is finite for small \(r\) and tends to zero.
+Differentiability gives a uniform remainder bound
+\(\|f(x+v)-f(x)-Df(x)v\|\le\omega(r)\|v\|\) for
+\(\|v\|\le r\), with \(\omega(r)\to0\).
+Since \(v=0\) is allowed and the increment is bounded by
+\((\|Df(x)\|+\omega(r))r\), we have
+\(0\le K(r)\le\|Df(x)\|+\omega(r)\). For any unit vector \(w\),
+test \(v=rw\) to obtain \(K(r)\ge\|Df(x)w\|-\omega(r)\).
+Taking the supremum in \(w\) therefore gives
+\(|K(r)-\|Df(x)\||\le\omega(r)\) for all \(0<r\le r_0\)
+with some \(r_0>0\), proving convergence. Extend \(\omega\) by zero
+outside that range if desired. In dimension zero every function on
+\(X\) has \(K(r)=0\) for every \(r>0\), and the derivative is zero.
+For \(x\ne0\) and \(f(x)\ne0\), the worst relative output
+change with input radius \(r\|x\|\), divided by \(r\), equals
+\(K(r\|x\|)\|x\|/\|f(x)\|\). Its limit is
+\(\kappa_{\mathrm{rel}}(f,x)\).
+For a fixed extension the scaling identity itself holds for all
+\(r>0\) if we use the same numerator on both sides, the real
+supremum of the output changes on the ball of radius \(r\|x\|\),
+assigned zero by convention if unbounded. Only on sufficiently small
+balls is boundedness guaranteed here.
+%
+See \cite[Sections 1.5--1.6]{higham} for these scales.
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Neumann series and inverse perturbation]\label{p206:W10}\mgFlag{015}\mgRule
+Let \(A:X\to Y\) be a bounded invertible linear map of Banach
+spaces with bounded inverse and let \(\Delta A:X\to Y\) be
+bounded linear. If \(E=A^{-1}\Delta A\) satisfies
+\(\|E\|<1\), then \(A+\Delta A\) is invertible and
+\[
+ \|(A+\Delta A)^{-1}\|\le \frac{\|A^{-1}\|}{1-\|E\|}.
+\]
+The inverse of \(I+E\) is \(\sum_{j\ge0}(-E)^j\), and
+\[
+ (A+\Delta A)^{-1}-A^{-1}
+       =-(A+\Delta A)^{-1}\Delta A\,A^{-1}.
+\]
+\end{theorem}
+\begin{proof}\mgWork{015}
+The algebra of bounded operators on \(X\) is complete in its
+operator norm. The series converges since
+\(\|(-E)^j\|\le\|E\|^j\), including \(j=0\) with
+\(\|I\|\le1\). Multiplying the partial sums on either side
+by \(I+E\) gives \(I-(-E)^{N+1}\), which tends to \(I\).
+Thus the sum is the inverse and has norm at most
+\((1-\|E\|)^{-1}\). Factor \(A+\Delta A=A(I+E)\)
+and apply the norm bound. For the difference identity, insert
+the factors \(A\) and \(A+\Delta A\) between the two inverses and
+subtract. The series, norm bounds and inverse difference argument also work in
+any complete unital normed ring with \(\|1\|\le1\), with \(A\)
+any invertible element. No commutation between \(A\) and \(\Delta A\)
+is used. The geometric-series identity is available in
+the fixed Mathlib as \texttt{Units.oneSub} with the sign changed
+\cite{mathlib}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Perturbed linear systems]\label{p206:W11}\mgFlag{016}\mgRule
+Let \(A\) and \(\Delta A\) be bounded linear maps between
+Banach spaces as in Theorem~\ref{p206:W10}, with \(A\) a
+bounded isomorphism. Suppose \(Ax=b\) and
+\(\|A^{-1}\|\|\Delta A\|<1\). Put
+\((A+\Delta A)\tilde x=b+\Delta b\).
+If \(b\ne0\), define
+\(a=\|\Delta A\|/\|A\|\), \(c=\|\Delta b\|/\|b\|\),
+and \(\kappa(A)=\|A\|\|A^{-1}\|\). Then
+\[
+ \frac{\|\tilde x-x\|}{\|x\|}
+ \le \frac{\kappa(A)(a+c)}{1-\kappa(A)a}.
+\]
+For any \(b\), the corresponding absolute bound is
+\[
+ \|\tilde x-x\|
+ \le \frac{\|A^{-1}\|}{1-\|A^{-1}\|\|\Delta A\|}
+       \bigl(\|\Delta b\|+\|\Delta A\|\|x\|\bigr).
+\]
+\end{theorem}
+\begin{proof}\mgWork{016}
+Since \(\|A^{-1}\Delta A\|\le\|A^{-1}\|\|\Delta A\|<1\),
+the preceding theorem gives a bounded inverse and hence a unique
+perturbed solution for every \(\Delta b\). Subtract
+\((A+\Delta A)x=b+\Delta A x\) from the perturbed equation to get
+\((A+\Delta A)(\tilde x-x)=\Delta b-\Delta A x\).
+Taking norms gives the absolute estimate.
+If \(b\ne0\), then \(x\ne0\), \(\|A\|>0\), and
+\(\|\Delta b\|/\|x\|\le c\|A\|\). Divide and simplify.
+The case \(b=0\) uses the absolute version.
+\end{proof}
+
+\section{Forward and backward errors}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Two error measurements]\label{p206:W12}\mgFlag{017}\mgRule \mgWork{017}
+For \(f\colon U\to Y\), exact data \(x\in U\) and an observed
+output \(\hat y\), the
+absolute forward error is \(\|\hat y-f(x)\|\). Its relative
+version divides by a chosen positive output scale.
+For backward error choose an admissible set of perturbations
+\(\mathcal D_x\) and a size \(s(v)\in[0,+\infty]\) on that set.
+The backward error is
+\[
+ \inf\{s(v):v\in\mathcal D_x,\ x+v\in U,\ f(x+v)=\hat y\},
+\]
+with the infimum \(+\infty\) when there is no feasible
+perturbation. A backward certificate is a particular feasible
+perturbation together with a finite upper bound on its size.
+Each feasible size bounds the infimum from above, so the
+certificate bounds it as well.
+The forward definitions only require a normed abelian group as
+output space. The general backward definitions need only an
+addition operation on inputs and equality of outputs. Extend the
+size arbitrarily outside \(\mathcal D_x\) if a total function is
+needed.
+\end{definition}
+The normwise and relative normwise sizes are respectively
+\(\|v\|\) and \(\|v\|/s_{\rm in}\) with \(s_{\rm in}>0\).
+For coordinate scales \(s_i\ge0\) take
+\(\sup_i\|v_i\|/s_i\), with \(0/0=0\), positive numerators over
+zero giving \(+\infty\) and the empty supremum zero.
+For a finite \(b\ge0\) this size is at most \(b\) exactly when
+\(\|v_i\|\le b s_i\) for all \(i\). Divide at positive scales
+and observe that a zero scale forces that coordinate to vanish.
+Substitution into the same infimum defines the three backward errors.
+Here the norm can be that of any normed abelian group and the
+coordinate index set can be arbitrary.
+
+If the infimum lies strictly below \(c\in[0,+\infty]\), some feasible size is
+less than \(c\), since otherwise \(c\) would be a lower bound.
+For a finite infimum one may take \(c\) arbitrarily close above it.
+%
+\mgSet{\mgFlag{018}\mgRule When the smallest perturbation exists}
+\mgWork{018}To guarantee a minimum one can assume in finite
+%
+dimension that the feasible perturbations form a nonempty closed set
+and that the size is a norm. A minimizing sequence is bounded
+since its sizes converge to a finite number. Finite dimensionality
+gives a convergent subsequence, closedness gives feasibility
+of its limit, and norm continuity gives minimality.
+%
+The closedness assumption matters, for example when admissible
+inputs are required to stay in an open region.
+
+\mgSet{\mgFlag{019}\mgRule Conditioning and forward error\\*\mgFlag{020}\mgRule A bound on a whole segment}
+\begin{theorem}[Conditioning converts backward error to forward error]\label{p206:W13}
+%
+Under the hypotheses of Definition~\ref{p206:W09}, suppose
+\(x,f(x)\ne0\). For actual perturbations \(v\) with
+\(\hat y=f(x+v)\) and \(\epsilon=\|v\|/\|x\|\to0\),
+\[
+ \frac{\|\hat y-f(x)\|}{\|f(x)\|}
+    \le \kappa_{\mathrm{rel}}(f,x)\epsilon+o(\epsilon).
+\]
+Independently, in real or complex normed spaces let \(f\) be
+continuous on the real segment \([x,x+v]\). For each point
+\(z\) strictly between the endpoints suppose there is a bounded
+linear map \(D_z\) with \(\|D_z\|\le L\), where \(L\ge0\), and
+\[
+ f(w)-f(z)=D_z(w-z)+o(\|w-z\|)
+ \quad(w\to z,\ w\in[x,x+v]).
+\]
+Then
+%
+%
+\(\|f(x+v)-f(x)\|\le L\|v\|\).
+\end{theorem}
+\begin{proof}\mgWork{019}
+Write the Fr\'echet remainder and divide its estimate by
+\(\|f(x)\|\). Its modulus of smallness can be taken uniform
+for all perturbations in a sufficiently small ball, as in
+the proof following Definition~\ref{p206:W09}.
+Explicitly, for every \(a>0\) choose \(r>0\) so small that
+\(\omega(r)\|x\|/\|f(x)\|\le a\). For every \(\|v\|\le r\)
+the relative forward error at \(f(x+v)\) is at most
+\((\kappa_{\mathrm{rel}}+a)\|v\|/\|x\|\).
+Now let \(b_*\) be the infimum in Definition~\ref{p206:W12}
+using precisely the size \(\|v\|/\|x\|\). For any admissible
+set and output with \(b_*<r/\|x\|\), take
+\(0<\tau<r/\|x\|-b_*\) and a feasible perturbation of size
+less than \(b_*+\tau\). The same output therefore has relative
+error at most \((\kappa_{\mathrm{rel}}+a)(b_*+\tau)\).
+Letting \(\tau\downarrow0\) proves the bound with \(b_*\),
+including \(b_*=0\).
+%
+%
+%
+%
+%
+%
+%
+
+\mgWork{020}If \(v=0\) or the endpoint values agree, the segment estimate
+holds directly. Otherwise apply the real mean value theorem to
+a norm-one real functional of \(t\mapsto f(x+tv)\) that
+attains the norm on the difference of its endpoint values.
+Such a functional is given by Hahn--Banach \cite[unit 049]{d16}, including on the
+realification of a complex space. For \(z=x+tv\), \(0<t<1\),
+the given expansion along the segment gives the path derivative
+\(D_zv\) by setting \(w=z+sv\) and dividing by the real \(s\).
+The scalar derivative thus has modulus at most \(L\|v\|\),
+proving the bound. Equivalently one can apply a convex-set
+Lipschitz estimate on the open segment and extend by continuity
+to the endpoints as in \cite{mathlib}. See \cite{d04} for the
+Euclidean case.
+%
+%
+%
+%
+%
+%
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Linear residual certificates]\label{p206:W14}\mgFlag{021}\mgRule
+Let \(A\) be a bounded linear isomorphism between normed spaces
+with bounded inverse, \(Ax=b\), and \(r=b-A\hat x\).
+Then
+\[
+ \|\hat x-x\|\le\|A^{-1}\|\|r\|,\qquad
+ \frac{\|\hat x-x\|}{\|x\|}
+      \le \kappa(A)\frac{\|r\|}{\|b\|}\quad (b\ne0).
+\]
+The absolute normwise backward error when only the right-hand side
+can change is exactly \(\|r\|\).
+\end{theorem}
+\begin{proof}\mgWork{021}
+The identity \(x-\hat x=A^{-1}r\) gives the first bound,
+and \(\|b\|\le\|A\|\|x\|\) gives the second. The equation
+\(A\hat x=b+\Delta b\) for a perturbed input to the solution
+map \(b'\mapsto A^{-1}b'\) forces \(\Delta b=-r\).
+Conversely this perturbation always works. Thus the feasible
+perturbation is unique, and it gives a certificate with sharp
+bound \(\|r\|\). Larger bounds would give other certificates.
+This proof works over any nontrivially normed field.
+\end{proof}
+
+\mgSet{\mgFlag{022}\mgRule Joint normwise backward error\\*\mgFlag{023}\mgRule Backward error with componentwise scales}
+\begin{theorem}[Joint normwise and componentwise backward error]\label{p206:W15}
+%
+For an arbitrary finite real or complex system and any
+\(\hat x\), let \(r=b-A\hat x\). No rank condition is imposed.
+For \(\alpha,\beta\ge0\), allow
+\(\|\Delta A\|\le\epsilon\alpha\) and
+\(\|\Delta b\|\le\epsilon\beta\), where the matrix norm is
+subordinate. The infimum over \(\epsilon\ge0\) for which
+\((A+\Delta A)\hat x=b+\Delta b\) is possible is
+\[
+                 \frac{\|r\|}{\alpha\|\hat x\|+\beta}.
+\]
+For nonnegative scales \(E\) and \(f\) on entries of \(A\)
+and \(b\), take the infimum over \(\epsilon\ge0\) subject to
+the same equation and the entrywise constraints
+\(|\Delta A_{ij}|\le\epsilon E_{ij}\),
+\(|\Delta b_i|\le\epsilon f_i\). This infimum is
+\[
+     \max_i\frac{|r_i|}{(E|\hat x|+f)_i}.
+\]
+A zero numerator and denominator give zero, a nonzero numerator
+over zero gives \(+\infty\), and the maximum over no rows is zero.
+Finite values are attained in each model.
+The normwise assertion also holds for arbitrary bounded linear
+operators between real or complex normed spaces, allowing bounded
+linear perturbations. For the componentwise definitions only the
+column set has to be finite, taking a supremum of the row ratios
+for arbitrary row sets. We prove the formula and attainment for
+finite systems.
+\end{theorem}
+\begin{proof}\mgWork{022}
+The equation \(r=\Delta A\hat x-\Delta b\) and the triangle
+inequality give both lower bounds. For the normwise bound let
+\(D=\alpha\|\hat x\|+\beta>0\) and put \(c=r/D\).
+When \(\hat x\ne0\) choose a dual functional \(\phi\) of norm one
+with \(\phi(\hat x)=\|\hat x\|\) by Hahn--Banach \cite[unit 049]{d16}.
+Take \(\Delta A=\alpha c\otimes\phi\), acting as
+\(v\mapsto\alpha c\,\phi(v)\), and take \(\Delta b=-\beta c\).
+If \(\hat x=0\), take \(\Delta A=0\) and the same \(\Delta b\).
+In either case \(\Delta A\hat x-\Delta b=Dc=r\), with
+\(\|\Delta A\|\le\alpha\|r\|/D\) and
+\(\|\Delta b\|\le\beta\|r\|/D\).
+When \(D=0\) only \(r=0\) is feasible, attained by zero perturbations.
+Thus feasibility for finite \(\epsilon\ge0\) is equivalent to
+\(\|r\|\le\epsilon D\), including in trivial spaces.
+
+\mgWork{023}For the componentwise bound put \(D_i=(E|\hat x|+f)_i\).
+The triangle inequality in row \(i\) gives the necessary condition
+\(|r_i|\le\epsilon D_i\), which the following construction
+shows to be sufficient in all rows simultaneously.
+When \(D_i>0\) set \(s_i=r_i/D_i\).
+Choose scalars \(\zeta_j\) with \(|\zeta_j|\le1\) and
+\(\zeta_j\hat x_j=|\hat x_j|\), for example the conjugate
+phase when \(\hat x_j\ne0\) and zero otherwise.
+Use \(\Delta A_{ij}=s_i E_{ij}\zeta_j\) and
+\(\Delta b_i=-s_i f_i\). This produces exactly \(r_i\)
+with size at most the proposed maximum. In a row with \(D_i=0\),
+a nonzero residual is infeasible; for a zero residual set
+the perturbation row to zero. This proves attainment for all
+finite cases. See \cite[Sections 7.1--7.2]{higham}.
+\end{proof}

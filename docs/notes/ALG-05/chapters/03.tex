@@ -1,0 +1,714 @@
+\chapter{Smooth Algebras and the Jacobian Criterion}
+\label{ch:smooth}
+
+Let $A$ be a commutative ring. The lifting criterion of
+Chapter~\ref{ch:lifting} has no finiteness hypothesis. In this chapter
+finite presentation lets us turn that criterion into a finite
+Jacobian calculation near each prime of an $A$-algebra.
+
+\section{The finite-presentation condition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Smoothness]\label{res:SM-01}\mgFlag{051}\mgRule \mgWork{051}
+%
+An $A$-algebra $B$ is \emph{smooth} if it is of finite presentation
+over $A$ and is formally smooth over $A$. Finite presentation means
+that $B$ admits a presentation
+\[
+  B \simeq A[X_1,\ldots,X_n]/(f_1,\ldots,f_c)
+\]
+with $n$ and $c$ finite. The definition requires the square-zero
+existence property of Chapter~\ref{ch:lifting} for every test
+$A$-algebra and every square-zero ideal.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Conormal criterion]\label{res:SM-02}\mgFlag{052}\mgRule
+%
+Suppose $B$ is of finite presentation over $A$ and
+$P=A[X_1,\ldots,X_n]\twoheadrightarrow B$ has kernel $I$.
+Then $B$ is smooth over $A$ if and only if the map
+\[
+  d_I\colon I/I^2\longrightarrow B\otimes_P\Omega_{P/A},
+  \qquad [f]\longmapsto 1\otimes df ,
+\]
+admits a $B$-linear left inverse. In that case
+\[
+  0\longrightarrow I/I^2\xrightarrow{d_I}
+  B\otimes_P\Omega_{P/A}\longrightarrow\Omega_{B/A}
+  \longrightarrow0
+\]
+is split exact, and both $I/I^2$ and $\Omega_{B/A}$ are finite
+projective over $B$. Equivalently, $d_I$ is injective and
+$\Omega_{B/A}$ is projective.
+\end{theorem}
+
+\begin{proof}\mgWork{052}
+The square-zero criterion of Theorem~\ref{res:FL-07} gives the
+equivalence with a left inverse. The remaining maps are those of
+the conormal sequence in \ref{res:KD-11}. By \ref{res:KD-07}, its
+middle term is free of rank $n$. A retraction splits that free
+module into two direct summands, which are finite projective. In
+the other direction, injectivity gives short exactness and
+projectivity of its quotient gives a section of the last map.
+Projecting onto the first summand then gives a left inverse of
+$d_I$. The argument applies to every finite polynomial
+presentation, as it characterizes the same lifting property.
+\end{proof}
+
+\section{Jacobian presentations}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Standard smooth presentation]\label{res:SM-03}\mgFlag{053}\mgRule \mgWork{053}
+%
+A presentation $B=P/I$ as in \ref{res:SM-01} with $0\le c\le n$
+is \emph{standard smooth} if a $c\times c$ minor of the matrix
+$(\partial f_j/\partial X_i)_{1\le i\le n,\,1\le j\le c}$
+has unit image in $B$. The minor uses all $c$ columns. After
+reordering the variables one can take its row indices to be
+$1,\ldots,c$. For $c=0$ its determinant is $1$. An algebra is
+standard smooth if it has such a presentation.
+
+More explicitly, an injection $a$ from the relation indices to
+the variable indices selects the square matrix
+$H_{ij}=\overline{\partial f_j/\partial X_{a(i)}}$.
+A finite \texttt{SubmersivePresentation} consists precisely of the
+presentation, $a$, and the unit condition on $\det H$. Forgetting
+the choice of these data gives \texttt{IsStandardSmooth}.
+Under permutations $e,f$ of the variable and relation indices
+respectively, sending new indices to old ones, the new selection
+is $e^{-1}af$. Its matrix is $(H_{f(i),f(j)})$, with unchanged
+determinant since the two signs cancel. Extending the list
+$a(1),\ldots,a(c)$ by the unused rows gives the asserted ordering.
+\end{definition}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The invertible-minor criterion]\label{res:SM-04}\mgFlag{054}\mgRule
+%
+A standard smooth presentation defines a smooth algebra.
+With the row indices ordered as in \ref{res:SM-03}, $I/I^2$
+has basis $[f_1],\ldots,[f_c]$, and $\Omega_{B/A}$ has basis
+$d\overline X_{c+1},\ldots,d\overline X_n$.
+\end{proposition}
+
+\begin{proof}\mgWork{054}
+Write $B^n=B^c\oplus B^{n-c}$ using the ordered differentials.
+There is a surjection $u\colon B^c\to I/I^2$ sending the standard
+basis to the relation classes. By \ref{res:KD-12}, the composite
+\[
+  B^c\xrightarrow{u} I/I^2\xrightarrow{d_I} B^n
+       \xrightarrow{\operatorname{pr}_1} B^c
+\]
+is the invertible block. Hence $u$ is injective and therefore an
+isomorphism, while the composition of $\operatorname{pr}_1$
+with the inverse of $\operatorname{pr}_1 d_I$ retracts $d_I$.
+The image of $d_I$ is the graph of a map $L\colon B^c\to B^{n-c}$.
+The quotient by this graph is identified with $B^{n-c}$ by
+$(v,w)\mapsto w-Lv$. This gives the claimed differential basis
+and proves smoothness by \ref{res:SM-02}.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Local standard presentations]\label{res:SM-05}\mgFlag{055}\mgRule
+%
+Let $B$ be smooth over $A$. For every prime $\mathfrak q\subset B$
+there is a $g\in B\setminus\mathfrak q$ such that $B_g$ is standard
+smooth over $A$. Finitely many such $g$ may be chosen to generate
+the unit ideal.
+\end{theorem}
+
+\begin{proof}\mgWork{055}
+Choose $P=A[X_1,\ldots,X_n]\twoheadrightarrow B$ with finitely
+generated kernel $I$ and let $\mathfrak Q$ be the inverse image
+of $\mathfrak q$ in $P$. Write $k=\kappa(\mathfrak q)$.
+The split inclusion in \ref{res:SM-02} is still injective after
+tensoring with $k$. Choose $f_1,\ldots,f_c\in I$ whose classes
+give a $k$-basis of $(I/I^2)\otimes_B k$. This is possible because
+the image of $I$ spans that vector space. The columns $df_j$ are
+independent in $k^n$, so some minor $\Delta\in P$ avoids
+$\mathfrak Q$.
+
+By Nakayama's lemma \cite[unit 082]{p103}, the
+chosen classes generate $(I/I^2)_{\mathfrak q}$. Consequently
+\[
+  I_{\mathfrak Q}
+    =(f_1,\ldots,f_c)P_{\mathfrak Q}+I_{\mathfrak Q}^2.
+\]
+Apply Nakayama again to
+$I_{\mathfrak Q}/(f_1,\ldots,f_c)P_{\mathfrak Q}$, a finite
+$P_{\mathfrak Q}$-module, using
+$I_{\mathfrak Q}\subseteq\mathfrak QP_{\mathfrak Q}$. We get
+$I_{\mathfrak Q}=(f_1,\ldots,f_c)P_{\mathfrak Q}$. Since $I$
+has finitely many generators, clearing denominators in these
+generator expressions produces $h\notin\mathfrak Q$ with
+$I_h=(f_1,\ldots,f_c)P_h$.
+
+Set $s=h\Delta$ and let $g=\overline s$ in $B$. Then $g$ avoids
+$\mathfrak q$ and
+\[
+  B_g\simeq P[T]/(f_1,\ldots,f_c,sT-1).
+\]
+The new variable adjoins the inverse of $s$. In the Jacobian use
+the old $c$ rows and the $T$ row, and include the column for
+$sT-1$. The rows and columns so selected form a block triangular
+matrix, with blocks having determinants $\Delta$ and $s$.
+Their product is a unit in $B_g$ because $s=h\Delta$ is a unit
+there. This is a standard smooth presentation, including $c=0$.
+Finally the ideal generated by all chosen $g$ is contained in no
+prime and hence is the unit ideal. An expression for $1$ uses
+only finitely many of them.
+\end{proof}
+
+\section{Permanence and the smooth locus}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Composition, base change and localization]\label{res:SM-06}\mgFlag{056}\mgRule
+%
+Smooth algebras are preserved by composition and arbitrary base
+change. If $B$ is smooth over $A$ and $g\in B$, then $B_g$
+is smooth over $A$. If $a\in A$ is already a unit in $B$, the
+induced map $A_a\to B$ is smooth as well.
+\end{proposition}
+
+\begin{proof}\mgWork{056}
+For composition, take finite presentations for the two maps and
+lift the coefficients of the second set of equations to the first
+polynomial ring. The resulting combined variables and equations
+present the composite. The lifting property is preserved because
+one lifts through the middle algebra first and then uses that lift
+as the middle-algebra structure on the test ring
+(\ref{res:FL-09}). Base change transports a finite presentation
+coefficientwise and preserves the lifting property by the
+pushout argument in \ref{res:FL-09}. Principal localization
+$B\to B_g$ has one variable and one equation $gT-1$. Its lifts
+exist because an element invertible modulo a square-zero ideal
+is already invertible, so composition applies. The last assertion
+is base change along $A\to A_a$, since $A_a\otimes_A B\simeq B$.
+\end{proof}
+
+\mgSet{\mgFlag{057}\mgRule Descent from a principal cover\\*\mgFlag{058}\mgRule The smooth locus\\*\mgFlag{059}\mgRule Pointwise smoothness\\*\mgFlag{060}\mgRule A global test on the spectrum}
+\begin{theorem}[Locality on the target]\label{res:SM-07}
+%
+Let $B$ be any $A$-algebra. If $g_1,\ldots,g_m\in B$ generate the
+unit ideal and all $B_{g_i}$ are smooth over $A$, then $B$ is smooth over $A$.
+\mgWork{058}Define $B$ to be smooth over $A$ at a prime
+$\mathfrak q\subset B$ if $B_g$ is smooth for some
+$g\notin\mathfrak q$. The \emph{smooth locus} is the set of
+these primes for any $A$-algebra $B$. If $B$ is of finite
+presentation, the following conditions are equivalent.
+%
+\begin{enumerate}
+\item $B$ is smooth over $A$ at $\mathfrak q$.
+\item $B_{\mathfrak q}$ is formally smooth over $A$.
+\item The localized conormal map of a finite polynomial
+  presentation has a left inverse over $B_{\mathfrak q}$.
+\end{enumerate}
+For every $A$-algebra $B$ the smooth locus is open. Smoothness
+is equivalent to smoothness at every prime and to admitting a
+finite cover by standard smooth principal localizations.
+In particular, either condition implies finite presentation.
+%
+%
+\end{theorem}
+
+\begin{proof}\mgWork{057}
+We first descend finite presentation. Choose coefficients $b_i\in B$
+with $\sum_i b_i g_i=1$. Let $C$ be the finite type $A$-subalgebra
+of $B$ generated by the $g_i$, the $b_i$ and numerators of finite
+algebra generating sets for $B_{g_i}$. Each map
+$C_{g_i}\to B_{g_i}$ is injective by the localization equality
+test and surjective by construction. If $v\in B$, for each $i$ some
+power of $g_i$ times $v$ belongs to $C$. These powers generate
+the unit ideal in $C$: a maximal ideal containing all the powers
+would contain all the $g_i$. Thus $v\in C$, and $B=C$ has finite
+algebra generators.
+
+Take a surjection $P\twoheadrightarrow B$ from a polynomial
+algebra in finitely many variables,
+with kernel $I$ for which we have yet to prove finite generation
+of $I$. Lift $g_i$ to $h_i\in P$. The ideal $I_{h_i}$ is
+finitely generated. Indeed, for any surjection from a finite
+polynomial algebra onto a finitely presented algebra, the kernel
+is finitely generated. To see this, use the known finite
+presentation on variables $Y$, add the given variables $X$
+with equations expressing $X$ in terms of $Y$, and adjoin
+equations expressing $Y$ in terms of $X$. These last equations
+already hold in the quotient. Eliminating $Y$ leaves finitely
+many relations in $X$. Apply this argument to
+$P[T]\twoheadrightarrow B_{g_i}$ with $T$ mapping to $g_i^{-1}$,
+then pass to $P_{h_i}=P[T]/(h_iT-1)$.
+
+Choose finitely many elements of $I$ whose images generate
+each $I_{h_i}$ by clearing their denominators. Let $J$ be the
+ideal they generate together with $1-\sum_i \widetilde b_i h_i$,
+where $\widetilde b_i\in P$ lifts $b_i$. The primes of $P$ missing
+an $h_i$ see $I=J$ after localization. At a prime containing all
+$h_i$, the added generator is a unit after localization, so
+again the two localized ideals agree. Thus $I/J=0$, since a
+nonzero cyclic submodule survives at a maximal ideal containing
+its annihilator. This proves finite presentation of $B$.
+
+Now Proposition~\ref{res:FL-10} applies to the formally smooth
+algebras $B_{g_i}$ and the finitely presented algebra $B$.
+It gives formal smoothness over $A$, so $B$ is smooth.
+
+\mgWork{059}For the pointwise statements, localization at $\mathfrak q$
+preserves formal smoothness by the unit argument of
+\ref{res:FL-10}. For any surjection $P\to B$ with kernel $I$
+and $\mathfrak Q$ over $\mathfrak q$ given by inverse image,
+the inverse image of $B\setminus\mathfrak q$ is
+$P\setminus\mathfrak Q$. Thus $P_{\mathfrak Q}\to B_{\mathfrak q}$
+is onto with kernel $I_{\mathfrak Q}$. Exact localization gives
+\[
+ B_{\mathfrak q}\otimes_B(I/I^2)
+ \simeq I_{\mathfrak Q}/I_{\mathfrak Q}^2,
+ \qquad t\otimes[f]\longmapsto t[f/1].
+\]
+By \ref{res:KD-16} the localized middle term identifies with
+$B_{\mathfrak q}\otimes_{P_{\mathfrak Q}}
+ \Omega_{P_{\mathfrak Q}/A}$ via
+$t\otimes(b\otimes dp)\mapsto t(b/1)\otimes d(p/1)$.
+Both conormal maps therefore send $t\otimes[f]$ to
+$t\otimes d(f/1)$ under these identifications. For any formally
+smooth source $P$, its localization is formally smooth, so
+\ref{res:FL-07} equates existence of a retraction with formal
+smoothness of $B_{\mathfrak q}$. This proves independence of the
+formally smooth source.
+
+Now use a finite polynomial presentation of $B$. A local
+%
+%
+%
+%
+%
+%
+retraction has finitely many denominators on the free basis,
+all outside $\mathfrak q$. Its retraction identity can be
+cleared on finitely many generators of $I/I^2$. Inverting the
+product $g$ of these elements gives an actual retraction over
+$B_g$. This algebra is finitely presented over $A$ by adjoining
+one inverse, so it is smooth by \ref{res:FL-07}.
+
+\mgWork{060}The sets $D(g)$ in the definition are open and cover the smooth
+locus. A cover of the whole spectrum by such $D(g)$ contains a
+finite subcover, as an expression for $1$ in the ideal they
+generate has finite support. Hence locality first gives smoothness,
+including finite presentation, and then \ref{res:SM-05} gives a
+finite standard cover. Conversely, \ref{res:SM-04} makes every
+such chart smooth. The empty cover is allowed for the zero ring.
+%
+\end{proof}
+
+\section{Flatness and relative dimension}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Flatness of smooth algebras]\label{res:SM-08}\mgFlag{061}\mgRule
+%
+Every smooth $A$-algebra is flat as an $A$-module.
+\end{theorem}
+
+\begin{proof}\mgWork{061}
+Suppose first that $A$ is Noetherian. Write $B=P/I$ for a finite
+polynomial algebra $P$ over $A$. For every $j\ge 1$, the kernel
+of $P/I^{j+1}\to P/I^j$ is square-zero because $2j\ge j+1$.
+Start with the identity $B\to P/I$. Successive applications of
+formal smoothness give compatible $A$-algebra maps
+$B\to P/I^j$. Their limit is a section of
+$\widehat P\to P/I=B$. The ring $P$ is Noetherian by the
+Hilbert basis theorem \cite[unit 051]{p103}.
+The completion $\widehat P$ is flat over $P$ by
+\cite[unit 091]{p103}. Since $P$ is free over $A$,
+$\widehat P$ is flat over $A$: tensoring over $A$ is the
+composition of the two exact scalar-extension functors.
+The section exhibits $B$ as a direct summand of $\widehat P$
+as an $A$-module. A direct summand of a flat module is flat,
+as can be checked on the tensor of each injection.
+
+For a standard smooth presentation over arbitrary $A$, lift the
+unit condition on the chosen minor $\Delta$ to a polynomial
+identity $u\Delta-1=\sum_j v_j f_j$ in $P$.
+Let $A_0\subseteq A$ be the subring generated over the image
+of $\mathbb Z$ by the coefficients of the $f_j$, $u$ and $v_j$.
+The same identity holds over $A_0$, since its inclusion into
+$A$ is injective. Thus the same equations give a standard
+smooth $A_0$-algebra $B_0$ with $B\simeq A\otimes_{A_0}B_0$.
+The ring $A_0$ is Noetherian, being a quotient of a finite
+polynomial algebra over $\mathbb Z$. The first part applied
+to $B_0$ and \ref{res:SM-04} give flatness. Arbitrary base
+change of a flat algebra is flat because for each $A$-module
+$M$ the tensor $M\otimes_A(A\otimes_{A_0}B_0)$ is naturally
+$M\otimes_{A_0}B_0$.
+
+For general smooth $B$, choose the cover of \ref{res:SM-05}.
+To test an injection of $A$-modules after tensoring with $B$,
+its kernel is a $B$-module and vanishes after localization
+at each of the covering elements, by the flatness already
+proved for $B_g$. If an element of this kernel is killed by
+a power of every covering element, these powers generate
+the unit ideal, so the element itself is zero.
+\end{proof}
+
+\mgSet{\mgFlag{062}\mgRule Local constancy of rank\\*\mgFlag{063}\mgRule Rank after base change\\*\mgFlag{064}\mgRule Additivity of rank}
+\begin{theorem}[Relative rank]\label{res:SM-09}
+%
+For an arbitrary $A$-algebra define the numerical relative rank by the
+dimension below when finite, with value zero by convention for an
+infinite-dimensional fibre. For $B$ smooth over $A$, all these fibres
+are finite-dimensional and the function
+\[
+  r(\mathfrak q)=
+  \dim_{\kappa(\mathfrak q)}
+    \bigl(\kappa(\mathfrak q)\otimes_B\Omega_{B/A}\bigr)
+\]
+is locally constant on $\operatorname{Spec}B$. On a standard
+smooth chart with $n$ variables and $c$ relations it is $n-c$.
+It is preserved by base change at corresponding primes.
+If a smooth $A$-algebra $B$ is followed by a smooth $B$-algebra
+$C$, the relative ranks add at a prime of $C$, using its
+contraction for the rank of $B$ over $A$.
+\end{theorem}
+
+\begin{proof}\mgWork{062}
+The charts of \ref{res:SM-05} and the bases of \ref{res:SM-04}
+give the formula and local constancy. Indeed, by \ref{res:KD-16},
+localizing the differentials at a chart element and then passing to
+the residue field at a prime of that chart computes the same fibre as
+at its contraction. The $n-c$ basis elements remain a basis there.
+\mgWork{063}Take any pushout $B'$ and identify it with $A'\otimes_A B$.
+If $\mathfrak q'$ contracts to $\mathfrak q$ then \ref{res:KD-17}
+and associativity give
+\[
+ \kappa(\mathfrak q')\otimes_{B'}\Omega_{B'/A'}
+ \simeq \kappa(\mathfrak q')\otimes_{\kappa(\mathfrak q)}
+       (\kappa(\mathfrak q)\otimes_B\Omega_{B/A}).
+\]
+Here $t\otimes d(1\otimes b)$ goes to $t\otimes(1\otimes db)$.
+This comparison needs no smoothness hypothesis, and extending
+a basis preserves the dimension.
+%
+%
+\mgWork{064}For composition tensor the split transitivity sequence of
+\ref{res:FL-13} with $\kappa(\mathfrak r)$ for a prime
+$\mathfrak r$ of $C$ contracting to $\mathfrak q$ in $B$.
+The first term identifies with
+$\kappa(\mathfrak r)\otimes_{\kappa(\mathfrak q)}
+(\kappa(\mathfrak q)\otimes_B\Omega_{B/A})$ by
+$t\otimes(c\otimes w)\mapsto t\bar c\otimes(1\otimes w)$.
+This identification uses only associativity of tensor products and
+the induced residue field map, so holds for arbitrary ring maps.
+Thus the dimensions of the two end terms give the two relative
+ranks and add to the dimension of the middle term.
+%
+%
+%
+%
+%
+\end{proof}
+
+\section{The rank test at a specified prime}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Jacobian criterion with local relations]\label{res:SM-10}\mgFlag{065}\mgRule
+%
+Let $B=P/I$ be finitely presented over $A$ with
+$P=A[X_1,\ldots,X_n]$. Let $\mathfrak Q$ be a prime of $P$
+containing $I$, set $\mathfrak q=\mathfrak Q/I$, and choose
+$f_1,\ldots,f_c\in I$ whose classes are a basis of
+$I_{\mathfrak Q}/\mathfrak Q I_{\mathfrak Q}$
+over $\kappa(\mathfrak q)$. Then $B$ is smooth at $\mathfrak q$
+if and only if the matrix of the partial derivatives of these
+$f_j$ has rank $c$ over $\kappa(\mathfrak q)$. In particular
+the full column-rank test applies to a prescribed list of
+equations at primes where the list is a minimal generating
+set of $I_{\mathfrak Q}$.
+\end{proposition}
+
+\begin{proof}\mgWork{065}
+The source of the conormal map after tensoring with
+$\kappa(\mathfrak q)$ identifies with
+$I_{\mathfrak Q}/\mathfrak Q I_{\mathfrak Q}$, since
+$I_{\mathfrak Q}^2\subseteq\mathfrak Q I_{\mathfrak Q}$.
+Indeed $\mathfrak QP_{\mathfrak Q}$ is the maximal ideal and
+$\kappa(\mathfrak q)=\kappa(\mathfrak Q)$. The identification
+from $\kappa(\mathfrak q)\otimes_P I$ sends $1\otimes f$ to
+the class of $f/1$. These identifications use no finite presentation. The localized
+kernel is $IP_{\mathfrak Q}$ by exact localization. A finite minimal
+generating list there gives a basis even without finite presentation, since a dependence would let us delete a generator modulo
+the maximal ideal and hence, by Nakayama, in $I_{\mathfrak Q}$.
+This includes the empty basis when $I_{\mathfrak Q}=0$.
+A splitting at the prime gives injectivity of this map over
+the field and hence the stated rank. For the converse, full
+rank supplies a minor avoiding $\mathfrak Q$. Nakayama gives
+that the $f_j$ generate $I_{\mathfrak Q}$. The argument of
+\ref{res:SM-05} that clears denominators, inverts the minor
+and adds its inverse now gives a standard smooth presentation
+on a neighborhood. Hence $B$ is smooth there.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[Permanence of standard presentations]\label{res:SM-11}\mgFlag{066}\mgRule
+%
+Standard smoothness is preserved by composition, arbitrary
+base change and target principal localization. Under those
+operations the number $n-c$ adds for composition and is
+unchanged for base change and localization in the displayed
+presentations.
+\end{proposition}
+
+\begin{proof}\mgWork{066}
+List the new variables and equations before the old ones in
+composition, including the case of adjoining an inverse.
+The combined presentation for composition used in
+\ref{res:SM-06} gives a block triangular Jacobian minor,
+because the old equations are independent of the new variables.
+Its diagonal blocks are the two chosen minors, which map to
+units. For base change the coefficients and the determinant are
+sent to their images. For localization, choose a polynomial
+$s$ lifting the element to invert and adjoin $sT-1$, as in
+\ref{res:SM-05}. The chosen determinant is multiplied by $s$,
+which becomes a unit. The dimension counts follow from adding
+the numbers of variables and equations, including exactly one
+of each for principal localization.
+\end{proof}
+
+\mgSet{\mgFlag{087}\mgRule Closed points after extension of scalars\\*\mgFlag{088}\mgRule Dimension of a standard smooth fiber}
+\begin{proposition}[Dimension of a standard smooth fiber]\label{res:SM-12}
+%
+If $B$ has a standard smooth presentation over $A$ with
+$n$ variables and $c$ relations, each nonzero field fiber
+$F\otimes_A B$ has Krull dimension $n-c$, for any ring map
+$A\to F$ to a field. After passing to an algebraic closure of
+$F$, all local rings at closed points of that fiber are
+regular local rings of dimension $n-c$.
+\end{proposition}
+
+\begin{proof}\mgWork{088}
+By \ref{res:SM-11} the fiber is standard smooth over $F$,
+and the same holds over an algebraic closure $L$. The map
+$F\otimes_A B\to L\otimes_A B$ is injective and integral.
+Indeed it is a scalar extension by a field, and every element
+uses finitely many elements algebraic over $F$, hence lies
+in an extension which is finite as a module. For integral
+inclusions Krull dimensions agree by lying over, going up
+and incomparability \cite[units 045, 046, 047, 048]{p103}. Thus it suffices to study the
+%
+fiber over $L$.
+
+\leavevmode\mgWork{087}\ignorespaces The fiber is a finite-type $L$-algebra, so it, its quotients
+and its localizations are Noetherian by the Hilbert basis theorem.
+If the fiber vanishes there are no closed points to check.
+At a maximal ideal of that fiber, the variables have values
+$a_i\in L$ by the weak Nullstellensatz
+\cite[unit 072]{p103}. The local polynomial
+ring $T=L[X_1,\ldots,X_n]_{(X_1-a_1,\ldots,X_n-a_n)}$ is
+regular local of dimension $n$: the coordinate prime chain
+gives the lower bound and the dimension of the polynomial
+ring the upper bound \cite[unit 069]{p103}, and the $n$ coordinate differences
+generate the maximal ideal. Modulo the square of that ideal,
+the equations $f_j$ have linear parts
+$\sum_i(\partial f_j/\partial X_i)(a)(X_i-a_i)$.
+The chosen invertible minor makes them independent.
+The following argument works for any regular local ring $T$ of
+dimension $n$ and any $c$ elements of its maximal ideal with
+independent cotangent classes. Complete these classes to a basis
+and lift the remaining vectors. By Nakayama this gives a minimal
+generating list. After quotient by the first generator, if $c>0$,
+%
+%
+%
+the remaining $n-1$ generators bound the dimension above
+by $n-1$, and the system-of-parameters bound gives dimension at least $n-1$.
+Indeed, lift a system of parameters of the quotient and prepend
+the first generator. The resulting ideal has maximal radical, so
+the length of this list is at least $n$. Hence the quotient is regular local and the
+remaining elements are a minimal generating set. Repeat for
+the first $c$ generators
+\cite[units 065, 067, 094, 095, 096, 097]{p103}.
+The resulting quotient is the local ring of the fiber at the
+chosen closed point. Every prime chain is contained in a
+maximal ideal, so taking the supremum of the local dimensions
+over maximal ideals gives the dimension asserted.
+\end{proof}
+
+\section{Further consequences of locality}
+
+\par\Needspace{5.3\baselineskip}
+\begin{proposition}[The smooth locus under flat base change]\label{res:SM-13}\mgFlag{089}\mgRule
+%
+Let $B$ be finitely presented over $A$. If $A\to A'$ is flat
+and $B'=A'\otimes_A B$, the smooth locus of $B'/A'$ is
+the inverse image of the smooth locus of $B/A$
+under $\operatorname{Spec}B'\to\operatorname{Spec}B$.
+\end{proposition}
+
+\begin{proof}\mgWork{089}
+If $B$ is smooth on $D(g)$, its base change is smooth on the
+inverse image by \ref{res:SM-06}. Conversely, take a prime
+$\mathfrak q'$ of $B'$ at which $B'/A'$ is smooth, and let
+$\mathfrak q$ be its contraction to $B$. The local map
+$B_{\mathfrak q}\to B'_{\mathfrak q'}$ is flat by base change
+and localization, and faithfully flat because it is local
+\cite[units 020, 050]{p103}.
+Choose a finite polynomial presentation $B=P/I$.
+Flatness of $A'$ over $A$ identifies the extended ideal and
+its square with $A'\otimes_A I$ and $A'\otimes_A I^2$ in
+$A'\otimes_A P$: their images are the extension ideals, and
+products of images extend the products in $I^2$. Therefore
+the conormal sequence upstairs is obtained by tensoring the
+one downstairs with $B'$. The middle term has the same
+polynomial basis after base change and the last term agrees
+by \ref{res:KD-17}.
+
+Now put $R=B_{\mathfrak q}$, $S=B'_{\mathfrak q'}$ and write
+the localized conormal sequence over $R$ as
+$M\xrightarrow{d}F\xrightarrow{\pi}N\to0$.
+Its base change to $S$ is split short exact by
+\ref{res:SM-07}. Faithful flatness detects injectivity of $d$.
+To descend a section of $\pi$, note that $N$ is finitely
+presented by \ref{res:KD-13}. For $E=F,N$ the natural maps
+\[
+  S\otimes_R\operatorname{Hom}_R(N,E)
+    \simeq \operatorname{Hom}_S(S\otimes_R N,S\otimes_R E)
+\]
+are isomorphisms: choose a finite free presentation of $N$,
+write each Hom as a kernel of a map between finite powers,
+and use flatness to preserve that kernel. Postcomposition with
+$\pi$ is compatible with these identifications. The class
+of $\operatorname{id}_N$ in its cokernel becomes zero over
+$S$, so it was already zero by faithful flatness. Thus $\pi$
+has a section, and \ref{res:SM-07} gives smoothness at
+$\mathfrak q$.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{corollary}[Finite products]\label{res:SM-14}\mgFlag{090}\mgRule
+%
+A finite product of $A$-algebras is smooth if and only if its
+factors are smooth. The empty product is the zero algebra,
+which is smooth.
+\end{corollary}
+
+\begin{proof}\mgWork{090}
+For a nonempty product, the coordinate idempotents generate
+the unit ideal. Inverting a coordinate idempotent gives the
+corresponding factor, since that idempotent becomes $1$ and
+annihilates the other coordinates. Apply \ref{res:SM-06} in
+one direction and \ref{res:SM-07} in the other. The zero
+algebra has the standard smooth presentation $A[T]/(0T-1)$,
+where the derivative has unit image in the zero ring.
+\end{proof}
+
+\mgSet{\mgFlag{091}\mgRule Finite coefficient models\\*\mgFlag{092}\mgRule Lifting smooth charts}
+\begin{proposition}[Finite coefficient models and lifting charts]\label{res:SM-15}
+%
+If $B$ is smooth over $A$, there is a finitely generated
+$\mathbb Z$-subalgebra $A_0\subseteq A$ and a smooth $A_0$-algebra
+$B_0$ such that $B\simeq A\otimes_{A_0}B_0$.
+If $J\subseteq A$ is an ideal and $C$ is smooth over $A/J$,
+there is a finite standard smooth principal cover of $C$
+whose charts are reductions modulo $J$ of standard smooth
+$A$-algebras.
+\end{proposition}
+
+\begin{proof}\mgWork{091}
+For the first assertion take a finite presentation
+$B=A[X_1,\ldots,X_n]/I$ with $I=(f_1,\ldots,f_c)$ and a
+section $B\to P/I^2$ from \ref{res:FL-07}. Choose polynomial
+lifts $h_i$ of the images of the variables. The section
+identity and the fact that it respects the relations give
+$h_i-X_i\in I$ and $f_j(h_1,\ldots,h_n)\in I^2$.
+Express these finitely many inclusions by polynomial
+combinations of the $f_j$ and products $f_jf_\ell$.
+Take $A_0$ to be generated by the coefficients of the equations,
+the $h_i$ and all those combinations. The identities remain
+true over $A_0$, so the same $h_i$ give a section modulo the
+square of the relation ideal for the resulting quotient $B_0$.
+Apply \ref{res:FL-07} and finite presentation over $A_0$.
+Base change of the quotient presentation returns $B$.
+
+\mgWork{092}For the second assertion choose the cover of \ref{res:SM-05}.
+For one chart lift its defining polynomials from $A/J$ to $A$
+and let $\Delta$ be the chosen minor of the lifted presentation.
+Adjoin a variable $T$ and the equation $\Delta T-1$. The
+enlarged minor is $\Delta^2$, hence a unit in the quotient,
+which is standard smooth over $A$. Reducing modulo $J$
+recovers the original chart because its minor was already a
+unit there. This works independently on each chart.
+\end{proof}
+
+\section{Examples and failure tests}
+
+\mgSet{\mgFlag{093}\mgRule Free variables and inverses\\*\mgFlag{094}\mgRule A hyperbola}
+\mgWork{093}\begin{example}[Free variables and a hyperbola]\label{res:SM-16}
+%
+The polynomial algebra on $n$ variables is standard smooth
+with no equations, by the empty minor, with relative rank $n$.
+In $A[T]/(aT-1)$ the derivative $a$ is a unit
+and the count is $1-1=0$. The map $T\mapsto a^{-1}$ identifies
+this quotient with $A_a$, since each has the universal property
+of inverting $a$. At $a=0$ both rings are zero.
+%
+%
+\mgWork{094}For $b\in A$ put
+$B=A[X,Y]/(XY-b)$. On $D(\overline X)$ and $D(\overline Y)$
+the rows for $Y$ and $X$, respectively, give units.
+Adjoining the inverse of $\bar X$ or $\bar Y$ adds one variable
+and one equation as in \ref{res:SM-05}. The selected determinant
+is, up to sign, $\bar X^2$ or $\bar Y^2$, respectively, and the
+relative rank is $3-2=1$.
+%
+%
+For $A=k$ a field and $b=0$, smoothness fails at the origin.
+Evaluation at zero has kernel $(\bar X,\bar Y)$.
+The polynomial ring is a domain, so $XY$ remains nonzero in
+$k[X,Y]_{(X,Y)}$. Its singleton list minimally generates the
+relation ideal there, but both derivatives vanish at the origin.
+Thus \ref{res:SM-10} applies.
+%
+%
+\end{example}
+
+\par\Needspace{5.3\baselineskip}
+\begin{example}[A free differential module on a nonsmooth algebra]\label{res:SM-17}\mgFlag{095}\mgRule
+%
+Let $k$ be a field of characteristic $p>0$ and
+$B=k[X]/(X^p)$. Formula \ref{res:KD-21} gives
+$\Omega_{B/k}\simeq B\,d\overline X$. Nevertheless the
+identity $B\to k[X]/(X^p)$ has no $k$-algebra lift through
+$k[X]/(X^{p+1})\to k[X]/(X^p)$, whose kernel is square-zero.
+\mgWork{095}Every candidate image of $\overline X$ is
+$X+\lambda X^p$ modulo $X^{p+1}$ with $\lambda\in k$.
+Its $p$th power is $X^p+\lambda^p X^{p^2}=X^p\ne0$ in
+the lifting ring. This contradicts the defining relation of $B$. Thus $B$ fails both
+formal smoothness and smoothness, since the reduction is surjective
+with kernel generated by the square-zero class of $X^p$. The same failure was detected by the conormal
+sequence in \ref{res:FL-12}.
+\end{example}
+
+\mgSet{\mgFlag{096}\mgRule Redundant equations}
+\begin{remark}
+\mgWork{096}The local Jacobian test uses equations which generate the
+localized ideal and form a basis modulo its maximal ideal.
+Redundant equations can make the full matrix lose rank even
+for a smooth algebra. For example, $(X,X^2)=(X)$ defines
+$A[X]/(X)\simeq A$ by evaluation at zero and is smooth by
+the one-equation presentation with derivative $1$. At every prime the
+redundant matrix is the row $(1,0)$, of rank one, while the
+one-equation matrix $(1)$ has full column rank. For the zero
+ring there are no primes to test.
+%
+%
+\end{remark}
+
+The general form of the smooth fiber criterion and its
+application to geometrically regular fibers belong to the
+scheme-theoretic continuation. For the next chapter, we
+will use the conormal criterion, flatness and the rank-zero
+case of these Jacobian presentations.
+
+For the comparison with the two-term cotangent complex
+and for the original finite-presentation formulations,
+see \cite[Sections 10.137 and 10.138]{stacks}, especially
+\href{https://stacks.math.columbia.edu/tag/00TN}{Tag 00TN}.
+Eisenbud's Jacobian matrix for computing differentials is
+in \cite[Section 16.1]{eisenbud}.

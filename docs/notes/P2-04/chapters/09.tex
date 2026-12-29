@@ -1,0 +1,665 @@
+\chapter{Coloring and plane graphs}\label{p204:ch09}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{107}.}\enspace \par\nobreak
+Throughout this chapter \(G=(V,E)\) is a finite simple undirected
+graph unless parallel edges are explicitly allowed. We write
+\([k]=\{1,\ldots,k\}\) and \([0]=\varnothing\).
+
+\section{Vertex colorings and the degree bounds}
+
+\par\Needspace{5.3\baselineskip}
+\begin{definition}[Proper coloring and chromatic number]\label{p204:W56}\mgFlag{107}\mgRule
+A proper \(k\)-coloring is a function \(c:V\to[k]\) satisfying
+\(c(u)\ne c(v)\) for every \(uv\in E\). The chromatic number
+\(\chi(G)\) is the least \(k\) for which such a function exists.
+\end{definition}
+
+\mgWork{107}Assigning a different color to each vertex gives a coloring, so the
+minimum is finite and attained. Even if infinity is allowed
+as the value for an uncolorable graph, the least admissible
+number is this same natural number. A larger palette also
+works by inclusion. The zero-color palette admits a function
+exactly when \(V=\varnothing\). A one-color function works
+exactly when there are no edges. Thus \(\chi(G)=0\) exactly
+for the empty graph, and \(\chi(G)=1\) exactly for a nonempty
+edgeless graph. Relabelling
+%
+%
+vertices by a graph isomorphism transports a coloring by composition
+with its inverse, and relabelling colors by a bijection preserves
+inequality of colors. Thus the definition depends only on the graph
+and the cardinality of the color set.
+
+\mgSet{\mgFlag{108}\mgRule Degeneracy and removal orders\\*\mgFlag{109}\mgRule Greedy vertex coloring}
+\begin{theorem}[Greedy coloring and degeneracy]\label{p204:W57}
+A graph of maximum degree \(\Delta\) satisfies \(\chi(G)\le\Delta+1\),
+where \(\Delta=0\) for the empty graph. If every nonempty induced
+subgraph has a vertex of degree at most \(d\), then \(\chi(G)\le d+1\).
+The latter condition is equivalent to the existence of an order in
+which each vertex has at most \(d\) neighbors later in the order.
+\end{theorem}
+\begin{proof}\mgWork{108}\mgWork{109}
+For the first bound color the vertices in any order. At the time a
+vertex is considered, at most \(\Delta\) of its neighbors have already
+received colors. Some color among \(\Delta+1\) is therefore available,
+and assigning it preserves the condition on all edges already colored
+at both ends. For the second bound repeatedly remove a vertex of degree
+at most \(d\) in the current induced subgraph. Its later neighbors
+in the removal order are precisely its neighbors still present.
+More generally, for a vertex \(v\) followed by any list, the number
+of distinct neighbors appearing in the list is the degree of \(v\)
+in the graph induced by \(v\) and the listed vertices, even with
+repetitions, since loops are absent.
+Conversely, for any nonempty induced subgraph, the first vertex of
+that subgraph in the proposed order has at most \(d\) neighbors in
+the subgraph. Coloring in the reverse removal order gives the
+claimed bound. All assertions hold for the empty order.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Bipartiteness and odd cycles]\label{p204:W58}\mgFlag{110}\mgRule
+A finite simple graph is bipartite if and only if it contains no
+cycle of odd length. In particular every bipartite graph admits
+a proper two-coloring, the empty function when there are no vertices.
+\end{theorem}
+\begin{proof}\mgWork{110}
+In a bipartite graph every step of a walk switches parts, so a closed
+walk has even length. Conversely, in each connected component choose
+a root and color each vertex by the parity of its shortest-path
+distance to that root. If the endpoints of an edge had the same
+parity, the two root paths together with the edge would form a
+closed walk of odd length. Every odd closed walk contains an odd
+cycle. To see this, take a shortest odd closed walk in the graph
+traced by the original walk. If a vertex occurs twice apart from
+the required first and last occurrences, split the walk at that
+repetition into two shorter closed walks. Their lengths add to an
+odd integer, so one is odd, a contradiction. The shortest walk
+therefore has distinct internal vertices. Its length is at least
+three because the graph has no loops, and it is a cycle.
+Thus the distance parities give a proper bipartition.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{lemma}[Two initial vertices for a greedy order]\label{p204:brooks-order}\mgFlag{111}\mgRule
+%
+Suppose \(G\) is a two-connected, noncomplete graph of minimum degree
+at least three. Some vertex \(v\) has two nonadjacent neighbors
+\(a,b\) such that \(G-\{a,b\}\) is connected.
+\end{lemma}
+\begin{proof}\mgWork{111}
+If deleting any two vertices leaves a connected graph, take a shortest
+path between two nonadjacent vertices and use its first three
+vertices. The endpoints of this three-vertex segment are nonadjacent:
+a chord would shorten the original path. Its middle vertex is \(v\).
+
+Otherwise choose a pair \(v,w\) such that \(H=G-v\) is connected
+and \(H-w\) is disconnected. The block-cut tree of \(H\) from
+Theorem~\ref{p204:W38} has at least two nodes since \(w\)
+is a cut vertex of \(H\). It has at least two leaves, and
+each is a block since every cut vertex belongs to at least
+two blocks. Each leaf block meets
+the rest of \(H\) in exactly one cut vertex \(t\). Its interior is
+the nonempty set of its vertices other than \(t\). No edge of \(H\)
+joins that interior to a vertex outside the block: each interior
+vertex belongs to just that block, and every edge lies in a block.
+There must be a neighbor of \(v\) in each such interior. Otherwise
+deleting \(t\) from \(G\) would separate this interior from \(v\),
+contrary to two-connectivity. Choose \(a,b\) to be such
+neighbors of \(v\) in the interiors of
+two different leaf blocks. They are nonadjacent by the same
+edge-in-a-block property. Deleting a vertex from the interior of a
+two-connected leaf block leaves a connected graph containing its
+cut vertex. For a leaf block consisting of a single bridge the
+cut vertex itself remains. Thus \(H-\{a,b\}\) stays connected.
+Indeed, all cut vertices and all their incidences survive.
+Along any path in the block--cut tree, consecutive cut
+vertices can still be joined inside the intervening block,
+and every other remaining vertex belongs to a connected
+piece attached to this system. Since \(v\) has degree at least
+%
+%
+%
+three it has a neighbor other than \(a,b\). Adding it back
+preserves connectivity.
+\end{proof}
+
+\par\Needspace{5.3\baselineskip}
+\begin{theorem}[Brooks' theorem]\label{p204:W59}\mgFlag{112}\mgRule
+If a finite connected simple graph is neither a complete graph nor
+an odd cycle, then \(\chi(G)\le\Delta(G)\).
+\end{theorem}
+\begin{proof}\mgWork{112}
+We use the following ordering observation. In a connected graph of
+maximum degree at most \(\Delta\), if a specified vertex has degree
+less than \(\Delta\), root a spanning tree at that vertex and color
+by decreasing tree distance. Every nonroot vertex has an uncolored
+parent at its turn, and the root sees fewer than \(\Delta\) neighbors.
+Consequently \(\Delta\) colors suffice.
+
+For \(\Delta\le2\), a connected graph is a single vertex, a path,
+or a cycle. Indeed a maximal simple path cannot miss an attached
+vertex without either extending at an endpoint or giving an
+internal vertex degree at least three. If the graph contains a
+cycle, its vertices already have degree two and connectivity
+excludes any other vertices. Under the stated exclusions the only
+possibilities are paths of maximum degree two and even cycles;
+alternating colors suffice. Now suppose \(\Delta\ge3\).
+If \(G\) is not regular, apply the ordering observation at a vertex
+of smaller degree. If \(G\) has a cut vertex \(v\), let \(H_i\)
+be the induced graph on \(v\) together with one component of \(G-v\).
+Each \(H_i\) is connected, and \(v\) has a neighbor in every such
+component. Its degree in each \(H_i\) is strictly less than \(\Delta\).
+Color each \(H_i\) using the observation, then permute its color
+labels so the colors at \(v\) agree. These colorings combine
+because there is no edge between distinct components of \(G-v\).
+
+The remaining graph is two-connected and \(\Delta\)-regular.
+Use Lemma~\ref{p204:brooks-order} to choose \(a,b,v\).
+Color \(a\) and \(b\) first with the same color. Root a spanning
+tree of \(G-\{a,b\}\) at \(v\) and color its other vertices by
+decreasing distance to \(v\). Each sees an uncolored parent at
+its turn and therefore has an available color. At \(v\), the two
+neighbors already assigned the same color guarantee that its
+\(\Delta\) neighbors use at most \(\Delta-1\) colors.
+This completes the coloring.
+\end{proof}
+
+These degree bounds concern the largest local degree or a removal
+order. They apply without any choice of a drawing of the graph
+\cite[Chapter 14]{BM}\cite[Chapter 5]{Diestel}.
+
+\section{The chromatic polynomial}
+
+\par\Needspace{3\baselineskip}\noindent{\small\sffamily\color{MGgreen}\mgSee{113}, \mgSee{114}.}\enspace \par\nobreak
+For a set of edges \(A\subseteq E\), write \(c(A)\) for the number
+of connected components of \((V,A)\), including isolated vertices.
+For a simple edge \(e=uv\) we write \(G/e\) for the simple graph
+obtained by identifying \(u,v\), removing \(e\), and merging any
+parallel edges created by the identification.
+More generally, for any vertex set and finite list of unordered
+pairs, form the simple spanning graph by ignoring loops and
+duplicates. Its component count uses natural cardinality (zero
+for an infinite component set). For arbitrary \(u,v\) one may
+delete their edge if present and form the quotient in which
+\(a,b\) agree exactly if \(a=b\) or both lie in \(\{u,v\}\).
+Two distinct classes are adjacent precisely if a remaining
+edge has representatives in those classes.
+
+\mgSet{\mgFlag{113}\mgRule The chromatic polynomial\\*\mgFlag{114}\mgRule Deletion and contraction of an edge}
+\begin{theorem}[Chromatic polynomial and deletion--contraction]\label{p204:W60}
+%
+There is a unique polynomial \(P_G(q)\in\mathbb Z[q]\) whose value
+at each nonnegative integer \(k\) is the number of proper
+\(k\)-colorings. It satisfies
+\[
+ P_G(q)=\sum_{A\subseteq E}(-1)^{|A|}q^{c(A)},\qquad
+ P_G(q)=P_{G-e}(q)-P_{G/e}(q) \quad (e\in E).
+\]
+For the edgeless graph on \(n\) vertices it is \(q^n\).
+\end{theorem}
+\begin{proof}\mgWork{113}
+For each edge, declare its violation to be the event that its ends
+get the same color in a function \(V\to[k]\). A function violating
+all edges in \(A\) is precisely one constant on each component of
+\((V,A)\). Hence there are \(k^{c(A)}\) such functions, with the
+empty function counted as one. Inclusion--exclusion over the
+violations gives the displayed polynomial. Two polynomials over
+\(\mathbb Q\) agreeing at all nonnegative integers must be equal.
+Indeed division by \(q-k\) shows that a root removes one unit of
+degree, so a nonzero polynomial has at most its degree many
+distinct roots.
+
+\mgWork{114}Each proper coloring of \(G-e\) has either different colors at
+\(u,v\), in which case it is a coloring of \(G\), or the same
+color there. The latter colorings correspond bijectively to
+colorings of \(G/e\) by descent along the identification of the
+two vertices. Several copies of the same adjacency impose just
+one inequality. Counting and then using polynomial uniqueness
+gives deletion--contraction. If \(E\) is empty, the subset sum has
+one term and \(c(\varnothing)=n\).
+\end{proof}
+
+\section{Edge colorings}
+
+\mgSet{\mgFlag{115}\mgRule Proper edge coloring}
+\mgWork{115}For any indexed multigraph a proper \(k\)-edge-coloring
+is a function from its actual edge labels to \([k]\) assigning
+different colors to distinct edges with a common endpoint.
+In particular parallel edges must get different colors.
+Enlarging the palette preserves any coloring. Take the natural
+infimum of the admissible sizes, with empty infimum zero. On
+finite graphs giving each edge its own color proves existence.
+Thus for these graphs the least admissible
+\(k\), the \emph{edge chromatic number} \(\chi'(G)\), is
+attained, and \(k\) colors suffice exactly when \(k\ge\chi'(G)\).
+The empty palette works exactly when there are no edges.
+At each vertex the incident labels inject into the palette.
+On a loopless graph this bounds the degree, counting multiplicity,
+even for an infinite graph with a finite palette. Hence on a
+finite loopless graph
+\(\chi'(G)\ge\Delta(G)\), taking \(\Delta=0\) on an empty
+vertex set. Using adjacent unordered pairs as labels gives
+exactly the simple-graph edge colorings and the same vertex
+degrees as in Chapter~\ref{p204:ch06}.
+%
+%
+%
+%
+%
+
+\mgSet{\mgFlag{116}\mgRule The bipartite edge coloring theorem\\*\mgFlag{117}\mgRule Vizing's upper bound}
+\begin{theorem}[K\H{o}nig's line-coloring theorem and Vizing's bound]\label{p204:W61} {\small\sffamily\color{MGgreen}\mgSee{115}.}\enspace
+%
+For a finite bipartite multigraph \(\chi'(G)=\Delta(G)\).
+For a finite simple graph \(\chi'(G)\le\Delta(G)+1\).
+\end{theorem}
+\begin{proof}\mgWork{116}
+For the first claim the case \(\Delta=0\) is immediate. Pad the
+two vertex parts with isolated vertices to the same size. In each
+part the sum of the deficiencies \(\Delta-\deg(v)\) is then
+\(\Delta\) times that common size minus the total number of edges.
+While there is a deficiency on the left, there is one on the
+right. Join such a pair by an edge, permitting parallel edges.
+After finitely many steps the enlarged graph is \(\Delta\)-regular.
+In an \(r\)-regular bipartite multigraph with \(r>0\), the \(r|S|\)
+edges counted from a left subset \(S\) land in its neighborhood,
+which can receive at most \(r|N(S)|\) such edges. Thus \(S\)
+satisfies Hall's condition. Theorem~\ref{p204:W51}, applied to the
+simple adjacency relation, gives a matching saturating the left
+part. The parts have equal size, so the matching is perfect.
+Choose one labelled edge for each matched pair. Removing this
+perfect matching gives an \((r-1)\)-regular multigraph. Iterating
+decomposes the enlarged graph into \(\Delta\) matchings, which can
+be assigned separate colors. Restriction to the original graph
+proves the upper bound.
+
+\mgWork{117}For the second claim fix a palette of \(\Delta+1\) colors and
+induct on the number of edges, starting with the empty coloring
+when there are no edges. Deleting an edge \(xv_0\) cannot raise
+the maximum degree, so induction and palette inclusion give
+a proper partial coloring with only \(xv_0\) uncolored. We
+show how to complete any such partial coloring. At
+%
+every vertex at least one color is missing. A \emph{fan} is a
+list of distinct neighbors \(v_0,v_1,\ldots,v_k\) of \(x\)
+such that, for \(1\le j\le k\), the color \(a_j\) of \(xv_j\)
+is missing at \(v_{j-1}\). Choose a fan that cannot be extended,
+which exists because the neighbor set is finite.
+
+For a prefix through \(v_t\), rotate the colors by placing
+\(a_j\) on \(xv_{j-1}\) for \(1\le j\le t\), leaving \(xv_t\)
+uncolored. This is a proper partial coloring. At \(x\) the
+colors on the spokes have only moved to different spokes. At
+each other vertex the new color was missing there before the
+rotation, and no two spokes have that vertex as an endpoint.
+Here the graph being simple ensures that a chosen neighbor
+determines one spoke. If some color is missing at both \(x\)
+and \(v_t\) before rotating this prefix, we may color \(xv_t\)
+with it after the rotation.
+
+Choose \(\alpha\) missing at \(x\) and \(\beta\) missing at \(v_k\).
+If \(\beta\) is missing at \(x\), rotate the full fan and finish.
+Otherwise exactly one edge at \(x\) has color \(\beta\); its
+other end must belong to the fan, since a neighbor outside
+could be appended. Thus \(a_i=\beta\) for some \(1\le i\le k\).
+Both \(v_{i-1}\) and \(v_k\) miss \(\beta\), and these vertices
+are distinct. In the subgraph of edges with colors
+\(\alpha,\beta\) each vertex has degree at most two and any
+two incident edges have different colors. The component
+of \(x\) is a path because \(x\) has degree one in it.
+A vertex missing \(\beta\) cannot be internal to this path.
+Since one endpoint is \(x\), the component cannot contain
+both \(v_{i-1}\) and \(v_k\).
+
+If \(v_{i-1}\) is outside this component, swap \(\alpha\) and
+\(\beta\) on its own component, so that it misses \(\alpha\).
+No edge at \(x\) changes. All spoke colors of the prefix through
+\(v_{i-1}\) differ from \(\alpha\) and \(\beta\), so their
+missing-color conditions persist. Rotate that prefix and color
+the free edge with \(\alpha\).
+If \(v_{i-1}\) is in the component of \(x\), use the component
+of \(v_k\) instead. Now \(v_k\) misses \(\alpha\). The missing
+\(\beta\) at \(v_{i-1}\) has not changed, and all other spoke
+conditions use colors distinct from the two swapped colors.
+The full fan can therefore be rotated and its last edge
+colored with \(\alpha\). Swapping a whole two-color component
+always preserves properness, since any incident edge of those
+colors belongs to the same component. This proves the induction.
+\end{proof}
+
+For the bipartite result see \cite[Chapter 20]{Schrijver}.
+The second argument uses the fan construction of \cite{MG};
+the explicit choice of the component outside \(x\) keeps all
+spoke colors at \(x\) fixed.
+
+\section{Plane embeddings and five colors}
+
+\mgSet{\mgFlag{118}\mgRule Polygonal embeddings in the sphere}
+\mgWork{118}A plane drawing assigns distinct points in \(\mathbb R^2\)
+to the vertices and a simple polygonal arc to each edge,
+with endpoints the corresponding vertex points. Such an
+arc is the image of a continuous injection of a closed
+interval, and is a finite union of straight segments. Reversing
+the parameter exchanges its endpoints. A drawn vertex belongs
+to an edge image exactly when it is an endpoint. Two different
+edge images intersect precisely in their common endpoint
+images. A graph is planar if it admits such a drawing.
+\mgSet{\mgFlag{119}\mgRule The embedded graph as a topological space}
+Use the one-point compactification of the plane, homeomorphic
+to \(S^2\) by inverse stereographic projection. The realization
+\(X\) is the union of the vertex points and edge images with
+the same subspace topology in the plane and sphere. Infinity
+belongs to the ambient sphere and lies outside \(X\).
+A \emph{face} is a connected component of \(S^2\setminus X\),
+with its actual region in that complement. Plane faces are
+defined using the plane complement instead.
+\mgWork{119}Each closed edge is homeomorphic to its parameter interval
+by compactness and the Hausdorff property. Thus \(X\) is
+compact as a finite union of compact sets, and its inclusion
+is proper. It is nonempty precisely when there is a vertex.
+The image of each graph component is path connected by
+concatenating arcs and portions of arcs. These finitely many
+disjoint compact sets cover \(X\), so each is also open in
+\(X\) and they are exactly its components.
+
+Both complements are open and locally path connected by
+coordinate disks, so their connected components are open
+and coincide with their path components. Choose a closed
+disk containing \(X\) in its interior. Its exterior is
+connected and belongs to just one plane face, the unique
+unbounded one. Adding infinity to this face gives a connected
+open region, since infinity is in the closure of the exterior
+and has a neighborhood there together with infinity. The other
+plane faces remain open and connected. These regions partition
+the sphere complement, so each is also relatively closed there.
+This identifies its faces bijectively with the plane faces,
+with only the unbounded face gaining the point at infinity.
+
+For the local geometry, subdivide the finitely many segments
+at endpoints and intersection points, using the ends of any
+collinear overlaps, and keep each nondegenerate piece just once.
+A degenerate piece of an arc cannot leave an isolated point.
+In a sufficiently small disk at a subdivision point only
+straight rays from that point remain, since all other closed
+pieces have positive distance from it. On a single arc there
+is one such ray at an endpoint and two at an interior point.
+Indeed the inverse parametrization takes a small connected
+star neighborhood to an interval neighborhood, whose puncture
+has respectively one or two components. Straight interior
+points have the same two-sided model. At a graph vertex
+the incident rays of different edges are distinct by the
+intersection condition. This gives a cyclic order without
+any general-position assumption. Intersecting with arbitrarily
+small closed disks gives compact stars with one arm per neighbor,
+homeomorphic by rescaling the arms to unit coordinate segments
+joined at zero. Radial contraction fixes the center. An isolated
+vertex has the open one-point neighborhood. The entire open
+edge is open in \(X\), since the other closed edges and the
+vertex set form its closed complement, and is homeomorphic to
+an open interval. These models prove local contractibility.
+%
+%
+%
+%
+
+\mgSet{\mgFlag{121}\mgRule Euler's formula with components\\*\mgFlag{122}\mgRule Counting the sides of faces\\*\mgFlag{123}\mgRule Planar edge bounds}
+\begin{theorem}[Euler's formula and planar edge bounds]\label{p204:W62} {\small\sffamily\color{MGgreen}\mgSee{118}, \mgSee{119}, \mgSee{120}.}\enspace
+For a finite graph embedded as above, let \(v,e,c,f\) count vertices,
+edges, graph components, and faces in the sphere. Then
+\[
+ v-e+f=1+c.
+\]
+In particular, a simple planar graph with \(v\ge3\) has \(e\le3v-6\).
+If it is bipartite it has \(e\le2v-4\). Thus \(K_5\) and \(K_{3,3}\)
+are nonplanar.
+\end{theorem}
+\mgSet{\mgFlag{120}\mgRule Cellular chains of the embedded graph}
+\begin{proof}
+For the empty graph \(v=e=c=0\) and \(f=1\). Its realization
+has zero singular chains and zero first homology and cohomology.
+Otherwise \(X\) is a nonempty proper compact locally contractible
+subset of \(S^2\) by the preceding discussion.
+%
+%
+%
+%
+%
+\mgWork{120}Orient the edges arbitrarily. Attach one closed interval per edge
+to the discrete vertex set, identifying its initial endpoint
+with the tail and final endpoint with the head. The interval
+parametrizations give a continuous bijection from this compact
+quotient to the Hausdorff space \(X\), hence a homeomorphism.
+Thus \(X\) has a finite CW structure with precisely those
+zero- and one-cells and no higher cells. In the coordinates
+of the point classes and the oriented relative interval
+classes, the cellular boundary \(B:\mathbb Q^e\to\mathbb Q^v\)
+sends each edge to its head minus its tail. Indeed the
+connecting map takes a relative interval class to the signed
+endpoints. In the standard one-simplex the face opposite
+vertex zero is the final endpoint, sent to the head, and the
+face opposite vertex one goes to the tail. Their signs are
+respectively positive and negative. The relative interval
+class with coefficient \(m\) has these boundary values \(m,-m\).
+It generates for \(m=1\), since the relative boundary map
+identifies the interval group with the kernel of summing the
+two endpoint coefficients. In the cellular coordinates the
+point class at a vertex and this interval class on an edge
+therefore give the corresponding single-coordinate vectors.
+The cellular comparison
+\cite[units 042--044]{P202} computes singular homology
+using this complex. The kernel of the transpose consists of
+%
+%
+functions on vertices constant on each graph component and has
+dimension \(c\). Therefore \(B\) has rank \(v-c\). There are no
+two-cells, so \(H_1(X;\mathbb Q)\cong\ker B\) has dimension
+\(e-v+c\). Evaluation of cohomology on cycles identifies
+\(H^1(X;\mathbb Q)\) with the full linear dual of
+\(H_1(X;\mathbb Q)\)
+\cite[unit 172]{P202}.
+In fact, in any rational chain complex a cocycle is a linear
+functional vanishing on boundaries and so gives a functional
+on cycles modulo boundaries. Every such functional lifts to
+cycles and extends linearly to chains. A cocycle vanishing
+on cycles factors through the differential, giving a functional
+on its image. Extending the latter to the whole preceding chain
+group expresses the cocycle as a coboundary. This proves the
+evaluation isomorphism, and in our case both spaces have the
+same finite dimension.
+%
+%
+%
+%
+\mgWork{121}Alexander duality over \(\mathbb Q\)
+\cite[unit 074]{P202}, with sphere dimension two
+and homology degree zero, identifies this \(H^1\) with
+\(\widetilde H_0(S^2\setminus X;\mathbb Q)\).
+The complement is nonempty and its connected components are
+path components. In degree zero the boundary relations identify
+the endpoints of every path, and no relation mixes components.
+Thus \(H_0\) is the vector space with one basis vector per
+face, using finite sums even before finiteness is known.
+Reduced homology is the kernel of summing the coefficients,
+with basis the differences from the vector of the infinity
+face, one for every other face. Its finite dimension now
+gives finiteness of the face set and \(f-1=e-v+c\).
+%
+%
+%
+%
+
+\mgWork{122}For the inequalities first take a connected simple graph with at
+least three vertices. Use an orientation of the sphere. Each
+directed edge selects the side on its left, giving two sides
+per original edge. This side determines a single face along
+the whole open edge. Along any straight piece, overlapping
+small left half-disks avoiding the drawing connect the side
+regions. At a bend a sufficiently small disk meets just the
+two incident rays of that edge. The left sides of the incoming
+and outgoing pieces meet the same open sector between the
+rays, hence belong to the same complementary component.
+This argument applies along all finitely many pieces. The
+two directions of a bridge are counted separately even if
+their faces coincide.
+
+On reaching a vertex, take the next outgoing ray clockwise
+from the reversed incoming ray, returning to that ray if it
+is the only one. Its left side and the incoming left side
+meet the same sector. The intervening sector contains no edge, so the
+%
+%
+%
+%
+%
+continuation stays on the same face. This rule is a permutation
+of the directed edges, being reversal followed by cyclic
+permutations at the vertices. Its orbits partition all \(2e\)
+sides into closed boundary walks, each assigned to one face.
+Every face has at least one edge side. Indeed it is open and
+proper in the connected sphere, so its boundary is nonempty.
+It is closed relative to the complement of \(X\), hence that
+boundary lies in \(X\). At an interior edge point a small disk
+is divided into two sectors and an approaching face contains
+at least one of them, supplying a side. At a vertex the local
+punctured disk minus the incident
+%
+%
+%
+%
+rays has sectors bounded by edge sides. Since there are finitely
+many sectors, a face approaching the vertex contains at least
+one such sector. The connected graph with at least three
+vertices has no isolated vertices.
+Thus the map from boundary-walk orbits to faces is onto.
+This does not require any face to be a disk.
+
+\leavevmode\mgWork{123}\ignorespaces A boundary walk cannot have length one in a simple graph.
+If it has length two, the two directed edges must be opposite
+directions of the same edge. The continuation must then reverse
+immediately at both endpoints, which is possible only if both
+endpoints have degree one. That would make the connected graph
+a single edge. Thus every face accounts for at least three
+directed sides, or at least four in a bipartite graph because
+closed walks there have even length. Counting the sides gives
+\(3f\le2e\) and, in the bipartite case, \(4f\le2e\).
+Euler's formula with \(c=1\) yields the two bounds.
+
+For a disconnected graph let \(a\) count isolated vertices,
+\(b\) count single-edge components, and \(h\) count components
+with at least three vertices. If \(h\ge1\), sum the connected
+bounds. They give
+\[
+ e\le 3v-3a-5b-6h\le3v-6,\qquad
+ e\le 2v-2a-3b-4h\le2v-4
+\]
+with the second estimate in the bipartite case. If \(h=0\), then
+\(e=b\le\lfloor v/2\rfloor\), which implies both bounds for
+\(v\ge3\). Finally \(K_5\) has ten edges on five vertices,
+exceeding nine, and \(K_{3,3}\) has nine edges on six vertices,
+exceeding the bipartite bound of eight.
+\end{proof}
+\mgSet{\mgFlag{124}\mgRule Separating two Kempe chains}
+We first prove the separation fact behind the coloring argument.
+The trace of a walk is the union of its vertex points and its
+traversed arcs, including the single point for a zero-step walk.
+It is compact and polygonal and joins the endpoints by a
+continuous path obtained by concatenation. A vertex lies on
+the trace exactly when the walk visits it. The drawing conditions
+also imply that walks with disjoint vertex sets have disjoint
+traces. In particular this holds for walks using disjoint
+palettes, even without properness. Whenever a trace avoids
+a set, its two endpoints lie in the same component of the
+complement. Adding the two spokes from an adjacent vertex
+\(x\) to the walk endpoints again gives a polygonal trace,
+whose vertex set is the old one together with \(x\).
+For a simple path with distinct endpoints avoiding \(x\) this
+already makes a simple cycle.
+\mgWork{124}Let \(a,b,c,d\) be distinct neighbors in this cyclic order
+about \(x\), in either orientation. Suppose a simple \(a\)-to-\(c\)
+path avoids \(x,b,d\). Together with \(xa\) and \(cx\) it gives
+a cycle. Concatenating its edge parametrizations identifies
+only the two ends of the whole parameter interval, by simplicity
+and the drawing conditions. The induced map of the circle into
+the sphere is a continuous injection from a compact space into
+a Hausdorff space, hence an embedding. Write \(K\) for its image.
+
+Jordan separation
+\cite[unit 085]{P202}
+gives two complementary components, both with boundary \(K\).
+More generally let \(S\) be any subspace with two distinct
+components whose closures contain a point \(p\) in the ambient
+space. If two connected subsets of \(S\) cover \(S\) in a
+neighborhood of \(p\), each lies in a single component.
+Both given components meet the neighborhood, so the two
+subsets must lie in different components.
+The image of a path with its initial parameter omitted is
+connected, so if it avoids the closed trace it lies entirely
+in the component of its endpoint.
+
+In a sufficiently small disk at \(x\), the curve consists of
+the initial rays of \(xa,xc\). The two open sectors between
+them are connected and exhaust the local complement. Since
+each global component meets this disk, the two sectors must
+belong to different components. By the cyclic order the spokes
+to \(b,d\) start in opposite sectors. Each spoke with \(x\)
+removed avoids \(K\) and is connected, as the image of a
+half-open interval. Thus \(b,d\) lie in different complementary
+components. No continuous path in the complement joins them.
+
+In particular two walks in \(G-x\) connecting respectively
+\(a,c\) and \(b,d\) on disjoint palettes cannot coexist.
+Shorten the first to a path. It avoids \(b,d\), and the
+second trace avoids both that path and the closing spokes,
+contradicting separation.
+\mgSet{\mgFlag{125}\mgRule The five-color theorem}
+\begin{theorem}[Five-color theorem]\label{p204:W63}
+Every finite simple planar graph admits a proper five-coloring.
+\end{theorem}
+\begin{proof}\mgWork{125}
+Induct on the number of vertices, with the empty graph and the
+graphs on at most two vertices immediate. For \(v\ge3\),
+Theorem~\ref{p204:W62} and the degree sum show that the average
+degree is less than six. Pick a vertex \(x\) of degree at most
+five. Restricting the vertex points and surviving edge arcs
+to \(G-x\) preserves all drawing conditions, so this graph
+admits a five-coloring by induction. If a color is unused on
+its neighbors, assign that color to \(x\). In the remaining
+case there are exactly five neighbors with distinct colors.
+In their cyclic order about \(x\), label them \(v_1,\ldots,v_5\)
+and rename the colors so that \(v_i\) has color \(i\).
+
+If \(v_1\) and \(v_3\) lie in different components of the subgraph
+induced by colors \(1,3\), interchange those two colors on the
+component of \(v_1\). This frees color \(1\) at \(x\). If they
+lie in the same component, the separation argument just proved
+with \((a,b,c,d)=(v_1,v_2,v_3,v_4)\) excludes any walk from
+\(v_2\) to \(v_4\) on colors \(2,4\) in \(G-x\). Interchanging
+colors \(2,4\) on the component of \(v_2\) in that two-color
+subgraph now frees color \(2\) at \(x\).
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+
+In either swap no edge with an endpoint outside the chosen
+component becomes monochromatic: an endpoint outside using one
+of the swapped colors would itself be in that component.
+Within the component the swap permutes the colors and
+therefore preserves properness. Giving \(x\) the freed
+color completes the induction.
+\end{proof}
+
+For the plane graph conventions and related coloring results see
+\cite[Chapters 10--11]{BM}\cite[Chapters 4--5]{Diestel}.
