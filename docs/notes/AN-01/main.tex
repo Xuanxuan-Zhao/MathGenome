@@ -1,0 +1,3336 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{mathgenome-notes}
+\usepackage{longtable,xurl,enumitem}
+\setcounter{tocdepth}{1}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\runningchapter}{}
+\colorlet{ink}{MGink}\colorlet{deepgreen}{MGgreen}\colorlet{rulegreen}{MGgreen}
+\MGnavigation{\hyperlink{mgcontents.0}{Contents}}{\hyperref[guide]{Result finder}}
+\theoremstyle{MGstatement}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{MGdefinition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\MGshorttitle{One-Variable Analysis}
+\hypersetup{pdfauthor={MathGenome},pdftitle={Real Variables and One-Variable Analysis}}
+
+\usepackage{bm,graphicx}
+\newcommand{\anhead}[2]{\par\Needspace{7\baselineskip}\medskip\noindent
+ \hypertarget{t.#1}{}{\sffamily\footnotesize\bfseries\color{MGgreen}#1}\hfill
+ {\footnotesize\sffamily\hyperlink{p.#1}{#2}\quad\hyperlink{l.#1}{Lean}}\par\nobreak}
+\newcommand{\anproof}[1]{\par\Needspace{3\baselineskip}\noindent\hypertarget{p.#1}{}\par\nobreak\vspace{-\baselineskip}}
+\newcommand{\anentry}[2]{\anhead{#1}{Argument}\noindent\textbf{\color{MGink}#2.}\enspace\ignorespaces}
+\newcommand{\anwhy}[1]{\par\Needspace{3\baselineskip}\noindent\hypertarget{p.#1}{}{\itshape Argument.}\enspace\ignorespaces}
+\newcommand{\anend}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill\(\square\)\par\medskip}
+\newcommand{\mgsrc}[2]{\par\Needspace{6\baselineskip}\medskip\noindent
+\hypertarget{l.#1}{}\hyperlink{t.#1}{\textbf{\sffamily #1}}\hfill\hyperlink{p.#1}{\textsf{#2}}\par\nobreak}
+\newcommand{\mgfile}[1]{\noindent{\footnotesize\color{MGgreen}\nolinkurl{#1}}\par\nobreak}
+\newcommand{\mgdecl}[2]{\noindent\hangindent=3.5em\makebox[3.5em][l]{\textsf{#1}}\nolinkurl{#2}\par}
+\newcommand{\mgrow}[3]{\hyperlink{t.#1}{\footnotesize\nolinkurl{#1}}&\hyperlink{l.#1}{#2}&\hyperlink{p.#1}{\footnotesize #3}\\}
+\allowdisplaybreaks[2]\raggedbottom\setlength{\emergencystretch}{3em}
+\begin{document}\frontmatter
+\MGSpineCover{Analysis}{Real Variables and\\One-Variable Analysis}{Limits and variation}{Real limits, differentiation, Stieltjes integration and summability}{AN-01}{Verified edition\quad\textperiodcentered\quad v0.56.0}
+\MGcontents
+\chapter*{Scope and prerequisites}
+\phantomsection
+\addcontentsline{toc}{chapter}{Scope and prerequisites}
+\renewcommand{\runningchapter}{Scope}
+These notes take the ordered real field as the starting point and follow
+four uses of limits. The first chapter passes from completeness to
+control of sequences and continuous functions. The second applies that
+control to differentiation, integration, and power series. The third
+uses variation to relate the values of a function to a measure and
+explains how a Stieltjes integral detects jumps. The fourth compares
+ordinary, Ces\`aro, and Abel sums and gives conditions for recovering
+ordinary convergence from the last two.
+
+The proof inputs from earlier MathGenome notes
+\cite{mg-d03,mg-d11,mg-p206} use sources from release v0.33.0, checked against v0.55.0. Each such input is
+identified at the point of use. The construction of the real numbers
+from rational data belongs to the foundations notes. We use the
+elementary arithmetic of the real numbers, including their usual
+order and the Archimedean property. Familiarity with sequences and
+limits is useful. When integration against a measure first occurs,
+the measure conventions and the needed results are specified in
+Chapter~\ref{chap:variation}.
+
+The source map records new proofs and reused statements together
+with their exact locations. Other references give the historical
+or expository sources. The statements and proofs are written with
+a fixed endpoint convention, inclusive partial sums, and explicit
+hypotheses for any limit interchange.
+
+
+
+\MGfront{Result finder}\label{guide}
+This volume contains 71 numbered results and 31 supporting statements and constructions.
+Select an identifier for the text, a title for the Lean declarations, or the last column for the argument. The chapter supplements spell out the auxiliary results used in the proofs.
+\begingroup\small\raggedright\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.365\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}r@{}}
+\toprule Identifier & Result and Lean index & Argument\\\midrule\endhead
+\mgrow{AN01-C01-01}{Conditional completeness of the real order}{Argument}
+\mgrow{AN01-C01-02}{Archimedean bounds and rational density}{Argument}
+\mgrow{AN01-C01-03}{Nested interval principle}{Argument}
+\mgrow{AN01-C01-04}{Bisection from a rational lower cut}{Proof}
+\mgrow{AN01-C02-08}{Algebra and order of scalar limits}{Argument}
+\mgrow{AN01-C02-01}{Scalar Cauchy criterion}{Argument}
+\mgrow{AN01-C02-02}{Monotone limits and bounded subsequences}{Argument}
+\mgrow{AN01-C02-03}{Series tails and absolute convergence}{Argument}
+\mgrow{AN01-C02-04}{Geometric series}{Argument}
+\mgrow{AN01-C02-05}{Comparison, the p-series, and geometric tests}{Argument}
+\mgrow{AN01-C02-06}{Alternation and rearrangement}{Argument}
+\mgrow{AN01-C02-09}{Summation by parts, multiplier tests, and Cauchy products}{Argument}
+\mgrow{AN01-C02-07}{A posteriori remainder for a geometric estimate}{Proof}
+\mgrow{AN01-C03-01}{Sequential criteria}{Proof}
+\mgrow{AN01-C03-02}{A relative limit from pairwise small oscillation}{Proof}
+\mgrow{AN01-C03-03}{Values on compact sets and intervals}{Argument}
+\mgrow{AN01-C03-11}{Intervals and monotone inverses}{Argument}
+\mgrow{AN01-C03-04}{Heine--Cantor}{Argument}
+\mgrow{AN01-C03-05}{Scalar extension to the closure}{Argument}
+\mgrow{AN01-C03-06}{Quantitative algebra of uniformly continuous maps}{Proof}
+\mgrow{AN01-C03-07}{Preservation of a modulus at the boundary}{Proof}
+\mgrow{AN01-C03-08}{Testing the endpoints of a bounded interval}{Proof}
+\mgrow{AN01-C03-09}{Contraction principle}{Argument}
+\mgrow{AN01-C03-10}{Inexact contraction orbits}{Proof}
+\mgrow{AN01-CutRecursion}{Rational bisection invariants}{Argument}
+\mgrow{AN01-AbsoluteSums}{Absolute and unordered sums}{Argument}
+\mgrow{AN01-Series}{Prefixes and inclusive sums}{Argument}
+\mgrow{AN01-C04-06}{Product, reciprocal, and chain rules}{Proof}
+\mgrow{AN01-C04-01}{Rolle's theorem}{Proof}
+\mgrow{AN01-C04-02}{Lagrange and Cauchy mean value theorems}{Proof}
+\mgrow{AN01-C04-03}{Intermediate value property of the derivative}{Proof}
+\mgrow{AN01-C04-04}{Taylor's theorem with Lagrange remainder}{Proof}
+\mgrow{AN01-C04-05}{An invariant interval for Newton's iteration}{Proof}
+\mgrow{AN01-C05-01}{Darboux criterion and fine tagged sums}{Proof}
+\mgrow{AN01-C05-05}{Continuity, interval splitting, and integral bounds}{Proof}
+\mgrow{AN01-C05-02}{Fundamental theorem for accumulation}{Proof}
+\mgrow{AN01-C05-03}{Newton--Leibniz with integrable derivative}{Proof}
+\mgrow{AN01-C05-04}{Accumulation at a jump or a removable discontinuity}{Proof}
+\mgrow{AN01-C06-10}{Weierstrass majorant test}{Proof}
+\mgrow{AN01-C06-01}{Uniform convergence and boundary limits}{Proof}
+\mgrow{AN01-C06-02}{Uniform convergence and Riemann integration}{Proof}
+\mgrow{AN01-C06-03}{Uniform convergence of derivatives}{Proof}
+\mgrow{AN01-C06-04}{An equicontinuity criterion for passing derivatives to the limit}{Proof}
+\mgrow{AN01-C06-05}{Pointwise convergence and a common derivative bound}{Argument}
+\mgrow{AN01-C06-06}{The radius and interior calculus of a power series}{Proof}
+\mgrow{AN01-C06-07}{Abel's theorem at a convergent endpoint}{Proof}
+\mgrow{AN01-C06-08}{Endpoint derivative for nonnegative coefficients}{Proof}
+\mgrow{AN01-C06-09}{A finite slope with a divergent formal endpoint series}{Proof}
+\mgrow{AN01-Darboux}{Upper and lower integrals}{Argument}
+\mgrow{AN01-UniformLimits}{Uniform error and the Cauchy test}{Argument}
+\mgrow{AN01-EquicontinuousLimit}{Convergence on a dense set}{Argument}
+\mgrow{AN01-PowerData}{Power series coefficients}{Argument}
+\mgrow{AN01-PowerBounds}{Interior estimates for all orders}{Argument}
+\mgrow{AN01-PositiveSecant}{Positive secant sums}{Argument}
+\mgrow{AN01-D01-01}{Interval variation and Jordan decomposition}{Proof}
+\mgrow{AN01-D01-06}{Absolute continuity on an interval}{Argument}
+\mgrow{AN01-D01-02}{The fundamental theorem for absolutely continuous functions}{Proof}
+\mgrow{AN01-D01-03}{Differentiation of BV functions}{Proof}
+\mgrow{AN01-D01-04}{A nonconstant continuous BV function with zero derivative almost everywhere}{Proof}
+\mgrow{AN01-D02-10}{Tagged Stieltjes sums and refinement convergence}{Argument}
+\mgrow{AN01-D02-01}{Continuous integrands and pointwise BV integrators}{Proof}
+\mgrow{AN01-D02-02}{Normalized signed Stieltjes correspondence on the line}{Proof}
+\mgrow{AN01-D02-03}{The compact signed measure and its endpoint masses}{Proof}
+\mgrow{AN01-D02-04}{Continuous test functions and arbitrary fine tagged partitions}{Proof}
+\mgrow{AN01-D02-05}{Almost-everywhere continuity with respect to variation}{Proof}
+\mgrow{AN01-D02-06}{Absolute continuity gives a density for the compact measure}{Proof}
+\mgrow{AN01-D02-07}{Why common jumps can defeat tagged sums}{Proof}
+\mgrow{AN01-D02-08}{The common-jump correction for measure integrals}{Proof}
+\mgrow{AN01-D02-09}{When the BV derivative accounts for all variation}{Proof}
+\mgrow{AN01-VariationDefs}{Variation and one-sided values}{Argument}
+\mgrow{AN01-SignedData}{The signed measure convention}{Argument}
+\mgrow{AN01-SignedIntegral}{Integration against a signed measure}{Argument}
+\mgrow{AN01-LocalVariationEquality}{Local equality of variation}{Argument}
+\mgrow{AN01-CantorPath}{The extended Cantor function}{Argument}
+\mgrow{AN01-Partitions}{Partitions, tags and mesh}{Argument}
+\mgrow{AN01-CompactSupport}{Support of the normalized measure}{Argument}
+\mgrow{AN01-CompactMeasures}{The interval as a subtype}{Argument}
+\mgrow{AN01-TagSteps}{Tagged step functions}{Argument}
+\mgrow{AN01-SignedNullSets}{Null sets and completion}{Argument}
+\mgrow{AN01-CompactDensity}{Density on a compact interval}{Argument}
+\mgrow{AN01-AtomDiagonal}{The atomic diagonal}{Argument}
+\mgrow{AN01-OrderTriangles}{Two ordered triangles}{Argument}
+\mgrow{AN01-D03-01}{Ordinary, Cesaro, and Abel sums}{Argument}
+\mgrow{AN01-D03-02}{Ordinary summation implies Cesaro summation}{Proof}
+\mgrow{AN01-D03-03}{Abel's endpoint theorem}{Proof}
+\mgrow{AN01-D03-04}{Cesaro summation implies Abel summation}{Proof}
+\mgrow{AN01-D03-05}{An Abel sum with no Cesaro sum}{Proof}
+\mgrow{AN01-D03-06}{Slow oscillation and Cesaro recovery}{Proof}
+\mgrow{AN01-D03-07}{A coefficient criterion for Cesaro recovery}{Proof}
+\mgrow{AN01-D03-08}{Tauber's small-coefficient condition}{Proof}
+\mgrow{AN01-D03-09}{The averaged coefficient condition}{Proof}
+\mgrow{AN01-D03-10}{Polynomial approximation on the unit interval}{Proof}
+\mgrow{AN01-D03-11}{Littlewood's Tauberian theorem and a one-sided form}{Proof}
+\mgrow{AN01-AbelInterior}{Absolute convergence inside the Abel interval}{Argument}
+\mgrow{AN01-GeometricSquare}{The square of a geometric series}{Argument}
+\mgrow{AN01-CesaroWeights}{Cesaro weights in the Abel formula}{Argument}
+\mgrow{AN01-LittlewoodData}{Exponential samples and a cutoff}{Argument}
+\mgrow{AN01-PolynomialSandwich}{Polynomial bounds for the cutoff}{Argument}
+\mgrow{AN01-OneSidedSqueeze}{A one-sided squeeze}{Argument}
+\mgrow{AN01-SamplingError}{Counting the transition samples}{Argument}
+\mgrow{AN01-PolynomialAbelLimit}{Polynomial samples of Abel sums}{Argument}
+\mgrow{AN01-RealLittlewood}{Recovery from a lower bound}{Argument}
+\bottomrule\end{longtable}\endgroup
+\mainmatter
+\chapter{Real order, numerical limits, and continuity}
+\label{chap:an01-foundations}
+
+A least upper bound describes a real number by order. A Cauchy estimate
+describes the same kind of object by approximation. This chapter connects
+the two descriptions, then uses completeness to control series and
+uniform continuity. It covers \texttt{AN-01-C01} through
+\texttt{AN-01-C03}. Established MathGenome results are stated in the forms
+used below, with references to their proofs. We work with the usual real
+ordered field and its complexification \(\mathbb C\). Write
+\(\mathbb K\in\{\mathbb R,\mathbb C\}\), and use \(|\cdot|\) for absolute
+value or modulus. A metric space is complete if every Cauchy
+sequence in it converges in that space.
+
+\section{Order completeness and bisection}
+
+An upper bound for \(A\subseteq\mathbb R\) is a number \(b\) with
+\(x\le b\) for every \(x\in A\). A supremum is an upper bound
+less than or equal to every upper bound. Lower bounds and infima are
+defined by reversing the order. In particular, when \(A\) is nonempty
+and bounded below, \(\inf A=-\sup(-A)\).
+
+\anhead{AN01-C01-01}{Argument}
+\begin{theorem}[Conditional completeness of the real order]
+\label{res:an01-c01-01}
+Every nonempty \(A\subseteq\mathbb R\) bounded above has a real supremum.
+If \(s=\sup A\), then for every \(\varepsilon>0\) there is \(a\in A\)
+with \(s-\varepsilon<a\le s\). For a nonempty \(A\) bounded below the
+dual statements hold for \(\inf A\).
+\end{theorem}
+\anproof{AN01-C01-01}
+These are the real-valued least-bound and approximation interfaces
+of \cite[Chapter M03.01, scalar foundation and suprema and infima]{mg-d03}.
+The nonemptiness and boundedness hypotheses are used whenever a
+bound is taken in \(\mathbb R\).
+Indeed, take the least upper bound supplied by conditional
+completeness. If no member exceeded $s-\varepsilon$, that smaller
+number would itself be an upper bound. Negating the set gives the
+infimum assertion.
+
+
+\anhead{AN01-C01-02}{Argument}
+\begin{theorem}[Archimedean bounds and rational density]
+\label{res:an01-c01-02}
+For every \(x\in\mathbb R\) there is a positive integer \(n>x\).
+For \(u<v\) in \(\mathbb R\) there is \(q\in\mathbb Q\) with \(u<q<v\).
+In particular, \(1/n\to0\) as \(n\to\infty\) through positive integers.
+\end{theorem}
+\anproof{AN01-C01-02}
+We use the Archimedean and density statements
+of \cite[Chapter M03.01, Archimedean bounds and rational density]{mg-d03}.
+For the reciprocal estimate, choose \(N>1/\varepsilon\); then
+\(1/n<\varepsilon\) for all \(n\ge N\).
+
+
+\anhead{AN01-C01-03}{Argument}
+\begin{theorem}[Nested interval principle]
+\label{res:an01-c01-03}
+Let \(I_n=[a_n,b_n]\) be nonempty closed real intervals. If
+\(I_{n+1}\subseteq I_n\) for \(n\ge0\), then
+\(\bigcap_{n\ge0}I_n\ne\varnothing\). If additionally \(b_n-a_n\to0\),
+the intersection has one point.
+\end{theorem}
+\anproof{AN01-C01-03}
+See \cite[Chapter M03.01, nested closed intervals]{mg-d03}.
+For clarity, the left endpoints have a supremum: the first
+right endpoint bounds them all. For fixed $m$, every $a_n$ is at
+most $b_m$, by nesting in either index order. Their supremum therefore
+belongs to each interval. The distance of any two common points is
+bounded by every interval length, which gives the uniqueness assertion.
+
+
+\anhead{AN01-C01-04}{Proof}
+\begin{proposition}[Bisection from a rational lower cut]
+\label{res:an01-c01-04}
+Let \(L\) be a nonempty proper subset of \(\mathbb Q\) that is
+downward closed: if \(q\in L\) and \(r<q\) is rational, then \(r\in L\).
+Choose \(\ell_0\in L\) and \(u_0\in\mathbb Q\setminus L\).
+Bisection gives nested rational intervals \([\ell_n,u_n]\) such that
+\[
+ \ell_n\in L,\qquad u_n\notin L,\qquad
+ u_n-\ell_n=2^{-n}(u_0-\ell_0).
+\]
+Their single common real point \(s\) is \(\sup L\) when \(L\) is viewed
+as a subset of \(\mathbb R\). It satisfies
+\[
+ \{q\in\mathbb Q:q<s\}\ \subseteq\ L\
+ \subseteq\ \{q\in\mathbb Q:q\le s\}.
+\]
+If \(L\) has no greatest element, the first inclusion is an equality.
+The midpoint at step \(n\) approximates \(s\) with error at most
+\(2^{-n-1}(u_0-\ell_0)\).
+\end{proposition}
+\anproof{AN01-C01-04}
+\begin{proof}
+Every rational outside \(L\) is strictly larger than every member
+of \(L\). At stage \(n\), take \(m_n=(\ell_n+u_n)/2\). When \(m_n\in L\),
+put \((\ell_{n+1},u_{n+1})=(m_n,u_n)\). Otherwise put
+\((\ell_{n+1},u_{n+1})=(\ell_n,m_n)\). The displayed properties follow by
+induction. Since \(2^n\ge n+1\), the lengths tend to zero by
+Theorem~\ref{res:an01-c01-02}. Theorem~\ref{res:an01-c01-03} gives a unique \(s\)
+in all the intervals. For each \(q\in L\) one has \(q<u_n\) for every \(n\),
+hence \(q\le s\) because \(0\le u_n-s\le u_n-\ell_n\to0\).
+Also \(0\le s-\ell_n\le u_n-\ell_n\to0\), so each \(b<s\) is
+exceeded by some \(\ell_n\in L\). This proves the supremum claim. If a
+rational \(q<s\), some \(\ell_n>q\), and downward closure gives \(q\in L\).
+If \(L\) has no greatest element it cannot contain \(s\).
+Finally, each point of \([\ell_n,u_n]\) is within half its length
+of \(m_n\).
+\end{proof}
+
+
+\section{Sequences and numerical series}
+
+A scalar sequence \(x_n\) converges to \(x\) if every
+\(\varepsilon>0\) admits \(N\) such that \(|x_n-x|<\varepsilon\) for
+all \(n\ge N\). It is Cauchy if every \(\varepsilon>0\) admits
+\(N\) such that \(|x_n-x_m|<\varepsilon\) for all \(m,n\ge N\).
+If \(x_n\) has two limits \(x,y\), the triangle inequality bounds
+\(|x-y|\) by an arbitrarily small positive number; thus \(x=y\).
+
+\anhead{AN01-C02-08}{Argument}
+\begin{theorem}[Algebra and order of scalar limits]
+\label{res:an01-c02-08}
+If \(u_n\to u\) and \(v_n\to v\), then sums, products, and fixed
+scalar multiples converge to the corresponding expressions in \(u,v\).
+If \(v\ne0\), the quotient \(u_n/v_n\) is defined on a tail and tends
+to \(u/v\). Also \(|u_n|\to|u|\). For real sequences, an eventual
+inequality \(u_n\le v_n\) implies \(u\le v\).
+\end{theorem}
+\anproof{AN01-C02-08}
+These are the algebra and order statements in
+\cite[Chapter M03.01, algebra and order of limits]{mg-d03}.
+For \(v\ne0\), the bound \(|v_n|\ge|v|/2\) holds on a tail by the
+reverse triangle inequality.
+
+
+\anhead{AN01-C02-01}{Argument}
+\begin{theorem}[Scalar Cauchy criterion]
+\label{res:an01-c02-01}
+For \(\mathbb K=\mathbb R\) and for \(\mathbb K=\mathbb C\), a sequence
+in \(\mathbb K\) converges if and only if it is Cauchy.
+\end{theorem}
+\anproof{AN01-C02-01}
+See \cite[Chapter M03.01, the Cauchy criterion]{mg-d03}.
+
+
+\anhead{AN01-C02-02}{Argument}
+\begin{theorem}[Monotone limits and bounded subsequences]
+\label{res:an01-c02-02}
+An increasing real sequence bounded above converges to the supremum
+of its terms, and a decreasing one bounded below converges to their
+infimum. Every bounded sequence in \(\mathbb R\) or \(\mathbb C\)
+has a convergent subsequence.
+\end{theorem}
+\anproof{AN01-C02-02}
+These are the monotone convergence and Bolzano--Weierstrass
+statements of \cite[Chapter M03.01]{mg-d03}. Here increasing and decreasing
+allow equality between successive terms.
+
+For \(a_n\in\mathbb K\) indexed by \(n\ge0\), let
+\(s_N=\sum_{n=0}^{N}a_n\), and set \(s_{-1}=0\). The series \(\sum_{n\ge0}a_n\)
+converges to \(S\) if \(s_N\to S\). The series is absolutely convergent if
+\(\sum_{n\ge0}|a_n|<\infty\); a convergent series whose absolute series
+diverges is called conditionally convergent. Starting a sum at \(n=1\)
+instead changes only its indexing convention or a finite prefix.
+
+
+\anhead{AN01-C02-03}{Argument}
+\begin{theorem}[Series tails and absolute convergence]
+\label{res:an01-c02-03}
+The series \(\sum_{n\ge0}a_n\) converges exactly when, for every
+\(\varepsilon>0\), some \(N\) satisfies
+\[
+ \left|\sum_{n=p}^{q}a_n\right|<\varepsilon
+ \quad\text{for all }q\ge p\ge N.
+\]
+In particular, convergence implies \(a_n\to0\). Absolute convergence
+implies convergence, and if \(S=\sum_{n\ge0}a_n\) with absolute
+convergence, then
+\[
+ |S-s_{N-1}|\ \le\ \sum_{n=N}^{\infty}|a_n|\qquad(N\ge0).
+\]
+\end{theorem}
+\anproof{AN01-C02-03}
+These are the Cauchy criterion for series and the absolute remainder
+estimate in \cite[Chapter M03.11]{mg-d03}. The inclusive finite tail from
+\(p\) to \(q\) equals \(s_q-s_{p-1}\), which explains the indexing in
+the criterion.
+
+
+\anhead{AN01-C02-04}{Argument}
+\begin{theorem}[Geometric series]
+\label{res:an01-c02-04}
+For \(q\in\mathbb K\) with \(|q|<1\),
+\(\sum_{n\ge0}q^n=(1-q)^{-1}\), with absolute convergence.
+For \(|q|\ge1\) the geometric series diverges.
+\end{theorem}
+\anproof{AN01-C02-04}
+We use \cite[Chapter M03.11, geometric, harmonic, and \(p\)-series]{mg-d03}.
+When \(q=0\), the term with \(n=0\) is \(q^0=1\).
+
+
+\anhead{AN01-C02-05}{Argument}
+\begin{theorem}[Comparison, the \(p\)-series, and geometric tests]
+\label{res:an01-c02-05}
+For eventually nonnegative real sequences, eventual
+\(0\le b_n\le Cc_n\) with \(C\ge0\) and \(\sum c_n<\infty\) implies
+\(\sum b_n<\infty\). The real \(p\)-series
+\(\sum_{n=1}^{\infty}n^{-p}\) converges exactly for \(p>1\).
+For \(a_n\in\mathbb K\) with \(a_n\ne0\) eventually,
+\(\limsup_n |a_{n+1}/a_n|<1\) gives absolute convergence,
+and \(\liminf_n|a_{n+1}/a_n|>1\) gives divergence. For any scalar
+sequence \(a_n\), the root test gives absolute convergence if
+\(\limsup_{n\ge1}|a_n|^{1/n}<1\) and divergence if that limit superior
+exceeds \(1\).
+\end{theorem}
+\anproof{AN01-C02-05}
+See \cite[Chapter M03.11, comparison, geometric and \(p\)-series,
+ratio and root tests]{mg-d03}.
+The root test admits zero terms. The ratio expressions require
+eventual nonvanishing.
+In these tests upper and lower limits of nonnegative quantities
+are taken in $[0,\infty]$. For a ratio upper limit below one, choose
+an intervening number $r<1$; iterating the eventual ratio bound
+gives a geometric majorant. For roots the majorant is directly
+$r^n$. A ratio lower limit above one forces eventual growth from
+a nonzero term. A root upper limit above one gives infinitely many
+terms of modulus at least $s^n$ for some $s>1$. In neither case
+can the terms tend to zero.
+
+
+\anhead{AN01-C02-06}{Argument}
+\begin{theorem}[Alternation and rearrangement]
+\label{res:an01-c02-06}
+If \(b_n\ge0\) decreases to \(0\), then
+\(\sum_{n\ge0}(-1)^n b_n\) converges and its tail beginning at \(N\)
+has magnitude at most \(b_N\). Every bijective rearrangement of an
+absolutely convergent real or complex series is absolutely
+convergent and has the same sum. For a conditionally convergent
+real series and any \(L\in\mathbb R\), a bijective rearrangement of
+its terms has sum \(L\).
+\end{theorem}
+\anproof{AN01-C02-06}
+These are the alternating test, absolute rearrangement, and finite
+target part of the Riemann rearrangement theorem in
+\cite[Chapter M03.11]{mg-d03}.
+In the conditional case the positive and absolute negative
+subseries are both infinite, since the original partial sums
+converge but their absolute counterparts do not. Take unused positive
+terms in their original order until strictly above $L$, then unused
+negative terms until strictly below $L$, and repeat. Insert the next
+unused zero at each crossing if one exists. Each sign is used
+infinitely often, and the overshoots tend to zero since the individual
+terms do. Between crossings the partial sums are monotone, giving
+convergence of the full rearrangement.
+
+
+\anhead{AN01-C02-09}{Argument}
+\begin{theorem}[Summation by parts, multiplier tests, and Cauchy products]
+\label{res:an01-c02-09}
+Let \(a_n\in\mathbb K\) and put \(A_n=\sum_{k=0}^n a_k\), with
+\(A_{-1}=0\). For a scalar multiplier \(b_n\) and \(0\le p\le q\),
+\[
+ \sum_{n=p}^{q} a_n b_n
+   = A_q b_q-A_{p-1} b_p
+     +\sum_{n=p}^{q-1} A_n(b_n-b_{n+1}).
+\]
+If \((A_n)\) is bounded and \(b_n\) is a monotone real sequence
+tending to \(0\), then \(\sum a_n b_n\) converges. If \(\sum a_n\)
+converges and \(b_n\) is bounded and monotone real, then
+\(\sum a_n b_n\) converges. For arbitrary scalar sequences and their Cauchy product
+\(c_n=\sum_{k=0}^n a_k b_{n-k}\), if \(\sum a_n=A\) absolutely
+and \(\sum b_n=B\) converges, then \(\sum c_n=AB\). If both factor
+series converge absolutely, the product does as well.
+\end{theorem}
+\anproof{AN01-C02-09}
+See \cite[Chapter M03.11, summation by parts, Dirichlet's test,
+Abel's test, and Mertens' theorem]{mg-d03}. The multiplier results
+concern the termwise product. The Cauchy product uses the different
+finite sum displayed in the statement.
+For example, in the product assertion let $B_j$ be the inclusive
+partial sums of the second series. The partial sum of the convolution
+through $n$ is $\sum_{k=0}^n a_k B_{n-k}$. For fixed $m$, its terms
+with $k\le m$ tend in sum to $B\sum_{k=0}^m a_k$, and the remaining
+part is bounded in modulus by $\sup_j |B_j|\sum_{k>m}|a_k|$.
+Letting $m$ tend to infinity proves the formula without absolute
+convergence of the second series. For two absolutely convergent
+series the same estimate on the convolution of the moduli bounds
+the absolute series.
+
+
+\anhead{AN01-C02-07}{Proof}
+\begin{proposition}[A posteriori remainder for a geometric estimate]
+\label{res:an01-c02-07}
+Fix \(N\ge0\) and \(0\le q<1\). Suppose the computed term \(a_N\) and
+the later terms satisfy \(|a_{n+1}|\le q|a_n|\) for every \(n\ge N\).
+Then \(\sum a_n\) is absolutely convergent, and for every \(j\ge0\)
+\[
+ \left|S-s_{N+j-1}\right|
+ \le \frac{q^j|a_N|}{1-q}
+ \quad\text{and}\quad
+ \left|S-s_{N+j-1}\right|
+ \le \frac{|a_{N+j}|}{1-q},
+ \qquad S=\sum_{n\ge0}a_n.
+\]
+For \(q=0\) the first estimate uses \(0^0=1\). In general the factor
+\(1/(1-q)\) in the second estimate is sharp.
+\end{proposition}
+\anproof{AN01-C02-07}
+\begin{proof}
+Induction gives \(|a_{N+j+k}|\le q^k|a_{N+j}|\) for every \(j,k\ge0\).
+The sum of the right side over \(k\) is \(|a_{N+j}|/(1-q)\) by
+Theorem~\ref{res:an01-c02-04}. Comparison (Theorem~\ref{res:an01-c02-05})
+bounds the nonnegative
+absolute series after removal of its finite prefix. The triangle
+inequality in Theorem~\ref{res:an01-c02-03} gives the second estimate.
+The inequality \(|a_{N+j}|\le q^j|a_N|\) then gives the first.
+For sharpness take \(a_n=q^n\) and \(N=j=0\); all summands are
+nonnegative and the remainder has magnitude \(1/(1-q)\).
+\end{proof}
+
+
+\section{Continuity on subsets and uniform estimates}
+
+Let \(E\) be a subset of a metric space \((X,d)\), and let
+\(f:E\to\mathbb K\). Continuity at \(a\in E\) means that for
+each \(\varepsilon>0\) there is \(\delta>0\) such that
+\(x\in E\) and \(d(x,a)<\delta\) imply \(|f(x)-f(a)|<\varepsilon\).
+At a point \(a\in\overline E\) with points of \(E\setminus\{a\}\)
+arbitrarily close to \(a\), the relative punctured limit \(L\) uses
+\(0<d(x,a)<\delta\) and \(|f(x)-L|<\varepsilon\).
+At an isolated point of \(E\), continuity holds for every \(f\), and
+the punctured condition alone cannot specify a unique limit. A map
+is uniformly continuous on \(E\) if for every \(\varepsilon>0\),
+some \(\delta>0\) gives \(|f(x)-f(y)|<\varepsilon\) whenever
+\(x,y\in E\) with \(d(x,y)<\delta\).
+
+\anhead{AN01-C03-01}{Proof}
+\begin{theorem}[Sequential criteria]
+\label{res:an01-c03-01}
+At \(a\in E\), \(f\) is continuous if and only if
+\(f(x_n)\to f(a)\) for every sequence \(x_n\in E\) with \(x_n\to a\).
+At an accumulation point \(a\) of \(E\), the relative punctured
+limit equals \(L\) if and only if \(f(x_n)\to L\) for every sequence
+\(x_n\in E\setminus\{a\}\) with \(x_n\to a\).
+\end{theorem}
+\anproof{AN01-C03-01}
+\begin{proof}
+An epsilon--delta estimate applies to the tail of every admissible
+sequence. Conversely, failure of the estimate yields a fixed
+\(\varepsilon>0\) and a point \(x_n\in E\) at distance less than
+\(1/(n+1)\) whose image differs from the claimed value by at least
+\(\varepsilon\). For a punctured limit require \(x_n\ne a\) when
+choosing the points. Thus the scalar-domain sequence argument in
+\cite[Chapters M03.02 and M03.03, the sequential criterion and
+continuity at a point]{mg-d03} applies to the metric domain with
+\(d(x,a)\) in place of \(|x-a|\).
+\end{proof}
+
+
+\anhead{AN01-C03-02}{Proof}
+\begin{theorem}[A relative limit from pairwise small oscillation]
+\label{res:an01-c03-02}
+Suppose \(a\) is an accumulation point of \(E\). The finite relative
+punctured limit of \(f\) at \(a\) exists exactly when every
+\(\varepsilon>0\) admits \(\delta>0\) such that
+\[
+ |f(x)-f(y)|<\varepsilon
+ \quad\text{for }x,y\in E\text{ with }0<d(x,a)<\delta\ \text{and}\ 0<d(y,a)<\delta.
+\]
+\end{theorem}
+\anproof{AN01-C03-02}
+\begin{proof}
+A limit gives the bound by adding two errors smaller than
+\(\varepsilon/2\). Conversely, choose \(x_n\in E\setminus\{a\}\)
+with \(d(x_n,a)<1/(n+1)\). The bound makes \(f(x_n)\) Cauchy in
+\(\mathbb K\), so it converges to a value \(L\) by
+Theorem~\ref{res:an01-c02-01}. Given \(\varepsilon>0\), choose
+\(\delta\) for pairwise error \(\varepsilon/2\) and then one \(x_n\)
+inside that punctured ball with \(|f(x_n)-L|<\varepsilon/2\).
+Adding the two errors proves the required limit. This is the
+metric version of \cite[Chapter M03.02, a Cauchy criterion for finite limits]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C03-03}{Argument}
+\begin{theorem}[Values on compact sets and intervals]
+\label{res:an01-c03-03}
+A continuous \(f:K\to\mathbb K\) on a nonempty compact set \(K\) is
+bounded. If \(f\) is real valued, \(f\) attains a minimum and a maximum.
+If \(f:[a,b]\to\mathbb R\) is continuous with \(a\le b\), then each real
+number between \(f(a)\) and \(f(b)\) is attained in \([a,b]\).
+\end{theorem}
+\anproof{AN01-C03-03}
+These are the extreme-value and intermediate-value theorems of
+\cite[Chapter M03.03]{mg-d03}. Compactness and nonemptiness govern
+the extrema. The interval condition is used for the intermediate-value
+conclusion.
+In fact the continuous image of a compact metric set is compact,
+since an open cover pulls back to one admitting a finite subcover.
+An increasing cover by balls about zero then gives boundedness.
+A nonempty compact real image contains its supremum and infimum,
+as it is closed and these numbers are approached by image points.
+
+
+\anhead{AN01-C03-11}{Argument}
+\begin{theorem}[Intervals and monotone inverses]
+\label{res:an01-c03-11}
+The image of a real interval under a continuous real-valued
+function is an interval. If the function is strictly monotone,
+it has a continuous inverse on its image.
+\end{theorem}
+\anproof{AN01-C03-11}
+See \cite[Chapter M03.03, intervals and connectedness and continuous
+monotone inverses]{mg-d03}. All continuity assertions here use the
+relative domains, including any endpoints that belong to them.
+For the inverse, the empty and singleton cases are immediate.
+For an increasing map, fix $x$ and $\varepsilon>0$. If there is a
+domain point at or below $x-\varepsilon$, the interval also contains
+$x-\varepsilon$, whose image is strictly smaller than $f(x)$.
+The analogous upper barrier applies when that side is nonempty.
+The open interval between the available image barriers, unbounded
+on any missing side, pulls back inside the required neighbourhood.
+Negate the function for the decreasing case.
+
+
+\anhead{AN01-C03-04}{Argument}
+\begin{theorem}[Heine--Cantor]
+\label{res:an01-c03-04}
+If \(K\) is a compact metric space and \(f:K\to\mathbb K\) is
+continuous, then \(f\) is uniformly continuous.
+\end{theorem}
+\anproof{AN01-C03-04}
+We use \cite[Chapter M03.03, Heine--Cantor]{mg-d03}.
+Every closed bounded real interval is compact by the same
+chapter, so the theorem applies there directly.
+Indeed, failure of uniform continuity yields pairs at distance
+less than $1/n$ whose images stay a fixed positive distance apart.
+A subsequence of the first points converges by metric compactness;
+the paired points converge to the same limit, contradicting continuity.
+
+
+\anhead{AN01-C03-05}{Argument}
+\begin{theorem}[Scalar extension to the closure]
+\label{res:an01-c03-05}
+A uniformly continuous \(f:E\to\mathbb K\) has a unique continuous
+extension \(\bar f:\overline E\to\mathbb K\). The extension is
+uniformly continuous.
+\end{theorem}
+\anproof{AN01-C03-05}
+This is the closure-extension theorem in
+\cite[Chapter M03.03, extension to the closure]{mg-d03}. For any
+\(x\in\overline E\), it gives \(\bar f(x)=\lim_n f(x_n)\) for each
+sequence \(x_n\in E\) tending to \(x\), by continuity and uniqueness
+of the scalar limit. The assertion includes \(E=\varnothing\).
+For a general metric domain, uniform continuity takes each
+approximating sequence to a Cauchy sequence. Interleaving two choices
+shows that their limits agree. Constant sequences recover the old
+values. If the original modulus gives tolerance $\varepsilon/2$
+at radius $\delta$, approximate two closure points at distance less
+than $\delta$ by sequences in $E$. Their paired distances are eventually
+below $\delta$, so the image limits differ by at most $\varepsilon/2$.
+This proves uniform continuity, and density forces uniqueness.
+
+
+\anhead{AN01-C03-06}{Proof}
+\begin{proposition}[Quantitative algebra of uniformly continuous maps]
+\label{res:an01-c03-06}
+Suppose \(f,g:E\to\mathbb K\) are uniformly continuous. If
+\(|f|\le M_f\) and \(|g|\le M_g\) on \(E\), then \(fg\) is uniformly
+continuous, with
+\[
+ |f(x)g(x)-f(y)g(y)|
+ \le M_f|g(x)-g(y)| + M_g|f(x)-f(y)|.
+\]
+If \(|g|\ge m>0\) on \(E\), then \(1/g\) is uniformly continuous,
+with \(|1/g(x)-1/g(y)|\le m^{-2}|g(x)-g(y)|\).
+In this case if \(f\) is bounded, \(f/g\) is uniformly continuous.
+\end{proposition}
+\anproof{AN01-C03-06}
+\begin{proof}
+If $E$ is empty the conclusions are vacuous. Otherwise both upper bounds are nonnegative.
+For the product, add and subtract \(f(x)g(y)\), then use the
+triangle inequality and the two bounds. Given \(\varepsilon>0\),
+choose a single radius for both \(f\) and \(g\) such that their
+increments at distances below it are smaller than
+\(\varepsilon/(1+M_f+M_g)\). The product increment is smaller
+than \(\varepsilon\) at those distances. For the reciprocal, write
+\[
+ \left|\frac1{g(x)}-\frac1{g(y)}\right|
+ =\frac{|g(x)-g(y)|}{|g(x)g(y)|}
+ \le\frac{|g(x)-g(y)|}{m^2}.
+\]
+Uniform continuity of \(g\) with tolerance \(m^2\varepsilon\) gives
+the conclusion. Since \(|1/g|\le1/m\), apply the product result to
+\(f\) and \(1/g\) to obtain the quotient assertion.
+\end{proof}
+
+
+\anhead{AN01-C03-07}{Proof}
+\begin{corollary}[Preservation of a modulus at the boundary]
+\label{res:an01-c03-07}
+Suppose \(\omega:[0,\infty)\to[0,\infty)\) is continuous,
+\(\omega(0)=0\), and
+\[
+ |f(x)-f(y)|\le\omega(d(x,y))\qquad(x,y\in E).
+\]
+Then the closure extension satisfies
+\[
+ |\bar f(x)-\bar f(y)|\le\omega(d(x,y))\qquad(x,y\in\overline E).
+\]
+In particular, the same Lipschitz or H\"older constant works on the
+closure for \(\omega(t)=Ct^\alpha\), \(C\ge0\), \(0<\alpha\le1\).
+\end{corollary}
+\anproof{AN01-C03-07}
+\begin{proof}
+Continuity of \(\omega\) at \(0\) makes \(f\) uniformly continuous.
+Use Theorem~\ref{res:an01-c03-05} to obtain the extension. For
+\(x,y\in\overline E\), choose \(x_n,y_n\in E\) tending to \(x,y\).
+The triangle inequality gives
+\[
+ |d(x_n,y_n)-d(x,y)|\le d(x_n,x)+d(y_n,y)\to0.
+\]
+The increments on the left tend to \(|\bar f(x)-\bar f(y)|\) by
+continuity of the extension and the reverse triangle inequality.
+The right sides tend to \(\omega(d(x,y))\) by continuity of \(\omega\).
+By Theorem~\ref{res:an01-c02-08}, order passes to limits of real
+convergent sequences, giving the
+claimed bound. If \(E\) is empty there are no pairs to consider.
+\end{proof}
+
+
+\anhead{AN01-C03-08}{Proof}
+\begin{corollary}[Testing the endpoints of a bounded interval]
+\label{res:an01-c03-08}
+Let \(a<b\) and let \(f:(a,b)\to\mathbb K\) be continuous. Then
+\(f\) is uniformly continuous exactly when both one-sided limits
+\(f(a+)\) and \(f(b-)\) exist in \(\mathbb K\).
+\end{corollary}
+\anproof{AN01-C03-08}
+\begin{proof}
+Uniform continuity gives the closure extension by
+Theorem~\ref{res:an01-c03-05}. Its endpoint values give the two
+one-sided limits by continuity. Conversely, define the values at
+\(a\) and \(b\) to be the two limits. The one-sided definitions make
+the resulting map continuous at both endpoints, and continuity
+at every interior point is the given hypothesis. Since \([a,b]\)
+is compact, Theorem~\ref{res:an01-c03-04} makes the extension
+uniformly continuous. Restricting to \((a,b)\) preserves that property.
+\end{proof}
+
+
+\Needspace{23\baselineskip}
+\anhead{AN01-C03-09}{Argument}
+\begin{theorem}[Contraction principle]
+\label{res:an01-c03-09}
+Let \(X\) be a nonempty complete metric space. A map
+\(T:X\to X\) with \(d(Tx,Ty)\le qd(x,y)\) for some \(0\le q<1\)
+has a unique fixed point \(p\). If \(x_{n+1}=Tx_n\) with \(x_0\in X\),
+then
+\[
+ d(x_n,p)\le \frac{q^n d(x_1,x_0)}{1-q},
+ \qquad
+ d(x_n,p)\le \frac{d(x_{n+1},x_n)}{1-q}.
+\]
+Here $q^0=1$, including when $q=0$.
+\end{theorem}
+\anproof{AN01-C03-09}
+See \cite[Chapter M03.03, the contraction principle]{mg-d03}.
+The two bounds control the exact iteration using either the initial
+displacement or the latest displacement. The next proposition treats
+an orbit with per-step errors.
+Indeed $d(x_{k+1},x_k)\le q^k d(x_1,x_0)$ by induction.
+For $m>n$, summing the successive distances from $n$ to $m-1$
+bounds $d(x_m,x_n)$ by $d(x_{n+1},x_n)/(1-q)$, hence also by
+$q^n d(x_1,x_0)/(1-q)$. Completeness supplies the limit $p$;
+continuity of $T$ gives $Tp=p$. The two distance bounds persist
+as $m$ tends to infinity. Two fixed points must have distance
+at most $q$ times that distance and therefore coincide.
+
+
+\anhead{AN01-C03-10}{Proof}
+\begin{proposition}[Inexact contraction orbits]
+\label{res:an01-c03-10}
+Under the hypotheses of Theorem~\ref{res:an01-c03-09}, let \(x_n\in X\)
+and assume \(d(x_{n+1},Tx_n)\le e_n\) with \(e_n\ge0\). For
+\(0\le N\le n\),
+\[
+ d(x_n,p)\le q^{n-N}d(x_N,p)+
+               \sum_{k=N}^{n-1}q^{n-1-k}e_k.
+\]
+We use $q^0=1$, including when $q=0$. If \(e_n\to0\), then \(x_n\to p\). If \(e_n\le e\) eventually
+for a constant \(e\ge0\), then
+\(\limsup_n d(x_n,p)\le e/(1-q)\).
+\end{proposition}
+\anproof{AN01-C03-10}
+\begin{proof}
+The triangle inequality and \(Tp=p\) give
+\(d(x_{n+1},p)\le e_n+q\,d(x_n,p)\).
+Induct on \(n-N\), starting with the empty sum at \(n=N\), to
+obtain the finite bound. If \(e_k\le e\) for \(k\ge N\), then for
+\(n>N\) the sum is at most \(e/(1-q)\) by the geometric
+series formula (Theorem~\ref{res:an01-c02-04}). The first term tends to
+zero as \(n\to\infty\), which gives the limit superior estimate.
+If \(e_n\to0\), then for a given \(\varepsilon>0\) choose \(N\)
+so that \(e_k\le (1-q)\varepsilon/2\) for all \(k\ge N\).
+For sufficiently large \(n\) the first term is \(<\varepsilon/2\),
+while the sum is at most \(\varepsilon/2\). This is the
+definition of convergence to \(p\).
+\end{proof}
+
+
+\section*{Supporting results and constructions}
+\anentry{AN01-CutRecursion}{Rational bisection invariants}
+For a rational lower set, start with \(l_0\) inside and \(u_0\) outside. At each midpoint replace the endpoint on its own side. The intervals nest, membership is preserved and \(u_n-l_n=2^{-n}(u_0-l_0)>0\).
+\anwhy{AN01-CutRecursion}
+Downward closure gives the first strict inequality. The two midpoint cases preserve it and halve the length, proving all claims by induction.\anend
+
+\anentry{AN01-AbsoluteSums}{Absolute and unordered sums}
+For real or complex terms absolute convergence is equivalent to summability of the norms. Under this hypothesis the ordinary sum \(S\) agrees with the unordered sum.
+\anwhy{AN01-AbsoluteSums}
+For nonnegative terms bounded initial sums bound every finite subsum. Summable norms imply unconditional summability by completeness. Initial segments then converge to that sum, which is unique.\anend
+
+\anentry{AN01-Series}{Prefixes and inclusive sums}
+For real or complex terms let \(B_p=\sum_{k<p}a_k\), so \(B_0=0\) and \(s_N=B_{N+1}\). The ordinary sum is the limit of \(s_N\). Absolute convergence uses the norms, and conditional convergence excludes absolute convergence.
+\anwhy{AN01-Series}
+Separating the last index identifies the finite ranges. The metric definition of a limit is convergence in the neighbourhood filter.\anend
+
+\chapter{Differentiation, integration, and passage to limits}
+\label{ch:calculus}
+
+We work over the real line and use proper Riemann integration on compact
+intervals. The earlier MathGenome notes on single-variable analysis give
+proofs of the classical results cited in this chapter. We state the
+particular versions used here and use them to derive quantitative and
+endpoint consequences. In particular, the value of a derivative at an
+interior point, a one-sided endpoint slope, and the endpoint sum of a
+formal derivative series are distinct quantities.
+
+\section{Differentiation and local estimates}
+
+For an interior point \(x\), the derivative \(f'(x)\) is the limit of
+\((f(x+h)-f(x))/h\) as \(h\to0\), \(h\ne0\). Equivalently,
+\(f(x+h)-f(x)=f'(x)h+o(|h|)\), where the remainder divided by
+\(|h|\) tends to zero. In particular, differentiability implies
+continuity. The difference quotient is linear in the function, so
+finite linear combinations may be differentiated term by term.
+Endpoints use one-sided increments when a derivative there is specified.
+
+\anhead{AN01-C04-06}{Proof}
+\begin{proposition}[Product, reciprocal, and chain rules]\label{res:an01-c04-06}
+If \(f,g\) are differentiable at \(x\), then
+\((fg)'(x)=f'(x)g(x)+f(x)g'(x)\).
+For differentiable \(f\) with \(f(x)\ne0\),
+\((1/f)'(x)=-f'(x)/f(x)^2\).
+If \(f\) is differentiable at \(x\) and \(g\) is defined on a neighborhood
+of \(f(x)\) and differentiable there at \(f(x)\), then
+\((g\circ f)'(x)=g'(f(x))f'(x)\).
+\end{proposition}
+\anproof{AN01-C04-06}
+\begin{proof}
+Write \(\Delta f=f(x+h)-f(x)\), and likewise for \(g\). Then
+\(\Delta(fg)=g(x+h)\Delta f+f(x)\Delta g\). If \(f(x)\ne0\),
+continuity gives \(|f(x+h)|\ge |f(x)|/2\) for small \(h\), and
+\(\Delta(1/f)=-\Delta f/(f(x+h)f(x))\). Divide each identity by
+\(h\) and take limits. For the composition, put \(k=\Delta f\).
+Continuity puts \(f(x)+k\) in the domain of \(g\) for small \(h\).
+Write its increment as \(k(g'(f(x))+\eta(k))\), where
+\(\eta(k)\to0\) and \(\eta(0)=0\). Since \(k/h\to f'(x)\), division
+by \(h\) works even when \(k=0\)
+\cite[Ch.~M03.04, derivative and differential rules]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C04-01}{Proof}
+\begin{theorem}[Rolle's theorem]\label{res:an01-c04-01}
+Let \(a<b\), and let \(f:[a,b]\to\mathbb R\) be continuous on
+\([a,b]\) and differentiable on \((a,b)\). If \(f(a)=f(b)\), some
+\(c\in(a,b)\) satisfies \(f'(c)=0\).
+\end{theorem}
+\anproof{AN01-C04-01}
+\begin{proof}
+For a constant function take the midpoint. Otherwise one of the
+extrema attained by Theorem~\ref{res:an01-c03-03} differs from the
+common endpoint value and occurs in the interior. At a maximum the
+right difference quotients are nonpositive and the left ones
+nonnegative. At a minimum the signs reverse. In either case their
+common limit is zero \cite[Ch.~M03.05, Rolle's theorem]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C04-02}{Proof}
+\begin{theorem}[Lagrange and Cauchy mean value theorems]\label{res:an01-c04-02}
+For real \(f,g\) continuous on \([a,b]\) and differentiable on
+\((a,b)\), with \(a<b\), there are \(c,d\in(a,b)\) such that
+\[
+ f(b)-f(a)=f'(c)(b-a),\qquad
+ (f(b)-f(a))g'(d)=(g(b)-g(a))f'(d).
+\]
+If \(g'\) is nowhere zero on \((a,b)\), the second identity can be
+divided by \(g(b)-g(a)\) and \(g'(d)\).
+\end{theorem}
+\anproof{AN01-C04-02}
+\begin{proof}
+Put \(A=f(b)-f(a)\) and \(B=g(b)-g(a)\). Apply
+Theorem~\ref{res:an01-c04-01} to \(f(t)-At/(b-a)\) and to
+\(Ag(t)-Bf(t)\). Each has equal endpoint values, and setting its
+derivative to zero gives the corresponding identity. If \(g'\)
+never vanishes, Rolle's theorem applied to \(g\) excludes \(B=0\),
+and \(g'(d)\ne0\) as well
+\cite[Ch.~M03.05, Lagrange and Cauchy mean value theorems]{mg-d03}.
+\end{proof}
+
+Under the same regularity assumptions on \(f\), apply the first
+identity to each subinterval. If \(|f'|\le M\) in the interior,
+\(|f(y)-f(x)|\le M|y-x|\) on the closed interval. If \(f'>0\)
+in the interior, \(f\) is strictly increasing on the closed interval.
+
+\anhead{AN01-C04-03}{Proof}
+\begin{theorem}[Intermediate value property of the derivative]\label{res:an01-c04-03}
+If \(f\) is real and differentiable on an open interval, then for
+\(u<v\) in that interval each value strictly between \(f'(u)\) and
+\(f'(v)\) is attained by \(f'\) at a point of \((u,v)\).
+\end{theorem}
+\anproof{AN01-C04-03}
+\begin{proof}
+For \(f'(u)<\lambda<f'(v)\), let \(H(t)=f(t)-\lambda t\).
+Since \(H'(u)<0\) and \(H'(v)>0\), moving a short distance into
+\([u,v]\) from either endpoint decreases \(H\). Its minimum exists
+by Theorem~\ref{res:an01-c03-03} and is interior. The difference
+quotient argument in the proof of Theorem~\ref{res:an01-c04-01}
+gives \(H'=0\) there. For the reverse ordering use \(-f\) and
+\(-\lambda\). This uses no continuity of \(f'\)
+\cite[Ch.~M03.05, intermediate value property]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C04-04}{Proof}
+\begin{theorem}[Taylor's theorem with Lagrange remainder]\label{res:an01-c04-04}
+Let \(n\ge0\). On the closed segment joining \(x\) and \(y\), suppose
+the real function \(f\) is \(C^n\), and \(f^{(n+1)}\) exists throughout
+the interior. For \(x\ne y\) there is an interior \(\xi\) such that
+\[
+ f(y)=\sum_{j=0}^{n}\frac{f^{(j)}(x)}{j!}(y-x)^j+
+       \frac{f^{(n+1)}(\xi)}{(n+1)!}(y-x)^{n+1}.
+\]
+The derivatives at \(x\) use their continuous one-sided values on the
+segment.
+\end{theorem}
+\anproof{AN01-C04-04}
+\begin{proof}
+Let \(P(t)\) denote the finite sum in the formula with \(y\) replaced by
+\(t\), and put \(A=(f(y)-P(y))/(y-x)^{n+1}\). The function
+\(H(t)=f(t)-P(t)-A(t-x)^{n+1}\) vanishes at \(y\), and
+\(H^{(j)}(x)=0\) for \(0\le j\le n\) by the product rule.
+Starting at \(y\), apply Theorem~\ref{res:an01-c04-01} successively
+to \(H,H',\ldots,H^{(n)}\), each time between \(x\) and the last
+zero obtained. Each function is continuous up to both ends and
+differentiable inside. The last zero gives
+\(f^{(n+1)}(\xi)=(n+1)!\,A\). This includes \(n=0\) and retains
+the signed power when \(y<x\)
+\cite[Ch.~M03.06, Lagrange remainder]{mg-d03}.
+\end{proof}
+
+A uniform error estimate uses an additional bound on the highest
+derivative.
+
+\anhead{AN01-C04-05}{Proof}
+\begin{proposition}[An invariant interval for Newton's iteration]\label{res:an01-c04-05}
+Suppose a real \(f\) is \(C^2\) on an open interval
+containing \([r-\rho,r+\rho]\), where \(\rho>0\) and \(f(r)=0\). Assume
+\(|f'|\ge m>0\) and \(|f''|\le L\) on this closed interval, and set
+\(q=L\rho/(2m)<1\). Starting from any \(x_0\) in the closed interval,
+the recursion \(x_{k+1}=x_k-f(x_k)/f'(x_k)\) stays in it and satisfies
+\[
+ |x_{k+1}-r|\le \frac L{2m}|x_k-r|^2,\qquad
+ |x_k-r|\le q^k|x_0-r| \quad(k\ge0),
+\]
+where \(q^0=1\). The zero \(r\) in this interval is unique.
+\end{proposition}
+\anproof{AN01-C04-05}
+\begin{proof}
+As in \cite[W73]{mg-p206}, take both radii to be \(\rho\). Suppose
+\(e_k=|x_k-r|\le\rho\). Since \(|f'(x_k)|\ge m\), the step exists.
+If \(x_k=r\), it stays fixed. Otherwise Theorem~\ref{res:an01-c04-04}
+at \(x_k\) with \(n=1\) gives
+\[
+ 0=f(x_k)+f'(x_k)(r-x_k)+E_k,\qquad |E_k|\le Le_k^2/2.
+\]
+Hence \(x_{k+1}-r=E_k/f'(x_k)\). In either case
+\(e_{k+1}\le Le_k^2/(2m)\le q e_k\le\rho\).
+Induction gives invariance and the stated geometric bound, including
+\(L=0\), when one step suffices.
+If another zero lay in the interval, the Lagrange mean value theorem
+(Theorem~\ref{res:an01-c04-02}) on the joining segment would give a
+zero of \(f'\), contradicting the lower bound.
+\end{proof}
+
+
+\section{The proper Riemann integral and accumulation}
+
+For integrals over \([a,b]\) we take \(a\le b\). When \(a<b\),
+a partition \(P=(a=x_0<x_1<\cdots<x_s=b)\) has cells
+\(I_i=[x_{i-1},x_i]\), widths \(\Delta x_i=x_i-x_{i-1}\), and mesh
+\(\|P\|=\max_i\Delta x_i\). For bounded real \(f\), define
+\[
+ L(f,P)=\sum_i\inf_{I_i} f\,\Delta x_i,\qquad
+ U(f,P)=\sum_i\sup_{I_i} f\,\Delta x_i .
+\]
+The lower integral is \(\sup_P L(f,P)\), and the upper integral is
+\(\inf_P U(f,P)\). Their equality defines the integral. Write
+\(\int_b^a f=-\int_a^b f\). On a singleton every real function is
+integrable with \(\int_a^a f=0\).
+
+\anhead{AN01-C05-01}{Proof}
+\begin{theorem}[Darboux criterion and fine tagged sums]\label{res:an01-c05-01}
+A bounded real \(f\) on \([a,b]\), \(a<b\), is Riemann integrable if
+and only if for every \(\varepsilon>0\) some \(P\) has
+\(U(f,P)-L(f,P)<\varepsilon\). Equivalently there is an \(I\in\mathbb R\)
+such that for each \(\varepsilon>0\) there is a \(\delta>0\) with
+\[
+ \left|\sum_i f(t_i)\Delta x_i-I\right|<\varepsilon
+ \quad\text{whenever }\|P\|<\delta\text{ and }t_i\in I_i .
+\]
+In this case \(I=\int_a^b f\).
+\end{theorem}
+\anproof{AN01-C05-01}
+\begin{proof}
+On subdividing a cell its infimum can only increase and its supremum
+can only decrease. Thus refinement gives a lower sum at least as
+large and an upper sum at most as large. Taking the union of two
+partitions therefore gives \(L(f,P)\le U(f,Q)\) for any \(P,Q\).
+If the two integrals agree, approximate each within \(\varepsilon/2\)
+by a sum (Theorem~\ref{res:an01-c01-01}) and take a common refinement.
+Conversely, the nonnegative difference of the integrals is at most
+every partition gap.
+
+Now let the integral be \(I\), let \(|f|\le M\), and fix \(P\) with
+gap below \(\varepsilon/2\) and \(m\) interior division points.
+Insert these points into any tagged \(Q\), keeping tags on unsplit
+cells. The affected cells have total length at most \(m\|Q\|\), so the
+change in the sum is at most \(2Mm\|Q\|\). The refined sum and \(I\)
+both lie between the sums of \(P\). Choose the mesh small enough that
+the change is below \(\varepsilon/2\). If \(Mm=0\) there is no change.
+
+Conversely, take an equal subdivision so fine that all its tagged
+sums are within \(\varepsilon/4\) of the proposed \(I\). Such meshes
+exist by Theorem~\ref{res:an01-c01-02}. In each cell choose separate
+tags approximating the supremum and infimum to within
+\(\varepsilon/(8(b-a))\). The resulting sums differ by less than
+\(\varepsilon/2\) and each approximates its Darboux sum within
+\(\varepsilon/8\). The gap is below \(\varepsilon\), so integrability
+follows. Uniqueness of the fine-sum limit identifies the value
+\cite[Ch.~M03.08, Darboux criterion and fine tagged sums]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C05-05}{Proof}
+\begin{proposition}[Continuity, interval splitting, and integral bounds]\label{res:an01-c05-05}
+Continuous real functions on \([a,b]\) are Riemann integrable.
+The integral is linear on the space of Riemann integrable functions.
+Such functions restrict to Riemann integrable functions on
+subintervals, the integral splits at each interior point, and
+\(\left|\int_u^v f\right|\le(v-u)\sup_{[u,v]}|f|\) for \(a\le u\le v\le b\).
+Changing finitely many values preserves integrability and the integral.
+\end{proposition}
+\anproof{AN01-C05-05}
+\begin{proof}
+The singleton case follows by convention. For \(a<b\), continuity
+gives boundedness and uniform continuity by
+Theorems~\ref{res:an01-c03-03} and~\ref{res:an01-c03-04}.
+On a sufficiently fine mesh each cell oscillation is at most
+\(\varepsilon/(2(b-a))\), hence the gap is at most \(\varepsilon/2\).
+Use Theorem~\ref{res:an01-c05-01}. The same theorem transfers
+linearity and the stated absolute bound from tagged sums to integrals.
+Insert the ends of any subinterval into a small-gap partition. The
+restricted gap is bounded by the refined gap since all cell
+contributions are nonnegative. This proves integrability on the
+subinterval. Tagged sums on subdivisions containing a given split
+point add exactly, so passing to the limit gives splitting.
+
+If two functions differ by at most \(B\) at \(N\) points and agree
+elsewhere, each changed point belongs to at most two cells. Their
+tagged sums with common tags differ by at most \(2BN\|P\|\), which
+tends to zero. This proves invariance under finite changes and allows
+the absolute bound to ignore finitely many exceptional values by
+replacing them with zero
+\cite[Ch.~M03.08, continuity, linearity, splitting and finite changes]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C05-02}{Proof}
+\begin{theorem}[Fundamental theorem for accumulation]\label{res:an01-c05-02}
+For Riemann integrable \(f\) on \([a,b]\), the function
+\(F(x)=\int_a^x f(t)\,dt\) is Lipschitz with constant
+\(\sup_{[a,b]}|f|\). At any interior continuity point \(x\) of \(f\),
+\(F'(x)=f(x)\). If \(a<b\) and \(f\) is relatively continuous at
+an endpoint, the one-sided derivative of \(F\) there equals the
+corresponding endpoint value.
+\end{theorem}
+\anproof{AN01-C05-02}
+\begin{proof}
+Proposition~\ref{res:an01-c05-05} gives
+\(F(y)-F(x)=\int_x^y f\) and the Lipschitz bound. For \(h\ne0\)
+with \(x+h\in[a,b]\), the quotient satisfies
+\[
+ \begin{aligned}
+ \left|\frac{F(x+h)-F(x)}h-f(x)\right|
+ &=\left|\frac1h\int_x^{x+h}(f(t)-f(x))\,dt\right|\\
+ &\le \sup_{t\text{ between }x\text{ and }x+h}|f(t)-f(x)|.
+ \end{aligned}
+\]
+The right side tends to zero by relative continuity, including
+when only one side is available
+\cite[Ch.~M03.09, accumulation and first fundamental theorem]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C05-03}{Proof}
+\begin{theorem}[Newton--Leibniz with integrable derivative]\label{res:an01-c05-03}
+Let \(F:[a,b]\to\mathbb R\) be continuous on \([a,b]\) and
+differentiable on \((a,b)\). Assume \(F'\), with arbitrary finite endpoint values,
+is Riemann integrable. Then \(\int_a^b F'(x)\,dx=F(b)-F(a)\).
+\end{theorem}
+\anproof{AN01-C05-03}
+\begin{proof}
+For \(a=b\) both sides vanish. Otherwise apply
+Theorem~\ref{res:an01-c04-02} to each cell to obtain an interior
+tag \(t_i\) with \(F'(t_i)\Delta x_i=F(x_i)-F(x_{i-1})\).
+These terms telescope to \(F(b)-F(a)\) for every partition,
+independently of the endpoint assignments. As the mesh tends to
+zero these sums converge to the integral by Theorem~\ref{res:an01-c05-01}
+\cite[Ch.~M03.09, second fundamental theorem]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C05-04}{Proof}
+\begin{proposition}[Accumulation at a jump or a removable discontinuity]\label{res:an01-c05-04}
+Let \(f\) be Riemann integrable on \([a,b]\), and suppose it has finite
+one-sided limits \(\ell_-,\ell_+\) at an interior point \(c\).
+For \(F(x)=\int_a^x f(t)\,dt\), the left and right derivatives at \(c\)
+are \(\ell_-\) and \(\ell_+\), respectively. Thus \(F\) is differentiable
+at \(c\) precisely when these limits agree, in which case its derivative
+is their common value.
+\end{proposition}
+\anproof{AN01-C05-04}
+\begin{proof}
+For \(h>0\) within the interval,
+\[
+ \frac{F(c+h)-F(c)}{h}-\ell_+
+ =\frac1h\int_c^{c+h}\bigl(f(t)-\ell_+\bigr)\,dt.
+\]
+For each \(\varepsilon>0\) the integrand has magnitude bounded by
+\(\varepsilon\) when \(0<t-c\le h\), provided \(h\) is sufficiently
+small. By Proposition~\ref{res:an01-c05-05}, replace the single value
+of \(f-\ell_+\) at \(c\) by zero and apply the norm estimate to bound
+the displayed difference by \(\varepsilon\). For \(h<0\),
+\((F(c+h)-F(c))/h\) is the average over \([c+h,c]\) because both
+the numerator and denominator reverse orientation. The same estimate
+uses \(\ell_-\). The two-sided derivative exists precisely when the
+two one-sided derivatives coincide.
+\end{proof}
+
+
+\section{Sequences and series of functions}
+
+For \(f_n:E\to\mathbb R\), write \(f_n\to f\) uniformly on \(E\) if
+\(\sup_{x\in E}|f_n(x)-f(x)|\to0\). Take this supremum in
+\([0,\infty]\), with value zero on the empty set. Only the errors
+need be bounded eventually. For function series use the partial sums.
+Local uniform convergence on an open interval means uniform
+convergence on every compact subinterval.
+
+A sequence $(f_n)$ converges uniformly on $E$ to some scalar
+function $f$ if and only if it is uniformly Cauchy on $E$. For every
+\(\varepsilon>0\) some \(N\) must give
+\(|f_n(x)-f_m(x)|<\varepsilon\) for all \(n,m\ge N\) and \(x\in E\).
+Necessity follows by the triangle inequality. Conversely,
+Theorem~\ref{res:an01-c02-01} gives a limit at each point.
+Use tolerance \(\varepsilon/2\) and let \(m\to\infty\) to bound
+every error for \(n\ge N\) by \(\varepsilon/2\).
+
+\anhead{AN01-C06-10}{Proof}
+\begin{theorem}[Weierstrass majorant test]\label{res:an01-c06-10}
+Let \(u_n:E\to\mathbb R\). If \(|u_n(x)|\le M_n\) on \(E\), with
+\(M_n\ge0\) and \(\sum M_n<\infty\), then \(\sum u_n\) and
+\(\sum |u_n|\) converge uniformly on \(E\).
+\end{theorem}
+\anproof{AN01-C06-10}
+\begin{proof}
+For \(q\ge p\ge N\), the absolute value of either finite tail from
+\(p\) through \(q\) is at most \(\sum_{n=p}^q M_n\), independently
+of \(x\). Theorem~\ref{res:an01-c02-03} makes these bounds uniformly
+small for large \(N\). Both partial sum sequences are uniformly Cauchy
+\cite[Ch.~M03.12, uniform Cauchy and majorant tests]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C06-01}{Proof}
+\begin{theorem}[Uniform convergence and boundary limits]\label{res:an01-c06-01}
+Suppose \(f_n\to f\) uniformly on \(E\subset\mathbb R\). If each
+\(b_n=\lim_{x\to c,\,x\in E}f_n(x)\) exists along a specified
+nontrivial approach to \(c\), then \(b_n\) converges and
+\[
+ \lim_{x\to c,\,x\in E} f(x)=\lim_{n\to\infty} b_n .
+\]
+A fixed approach neighborhood on which the convergence is uniform
+suffices.
+\end{theorem}
+\anproof{AN01-C06-01}
+\begin{proof}
+Work on the fixed approach neighborhood. Nontriviality means that
+there are admissible points arbitrarily close to \(c\). Thus, for
+large \(n,m\), taking the specified limit in the uniform Cauchy
+bound \(|f_n(x)-f_m(x)|<\varepsilon/2\) gives
+\(|b_n-b_m|\le\varepsilon/2\). By Theorem~\ref{res:an01-c02-01}
+there is a real limit \(b\). Choose \(n\) making both the uniform
+error and \(|b_n-b|\) less than \(\varepsilon/3\). Near \(c\) on
+the same approach, \(|f_n(x)-b_n|<\varepsilon/3\), so adding the
+three errors bounds \(|f(x)-b|\) by \(\varepsilon\)
+\cite[Ch.~M03.12, interchange of limits and continuity]{mg-d03}.
+\end{proof}
+
+This includes finite one-sided limits. If each $f_n$ is continuous at
+a nonisolated point $c\in E$, then along the full relative approach
+$b_n=f_n(c)\to f(c)$. The theorem gives continuity of $f$ at $c$.
+At isolated points continuity is automatic.
+
+\anhead{AN01-C06-02}{Proof}
+\begin{theorem}[Uniform convergence and Riemann integration]\label{res:an01-c06-02}
+If Riemann integrable \(f_n\) on \([a,b]\) converge uniformly to \(f\),
+then \(f\) is Riemann integrable and
+\[
+ \left|\int_a^b f-\int_a^b f_n\right|
+ \le (b-a)\sup_{[a,b]}|f-f_n|\longrightarrow0.
+\]
+For a uniformly convergent series of Riemann integrable functions,
+this applies to the partial sums and gives termwise integration.
+\end{theorem}
+\anproof{AN01-C06-02}
+\begin{proof}
+The case \(a=b\) is immediate. Otherwise \(f\) is bounded since it
+lies within one unit of some bounded \(f_n\). With
+\(e_n=\sup_{[a,b]}|f-f_n|\), every cell oscillation for \(f\) is
+at most that for \(f_n\) plus \(2e_n\). Hence
+\[
+ U(f,P)-L(f,P)\le U(f_n,P)-L(f_n,P)+2(b-a)e_n.
+\]
+Choose \(n\) so the last term is below \(\varepsilon/2\), then
+\(P\) so the gap for \(f_n\) is below \(\varepsilon/2\).
+Theorem~\ref{res:an01-c05-01} proves integrability. Apply
+Proposition~\ref{res:an01-c05-05} to \(f-f_n\) for the bound.
+Its linearity assertion identifies the integral of each partial
+sum with the corresponding sum of integrals
+\cite[Ch.~M03.12, uniform integration and termwise integration]{mg-d03}.
+\end{proof}
+
+
+\anhead{AN01-C06-03}{Proof}
+\begin{theorem}[Uniform convergence of derivatives]\label{res:an01-c06-03}
+Let \(a<b\) and let \(f_n\) be continuous on \([a,b]\), differentiable
+on \((a,b)\). If \(f_n(x_0)\) converges at some \(x_0\in[a,b]\) and
+\(f_n'\to g\) uniformly on \((a,b)\), then \(f_n\to f\) uniformly on
+\([a,b]\), and \(f\) is differentiable on \((a,b)\) with \(f'=g\).
+No continuity of the individual derivatives is needed.
+\end{theorem}
+\anproof{AN01-C06-03}
+\begin{proof}
+Given \(\eta>0\), take \(N\) so \(|f_n'-g|<\eta\) on \((a,b)\)
+and \(|f_m(x_0)-f_n(x_0)|<\eta\) for \(m,n\ge N\). Then
+\(|f_m'-f_n'|\le 2\eta\). By Theorem~\ref{res:an01-c04-02},
+\[
+ |f_m(y)-f_n(y)|\le \eta+2\eta(b-a)\qquad(a\le y\le b).
+\]
+Thus the sequence is uniformly Cauchy and has a uniform limit \(f\).
+Fix an interior \(x\) and put \(D_h u=(u(x+h)-u(x))/h\) for
+\(h\ne0\) with \(x+h\in[a,b]\). The same mean value estimate gives
+\(|D_h f_m-D_h f_n|\le2\eta\). First let \(m\to\infty\) for fixed
+\(h\). Then fix \(n\ge N\) and take \(h\) small enough that
+\(|D_h f_n-f_n'(x)|<\eta\). Since \(|f_n'(x)-g(x)|<\eta\),
+we have \(|D_h f-g(x)|\le4\eta\). This proves the assertion
+\cite[Ch.~M03.12, uniform convergence of derivatives]{mg-d03}.
+\end{proof}
+
+For a series of functions with the same continuity and differentiability
+assumptions, apply this to the partial sums. Uniform convergence of
+the derivative series on \((a,b)\) and convergence of the original
+series at one point of \([a,b]\) justify termwise differentiation
+in the interior.
+
+\anhead{AN01-C06-04}{Proof}
+\begin{proposition}[An equicontinuity criterion for passing derivatives to the limit]\label{res:an01-c06-04}
+Let \(f_n\) and \(x_0\) satisfy the regularity and base-point
+hypotheses of Theorem~\ref{res:an01-c06-03}. Suppose the functions
+\(f'_n\) have extensions \(g_n\) to \([a,b]\) that converge pointwise
+on a dense subset \(E\subset[a,b]\). Assume the \(g_n\) are uniformly
+equicontinuous on \([a,b]\), meaning that for each
+\(\varepsilon>0\) some \(\delta>0\) works for every \(n\)
+and every \(x,y\in[a,b]\) in the implication
+\[
+ |x-y|<\delta\ \Longrightarrow\ |g_n(x)-g_n(y)|<\varepsilon.
+\]
+Then \(f_n\) converges uniformly and the derivative of the limit
+equals \(\lim_n f_n'\) on \((a,b)\).
+\end{proposition}
+\anproof{AN01-C06-04}
+\begin{proof}
+Given \(\varepsilon>0\), choose a common \(\delta\) for the tolerance
+\(\varepsilon/3\). Take a partition of \([a,b]\) of mesh less than
+\(\delta\) and choose a point of \(E\) in the interior of each cell,
+which has positive length. Every \(x\) is within \(\delta\) of one
+of these finitely many points. Pointwise convergence makes
+\((g_n)\) Cauchy at each such point, hence simultaneously at all
+these points beyond some \(N\). For \(n,m\ge N\), compare \(g_n(x)\)
+and \(g_m(x)\) through that point. The two equicontinuity errors and
+the Cauchy error are each \(<\varepsilon/3\). Thus \(g_n\) converges
+uniformly on \([a,b]\), so the restriction converges uniformly on
+\((a,b)\). Theorem~\ref{res:an01-c06-03} gives the conclusion.
+\end{proof}
+
+
+\anhead{AN01-C06-05}{Argument}
+\begin{example}[Pointwise convergence and a common derivative bound]\label{res:an01-c06-05}
+On \([-1,1]\) let \(f_n(x)=\sqrt{x^2+n^{-2}}\) for \(n\ge1\).
+These smooth functions converge uniformly to \(|x|\), since
+\(0\le\sqrt{x^2+n^{-2}}-|x|\le n^{-1}\) by squaring the bounds
+\(|x|\) and \(|x|+1/n\). Their derivatives are
+\(f_n'(x)=x/\sqrt{x^2+n^{-2}}\), so \(|f_n'|\le1\) and
+\(f_n'(x)\to\operatorname{sgn}(x)\) for every \(x\), with value
+zero at \(x=0\). The limit function has slopes \(-1\) and \(1\)
+on the two sides of \(0\), so it has no derivative there.
+The derivative family fails the equicontinuity test since \(f_n'(0)=0\)
+and \(f_n'(1/n)=1/\sqrt2\) for increments \(1/n\to0\).
+\end{example}
+\anproof{AN01-C06-05}
+Indeed, for \(t>0\) the difference quotient of \(\sqrt{t}\) is
+\(1/(\sqrt{t+h}+\sqrt{t})\) for small nonzero \(h\), and
+\(|\sqrt{t+h}-\sqrt{t}|\le |h|/\sqrt t\). This gives the derivative
+\(1/(2\sqrt t)\). Repeated use of Proposition~\ref{res:an01-c04-06}
+gives smoothness on the positive half-line and the derivative above,
+since \(x^2+n^{-2}>0\).
+
+
+\section{Power series and endpoint slopes}
+
+\anhead{AN01-C06-06}{Proof}
+\begin{theorem}[The radius and interior calculus of a power series]\label{res:an01-c06-06}
+For real coefficients \(a_n\) and real center \(c\), set
+\[
+ R=\left(\limsup_{n\to\infty}|a_n|^{1/n}\right)^{-1},
+ \qquad 1/0=\infty,\qquad 1/\infty=0 .
+\]
+The series \(\sum a_n(x-c)^n\) converges absolutely for
+\(|x-c|<R\) and diverges for \(|x-c|>R\). It always converges at \(c\).
+On every closed interval \(|x-c|\le r\), \(0\le r<R\), it and each formal
+derivative series converge absolutely and uniformly. For \(R>0\) the sum has
+the corresponding termwise derivatives in the interior, and its
+primitive there vanishing at \(c\) is
+\(\sum_{n\ge0}a_n(x-c)^{n+1}/(n+1)\).
+The formal derivative and primitive series have the original radius.
+\end{theorem}
+\anproof{AN01-C06-06}
+\begin{proof}
+At \(x=c\) only \(a_0\) remains. For \(t=|x-c|>0\), the limsup
+of the \(n\)th roots of the term magnitudes is
+\(t\limsup_{n\to\infty}|a_n|^{1/n}\), with \(n\ge1\).
+The root test of Theorem~\ref{res:an01-c02-05} gives the interior
+and exterior assertions, including \(R=0\) and \(R=\infty\).
+
+For \(0\le r<R\), choose \(0<s<\rho<R\) with \(r\le s\).
+Absolute convergence at distance \(\rho\) gives
+\(|a_n|\rho^n\le M\) for some \(M>0\). On \(|x-c|\le s\) the
+absolute value of the \(k\)th derivative of term \(n\), for
+\(n\ge\max(1,k)\), is at most
+\[
+  M\rho^{-k} n^k (s/\rho)^{n-k}.
+\]
+For each fixed \(k\ge0\) the ratio of successive bounds tends to
+\(s/\rho<1\). Apply the ratio test and Theorem~\ref{res:an01-c06-10}.
+The polynomials differentiate by Proposition~\ref{res:an01-c04-06}.
+For each order the series converges at \(c\), so repeated use of
+Theorem~\ref{res:an01-c06-03} gives the derivatives on the interior
+of these intervals. Every point strictly inside the radius belongs
+to such an interior.
+
+Theorem~\ref{res:an01-c06-02} integrates the series from \(c\) to
+\(x\), using Theorem~\ref{res:an01-c05-03} on the individual
+monomials and reversing orientation if \(x<c\). The sum is continuous
+in the interior by differentiability, so Theorem~\ref{res:an01-c05-02}
+gives a primitive. Its value at \(c\) fixes it uniquely by
+Theorem~\ref{res:an01-c04-02}.
+
+The estimates show that differentiation cannot decrease the radius.
+Conversely, at every distance \(t>0\) of absolute convergence of the
+derivative series,
+\[
+ \sum_{n\ge1}|a_n|t^n
+ \le t\sum_{n\ge1} n|a_n|t^{n-1}<\infty.
+\]
+A strictly larger radius would contradict divergence of the original
+series at an intermediate distance. Thus the radii agree, including
+the extreme cases. The formal derivative of the primitive series
+is the original series, so the same equality applies
+\cite[Ch.~M03.13, radius, compact uniform convergence, and
+real-variable calculus of power series]{mg-d03}.
+\end{proof}
+
+For \(0<R<\infty\) the two endpoints require separate numerical
+convergence tests.
+
+\anhead{AN01-C06-07}{Proof}
+\begin{theorem}[Abel's theorem at a convergent endpoint]\label{res:an01-c06-07}
+Let \(\sum a_n\) converge to \(S\) in \(\mathbb R\). Then
+\(\sum a_n t^n\) converges absolutely for \(0\le t<1\), and its
+sum tends to \(S\) as \(t\uparrow1\). For a series centered at zero
+whose left endpoint is \(-R\), \(0<R<\infty\), ordinary convergence
+of \(\sum a_n(-R)^n\) implies the corresponding limit from the right.
+\end{theorem}
+\anproof{AN01-C06-07}
+\begin{proof}
+The partial sums \(s_n\to S\) are bounded, as are their differences
+\(a_n\) with \(s_{-1}=0\). For \(0\le t<1\), geometric comparison
+gives absolute convergence of both weighted series with coefficients
+\(a_n\) and \(s_n\) (Theorems~\ref{res:an01-c02-04}
+and~\ref{res:an01-c02-05}). Sum by parts through \(N\)
+(Theorem~\ref{res:an01-c02-09}) and use \(s_Nt^{N+1}\to0\) to get
+\[
+ \sum_{n\ge0}a_nt^n-S=(1-t)\sum_{n\ge0}(s_n-S)t^n.
+\]
+The weights \((1-t)t^n\) are nonnegative and sum to one.
+Choose a tail with \(|s_n-S|<\varepsilon/2\). Its contribution is
+at most \(\varepsilon/2\) and the finite prefix tends to zero as
+\(t\uparrow1\). For the left endpoint apply this result to
+\(b_n=a_n(-R)^n\) and \(t=-x/R\). Then \(b_nt^n=a_nx^n\) and
+\(x\downarrow-R\) gives \(t\uparrow1\)
+\cite[Ch.~M03.13, Abel's endpoint theorem]{mg-d03}.
+\end{proof}
+
+A derivative at the endpoint needs separate control.
+
+\anhead{AN01-C06-08}{Proof}
+\begin{proposition}[Endpoint derivative for nonnegative coefficients]\label{res:an01-c06-08}
+Let \(0<R<\infty\), let \(a_n\ge0\) for \(n\ge0\), and assume
+\(\sum_{n\ge0}a_nR^n<\infty\). Write \(F(x)=\sum_{n\ge0}a_nx^n\)
+on \([0,R]\). Then
+\[
+ \lim_{x\uparrow R}\frac{F(R)-F(x)}{R-x}
+   =\sum_{n\ge1} n a_n R^{n-1}\quad\text{in }[0,\infty].
+\]
+Thus a finite left derivative exists exactly when the formal
+derivative series is summable at \(R\).
+\end{proposition}
+\anproof{AN01-C06-08}
+\begin{proof}
+For \(0\le x<R\), each term at \(x\) is bounded by the corresponding
+term at \(R\), so both series converge. Subtract them and divide by the
+fixed positive number \(R-x\). Polynomial factorization gives
+\[
+ \frac{F(R)-F(x)}{R-x}
+ =\sum_{n\ge1} a_n\sum_{j=0}^{n-1}R^{n-1-j}x^j.
+\]
+For each \(n\) the term is nonnegative, nondecreasing in \(x\), and
+tends to \(n a_nR^{n-1}\). Consequently the whole quotient is
+nondecreasing, bounded above in the extended sense by the stated
+series. Write \(S\) for that series in \([0,\infty]\). For any real
+\(B<S\), choose \(N\) with \(\sum_{n=1}^N n a_nR^{n-1}>B\).
+The corresponding finite sum in the factorization then exceeds
+\(B\) for all \(x\) sufficiently close to \(R\) from the left.
+The whole quotient is at least that finite sum. This proves the
+limit, even when \(S=\infty\).
+\end{proof}
+
+
+\anhead{AN01-C06-09}{Proof}
+\begin{example}[A finite slope with a divergent formal endpoint series]\label{res:an01-c06-09}
+For \(F(x)=\sum_{n\ge1}(-1)^{n-1}x^n/n\) on \([0,1]\), the left derivative at \(1\) equals \(1/2\), although the formal derivative series diverges at \(1\).
+\end{example}
+\anproof{AN01-C06-09}
+\begin{proof}
+Let \(F(x)=\sum_{n\ge1}(-1)^{n-1}x^n/n\) for \(0\le x\le1\).
+At \(x=1\) the even partial sums increase and the odd partial sums
+decrease because the terms alternate with decreasing magnitudes.
+Their difference tends to zero, so both converge to a common limit
+by Theorem~\ref{res:an01-c02-06}. Abel's theorem gives continuity
+at \(1\). Convergence at \(1\) forces the radius to be at least
+one by Theorem~\ref{res:an01-c06-06}. Thus for \(0<x<1\),
+termwise differentiation gives the geometric sum
+\[
+ F'(x)=\sum_{n\ge1}(-1)^{n-1}x^{n-1}=\frac{1}{1+x}.
+\]
+For each \(x\in(0,1)\), the mean value theorem on \([x,1]\) gives
+\((F(1)-F(x))/(1-x)=1/(1+\xi_x)\) for \(x<\xi_x<1\). This tends to
+\(1/2\) as \(x\uparrow1\). At \(1\), the terms of the formal
+derivative series are \((-1)^{n-1}\) and fail to tend to zero.
+\end{proof}
+
+
+\section*{Supporting results and constructions}
+\anentry{AN01-Darboux}{Upper and lower integrals}
+For bounded real \(f\) on \([a,b]\), take cell infima and suprema times lengths and sum. Integrability means \(a\le b\) and equality of the supremum of lower sums and the infimum of upper sums. A fine tagged limit uses all taggings below one mesh threshold.
+\anwhy{AN01-Darboux}
+The sums agree at zero on a singleton. The common value is the integral. Interchanging the endpoints in the oriented convention changes its sign.\anend
+
+\anentry{AN01-UniformLimits}{Uniform error and the Cauchy test}
+Uniform convergence of real functions on \(E\) is equivalent to \(\sup_{x\in E}|f_n(x)-f(x)|\to0\) in the extended nonnegative reals. A uniform Cauchy sequence has a uniform limit. Apply this to inclusive partial sums for series.
+\anwhy{AN01-UniformLimits}
+Bound the supremum with half the requested tolerance. Conversely each error is bounded by the supremum. For a Cauchy family take pointwise limits in the uniform tail bound. The empty supremum is zero.\anend
+
+\anentry{AN01-EquicontinuousLimit}{Convergence on a dense set}
+On a nondegenerate compact interval, uniformly equicontinuous real functions converging pointwise on a dense subset converge uniformly.
+\anwhy{AN01-EquicontinuousLimit}
+Choose a finite net in that subset. Use the same Cauchy threshold at its finitely many centres and split each difference into three errors.\anend
+
+\anentry{AN01-PowerData}{Power series coefficients}
+Use \(a_n(x-c)^n\) and the reciprocal of the extended upper limit of \(|a_{n+1}|^{1/(n+1)}\) as radius. Differentiation gives \((n+1)a_{n+1}\). Integration starts with zero and continues with \(a_n/(n+1)\).
+\anwhy{AN01-PowerData}
+Differentiate each monomial. Orders above its degree vanish. Reindex the remaining terms, and fix the primitive at the centre.\anend
+
+\anentry{AN01-PowerBounds}{Interior estimates for all orders}
+A real power series converges absolutely at its centre and strictly inside the radius and diverges strictly outside. Each formal derivative series, including order zero, and its absolute series converge uniformly on \(|x-c|\le r<R\) for \(r\ge0\).
+\anwhy{AN01-PowerBounds}
+Use the root test away from the centre. Choose an intermediate radius to absorb the polynomial factor from differentiating into a geometric bound. At \(r=0\) only one derivative term can survive.\anend
+
+\anentry{AN01-PositiveSecant}{Positive secant sums}
+If \(a_n\ge0\), \(R>0\) and \(\sum a_nR^n\) converges, then for \(0\le x<R\) the secant to \(R\) is the sum of \(a_n\sum_{j<n}x^jR^{n-1-j}\). Each term is bounded by and tends to \(na_nR^{n-1}\) as \(x\uparrow R\).
+\anwhy{AN01-PositiveSecant}
+Compare with the endpoint series and subtract the two convergent sums. Factor each difference of powers. At index zero the inner sum is empty.\anend
+
+\chapter{Variation, absolute continuity, and Stieltjes integration}
+\label{chap:variation}
+
+Fix real numbers $a<b$. All functions in this chapter are real-valued.
+Variation concerns the actual values of a function, including its endpoints.
+The normalized Stieltjes measure will have no mass at $a$ and will include
+any jump from the left at $b$. The classical Riemann--Stieltjes definition
+uses refinements and includes both endpoints of each tag interval. Those
+conventions matter when one or both functions jump.
+
+\section{Variation and absolute continuity}
+
+For $a\leq u<v\leq b$ write
+\[
+ V_F[u,v]=\sup_{u=x_0<\cdots <x_n=v}
+      \sum_{j=1}^n |F(x_j)-F(x_{j-1})|,
+ \qquad V_F[u,u]=0.
+\]
+The supremum is taken over all finite partitions. The condition
+$V_F[a,b]<\infty$ defines bounded variation, abbreviated BV. We use
+the following interval results from the released MathGenome notes.
+
+\anhead{AN01-D01-01}{Proof}
+\begin{theorem}[Interval variation and Jordan decomposition]
+\label{res:an01-d01-01}
+For $F$ of bounded variation, $V_F[u,v]=V_F[u,w]+V_F[w,v]$
+when $u\leq w\leq v$. In particular $V(x)=V_F[a,x]$ is nondecreasing
+and $V(v)-V(u)\geq |F(v)-F(u)|$. Writing
+\[
+ P(x)=\frac{V(x)+F(x)-F(a)}2,\qquad
+ N(x)=\frac{V(x)-F(x)+F(a)}2
+\]
+gives two bounded nondecreasing functions that vanish at $a$, with
+$F=F(a)+P-N$. Conversely, differences of bounded nondecreasing
+functions are BV. A BV function is bounded and has finite one-sided
+limits on the available sides of every point. Its discontinuities are
+at most countable.
+\end{theorem}
+
+\anproof{AN01-D01-01}
+\begin{proof}
+As in \cite[M03.15, variation rules and Jordan decomposition]{mg-d03}
+and \cite[Ch.~12, Variation and Jordan decomposition]{mg-d11},
+insert $w$ into a partition of $[u,v]$. The triangle inequality gives
+the upper bound by the two variations. Concatenate partitions within
+$\varepsilon/2$ of the two suprema for the reverse bound, then let
+$\varepsilon\downarrow0$. The endpoint cases use $V_F[u,u]=0$.
+The single increment on $[u,v]$ now gives the asserted bound, so
+$P,N$ have nonnegative increments. Since $P+N=V$, both are bounded,
+as is $F$. Conversely, for $F=U-W$ with $U,W$ nondecreasing, every
+partition sum is at most $U(b)-U(a)+W(b)-W(a)$ by telescoping.
+
+For a bounded nondecreasing function the left limit is the supremum
+of all values to the left, and the right limit is the infimum on
+the right, whenever the respective side is available. At an interior
+discontinuity the two limits enclose a nonempty open interval since
+the value lies between them. Such intervals are disjoint for distinct
+points. Each contains a rational by Theorem~\ref{res:an01-c01-02},
+so there are at most countably many. Add the two possible endpoints
+and take the union for $P$ and $N$ to obtain the result for $F$.
+\end{proof}
+
+
+\anhead{AN01-D01-06}{Argument}
+\begin{definition}[Absolute continuity on an interval]\label{res:an01-d01-06}
+A function $F:[a,b]\to\mathbb R$ is absolutely continuous, abbreviated
+AC, if for every $\varepsilon>0$ there is $\delta>0$ such that
+\[
+ \sum_{j=1}^m(v_j-u_j)<\delta
+ \quad\Longrightarrow\quad
+ \sum_{j=1}^m |F(v_j)-F(u_j)|<\varepsilon
+\]
+for all finite families of pairwise disjoint open subintervals
+$(u_j,v_j)$ of $[a,b]$. Shared endpoints are permitted.
+\end{definition}
+
+\anproof{AN01-D01-06}
+We write $m$ for Lebesgue measure and $L^1([a,b])$ for the
+measurable functions with finite integral of the absolute value,
+identified almost everywhere. For comparisons of Borel measures,
+we restrict $m$ to Borel sets and use Borel representatives of
+$L^1$ classes. This gives the same integrals as the completion,
+since every Lebesgue measurable set differs from a Borel set by
+a null set, and the same replacement works for the countably many
+level sets in a simple-function approximation.
+A finite signed measure $\nu$ has
+Jordan parts $\nu^+$ and $\nu^-$, concentrated on disjoint
+measurable sets. Its total variation is $|\nu|=\nu^++\nu^-$.
+For $u\in L^1(|\nu|)$, the definition by the two positive integrals
+and the triangle inequality give
+$|\int u\,d\nu|\le\int |u|\,d|\nu|$.
+Equivalently, $|\nu|(E)$ is the supremum of $\sum_i|\nu(E_i)|$
+over finite measurable partitions of $E$. The triangle inequality
+gives the upper bound and splitting $E$ along the two Jordan sets
+attains it. In particular $|\nu|(\{x\})=|\nu(\{x\})|$ for measurable
+singletons, and variation commutes with restriction to a measurable
+set. We use the measure conventions and integral bounds of
+\cite[Chs.~3, 6 and 14]{mg-d11}.
+
+
+\anhead{AN01-D01-02}{Proof}
+\begin{theorem}[The fundamental theorem for absolutely continuous functions]
+\label{res:an01-d01-02}
+On $[a,b]$ an AC function is uniformly continuous and of bounded
+variation. A function $F$ is AC if and only if there is an $h\in
+L^1([a,b])$ such that
+\[
+    F(x)=F(a)+\int_a^x h(t)\,dt\qquad(a\leq x\leq b).
+\]
+In this case $F'=h$ almost everywhere and
+$V_F[u,v]=\int_u^v |h(t)|\,dt$ on each subinterval. Conversely, for each
+$h\in L^1([a,b])$ the displayed primitive is AC and has derivative
+$h$ almost everywhere.
+\end{theorem}
+
+\anproof{AN01-D01-02}
+\begin{proof}
+One interval in Definition~\ref{res:an01-d01-06} gives uniform
+continuity. For error one, divide $[a,b]$ into $M$ intervals of
+length less than the corresponding $\delta$. Inserting these division
+points into any partition can only increase its sum. Each of the $M$
+pieces then contributes less than one by AC, so $V_F[a,b]\le M$.
+
+Use the compact AC fundamental theorem and the primitive theorem
+of \cite[Ch.~12, Basic AC properties, Primitives and The AC fundamental
+theorem]{mg-d11}, which use the same disjoint open intervals. The
+first gives pointwise reconstruction with an $L^1$ density. The
+second gives AC and the derivative assertion for each such primitive,
+independently of the representative of $h$. Subtract the formula at
+$u$ and apply the primitive variation identity to $h|_{[u,v]}$ with
+initial value $F(u)$ when $u<v$. For $u=v$ both sides are zero.
+In particular, an AC function with derivative zero almost everywhere
+is constant.
+\end{proof}
+
+
+\anhead{AN01-D01-03}{Proof}
+\begin{theorem}[Differentiation of BV functions]
+\label{res:an01-d01-03}
+A BV function $F$ has a finite derivative almost everywhere in $(a,b)$.
+This derivative is integrable and
+\[
+     \int_a^b |F'(t)|\,dt\leq V_F[a,b].
+\]
+For nondecreasing $F$ one has $F'\geq 0$ almost everywhere.
+\end{theorem}
+
+\anproof{AN01-D01-03}
+\begin{proof}
+Use the monotone differentiation theorem in
+\cite[Ch.~12, Differentiating a monotone function and Differentiating BV
+functions]{mg-d11}. For nondecreasing $U$ it gives a nonnegative
+integrable derivative almost everywhere with integral at most
+$U(b)-U(a)$. To recall why this applies to the original values, write
+$R(y)=U(y+)$ in the interior. At a continuity point $x$ of $U$ where
+$R$ is differentiable, $U(x)=R(x)$ and for $0<\eta<1$ and small
+$h\ne0$,
+\[
+ R(x+h-\eta|h|)\le U(x+h)\le R(x+h).
+\]
+Subtract $R(x)$ and divide by $h$, reversing the bounds for $h<0$.
+The outer quotients tend to $(1-\eta)R'(x)$ and $R'(x)$ on the
+right, and to $(1+\eta)R'(x)$ and $R'(x)$ on the left. Letting
+$\eta\downarrow0$ gives $U'(x)=R'(x)$. The discarded discontinuities
+are countable by Theorem~\ref{res:an01-d01-01}.
+
+Apply the monotone result to the two components in that theorem.
+On their common set of differentiability, $|F'|=|P'-N'|\le P'+N'$.
+The integral is at most $P(b)+N(b)=V_F[a,b]$, with value zero
+assigned to the derivatives on the exceptional null set.
+\end{proof}
+
+
+\anhead{AN01-D01-04}{Proof}
+\begin{example}[A nonconstant continuous BV function with zero derivative almost everywhere]
+\label{res:an01-d01-04}
+The Cantor staircase $C:[0,1]\to[0,1]$ is continuous and
+nondecreasing, with $C(0)=0$, $C(1)=1$, and $C'=0$ almost everywhere.
+It has variation one and is not AC. Its normalized Stieltjes measure
+is a nonzero atomless probability measure supported on a Lebesgue
+null set.
+\end{example}
+
+\anproof{AN01-D01-04}
+\begin{proof}
+Use the staircase construction of \cite[M03.15,
+\texttt{K03.15.cantor\_function}]{mg-d03} and
+\cite[Chs.~3 and 12, The singular continuous function]{mg-d11}.
+Starting with the identity on $[0,1]$, replace each surviving linear
+rise by two equal linear rises on the outer thirds, keeping the
+middle third flat and preserving the endpoint values. At stage $n$
+each surviving rise has height $2^{-n}$, so any two later stages
+differ uniformly by at most $2^{-n}$. By Theorem~\ref{res:an01-c02-01}
+there is a pointwise limit $C$, and letting one stage tend to infinity
+in this bound gives uniform convergence. At each point the relative
+limit of every stage is its value there, so Theorem~\ref{res:an01-c06-01}
+gives continuity of $C$. It is nondecreasing and has the original
+endpoint values. Thus its variation is one. The surviving intervals
+have total length $(2/3)^n$, so their limiting set is null. On the
+complement $C$ is locally constant, giving $C'=0$ almost everywhere.
+Theorem~\ref{res:an01-d01-02} excludes AC.
+
+By the normalized correspondence in \cite[Ch.~12]{mg-d11}, the
+constant extension of $C$ has a positive measure of mass $1-0=1$
+and continuity gives zero mass to every singleton. Each removed
+interval has measure zero by constancy, as do the two exterior
+open rays. Their countable union is the complement of the null set.
+\end{proof}
+
+
+\section{The half-open convention and the tagged-sum bridge}
+
+\anhead{AN01-D02-10}{Argument}
+\begin{definition}[Tagged Stieltjes sums and refinement convergence]\label{res:an01-d02-10}
+For a partition $P=(a=x_0<\cdots<x_n=b)$ of $[a,b]$, let
+$|P|=\max_j(x_j-x_{j-1})$. A tagging consists of arbitrary
+$\xi_j\in[x_{j-1},x_j]$. Define
+\[
+     S(P,\xi;f,F)=
+       \sum_{j=1}^n f(\xi_j)\bigl(F(x_j)-F(x_{j-1})\bigr).
+\]
+A partition $P$ refines $Q$ if every node of $Q$ occurs in $P$.
+A refinement integral is a value $I$ for which every $\varepsilon>0$
+admits a partition $Q$ such that $|S(P,\xi;f,F)-I|<\varepsilon$
+for every refinement $P$ of $Q$ and every tagging $\xi$.
+For the unrestricted mesh limit, every $\varepsilon>0$ must admit
+a $\delta>0$ giving this inequality for every $P$ with $|P|<\delta$
+and every tagging, with no prescribed nodes.
+\end{definition}
+\anproof{AN01-D02-10}
+The two conditions quantify over all taggings. In the refinement condition we prescribe the nodes of one partition. In the mesh condition no node other than the endpoints is prescribed. Subdivision never increases the mesh, so a mesh limit is also a refinement limit by first choosing an equally spaced partition with sufficiently small mesh.
+
+
+\anhead{AN01-D02-01}{Proof}
+\begin{proposition}[Continuous integrands and pointwise BV integrators]
+\label{res:an01-d02-01}
+If $f$ is continuous and $F$ is BV on $[a,b]$, the refinement
+integral and the unrestricted tagged mesh limit both exist and have
+the same value. Their common value has absolute value at most
+$\|f\|_\infty V_F[a,b]$. This assertion also applies when $F$ is
+given with noncanonical values at its jumps.
+\end{proposition}
+
+\anproof{AN01-D02-01}
+\begin{proof}
+Use the tagged sums of Definition~\ref{res:an01-d02-10}.
+Let \(V=V_F[a,b]\), and let \(\omega_f(\delta)\) be the supremum
+of \(|f(s)-f(t)|\) over \(|s-t|\le\delta\) on \([a,b]\).
+Uniform continuity on the compact interval gives
+\(\omega_f(\delta)\to0\) by Theorem~\ref{res:an01-c03-04}.
+When \(Q\) refines \(P\), split each increment of \(P\) into the
+increments of its cells in \(Q\). The old tag and each new tag
+in that cell lie in the same closed interval of \(P\). For arbitrary
+taggings \(\xi,\eta\), it follows that
+\[
+ |S(P,\xi;f,F)-S(Q,\eta;f,F)|\le V\omega_f(|P|).
+\]
+This is the common-refinement estimate of
+\cite[M03.15, continuous integrands and BV integrators]{mg-d03}.
+Two arbitrarily tagged partitions of mesh below \(\delta\) share a
+common refinement, so their sums differ by at most
+\(2V\omega_f(\delta)\). Select one tagged partition of mesh below
+\(1/n\) for each \(n\ge1\), for example by equal subdivision.
+Their sums are Cauchy and converge to
+some \(I\) by Theorem~\ref{res:an01-c02-01}. Comparing an arbitrary
+fine tagged partition to this sequence and passing to its limit proves
+unrestricted mesh convergence to \(I\). A fixed sufficiently fine
+partition has only equally fine or finer refinements, hence \(I\)
+is also the refinement integral. Any two controlling partitions
+have a common refinement, so the refinement value is unique.
+Each sum has magnitude at most \(\|f\|_\infty V\). All increments
+used in the proof are differences of the given point values of \(F\).
+\end{proof}
+
+
+\anhead{AN01-D02-02}{Proof}
+\begin{theorem}[Normalized signed Stieltjes correspondence on the line]
+\label{res:an01-d02-02}
+For a right-continuous real function $H$ on $\mathbb R$ of finite
+global variation with $H(-\infty)=0$, there is a unique finite
+signed Borel measure $\nu_H$ such that
+$\nu_H((-\infty,t])=H(t)$. In particular, for $u<v$,
+\[
+ \nu_H((u,v])=H(v)-H(u),\qquad
+ \nu_H(\{v\})=H(v)-H(v-),\qquad
+ |\nu_H|((u,v])=V_H[u,v].
+\]
+Here $|\nu_H|$ denotes the total variation measure. Conversely a finite
+signed Borel measure gives a function with these properties by its
+cumulative values.
+\end{theorem}
+
+\anproof{AN01-D02-02}
+\begin{proof}
+Here global variation is the supremum of all finite absolute increment sums
+on the line, and $H(-\infty)=0$ means $\lim_{t\to-\infty}H(t)=0$.
+Apply the real case of \cite[Ch.~12, Normalized Stieltjes
+correspondence]{mg-d11} for existence and uniqueness. The cumulative
+values give the increments by subtraction. Continuity from below
+on $(-\infty,v)$ gives the singleton formula.
+
+For the variation identity, write $W(t)$ for the variation up to $t$.
+The cited theorem gives $|\nu_H|((-\infty,t])=W(t)$. Splitting
+partitions at $u$ and concatenating as in
+Theorem~\ref{res:an01-d01-01} gives $W(v)=W(u)+V_H[u,v]$.
+Thus subtraction gives exactly the variation on $(u,v]$.
+Conversely, continuity of a finite signed measure on decreasing sets
+gives right continuity of its cumulative function and limit zero at
+$-\infty$. Each partition sum is bounded by the total variation mass
+on the line. Uniqueness then identifies the original measure.
+\end{proof}
+
+
+\anhead{AN01-D02-03}{Proof}
+\begin{theorem}[The compact signed measure and its endpoint masses]
+\label{res:an01-d02-03}
+Let $F$ be BV on $[a,b]$, with $F$ right-continuous at every
+$x\in[a,b)$. There is a unique finite signed Borel measure $dF$ on
+$[a,b]$ such that
+\[
+ dF(\{a\})=0,\qquad dF((u,v])=F(v)-F(u)\quad(a\leq u<v\leq b).
+\]
+It satisfies $dF(\{x\})=F(x)-F(x-)$ for $a<x\leq b$, and
+\[
+    |dF|((u,v])=V_F[u,v]\qquad(a\leq u<v\leq b).
+\]
+Conversely, for a finite signed Borel measure $\mu$ on $[a,b]$
+with $\mu(\{a\})=0$, the function $x\mapsto c+\mu((a,x])$ is BV
+and right-continuous for $x<b$, has value $c$ at $a$, and has
+$dF=\mu$. Thus adding a constant to $F$ leaves $dF$ unchanged.
+\end{theorem}
+\anproof{AN01-D02-03}
+\begin{proof}
+Extend $F-F(a)$ constantly to the complement of $[a,b]$. Denote the
+extended function by $H$. It is zero on $(-\infty,a]$ and equal to
+$F(b)-F(a)$ on $[b,\infty)$. Clamping the nodes of any real partition
+to $[a,b]$ preserves its increment sum after repeated clamped
+nodes are deleted. Any such sum is bounded by $V_F[a,b]$, and the
+reverse bound follows from partitions of $[a,b]$. Right continuity
+at $a$ joins the zero extension there. At $b$, right continuity
+holds because $H$ is constant on the right, irrespective of its left
+limit. Theorem~\ref{res:an01-d02-02} therefore applies.
+
+By constancy of $H$ and the variation identity, $|\nu_H|$ vanishes
+on $(a-n,a]$ and $(b,b+n]$ for each positive integer $n$. These
+intervals exhaust the complement of $(a,b]$, so $|\nu_H|$ vanishes
+there.
+Restrict to $[a,b]$. The interval, singleton, and variation formulas
+follow from Theorem~\ref{res:an01-d02-02}. In the singleton formula the
+subtracted constant cancels. For uniqueness, $\{a\}$ and the half-open
+intervals generate a finite-union algebra on $[a,b]$. It contains
+every $[a,t]$, and these initial intervals generate the relative
+Borel sets. Indeed, taking complements and countable increasing
+unions gives all relative open rays, hence a countable interval base.
+For the difference of two such signed measures, the class of
+Borel sets on which it vanishes is a Dynkin system. The difference
+vanishes on the algebra by finite additivity, in particular on the
+whole interval, and countable additivity gives
+closure under relative complements and countable disjoint unions.
+The generating interval algebra is a pi-system, so the
+pi--lambda theorem \cite[Ch.~1, generating classes]{mg-d11} gives
+uniqueness on all Borel sets.
+
+For the converse, extend $\mu$ by zero to the line and take its
+cumulative function using Theorem~\ref{res:an01-d02-02}. For $x$ in
+$[a,b]$ the cumulative value is $\mu((a,x])$, since $\{a\}$ has zero
+mass. The interval formulas then identify its compact Stieltjes
+measure with $\mu$.
+\end{proof}
+
+
+\anhead{AN01-D02-04}{Proof}
+\begin{theorem}[Continuous test functions and arbitrary fine tagged partitions]
+\label{res:an01-d02-04}
+Let $F$ satisfy the hypotheses of Theorem~\ref{res:an01-d02-03} and
+let $f\in C([a,b])$. For every partition and every tagging,
+\[
+ \left|S(P,\xi;f,F)-\int_{[a,b]} f\,dF\right|
+ \leq \omega_f(|P|)\,|dF|((a,b])
+ = \omega_f(|P|)\,V_F[a,b],
+\]
+where $\omega_f(r)=\sup\{|f(x)-f(y)|:|x-y|\leq r,\ x,y\in[a,b]\}$.
+In particular the unrestricted mesh limit of the sums, the
+refinement integral, and the signed-measure integral agree.
+\end{theorem}
+\anproof{AN01-D02-04}
+\begin{proof}
+Set $g_P(t)=f(\xi_j)$ for $t\in(x_{j-1},x_j]$ and give $g_P$ any
+value at $a$. By the compact interval rule and $dF(\{a\})=0$,
+\[
+ \int g_P\,dF
+  =\sum_{j=1}^n f(\xi_j)dF((x_{j-1},x_j])=S(P,\xi;f,F).
+\]
+Every $t\in(x_{j-1},x_j]$ has distance at most $|P|$ from
+$\xi_j$. Since $|dF|(\{a\})=0$, integrating the resulting bound
+on $|g_P-f|$ against $|dF|$ gives the asserted estimate.
+Uniform continuity by Theorem~\ref{res:an01-c03-04} implies
+$\omega_f(r)\to 0$ as $r\downarrow 0$. Refinements of a fixed
+partition of mesh below a given threshold also have mesh below
+that threshold, so the mesh-limit value is a refinement integral.
+Uniqueness of the refinement value follows by taking a common
+refinement of any two controlling partitions.
+\end{proof}
+
+
+\anhead{AN01-D02-05}{Proof}
+\begin{corollary}[Almost-everywhere continuity with respect to variation]
+\label{res:an01-d02-05}
+For a right-continuous BV integrator as above, suppose $f$ is
+bounded Borel and is continuous at $|dF|$-almost every point of
+$[a,b]$, in the relative topology. Then all fine tagged sums converge
+to $\int_{[a,b]}f\,dF$, uniformly over the tags in the mesh-limit
+sense.
+\end{corollary}
+\anproof{AN01-D02-05}
+\begin{proof}
+For any sequence of partitions with meshes tending to zero and
+any tags, form \(g_P\) as in the proof of
+Theorem~\ref{res:an01-d02-04}, taking \(g_P(a)=f(a)\).
+By Theorem~\ref{res:an01-d02-03}, \(|dF|(\{a\})=|dF(\{a\})|=0\).
+Away from \(a\), the tag in the cell containing \(t\) tends to \(t\).
+At continuity points this gives \(g_P(t)\to f(t)\). The error
+\(|g_P-f|\) is bounded by \(2\|f\|_\infty\), integrable for the
+finite positive measure \(|dF|\). Dominated convergence
+\cite[Ch.~6]{mg-d11} therefore gives
+\(\int |g_P-f|\,d|dF|\to0\), which bounds the absolute error of
+the signed-measure integrals. If the unrestricted mesh-limit assertion
+failed, there would be an $\varepsilon>0$ and, for every positive
+integer $n$, a tagged partition with mesh less than $1/n$ and
+error at least $\varepsilon$. This would give a sequence contradicting
+the convergence just proved.
+\end{proof}
+
+
+\anhead{AN01-D02-06}{Proof}
+\begin{proposition}[Absolute continuity gives a density for the compact measure]
+\label{res:an01-d02-06}
+For a right-continuous BV function $F$ on $[a,b]$, absolute
+continuity of $F$ is equivalent to $dF\ll m|_{[a,b]}$ and also to
+the existence of a single $h\in L^1([a,b])$ such that
+\[
+ F(x)=F(a)+\int_a^x h(t)\,dt\qquad (a\le x\le b).
+\]
+Here $m$ is Lebesgue measure, and absolute continuity of a signed
+measure means absolute continuity of its variation. Equivalently,
+the signed measure vanishes on every Borel set of Lebesgue measure
+zero. In that case $dF$ and $|dF|$ extend to the Lebesgue completion
+and vanish on all Lebesgue-null sets. Under these conditions $dF=h\,m$ and
+$|dF|=|h|\,m$ on $[a,b]$, where $h=F'$ almost everywhere.
+For continuous $f$ the common integral of
+Theorem~\ref{res:an01-d02-04} then equals $\int_a^b f(t)F'(t)\,dt$.
+\end{proposition}
+\anproof{AN01-D02-06}
+\begin{proof}
+For a Borel null set, each cell of any finite Borel partition is also
+null. Thus vanishing on all such sets gives zero variation there by the
+partition formula. Conversely $|dF(E)|\le |dF|(E)$. For a set in the
+completion take any Borel representative modulo a null set. Any two
+choices differ on a Borel null set and hence give the same values for
+$dF$ and $|dF|$. For a disjoint sequence, subtracting the preceding
+representatives from each representative removes only null overlaps.
+Countable additivity follows from the Borel case.
+
+The AC equivalence with reconstruction is
+Theorem~\ref{res:an01-d01-02}. If reconstruction holds, the signed
+measure $h\,m$ has the required increments and no atom at $a$.
+Uniqueness in Theorem~\ref{res:an01-d02-03} gives $dF=h\,m$.
+For a Borel representative of $h$, the measures $h_+\,m$ and $h_-\,m$
+are concentrated on disjoint Borel sign sets, so the variation has
+density $|h|$ by \cite[Ch.~14, variation of a density]{mg-d11}.
+In the other direction, the normalized extension used in
+Theorem~\ref{res:an01-d02-03} has on the line a signed Stieltjes
+measure that is zero away from $(a,b]$, hence is absolutely
+continuous with respect to Lebesgue measure on the line if
+$dF\ll m|_{[a,b]}$. The established AC--Stieltjes equivalence
+\cite[Ch.~12, AC and the Stieltjes measure]{mg-d11} reconstructs
+that extension from its $L^1$ derivative. Restriction to $[a,b]$
+gives the asserted reconstruction. The last assertion follows
+by substituting the density in the measure integral.
+\end{proof}
+
+
+\section{Jumps, integrability, and product increments}
+
+\anhead{AN01-D02-07}{Proof}
+\begin{example}[Why common jumps can defeat tagged sums]
+\label{res:an01-d02-07}
+Take $a<c<b$ and $F=f=1_{[c,b]}$. The measure integral exists
+and equals one. Neither the refinement integral nor the
+unrestricted tagged mesh limit exists.
+\end{example}
+\anproof{AN01-D02-07}
+\begin{proof}
+The masses of $\delta_c$ satisfy the conditions of
+Theorem~\ref{res:an01-d02-03}, so $dF=\delta_c$. For a partition
+containing $c$, the only nonzero increment belongs to the cell
+immediately to its left. Tag that cell first at $c$ and then at
+some point strictly less than $c$. The sums are respectively one
+and zero. Every controlling partition can be refined to contain
+$c$, and partitions containing $c$ can have arbitrarily small
+mesh. These facts contradict both asserted modes of convergence.
+\end{proof}
+
+
+\anhead{AN01-D02-08}{Proof}
+\begin{proposition}[The common-jump correction for measure integrals]
+\label{res:an01-d02-08}
+For right-continuous real BV functions $F,G$ on $[a,b]$ with
+one-sided jumps $\Delta F(x)=F(x)-F(x-)$ and $\Delta G(x)$ for
+$a<x\leq b$,
+\[
+ \int_{[a,b]}F\,dG+\int_{[a,b]}G\,dF
+   =F(b)G(b)-F(a)G(a)
+      +\sum_{a<x\leq b}\Delta F(x)\Delta G(x).
+\]
+The sum is absolutely convergent. If one of $F,G$ is continuous,
+the sum vanishes. If both are AC, this gives the ordinary
+Lebesgue integration-by-parts identity using their derivatives.
+\end{proposition}
+\anproof{AN01-D02-08}
+\begin{proof}
+Both integrands are bounded Borel by
+Theorem~\ref{res:an01-d01-01}, since every monotone function
+is Borel. Let $\mu=dF$ and $\nu=dG$, restricted to $E=(a,b]$.
+For $t\in E$,
+\[
+ F(t)=F(a)+\int_E 1_{\{s\leq t\}}\,d\mu(s),\qquad
+ G(t)=G(a)+\int_E 1_{\{s\leq t\}}\,d\nu(s).
+\]
+The order sets are product-measurable. By Theorem~\ref{res:an01-c01-02},
+the strict inequality $s>t$ is equivalent to $t<r<s$ for some
+rational $r$, giving a countable
+union of measurable rectangles. Complements and intersections then
+give the weak inequalities and the diagonal.
+Finite signed measures admit Fubini here by applying the positive
+finite-measure theorem to the four products of their Jordan parts
+\cite[Ch.~8, Fubini for absolutely integrable scalar functions]{mg-d11}. Upon adding the
+two integrals and renaming variables, the integrand of the joint
+term is
+$1_{\{s\leq t\}}+1_{\{t\leq s\}}=1+1_{\{s=t\}}$.
+The integral of $1$ is $\mu(E)\nu(E)$. The integral of the
+diagonal indicator is $\int_E \mu(\{t\})\,d\nu(t)$.
+For finite subsets $A$ of $E$,
+$\sum_{x\in A}|\mu(\{x\})|\leq|\mu|(E)$. Thus only finitely many
+singletons have mass of magnitude at least $1/k$ for each integer
+$k\ge1$. Their union over $k$ contains every nonzero point mass.
+Consequently
+\[
+ \sum_{x\in E}|\mu(\{x\})\nu(\{x\})|
+ \leq |\nu|(E)\,|\mu|(E),
+\]
+and the diagonal term is that absolutely convergent sum with
+its signs. Indeed, restrict the singleton function
+$t\mapsto\mu(\{t\})$ to increasing finite subsets exhausting those
+points and use dominated convergence with bound $|\mu|(E)$ for
+$|\nu|$. Theorem~\ref{res:an01-d02-03} identifies the factors
+with the one-sided jumps. The two constant terms together with
+$\mu(E)\nu(E)$ simplify to $F(b)G(b)-F(a)G(a)$.
+Continuity removes the corresponding jumps, and in the AC case
+Proposition~\ref{res:an01-d02-06} identifies both densities.
+\end{proof}
+
+
+\anhead{AN01-D02-09}{Proof}
+\begin{corollary}[When the BV derivative accounts for all variation]
+\label{res:an01-d02-09}
+For right-continuous real BV $F$ on $[a,b]$,
+\[
+           V_F[a,b]=\int_a^b |F'(t)|\,dt
+           \quad\Longleftrightarrow\quad F\text{ is AC}.
+\]
+\end{corollary}
+\anproof{AN01-D02-09}
+\begin{proof}
+Apply the atomic, AC, and singular continuous decomposition in
+\cite[Ch.~12]{mg-d11} to the normalized measure on the line
+from Theorem~\ref{res:an01-d02-03}. Its corresponding cumulative
+functions sum to the normalized extension. The cumulative atomic
+and singular continuous parts have derivative zero almost
+everywhere by the same theorem. For the AC part the derivative
+is the $L^1$ density $h$. On $(a,b)$ the derivative of the
+normalized extension agrees with $F'$ wherever either is
+defined, because the two functions differ there by a constant.
+Thus $F'=h$ almost everywhere.
+
+The measures of the three components are concentrated on
+pairwise disjoint measurable sets. Take the countable set of atoms,
+a null set carrying the singular continuous part with those points
+removed, and the complement of their union for the AC part. Removing
+the atoms costs the atomless part no mass. The variation of the sum
+is the sum of the variations. Indeed, on each such set
+the restriction of the sum coincides with the single component.
+The definition of variation by finite measurable partitions
+implies that variation commutes with restriction, and additivity
+gives the identity across the three sets. In particular the component
+variation measures vanish off $(a,b]$, because their sum vanishes
+there. The total variation
+of $dF$ is $V_F[a,b]$ by Theorem~\ref{res:an01-d02-03}. It
+follows that its excess over $\int_a^b|F'|$ is precisely the sum
+of the variation masses of the atomic and singular continuous
+parts. The excess is zero exactly when both parts vanish, which
+by Proposition~\ref{res:an01-d02-06} is equivalent to AC.
+\end{proof}
+
+
+\section*{Supporting results and constructions}
+\anentry{AN01-VariationDefs}{Variation and one-sided values}
+On \(u\le v\), variation is the supremum of sums of absolute increments along finite increasing partitions, zero on a point. BV means finiteness. On the line use all finite chains. On \([a,b)\) take right limits and on \((a,b]\) write \(\Delta F=F-F(\,\cdot\,-)\).
+\anwhy{AN01-VariationDefs}
+Adjoining the endpoints cannot decrease a chain sum. This identifies both conventions with the variation over ordered chains. Pass to real values only after proving finiteness.\anend
+
+\anentry{AN01-SignedData}{The signed measure convention}
+Use finite signed Borel measures and their total variation. For right-continuous BV data normalize by \(H(x)=F(\max(a,\min(b,x)))-F(a)\) and set \(dF=\nu_H\). Compact measures are viewed on the line by zero extension.
+\anwhy{AN01-SignedData}
+Clamping is constant outside the interval and preserves the increments inside. The associated cumulative measure is zero at the left endpoint.\anend
+
+\anentry{AN01-SignedIntegral}{Integration against a signed measure}
+For \(f\) integrable against \(|\nu|\), its signed integral is the integral against \(\nu^+\) minus that against \(\nu^-\). Its modulus is at most \(\int |f|\,d|\nu|\).
+\anwhy{AN01-SignedIntegral}
+Each Jordan part is dominated by variation. Use linearity and the triangle inequality. On a Borel set insert its indicator, equivalently restrict the signed measure.\anend
+
+\anentry{AN01-LocalVariationEquality}{Local equality of variation}
+For right-continuous BV data equality of total variation and the integral of \(|F'|\) implies the same equality on every subinterval, hence \(|F(v)-F(u)|\le\int_u^v|F'|\).
+\anwhy{AN01-LocalVariationEquality}
+Cut at \(u,v\). The deficits of the three pieces are nonnegative and add to zero. A zero-length piece contributes zero.\anend
+
+\anentry{AN01-CantorPath}{The extended Cantor function}
+Extend the ternary Cantor function by its endpoint values 0 and 1. It is continuous, nondecreasing, takes values in \([0,1]\) and has derivative zero almost everywhere.
+\anwhy{AN01-CantorPath}
+The nested polygonal approximants converge uniformly and retain the order and endpoints. On each complementary gap the limit is constant. The remaining ternary set is null, as in D11, Chapters 3 and 12.\anend
+
+\anentry{AN01-Partitions}{Partitions, tags and mesh}
+A partition of \([a,b]\) has \(n+1\) strictly ordered nodes, from \(a\) to \(b\), and \(n\) closed cells. A tag belongs to its cell. Refinement preserves all nodes. Mesh bounds every cell length and equals one such length if \(n>0\).
+\anwhy{AN01-Partitions}
+Take a maximum over the finite set of lengths. For \(a=b\) there is just one node and the mesh is defined to be zero.\anend
+
+\anentry{AN01-CompactSupport}{Support of the normalized measure}
+For a right-continuous BV path on \([a,b]\), the clamped normalization has finite global variation and its measure has zero variation outside \((a,b]\). On \((u,v]\) inside the interval the signed mass is \(F(v)-F(u)\) and its variation is \(V_F[u,v]\).
+\anwhy{AN01-CompactSupport}
+Clamping sends ordered chains to nondecreasing chains. Remove duplicates. Apply the line correspondence and exhaust the constant tails by bounded intervals. The atom at a point in \((a,b]\) is the left jump.\anend
+
+\anentry{AN01-CompactMeasures}{The interval as a subtype}
+Finite signed measures on \([a,b]\) correspond bijectively to those on the line supported there in variation. The correspondence preserves variation and integrals of integrable representatives. Mass at \(a\) and all half-open increments determine the measure.
+\anwhy{AN01-CompactMeasures}
+Push forward by inclusion and restrict back on Borel sets. Partitions restrict and extend by a null complement, giving equality of variations. Transfer indicators, simple functions and their integrable limits. The listed masses determine every cumulative value.\anend
+
+\anentry{AN01-TagSteps}{Tagged step functions}
+On each half-open cell put \(g(t)=f(\xi_j)\), with arbitrary value at \(a\) and zero off the interval. For a normalized BV integrator as above, \(g\) is Borel and integrable for the variation, and its signed integral equals the tagged sum.
+\anwhy{AN01-TagSteps}
+The cells form a finite disjoint cover of \((a,b]\). Integrate their indicators using the increment formula. The left endpoint is null. In each cell the distance to the tag is at most the mesh.\anend
+
+\anentry{AN01-SignedNullSets}{Null sets and completion}
+A finite signed interval measure vanishes on Borel null sets exactly when its variation is absolutely continuous with respect to restricted Lebesgue measure. Both extend by Borel representatives to the completion.
+\anwhy{AN01-SignedNullSets}
+Every piece of a finite measurable partition of a null set is null. Take the supremum over partitions. Two representatives differ by a null set, and countably many representatives can be made disjoint by deleting earlier overlaps.\anend
+
+\anentry{AN01-CompactDensity}{Density on a compact interval}
+If \(F(x)=F(a)+\int_a^x h\) with \(h\) integrable on the interval, its signed measure has density \(h\) and the variation has density \(|h|\) for restricted Lebesgue measure. Continuous \(f\) then satisfies \(\int f\,dF=\int_a^b fh\).
+\anwhy{AN01-CompactDensity}
+The measure with density \(h\) has the prescribed increments and no left atom. Apply uniqueness and split \(h\) into its positive and negative parts, which have disjoint supports up to null sets. Integrate against each part.\anend
+
+\anentry{AN01-AtomDiagonal}{The atomic diagonal}
+For finite signed measures \(\mu,\nu\) supported on \(E=(a,b]\), integrating \(t\mapsto\mu\{t\}\) against \(\nu\) gives \(\sum_{t\in E}\mu\{t\}\nu\{t\}\). The absolute sum is bounded by \(|\mu|(E)|\nu|(E)\).
+\anwhy{AN01-AtomDiagonal}
+There are finitely many atoms above each positive mass threshold in variation. Their union over reciprocal integer thresholds is countable. Finite atomic truncations are measurable and bounded by \(|\mu|(E)\). Pass to the limit by domination.\anend
+
+\anentry{AN01-OrderTriangles}{Two ordered triangles}
+For finite signed measures on \(E=(a,b]\), the sum of \(\int\mu((a,t])\,d\nu(t)\) and \(\int\nu((a,t])\,d\mu(t)\) equals \(\mu(E)\nu(E)+\int\mu(\{t\})\,d\nu(t)\).
+\anwhy{AN01-OrderTriangles}
+On \(E^2\) the two weak order indicators add to one plus the diagonal indicator. They are Borel and bounded, hence integrable for the product of the variations. Interchange the two integrations.\anend
+
+\chapter{Summability and Tauberian recovery}
+\label{chap:summability}
+
+\section{Three convergence methods}
+Weighted averages of partial sums can converge even when the partial
+sums oscillate. When do the different averages agree? What extra
+information recovers the ordinary sum?
+
+\anhead{AN01-D03-01}{Argument}
+\begin{definition}[Ordinary, Ces\`aro, and Abel sums]\label{res:an01-d03-01}
+Let $a_0,a_1,\ldots$ be real or complex and set
+\[
+s_n=\sum_{k=0}^{n}a_k,\qquad
+\sigma_n=\frac{1}{n+1}\sum_{k=0}^{n}s_k.
+\]
+The ordinary sum is $\lim_n s_n$ when it exists, and the
+Ces\`aro sum of order one is $\lim_n\sigma_n$ when it exists.
+We call $S$ an Abel sum if the power series
+$A(r)=\sum_{n\ge0}a_n r^n$ converges for every $0<r<1$ and
+$\lim_{r\uparrow 1}A(r)=S$. Each limit here is a finite scalar.
+\end{definition}
+
+\anproof{AN01-D03-01}
+Interior convergence in the Abel definition gives absolute interior
+convergence. For a given $0<r<1$, take $r<\rho<1$.
+The terms $a_n\rho^n$ tend to zero by Theorem~\ref{res:an01-c02-03},
+so $|a_n\rho^n|\le C$ for some $C$. Then
+$|a_nr^n|\le C(r/\rho)^n$ and
+Theorems~\ref{res:an01-c02-04} and~\ref{res:an01-c02-05} apply.
+
+
+\anhead{AN01-D03-02}{Proof}
+\begin{theorem}[Ordinary summation implies Ces\`aro summation]\label{res:an01-d03-02}
+If $s_n\to S$, then $\sigma_n\to S$.
+\end{theorem}
+\anproof{AN01-D03-02}
+\begin{proof}
+As in \cite[Ch.~11, K03.11.cesaro]{mg-d03}, take $m$ with
+$|s_k-S|<\varepsilon$ for $k>m$. For $n>m$,
+\[
+ |\sigma_n-S|\le\frac{1}{n+1}\sum_{k=0}^m|s_k-S|+\varepsilon.
+\]
+The finite numerator is independent of $n$. Let $n$ tend to infinity
+and then let $\varepsilon$ decrease to zero.
+\end{proof}
+
+
+\anhead{AN01-D03-03}{Proof}
+\begin{theorem}[Abel's endpoint theorem]\label{res:an01-d03-03}
+If $s_n\to S$, the series is Abel summable to $S$.
+At the other endpoint, if $\sum_{k=0}^n(-1)^ka_k\to T$, then
+$A(x)=\sum_{n\ge0}a_nx^n$ converges absolutely for $-1<x<0$ and
+$A(x)\to T$ as $x\downarrow-1$.
+\end{theorem}
+\anproof{AN01-D03-03}
+\begin{proof}
+For real coefficients see Theorem~\ref{res:an01-c06-07}. The argument
+of \cite[Ch.~13, K03.13.abel]{mg-d03} works in both scalar fields.
+Boundedness of $s_n$ gives boundedness of $a_n$, hence absolute
+convergence of both power series below by geometric comparison.
+Subtracting the shifted series, with $s_{-1}=0$, gives
+\[
+ A(r)=(1-r)\sum_{n\ge0}s_nr^n,\qquad 0<r<1.
+\]
+The nonnegative weights $(1-r)r^n$ sum to one by
+Theorem~\ref{res:an01-c02-04}. Once $|s_n-S|<\varepsilon$ for
+$n>m$, the weighted tail error is at most $\varepsilon$. Each of the
+finitely many earlier weights tends to zero as $r\uparrow1$.
+For the second assertion apply the first to $(-1)^na_n$. Its power
+series at $r$ is $A(-r)$, and $-r\downarrow-1$ as $r\uparrow1$.
+\end{proof}
+
+
+\anhead{AN01-D03-04}{Proof}
+\begin{theorem}[Ces\`aro summation implies Abel summation]\label{res:an01-d03-04}
+If $\sigma_n\to S$, then the series is Abel summable to $S$.
+\end{theorem}
+\anproof{AN01-D03-04}
+\begin{proof}
+Put $T_n=\sum_{j=0}^{n}s_j=(n+1)\sigma_n$ and use
+$T_{-1}=s_{-1}=0$. Since $(\sigma_n)$ is bounded, $T_n=O(n+1)$.
+Taking differences twice gives $s_n=O(n+1)$ and $a_n=O(n+1)$.
+For $0<r<1$, the geometric series and its Cauchy product
+(Theorems~\ref{res:an01-c02-04} and~\ref{res:an01-c02-09}) give
+\[
+\sum_{n\ge0}(n+1)r^n
+=\left(\sum_{j\ge0}r^j\right)
+ \left(\sum_{k\ge0}r^k\right)
+=(1-r)^{-2},
+\]
+where the coefficient of $r^n$ counts the $n+1$ pairs $j+k=n$.
+Comparison by Theorem~\ref{res:an01-c02-05} gives absolute convergence
+for the three power series
+with coefficients $T_n$, $s_n$, and $a_n$.
+Using $a_n=s_n-s_{n-1}$ and $s_n=T_n-T_{n-1}$, apply the
+shift of the power series twice to obtain
+\[
+A(r)=(1-r)^2\sum_{n\ge0}(n+1)\sigma_n r^n.
+\]
+The coefficients $w_n(r)=(1-r)^2(n+1)r^n$ are nonnegative and
+sum to one. Each fixed $w_n(r)$ tends to zero at $r=1$. Given
+$\varepsilon>0$, choose $m$ so that $|\sigma_n-S|<\varepsilon$
+for $n>m$. The tail of $\sum_n w_n(r)(\sigma_n-S)$ has absolute
+value at most $\varepsilon$. The finite head tends to zero as
+$r\uparrow 1$. This proves $A(r)\to S$.
+\end{proof}
+
+
+\anhead{AN01-D03-05}{Proof}
+\begin{example}[An Abel sum with no Ces\`aro sum]\label{res:an01-d03-05}
+For $a_n=(-1)^n(2n+1)$, the Abel sum is zero, and the
+Ces\`aro averages have two subsequential limits, $\tfrac12$ and
+$-\tfrac12$.
+\end{example}
+\anproof{AN01-D03-05}
+\begin{proof}
+With $s_{-1}=0$, the identity $a_n=s_n-s_{n-1}$ holds for
+$s_n=(-1)^n(n+1)$, including $n=0$.
+For $0<r<1$, absolute convergence permits the shift
+\[
+A(r)=(1-r)\sum_{n\ge0}(n+1)(-r)^n
+     =\frac{1-r}{(1+r)^2}\longrightarrow 0.
+\]
+For the second equality, the product of two absolutely convergent
+geometric series with ratio $-r$ has coefficient $n+1$ at
+$(-r)^n$ by Theorems~\ref{res:an01-c02-04} and~\ref{res:an01-c02-09}.
+The same product at $r$ is $\sum_{n\ge0}|s_n|r^n$, and twice that
+product bounds $\sum_{n\ge0}|a_n|r^n$.
+Grouping successive partial sums in pairs gives
+$\sum_{k=0}^{2m+1}s_k=-(m+1)$, while
+$\sum_{k=0}^{2m}s_k=m+1$. Divide by the number of terms to get
+the asserted limits.
+\end{proof}
+
+
+\section{A converse for the arithmetic averages}
+The average of a long segment of partial sums does not by itself
+control the sum at a particular index. Control on nearby indices
+turns it into a two-sided bound.
+
+\anhead{AN01-D03-06}{Proof}
+\begin{theorem}[Slow oscillation and Ces\`aro recovery]\label{res:an01-d03-06}
+Suppose $\sigma_n\to S$ and that, for every $\varepsilon>0$, there
+exist $\lambda>1$ and $N$ such that
+\[
+|s_k-s_n|\le\varepsilon
+\quad\text{whenever } n\ge N\text{ and } n\le k\le\lambda n.
+\]
+Then $s_n\to S$.
+\end{theorem}
+\anproof{AN01-D03-06}
+\begin{proof}
+For $\varepsilon>0$, fix $\lambda$ and $N$ as in the hypothesis.
+For large $n\ge N$ put $m=\lfloor\lambda n\rfloor>n$ and
+$B_n=(m-n)^{-1}\sum_{k=n+1}^{m}s_k$.
+The difference $B_n-s_n$ is at most $\varepsilon$ in absolute value.
+Since
+\[
+ B_n-S=
+ \frac{m+1}{m-n}(\sigma_m-S)
+ -\frac{n+1}{m-n}(\sigma_n-S)
+\]
+and $\lambda n-1<m\le\lambda n$, we have
+$(m-n)/n\to\lambda-1>0$. Both prefactors are therefore bounded,
+and $\sigma_m,\sigma_n\to S$ gives $B_n\to S$. Eventually
+$|s_n-S|\le |s_n-B_n|+|B_n-S|<2\varepsilon$. This holds for each
+$\varepsilon>0$, even though $\lambda$ may depend on $\varepsilon$.
+\end{proof}
+
+
+\anhead{AN01-D03-07}{Proof}
+\begin{corollary}[A coefficient criterion for Ces\`aro recovery]\label{res:an01-d03-07}
+If $\sigma_n\to S$ and $|a_n|\le M/n$ for all $n\ge1$, then
+$s_n\to S$.
+\end{corollary}
+\anproof{AN01-D03-07}
+\begin{proof}
+For $n\le k\le\lambda n$ and $n\ge1$,
+\[
+|s_k-s_n|\le\sum_{j=n+1}^{k}\frac{M}{j}
+ \le M\,\frac{k-n}{n+1}\le M(\lambda-1).
+\]
+If $M>0$ choose $\lambda=1+\varepsilon/M>1$.
+If $M=0$, the partial sums are constant. In either case the
+hypothesis of Theorem~\ref{res:an01-d03-06} holds.
+\end{proof}
+
+
+\section{Coefficient conditions for Abel recovery}
+Here are the ordinary coefficient conditions already available in
+MathGenome. They differ from the Ces\`aro condition both in their
+hypotheses and in the input convergence.
+
+\anhead{AN01-D03-08}{Proof}
+\begin{theorem}[Tauber's small-coefficient condition]\label{res:an01-d03-08}
+Suppose the series is Abel summable to $S$. If $n a_n\to0$, then
+$s_n\to S$.
+\end{theorem}
+\anproof{AN01-D03-08}
+\begin{proof}
+Following \cite[Ch.~13, K03.13.tauber]{mg-d03}, choose $m$ so
+that $|a_k|\le\varepsilon/k$ for $k>m$. For $N>m$, $N\ge2$, set
+$r=1-1/N$. Since $1-r^k\le k(1-r)=k/N$,
+\[
+\begin{aligned}
+ |s_N-A(r)|
+ &\le \sum_{k=0}^m |a_k|(1-r^k)
+       +\frac{(N-m)\varepsilon}{N}
+       +\frac{\varepsilon}{N}\sum_{k>N}r^k\\
+ &\le \sum_{k=0}^m |a_k|(1-r^k)+2\varepsilon .
+\end{aligned}
+\]
+Indeed, by Theorem~\ref{res:an01-c02-04} the last series is
+$r^{N+1}/(1-r)\le N$. The first sum tends to zero for fixed $m$,
+and $A(1-1/N)\to S$ by the Abel hypothesis. Since $\varepsilon$
+was arbitrary, $s_N\to S$.
+\end{proof}
+
+
+\anhead{AN01-D03-09}{Proof}
+\begin{theorem}[The averaged coefficient condition]\label{res:an01-d03-09}
+Suppose the series is Abel summable to $S$. If
+$\frac1n\sum_{k=1}^{n} k a_k\to0$, then $s_n\to S$.
+\end{theorem}
+\anproof{AN01-D03-09}
+\begin{proof}
+Write \(U_n=\sum_{k=1}^n k a_k\), \(U_0=0\), \(b_0=a_0\), and
+\(b_n=U_n/[n(n+1)]\) for \(n\ge1\). For \(n\ge1\),
+\[
+ a_n-b_n=\frac{U_n-U_{n-1}}n-\frac{U_n}{n(n+1)}
+        =\frac{U_n}{n+1}-\frac{U_{n-1}}n .
+\]
+Thus the partial sums of \(\sum(a_n-b_n)\) are \(U_n/(n+1)\to0\).
+By Theorem~\ref{res:an01-d03-03} its Abel sum is zero. Subtract
+that series from the given Abel series to see that \(\sum b_n\)
+is Abel summable to \(S\). Since \(n b_n=U_n/(n+1)\to0\),
+Theorem~\ref{res:an01-d03-08} gives ordinary convergence of
+\(\sum b_n\) to \(S\). The difference of the ordinary partial sums
+tends to zero, giving the claim. The coefficient reduction is
+the averaged corollary in \cite[Ch.~13, after K03.13.tauber]{mg-d03}.
+\end{proof}
+
+
+The bounded condition $|a_n|\le M/n$ allows a harder Abel converse.
+For a real series one can even use a lower bound on $n a_n$.
+We use the polynomial approximation method of Karamata
+\cite{karamata,hardylittlewood,littlewood}, with the following fixed
+MathGenome result.
+
+\anhead{AN01-D03-10}{Proof}
+\begin{theorem}[Polynomial approximation on the unit interval]\label{res:an01-d03-10}
+For continuous real $g$ on $[0,1]$ and every $\eta>0$, there
+exists a real polynomial $q$ such that
+$\sup_{0\le t\le1}|q(t)-g(t)|<\eta$.
+\end{theorem}
+\anproof{AN01-D03-10}
+\begin{proof}
+For the unit-interval case of \cite[Ch.~16,
+K03.16.weierstrass]{mg-d03}, use the Bernstein polynomial
+\[
+ q_n(t)=\sum_{k=0}^n g(k/n)p_{n,k}(t),\qquad
+ p_{n,k}(t)=\binom nk t^k(1-t)^{n-k}\quad(n\ge 1).
+\]
+The weights are nonnegative and sum to one. Differentiating
+$(1-t+tz)^n=\sum_k p_{n,k}(t)z^k$ once and twice at $z=1$
+gives the weighted sums of $k$ and $k(k-1)$ as $nt$ and
+$n(n-1)t^2$. Expanding the square now gives
+\[
+ \sum_{k=0}^n (k/n-t)^2p_{n,k}(t)=t(1-t)/n\le 1/(4n).
+\]
+By Theorems~\ref{res:an01-c03-03} and~\ref{res:an01-c03-04},
+$B=\sup|g|$ is finite and some $\delta>0$ gives
+$|g(s)-g(t)|<\eta/2$ when $|s-t|<\delta$.
+Indices with $|k/n-t|\ge\delta$ have total weight at most
+$1/(4n\delta^2)$. Therefore
+$\sup|q_n-g|\le\eta/2+2B/(4n\delta^2)<\eta$ for large $n$,
+including at $t=0,1$.
+\end{proof}
+
+
+\anhead{AN01-D03-11}{Proof}
+\begin{theorem}[Littlewood's Tauberian theorem and a one-sided form]\label{res:an01-d03-11}
+Suppose the series is Abel summable to $S$. If $a_n$ is real and
+$n a_n\ge -M$ for all $n\ge1$, for some $M\ge0$, then $s_n\to S$.
+For complex coefficients, $|a_n|\le M/n$ for $n\ge1$ suffices.
+\end{theorem}
+\anproof{AN01-D03-11}
+\begin{proof}
+First take real coefficients.
+Put $b=e^{-1}$ and let $H(t)=\mathbf{1}_{[b,1]}(t)$ on $[0,1]$.
+Write $t_{n,N}=e^{-n/N}$ for positive integers $N$. Then
+$H(t_{n,N})=1$ exactly when $n\le N$.
+
+Take $0<\delta<\min(b,1-b)$ and $\eta>0$.
+Let $F_-$ equal $0$ on $[0,b]$, rise linearly to $1$ on
+$[b,b+\delta]$, and equal $1$ on $[b+\delta,1]$.
+Let $F_+$ rise from $0$ to $1$ on $[b-\delta,b]$ and equal
+$0$ to its left and $1$ to its right. Then $F_-\le H\le F_+$,
+and both differences from $H$ vanish outside $[b-\delta,b+\delta]$.
+For either sign the quotient
+\[
+g_\pm(t)=\frac{F_\pm(t)-t}{t(1-t)}\qquad (0<t<1)
+\]
+extends continuously to the endpoints. Near $0$ it is $-1/(1-t)$
+and near $1$ it is $1/t$. Apply Theorem~\ref{res:an01-d03-10}
+to obtain $q_\pm$ with $\lVert q_\pm-g_\pm\rVert_\infty<\eta$.
+The polynomials
+\[
+P_\pm(t)=t+t(1-t)(q_\pm(t)\pm\eta)
+\]
+satisfy $P_-\le H\le P_+$, $P_\pm(0)=0$, $P_\pm(1)=1$, and
+\[
+ |P_\pm(t)-H(t)|\le
+ \mathbf{1}_{[b-\delta,b+\delta]}(t)+2\eta t(1-t).
+\]
+To control both error terms against $1/n$, first use
+$1-e^{-n/N}\le n/N$ and Theorem~\ref{res:an01-c02-04} to get
+\[
+\sum_{n\ge1}\frac{t_{n,N}(1-t_{n,N})}{n}
+\le \frac1N\sum_{n\ge1}e^{-n/N}
+=\frac{1}{N(e^{1/N}-1)}\le 1 .
+\]
+The exponential inequalities used here follow from
+$e^u\ge1+u$ for real $u$. Indeed the derivative of $e^u-1-u$
+is $e^u-1$, which has the sign of $u$, so
+Theorem~\ref{res:an01-c04-02} gives a minimum at zero.
+The exponential and logarithm used here
+are those in \cite[Ch.~7, exponential and logarithm]{mg-d03}.
+For the transition interval put
+$\alpha=-\log(b+\delta)>0$ and $\beta=-\log(b-\delta)$.
+Only indices $\alpha N\le n\le\beta N$ contribute. There are at
+most $(\beta-\alpha)N+1$ such integers, each with $1/n\le1/(\alpha N)$.
+Consequently, for either sign,
+\[
+ E_{\pm,N}:=\sum_{n\ge1}\frac{|P_\pm(t_{n,N})-H(t_{n,N})|}{n}
+ \le \frac{\beta-\alpha}{\alpha}+\frac{1}{\alpha N}+2\eta .
+\]
+
+For any polynomial $P(t)=\sum_{j=1}^d c_jt^j$ of this type
+(the constant term is zero and $\sum_jc_j=1$), absolute interior
+convergence justifies the finite change of weights
+\[
+ Q_N(P):=\sum_{n\ge0}a_nP(t_{n,N})
+ =\sum_{j=1}^d c_j A(e^{-j/N})\longrightarrow S .
+\]
+Since $a_n+M/n\ge0$ for $n\ge1$, multiply $P_-\le H\le P_+$
+by these nonnegative terms and sum. These products are absolutely
+summable for each fixed $N$. Indeed $P(0)=0$ gives $|P(t)|\le C t$
+on $[0,1]$, so the added $M/n$ terms weighted by $P$ are bounded by
+a geometric series, while $H$ cuts the sum off at $N$. At $n=0$
+we have $t_{0,N}=1$, where both polynomials and $H$ have value $1$.
+Add $a_0$ separately, with no sign assumption.
+After moving the $M/n$ terms to the other side this yields
+\[
+Q_N(P_-)-M E_{-,N} \ \le\ s_N\ \le\
+Q_N(P_+)+M E_{+,N}.
+\]
+For fixed $\delta,\eta$ the polynomials are independent of $N$.
+The two bounds therefore give
+\[
+ \limsup_{N\to\infty}|s_N-S|
+ \le M\left(\frac{\beta-\alpha}{\alpha}+2\eta\right).
+\]
+As $\delta\downarrow0$, both $\alpha$ and $\beta$ tend to $1$.
+Letting $\delta$ and $\eta$ tend to zero proves $s_N\to S$.
+For complex coefficients apply the real case to the real and
+imaginary parts. Each of their coefficients is bounded below by
+$-M/n$, and taking parts preserves absolutely convergent Abel
+series and limits.
+\end{proof}
+
+
+
+\section*{Supporting results and constructions}
+\anentry{AN01-AbelInterior}{Absolute convergence inside the Abel interval}
+If the ordinary weighted series exists at every \(0<r<1\), its value there equals the absolutely convergent sum. The two descriptions therefore have the same limit from below at one.
+\anwhy{AN01-AbelInterior}
+Choose \(r<s<1\). The sequence \(a_ns^n\) is bounded, so a geometric majorant with ratio \(r/s\) applies in both scalar fields.\anend
+
+\anentry{AN01-GeometricSquare}{The square of a geometric series}
+For \(|r|<1\), \(\sum_{n\ge0}(n+1)r^n=(1-r)^{-2}\) absolutely.
+\anwhy{AN01-GeometricSquare}
+The Cauchy product of the geometric series with itself has \(n+1\) terms of value \(r^n\) in degree \(n\).\anend
+
+\anentry{AN01-CesaroWeights}{Cesaro weights in the Abel formula}
+For bounded inclusive means, \(A(r)=(1-r)^2\sum_{n\ge0}(n+1)\sigma_n r^n\), \(0<r<1\). The weights are nonnegative and sum to one.
+\anwhy{AN01-CesaroWeights}
+The sequence \((n+1)\sigma_n\) grows at most linearly, as do its first and second differences. Two absolutely justified shifts give the factors \(1-r\). Use the squared geometric series for the mass.\anend
+
+\anentry{AN01-LittlewoodData}{Exponential samples and a cutoff}
+Set \(b=e^{-1}\), \(H=1_{[b,1]}\), \(t_n=e^{-n/N}\) for positive integers \(N\). Use \(E_N(P)=\sum_{n\ge1}|P(t_n)-H(t_n)|/n\) and \(Q_N(P)=\sum_{n\ge0}a_nP(t_n)\) when summable. Then \(H(t_n)=1\) exactly for \(n\le N\).
+\anwhy{AN01-LittlewoodData}
+The exponential is increasing. The cutoff includes its left endpoint, so the last retained sample is precisely \(n=N\).\anend
+
+\anentry{AN01-PolynomialSandwich}{Polynomial bounds for the cutoff}
+If \(0<\delta<\min(b,1-b)\) and \(\eta>0\), polynomials \(P_-\le H\le P_+\) can match the endpoints on \([0,1]\) with error bounded by \(1_{[b-\delta,b+\delta]}+2\eta t(1-t)\).
+\anwhy{AN01-PolynomialSandwich}
+Use linear ramps on either side of \(b\). For each ramp \(g\), approximate the continuous extension of \((g(t)-t)/(t(1-t))\) within \(\eta\), shift by the appropriate signed \(\eta\), and undo the normalization.\anend
+
+\anentry{AN01-OneSidedSqueeze}{A one-sided squeeze}
+For real \(na_n\ge-M\) at positive indices, \(M\ge0\), and bounding polynomials equal to one at one, \(Q_N(P_-)-ME_N(P_-)\le s_N\le Q_N(P_+)+ME_N(P_+)\) whenever the four sums converge absolutely.
+\anwhy{AN01-OneSidedSqueeze}
+Multiply each nonnegative gap by \(a_n\ge-M/n\) for \(n>0\), add and pass to the limit. At zero the gap vanishes.\anend
+
+\anentry{AN01-SamplingError}{Counting the transition samples}
+For the preceding polynomial error bound, set \(\alpha=-\log(b+\delta)>0\), \(\beta=-\log(b-\delta)\). Then \(E_N(P)\le(\beta-\alpha)/\alpha+1/(\alpha N)+2\eta\) for \(N\ge1\).
+\anwhy{AN01-SamplingError}
+There are at most \((\beta-\alpha)N+1\) integers in the transition interval. For the remaining estimate use \(1-e^{-u}\le u\) and \(1/[N(e^{1/N}-1)]\le1\) in the geometric sum.\anend
+
+\anentry{AN01-PolynomialAbelLimit}{Polynomial samples of Abel sums}
+For a real Abel sum \(S\) and a fixed polynomial \(P=\sum c_j t^j\) with \(P(0)=0,P(1)=1\), \(Q_N(P)=\sum_{j\ge1} c_j A(e^{-j/N})\to S\), with a finite sum on the right.
+\anwhy{AN01-PolynomialAbelLimit}
+Each positive power samples strictly inside the unit interval, justifying absolute summation and finite interchange. The coefficients sum to one.\anend
+
+\anentry{AN01-RealLittlewood}{Recovery from a lower bound}
+If a real series has Abel sum \(S\) and \(na_n\ge-M\) for \(n\ge1\), with \(M\ge0\), then \(s_N\to S\).
+\anwhy{AN01-RealLittlewood}
+Fix the upper and lower polynomials before taking \(N\) to infinity. Both sampled sums tend to \(S\). The limiting error is at most \(M((\beta-\alpha)/\alpha+2\eta)\). Shrink the transition band and then let \(\eta\) tend to zero. This also covers \(M=0\).\anend
+
+\backmatter
+\MGfront{Details and assumptions}
+\section*{Conventions used by the statements}
+\paragraph{Uniqueness in C02-08.}
+A sequence in either scalar field has at most one limit. If two limits
+were at distance \(d>0\), one tail would lie simultaneously within
+\(d/3\) of each. This contradicts the triangle inequality.
+\paragraph{Boundary filters in C06-01.}
+The argument works for any nontrivial filter on the domain, provided
+one fixed member of it carries uniform convergence. Intersect that
+member with the finitely many sets expressing the required error
+bounds. Nontriviality makes their intersection nonempty. The same
+Cauchy estimate and three-term estimate therefore apply. This also
+explains why a punctured condition at an isolated point cannot
+determine a limit.
+\paragraph{Endpoints in C04-04 and C06-05.}
+The derivative family through order \(n\) on a closed segment uses
+the continuous extensions of the interior derivatives. Values of a
+function beyond the segment play no role. In C06-05 the smoothing
+sequence can be indexed by \(k\ge0\) by writing \(n=k+1\). Its
+smoothness, pointwise error and derivative bound hold on the whole
+real line by the same calculation. Its derivative at \(1/n\) equals
+\(1/\sqrt{2}\), whereas at zero it vanishes. This directly disproves
+equicontinuity on the unit segment.
+\paragraph{The reverse implication of D02-09.}
+There is also a proof avoiding a decomposition into singular parts.
+By local equality of variation, the sum of the absolute increments
+over any finite family of intervals with disjoint interiors is bounded
+by the integral of \(|F'|\) over their union. Common endpoints have
+measure zero. Absolute continuity of the Lebesgue integral makes this
+bound small with the total length, as required by D01-06.
+\paragraph{Series with several conventions.}
+In D03-09 put \(U_n=\sum_{k=1}^{n}ka_k\). Interchanging two finite sums gives
+\(s_n-\sigma_n=U_n/(n+1)\). The zero-weight term can be included
+without changing this identity. In D03-11 all polynomial choices
+precede the sampling limit. No uniformity over polynomials is used.
+
+\renewcommand{\runningchapter}{References}
+\begin{thebibliography}{99}
+\bibitem{mg-d03}
+MathGenome. \emph{Single-Variable Analysis} (D03), release v0.33.0.
+Chapter and result references use \texttt{M03} and \texttt{K03} identifiers
+from the release source. Lean entry point
+\texttt{MathGenome.SingleVariableAnalysis}.
+
+\bibitem{mg-d11}
+MathGenome. \emph{Real Analysis} (D11), release v0.33.0.
+Chapter 12 treats variation and Lebesgue--Stieltjes measures.
+Lean entry point \texttt{MathGenome.RealAnalysis}.
+
+\bibitem{mg-d12}
+MathGenome. \emph{Complex Analysis} (D12), release v0.33.0.
+Chapter 3 develops contour integration and its measure representation.
+Lean entry point \texttt{MathGenome.ComplexAnalysis}.
+
+\bibitem{mg-p206}
+MathGenome. \emph{Foundations of Numerical Analysis} (P2-06), release
+v0.33.0, W73. Lean entry point \texttt{MathGenome.NumericalAnalysis}.
+
+\bibitem{apostol}
+T. M. Apostol. \emph{Mathematical Analysis}. Second edition,
+Addison-Wesley, 1974.
+
+\bibitem{hardy}
+G. H. Hardy. \emph{Divergent Series}. Clarendon Press, Oxford, 1949.
+
+\bibitem{hardylittlewood}
+G. H. Hardy and J. E. Littlewood. Contributions to the arithmetic theory
+of series. \emph{Proceedings of the London Mathematical Society}
+(2) 11 (1913), 411--478.
+\href{https://doi.org/10.1112/plms/s2-11.1.411}{DOI}.
+
+\bibitem{karamata}
+J. Karamata. \"Uber die Hardy--Littlewoodschen Umkehrung des Abelschen
+Stetigkeits\-satzes. \emph{Mathematische Zeitschrift} 32 (1930), 319--320.
+\href{https://doi.org/10.1007/BF01194636}{DOI}.
+
+\bibitem{littlewood}
+J. E. Littlewood. The converse of Abel's theorem on power series.
+\emph{Proceedings of the London Mathematical Society}
+(2) 9 (1911), 434--448.
+\href{https://doi.org/10.1112/plms/s2-9.1.434}{DOI}.
+
+\bibitem{royden}
+H. L. Royden and P. M. Fitzpatrick. \emph{Real Analysis}. Fifth edition,
+Pearson, 2023.
+
+\bibitem{rudin}
+W. Rudin. \emph{Principles of Mathematical Analysis}. Third edition,
+McGraw-Hill, 1976.
+\end{thebibliography}
+
+\chapter{Lean declaration index}
+\label{lean-declaration-index}
+All paths below start in
+\begin{quote}\small\raggedright\nolinkurl{MathGenome/Internal/AnalysisRealComplexPDEODE/}\end{quote}
+Each group lists the implementation and its specification files. Numbers in the left margin locate declared names in the implementation. The smaller line gives the specification of the type and, when present, the value. A different file is named explicitly.
+\begingroup\small\raggedright\Urlmuskip=0mu plus 1mu\relax
+\mgsrc{AN01-C01-01}{Argument}
+\mgfile{FourVolumes/AN01/C01_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C01_01.lean}
+\mgdecl{7}{FourVolumes.AN01.realSupremumBounds}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgdecl{12}{FourVolumes.AN01.realInfimumBounds}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{AN01-C01-02}{Argument}
+\mgfile{FourVolumes/AN01/C01_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C01_02.lean}
+\mgdecl{7}{FourVolumes.AN01.archimedean_bound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{10}{FourVolumes.AN01.rational_density}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{14}{FourVolumes.AN01.reciprocal_limit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{AN01-C01-03}{Argument}
+\mgfile{FourVolumes/AN01/C01_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C01_03.lean}
+\mgdecl{10}{FourVolumes.AN01.nestedIntervalPrinciple}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C01-04}{Proof}
+\mgfile{FourVolumes/AN01/C01_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C01_04.lean}
+\mgdecl{11}{FourVolumes.AN01.rationalCutBisection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C02-08}{Argument}
+\mgfile{FourVolumes/AN01/C02_08.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_08.lean}
+\mgdecl{5}{FourVolumes.AN01.realSequenceLimitUnique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{13}{FourVolumes.AN01.realSequenceLimitAlgebra}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{9}{FourVolumes.AN01.complexSequenceLimitUnique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{19}{FourVolumes.AN01.complexSequenceLimitAlgebra}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{25}{FourVolumes.AN01.realSequenceLimitOrder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgsrc{AN01-C02-01}{Argument}
+\mgfile{FourVolumes/AN01/C02_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_01.lean}
+\mgdecl{13}{FourVolumes.AN01.real_cauchy_criterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgdecl{18}{FourVolumes.AN01.complex_cauchy_criterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{AN01-C02-02}{Argument}
+\mgfile{FourVolumes/AN01/C02_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_02.lean}
+\mgdecl{8}{FourVolumes.AN01.C02_02.monotoneLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{12}{FourVolumes.AN01.C02_02.antitoneLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{17}{FourVolumes.AN01.C02_02.realSubsequence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{22}{FourVolumes.AN01.C02_02.complexSubsequence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgsrc{AN01-C02-03}{Argument}
+\mgfile{FourVolumes/AN01/C02_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_03.lean}
+\mgdecl{7}{FourVolumes.AN01.realSeriesTailCriterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{14}{FourVolumes.AN01.realSeriesTermLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{19}{FourVolumes.AN01.realAbsoluteConvergence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{24}{FourVolumes.AN01.realAbsoluteRemainder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{36}{FourVolumes.AN01.complexSeriesTailCriterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{43}{FourVolumes.AN01.complexSeriesTermLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{48}{FourVolumes.AN01.complexAbsoluteConvergence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 37}}\par
+\mgdecl{53}{FourVolumes.AN01.complexAbsoluteRemainder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 41}}\par
+\mgsrc{AN01-C02-04}{Argument}
+\mgfile{FourVolumes/AN01/C02_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_04.lean}
+\mgdecl{7}{FourVolumes.AN01.realGeometricSeries}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{15}{FourVolumes.AN01.realGeometricDivergence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{19}{FourVolumes.AN01.complexGeometricSeries}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{28}{FourVolumes.AN01.complexGeometricDivergence}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgsrc{AN01-C02-05}{Argument}
+\mgfile{FourVolumes/AN01/C02_05.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_05.lean}
+\mgdecl{7}{FourVolumes.AN01.seriesComparison}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{16}{FourVolumes.AN01.pSeriesIff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{26}{FourVolumes.AN01.positiveIndexRoot}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{58}{FourVolumes.AN01.realTestLimitsNonneg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{68}{FourVolumes.AN01.realRatioAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{76}{FourVolumes.AN01.realRatioDiverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{84}{FourVolumes.AN01.realRootAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 37}}\par
+\mgdecl{92}{FourVolumes.AN01.realRootDiverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 42}}\par
+\mgdecl{100}{FourVolumes.AN01.complexTestLimitsNonneg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 47}}\par
+\mgdecl{110}{FourVolumes.AN01.complexRatioAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 53}}\par
+\mgdecl{117}{FourVolumes.AN01.complexRatioDiverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 58}}\par
+\mgdecl{124}{FourVolumes.AN01.complexRootAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 63}}\par
+\mgdecl{132}{FourVolumes.AN01.complexRootDiverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 68}}\par
+\mgsrc{AN01-C02-06}{Argument}
+\mgfile{FourVolumes/AN01/C02_06.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_06.lean}
+\mgdecl{8}{FourVolumes.AN01.alternatingTailBound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{19}{FourVolumes.AN01.realAbsoluteRearrangement}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{25}{FourVolumes.AN01.complexAbsoluteRearrangement}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{31}{FourVolumes.AN01.conditionalRearrangement}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgsrc{AN01-C02-09}{Argument}
+\mgfile{FourVolumes/AN01/C02_09.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_09.lean}
+\mgdecl{7}{FourVolumes.AN01.realSummationParts}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{14}{FourVolumes.AN01.realDirichlet}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{21}{FourVolumes.AN01.realAbel}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{27}{FourVolumes.AN01.realMertens}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{33}{FourVolumes.AN01.realCauchyProductAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{39}{FourVolumes.AN01.complexSummationParts}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{46}{FourVolumes.AN01.complexDirichlet}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par
+\mgdecl{53}{FourVolumes.AN01.complexAbel}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 46}}\par
+\mgdecl{59}{FourVolumes.AN01.complexMertens}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 51}}\par
+\mgdecl{65}{FourVolumes.AN01.complexCauchyProductAbsolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 56}}\par
+\mgsrc{AN01-C02-07}{Proof}
+\mgfile{FourVolumes/AN01/C02_07.lean}
+\mgfile{Specs/FourVolumes/AN01/C02_07.lean}
+\mgdecl{52}{FourVolumes.AN01.realGeometricRemainder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{68}{FourVolumes.AN01.realGeometricSharpness}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{82}{FourVolumes.AN01.complexGeometricRemainder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{98}{FourVolumes.AN01.complexGeometricSharpness}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgsrc{AN01-C03-01}{Proof}
+\mgfile{FourVolumes/AN01/C03_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_01.lean}
+\mgdecl{24}{FourVolumes.AN01.continuousWithinAt_iff_sequences}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{32}{FourVolumes.AN01.puncturedLimit_iff_sequences}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{40}{FourVolumes.AN01.isolatedPointLimits}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgsrc{AN01-C03-02}{Proof}
+\mgfile{FourVolumes/AN01/C03_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_02.lean}
+\mgdecl{51}{FourVolumes.AN01.real_punctured_limit_iff_small_oscillation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgdecl{61}{FourVolumes.AN01.complex_punctured_limit_iff_small_oscillation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{AN01-C03-03}{Argument}
+\mgfile{FourVolumes/AN01/C03_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_03.lean}
+\mgdecl{18}{FourVolumes.AN01.C03_03.compactBounded}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{9}{FourVolumes.AN01.C03_03.compactExtrema}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{26}{FourVolumes.AN01.C03_03.intervalValues}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgsrc{AN01-C03-11}{Argument}
+\mgfile{FourVolumes/AN01/C03_11.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_11.lean}
+\mgdecl{7}{FourVolumes.AN01.intervalsAndMonotoneInverses}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C03-04}{Argument}
+\mgfile{FourVolumes/AN01/C03_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_04.lean}
+\mgdecl{9}{FourVolumes.AN01.heineCantor}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{15}{FourVolumes.AN01.heineCantorIcc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-C03-05}{Argument}
+\mgfile{FourVolumes/AN01/C03_05.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_05.lean}
+\mgdecl{8}{FourVolumes.AN01.scalarExtensionToClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C03-06}{Proof}
+\mgfile{FourVolumes/AN01/C03_06.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_06.lean}
+\mgdecl{33}{FourVolumes.AN01.uniformAlgebra}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgsrc{AN01-C03-07}{Proof}
+\mgfile{FourVolumes/AN01/C03_07.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_07.lean}
+\mgdecl{11}{FourVolumes.AN01.modulusExtensionToClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{37}{FourVolumes.AN01.holderExtensionToClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{45}{FourVolumes.AN01.lipschitzExtensionToClosure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgsrc{AN01-C03-08}{Proof}
+\mgfile{FourVolumes/AN01/C03_08.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_08.lean}
+\mgdecl{10}{FourVolumes.AN01.uniformContinuousIooIffEndpointLimits}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{AN01-C03-09}{Argument}
+\mgfile{FourVolumes/AN01/C03_09.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_09.lean}
+\mgdecl{8}{FourVolumes.AN01.contractionPrinciple}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C03-10}{Proof}
+\mgfile{FourVolumes/AN01/C03_10.lean}
+\mgfile{Specs/FourVolumes/AN01/C03_10.lean}
+\mgdecl{9}{FourVolumes.AN01.inexactContractionOrbits}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-CutRecursion}{Argument}
+\mgfile{FourVolumes/AN01/CutRecursion.lean}
+\mgfile{Specs/FourVolumes/AN01/CutRecursion.lean}
+\mgdecl{7}{FourVolumes.AN01.cutRecursion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-AbsoluteSums}{Argument}
+\mgfile{FourVolumes/AN01/AbsoluteSums.lean}
+\mgfile{Specs/FourVolumes/AN01/AbsoluteSums.lean}
+\mgdecl{15}{FourVolumes.AN01.realAbsolute_iff_summable_norm}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{20}{FourVolumes.AN01.realSeriesHasSum_iff_hasSum_of_absolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{27}{FourVolumes.AN01.realSeriesHasSum_iff_tsum_eq_of_absolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{34}{FourVolumes.AN01.complexAbsolute_iff_summable_norm}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{39}{FourVolumes.AN01.complexSeriesHasSum_iff_hasSum_of_absolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{46}{FourVolumes.AN01.complexSeriesHasSum_iff_tsum_eq_of_absolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{AN01-Series}{Argument}
+\mgfile{FourVolumes/AN01/Series.lean}
+\mgfile{Specs/FourVolumes/AN01/Series.lean}
+\mgdecl{8}{FourVolumes.AN01.realPrefix}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgdecl{39}{FourVolumes.AN01.complexPrefix}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 41}}\par
+\mgdecl{11}{FourVolumes.AN01.realPartialSum_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{15}{FourVolumes.AN01.realPrefix_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{22}{FourVolumes.AN01.realSeriesHasSum_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{26}{FourVolumes.AN01.realSeriesConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgdecl{30}{FourVolumes.AN01.realSeriesAbsolutelyConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgdecl{34}{FourVolumes.AN01.realSeriesConditionallyConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{42}{FourVolumes.AN01.complexPartialSum_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 44}}\par
+\mgdecl{46}{FourVolumes.AN01.complexPrefix_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 48}}\par
+\mgdecl{53}{FourVolumes.AN01.complexSeriesHasSum_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 53}}\par
+\mgdecl{57}{FourVolumes.AN01.complexSeriesConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 57}}\par
+\mgdecl{61}{FourVolumes.AN01.complexSeriesAbsolutelyConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 61}}\par
+\mgdecl{65}{FourVolumes.AN01.complexSeriesConditionallyConverges_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 65}}\par
+\mgsrc{AN01-C04-06}{Proof}
+\mgfile{FourVolumes/AN01/C04_06.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_06.lean}
+\mgdecl{12}{FourVolumes.AN01.C04_06.incrementLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{19}{FourVolumes.AN01.C04_06.incrementRemainder}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{28}{FourVolumes.AN01.C04_06.remainderLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{42}{FourVolumes.AN01.C04_06.continuous}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{46}{FourVolumes.AN01.C04_06.linearCombination}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{54}{FourVolumes.AN01.C04_06.product}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{60}{FourVolumes.AN01.C04_06.reciprocal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgdecl{67}{FourVolumes.AN01.C04_06.chain}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 40}}\par
+\mgsrc{AN01-C04-01}{Proof}
+\mgfile{FourVolumes/AN01/C04_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_01.lean}
+\mgdecl{9}{FourVolumes.AN01.rolle}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C04-02}{Proof}
+\mgfile{FourVolumes/AN01/C04_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_02.lean}
+\mgdecl{8}{FourVolumes.AN01.lagrangeMeanValue}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{14}{FourVolumes.AN01.cauchyMeanValue}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{22}{FourVolumes.AN01.cauchyMeanValueRatio}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{49}{FourVolumes.AN01.incrementBound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{66}{FourVolumes.AN01.strictMonoOfPositiveDeriv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par
+\mgsrc{AN01-C04-03}{Proof}
+\mgfile{FourVolumes/AN01/C04_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_03.lean}
+\mgdecl{7}{FourVolumes.AN01.derivIntermediateValue}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgsrc{AN01-C04-04}{Proof}
+\mgfile{FourVolumes/AN01/C04_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_04.lean}
+\mgdecl{6}{FourVolumes.AN01.taylorLagrange}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgsrc{AN01-C04-05}{Proof}
+\mgfile{FourVolumes/AN01/C04_05.lean}
+\mgfile{Specs/FourVolumes/AN01/C04_05.lean}
+\mgdecl{11}{FourVolumes.AN01.newtonInvariantInterval}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C05-01}{Proof}
+\mgfile{FourVolumes/AN01/C05_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C05_01.lean}
+\mgdecl{6}{FourVolumes.AN01.darbouxCriterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgdecl{12}{FourVolumes.AN01.fineTaggedValue}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{18}{FourVolumes.AN01.taggedCriterion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-C05-05}{Proof}
+\mgfile{FourVolumes/AN01/C05_05.lean}
+\mgfile{Specs/FourVolumes/AN01/C05_05.lean}
+\mgdecl{6}{FourVolumes.AN01.continuousIntegrable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgdecl{11}{FourVolumes.AN01.integralLinear}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{17}{FourVolumes.AN01.integrableSubinterval}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgdecl{22}{FourVolumes.AN01.integralSplit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{30}{FourVolumes.AN01.integralBound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgdecl{37}{FourVolumes.AN01.integralFiniteChanges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgsrc{AN01-C05-02}{Proof}
+\mgfile{FourVolumes/AN01/C05_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C05_02.lean}
+\mgdecl{23}{FourVolumes.AN01.fundamentalAccumulation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C05-03}{Proof}
+\mgfile{FourVolumes/AN01/C05_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C05_03.lean}
+\mgdecl{8}{FourVolumes.AN01.newtonLeibniz}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C05-04}{Proof}
+\mgfile{FourVolumes/AN01/C05_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C05_04.lean}
+\mgdecl{23}{FourVolumes.AN01.accumulationOneSided}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C06-10}{Proof}
+\mgfile{FourVolumes/AN01/C06_10.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_10.lean}
+\mgdecl{8}{FourVolumes.AN01.weierstrass_majorant_test}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C06-01}{Proof}
+\mgfile{FourVolumes/AN01/C06_01.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_01.lean}
+\mgdecl{13}{FourVolumes.AN01.boundary_limit_local}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{31}{FourVolumes.AN01.boundary_limit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{42}{FourVolumes.AN01.uniform_limit_continuousAt}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{53}{FourVolumes.AN01.continuousAt_isolated}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{AN01-C06-02}{Proof}
+\mgfile{FourVolumes/AN01/C06_02.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_02.lean}
+\mgdecl{9}{FourVolumes.AN01.uniformIntegration}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{24}{FourVolumes.AN01.termwiseIntegration}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgsrc{AN01-C06-03}{Proof}
+\mgfile{FourVolumes/AN01/C06_03.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_03.lean}
+\mgdecl{7}{FourVolumes.AN01.uniform_convergence_of_derivatives}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{20}{FourVolumes.AN01.termwise_differentiation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgsrc{AN01-C06-04}{Proof}
+\mgfile{FourVolumes/AN01/C06_04.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_04.lean}
+\mgdecl{10}{FourVolumes.AN01.derivative_limit_of_equicontinuous_extensions}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-C06-05}{Argument}
+\mgfile{FourVolumes/AN01/C06_05.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_05.lean}
+\mgdecl{63}{FourVolumes.AN01.SmoothAbs.exampleResult}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{AN01-C06-06}{Proof}
+\mgfile{FourVolumes/AN01/C06_06.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_06.lean}
+\mgdecl{46}{FourVolumes.AN01.powerSeriesRadiusAndCalculus}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-C06-07}{Proof}
+\mgfile{FourVolumes/AN01/C06_07.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_07.lean}
+\mgdecl{9}{FourVolumes.AN01.abelUnitEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{21}{FourVolumes.AN01.abelLeftEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{AN01-C06-08}{Proof}
+\mgfile{FourVolumes/AN01/C06_08.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_08.lean}
+\mgdecl{11}{FourVolumes.AN01.positiveEndpointDerivative}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-C06-09}{Proof}
+\mgfile{FourVolumes/AN01/C06_09.lean}
+\mgfile{Specs/FourVolumes/AN01/C06_09.lean}
+\mgdecl{131}{FourVolumes.AN01.finiteEndpointSlope}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{AN01-Darboux}{Argument}
+\mgfile{FourVolumes/AN01/Darboux.lean}
+\mgfile{Specs/FourVolumes/AN01/Darboux.lean}
+\mgdecl{7}{FourVolumes.AN01.BoundedOnInterval}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 7}}\par
+\mgdecl{8}{FourVolumes.AN01.lowerSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{9}{FourVolumes.AN01.upperSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 12}}\par
+\mgdecl{10}{FourVolumes.AN01.lowerIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 16}}\par
+\mgdecl{11}{FourVolumes.AN01.upperIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 17}}\par
+\mgdecl{12}{FourVolumes.AN01.RealIntegrable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 20}}\par
+\mgdecl{13}{FourVolumes.AN01.realIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 22}}\par
+\mgdecl{14}{FourVolumes.AN01.OrientedRealIntegrable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 24}}\par
+\mgdecl{15}{FourVolumes.AN01.orientedRealIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 26}}\par
+\mgdecl{17}{FourVolumes.AN01.FineTaggedLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 29}}\par
+\mgdecl{20}{FourVolumes.AN01.commonValue}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgdecl{25}{FourVolumes.AN01.singletonIntegrable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgdecl{28}{FourVolumes.AN01.singletonIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgdecl{32}{FourVolumes.AN01.orientation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 39}}\par
+\mgdecl{46}{FourVolumes.AN01.fineTaggedLimit_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 44}}\par
+\mgsrc{AN01-UniformLimits}{Argument}
+\mgfile{FourVolumes/AN01/UniformLimits.lean}
+\mgfile{Specs/FourVolumes/AN01/UniformLimits.lean}
+\mgdecl{8}{FourVolumes.AN01.uniformError}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{11}{FourVolumes.AN01.uniform_iff_sup}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{31}{FourVolumes.AN01.sup_empty}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{37}{FourVolumes.AN01.uniform_series_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{44}{FourVolumes.AN01.locally_uniform_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{73}{FourVolumes.AN01.uniform_cauchy_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgsrc{AN01-EquicontinuousLimit}{Argument}
+\mgfile{FourVolumes/AN01/EquicontinuousLimit.lean}
+\mgfile{Specs/FourVolumes/AN01/EquicontinuousLimit.lean}
+\mgdecl{10}{FourVolumes.AN01.uniform_limit_of_equicontinuous_dense}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-PowerData}{Argument}
+\mgfile{FourVolumes/AN01/PowerData.lean}
+\mgfile{Specs/FourVolumes/AN01/PowerData.lean}
+\mgdecl{8}{FourVolumes.AN01.realDerivativeCoefficients}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 25}}\par
+\mgdecl{11}{FourVolumes.AN01.realPowerSeriesHasSum_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{15}{FourVolumes.AN01.realPowerSeriesRadius_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{20}{FourVolumes.AN01.realFormalDerivativeTerm_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{33}{FourVolumes.AN01.realFormalDerivativeTerm_zero_of_lt}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{37}{FourVolumes.AN01.realFormalDerivativeTerm_shift}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{42}{FourVolumes.AN01.realPrimitiveCoefficients_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 32}}\par
+\mgdecl{45}{FourVolumes.AN01.realPrimitiveCoefficients_succ}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgsrc{AN01-PowerBounds}{Argument}
+\mgfile{FourVolumes/AN01/PowerBounds.lean}
+\mgfile{Specs/FourVolumes/AN01/PowerBounds.lean}
+\mgdecl{7}{FourVolumes.AN01.powerSeries_center}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{12}{FourVolumes.AN01.powerSeries_interior_absolute}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{17}{FourVolumes.AN01.powerSeries_exterior_diverges}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{22}{FourVolumes.AN01.formalDerivative_uniform}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{31}{FourVolumes.AN01.powerSeries_uniform}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgsrc{AN01-PositiveSecant}{Argument}
+\mgfile{FourVolumes/AN01/PositiveSecant.lean}
+\mgfile{Specs/FourVolumes/AN01/PositiveSecant.lean}
+\mgdecl{18}{FourVolumes.AN01.positivePowerSeries_hasSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{24}{FourVolumes.AN01.positiveSecant_hasSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{49}{FourVolumes.AN01.positiveSecant_bounds}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{60}{FourVolumes.AN01.positiveSecant_tendsto}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgsrc{AN01-D01-01}{Proof}
+\mgfile{FourVolumes/AN01/D01_01.lean}
+\mgfile{Specs/FourVolumes/AN01/D01_01.lean}
+\mgdecl{12}{FourVolumes.AN01.variation_additive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{20}{FourVolumes.AN01.bv_subinterval}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{27}{FourVolumes.AN01.variation_growth}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{42}{FourVolumes.AN01.jordan_canonical}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{71}{FourVolumes.AN01.jordan_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgdecl{78}{FourVolumes.AN01.bv_regularity}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgsrc{AN01-D01-06}{Argument}
+\mgfile{FourVolumes/AN01/D01_06.lean}
+\mgfile{Specs/FourVolumes/AN01/D01_06.lean}
+\mgdecl{8}{FourVolumes.AN01.AC}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 8}}\par
+\mgdecl{12}{FourVolumes.AN01.ac_iff_library}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 16}}\par
+\mgsrc{AN01-D01-02}{Proof}
+\mgfile{FourVolumes/AN01/D01_02.lean}
+\mgfile{Specs/FourVolumes/AN01/D01_02.lean}
+\mgdecl{8}{FourVolumes.AN01.ac_regular}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{14}{FourVolumes.AN01.ac_iff_primitive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{21}{FourVolumes.AN01.library_ac_iff_primitive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{28}{FourVolumes.AN01.hasDerivAt_of_representation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 22}}\par
+\mgdecl{36}{FourVolumes.AN01.variation_of_representation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{62}{FourVolumes.AN01.ac_primitive}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par
+\mgdecl{71}{FourVolumes.AN01.ac_const_of_deriv_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 38}}\par
+\mgsrc{AN01-D01-03}{Proof}
+\mgfile{FourVolumes/AN01/D01_03.lean}
+\mgfile{Specs/FourVolumes/AN01/D01_03.lean}
+\mgdecl{8}{FourVolumes.AN01.bv_differentiation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{29}{FourVolumes.AN01.monotone_deriv_nonneg}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgsrc{AN01-D01-04}{Proof}
+\mgfile{FourVolumes/AN01/D01_04.lean}
+\mgfile{Specs/FourVolumes/AN01/D01_04.lean}
+\mgdecl{11}{FourVolumes.AN01.cantorStaircaseExample}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{AN01-D02-10}{Argument}
+\mgfile{FourVolumes/AN01/D02_10.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_10.lean}
+\mgdecl{9}{FourVolumes.AN01.D02_10.taggedSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{12}{FourVolumes.AN01.D02_10.RefinementLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 15}}\par
+\mgdecl{15}{FourVolumes.AN01.D02_10.MeshLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 17}}\par
+\mgdecl{18}{FourVolumes.AN01.D02_10.sumFormula}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{23}{FourVolumes.AN01.D02_10.refinementIff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgdecl{28}{FourVolumes.AN01.D02_10.meshIff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgsrc{AN01-D02-01}{Proof}
+\mgfile{FourVolumes/AN01/D02_01.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_01.lean}
+\mgdecl{9}{FourVolumes.AN01.D02_01.continuous_bv_integral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-D02-02}{Proof}
+\mgfile{FourVolumes/AN01/D02_02.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_02.lean}
+\mgdecl{7}{FourVolumes.AN01.stieltjesMeasure_Iic}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{11}{FourVolumes.AN01.stieltjesMeasure_unique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgdecl{16}{FourVolumes.AN01.stieltjesMeasure_Ioc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{20}{FourVolumes.AN01.stieltjesMeasure_singleton}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{24}{FourVolumes.AN01.stieltjesMeasure_totalVariation_Ioc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgdecl{30}{FourVolumes.AN01.cumulative_stieltjes_inverse}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{AN01-D02-03}{Proof}
+\mgfile{FourVolumes/AN01/D02_03.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_03.lean}
+\mgdecl{8}{FourVolumes.AN01.compactStieltjes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{36}{FourVolumes.AN01.compactStieltjes_converse}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{78}{FourVolumes.AN01.dF_add_const}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgsrc{AN01-D02-04}{Proof}
+\mgfile{FourVolumes/AN01/D02_04.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_04.lean}
+\mgdecl{8}{FourVolumes.AN01.continuousTaggedStieltjes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-D02-05}{Proof}
+\mgfile{FourVolumes/AN01/D02_05.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_05.lean}
+\mgdecl{59}{FourVolumes.AN01.D02_05.meshLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-D02-06}{Proof}
+\mgfile{FourVolumes/AN01/D02_06.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_06.lean}
+\mgdecl{11}{FourVolumes.AN01.acCompactStieltjes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-D02-07}{Proof}
+\mgfile{FourVolumes/AN01/D02_07.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_07.lean}
+\mgdecl{49}{FourVolumes.AN01.D02_07.commonJump}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgsrc{AN01-D02-08}{Proof}
+\mgfile{FourVolumes/AN01/D02_08.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_08.lean}
+\mgdecl{36}{FourVolumes.AN01.commonJumpCorrection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{70}{FourVolumes.AN01.commonJumpSum_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{84}{FourVolumes.AN01.ac_integration_by_parts}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgsrc{AN01-D02-09}{Proof}
+\mgfile{FourVolumes/AN01/D02_09.lean}
+\mgfile{Specs/FourVolumes/AN01/D02_09.lean}
+\mgdecl{9}{FourVolumes.AN01.variation_eq_integral_abs_deriv_iff_ac}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgsrc{AN01-VariationDefs}{Argument}
+\mgfile{FourVolumes/AN01/VariationDefs.lean}
+\mgfile{Specs/FourVolumes/AN01/VariationDefs.lean}
+\mgdecl{8}{FourVolumes.AN01.variation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgdecl{12}{FourVolumes.AN01.BV}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 13}}\par
+\mgdecl{15}{FourVolumes.AN01.globalVariation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 16}}\par
+\mgdecl{18}{FourVolumes.AN01.GloballyBV}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{21}{FourVolumes.AN01.RightContinuousOn}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 22}}\par
+\mgdecl{25}{FourVolumes.AN01.jump}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 26}}\par
+\mgdecl{27}{FourVolumes.AN01.variation_self}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 28}}\par
+\mgdecl{31}{FourVolumes.AN01.variation_eq_totalVariation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 30}}\par
+\mgsrc{AN01-SignedData}{Argument}
+\mgfile{FourVolumes/AN01/SignedData.lean}
+\mgfile{Specs/FourVolumes/AN01/SignedData.lean}
+\mgdecl{9}{FourVolumes.AN01.NBV}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgdecl{13}{FourVolumes.AN01.stieltjesMeasure}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 14}}\par
+\mgdecl{17}{FourVolumes.AN01.compactNormalization}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 18}}\par
+\mgdecl{22}{FourVolumes.AN01.dF}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 22}}\par
+\mgdecl{26}{FourVolumes.AN01.SupportedOnIcc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 26}}\par
+\mgdecl{30}{FourVolumes.AN01.IsCompactStieltjes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 30}}\par
+\mgdecl{34}{FourVolumes.AN01.totalVariation_finite}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 34}}\par
+\mgdecl{37}{FourVolumes.AN01.totalVariation_eq_variation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 37}}\par
+\mgsrc{AN01-SignedIntegral}{Argument}
+\mgfile{FourVolumes/AN01/SignedIntegral.lean}
+\mgfile{Specs/FourVolumes/AN01/SignedIntegral.lean}
+\mgdecl{16}{FourVolumes.AN01.signedIntegral_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{31}{FourVolumes.AN01.abs_signedIntegral_le}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{40}{FourVolumes.AN01.signedIntegral_indicator}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par
+\mgdecl{45}{FourVolumes.AN01.signedSetIntegral_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{AN01-LocalVariationEquality}{Argument}
+\mgfile{FourVolumes/AN01/LocalVariationEquality.lean}
+\mgfile{Specs/FourVolumes/AN01/LocalVariationEquality.lean}
+\mgdecl{9}{FourVolumes.AN01.localVariationEquality}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgsrc{AN01-CantorPath}{Argument}
+\mgfile{FourVolumes/AN01/CantorPath.lean}
+\mgfile{Specs/FourVolumes/AN01/CantorPath.lean}
+\mgdecl{9}{FourVolumes.AN01.cantorPath}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{11}{FourVolumes.AN01.cantorPath_properties}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{16}{FourVolumes.AN01.cantorPath_derivative_zero}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgsrc{AN01-Partitions}{Argument}
+\mgfile{FourVolumes/AN01/Partitions.lean}
+\mgfile{Specs/FourVolumes/AN01/Partitions.lean}
+\mgdecl{7}{FourVolumes.AN01.Partition}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 7}}\par
+\mgdecl{11}{FourVolumes.AN01.nodes}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 10}}\par
+\mgdecl{13}{FourVolumes.AN01.cell}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 13}}\par
+\mgdecl{16}{FourVolumes.AN01.width}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 16}}\par
+\mgdecl{19}{FourVolumes.AN01.Tagging}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{21}{FourVolumes.AN01.mesh}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 22}}\par
+\mgdecl{24}{FourVolumes.AN01.Refines}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 25}}\par
+\mgdecl{26}{FourVolumes.AN01.singleton}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 27}}\par
+\mgdecl{30}{FourVolumes.AN01.maximumWidth}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgsrc{AN01-CompactSupport}{Argument}
+\mgfile{FourVolumes/AN01/CompactSupport.lean}
+\mgfile{Specs/FourVolumes/AN01/CompactSupport.lean}
+\mgdecl{14}{FourVolumes.AN01.compactNormalization_nbv}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{44}{FourVolumes.AN01.dF_totalVariation_compl_Ioc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{26}{FourVolumes.AN01.dF_Ioc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{33}{FourVolumes.AN01.dF_totalVariation_Ioc}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{53}{FourVolumes.AN01.dF_singleton}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 25}}\par
+\mgsrc{AN01-CompactMeasures}{Argument}
+\mgfile{FourVolumes/AN01/CompactMeasures.lean}
+\mgfile{Specs/FourVolumes/AN01/CompactMeasures.lean}
+\mgdecl{20}{FourVolumes.AN01.compactMeasure_extension}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{43}{FourVolumes.AN01.compactMeasure_bijection}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{67}{FourVolumes.AN01.compactMeasure_integral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{77}{FourVolumes.AN01.compactMeasure_representative}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{89}{FourVolumes.AN01.compactMeasure_unique}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 31}}\par
+\mgsrc{AN01-TagSteps}{Argument}
+\mgfile{FourVolumes/AN01/TagSteps.lean}
+\mgfile{Specs/FourVolumes/AN01/TagSteps.lean}
+\mgdecl{11}{FourVolumes.AN01.TagSteps.step}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{20}{FourVolumes.AN01.TagSteps.cover}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgdecl{42}{FourVolumes.AN01.TagSteps.values}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{73}{FourVolumes.AN01.TagSteps.integral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgsrc{AN01-SignedNullSets}{Argument}
+\mgfile{FourVolumes/AN01/SignedNullSets.lean}
+\mgfile{Specs/FourVolumes/AN01/SignedNullSets.lean}
+\mgdecl{14}{FourVolumes.AN01.signedNullSets_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{43}{FourVolumes.AN01.signedCompletion}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{AN01-CompactDensity}{Argument}
+\mgfile{FourVolumes/AN01/CompactDensity.lean}
+\mgfile{Specs/FourVolumes/AN01/CompactDensity.lean}
+\mgdecl{33}{FourVolumes.AN01.compactDensity}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgsrc{AN01-AtomDiagonal}{Argument}
+\mgfile{FourVolumes/AN01/AtomDiagonal.lean}
+\mgfile{Specs/FourVolumes/AN01/AtomDiagonal.lean}
+\mgdecl{15}{FourVolumes.AN01.atomFiniteSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{52}{FourVolumes.AN01.atomRegularity}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgdecl{117}{FourVolumes.AN01.atomDiagonal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 18}}\par
+\mgdecl{140}{FourVolumes.AN01.atomIntegral}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgsrc{AN01-OrderTriangles}{Argument}
+\mgfile{FourVolumes/AN01/OrderTriangles.lean}
+\mgfile{Specs/FourVolumes/AN01/OrderTriangles.lean}
+\mgdecl{12}{FourVolumes.AN01.orderIndicators_integrable}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{86}{FourVolumes.AN01.orderTriangles}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{AN01-D03-01}{Argument}
+\mgfile{FourVolumes/AN01/D03_01.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_01.lean}
+\mgdecl{9}{FourVolumes.AN01.RealAbelHasSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 17}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 19}}\par
+\mgdecl{15}{FourVolumes.AN01.ComplexAbelHasSum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 33}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 35}}\par
+\mgdecl{20}{FourVolumes.AN01.realSeriesCesaroMean_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{25}{FourVolumes.AN01.realSeriesCesaroHasSum_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgdecl{29}{FourVolumes.AN01.complexSeriesCesaroMean_eq}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par
+\mgdecl{34}{FourVolumes.AN01.complexSeriesCesaroHasSum_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par
+\mgsrc{AN01-D03-02}{Proof}
+\mgfile{FourVolumes/AN01/D03_02.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_02.lean}
+\mgdecl{7}{FourVolumes.AN01.realSeriesHasSum_implies_cesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{11}{FourVolumes.AN01.complexSeriesHasSum_implies_cesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{AN01-D03-03}{Proof}
+\mgfile{FourVolumes/AN01/D03_03.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_03.lean}
+\mgdecl{14}{FourVolumes.AN01.realAbelEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{22}{FourVolumes.AN01.realAbelNegativeEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{40}{FourVolumes.AN01.complexAbelEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 19}}\par
+\mgdecl{48}{FourVolumes.AN01.complexAbelNegativeEndpoint}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 23}}\par
+\mgsrc{AN01-D03-04}{Proof}
+\mgfile{FourVolumes/AN01/D03_04.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_04.lean}
+\mgdecl{50}{FourVolumes.AN01.realAbel_of_cesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{64}{FourVolumes.AN01.complexAbel_of_cesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par
+\mgsrc{AN01-D03-05}{Proof}
+\mgfile{FourVolumes/AN01/D03_05.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_05.lean}
+\mgdecl{82}{FourVolumes.AN01.realAbelWithoutCesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{96}{FourVolumes.AN01.complexAbelWithoutCesaro}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{AN01-D03-06}{Proof}
+\mgfile{FourVolumes/AN01/D03_06.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_06.lean}
+\mgdecl{87}{FourVolumes.AN01.realSeriesHasSum_of_cesaro_slowOscillation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{97}{FourVolumes.AN01.complexSeriesHasSum_of_cesaro_slowOscillation}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgsrc{AN01-D03-07}{Proof}
+\mgfile{FourVolumes/AN01/D03_07.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_07.lean}
+\mgdecl{38}{FourVolumes.AN01.realSeriesHasSum_of_cesaro_coeffBound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{43}{FourVolumes.AN01.complexSeriesHasSum_of_cesaro_coeffBound}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-D03-08}{Proof}
+\mgfile{FourVolumes/AN01/D03_08.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_08.lean}
+\mgdecl{9}{FourVolumes.AN01.realTauber}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{17}{FourVolumes.AN01.complexTauber}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par
+\mgsrc{AN01-D03-09}{Proof}
+\mgfile{FourVolumes/AN01/D03_09.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_09.lean}
+\mgdecl{10}{FourVolumes.AN01.realTauberAveraged}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 9}}\par
+\mgdecl{19}{FourVolumes.AN01.complexTauberAveraged}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 15}}\par
+\mgsrc{AN01-D03-10}{Proof}
+\mgfile{FourVolumes/AN01/D03_10.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_10.lean}
+\mgdecl{6}{FourVolumes.AN01.polynomialApproximationUnitInterval}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgsrc{AN01-D03-11}{Proof}
+\mgfile{FourVolumes/AN01/D03_11.lean}
+\mgfile{Specs/FourVolumes/AN01/D03_11.lean}
+\mgdecl{9}{FourVolumes.AN01.littlewoodReal}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{38}{FourVolumes.AN01.littlewoodComplex}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-AbelInterior}{Argument}
+\mgfile{FourVolumes/AN01/AbelInterior.lean}
+\mgfile{Specs/FourVolumes/AN01/AbelInterior.lean}
+\mgdecl{26}{FourVolumes.AN01.realAbelInterior}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 8}}\par
+\mgdecl{42}{FourVolumes.AN01.realAbelHasSum_iff_tendsto_tsum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 14}}\par
+\mgdecl{56}{FourVolumes.AN01.complexAbelInterior}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 20}}\par
+\mgdecl{72}{FourVolumes.AN01.complexAbelHasSum_iff_tendsto_tsum}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 26}}\par
+\mgsrc{AN01-GeometricSquare}{Argument}
+\mgfile{FourVolumes/AN01/GeometricSquare.lean}
+\mgfile{Specs/FourVolumes/AN01/GeometricSquare.lean}
+\mgdecl{8}{FourVolumes.AN01.realGeometricSquareCoeff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{19}{FourVolumes.AN01.realGeometricSquare}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgsrc{AN01-CesaroWeights}{Argument}
+\mgfile{FourVolumes/AN01/CesaroWeights.lean}
+\mgfile{Specs/FourVolumes/AN01/CesaroWeights.lean}
+\mgdecl{14}{FourVolumes.AN01.cesaroWeightMass}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgdecl{49}{FourVolumes.AN01.realCesaroWeights}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 12}}\par
+\mgdecl{74}{FourVolumes.AN01.complexCesaroWeights}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 21}}\par
+\mgsrc{AN01-LittlewoodData}{Argument}
+\mgfile{FourVolumes/AN01/LittlewoodData.lean}
+\mgfile{Specs/FourVolumes/AN01/LittlewoodData.lean}
+\mgdecl{6}{FourVolumes.AN01.Littlewood.b}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 8}}\par
+\mgdecl{7}{FourVolumes.AN01.Littlewood.H}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 10}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 11}}\par
+\mgdecl{8}{FourVolumes.AN01.Littlewood.t}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 13}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 14}}\par
+\mgdecl{11}{FourVolumes.AN01.Littlewood.E}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 24}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 26}}\par
+\mgdecl{12}{FourVolumes.AN01.Littlewood.Q}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 29}}\par\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Value at line 31}}\par
+\mgdecl{14}{FourVolumes.AN01.Littlewood.H_b}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 35}}\par
+\mgdecl{18}{FourVolumes.AN01.Littlewood.H_t}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 36}}\par
+\mgdecl{29}{FourVolumes.AN01.Littlewood.H_t_eq_one_iff}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 38}}\par
+\mgsrc{AN01-PolynomialSandwich}{Argument}
+\mgfile{FourVolumes/AN01/PolynomialSandwich.lean}
+\mgfile{Specs/FourVolumes/AN01/PolynomialSandwich.lean}
+\mgdecl{101}{FourVolumes.AN01.Littlewood.polynomialSandwich}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 5}}\par
+\mgsrc{AN01-OneSidedSqueeze}{Argument}
+\mgfile{FourVolumes/AN01/OneSidedSqueeze.lean}
+\mgfile{Specs/FourVolumes/AN01/OneSidedSqueeze.lean}
+\mgdecl{19}{FourVolumes.AN01.Littlewood.oneSidedSqueeze}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\mgsrc{AN01-SamplingError}{Argument}
+\mgfile{FourVolumes/AN01/SamplingError.lean}
+\mgfile{Specs/FourVolumes/AN01/SamplingError.lean}
+\mgdecl{53}{FourVolumes.AN01.Littlewood.samplingError}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 6}}\par
+\mgsrc{AN01-PolynomialAbelLimit}{Argument}
+\mgfile{FourVolumes/AN01/PolynomialAbelLimit.lean}
+\mgfile{Specs/FourVolumes/AN01/PolynomialAbelLimit.lean}
+\mgdecl{38}{FourVolumes.AN01.Littlewood.polynomialAbelLimit}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 11}}\par
+\mgsrc{AN01-RealLittlewood}{Argument}
+\mgfile{FourVolumes/AN01/RealLittlewood.lean}
+\mgfile{Specs/FourVolumes/AN01/RealLittlewood.lean}
+\mgdecl{36}{FourVolumes.AN01.realLittlewood}\nobreak\noindent\hspace*{3.5em}{\footnotesize\textsf{Type at line 7}}\par
+\endgroup
+\end{document}

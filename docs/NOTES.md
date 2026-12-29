@@ -1,6 +1,6 @@
 # Lecture notes
 
-The table lists the lecture notes accompanying MathGenome v0.55.0. The PDF and LaTeX files incorporate the checked lecture errata.
+The table lists the lecture notes accompanying MathGenome v0.56.0. The PDF and LaTeX files incorporate the checked lecture errata.
 
 | Area | Lecture notes | PDF pages | LaTeX entry point |
 | --- | --- | ---: | --- |
@@ -79,6 +79,12 @@ The table lists the lecture notes accompanying MathGenome v0.55.0. The PDF and L
 | FND-02 | [Axiomatic Set Theory](notes/FND-02/FND-02.pdf) | 135 | [Source](notes/FND-02/FND-02-latex.zip) |
 | FND-03 | [Model Theory](notes/FND-03/FND-03.pdf) | 194 | [Source](notes/FND-03/FND-03-latex.zip) |
 | FND-08 | [Category Theory](notes/FND-08/FND-08.pdf) | 145 | [Source](notes/FND-08/FND-08-latex.zip) |
+| AN-01 | [Real Variables and One-Variable Analysis](notes/AN-01/AN-01.pdf) | 66 | [Source](notes/AN-01/AN-01-latex.zip) |
+| AN-05 | [Several Complex Variables and Analytic Spaces](notes/AN-05/AN-05.pdf) | 149 | [Source](notes/AN-05/AN-05-latex.zip) |
+| EQ-01 | [Partial Differential Equations](notes/EQ-01/EQ-01.pdf) | 149 | [Source](notes/EQ-01/EQ-01-latex.zip) |
+| EQ-02 | [Ordinary Differential Equations](notes/EQ-02/EQ-02.pdf) | 129 | [Source](notes/EQ-02/EQ-02-latex.zip) |
+
+[Download the four analysis and differential equations volumes](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.56.0/MathGenome-Analysis-Equations-Notes-v0.56.0.zip). The [volume guide](ANALYSIS-EQUATIONS.md) lists the imports, maps and Lean examples.
 
 [Download the five foundations books](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.55.0/MathGenome-Foundations-Notes-v0.55.0.zip). The [foundations guide](FOUNDATIONS.md) lists the imports, maps and Lean examples.
 

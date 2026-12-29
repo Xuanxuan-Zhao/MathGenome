@@ -1,3 +1,9 @@
+# 0.56.0 — Four volumes on analysis and differential equations
+
+- Add [AN-01, AN-05, EQ-01 and EQ-02](docs/ANALYSIS-EQUATIONS.md) covering real and complex analysis, partial and ordinary differential equations.
+- Link 362 original entries and 385 supporting entries to 2,353 Lean declarations. The specification comparisons include 722 definition values.
+- Add 21,335 declarations to the downloadable search index. Lean and Mathlib remain pinned to their previous versions.
+
 # 0.55.0 — Five volumes on foundations
 
 - Add [FND-01, FND-07, FND-02, FND-03 and FND-08](docs/FOUNDATIONS.md) covering mathematical structures, order, sets, models and categories.
