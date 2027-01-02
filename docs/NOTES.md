@@ -1,6 +1,6 @@
 # Lecture notes
 
-The [guide to v0.57.0](JOINT-057.md) lists the new subjects, source maps and imports. This table includes both current and earlier volumes. Page counts start at the cover.
+The [guide to v0.58.0](JOINT-058.md) lists the new subjects, source maps and imports. This table includes both current and earlier volumes. Page counts start at the cover.
 
 | Area | Lecture notes | PDF pages | LaTeX source |
 | --- | --- | ---: | --- |
@@ -92,6 +92,16 @@ The [guide to v0.57.0](JOINT-057.md) lists the new subjects, source maps and imp
 | AN-18-02 | [Geometric Measure Theory · Volume 2](notes/AN-18-02/AN-18-02.pdf) | 95 | [Source](notes/AN-18-02/AN-18-02-latex.zip) |
 | AN-20 | [Optimal Transport and Wasserstein Geometry](notes/AN-20/AN-20.pdf) | 116 | [Source](notes/AN-20/AN-20-latex.zip) |
 | GEO-04 | [Convex and Discrete Geometry](notes/GEO-04/GEO-04.pdf) | 123 | [Source](notes/GEO-04/GEO-04-latex.zip) |
+| AN-10 | [Banach and Operator Algebras](notes/AN-10/AN-10.pdf) | 109 | [Source](notes/AN-10/AN-10-latex.zip) |
+| TOP-05 | [Stable Homotopy and Topological K Theory](notes/TOP-05/TOP-05.pdf) | 170 | [Source](notes/TOP-05/TOP-05-latex.zip) |
+| GEO-12 | [Geometric Analysis and Index Theory](notes/GEO-12/GEO-12.pdf) | 187 | [Source](notes/GEO-12/GEO-12-latex.zip) |
+| TOP-08 | [Manifolds and Geometric Topology](notes/TOP-08/TOP-08.pdf) | 164 | [Source](notes/TOP-08/TOP-08-latex.zip) |
+| TOP-01 | [General, Metric, and Uniform Topology](notes/TOP-01/TOP-01.pdf) | 36 | [Source](notes/TOP-01/TOP-01-latex.zip) |
+| FND-04 | [Proof Theory and Type Theory](notes/FND-04/FND-04.pdf) | 130 | [Source](notes/FND-04/FND-04-latex.zip) |
+| FND-05 | [Computability and Effective Mathematics](notes/FND-05/FND-05.pdf) | 135 | [Source](notes/FND-05/FND-05-latex.zip) |
+| FND-06 | [Descriptive Set Theory](notes/FND-06/FND-06.pdf) | 158 | [Source](notes/FND-06/FND-06-latex.zip) |
+
+[Download the eight volumes in v0.58.0](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.58.0/MathGenome-Joint-Notes-v0.58.0.zip). The [guide](JOINT-058.md) identifies the included results and source files.
 
 [Download the 51 lectures and sources](https://github.com/Xuanxuan-Zhao/MathGenome/releases/download/v0.57.0/MathGenome-Joint-Notes-v0.57.0.zip). Use the LaTeX entry point listed in the [release guide](JOINT-057.md).
 

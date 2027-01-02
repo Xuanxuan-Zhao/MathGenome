@@ -1,0 +1,871 @@
+\chapter{From deductions to analytic proofs}
+\begingroup
+\newcommand{\sqto}{\Rightarrow}
+\newcommand{\Ex}{\exists}
+\newcommand{\Al}{\forall}
+\newcommand{\fal}{\bot}
+\newcommand{\CJ}{\mathsf{LJ}}
+\newcommand{\CK}{\mathsf{LK}}
+\newcommand{\irule}[2]{\dfrac{#1}{#2}}
+\newcommand{\nterm}{\mathsf{N}}
+\newcommand{\eterm}{\mathsf{E}}
+
+Suppose a proof ends by using a lemma $D$. Listing all subformulas of
+the conclusion may tell us nothing about $D$. A method that searches
+only this list therefore needs a theorem about \emph{proofs}. We shall
+prove one by moving the use of a lemma towards the place where it was
+built. We then extract finite data from the resulting proofs. At the end
+we perform related transformations directly on natural deductions.
+
+\section{Two calculi with shared contexts}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-FOL}\MGspot{proof.FND04-FOL}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-FOSub}\MGspot{proof.FND04-FOSub}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Sequents}\MGspot{proof.FND04-Sequents}%
+Use the finite first-order terms and formulas of FND03-C01-01, with
+the capture-avoiding substitution of FND03-C01-02. For clarity, we use
+$\fal,\land,\lor,\to,\forall,\exists$ as primitives, with
+$\neg A=(A\to\fal)$ and $\top=(\fal\to\fal)$. The logical rules below
+include no equality. A free variable serves as a parameter and may
+subsequently be replaced by a term. There is an unlimited supply of
+fresh parameters. We work with nonempty domains.
+
+\paragraph{Names under substitution.}
+Number the parameters from zero. To compare expressions up to renaming,
+traverse each term leaf with a stack of surrounding binders, nearest
+first. Record a free $x$ by $2x$ and a bound occurrence at stack
+position $j$ by $2j+1$. Binder headings can now be erased. Equal codes
+match precisely the same free names and the same binding links, even
+under shadowing. For a simultaneous substitution $\sigma$ under a
+binder $x$ with body $A$, keep $x$ unless it occurs in a replacement
+of some free name of $A$ other than $x$. In that event choose a new
+$y$ above the finite set of names in those replacements. In either
+case send $x$ to the chosen bound variable when descending into $A$.
+
+Induction on the expression gives the free names of $A\sigma$ as the
+union of the free names of $\sigma z$ over free $z$ in $A$. At a
+binder the newly bound name is removed, and freshness ensures that
+this deletes none of the other contributions. Substitution leaves
+logical rank unchanged. To compare successive substitutions with their
+composite, rename the two output binders to a common fresh letter
+and apply the induction hypothesis to the bodies. The same argument
+commutes instantiation with substitution, substituting also in the
+instantiating term. For semantics, evaluation after substitution is
+evaluation at the assignment of the replacement terms. At a quantifier
+assign the same arbitrary element to both bound names. All other
+free replacements are unaffected. These calculations also show that
+only the values at free names matter.
+
+
+Write $\Gamma\sqto\Delta$ for a classical sequent, with two finite sets
+of formulas, and $\Gamma\sqto C$ for an intuitionistic sequent, with
+exactly one formula on the right. A comma denotes union. A leaf closes
+if $\fal$ is on the left or an atomic formula occurs on both sides.
+We give rules as \emph{backwards} instructions. Pick a principal
+formula in the conclusion. Each entry in the table is a list of
+premisses and every listed premiss is required. A vertical bar
+separates premisses. In $\CK$ the entire conclusion
+$S=(\Gamma\sqto\Delta)$ is retained in every premiss. Write $L(A)$
+for adding $A$ on its left, $R(B)$ for adding $B$ on its right, and
+juxtapose operations on the same sequent.
+\[
+\begin{array}{c|l|l}
+\text{principal formula}&\text{on the left}&\text{on the right}\\ \hline
+ A\land B&L(A)L(B)& R(A)\mid R(B)\\
+ A\lor B&L(A)\mid L(B)& R(A)R(B)\\
+ A\to B&R(A)\mid L(B)& L(A)R(B)\\
+ \Al x A&L(A[t/x])&R(A[a/x])\\
+ \Ex x A&L(A[a/x])&R(A[t/x])
+\end{array}
+\]
+Here $t$ is arbitrary and $a$ is fresh for the conclusion. There
+is no right rule for $\fal$. In $\CJ$ retain the left instructions
+and their contexts, except that the first premiss for $A\to B$ on
+the left is $\Gamma\sqto A$, replacing the old succedent. Right rules
+\emph{replace} the current succedent as follows.
+\[
+\begin{array}{c|l}
+\text{succedent}&\text{premisses}\\ \hline
+ A\land B&\Gamma\sqto A\mid\Gamma\sqto B\\
+ A\lor B&\Gamma\sqto A\ \text{or, by choice, }\ \Gamma\sqto B\\
+ A\to B&\Gamma,A\sqto B\\
+ \Al x A&\Gamma\sqto A[a/x]\\
+ \Ex x A&\Gamma\sqto A[t/x]
+\end{array}
+\]
+Thus one may instantiate a left universal more than once. A proof
+has height zero at a leaf, and height one plus the maximum premiss
+height at an inference. We also consider the extra rule of cut
+\[
+ \irule{\Gamma\sqto\Delta,D\qquad\Pi,D\sqto\Lambda}
+ {\Gamma,\Pi\sqto\Delta,\Lambda}.
+\]
+In $\CJ$, $\Delta$ is empty and $\Lambda$ is a singleton.
+
+For computational statements we use a presentation with decidable
+syntactic equality. Given equality tests for the symbols, compare
+constructors, arities and the finitely many arguments recursively.
+This decides equality of displayed formulas, not their logical
+equivalence. The height of a binary inference uses the larger
+premiss height. Whether cuts are allowed is a separate choice.
+
+
+\begin{result}{FND04-C01-01}{Parameters and structural operations}
+In both calculi, weakening on allowed sides, exchange, contraction
+and uniform free-term substitution are height-preserving admissible
+operations on cut-free proofs. Every sequent containing the same
+formula on both sides has a cut-free proof.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-01}%
+\begin{proof}
+We use induction on finite trees as in FND01-C04-04.
+Exchange and contraction are built into union. To rename a free
+parameter to a globally unused letter, rename it throughout the tree,
+including any local choice of that letter's predecessor as an
+eigenparameter. Freshness is invariant under this injective renaming.
+In particular, inside the premiss subtree of an eigenrule we may
+change its parameter without changing the conclusion. Starting at the
+root, make all these choices distinct and avoid any prescribed finite
+set. For an arbitrary substitution first restrict its support to the
+finitely many free names of the end sequent, which leaves the
+desired instance unchanged. Avoid that support and the free names
+of its replacement terms in choosing eigenparameters. Induct on height.
+An atomic match is still a match. A term instance becomes the instance
+with the substituted term, after renaming bound letters. In a fresh
+instance the new letter is untouched and still absent below the rule.
+The other formula operations commute with substitution. This gives
+the same height. To weaken, avoid the new context in the same way
+and carry it through every rule, adding left formulas also to the
+first premiss of intuitionistic left implication. These arguments
+carry through a cut as well by substituting in its formula and
+weakening its premisses.
+
+For identity use induction on formula size. Atoms and absurdity
+close immediately. For a conjunction expose both conjuncts on the
+left and prove them separately on the right. For a disjunction split
+on the left and introduce the corresponding disjunct on the right
+(in $\CK$ expose both). For $A\to B$ expose $A$ on the left and $B$
+on the right by right implication. Left implication now asks for
+identities on $A$ and on $B$. For a universal use the right fresh
+rule first and instantiate on the left with that letter. For an
+existential do the reverse. Each use of identity is on a proper
+component and allows extra contexts by weakening.
+\end{proof}
+
+The same induction transports a proof to contexts containing
+representatives of all substituted assumptions up to bound renaming.
+At a fresh rule choose the new parameter outside the enlarged
+conclusion and the prescribed avoidance set. Transport the instance
+using the substitution calculation above. At a binary rule add the
+first subtree's new parameters to the avoidance set for the second.
+The number of levels on either branch is unchanged.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Deductions}\MGspot{proof.FND04-Deductions}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Insertion}\MGspot{proof.FND04-Insertion}%
+\paragraph{Deductions with discharged assumptions.}
+A hypothesis can be used any finite number of times. Conjunction has
+pairing and two projections. Disjunction has the two injections and
+a cases rule taking $A\lor B$, a proof of $C$ under $A$ and a proof
+of $C$ under $B$, discharging those assumptions. Implication has
+discharge of $A$ from a proof of $B$, and application. From absurdity
+infer any formula. In universal introduction the chosen instance
+parameter occurs free neither in the undischarged assumptions nor
+in the universally quantified conclusion. Universal elimination
+instantiates a term. Existential introduction supplies a
+
+
+term and a proof of the instance. Existential elimination reasons to
+$C$ from a fresh instance and discharges it, with the fresh parameter
+absent from $C$, the existential and the other open assumptions.
+Classically one may also infer $A$ from a deduction of $\fal$
+discharging $\neg A$. Copying a deduction at uses of a hypothesis is
+valid after renaming local parameters and discharged labels apart.
+This follows by induction through the listed rules, choosing fresh
+letters outside the inserted deduction at both eigenrules.
+
+Give the open hypotheses distinct numerical labels. What matters
+for derivability from a set is a finite labelled list using only
+members of the set. Repetitions of the same formula under different
+labels are harmless. An insertion may first relabel the undischarged
+hypotheses of both trees into a common context, preserving their
+formulas. Start local binders above the finitely many names to be
+avoided, increasing the starting number inside a binder. Branches
+with disjoint scopes may reuse numbers. Once the outer tree has
+been renamed, any sufficiently large starting number in the inserted
+tree avoids its finitely many names. This proves the uniform freshness
+claim by the same induction and also permits weakening without capture.
+
+
+\begin{result}{FND04-C01-02}{Natural deduction and the two sequent calculi}\MGspot{result.FND04-ReadSequent}\MGspot{proof.FND04-ReadSequent}
+With cut, $\CJ$ presents intuitionistic natural deduction. With cut,
+$\CK$ presents classical natural deduction under the reading of
+$\Delta$ as a disjunction, with empty disjunction $\fal$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-02}%
+\begin{proof}
+From a sequent proof in $\CJ$ read the right rules as introductions.
+At left conjunction insert the projections in the premiss deduction.
+At left disjunction use cases. At left implication apply the retained
+implication to the first premiss and insert the result for $B$ in
+the second. At left universal insert the required instance, and at
+left existential use existential elimination. The two leaves use
+hypothesis and absurdity respectively. A cut inserts its first
+deduction into the second.
+
+For the classical reading, a finite disjunction is interderivable
+with absurdity under the additional assumptions $\neg D$ for all
+$D\in\Delta$. In one direction use cases, and in the other assume
+the negation of the disjunction, infer every $\neg D$ by injection,
+and use reductio. Under this reading the leaves give contradictions.
+Left conjunction, disjunction and the two left quantifier rules
+work as before, now with target $\fal$. In left implication the
+first premiss gives a contradiction from $\neg A$, hence $A$, so
+the second premiss applies. Right conjunction gives $A$ and $B$
+by reductio, contradicting $\neg(A\land B)$. Right disjunction
+uses $\neg A,\neg B$ obtained from $\neg(A\lor B)$. Right implication
+gives $B$ under $A$ by reductio, contradicting $\neg(A\to B)$ after
+discharge. Right universal gives a fresh instance by reductio,
+hence the universal. Right existential uses the negation of the
+specified instance. A cut produces $D$ by reductio in the first
+premiss and uses it in the second. All fresh choices are valid
+because the additional negations use only conclusion parameters.
+
+Conversely use \resref{FND04-C01-01} for hypotheses. For a
+single-conclusion deduction the right rules implement introductions,
+weakening by the retained principal formula where needed. To project,
+cut against $A\land B\sqto A$ or $A\land B\sqto B$, obtained by
+the left rule and identity. For application derive
+$\Gamma,A\to B\sqto B$ by left implication using the minor deduction
+of $A$ and identity on $B$, then cut away $A\to B$. Universal
+instantiation uses a cut against $\forall x A\sqto A[t/x]$.
+The cases and existential eliminations first use their left rule
+on the minor deductions, then cut with the major one. Absurdity
+elimination cuts against $\fal\sqto C$. Finally in $\CK$ one has
+$\sqto A,\neg A$ by right implication and identity. A deduction
+$\Gamma,\neg A\sqto\fal$ gives $\Gamma,\neg A\sqto$ by a cut with
+$\fal\sqto$, so a second cut gives $\Gamma\sqto A$. To recover
+a multiple conclusion from the corresponding disjunction, cut
+against the sequent from that disjunction to its entries, obtained
+by left cases and identities, or the absurdity leaf for no entries.
+\end{proof}
+
+\section{Moving a lemma out of a proof}
+
+\begin{result}{FND04-C01-03}{Eliminating a cut}\MGspot{result.FND04-OneCut}\MGspot{proof.FND04-OneCut}
+Given cut-free premisses of a cut in either calculus one can
+effectively construct a cut-free proof of its conclusion. Every
+finite proof can therefore be made cut-free.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-EraseBottom}\MGspot{proof.FND04-EraseBottom}%
+\begin{proof}
+Call the proof ending on the right with $D$ the producer, and
+the proof using $D$ on the left the consumer. Order calls by the
+number $r$ of logical symbols in $D$ (atoms and $\fal$ have rank
+zero), then the sum $s$ of the two heights. These are nested
+well-founded recursions as in FND01-C04-03. Before a call choose
+local parameters fresh for both end sequents and any instantiating
+terms in the opposite last rule. If $D$ is already a member of
+$\Pi$ or of $\Gamma$, weaken the consumer. If it belongs to
+$\Delta$ or, in $\CK$, to $\Lambda$, weaken the producer.
+In $\CJ$ when $\Lambda=\{D\}$ the producer also suffices.
+
+If $D=\fal$, a classical producer admits erasure of $\fal$ from
+the designated right context by induction. No rule analyzes it,
+and it may be put back by weakening when it is an immediate
+component required in a premiss. For an intuitionistic producer
+of $\fal$ replace that succedent by the required conclusion down
+the left rules, keeping the first premiss of left implication
+unchanged. All leaves on the changed paths have absurdity on the
+left. Now suppose $D\ne\fal$. If either proof is a leaf, its
+closing match either persists or uses the cut atom. In the latter
+case the opposite proof can be weakened since the same atom is
+already available on the other side of the match.
+
+If the producer's last rule does not analyze the displayed $D$,
+cut each premiss carrying it against the consumer, then perform
+that rule in the united contexts. In intuitionistic left implication,
+the first premiss has its own target and is simply weakened.
+Dually if the consumer's last rule does not analyze that $D$,
+cut the producer into every premiss carrying the left context
+and reapply the rule. This includes both premisses of left
+implication. In either commutation, if an added component itself
+equals $D$, put it back in the premiss by weakening. The new
+calls have smaller height sum. Fresh rules remain legitimate
+by the preliminary renaming.
+
+It remains to handle two principal inferences. The cumulative
+rules leave copies of $D$ in contexts. First eliminate just those
+copies. More precisely, in $\CK$ cut each producer premiss with
+the original consumer, then cut the original producer with each
+consumer premiss. These are separate calls with smaller $s$.
+In $\CJ$ perform the second group of calls only, weakening the
+producer premisses to the united left context. Each result is
+cut-free. Write $G=\Gamma,\Pi$, and in $\CK$ write
+$H=\Delta,\Lambda$. In the following list omit $G$ on the left
+and $H$ on the right for $\CK$. In $\CJ$ omit just $G$, using
+$C$ for the final goal. We specify all remaining cuts.
+\begin{itemize}[leftmargin=*]
+\item For $D=A\land B$ we have proofs of $A$ and $B$ on the
+right and a consumer with $A,B$ on the left. Cut $A$, then $B$.
+\item For $D=A\lor B$ the classical producer has $A,B$ together
+on the right. Cut first against the $A$ branch and then against
+the $B$ branch. The intuitionistic producer provides the chosen
+disjunct, so only the corresponding cut is needed.
+\item For $D=A\to B$ the producer premiss has $A$ on the left
+and $B$ on the right. The first consumer premiss supplies $A$,
+the second uses $B$. Cut the first into the producer premiss
+and cut the result into the second. The intuitionistic targets
+in this order are $A,B,C$.
+\item For $D=\forall x A$ the producer supplies $A[a/x]$ for
+fresh $a$ and the consumer uses $A[t/x]$. Substitute $t$ for
+$a$ in the former proof by \resref{FND04-C01-01} and cut on
+the instance. For $D=\exists x A$ substitute in the consumer
+instead and cut on the producer's instance.
+\end{itemize}
+Every cut in this list has strictly smaller rank. All auxiliary
+weakening and substitution is cut-free. Applying the construction
+from the leaves to the root, replacing a cut as soon as both
+premisses have been cleaned, proves the second assertion.
+\end{proof}
+
+The single-cut procedure returns a tree, not just a decision that
+one exists. Choose fresh names by going above the finite avoidance
+set and take the first applicable clause in the order above. In the
+bottom-up traversal a logical node retains its rule, term and
+parameter data. At a cut replace the two computed premisses by the
+output of this procedure. The bound below certifies its height and
+does not by itself specify an algorithm.
+
+
+\begin{result}{FND04-C01-04}{Inversion and proof height}\MGspot{result.FND04-Invert}\MGspot{proof.FND04-Invert}
+Any cut-free proof of the conclusion of a logical rule in $\CK$
+gives cut-free proofs of its premisses of no greater height, for
+each legal choice of terms and fresh parameters. The same holds
+in $\CJ$ except for right disjunction, right existence and the first
+premiss of left implication. Elimination has a recursive height
+bound depending only on height and maximum cut rank.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-04}%
+\begin{proof}
+For a cumulative premiss the assertion is weakening. In $\CJ$
+consider any of the remaining right conjunction, implication and
+universal rules. Induct on height. At a leaf the target is composite
+and hence absurdity is on the left. At the indicated right rule
+take the appropriate premiss, renaming its eigenparameter to the
+one requested. Otherwise the last rule is a left rule. Rename
+its fresh letters away from the new parameters, invert in the
+premisses with the same target and reapply the rule. For left
+implication simply weaken the first premiss by any new assumption.
+No step increases height.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CutBound}\MGspot{proof.FND04-CutBound}%
+For an explicit, deliberately generous bound, let $B(0,s)=s+1$,
+$B(r+1,0)=1$, and set
+\[
+ u=B(r+1,s)+s+2,\qquad
+ B(r+1,s+1)=u+B\bigl(r,\,u+B(r,2u)\bigr).
+\]
+These functions increase in $s$ and dominate the previous rank
+at each $s$, directly by induction. A cut at rank zero commutes
+at most one step per decrease of the height sum along any branch.
+At positive rank and sum $s+1$ the preliminary calls in the proof
+of \resref{FND04-C01-03} produce heights at most $u$, including
+a possible final commutation. One smaller cut needs at most
+$B(r,2u)$, and a second at most $B(r,u+B(r,2u))$. This proves
+the bound for a single cut. For arbitrary proofs of rank at most
+$r$, iterate $h\mapsto 1+h+B(r,2h)$ from zero once per original
+level. This counts height only. Copying a premiss into many
+branches can increase the number of nodes much more.
+\end{proof}
+
+For clarity, put $f_r(s)=B(r,s)$. The successor clause gives
+$f_{r+1}(s+1)>f_{r+1}(s)$, and since $u\ge s+2$, monotonicity
+of $f_r$ gives $f_r(u+f_r(2u))\ge f_r(s+1)$. The initial values
+at zero agree. This proves both comparisons by induction on $r$.
+A program for the bound evaluates a row by finite iteration and
+calls only strictly earlier rows inside each step. The final height
+iteration is finite as well.
+
+
+\begin{result}{FND04-C01-05}{Analyticity and consistency}\MGspot{result.FND04-Trace}\MGspot{proof.FND04-Trace}
+Every formula in a cut-free proof is a signed subformula instance
+of an end formula. Neither pure logic proves $\fal$. A finite list
+of axioms, including equality axioms, can be retained as left
+hypotheses during elimination.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-05}%
+\begin{proof}
+Give left occurrences negative and right occurrences positive sign.
+The sign passes unchanged into components except for an implication
+antecedent, where it reverses. Passing a quantifier permits a
+term instance. Every premiss entry is retained or obtained by
+one of these operations. Following it down the tree gives the
+assertion, including the first premiss of left implication. In
+a proof of $\sqto\fal$ there can be no last logical rule and
+no initial match. Eliminate cuts by \resref{FND04-C01-03} and
+use \resref{FND04-C01-02} to obtain consistency for deductions.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-EqualityAxioms}\MGspot{proof.FND04-EqualityAxioms}%
+For a deduction from a theory, take all the finitely many axioms
+actually used, universally closing axiom schemata before
+instantiation. Replace their uses by hypotheses and universal
+eliminations. Equality may be presented by a binary predicate
+with reflexivity, symmetry, transitivity and the congruence
+axioms for the function and relation symbols used. Replacement
+in any specified formula then follows by induction. For a term
+use congruence at each function. For a predicate use its congruence
+with the term equalities. For a conjunction or disjunction use
+projections and pairing or cases and injections. For implication
+transport the assumption backwards and the conclusion forwards.
+Quantify after choosing a letter fresh for the equations. These
+operations work in both directions by symmetry. Thus equality
+elimination also has such a translation. Now eliminate cuts with
+the hypotheses displayed. Subformulas of the hypotheses are part
+of the bound. An axiom $\fal$ itself illustrates why no
+unconditional consistency conclusion follows for an extension.
+\end{proof}
+
+Two signed descents concatenate, so signed instantiation is transitive.
+It also survives a simultaneous substitution. Follow the descent,
+renaming binders away from replacements and using the instantiation
+calculation at each quantifier. The only reversal, at an implication
+antecedent, is unaffected. When equality is represented by a fresh
+predicate, a replacement inside an equality itself composes the
+reverse equality at the first endpoint, the given equality, and
+the forward equality at the second. Universal closure of the
+axioms lets one instantiate their parameters afresh at each use.
+
+
+\section{Extracting finite data}
+
+An occurrence is \emph{strictly positive in a formula} when its
+path from the root never enters an implication antecedent.
+The root itself is strictly positive. In particular, for atoms
+$P,Q,R$, the formula $(P\lor Q)\to R$ is harmless for the first
+assertion below. An arbitrary consequent need not be harmless.
+
+
+\begin{result}{FND04-C01-06}{Disjunctions and witnesses}
+Let $\Gamma$ be finite in $\CJ$. If no hypothesis contains a
+strictly positive disjunction, $\Gamma\sqto A\lor B$ yields
+$\Gamma\sqto A$ or $\Gamma\sqto B$. If no hypothesis contains a
+strictly positive existential, $\Gamma\sqto\exists x A$ yields
+a nonempty finite list of terms $t_i$ and a proof from $\Gamma$
+of $\bigvee_i A[t_i/x]$. With both restrictions one term suffices.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-06}%
+\begin{proof}
+Use \resref{FND04-C01-03} and induct on cut-free height, following
+only premisses with the indicated target. For disjunction, a
+right introduction chooses the disjunct. At an absurdity leaf
+choose the first. Left conjunction and universal instantiation
+add formulas still satisfying the restriction, and left implication
+adds its consequent to the second premiss. Apply induction and
+reapply the left rule, retaining the original first premiss in
+the implication case. Left disjunction is excluded. At left
+existence the chosen disjunct cannot contain the fresh parameter
+free, so the same rule applies to it.
+
+For an existential, right introduction supplies one term, and an
+absurdity leaf allows any parameter. Left existence is now
+excluded. Left conjunction, universal and implication work
+as before. For left disjunction concatenate the two lists. On
+each branch inject the disjunction already obtained into the
+larger one, using cases on its finitely many entries. Then apply
+left disjunction. Additional free parameters introduced during
+this construction are allowed and can all be specialized to a
+single parameter or a closed term when available. With both
+restrictions no concatenation occurs. The subformula tracing of
+\resref{FND04-C01-05} explains the restriction to branches through
+consequents. A proof required for an implication antecedent does
+not have to make the final choice.
+\end{proof}
+
+\begin{result}{FND04-C01-07}{A finite propositional search}\MGspot{result.FND04-BooleanLK}\MGspot{proof.FND04-BooleanLK}
+Finite propositional sequents in either system are decidable.
+Successful searches return derivations.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-07}%
+\begin{proof}
+For $m$ distinct subformulas, list at most $4^m$ classical
+sequents or $m2^m$ intuitionistic ones over them. Mark leaves.
+Repeatedly mark each unmarked conclusion of a rule whose required
+premisses are marked, saving the rule and pointers to the earlier
+marks. There are finitely many rule instances, including both
+choices for a disjunction. Stop when no new mark appears. Tracing
+pointers gives proofs, and induction on proof height marks all
+cut-free consequences over this list. Completeness follows by
+\resref{FND04-C01-03} and \resref{FND04-C01-05}. This procedure
+also handles a backwards rule which would revisit the same sequent.
+More precisely, call the initial marking round zero and in each
+subsequent round use only earlier marks. If a derivation of height
+$h$ with cuts of rank at most $r$ is given, apply the iterated bound
+of \resref{FND04-C01-04} to it. A cut-free tree of that bounded
+height exists, and the marking induction places its root no later
+than the round with that number. Independently of the given proof,
+every productive round adds a previously unmarked sequent, so one
+may take the smaller of the height bound and the size of the list.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Expansion}\MGspot{proof.FND04-Expansion}%
+\paragraph{Keeping track of witnesses.}
+For a closed prenex formula $Q_1x_1\cdots Q_nx_n M$, start a list
+with the formula. Retain all entries. At a step, pick an entry
+with remaining prefix. Strip its first universal by appending an
+instance at a \emph{new} parameter, or strip its first existential
+by appending an instance at a term built from the signature and
+already available parameters. An arbitrary finite stock of initial
+parameters is permitted, disjoint from all later fresh choices.
+A completed entry is a quantifier-free matrix. Entries can be
+used repeatedly. This list orders the introductions and records
+which universal parameters were available at each choice.
+
+\begin{result}{FND04-C01-08}{Ordered Herbrand expansions}
+The formula is classically derivable exactly when some such
+finite list has a nonempty set of completed entries whose
+disjunction is propositionally valid, regarding identical
+atomic instances as the same letter. For an existential prefix
+ground terms suffice, adding one constant if necessary.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-08}%
+\begin{proof}
+First note that a finite quantifier-free sequent has a cut-free
+classical proof exactly when every assignment of Boolean values
+to its atoms that satisfies the left makes some right entry true.
+Soundness follows by following a falsified conclusion to a falsified
+premiss in the table. For completeness temporarily remove the
+principal formula on each backwards step. The remaining premisses
+are valid by the Boolean tables. For example to falsify a sequent
+with $A\to B$ on the left, $A$ must be false or $B$ true, which
+gives precisely the two possible failing premisses. The other
+left rules use both conjuncts or one disjunct, and the right
+rules use a failed conjunct, both failed disjuncts or a true
+antecedent with a false consequent. The total connective count
+decreases on each branch. An unclosed atomic sequent is falsified
+by setting just its left atoms true. Weaken the reconstructed
+premisses to restore the principal formulas.
+
+Now use \resref{FND04-C01-03} on the one-formula classical goal,
+using \resref{FND04-C01-02} for the deduction reading. By
+\resref{FND04-C01-05} and the prenex form all remaining quantifiers
+are on the right. Rename each universal eigenparameter globally
+fresh outside its own premiss subtree and distinct from all others.
+All other free letters are the initial stock. Traverse the tree
+from conclusion to premisses, listing the successive quantifier
+operations before traversing their descendants. Every term uses
+only initial letters and eigenparameters already introduced.
+A quantified entry acted on at a node has arisen from an earlier
+quantifier operation or is the initial entry. A propositional
+operation cannot create one.
+
+Retain all completed entries on the right everywhere, including
+the root if the prefix was empty. Erase right entries with
+nonempty prefixes. At a quantifier operation the two resulting
+sequents coincide, since any new matrix is already present.
+Every propositional step remains a valid cumulative rule and
+every leaf still closes. Thus the resulting disjunction is valid,
+and there is at least one matrix since the empty sequent cannot
+close. Conversely start with a proof of the disjunction sequent,
+weaken on the right by all other entries, then undo the additions
+in reverse list order by the two right rules. Repeated entries
+can be retained as long as an earlier occurrence needs them.
+A fresh parameter is absent from every earlier entry, precisely
+the needed eigencondition. If the prefix is purely existential,
+replace all free letters uniformly by a closed term, adjoining a
+new constant if necessary. Validity is preserved under substitution
+since an assignment after substitution pulls back to one before
+it. A proof using a new constant can replace it throughout by a
+fresh parameter since it does not occur in the conclusion.
+\end{proof}
+
+If the most recent entry is stored first, read this list from the
+other end for introduction order. Forget repetitions only when
+testing the completed disjunction. They are retained during the
+construction to record individual choices, even at vacuous binders.
+
+
+In the Boolean test a right occurrence of $\fal$ may simply be
+discarded. It can never satisfy the right side. Conversely weakening
+restores it to a proof, so a context containing only such right
+entries raises no additional base case.
+
+
+\section{Interpolants with polarity}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-InterpolateJ}\MGspot{proof.FND04-InterpolateJ}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-InterpolateK}\MGspot{proof.FND04-InterpolateK}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Partition}\MGspot{proof.FND04-Partition}%
+We now take a purely relational language without equality, constants
+or function symbols. Thus the instantiating terms are variables.
+This restriction matters when removing an unshared parameter.
+Write $V(A)$ for the pairs of a predicate and a sign occurring in
+$A$, starting with positive sign and reversing at implication
+antecedents. Write $-V$ for reversal and extend $V$ by union to
+a set of formulas. For a pair of contexts put
+\[
+ U(\Gamma,\Delta)=V(\Gamma)\cup -V(\Delta).
+\]
+These signs view the sequent from the hypothesis side. Write
+$F(\Gamma,\Delta)$ for all its free parameters.
+
+\begin{result}{FND04-C01-09}{Signed interpolation for partitions}
+Partition a provable classical sequent into
+$\Gamma_1,\Gamma_2\sqto\Delta_1,\Delta_2$. There is an $I$ with
+\[
+ \Gamma_1\sqto\Delta_1,I,\qquad
+ \Gamma_2,I\sqto\Delta_2,\qquad
+ V(I)\subseteq U_1\cap(-U_2),\quad F(I)\subseteq F_1\cap F_2 ,
+\]
+where the subscripts denote the two pairs of contexts. In $\CJ$
+the same holds with $\Delta_1$ empty and $\Delta_2=\{C\}$.
+In particular a provable implication factors through a formula
+using only common parameters and predicates at common polarities.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-09}%
+\begin{proof}
+Use \resref{FND04-C01-03} and induct on height. Contexts may
+overlap. At any step assign the principal formula to a side
+that contains it, and place its new components on that same
+side, even when they already occur on the other side.
+At a leaf closed within side 1 take $I=\fal$. At one closed
+within side 2 take $I=\top$. For an atomic match from left 1
+to right 2 take the atom itself, and for a match from left 2
+to right 1 take its negation. In the last case, possible only
+classically, use $\sqto P,\neg P$ and $P,\neg P\sqto$.
+These choices have the required signs and can be weakened by
+\resref{FND04-C01-01}.
+
+For a one-premiss rule keep the premiss interpolant and perform
+the rule on its owner's factor. The other factor is unchanged.
+This works for the intuitionistic right choice of disjunct as
+well. A fresh parameter of a rule is absent from the other
+side, hence from the premiss interpolant. Arbitrary instantiation
+may introduce an extra shared variable and is treated below.
+
+For a two-premiss rule other than intuitionistic left implication,
+write $J,K$ for the premiss interpolants. When side 1 owns the
+rule, use $I=J\lor K$. In each first factor inject into this
+disjunction, then apply the rule. The second factors combine by
+cases. When side 2 owns the rule, use $I=J\land K$. Pair on
+the first side and project on the second, then apply the rule
+there. In $\CK$ these operations allow the other succedents to
+remain throughout by weakening and cut against the injection
+or projection sequents. This covers right conjunction and left
+disjunction, and also classical left implication since the
+antecedent introduced on the right has its sign reversed.
+
+For intuitionistic left implication $A\to B$ owned by side 2,
+induction gives
+\[
+ \Gamma_1\sqto J,\quad \Gamma_2,J\sqto A,\qquad
+ \Gamma_1\sqto K,\quad \Gamma_2,B,K\sqto C .
+\]
+Use $J\land K$. For ownership by side 1, interchange the two
+parts of the first premiss so that the new target $A$ sits with
+its owner. The four proofs are now
+\[
+ \Gamma_2\sqto J,\quad \Gamma_1,J\sqto A,\qquad
+ \Gamma_1,B\sqto K,\quad \Gamma_2,K\sqto C .
+\]
+Use $J\to K$. Under $\Gamma_1,J$ obtain $A$, then $B$ by the
+retained implication, then $K$. Discharge $J$. Under $\Gamma_2$
+the interpolant gives $K$ from $J$, hence $C$. The first
+partition was reversed, so the signs of $J$ have exactly the
+required reversal inside $J\to K$. In all other steps the
+sign bounds follow by inclusion from the components and the
+union rule for conjunction and disjunction. The deduction
+steps just used transfer by \resref{FND04-C01-02}.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Frames}\MGspot{proof.FND04-Frames}%
+For a term rule first reapply the rule as described. If a
+parameter $z$ of the interpolant is now absent from side 1,
+universally quantify it. The first proof permits generalization
+and the second can instantiate at $z$. If $z$ is present on
+side 1 but absent from side 2, existentially quantify it.
+The first proof uses introduction with $z$ and the second uses
+the fresh-instance rule. Bound letters are first renamed away
+from the free ones. These steps preserve all signs and terminate
+after removing the finite excess. Taking the antecedent on
+side 1 and the consequent on side 2 gives the last assertion.
+\end{proof}
+
+To pass from a proof of $A\to B$ to the partition, first assume $A$
+and use application to obtain $B$. Apply the partition assertion to
+$A\sqto B$, putting $A$ in the first part and $B$ in the second.
+Discharge once in each factor. The two reversals on the occurrence
+of $B$ cancel.
+
+
+\section{Normalization without intermediate sequents}
+
+The preceding cut elimination gives a method to \emph{find}
+analytic deductions. We now show how to reduce the given
+intuitionistic deduction itself. The distinction is visible in
+\[
+ \pi_1\bigl(\mathsf{case}(d,u.p,v.q)\bigr)
+ \ \longmapsto\
+ \mathsf{case}(d,u.\pi_1 p,v.\pi_1 q).
+\]
+The projection can meet a pair only after it has passed the
+split into cases. It may do so in both branches.
+
+Use proof letters for labelled assumptions. Introductions are
+pairs, injections, abstraction $\lambda u.p$, parameter abstraction
+$\Lambda a.p$ and existential packages $[t,p]$. Write $p\,q$
+for application and $p[t]$ for universal instantiation. A
+\emph{frame} is one elimination with a hole in the major premiss.
+It may be a projection, application to a fixed minor proof,
+instantiation, $\mathsf{case}(-,u.p,v.q)$,
+$\mathsf{unpack}(-,a,u.p)$, or $\mathsf{abort}_C(-)$.
+In the unpacking, $a,u$ bind the fresh parameter and the hypothesis
+about it. Choose bound letters fresh whenever a frame is moved.
+
+Here are the principal contractions, with $i=1,2$ and $p_1=p$,
+$p_2=q$.
+\[
+\begin{aligned}
+ \pi_i\langle p,q\rangle&\longmapsto p_i,&
+ (\lambda u.p)q&\longmapsto p[q/u],\\
+ (\Lambda a.p)[t]&\longmapsto p[t/a],&
+ \mathsf{unpack}([t,d],a,u.p)&\longmapsto p[t/a][d/u],\\
+ \mathsf{case}(\iota_i d,u_1.p_1,u_2.p_2)
+   &\longmapsto p_i[d/u_i].
+\end{aligned}
+\]
+For any frame $E$, commute $E$ into both branches of a case,
+or into the body of an unpacking, leaving its major proof fixed.
+Contract $E(\mathsf{abort}_A(d))$ to $\mathsf{abort}_C(d)$ where
+$C$ is the final target. These transformations can be made inside
+a deduction. Principal contractions preserve typing by substitution
+of terms and insertion at assumptions. Commutations preserve it
+by weakening the frame in the branches, renaming their local
+letters away from the frame. A discharge binding is local to
+its branch and binds no copy of a free letter of the moved frame.
+
+Call a proof \emph{neutral} when it starts with a hypothesis
+followed by projections, applications to normal proofs and
+universal instantiations, in any well-typed order. Call a proof
+\emph{normal} when it is neutral, an introduction with normal
+premisses, a case or unpacking with neutral major and normal
+branches, or absurdity elimination with neutral major. These
+mutual descriptions are inductive. In particular no elimination
+is waiting on the result of a case. Term substitution preserves
+this grammar since it changes no proof constructor or logical
+connective.
+
+
+The freshness condition in a move can be implemented by starting
+above all labels and free parameters of the tree, its target and
+its context. Substitution at a parameter preserves the normal and
+neutral shapes by simultaneous induction, since it changes no proof
+constructor. For a move under a binder, increase the starting number
+in the bound branch only. For two independent branches take the
+larger of their two sufficient bounds. Hence each contraction or
+commutation has well-typed instances for all sufficiently large
+starting numbers.
+
+\begin{result}{FND04-C01-10}{Elimination through branches}
+For the full first-order intuitionistic language a frame with
+normal minor deductions applied to a normal major has a normal
+reduct. Substitution of a normal deduction for a hypothesis of
+a normal deduction also has a normal reduct.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-10}%
+\begin{proof}
+Write $E_r$ for the frame assertion at major formula rank $r$,
+and $S_r$ for substitution at assumption rank $r$. At each rank
+prove $E_r$ first, then $S_r$. The finite tree inductions below
+are nested in this rank induction (FND01-C04-03). Fresh term
+instances have the same rank as their templates, by the
+substitution calculation of \resref{FND04-C01-01}.
+
+For $E_r$ descend on the normal major. If neutral, the result
+already has one of the normal forms. At a case or unpacking,
+commute the frame inward. Its new majors are strictly smaller
+subproofs of the same target rank, so the secondary induction
+normalizes each branch. The old neutral major stays put. An
+abort collapses immediately. At an introduction perform the
+indicated principal contraction. Projection takes a normal
+component and instantiation substitutes an object term, which
+preserves normality. Application substitutes at the antecedent
+type, cases at one disjunct, and unpacking at the instantiated
+matrix after substituting the witness term. Each is a call to
+$S_j$ for $j<r$. Absurdity has no introduction.
+
+For $S_r$ fix the normal proof $d$ to be inserted for
+$u\mathbin{:}A$. Induct on the receiving normal tree. At the
+same time prove the following additional assertion for a
+receiving neutral tree. If its head letter differs from $u$,
+the result stays neutral. If its head is $u$, its result
+formula is an instance of a subformula of $A$, so has rank
+at most $r$. Indeed, on a letter use the letter or $d$.
+For a neutral spine first apply induction to its shorter spine
+and to its minor proof if present. With a different head
+the next operation extends a neutral spine. With head $u$ the
+new major has rank at most $r$ and $E_j$ is already available
+at that rank $j$. The result formula after a projection,
+application or instantiation is still a component instance.
+This proves the auxiliary assertion.
+
+At an introduction simply normalize the substituted premisses.
+At cases, unpacking and absurdity elimination apply induction to
+all proper subproofs. If the old neutral major had another head,
+reassemble directly. Otherwise use the rank bound just proved
+and $E_j$ on the resulting major and the normalized minors.
+There is no rank restriction on the \emph{result} of such a
+branching rule. The grammar ensures that this result was not
+the major of a further frame in the receiving normal tree.
+This completes the two inductions. Every step used a listed
+reduction or reductions under constructors, so it supplies an
+actual reduct.
+\end{proof}
+
+The insertion assertion also permits the free labels of the two
+input trees to be mapped into the same final context. Each map must
+preserve the formula of its labels, except at the replaced hypothesis
+of the receiving tree. Rename its binders above any given lower bound
+first. Then every sufficiently large starting index for the inserted
+tree gives the same proof up to local renaming. The induction above
+uses only the labels at the leaves and the freshness conditions
+inside each scope, so applies with these two maps.
+
+
+\begin{result}{FND04-C01-11}{Normalization in natural deduction}
+Every first-order intuitionistic natural deduction admits a
+finite reduction to a normal deduction. Every formula there is
+a subformula instance of an open assumption or of the conclusion.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C01-11}%
+\begin{proof}
+Induct on the original tree. Normalize all immediate premisses,
+keep introductions and at any elimination apply
+\resref{FND04-C01-10}. This specifies a terminating strategy.
+
+Trace a neutral spine from its head. All successive results are
+instances of subformulas of that hypothesis and any application
+minor has a target of the same kind. For an introduction the
+minor targets and any newly discharged assumption are components
+of the result, allowing instantiation at quantifiers. In a
+case or unpacking the discharged assumptions are components
+of the neutral major and each branch has the final target.
+An abort has just its neutral major. Induction on these
+descriptions proves the assertion, using transitivity of
+subformula instantiation after renaming bound variables.
+\end{proof}
+
+Here we are in the pure intuitionistic fragment without primitive
+equality. Record every formula encountered, including both forms at
+a bound renaming. Combine the lists of open hypotheses from the
+children and remove the discharged label only from the branch in
+which it was bound. The preceding trace therefore needs just the
+open hypotheses actually used.
+
+
+The strategy commutes a frame only after its minor proofs are
+normal. Termination of arbitrary interleavings of contractions
+and permutations is a different question. The choice of
+strategy above suffices both for the stated shape theorem and
+for inspecting the computational meaning of a given deduction.
+\endgroup

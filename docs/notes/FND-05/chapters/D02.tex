@@ -1,0 +1,618 @@
+\chapter{What information does an approximation supply?}
+\begingroup
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\weq}{\equiv_{\mathrm W}}
+\newcommand{\wle}{\leq_{\mathrm W}}
+\newcommand{\bits}{2^{\mathbb N}}
+\newcommand{\eps}{\varepsilon}
+To find a zero by bisection one may have to decide whether the value at
+the midpoint is exactly zero. With approximations this test can run
+forever. We will see both why each individual computable instance admits
+a computable solution and why the same algorithm cannot handle all of
+them.
+
+\section{Names, tests and continuity}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-MetricNames}\MGspot{proof.FND05-MetricNames}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RationalCodes}\MGspot{proof.FND05-RationalCodes}%
+For the real line throughout this chapter we use the rational
+Cauchy field of FND01-D02-02, its completeness by FND01-D02-03
+and the equivalent supremum property by FND01-D02-01.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DenseDecEq}\MGspot{proof.FND05-DenseDecEq}%
+A computable metric presentation consists of a nonempty metric space
+$X$ and a dense sequence $(a_i)$ with uniform rational approximations
+to $d(a_i,a_j)$ within $2^{-n}$ on input $i,j,n$. Repetitions are allowed.
+A name of $x$ is an arbitrary sequence $p$ with
+$d(a_{p(n)},x)<2^{-n}$ for each $n\ge0$. A weak inequality gives an
+equivalent convention by shifting the precision. A point is computable
+if some name is computable. A realizer reads any valid input name
+and computes an output name, one entry at a time. Different names for
+one input must describe the same output for a single-valued map.
+Basic balls have dense centers and positive rational radii. An open
+name enumerates basic balls whose union is the open set. Allow pauses
+in enumerations, including an endless pause. A negative name for a
+closed set gives such a name for its complement.
+
+Code an integer by its positive and negative parts, decoding any
+pair by subtraction. Pair the signed numerator of a reduced rational
+with its positive denominator. Normalize by cancellation using
+bounded search for the greatest common divisor, taking a zero
+denominator to give zero. Re-encoding recognizes canonical codes.
+Signed arithmetic, cross multiplication for comparisons, extrema
+and normalization are primitive recursive. Inversion or division
+returns a failure symbol at zero divisor. Dyadic powers and grids
+are obtained by iteration. Use all rationals as real centers and
+clip to $[0,1]$ for interval centers. In both cases the lists
+are dense and distances are absolute differences. Pair a center
+index with a rational radius code, taking a nonpositive radius to
+mean one. Use zero for a pause and one plus a ball code to print it.
+A function name has a column for each target ball, and an input
+stream can be supplied by its graph joined with the base oracle.
+
+
+\begin{result}{FND05-D02-01}{Metric names and inverse images}
+A total map between computable metric presentations has a computable
+realizer exactly when the inverse images of basic balls have uniformly
+computable open names. The procedures translate uniformly, including
+relative to any given oracle. Such a map is continuous.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-01}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PrefixOpen}\MGspot{proof.FND05-PrefixOpen}%
+\begin{proof}
+Membership in a basic ball is semidecided by reading successively
+finer estimates of distance, using the triangle inequality to add the
+name error to the error on centers. Given inverse images, search in
+parallel for a ball of radius $2^{-n}$ whose preimage contains $x$.
+Its center supplies the requested entry. Density guarantees success.
+
+Conversely simulate the realizer followed by the output ball test on
+all finite input words, keeping accepting runs asking nothing beyond
+the word (\resref{FND05-C03-01}, \resref{FND05-C02-01}).
+A word $u$ permits precisely the points in
+$\bigcap_{j<|u|} B(a_{u(j)},2^{-j})$, since any such point admits
+a continuation by density. Enumerate all balls $B(a_i,r)$ satisfying
+$d(a_i,a_{u(j)})+r<2^{-j}$ for every displayed $j$. These tests are
+semidecidable. Every point of the intersection lies in such a ball
+by choosing the center and radius much closer than its least positive
+margin. The empty prefix permits every point of the space. The union over
+accepted words is exactly the requested open set, proving continuity.
+\end{proof}
+
+For uniform enumeration, dovetail the tests of all finite oracle
+computations and rational balls. At stage $s$ run the first $s$
+tests for $s$ steps and put new successes on a finite output queue.
+Emit one ball at a time, using a pause if the queue is empty.
+Every successful finite test is eventually reached. The fixed
+presentations are part of the procedure.
+
+
+We may thus give a continuous function by an oracle listing, for
+each basic target ball, its inverse image. Such a name exists by
+second countability. A procedure that takes both the function's
+parameters and a point name and uniformly evaluates the function
+produces this description by the same proof. Below every construction
+of functions from data is understood in this uniform sense.
+
+\begin{result}{FND05-D02-02}{Decidable comparisons after rescaling}
+Every complete computably presented metric space admits a complete
+presentation with both strict and weak rational distance comparisons
+decidable on its dense sequence, and computably equivalent names.
+One may use a scalar multiple of the original metric.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-02}%
+\begin{proof}
+In an infinite space select a computable repetition-free dense sequence.
+At task $(i,k)$ search for a new point different from each already
+selected point, within $2^{-k}$ of $a_i$. If that ball has no new point
+this search could fail. Instead accept also the discovery that an old
+point is already strictly inside the ball. Run both searches in parallel.
+If the second fails then $a_i$ is a new point, so the first succeeds.
+The selected list is dense and hence infinite. In a finite space
+fix representatives of its finitely many distinct points and cycle
+through them. This is an existence assertion, without a uniform test
+of finiteness. Equality of new indices as points is now decidable.
+Names transfer by searching the other dense list with strictly smaller
+error, using the distance test in \resref{FND05-D02-01}.
+
+List the computable reals $q/d(a,b)$ for positive rational $q$ and
+distinct new dense points $a,b$. Division by a positive computable
+distance is effective by first finding a positive lower bound,
+then dividing sufficiently narrow rational enclosures. Starting inside
+$[1,2]$, take at each step the left or right closed third certified
+to omit the next listed real. The thirds are separated and strict
+exclusion is semidecidable. The nested intervals give a computable
+$\lambda$ by FND01-D02-02 and FND01-D02-03. Indeed the endpoints
+are computable rationals and the width after $s$ choices is $3^{-s}$,
+so midpoints at sufficiently late stages give a fast name. In a singleton use $\lambda=1$.
+No positive distance between members of the new dense list in
+$\lambda d$ equals a rational. Thus comparison there terminates
+by approximation, and zero distances are already known.
+The bounds $1\le\lambda\le2$ preserve completeness and allow translation
+of names with at most one extra bit of precision.
+\end{proof}
+
+All searches just used work relative to an oracle giving the
+distance approximations. The new dense indices are selected
+relative to that oracle, but equality of points at two new indices
+needs no oracle. It is equality of indices in the infinite case
+and equality modulo the fixed cycle length in the finite case.
+The scalar and comparison procedures then use the same oracle.
+
+
+\begin{result}{FND05-D02-03}{Real arithmetic and the Specker sequence}\MGspot{result.FND05-RealOperations}\MGspot{proof.FND05-RealOperations}
+Computability of a real is equivalent to enumerability of both strict
+rational cuts. Field operations on their domains and strict comparisons
+are effective (comparisons as semidecisions). Equality and weak comparison
+are not uniformly semidecidable. Ordinary decimal names are not uniformly
+obtainable from fast names. A computable strictly increasing bounded
+rational sequence need not have a computable limit or convergence modulus.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DigitObstructions}\MGspot{proof.FND05-DigitObstructions}%
+\begin{proof}
+Use the complete real field of FND01-D02-01 and FND01-D02-02 with
+rational centers. Fast estimates enumerate strict bounds and conversely
+one can wait for enclosing bounds closer than the requested error.
+Add or multiply enclosing intervals using endpoint sums or the four
+corner products. Widths of product intervals tend to zero since
+the factors stay bounded and the widths tend to zero. For a reciprocal,
+wait until zero is excluded before inverting endpoints. Disjoint
+enclosures in the desired order witness strict comparison.
+
+The conversions between cuts and approximations use fixed programs
+on the supplied streams. Subtraction uses endpoint negation.
+Absolute value preserves the error bound by the reverse triangle
+inequality, and $\max(x,y)=(x+y+|x-y|)/2$ gives both extrema by
+also using negation.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-SparseSum}\MGspot{proof.FND05-SparseSum}%
+Given a machine input let the real be $-2^{-s}$ if the machine first
+halts at step $s$, and zero otherwise. Testing through step $n+1$
+gives a fast estimate at $n$. Equality to zero, or being nonnegative,
+would semidecide nonhalting, contrary to \resref{FND05-C02-02}.
+With reversed signs this also covers the opposite inequality.
+For decimal digits on $(0,1)$ the first digit at $1/2$ is $4$ or $5$,
+and either answer fails on arbitrarily close points on one side.
+Every finite prefix of a strict name is valid in a neighborhood as in
+\resref{FND05-D02-01}. Thus no such procedure exists even allowing both
+expansions at a tie. The reverse translation sums a prefix with tail
+at most $10^{-n}$ after $n$ digits.
+
+The signed estimates in the machine example are primitive recursive
+in index, input and precision by bounded simulation. Even an open
+acceptance test at zero fails for equality or either weak comparison
+with zero, since a finite accepting prefix also permits nearby points
+on both sides. In the reverse decimal conversion update a rational
+partial sum by the next digit times its place value. This is a
+primitive recursive update and taking $n+1$ digits gives strict
+error below $2^{-n}$.
+
+
+For the undecidable diagonal halting set $K$ with increasing finite
+stage sets $K_s$, take
+\[
+        r_s=1-2^{-s}+\sum_{e\in K_s}2\,4^{-e-1}.
+\]
+It increases strictly to $1+\sum_{e\in K}2\,4^{-e-1}$ by geometric
+tail bounds and eventual settling of each finite prefix. After
+subtracting $1$ and earlier known terms the residual at $e$ is at most
+$\frac23\,4^{-e-1}$ if absent and at least $2\,4^{-e-1}$ if present.
+A computable limit would decide each successive bit, as would a
+computable convergence modulus.
+\end{proof}
+
+For any stream use the sparse sum alone, counting once each
+$e<n$ printed in its first $n$ slots. These increasing approximations
+lie in $[0,1]$ and converge by the same tail bound. Decoding is total
+on arbitrary streams of rational estimates if at digit $e$ one takes
+an estimate with prescribed error below $4^{-e-1}/3$, subtracts
+the previously decoded contributions and compares with
+$(4/3)4^{-e-1}$. On genuine fast names induction gives the correct
+bits. In the strict example the added term keeps the sequence in
+$[0,2]$. Even a computable Cauchy modulus would give a convergence
+modulus by fixing one index past its bound and letting the other
+tend to infinity.
+
+
+\section{Compactness as a search procedure}
+
+\begin{result}{FND05-D02-04}{Effective compactness}\MGspot{result.FND05-CompactData}\MGspot{proof.FND05-CompactData}
+For a complete computable metric presentation the following are
+equivalent. One can produce finite lists of dense points whose open
+$2^{-n}$-balls cover the space, uniformly in $n$. Or the space is compact and one can enumerate
+exactly the finite basic covers. Equivalently one can semidecide
+coverage from an arbitrary enumerated open name. These properties hold on $[0,1]$ and Cantor space $\bits$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-04}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-NetCoverage}\MGspot{proof.FND05-NetCoverage}%
+\begin{proof}
+The cover enumeration finds a cover with all radii $2^{-n}$ once
+compactness is known. Without compactness the discrete unbounded
+space of integers has the empty enumeration of finite covers.
+A semidecision on arbitrary open names succeeds after a finite prefix
+on the enumeration of all basic balls of any desired radius. That
+prefix already covers, since it could be followed by pauses forever.
+It therefore supplies a net.
+
+Given nets, assume that some open cover has no finite subcover.
+Starting with the whole space, intersect at step $n$ with one closed
+ball of radius $2^{-n}$ from the net, retaining failure of finite
+coverability. Some intersection works since the net is finite.
+Take the first eligible ball at each step. Its center need not be
+in the retained intersection. But any two selected balls meet, so
+their centers have distance at most the sum of their radii.
+Thus the centers have a limit by completeness. Letting the later
+radius tend to zero shows this limit belongs to each selected closed
+ball, hence to each finite intersection. A cover member
+containing the limit contains a whole sufficiently late set by the
+diameter bound, a contradiction.
+
+For a proposed finite cover search for a net on which every center
+$c$ passes $d(c,a_i)+2^{-n}<r_i$ for some proposed ball.
+This is sufficient. For necessity each point has a neighborhood on
+which some such ball has positive margin bounded away from zero.
+Take a finite subcover of those neighborhoods and the least of their
+bounds. A fine enough net then passes. Use the strict tests of
+\resref{FND05-D02-01}. Running this procedure on finite prefixes
+also handles the enumerated version.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-CompactExamples}\MGspot{proof.FND05-CompactExamples}%
+For $[0,1]$ take a dyadic grid of mesh $2^{-n-1}$ and use
+FND01-D02-01. For binary sequences use distance $2^{-j}$ at first
+disagreement $j$ and zero on equality. Take words of length $n+1$
+padded by zeros. Cauchy sequences settle at every digit and converge
+to the resulting word. Names convert to bits by reading a sufficiently
+close center and conversely by padding a long prefix.
+\end{proof}
+
+For a Cantor ball of radius $r$ take the least $j$ with $2^{-j}<r$
+and read the first $j$ center bits. This cylinder is exactly the
+ball. A cylinder of length $j>0$ uses radius $2^{1-j}$, and the
+empty word uses radius two. Thus the enumerations convert in both
+directions. In a strict name the center at precision $n$ already
+has the correct bit at $n$. For comparison, the signed integer
+codes with ordinary absolute distance present a complete space,
+since a Cauchy sequence is eventually constant. Each finite union
+of basic balls is bounded. Hence the space is noncompact, admits
+no finite unit net, and the constantly silent stream enumerates
+exactly its finite covers.
+
+
+A pause in the enumeration of finite covers emits no list at all.
+An emitted list, including an empty list, is checked as one whole
+candidate cover. In an open name a pause instead contributes no
+ball to the union. Deciding that a whole stream covers the space
+is only a semidecision, by waiting for a successful finite part.
+
+
+\begin{result}{FND05-D02-05}{Images, moduli and extreme values}\MGspot{result.FND05-ImageModulus}\MGspot{proof.FND05-ImageModulus}
+A computable map on a computably compact space has a computable
+uniform modulus and a computably compact image with the induced dense
+sequence. For real values its maximum and minimum are computable.
+Ordinary compactness alone is insufficient.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-05}%
+\begin{proof}
+For precision $n$ enumerate the preimage balls supplied by
+\resref{FND05-D02-01} for all target balls of radius $2^{-n-2}$,
+remembering their labels. Enumerate also their concentric open halves.
+Use all subordinate balls with closure strictly inside a listed ball,
+as in the finite inequality test there, so the halves still cover.
+Find a finite cover by halves using \resref{FND05-D02-04}. A distance
+smaller than the minimum half-radius keeps both points inside a common
+full ball. Its label bounds the output distance by $2^{-n-1}$.
+Choose a smaller dyadic number to obtain the modulus.
+
+Images of the dense list are dense by continuity and have computable
+mutual distances by approximating both points. Apply the modulus to
+a sufficiently fine input net. Its images are an output net.
+The image is compact since any open cover pulls back to an open cover.
+It is complete since from a Cauchy sequence in a compact space one
+gets a point every neighborhood of which contains infinitely many
+terms (otherwise take a finite subcover), and the Cauchy condition
+forces convergence to it.
+
+With indices for an evaluator and for the input nets, these
+are partial computable procedures on the indices and precision.
+Obtain the image of center $i$ by feeding the constant name $i$
+to the evaluator. Return the modulus found by the finite cover
+search and the very input net list at that modulus for the image.
+They terminate under the stated promises.
+
+
+For a real image a finite unit net gives boundedness. Its supremum
+exists by FND01-D02-01 and is attained by applying completeness
+to a sequence approaching it. The largest of approximate net values
+has error at most mesh plus evaluation error by \resref{FND05-D02-03}.
+Negation handles minima. For a counterexample choose a positive
+noncomputable limit $a$ as there. Enumerate all nonnegative rationals
+strictly below some stage value. They form a computable dense
+presentation of $[0,a]$ with rational distances. The interval is
+classically compact by completeness and finite grids at each mesh
+(the compactness argument above needs no uniform algorithm).
+Inclusion into $\mathbb R$ is computable and its maximum is $a$.
+\end{proof}
+
+\begin{result}{FND05-D02-06}{Maximum points and binary paths}\MGspot{result.FND05-PathObstruction}\MGspot{proof.FND05-PathObstruction}
+An infinite computable binary tree can have no computable path.
+There is a computable continuous function on $[0,1]$ all of whose
+maximizers are noncomputable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-06}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Thirds}\MGspot{proof.FND05-Thirds}%
+\begin{proof}
+Take disjoint computably inseparable c.e. sets $A,B$ from
+\resref{FND05-C02-06}. At length $n$ impose every constraint on
+positions below $n$ seen by stage $n$, requiring ones on $A$ and
+zeros on $B$. The tree is decidable, the characteristic sequence of
+$A$ is a path and every path separates the sets.
+For a binary word $u$ put
+\[
+ I_u=\left[\sum_{i<|u|}2u_i3^{-i-1},
+             \sum_{i<|u|}2u_i3^{-i-1}+3^{-|u|}\right].
+\]
+Children occupy the outer thirds. Let $E_n$ be the union of these
+intervals for nodes of length $n$. These nested compact sets intersect
+exactly in images of paths by the gaps and vanishing lengths
+(\resref{FND05-D02-04}). Digits on the image are computable by
+testing strictly against the middle of the gap at each step.
+The function $-\sum_{n\ge0}2^{-n-1}\dist(x,E_n)$ has maximum zero
+exactly on the intersection. Distance to a finite union is a minimum
+of distances to intervals, computed by maxima of zero and endpoint
+differences. Use \resref{FND05-D02-03},
+$\max(a,b)=(a+b+|a-b|)/2$ and the unit Lipschitz bound for absolute
+value. The tail from $n=N$ is at most $2^{-N}$.
+A computable maximizer would compute a path.
+\end{proof}
+
+For each finite level take the union of the closed thirds intervals
+indexed by the nodes there. Membership at every level gives a
+unique compatible sequence of prefixes, by separation of intervals
+at the same level. Conversely a path gives membership at every
+level. This includes an empty tree, where a level union is empty.
+The embedding is continuous by the length estimate and its inverse
+on the image is continuous by the positive gaps. The rational
+approximations can be read either as real names or as names in
+the unit interval, since clipping an approximation to that interval
+cannot increase its error.
+
+
+\section{The information in one choice}
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Weihrauch}\MGspot{proof.FND05-Weihrauch}%
+Write $P\wle Q$ if names for instances of a possibly multivalued problem
+$P$ can be computably turned into names for instances of $Q$, and
+any solution name can be turned computably into a solution name
+for $P$ with access also to the original input. This ordinary Weihrauch
+reducibility composes by nesting the input transformations and the
+output transformations in reverse order. Write $\weq$ for mutual
+reducibility. Closed choice returns any member of a negatively
+given nonempty closed set. Interval choice restricts the sets to
+closed intervals in $[0,1]$, allowing singletons.
+
+\begin{result}{FND05-D02-07}{Zeros and interval choice}\MGspot{result.FND05-ZeroToInterval}\MGspot{proof.FND05-ZeroToInterval}
+For continuous $f$ on $[0,1]$ with $f(0)<0<f(1)$, finding a zero
+is equivalent to interval choice. No continuous uniform procedure
+on names exists, although each computable instance has a computable
+zero. A promised unique zero on a computably compact space can be
+found uniformly from the function and compactness data.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-07}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-IntervalToZero}\MGspot{proof.FND05-IntervalToZero}%
+\begin{proof}
+Maintain a rational bracket starting at $[0,1]$. At every rational
+point run both strict sign tests in parallel (\resref{FND05-D02-03}).
+Process every success. If the point is still strictly inside, make
+it the left endpoint for negative sign, the right for positive.
+The endpoints retain strict opposite signs. Enumerate the complements
+of all successive closed brackets. By FND01-D02-01 the left endpoints
+increase weakly to $a$ and the right decrease weakly to $b\ge a$.
+If $a=b$ the signs and continuity give a zero. Otherwise every rational
+strictly between them is a zero since any sign discovery there would
+have removed it from the eventual interior. Thus $f$ vanishes
+on $[a,b]$. This supplies the choice instance. For computable $f$
+a nondegenerate interval contains a computable rational. For a singleton
+one waits for a sufficiently short bracket.
+
+Conversely, given $[a,b]$ negatively, enclose its affine image $[c,d]$
+under $x\mapsto(1+x)/3$ by decreasing rational intervals $[c_s,d_s]$
+with that intersection. Enumerate rational $q<a$ by finding finite
+subcovers of $[0,q]$ in the complement, and similarly $r>b$ using
+$[r,1]$, for $q,r$ in the unit interval. Use rational interval merging
+and compactness from \resref{FND05-D02-04}. Start at bounds $0,1$,
+improve them with evidence to date, then apply the affine map. Now
+\[
+ g(x)=\sum_{s\ge0}2^{-s-1}
+       \big(\max(0,x-d_s)-\max(0,c_s-x)\big)
+\]
+is uniformly computable with tail at most $2^{-N}$ from $N$ onwards.
+Below $c$ all terms are nonpositive and eventually strictly negative.
+Above $d$ the reverse holds. It has strict opposite endpoint signs
+and the zeros decode into the original interval.
+A continuous selector on the all-pause name of $[0,1]$ would fix an
+approximation within $1/4$ by finitely many input entries. Those entries
+are compatible with singleton $0$ and singleton $1$, an impossibility.
+Computable transformations are continuous on names by finite use.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-UniqueZero}\MGspot{proof.FND05-UniqueZero}%
+For a unique zero the complement is effectively open by
+\resref{FND05-D02-01}. Search for a ball of the requested radius
+which together with that complement covers the domain. This compactness
+search succeeds exactly for balls containing the zero.
+\end{proof}
+
+In fact the same program template works in all these spaces.
+Interleave the columns for rational balls whose closures avoid
+zero, add a candidate ball and dovetail the supplied coverage
+test over candidates. The only index to insert is the coverage
+tester, so specialization gives a primitive recursive map of
+indices by \resref{FND05-C03-01}.
+
+
+At stage $s$ inspect only the first $s$ proposed finite covers
+using the first $s$ entries of the negative name. Keep the previous
+bounds if no improvement is certified. This stage computation always
+returns, even on a stream outside the domain. On a valid name the
+bounds converge by compactness of every strictly excluded segment.
+A zero $z$ returns the original choice as $3z-1$. Existence of a
+computable answer for each computable zero problem does not supply
+a single selector for all names.
+
+
+\begin{result}{FND05-D02-08}{Integration and loss of derivative information}\MGspot{result.FND05-Integral}\MGspot{proof.FND05-Integral}
+Integration over $[0,1]$ is computable on continuous functions.
+Some computable continuously differentiable function has a derivative
+with no computable continuous function name.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-08}%
+\begin{proof}
+Use \resref{FND05-D02-05} to choose a rational partition with oscillation
+below $2^{-n-2}$ on each piece. Upper and lower sums differ by at most
+this amount. Every lower sum is bounded by every upper sum by common
+refinement. Completeness (FND01-D02-01) gives a common integral,
+approximated by a left sum with sample error $2^{-n-2}$ using
+\resref{FND05-D02-03}.
+
+Here all modulus and evaluation searches are relative to the
+given function name. In particular on each piece one can use
+the sampled value plus and minus the combined error as constant
+bounds. Monotonicity and additivity of the interval integral
+sandwich it between their sums, agreeing with the common value
+above. Thus a single oracle procedure gives a fast name also for
+noncomputable input names.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Bumps}\MGspot{proof.FND05-Bumps}%
+Take $K$ from \resref{FND05-C02-02}. For $e$ first entering at stage
+$s$ put $c_e=2^{-e-1}$, $h_e=2^{-e}$ and $w_e=2^{-e-s-5}$. Add
+\[
+ h_ew_e\,b((x-c_e)/w_e),\qquad b(t)=t\max(0,1-t^2)^2 .
+\]
+We have $|b|\le1$, $b'(0)=1$ and inside $[-1,1]$ the derivative is
+$(1-t^2)(1-5t^2)$ by expanding the polynomial difference quotient.
+It vanishes at the joins, matching the exterior derivative.
+Supports are disjoint since $w_e\le c_e/16$. The omitted part after
+stage $S$ is bounded by $\sum_e 2^{-2e-S-5}<2^{-S}$.
+Finite sums are computable on names, hence so is the sum by
+\resref{FND05-D02-01}. Only zero needs a limiting argument.
+On support $e$ the quotient by $x$ is bounded by $h_ew_e/(c_e-w_e)$,
+and the derivative by $4h_e$. Both tend to zero. The derivative
+therefore extends continuously with value zero at zero.
+At $c_e$ it is $h_e$ or zero according to membership in $K$.
+A computable derivative would decide $K$.
+\end{proof}
+
+The integral uses the restriction to the unit interval. The example
+itself is defined on the whole real line. Away from zero only
+finitely many supports can meet a sufficiently small neighbourhood,
+since their centers and widths tend to zero. In the finite
+approximation through stage $S$ include indices $e\le S$ seen by
+that stage. Since entry requires $e\le s$, each omitted nonzero
+term has first entry after $S$. Thus the displayed tail bound is
+uniform in the point, without a decision of nonentry.
+
+
+\section{Three calibrations of search}
+
+\begin{result}{FND05-D02-09}{Closed choice and binary trees}\MGspot{result.FND05-Pruning}\MGspot{proof.FND05-Pruning}
+Closed choice on Cantor space, path selection in an infinite binary
+tree given by its characteristic function, and closed choice on
+the unit interval are Weihrauch equivalent.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-09}%
+\begin{proof}
+Translate between cylinders and basic balls by the first-disagreement
+metric of \resref{FND05-D02-04}. From an enumeration of forbidden
+cylinders admit a string of length $n$ if no prefix is forbidden in
+the first $n$ stages. This is a tree with precisely the required
+paths. Conversely enumerate cylinders of missing nodes. Infinitely
+many nodes imply a path by repeatedly choosing a child with arbitrarily
+long extensions.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-IntervalClosedChoice}\MGspot{proof.FND05-IntervalClosedChoice}%
+The binary sum map $\alpha\mapsto\sum_i\alpha_i2^{-i-1}$ is computable
+by its tail bound and onto by successively taking a closed half
+containing the point. Pull a negative interval-space instance back
+under this map by \resref{FND05-D02-01} and send the chosen sequence
+forward. In reverse, embed binary sequences by the outer thirds
+construction of \resref{FND05-D02-06}. Enumerate the open gaps.
+For each forbidden word enumerate also its closed construction
+interval enlarged on both sides by one third of its length, intersected
+as an open neighborhood with $[0,1]$. Every other interval at that
+level lies at distance at least the length, so no allowed point is
+lost. Decode the answer by strict comparisons in the gaps using
+\resref{FND05-D02-03}.
+\end{proof}
+
+\begin{result}{FND05-D02-10}{Limit and monotone convergence}
+The operator sending $(p_s)$ in Baire space, eventually constant at
+each coordinate, to its pointwise limit is Weihrauch equivalent to
+taking the supremum of an increasing (weakly monotone) rational
+sequence in $[0,1]$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-10}%
+\begin{proof}
+At each precision round the rational terms down on a dyadic grid
+of mesh $2^{-n-1}$. The integer indices stabilize, giving estimates
+within the mesh of the supremum. Conversely enumerate the pairs
+$(i,s)$ for which some $t>s$ has $p_t(i)\ne p_s(i)$.
+Add $2\,4^{-j-1}$ once per enumerated pair of code $j$.
+The monotone sums stay below one. Decode membership by the residual
+gap in \resref{FND05-D02-03}. For each $i$ find the first $s$ for
+which the pair is absent and output $p_s(i)$.
+\end{proof}
+
+\begin{result}{FND05-D02-11}{Cluster points as a jumped path problem}\MGspot{result.FND05-ClusterPaths}\MGspot{proof.FND05-ClusterPaths}
+Returning any cluster point of a sequence in Cantor space, or in
+$[0,1]$, is Weihrauch equivalent to returning a path in a binary tree
+given by pointwise converging approximations to its characteristic
+function. The limiting tree is promised infinite. No rate is supplied.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-11}%
+\begin{proof}
+A cluster point has infinitely many visits in every neighborhood.
+For a sequence $(x_i)$ in Cantor space, the words with only finitely
+many visits have the form
+\[
+        u\in B\quad\Longleftrightarrow\quad
+        \exists m\ \forall i\ge m\quad x_i\notin[u].
+\]
+For each pair $(u,m)$ put into a slot the word $u$ until a visit at
+$i\ge m$ is found, then use a pause forever. Each slot stabilizes
+and the limiting list enumerates $B$ with repetitions allowed.
+Apply delayed pruning from \resref{FND05-D02-09} to each stage list.
+Each node consults only a fixed finite number of slots, so membership
+stabilizes. The limiting tree has exactly the cluster points as paths,
+and one exists by repeatedly retaining a half with infinitely many visits.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-ClusterInterval}\MGspot{proof.FND05-ClusterInterval}%
+Conversely, at stage $s$ take a longest string of length at most $s$
+all of whose prefixes currently have positive bits. Pad by zeros,
+using all zeros if even the root fails. For each $k$ the finitely
+many bits through level $k$ settle, and the limiting tree has a
+node there. Hence eventually all chosen strings have length at least
+$k$ and their $k$-prefixes belong to the limiting tree. Every cluster
+point yields a path.
+
+An interval sequence can be lifted approximately by computing for
+term $i$ a dyadic rational in $[0,1]$ within $2^{-i}$ and choosing its
+binary digits, using all ones at $1$. The binary sum of any cluster
+point is a cluster point of the original sequence, by continuity and
+the vanishing error (\resref{FND05-D02-01}, \resref{FND05-D02-03}).
+In reverse embed the sequence by the outer thirds of
+\resref{FND05-D02-06}. A cluster point belongs to every closed stage
+of the Cantor construction and decodes continuously to a cluster
+point. Compactness in \resref{FND05-D02-04} guarantees existence.
+\end{proof}
+
+Store the stage bit for node $i$ at the pair $(s,i)$ with the
+stage first. Every entry is a bit. Only stabilization separately
+at each fixed node is required. A common stage for the finitely
+many queries at one depth therefore suffices. No effective bound
+on this stage is presumed.
+
+
+The change from a tree name to a limit of names concerns information
+supplied to the solver. It does not grant the solver a halting oracle.
+\endgroup

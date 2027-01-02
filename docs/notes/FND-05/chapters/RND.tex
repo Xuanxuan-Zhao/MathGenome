@@ -1,0 +1,217 @@
+\chapter{Compression and effective null sets}
+\begingroup
+\newcommand{\cyl}[1]{[#1]}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pref}{\mathbin{\upharpoonright}}
+A string of length $n$ can always be described by giving its digits
+and a description of $n$. The interesting question is about the
+opposite inequality. How often can the first $n$ digits of one
+sequence be described with an unbounded saving over $n$?
+
+\section{Paying for descriptions}
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-CylinderWeight}\MGspot{proof.FND05-CylinderWeight}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-WordWeight}\MGspot{proof.FND05-WordWeight}%
+A word $u$ of length $|u|$ specifies the binary cylinder $\cyl u$ of
+weight $2^{-|u|}$. For a finite union count words at any common
+refining level and divide by the size of that level. Refinement doubles
+both counts. For an open union take the supremum of the finite
+subunion weights (FND01-D02-01 through FND01-D02-03, using the
+complete rational Cauchy field). This depends only on the open set.
+Indeed any cylinder covered by other cylinders has a finite subcover
+by \resref{FND05-D02-04}. Thus each finite subunion in one presentation
+is covered by a finite subunion in the other. The same finite argument
+bounds the weight of a countable union by the sum of the individual
+weights. For pairwise disjoint cylinders the weight equals the sum.
+
+One uniform common depth is the sum of the listed lengths.
+Generate all words of that depth by iterating binary extension,
+then keep each word once if it extends a listed word. These
+primitive recursive operations give the exact dyadic numerator
+and depth. Equivalently take the supremum of the weights of finite
+disjoint families of cylinders contained in the open set, since
+each such family is covered by a finite part of any presentation,
+and each finite part refines to a disjoint family. For requests
+instead sum over the stream positions, assigning weight zero to
+pauses and taking the supremum of the partial sums.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PrefixMachine}\MGspot{proof.FND05-PrefixMachine}%
+A prefix machine is a partial computable map from binary words to
+binary words whose domain is prefix-free, so no two distinct programs
+have one extending the other. Its complexity $K_M(u)$ is the minimum
+length of a program outputting $u$, with value infinity if none exists.
+Use the finite string coding in \resref{FND05-C01-01}.
+
+\begin{result}{FND05-D02-12}{Prefix machines and effective Kraft allocation}\MGspot{result.FND05-UniversalMachine}\MGspot{proof.FND05-UniversalMachine}
+There is a prefix machine $U$ simulating each prefix machine $M$
+by a fixed prefix, so $K_U(u)\le K_M(u)+c_M$.
+A computably enumerated list of requests $(n,u)$ of total weight
+$\sum 2^{-n}\le1$, counting repetitions, can be fulfilled by distinct
+prefix-free programs of the requested lengths with the requested outputs.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-12}%
+\begin{proof}
+By \resref{FND05-C01-03} and \resref{FND05-C02-01} enumerate all
+partial machine graphs in parallel. Discard pairs with either
+coordinate outside the binary word codes and ignore repeat
+appearances of the same pair. In each retain a newly converged
+input if incomparable with all previously retained inputs, handling
+ties serially. This changes no prefix machine. Simulate retained
+machine $e$ after $1^e0$, diverging on an absent delimiter or absent
+graph entry. The prefixes are disjoint, giving the claimed machine.
+Even a machine with one prescribed output is included, so
+$K=K_U$ is everywhere finite.
+
+For the length description mentioned above use the injective
+numeral $\nu(n)=1^n0$, whose code is primitive recursive. On a
+word $w$ dovetail $U$ on all its prefixes $p$, returning the
+suffix $u$ just when $w=pu$ and $U(p)=\nu(|u|)$. For comparable
+successful inputs their program prefixes are comparable, hence
+equal, and then their suffixes have the same length. Thus this
+is a prefix machine. With its fixed simulation prefix $t$ we have
+$U(tpu)=u$ for each such pair and
+$K(u)\le |u|+K(\nu(|u|))+|t|$ by taking a shortest program.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Kraft}\MGspot{proof.FND05-Kraft}%
+For allocation maintain a finite list of free words covering the
+unused space by disjoint cylinders, with at most one free word per
+length. Start with the empty word. For a request of length $n$ choose
+the longest free word of length at most $n$. Such a word exists since
+a finite list with distinct greater lengths has total weight strictly
+below $2^{-n}$, whereas the unused weight is at least that much.
+Split the chosen word repeatedly along the zero child, returning
+the one child to the list at each step. The newly returned lengths
+were all vacant by maximality. Assign the terminal word to $u$,
+removing exactly its weight. The invariant holds at every stage.
+Searching this effective list of assignments gives a partial computable
+decoder, even for infinitely many requests.
+
+At a pause keep the list unchanged and record an unused dummy
+answer for that stream slot. Simulation through any given slot
+computes the free list and the assigned word. For every infinite
+binary sequence the number of its hits in the free list plus its
+hits at all actual assignments so far remains exactly one, since
+a split partitions a cylinder. The decoder returns only assignments
+at actual requests.
+
+\end{proof}
+
+\section{From tests to programs and back}
+
+A Martin-L\"of test is a uniformly c.e. family of open sets $V_n$,
+presented by cylinders, with $\wt(V_n)\le 2^{-n}$. It captures
+$\alpha$ if $\alpha\in\bigcap_n V_n$. Call $\alpha$ random if no
+such test captures it.
+
+\begin{result}{FND05-D02-13}{A universal test}
+There is one Martin-L\"of test capturing precisely the sequences
+captured by some Martin-L\"of test.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-13}%
+\begin{proof}
+Enumerate all lists of pairs $(n,u)$ by \resref{FND05-C02-01}.
+In each row $n$ of list $e$ withhold each new cylinder whose addition
+would exceed the row budget. Compute this by finite refinement as
+in the weight calculation of \resref{FND05-D02-12}. For actual tests
+no cylinder is withheld. Write $V^e_n$ for the trimmed open sets.
+Then $G_n=\bigcup_e V^e_{n+e+1}$ has weight at most
+$\sum_e2^{-n-e-1}=2^{-n}$ and captures every sequence captured
+by any test. Conversely $G$ itself is a test.
+\end{proof}
+
+\begin{result}{FND05-D02-14}{The Levin--Schnorr criterion}
+A binary sequence $\alpha$ is Martin-L\"of random if and only if there
+is a constant $c$ with $K(\alpha\pref n)\ge n-c$ for every $n$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-14}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-TestCompression}\MGspot{proof.FND05-TestCompression}%
+\begin{proof}
+At level $b$ enumerate $[u]$ whenever some $U$-program $p$ for $u$
+satisfies $|u|>|p|+b$. The weight is bounded by
+$2^{-b}\sum_{p\in\operatorname{dom}U}2^{-|p|}\le 2^{-b}$
+by the disjointness in \resref{FND05-D02-12}. Unbounded deficiency
+therefore gives capture.
+
+For a captured sequence use $G$ of \resref{FND05-D02-13}. Turn
+each row $G_{2k}$, $k\ge1$, into a disjoint list by refining each
+new cylinder to a common length with the finitely many earlier ones
+and emitting just the uncovered parts. Every emitted $u$ has
+$|u|\ge2k$. Request descriptions of length $|u|-k$ for these words.
+Their total weight over all rows is at most
+$\sum_{k\ge1}2^k2^{-2k}=1$. By \resref{FND05-D02-12} a single decoder
+works for all rows with one simulation overhead $d$ on $U$.
+For each $k$ a prefix of the sequence therefore has deficiency at
+least $k-d$.
+\end{proof}
+
+The disjoint refinement just used works for any given test.
+Serialize each finite batch of uncovered cylinders with pauses,
+tagging each word in the row $2k$ by $k\ge1$. In exactly those
+slots request length $|u|-k$ and output $u$. Every captured point
+meets a printed cylinder in each of those rows, so the one decoder
+gives the indicated descriptions simultaneously.
+
+
+The argument applies to any fixed universal machine with the stated
+prefix simulation. Replacing that machine changes each description
+length by at most an additive constant in either direction, since
+each simulation adds only its fixed interpreter prefix.
+
+
+\begin{result}{FND05-D02-15}{The halting probability}\MGspot{result.FND05-OmegaDegree}\MGspot{proof.FND05-OmegaDegree}
+For the universal machine above,
+$\Omega=\sum_{p\in\operatorname{dom}U}2^{-|p|}$
+is left c.e., has Turing degree $\mathbf 0'$ in binary, and has a
+Martin-L\"of random binary expansion.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D02-15}%
+\begin{proof}
+Enumeration gives increasing rational lower approximations tending
+to $\Omega\le1$. If $\Omega$ were computable we could wait until
+the remaining weight is certified strictly less than $2^{-n}$ by
+\resref{FND05-D02-03}. This settles every program of length at
+most $n$. The domain of $U$ is undecidable. Indeed a single prefix
+machine on $1^e0$ can wait for $e$ to halt on itself, and
+\resref{FND05-D02-12} embeds it using a fixed prefix. This contradicts
+\resref{FND05-C02-02}. Hence $\Omega$ is nondyadic and lies in $(0,1)$.
+
+Given its first $n$ digits wait for the partial sum to exceed their
+truncation. The remaining weight is then strictly below $2^{-n}$.
+This reduces halting to the expansion. Conversely the jump of the
+empty set decides whether a rational bound is ever strictly exceeded
+by the enumeration, by \resref{FND05-C03-02}. Successive bisections
+recover the digits.
+
+In detail fix any register index realizing the universal prefix
+machine. At stage $s$ sum the weights of exactly the words of
+length at most $s$ seen to halt within $s$ steps. These rational
+codes are primitive recursive by bounded simulation, and monotone
+exhaustion gives the full sum. At any stage exceeding the $n$-bit
+truncation, every halting program of length at most $n$ must
+already have been counted, hence is seen by the same time bound.
+The lower rational cut is enumerable by strict exceedance and
+thus decidable in the jump. Noncomputability excludes every
+rational value, so comparisons with dyadic midpoints by this cut
+recover the digits without ties.
+
+
+With the same $n$ digits output the first word of length $n+1$ missing
+from all outputs of programs of length at most $n$. There are fewer
+such programs than words. The resulting word has complexity greater
+than $n$. This partial algorithm on arbitrary strings can be run after
+$U$, yielding a prefix machine since its domain is a subset of the
+domain of $U$. Its fixed overhead gives
+$n<K(\Omega\pref n)+O(1)$ for all $n$. Now apply
+\resref{FND05-D02-14}.
+\end{proof}
+
+The weight budget accounts for the use of prefix complexity. The
+same summation over programs of every length for a machine with
+no delimiter convention could be infinite.
+
+Indeed all $2^n$ words at level $n$ have weight $2^{-n}$ each.
+Each level contributes exactly one, so the sum over all finite
+words is infinite.
+
+\endgroup

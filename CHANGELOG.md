@@ -1,3 +1,9 @@
+# 0.58.0 — Topology, operator algebras, geometry and logic
+
+- Add [eight volumes](docs/JOINT-058.md) with 619 numbered statements and 2,088 further constructions and supporting results.
+- Index 9,027 declaration bindings, including 2,564 specified definition values. The joint library now has 115,560 registered declaration targets.
+- Record the exact scope of each volume. TOP-05, GEO-12 and TOP-08 cover selected results. Their source maps identify the included statements.
+
 # 0.57.0 — Analysis and geometry
 
 - Add [nine volumes](docs/JOINT-057.md) with 531 numbered results and 1,051 supporting targets. Their 4,653 public declarations include 1,384 definitions with value comparisons.

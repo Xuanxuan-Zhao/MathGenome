@@ -1,0 +1,640 @@
+\chapter{Boxes, paths and provability}
+\begingroup
+\newcommand{\bx}{\mathord{\Box}}
+\newcommand{\dm}{\mathord{\Diamond}}
+\newcommand{\mst}{\operatorname{ST}}
+\newcommand{\den}[1]{[\![#1]\!]}
+\newcommand{\lgl}{\mathsf{GL}}
+\newcommand{\preop}{\operatorname{Pre}}
+\section{Local consequence}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Modal}\MGspot{proof.FND04-Modal}%
+Fix a countable supply of atoms. Formulas use the Boolean constants and
+connectives and one operator $\bx$. Write $\dm A=\neg\bx\neg A$.
+A frame is a nonempty set $W$ with a relation $R$. A model adds a subset
+of $W$ for each atom. A formula is evaluated at a point using those subsets
+and Boolean truth tables, with
+\[
+ w\models\bx A \quad\Longleftrightarrow\quad
+ (\forall v)(wRv\ \Rightarrow\ v\models A).
+\]
+Thus every box holds at a dead end. Validity on a frame quantifies over
+all valuations and points. Local consequence requires preservation at
+the point at which all the assumptions hold.
+
+Index atoms by natural numbers. Count distinct subformulas including
+the formula itself, expanding diamonds. Depth counts maximum box
+nesting. For any vocabulary $S$ agreement tests all formulas with
+atoms in $S$ and bisimulation checks atomic values just on $S$.
+
+
+\begin{result}{FND04-D04-01}{Local deduction and modal truth}\MGspot{result.FND04-ModalProof}\MGspot{proof.FND04-ModalProof}
+Use all substitution instances of Boolean tautologies,
+$\bx(A\to B)\to(\bx A\to\bx B)$, modus ponens and necessitation
+$A/\bx A$ on theorems only. This calculus K is locally sound.
+For K and each extension by axiom schemes, $\Gamma,A\vdash B$
+iff $\Gamma\vdash A\to B$. If $A_1,\ldots,A_k\vdash B$ then
+$\bx A_1,\ldots,\bx A_k\vdash\bx B$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-01}%
+\begin{proof}
+The distribution axiom applies modus ponens at each successor.
+A theorem valid everywhere remains valid at every successor. Prove
+validity of theorems by induction on their proofs, then induct on a
+local derivation, in which theorem lines are available as constants.
+The same reasoning applies on frames validating any added schemes.
+If necessitation used a local hypothesis, the edge $wRv$ with $p$ true
+just at $w\ne v$ would already give a failure.
+
+For deduction prefix each line $C$ with $A\to$. Use $A\to A$ on the
+discharged assumption and $C\to(A\to C)$ for other assumptions or
+theorems. The tautology distributing $A\to$ over implication performs
+the modus ponens step. Conversely apply modus ponens with $A$.
+Discharge all $k$ premisses to obtain a theorem with $k$ nested
+implications, necessitate once, then use distribution $k$ times.
+For $k=0$ this is just necessitation.
+
+These arguments work for any fixed extra axioms, with soundness
+on frames validating them. For arbitrary sets of premises collect
+the finitely many hypothesis leaves, box these and enlarge the context.
+
+\end{proof}
+
+\begin{result}{FND04-D04-02}{The canonical successor lemma}\MGspot{result.FND04-MaxModal}\MGspot{proof.FND04-MaxModal}
+For any consistent normal extension as above, every consistent set
+extends to a maximal consistent set. On the frame of such maximal sets
+put $wRv$ iff $\{A:\bx A\in w\}\subseteq v$. Each $\dm A\in w$ has
+a witness $v$ with $wRv$ and $A\in v$. With atoms true by membership,
+truth of every formula is membership.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-02}%
+\begin{proof}
+Consistency means nonderivability of $\bot$. Enumerate the formulas,
+adjoining each if consistent and otherwise adjoining its negation.
+Failure of both choices contradicts consistency by deduction and Boolean
+logic. Every proof is finite, so the union is consistent and decides
+each formula. It contains every consequence of its members, since
+otherwise a finite proof and the opposite decision give a contradiction.
+It therefore respects every Boolean truth table.
+
+If the required set of contents together with $A$ were inconsistent,
+some finite sublist of contents would entail $\neg A$. Finite boxing
+in \resref{FND04-D04-01} would give $\bx\neg A\in w$. Hence one can
+extend the set with $A$ to a witness. Induct now on formulas. The
+positive box case follows from the definition of $R$. If the box is
+absent, use the witness for $\dm\neg A$ (double negations inside boxes
+can be removed by finite boxing in both directions). This also proves
+the truth assertion when $w$ has no successors.
+\end{proof}
+
+\begin{result}{FND04-D04-03}{Frame correspondences}\MGspot{result.FND04-FrameLaws}\MGspot{proof.FND04-FrameLaws}
+The following schemes characterize the indicated properties of the
+frame. For a consistent extension each property holds on its
+canonical frame whenever the corresponding scheme is provable.
+
+\[
+\begin{array}{ccl}
+ D & \bx p\to\dm p & \forall x\,\exists y\,xRy\\
+ T & \bx p\to p & xRx\\
+ B & p\to\bx\dm p & xRy\Rightarrow yRx\\
+ 4 & \bx p\to\bx\bx p & xRy,\ yRz\Rightarrow xRz\\
+ 5 & \dm p\to\bx\dm p & xRy,\ xRz\Rightarrow yRz
+\end{array}
+\]
+Unbound point variables are universal.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-03}%
+\begin{proof}
+For sufficiency, pick any successor for D, the current point for T,
+the return edge for B, the composite edge for 4, and the edge to
+the original diamond witness for 5. Conversely a dead end refutes D.
+To expose a missing loop or composite, assign $p$ exactly the
+successors of $x$. To expose a missing reverse edge set $p$ true
+only at $x$. For a missing edge $yRz$ in the last row use $\{z\}$.
+
+For the canonical assertion use \resref{FND04-D04-02}. In D,
+$\bx\top$ gives $\dm\top$ and a successor. T sends every box
+content into the same set. If $xRy$ but $yRx$ fails, take
+$\bx A\in y$ with $\neg A\in x$. B at $x$ gives $\dm\neg A\in y$,
+a contradiction. For 4, $\bx A\in x$ gives $\bx A\in y$ and
+hence $A\in z$ along a two-step path. For 5, if $xRy,xRz$ and
+$\bx A\in y$ but $\neg A\in z$, then $\dm\neg A\in x$ by truth,
+so $\dm\neg A\in y$, again impossible.
+\end{proof}
+
+\begin{result}{FND04-D04-04}{Strong completeness and compactness}
+For K plus any selection of these five schemes and arbitrary sets
+of assumptions, derivability equals local consequence on the
+corresponding frames. Satisfiability there is compact. In particular
+this applies to S4 on preorders and S5 on equivalence relations.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-04}%
+\begin{proof}
+The one-point reflexive frame validates all five schemes, so the
+calculi are consistent by \resref{FND04-D04-01}. If derivability fails,
+add the negated conclusion consistently by deduction. The extension
+and truth assertions of \resref{FND04-D04-02} give a counterexample
+on the required frame by \resref{FND04-D04-03}. Apply this to $\bot$:
+inconsistency has a finite proof, so unsatisfiability already occurs
+for a finite subset. T and 4 give S4. Adding 5 gives symmetry by
+using the loop at the source, and every equivalence relation
+satisfies 5.
+\end{proof}
+
+\begin{result}{FND04-D04-05}{Filtration and decision}
+A K-satisfiable formula with $m$ distinct subformulas has a model
+with at most $2^m$ points. Both satisfiability and validity are decidable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-05}%
+\begin{proof}
+Identify points agreeing on all the subformulas (expand abbreviations
+first). Relate classes when some representatives are related, and give
+each occurring atom its common truth value on a class. Induct on the
+subformulas. For $\bx B$ true at $x$, any outgoing quotient edge has
+a source representative agreeing with $x$ on $\bx B$, so its target
+satisfies $B$ by induction. If false at $x$, an actual failure projects
+to a quotient edge. Boolean steps read the same truth tables. There
+are at most $2^m$ truth lists. Enumerate all nonempty finite frames to
+this bound and all assignments of the finitely many occurring atoms,
+evaluating bottom up. Test validity by searching for a model of the
+negation with its own bound.
+
+Equivalently use all Boolean vectors indexed by the subformulas,
+reading each occurring atom from its coordinate and other atoms as
+false. Enumerate just edge tables and designated vectors. Embed the
+filtered model by its truth vectors and isolate unused vectors.
+This preserves successors and atomic values at realized vectors.
+Conversely each table is a model and recursion with the coordinate
+labels computes its truth values.
+
+\end{proof}
+
+\section{What modal formulas can see}
+
+\begin{result}{FND04-D04-06}{Modal equivalence and bisimulation}\MGspot{result.FND04-ModalFO}\MGspot{proof.FND04-ModalFO}\MGspot{result.FND04-ModalInvariant}\MGspot{proof.FND04-ModalInvariant}
+In the language with binary $R$ and unary $P_p$, put
+$\mst_x(p)=P_p(x)$, commute with Booleans, and set
+\[
+ \mst_x(\bx A)=\forall y\,(Rxy\to\mst_y(A))
+\]
+with fresh $y$. This preserves truth. A bisimulation is a relation
+between two models preserving and reflecting atom values and matching
+each successor on either side by a related successor on the other.
+Related points agree on every modal formula. Conversely modal agreement
+is a bisimulation if every point in the two generated submodels has
+finitely many successors. The converse fails in general.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-06}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ModalMatch}\MGspot{proof.FND04-ModalMatch}%
+\begin{proof}
+Induction gives the translation by the universal clause, since the
+fresh variable leaves all other assignments intact. For a bisimulation
+the same induction transports truth of a box by matching every target
+successor back to a source successor. Interchange sides for reflection.
+The submodel reachable by finite paths contains all successors of
+each of its points, so restriction to it preserves truth. For the
+converse take the relation of modal agreement on the product of
+these two generated submodels.
+
+Suppose a successor $u$ of the first point has no equivalent successor
+on the second side. For each of the finitely many candidates choose
+a distinguishing formula true at $u$, negating it if needed. The
+diamond of their conjunction, with empty conjunction $\top$, separates
+the starting points. Reverse the argument for the other direction.
+
+For a counterexample give a root one outgoing edge to the start of
+each finite chain of lengths $0,1,2,\ldots$ and no other edges there.
+At a second root include also an infinite chain. Use disjoint chains
+and empty atomic valuations. At depth $k$ any two chain positions with
+at least $k$ edges remaining agree on formulas of depth at most $k$:
+at positive depth compare their unique successors at depth $k-1$,
+with Boolean steps by formula induction. Thus each finite-depth
+root test has matching branches in both directions. No finite branch
+can continue matching the extra branch beyond its last point.
+\end{proof}
+
+For a vocabulary $S$ use the unary symbols indexed by $S$ and
+the edge relation. Reading those relations back from a nonempty
+structure gives the same translation lemma, taking omitted atoms
+false. For $S\subseteq T$, induction on formulas shows that mapping
+symbols by inclusion preserves truth upon restriction to $S$.
+Conversely assign extra predicates the empty set to expand any
+smaller structure. Pointed satisfiability is therefore unchanged.
+
+In any first-order language name the point by one fresh constant.
+Replacing the single free variable by this constant turns truth
+at the point into sentence truth by substitution in both directions.
+Hence FND03-C02-02 gives compactness for sets of point formulas.
+Adding the negation of a proposed consequence and taking a finite
+obstruction gives equivalence of entailment with entailment by
+some finite conjunction of premises, possibly empty.
+
+
+\begin{result}{FND04-D04-07}{Matching in saturated extensions}\MGspot{result.FND04-ModalCompact}\MGspot{proof.FND04-ModalCompact}\MGspot{result.FND04-SaturatedPoints}\MGspot{proof.FND04-SaturatedPoints}
+In two countably saturated models of this relational language, agreement
+on all modal formulas over any common set of atoms is a bisimulation
+on those reducts. Such elementary extensions always exist.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-07}%
+\begin{proof}
+Use FND03-C03-04 with $\kappa=\aleph_1$ for existence. For agreeing
+$x,y$ and $xRu$, request at a new variable $z$ the formula $R(y,z)$
+and every translation $\mst_z(A)$ of a common-language formula true
+at $u$. By \resref{FND04-D04-06} every finite request is satisfied,
+using the diamond of a finite conjunction at $x$ and then $y$.
+These requests form a countable partial type over $y$. To see it
+extends to a complete type, add them with a new constant to the
+elementary diagram of the second model. Finite satisfiability and
+FND03-C02-02 give a realization in an elementary extension. Its full
+type over $y$ is realized in the saturated model itself. Negations
+were among the tests, so agreement at the successor is exact. The
+reverse direction exchanges the models. The argument uses saturation
+in each full language even if some atoms are private.
+
+Any finitely satisfiable family of formulas in the two displayed
+variables admits a simultaneous witness over the fixed point.
+Discard repetitions and use the same diagram and complete-type
+argument. The distinct formulas are countable regardless of the
+indexing set.
+
+\end{proof}
+
+\begin{result}{FND04-D04-08}{The modal characterization theorem}
+On all nonempty models in the specified signature a first-order
+formula $\alpha(x)$ is invariant at bisimilar points exactly when
+equivalent to the standard translation of a modal formula.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-08}%
+\begin{proof}
+One implication is \resref{FND04-D04-06}. For the other let $C$
+be all translations entailed by $\alpha$. Take $M,w$ satisfying $C$.
+The translations of the entire modal theory of $w$, together with
+$\alpha$, are finitely satisfiable at a named point. Otherwise the
+negation of a finite conjunction from that theory translates to
+a member of $C$ false at $w$. First-order compactness (FND03-C02-02)
+gives $N,v$ satisfying $\alpha$ with exactly the same modal theory.
+Pass to saturated elementary extensions as in \resref{FND04-D04-07}.
+Elementarity retains the agreement as well as $\alpha$ at $v$.
+Bisimulation invariance gives $\alpha$ at $w$ in the extension,
+hence in $M$. Thus $C$ entails $\alpha$. Compactness applied to
+$C$ and $\neg\alpha$ at a named point yields a finite conjunction
+as desired, possibly $\top$.
+\end{proof}
+
+\begin{result}{FND04-D04-09}{Interpolation for K}
+If $A\to B$ is valid in K there is $I$ using only atoms shared by
+$A,B$ such that $A\to I$ and $I\to B$ are valid.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-09}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BisimPullback}\MGspot{proof.FND04-BisimPullback}%
+\begin{proof}
+Let $C$ contain all common-language consequences of $A$. If it entails
+$B$, compactness in \resref{FND04-D04-04} gives the desired conjunction.
+Otherwise take a point satisfying $C,\neg B$. Its entire common modal
+theory is consistent with $A$, since failure for a finite part gives
+a contradicted common consequence. Compactness realizes this theory
+with $A$. Extend both models elementarily as above, preserving the
+tests and the two private formulas by their translations.
+
+Take the set $Z$ of pairs agreeing on common formulas, which includes
+the chosen pair. Relate pairs by simultaneous coordinate edges. Each
+projection preserves edges and lifts every edge from its image point
+by \resref{FND04-D04-07}. On $Z$ pull atoms of $A$ back along the
+$A$-projection and atoms of $B$ along the other projection. These
+instructions agree on overlaps. Each projection graph is a bisimulation
+in its own vocabulary. Thus \resref{FND04-D04-06} gives $A\land\neg B$
+at the chosen pair, contradicting validity.
+
+This works for any nonempty bisimulation on the intersection
+of two vocabularies. Give atoms outside both the empty set.
+Each coordinate edge lifts by its matching clause and preservation
+follows from the definition of simultaneous edges.
+
+\end{proof}
+
+
+\section{Time and recursive predicates}
+
+\begin{result}{FND04-D04-10}{Linear time on infinite paths}\MGspot{result.FND04-Paths}\MGspot{proof.FND04-Paths}
+For $s:\mathbb N\to 2^{AP}$ with $AP$ finite, read the atoms at $i$
+from $s(i)$ and Booleans pointwise. Read $XA$ by $A$ at $i+1$,
+and $A\,U\,B$ by some $j\ge i$ satisfying $B$ with $A$ at all
+$k\in[i,j)$. Put $FA=\top\,U\,A$, $GA=\neg F\neg A$.
+For the position sets $P,Q$ of $A,B$ and $N(S)=\{i:i+1\in S\}$,
+strong until and always respectively give the least and greatest solutions
+\[
+ S=Q\cup(P\cap N(S)),\qquad S=P\cap N(S).
+\]
+Universal satisfaction by a structure with initial set $I$ is inclusion
+of its initial trace language in the formula language and need not
+distribute over disjunction.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-10}%
+\begin{proof}
+Evaluation at $i$ is evaluation at zero on the suffix starting at $i$,
+by induction subtracting $i$ from witness positions. Take $j=i$
+or move one step to obtain the first equation in both directions.
+Induction on $j-i$ puts every witness into every set containing
+the right hand side evaluated on that set. This excludes indefinite
+waiting. The always set consists of positions with $P$ at every later
+position including the present. It satisfies the second equation.
+Starting inside any postfixed set, induction gives $P$ at all later
+positions, proving greatestness. Use as traces the labels of all
+infinite paths starting in $I$, and as formula language the traces
+satisfying the formula at zero. Inclusion unpacks universal quantification,
+even for empty $I$. One initial state branching to two looping states,
+just one labeled $p$, satisfies $Xp\lor X\neg p$ on every path while
+satisfying neither disjunct universally.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Mu}\MGspot{proof.FND04-Mu}%
+In the modal fixed point language variables $X$ range over subsets
+of $W$. Use atoms, negated atoms, constants, $\land,\lor,\bx,\dm$,
+variables and binders $\mu X.A,\nu X.A$. No variable has a negation
+sign. Interpret modalities as in \resref{FND04-D04-01}. Write
+$\den{A}_\rho$ for a truth set in environment $\rho$. Each binder
+takes the least or greatest fixed point of
+$S\mapsto\den{A}_{\rho[X:=S]}$ respectively.
+
+\begin{result}{FND04-D04-11}{Positive binders and substitution}\MGspot{result.FND04-MuSemantics}\MGspot{proof.FND04-MuSemantics}
+Interpretation exists, depends only on free variables and is
+monotone in them. For capture-free substitution,
+\[
+ \den{A[B/X]}_\rho=\den{A}_{\rho[X:=\den B_\rho]}.
+\]
+Each binder equals its unfolding. For body operator $F$, $F(S)\subseteq S$
+implies $\mu F\subseteq S$, and $S\subseteq F(S)$ implies $S\subseteq\nu F$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-11}%
+\begin{proof}
+Induct for existence, locality and monotonicity together.
+Atom tests are constant in $\rho$ and a variable is a projection.
+Intersection, union and both successor tests preserve inclusions.
+At a binder induction makes the body monotone in its argument.
+The powerset is complete by unions and intersections, so FND07-C03-04
+gives both fixed points with the indicated order properties. Agreement
+on remaining free names gives the same operator. Increasing these
+parameters gives $F\le G$ pointwise. Then $\mu G$ is prefixed for
+$F$ and $\nu F$ postfixed for $G$, proving both comparisons.
+
+Renaming a bound name to a fresh one leaves its operator unchanged:
+compare the two bodies at every set $S$ assigned to the respective
+names. Induction preserves agreement at variable occurrences and at
+inner binders compares on each common argument, with shadowed names
+exempt from renaming. Now prove substitution by induction. A variable
+selects the inserted set or is unchanged. The unbound operations
+commute by definition. A binder on $X$ shadows the update. At another
+binder rename it to $Y$ fresh for $B$. Updating $Y$ leaves $\den B$
+fixed by locality and commutes with updating $X$. Apply induction
+at every argument of the two operators and take the same fixed point.
+Substituting the binder itself gives unfolding by its fixed point equation.
+
+More generally replace free variables simultaneously by a family
+$\sigma$, leaving inserted formulas intact. At a binder on $X$
+with body $C$ choose $Y$ above all free names in $\sigma(Z)$
+for $Z$ free in $C$, a finite search. Bind $Y$ and override the
+substitution in $C$ by sending $X$ to the variable $Y$. Then
+\[
+ \den{A[\sigma]}_\rho=\den A_{Z\mapsto\den{\sigma(Z)}_\rho}.
+\]
+For the binder step assign $Y$ any set. The overridden image
+takes that set and other relevant images retain their values by
+locality. Thus the body operators agree pointwise by induction.
+Variables select the indicated image and other operations commute
+directly.
+
+\end{proof}
+
+\begin{result}{FND04-D04-12}{Bisimulation through fixed points}\MGspot{result.FND04-InverseFixed}\MGspot{proof.FND04-InverseFixed}
+Suppose $\pi:V\to W$ preserves edges and lifts each edge $\pi(v)Rw$
+to an edge from $v$ ending over $w$. With atom valuations and free
+variables pulled back by inverse image, interpretation of every formula
+commutes with inverse image. Closed formulas agree at bisimilar points
+on arbitrary frames.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-12}%
+\begin{proof}
+Write $h=\pi^{-1}$. It preserves Boolean operations. The two edge
+conditions give both inclusions for the existential successor test,
+and duality gives the universal one. At a binder induction gives
+$hF=Gh$ for the monotone body operators. Thus $h(\mu F)$ is fixed by
+$G$ and $\mu G\subseteq h(\mu F)$. Set
+$r(B)=\{w:\pi^{-1}(\{w\})\subseteq B\}$. Then $h(A)\subseteq B$
+iff $A\subseteq r(B)$. For $B=\mu G$,
+\[
+ h(F(r(B)))=G(h(r(B)))\subseteq G(B)=B.
+\]
+Hence $F(r(B))\subseteq r(B)$ and \resref{FND04-D04-11} gives
+$h(\mu F)\subseteq B$. For $B=\nu G$ put $l(B)=\pi[B]$. Then
+$B\subseteq h(l(B))$, so
+$B=G(B)\subseteq h(F(l(B)))$, whence $l(B)\subseteq F(l(B))$.
+Thus $B\subseteq h(\nu F)$ and the reverse follows by fixedness.
+
+On the bisimulation relation containing the pair, take simultaneous
+edges. By the matching clauses of \resref{FND04-D04-06} both projections
+satisfy the two conditions, and both pulled-back valuations agree.
+Evaluating a closed formula on the pair proves the assertion without
+any surjectivity hypothesis.
+\end{proof}
+
+
+\begin{result}{FND04-D04-13}{Branching time and fixed points}\MGspot{result.FND04-CTLOps}\MGspot{proof.FND04-CTLOps}
+Take serial frames and all infinite paths from the state tested.
+CTL here uses Boolean connectives and existential or universal
+path tests on next, strong until and always, with state formulas as
+arguments. It translates truthfully into the positive fixed point
+language. On $n$ states each single fixed point with its parameters
+held fixed needs at most $n$ strict iterations from the appropriate
+endpoint. On infinite serial frames even the first $\omega$ steps
+need not suffice.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-13}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-MuDual}\MGspot{proof.FND04-MuDual}%
+\begin{proof}
+Use the path meanings of \resref{FND04-D04-10}. Every finite path
+extends by choosing a successor at each state (ambient Choice).
+Next translates by $\dm$ or $\bx$. For state sets $P,Q$ put
+$\preop(S)=\{x:\exists y\in S,\ xRy\}$. Existential until and always give
+\[
+ EU(P,Q)=\mu S.\bigl(Q\cup(P\cap\preop(S))\bigr),\qquad
+ EG(P)=\nu S.\bigl(P\cap\preop(S)\bigr).
+\]
+The witness set for until is fixed by splitting off the first step,
+and lies inside every prefixed set by induction on the length to
+the witness. Points admitting an always path form a postfixed set.
+Conversely from every point in a postfixed set choose a successor
+inside it and iterate to obtain such a path. Apply
+\resref{FND04-D04-11}. With bars for complement, the failing paths
+for universal until give exactly
+\[
+ \overline{AU(P,Q)}=EG(\overline Q)\cup
+ EU(\overline Q,\overline P\cap\overline Q).
+\]
+Either $Q$ never comes or $P$ fails strictly before its first occurrence.
+Conversely either displayed witness prevents success.
+Also $AG(P)=\overline{EU(W,\overline P)}$.
+For the complement of a closed translation exchange constants, atom
+polarities, Boolean operations, modalities and the two binders,
+keeping variable names. With all free variable values complemented,
+induction gives complementary values: at a binder the new operator
+is $S\mapsto\overline{F(\overline S)}$, interchanging pre- and postfixed
+sets. This supplies the required syntax at every nesting.
+
+Starting at any variable number reserve it for each new binder at
+this level and translate its operands starting one higher. Induction
+gives closed operands, dualization keeps free names unchanged and
+the binder removes the sole possible new free name. Hence the
+translation is closed and works in every environment.
+
+
+The free variable set is unchanged in the dual formula. At each
+binder one removes the same variable from the same free support
+of the body, and the binary cases take the same unions.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-MuIteration}\MGspot{proof.FND04-MuIteration}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-MuLimit}\MGspot{proof.FND04-MuLimit}%
+From $\varnothing$ for least or $W$ for greatest, successive sets
+are nested by monotonicity. Each strict change uses at least one
+new state. A stable value is extremal by induction comparing with
+any fixed point. Preservation of increasing countable unions would
+give the least fixed point at $\omega$ by FND07-D01-06.
+Attach to a root chains of every finite length, each ending at a
+looping $q$-state, with $q$ nowhere else. For
+$F(S)=Q\cup\den{\bx X}_{X:=S}$ the finite stages include just
+the chain states whose distances to $Q$ are below the stage number.
+Their union omits the root, but applying $F$ once more adds it.
+
+Every finite stage lies in the least fixed point by induction.
+By monotonicity the image of their union, including the root,
+still lies in that fixed point.
+
+\end{proof}
+
+\section{Finite depth and arithmetic}
+
+\begin{result}{FND04-D04-14}{Finite frame completeness of GL}\MGspot{result.FND04-GLFour}\MGspot{proof.FND04-GLFour}
+Let $\lgl$ add $\bx(\bx A\to A)\to\bx A$ to K.
+Its theorems are precisely the formulas valid on all finite
+transitive irreflexive frames.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-14}%
+\begin{proof}
+A failure of $\bx A$ at $w$ has an $R$-maximal successor falsifying
+$A$: a strictly ascending chain cannot repeat by transitivity and
+irreflexivity. At that successor $\bx A$ holds by maximality and
+transitivity. This proves validity of the added axiom, hence soundness
+by \resref{FND04-D04-01}.
+
+First derive $\bx A\to\bx\bx A$ in $\lgl$. Put $D=A\land\bx A$.
+Finite boxing gives $\bx D\to\bx A$, hence $A\to(\bx D\to D)$.
+Box and distribute to get $\bx A\to\bx(\bx D\to D)$, so the new
+axiom gives $\bx A\to\bx D$. Project the second conjunct inside
+the last box.
+
+For a nontheorem $H$ take the finite set $S$ of its subformulas.
+Use as worlds the distinct restrictions to $S$ of maximal consistent
+sets from \resref{FND04-D04-02}, including a restriction missing $H$.
+Set $wRv$ when each $\bx C$ in $w$ puts both $C$ and $\bx C$ in $v$
+and $v$ has at least one additional box of $S$. This is transitive
+and irreflexive. For $\bx A\in S$ absent at $w$, take all boxes $\bx C$
+of $w$, their contents, and $\bx A,\neg A$. If inconsistent, the
+boxes and their contents entail $\bx A\to A$. By finite boxing and
+the just derived axiom 4, the boxes of $w$ alone entail
+$\bx(\bx A\to A)$ and thus $\bx A$, a contradiction. Extend the
+consistent list and restrict to $S$ to get a successor, with $\bx A$
+as its extra box and $A$ false by membership. Assign occurring atoms
+by membership. Induction on $S$ now proves agreement with truth,
+using that successor for absent boxes and inheritance for present
+ones. The point missing $H$ refutes it.
+\end{proof}
+
+
+\begin{result}{FND04-D04-15}{Guarded modal fixed points}\MGspot{result.FND04-BoxSystem}\MGspot{proof.FND04-BoxSystem}
+If every occurrence of $p$ in $A(p)$ lies inside a box, one can
+compute a formula $H$ using only the other atoms of $A$ such that
+$\lgl\vdash H\leftrightarrow A(H)$. All $p$-free solutions are
+provably equivalent.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-15}%
+\begin{proof}
+Work on the frames of \resref{FND04-D04-14}. First solve
+$p=\bx B(p)$ by $H=\bx B(\top)$. At a point satisfying $H$, every
+successor and every point reachable from it satisfies $H$ by
+transitivity. Thus at every successor $B(H)$ agrees with $B(\top)$
+by induction on $B$. If $H$ fails, take a maximal successor failing
+$B(\top)$. There $H$ holds, as it does everywhere above that successor.
+Consequently $B(H)$ fails there. This proves the equation in both
+directions with all other atoms arbitrary.
+
+Replace the outermost boxes containing $p$ in $A$ by distinct fresh
+$q_i$, leaving $A'(\vec q)$ free of $p$. If those boxes are
+$\bx B_i(p)$, solve the system
+\[
+ q_i=\bx B_i(A'(\vec q)).
+\]
+For the last variable use the first construction with all others
+as parameters. Substitute its solution in the remaining equations.
+Each remaining right side still has its outer box, so induction on
+the number of equations solves them, starting with the empty system.
+Back-substitution solves the last equation as well, since validity
+allows uniform substitution (interpret the new atoms by the truth
+sets of the substituted formulas). Evaluating $A'$ on the solutions
+gives the desired $H$. At any point the right side $A(H)$ tests
+$H$ only at strict successors, by induction on the syntax and
+transitivity. Induction on maximum remaining path length therefore
+gives equality of any two solutions. Apply finite frame completeness
+to both the equation and uniqueness.
+
+For implementation list the first variable to eliminate at the
+head. On the empty list return the identity. For head $q$ let
+$\sigma$ replace it by $\bx B_q(\top)$, fixing all other names.
+Solve the tail on the transformed bodies $\sigma B_i$, obtaining
+$\tau$, and return $i\mapsto\tau(\sigma(i))$. For a list without
+repetitions this is the simultaneous solution above. Even with
+repetitions, unlisted names are fixed and each listed image uses
+only unlisted atoms from the original listed bodies. Indeed the
+first replacement removes $q$ from every body and introduces only
+atoms of $B_q$ other than $q$. By induction the tail images use
+only atoms of these transformed bodies outside the tail. Applying
+them to the first image gives the same bound there.
+
+List all outermost boxes from left to right, even those independent
+of $p$. Use successive numbers starting just above all atoms of
+$A$ (at zero if there are none). In the skeleton use the number
+of the first occurrence of each equal body. Retain unused duplicate
+indices in the equations since their right sides agree with those
+of the first occurrences. Independent boxes give constant equations.
+Substituting the solutions thus restores each box with $p$ replaced
+by the result, up to validity. The support bound removes temporary
+names. If $p$ was absent even a temporary index equal to $p$ is
+harmless since no original occurrence needs replacement.
+
+\end{proof}
+
+\begin{result}{FND04-D04-16}{Arithmetic soundness of GL}
+Interpret each atom by a closed arithmetical sentence, preserve
+Boolean operations, and interpret $\bx A$ by the certified PA
+provability predicate on the numeral coding the translation of $A$.
+Every theorem of $\lgl$ then translates to a PA theorem.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D04-16}%
+\begin{proof}
+Fix an interpretation and induct on a proof. Boolean axioms and
+modus ponens carry over by classical logic. The proof composition
+clause of \resref{FND04-C03-07} gives distribution and its external
+theorem clause gives necessitation, applied to the PA proof already
+obtained. The internal instance of \resref{FND04-C03-08} for the
+translated sentence gives the added axiom. Throughout, PA is the
+case with no extra certified axioms. No reflection rule from a
+provability statement to its contents is used.
+
+Use the seven basic axioms, arithmetic induction and zero extra-axiom
+test. A verified coding exists by \resref{FND04-C03-03}. Fix any such
+coding throughout. Take truth as $0=0$ and falsity as its negation.
+Even without a proof every translation is closed by syntax induction,
+since the only free input of the provability formula is filled by
+a numeral.
+
+\end{proof}
+\endgroup

@@ -1,0 +1,461 @@
+\chapter{Compactness, refinements, and a fixed point}
+\label{ch:foundations}
+
+The three main chapters use different forms of compactness. The product
+theorem controls a pointwise closure. Metric compactness supplies finite
+refinements and uniform bounds on local constructions. The fixed-point
+argument converts a statement about small covers of a cube into a
+dimension lower bound. We establish the needed versions here.
+
+\section{From ultrafilters to product compactness}
+
+All covers are by open sets when testing compactness. A family of sets has
+the \emph{finite intersection property} if every finite subfamily has
+nonempty intersection, with the intersection of the empty subfamily
+defined as the whole space. Taking complements shows that a space is compact
+exactly when each family of closed sets with this property has nonempty
+intersection.
+
+\begin{definition}[Filters]\label{fnd:filter}\MGspot{result.TOP01-1.1}\MGspot{proof.TOP01-1.1}
+A proper filter on a set $X$ is a family of subsets containing $X$,
+excluding $\varnothing$, closed under finite intersections and upward
+closed under inclusion. An ultrafilter is a maximal proper filter. A
+filter converges to $x$ in a topological space if it contains every
+neighborhood of $x$.
+\end{definition}
+
+\paragraph{The order on filters.}
+Binary intersection gives all finite intersections by induction,
+starting with $X$. A proper filter cannot live on the empty set.
+A filter is determined by its family of members, and in the order
+used for convergence $F\le G$ means that \emph{every} member of $G$
+belongs to $F$. Thus convergence reads $F\le\mathcal N(x)$, and
+an ultrafilter is minimal in this order among proper filters.
+
+
+\begin{lemma}[Extension and decision]\label{fnd:ultrafilter}\MGspot{result.TOP01-1.2}
+A family of subsets with the finite intersection property extends to
+an ultrafilter. For an ultrafilter $\mathcal F$ and $A\subset X$, exactly
+one of $A,X\setminus A$ is in $\mathcal F$.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.2}%
+\begin{proof}
+The supersets of finite intersections generate a proper filter. In the
+family of proper filters containing it, the union of any nonempty chain
+is an upper bound: two sets and their intersection are tested together
+in one member of the chain, and no member contains the empty set. Zorn's
+lemma gives a maximal filter. If $A$ is absent from a maximal filter
+$\mathcal F$ and meets every member of $\mathcal F$, then
+$\mathcal F\cup\{A\}$ has the finite intersection property and
+generates a larger proper filter. So some $F\in\mathcal F$ misses $A$,
+and upward closure gives
+$X\setminus A\in\mathcal F$. Both cannot belong by properness.
+\end{proof}
+
+\begin{theorem}[Compactness test]\label{fnd:compact-ultrafilter}\MGspot{result.TOP01-1.3}
+A topological space is compact if and only if each ultrafilter on it
+converges to a point.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.3}%
+\begin{proof}
+In a compact space the closures of the members of an ultrafilter have
+the finite intersection property. Take $x$ in their intersection. If an
+open neighborhood $O$ of $x$ were absent, its closed complement would
+belong to the filter by \cref{fnd:ultrafilter}, contradicting the choice
+of $x$. Conversely extend a family of closed sets with the finite
+intersection property to an ultrafilter. A limit belongs to every
+member of the original family, since otherwise its open complement
+would be in the same filter.
+\end{proof}
+
+\begin{theorem}[Product compactness]\label{fnd:product-compact}\MGspot{result.TOP01-1.4}
+An arbitrary product of compact spaces, with the product topology, is
+compact. Continuous images of compact spaces are compact. Compact
+subsets of Hausdorff spaces are closed.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.4}%
+\begin{proof}
+An empty factor makes the product empty. For an ultrafilter
+$\mathcal F$ on the product, the subsets $A$ of the $i$th factor with
+$\pi_i^{-1}(A)\in\mathcal F$ form a proper filter that decides each
+subset by \cref{fnd:ultrafilter}. It is therefore maximal, since every
+absent set has its complement in the filter. It converges to some $x_i$
+by \cref{fnd:compact-ultrafilter}. Choose limits in all factors.
+Every basic neighborhood of $(x_i)_i$ imposes finitely many coordinate
+conditions, and the corresponding intersection belongs to $\mathcal F$.
+Hence $\mathcal F$ converges in the product. The empty product is a
+singleton and is compact.
+
+An open cover of a continuous image pulls back to an open cover of
+the source and therefore has a finite subcover. For a compact set $K$
+in a Hausdorff space and $x\notin K$, choose disjoint neighborhoods of
+$x$ and of each $y\in K$. Finitely many of the latter neighborhoods
+cover $K$. Intersect the corresponding neighborhoods of $x$ to obtain
+an open neighborhood disjoint from $K$.
+\end{proof}
+
+For compact subsets $K_i\subset X_i$, the product of the subspaces
+has as a basis exactly the traces of basic product opens. Its image
+in the ambient product is therefore compact. Similarly one can
+restrict a continuous map to a compact subspace before taking its
+image. These versions include the whole-space assertions by taking
+all the subsets to be the full spaces.
+
+
+\section{Working with compact metric spaces}
+
+\begin{lemma}[Intervals and Euclidean compact sets]\label{fnd:interval-compact}\MGspot{result.TOP01-1.5}
+Every closed bounded real interval is compact. Every closed bounded
+subset of $\R^n$ is compact for the Euclidean metric.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.5}%
+\begin{proof}
+If an open cover of a closed interval has no finite subcover, bisect
+and retain a closed half with the same failure. Continue to obtain
+nested intervals whose lengths tend to zero. Their left endpoints
+have a supremum lying in every interval. A member of the cover
+containing that point contains a relative ball and hence one of the
+entire retained intervals, a contradiction. The singleton and empty
+cases are immediate.
+The usual topology of a finite box is its product topology: coordinate
+conditions are open and finite intersections of sufficiently small
+coordinate intervals fit in a Euclidean ball. Apply
+\cref{fnd:product-compact}. A closed subset of a compact space is
+compact, because any relative open cover can be lifted and augmented
+by the open complement. Enclose a closed bounded Euclidean subset in
+a box and apply this observation.
+\end{proof}
+
+\begin{lemma}[Lebesgue number]\label{fnd:lebesgue-number}\MGspot{result.TOP01-1.6}
+For an open cover of a compact metric space, some $\delta>0$ has the
+property that every nonempty set of diameter less than $\delta$ is
+contained in a cover member.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.6}%
+\begin{proof}
+For each $x$ choose $r_x>0$ so that $B(x,2r_x)$ is contained in a
+cover member. Take finitely many $B(x_i,r_{x_i})$ covering the space
+and put $\delta=\min_i r_{x_i}$. For a nonempty set $S$ of diameter
+less than $\delta$, a point of $S$ belongs to some $B(x_i,r_{x_i})$.
+Every point of $S$ then lies in $B(x_i,2r_{x_i})$ by the triangle
+inequality. For the empty space any positive number works.
+\end{proof}
+
+\begin{theorem}[Metric compactness]\label{fnd:metric-compact}\MGspot{result.TOP01-1.7}
+For a metric space, compactness is equivalent to sequential
+compactness and to completeness together with total boundedness.
+Total boundedness means that finitely many balls of every prescribed
+positive radius cover the space.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.7}%
+\begin{proof}
+If the space is compact, closures of the tails of a sequence have
+nonempty intersection. Any point there lies in the closure of every
+tail. Choose strictly increasing indices with distances from the
+point less than $1,1/2,1/3,\ldots$ to obtain a convergent subsequence.
+
+Sequential compactness implies total boundedness. Otherwise, for
+some radius $\delta>0$, successively choose each new point outside
+the $\delta$-balls about the preceding points. The separated sequence
+cannot have a convergent subsequence. A Cauchy sequence has a
+convergent subsequence by sequential compactness and converges to
+the same limit by the triangle inequality. Thus the space is complete.
+
+In a complete, totally bounded space, repeatedly pass to an infinite
+set of indices on which the sequence lies in one ball of radius
+$2^{-k}$, retaining nested infinite index sets. Choose an increasing
+diagonal sequence of indices. Its tail from stage $k$ onward lies
+in the ball selected at that stage and has diameter at most $2^{1-k}$.
+This yields a Cauchy, hence convergent, subsequence.
+
+Finally let $X$ be sequentially compact and take an open cover. If
+for each $k\ge 1$ some ball $B(x_k,1/k)$ were contained in no member,
+pass to a subsequence of centers converging to $x$. A cover member
+containing $x$ contains $B(x,r)$ for some $r>0$. For large subsequence
+indices the center is within $r/2$ and $1/k<r/2$, a contradiction.
+There is therefore a radius $\delta>0$ for which every $\delta$-ball
+lies in some member. Total boundedness selects finitely many such
+balls covering $X$, and the corresponding members give a finite
+subcover. All assertions also hold for the empty space.
+\end{proof}
+
+\paragraph{Completeness in filter notation.}
+A proper Cauchy filter has a member $A_n$ of diameter less than
+$2^{-n}$ for every $n$. Take $x_n\in\bigcap_{j\le n}A_j$.
+This sequence is Cauchy. If it converges to $x$, each ball about $x$
+contains some $A_n$, by the triangle inequality applied at $x_n$.
+Thus the filter converges. Conversely the tail filter of a Cauchy
+sequence is Cauchy, and its convergence is convergence of the
+sequence. A finite cover by balls of radius $\epsilon$ can always
+be written with a finite set of centres by deleting repeated centres.
+
+
+\begin{lemma}[Uniform continuity on compact metric spaces]\label{fnd:compact-uniform-continuity}\MGspot{result.TOP01-1.8}
+Every continuous map from a compact metric space into a metric
+space is uniformly continuous.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.8}%
+\begin{proof}
+If uniform continuity fails, some $\varepsilon>0$ admits pairs
+$x_k,y_k$ at distance less than $1/k$ whose images have distance at
+least $\varepsilon$. By \cref{fnd:metric-compact}, pass to a subsequence
+in which $x_k$ converges to $x$. The corresponding $y_k$ also converge
+to $x$. The images of both subsequences converge to the image of $x$
+by continuity, contradicting their separation.
+\end{proof}
+
+\section{Locally finite weights on metric spaces}
+
+\MGspot{result.TOP01-Covers}\MGspot{proof.TOP01-Covers}%
+A family $(F_i)$ is locally finite if each point has an open
+neighborhood meeting only finitely many $F_i$. The closures of a
+locally finite family are locally finite, since an open neighborhood
+meeting a closure also meets the set. A locally finite union of closed
+sets is closed: near any point outside the union, it suffices to remove
+the finitely many closed sets met by the neighborhood.
+
+\paragraph{Indexing a cover.}
+An indexed cover $(U_i)_{i\in I}$ covers each point at least once.
+We count indices, so that multiplicity at most $r$ means that
+every finite set of indices covering a common point has at most
+$r$ elements. For finite $I$ take the entire set of indices at
+the point. A bijection with $\{0,\ldots,|I|-1\}$ transports these
+sets and all containment witnesses in either direction. A family
+of sets without repetitions can be indexed by its members.
+To test compactness it even suffices to use covers indexed by $X$.
+Indeed, choose one member containing each point. A finite subcover
+of this smaller family gives one of the original cover.
+
+
+\begin{theorem}[Locally finite metric refinements]\label{fnd:metric-refinement}\MGspot{result.TOP01-1.9}
+Every open cover of a metric space has a locally finite open refinement.
+The refinement can be chosen so that each member's closure is contained
+in a member of the given cover.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.9}%
+\begin{proof}
+For an empty space take the empty refinement. Well-order a cover
+$(U_\alpha)_\alpha$. For each positive integer $n$ and index $\alpha$
+form
+\[
+ E_{n,\alpha}=\{x:B(x,1/n)\subset U_\alpha\}
+       \setminus\bigcup_{\beta<\alpha} U_\beta,\qquad
+ V_{n,\alpha}=\bigcup_{x\in E_{n,\alpha}} B(x,1/(3n)).
+\]
+Every $V_{n,\alpha}$ is open and contained in $U_\alpha$. For fixed $n$,
+centers from $E_{n,\alpha}$ and $E_{n,\beta}$, $\alpha<\beta$, have
+distance at least $1/n$, since the second center lies outside $U_\alpha$.
+A ball of radius $1/(6n)$ therefore meets at most one $V_{n,\alpha}$.
+For coverage, use the least $\alpha$ containing a given point and then
+choose $n$ with its $1/n$-ball inside $U_\alpha$.
+
+Put $W_n=\bigcup_\alpha V_{n,\alpha}$. The sets
+$V_{n,\alpha}\setminus\bigcup_{j<n}W_j$ cover, by choosing the first
+layer containing each point. They form a locally finite family:
+a point of $W_N$ has the open neighborhood $W_N$ missing all
+higher layers, and its neighborhood can be intersected with one
+neighborhood for each of the first $N$ locally finite layers.
+This gives a locally finite refinement by arbitrary sets.
+To get a closed one, first cover by open metric balls with closures
+inside members of the requested cover, apply the arbitrary refinement
+to those balls, and close each set. Local finiteness survives closure.
+
+Let $\mathcal B$ be such a locally finite closed refinement. The
+open neighborhoods meeting only finitely many members of $\mathcal B$
+cover the space. The closed-refinement construction gives a locally
+finite closed cover $\mathcal C$ refining those neighborhoods. For
+each $B\in\mathcal B$ choose $U(B)$ containing $B$ and define
+\[
+ O(B)=U(B)\cap\left(X\setminus
+             \bigcup_{\substack{C\in\mathcal C\\ C\cap B=\varnothing}}C\right).
+\]
+The removed union is closed, so $O(B)$ is open and contains $B$.
+A neighborhood meeting only $C_1,\ldots,C_s$ is contained in their
+union. If it meets $O(B)$, some $C_i$ meets $O(B)$ and hence meets $B$.
+Each $C_i$ meets finitely many members of $\mathcal B$, proving local
+finiteness. To require the closure containment in the original open
+cover, run the proven open-refinement construction on the auxiliary
+cover by balls with closures inside original members. Every resulting
+closure is contained in one of those ball closures.
+\end{proof}
+
+
+To index by $X$, choose $j(x)$ with $x\in V_{j(x)}$. Retain each
+selected index once, at one representative of its fibre. Fill unused
+positions with empty sets. This preserves coverage, local finiteness
+and closure containment, also when $X$ is empty.
+
+\begin{theorem}[A metric partition of unity]\label{fnd:metric-partition}\MGspot{result.TOP01-1.10}
+An open cover of a metric space admits a locally finite family of
+continuous functions $\phi_i:X\to[0,1]$ with $\sum_i\phi_i(x)=1$ at
+each point, such that the support of each function lies in a member
+of the cover. Here the support of $\phi_i$ is the closure in $X$
+of $\{x\in X:\phi_i(x)\ne 0\}$.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.10}%
+\begin{proof}
+Use the closure-controlled open refinement $(V_i)$ from
+\cref{fnd:metric-refinement}. For $V_i\ne X$ set
+$g_i(x)=\min(1,d(x,X\setminus V_i))$; if $V_i=X$ use $g_i\equiv1$.
+Distance to a nonempty set is $1$-Lipschitz by the triangle inequality.
+The function $g_i$ is positive precisely on $V_i$, and its support
+lies in $\overline V_i$. Near each point only finitely many supports
+occur. The sum $g=\sum_i g_i$ is consequently continuous and positive,
+and $\phi_i=g_i/g$ has the required properties. For the empty space
+the empty family suffices.
+\end{proof}
+
+If $(U_i)_{i\in I}$ was the original cover, assign each weight to
+an $i$ whose $U_i$ contains its support. Sum the weights assigned to
+$i$ to obtain $\psi_i$, taking an empty sum to be zero. Locally these
+are finite sums. Each new support lies in the union of the corresponding
+old supports, since this locally finite union of closed sets is closed.
+Only finitely many groups occur near a given point. Thus $(\psi_i)$
+has the original index set, and the sum over its nonzero terms is one.
+
+
+\section{Brouwer's fixed-point theorem on a cube}
+
+\MGspot{result.TOP01-Simplex}\MGspot{proof.TOP01-Simplex}%
+Write $\Delta^n=\{(t_0,\ldots,t_n):t_i\ge0,\ \sum_i t_i=1\}$.
+A simplex is the convex hull of finitely many affinely independent
+vertices. A face is the convex hull of a subset of the vertices.
+Its barycenter is their arithmetic mean. A finite triangulation of
+a simplex divides it into simplices with disjoint relative interiors,
+with face-to-face intersections, and includes all faces of its
+members. The mesh is the largest diameter of a member.
+
+We include the empty face, of diameter zero. Only nonempty faces have
+a barycenter. The face on an index set $I$ consists of the points
+whose coordinates vanish off $I$. In a compatible triangulation
+a cell lies in this face exactly when all its vertices do.
+
+
+\begin{lemma}[Small face-compatible subdivisions]\label{fnd:simplex-subdivision}\MGspot{result.TOP01-1.11}
+The simplex $\Delta^n$ has finite triangulations of arbitrarily small
+mesh which restrict to triangulations on each face.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.11}%
+\begin{proof}
+For each chain of nonempty faces of a simplex, take the simplex
+spanned by their barycenters. To see that these form a triangulation,
+write a point in barycentric coordinates $\lambda_i$ and order the
+vertices so $\lambda_{i_1}\ge\cdots\ge\lambda_{i_{m}}\ge0$, with
+$\lambda_{i_{m+1}}=0$, where $m$ is the number of vertices. For
+$F_j=\{i_1,\ldots,i_j\}$, the point is
+\[
+ \sum_{j=1}^{m}j(\lambda_{i_j}-\lambda_{i_{j+1}})\, b_{F_j}.
+\]
+Indeed the coefficient of the vertex $i_k$ is the telescoping sum
+$\sum_{j\ge k}(\lambda_{i_j}-\lambda_{i_{j+1}})=\lambda_{i_k}$,
+and the coefficients of the barycenters sum to one. Conversely
+convex combinations of these barycenters give coordinates ordered
+in the prescribed way; the displayed coefficients give the unique
+inverse affine coordinate calculation. Thus a maximal chain gives
+an actual simplex, and all smaller chains give faces. A coefficient
+is positive exactly at a strict coordinate drop, with the final
+drop to zero included. The prefix sets at these drops are
+independent of the order within ties. Consequently any point common
+to two chain simplices lies in the face spanned by their common
+barycenters. Coordinates zero outside an original face guarantee
+that the construction restricts to that face. We can therefore
+repeat it on all simplices, retaining the face-to-face property.
+
+For nested faces $F\subset G$ of sizes $p\le q$, the barycenter of $G$
+is $(p/q)b_F+(1-p/q)b_{G\setminus F}$ when $p<q$. The distance between
+the two barycenters is at most $(1-p/q)$ times the old diameter.
+For any two convex combinations of old vertices, their distance is
+at most the maximum of the pairwise vertex distances, by writing
+their difference as the corresponding weighted sum of differences.
+Every new simplex therefore has diameter at most $n/(n+1)$ times the
+old mesh when $n\ge1$. Iteration proves the assertion; the case $n=0$
+has mesh zero.
+\end{proof}
+
+\paragraph{Dimension of the maximal cells.}
+In a finite triangulation of a nonempty face, pick a point in the
+relative interior of a maximal cell. Every cell containing that point
+contains the chosen cell, since a proper face misses its relative
+interior. All other cells are closed and finite in number, so a
+neighbourhood in the original face lies in the chosen cell. Such a
+neighbourhood spans the affine hull of the face, even at a boundary
+point, as one sees by moving a small positive fraction of the way
+toward each original vertex. A maximal cell on $I$ therefore has
+$|I|$ vertices. The empty face has only the empty cell. Recording
+this dimension property changes neither the mesh nor the list of
+top-dimensional cells.
+
+
+\begin{lemma}[Sperner]\label{fnd:sperner}\MGspot{result.TOP01-Pure}\MGspot{proof.TOP01-Pure}\MGspot{result.TOP01-1.12}
+Label the vertices of a finite face-compatible triangulation of
+$\Delta^n$ with indices $0,\ldots,n$, requiring that the label of
+each vertex be an index with positive coordinate there. The number
+of $n$-simplices with all labels is odd.
+\end{lemma}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.12}%
+\begin{proof}
+For $n=0$ the triangulation has a single vertex, which must carry label
+$0$. Assume $n\ge1$.
+An $(n-1)$-face of the triangulation belongs to two $n$-simplices if it
+is internal and to one if it is contained in the boundary. To justify
+the count, take a point in the relative interior of the face. In
+a sufficiently small neighborhood no simplices omitting that point
+can occur, by finiteness and closedness. Any $n$-simplex containing
+the point must contain the face, by the face-to-face property. For
+each available side of its affine hyperplane, choose a nearby point
+in the relative interior of the original simplex outside the finitely
+many affine hulls of lower-dimensional simplices. These proper affine
+subspaces are closed with empty interior (use coordinates in which one
+coordinate is fixed). Removing them successively leaves a nonempty
+open subset of every nonempty open set. A covering simplex of the chosen point
+must be $n$-dimensional and hence is incident to the face. There is at
+most one on each side: near the
+point, an incident $n$-simplex includes a small half-ball on its
+side, since all its other facet inequalities are strict there.
+If an original barycentric coordinate vanishes at the chosen point,
+it vanishes at every vertex of the small face, since that point
+uses each vertex with positive coefficient and original coordinates
+are nonnegative. Two original vanishing coordinates would place an
+$(n-1)$-face in a face of dimension at most $n-2$, which is impossible.
+Thus both sides are available at an internal face, whereas a boundary
+face lies in one original facet and has only the inward side.
+
+Count incidences between $n$-simplices and their facets carrying exactly the labels
+$0,\ldots,n-1$. A boundary facet with those labels can occur only
+in the original facet opposite vertex $n$, by the labeling rule.
+The count of such boundary facets is odd by induction. Internal
+facets contribute two. From the other side of the count, a fully
+labeled $n$-simplex contributes one. An $n$-simplex with exactly
+the labels $0,\ldots,n-1$ contributes two, one for each deletion of
+the duplicated label. Every other simplex contributes zero.
+Comparison modulo two proves the result.
+\end{proof}
+
+\begin{theorem}[Cube fixed point]\label{fnd:brouwer-cube}\MGspot{result.TOP01-Cube}\MGspot{proof.TOP01-Cube}\MGspot{result.TOP01-1.13}
+Every continuous map from $[0,1]^n$ to itself has a fixed point.
+\end{theorem}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.TOP01-1.13}%
+\begin{proof}
+First let $F:\Delta^n\to\Delta^n$ be continuous. Unless some
+subdivision vertex is already fixed, label each vertex $v$ by an
+$i$ with $v_i>F(v)_i$. Such an index exists because both coordinate
+sums equal one, and its coordinate is positive. On each triangulation
+of mesh tending to zero, \cref{fnd:sperner,fnd:simplex-subdivision}
+provides a simplex with a vertex of each label. Choose one point per
+simplex and pass to a convergent subsequence in the compact
+$\Delta^n$ using \cref{fnd:interval-compact,fnd:metric-compact}.
+All labeled vertices of the corresponding simplices converge to
+the same point $p$ since the mesh tends to zero. Continuity yields
+$p_i\ge F(p)_i$ for every $i$. Equality of the sums makes every
+coordinate equal, hence $F(p)=p$.
+
+For $n\ge1$, the simplex $S=\{x\in\R^n:x_i\ge0,\ \sum_i x_i\le n\}$
+contains the cube and is affinely equivalent to $\Delta^n$ by dividing
+the $n$ coordinates by $n$ and adding the remaining barycentric
+coordinate. The coordinate map $r:S\to[0,1]^n$ which truncates each
+coordinate at $1$ is continuous and fixes the cube pointwise. Given
+$G:[0,1]^n\to[0,1]^n$, the map $G\circ r:S\to S$ has a fixed point
+by the simplex result. That point lies in the cube because the image
+does, and there $r$ is the identity. For $n=0$ the cube is a
+singleton.
+\end{proof}

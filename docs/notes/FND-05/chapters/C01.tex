@@ -1,0 +1,633 @@
+\chapter{Programs, computation records and self-reference}
+\begingroup
+\newcommand{\cNat}{\mathbb N}
+\newcommand{\prpair}[2]{\langle #1,#2\rangle}
+\newcommand{\prj}[1]{\pi_{#1}}
+\newcommand{\halt}{\mathsf{halt}}
+\newcommand{\inc}{\mathsf{inc}}
+\newcommand{\dec}{\mathsf{dec}}
+\newcommand{\macode}{\varphi}
+\newcommand{\freeze}{\mathsf{s}}
+\newcommand{\padding}{\mathsf{pad}}
+\newcommand{\boundedhalt}{\mathsf{H}}
+\newcommand{\boundedout}{\mathsf{V}}
+\newcommand{\Ack}{\mathcal A}
+
+How much must we know about a program to run it for a thousand
+steps? Much less than we would need to find out whether it ever
+stops. We shall make the bounded experiment a total numerical
+function, uniformly in the program. Its parameters can themselves
+be programs. This last freedom leads to self-reference and to an
+unexpected invariance of program indices.
+
+\section{Finite data and partial operations}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OBIteration}\MGspot{proof.FND05-OBIteration}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PartBridge}\MGspot{proof.FND05-PartBridge}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PartialTrees}\MGspot{proof.FND05-PartialTrees}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Register}\MGspot{proof.FND05-Register}%
+Throughout, $\cNat$ includes zero. Write $f(x)\simeq g(x)$ if both
+sides diverge or both converge to the same value. We use $\downarrow$
+and $\uparrow$ for convergence and divergence. Thus
+$f(x)\simeq 0$ requires convergence.
+
+Start with zero, successor and projections. Close under composition
+and the rule
+\[
+ f(\vec x,0)=g(\vec x),\qquad
+ f(\vec x,n+1)=h(\vec x,n,f(\vec x,n)).
+\]
+These are the primitive recursive functions. A predicate belongs
+to this class when its zero-one characteristic function does.
+For the \emph{partial recursive} functions allow also
+\[
+ (\mu y)\,g(\vec x,y)=0.
+\]
+This expression denotes the first $y$ with value zero if every
+earlier value is defined and nonzero. It diverges if a computation
+blocks before a zero is obtained, or if no zero is ever found.
+All operations are strict in the subcomputations required by their
+equations. Even a projection in a composition waits for every
+argument to be evaluated.
+
+\begin{result}{FND05-C01-01}{Primitive recursive records}
+There is a primitive recursive bijection $\cNat^2\to\cNat$ with
+primitive recursive projections. Finite strings of natural numbers
+admit primitive recursive coding, length, reading with a default,
+replacement and concatenation. Bounded quantification and bounded
+first search preserve primitive recursiveness.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-01}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-StringCodes}\MGspot{proof.FND05-StringCodes}%
+\begin{proof}
+We use the finite iteration and record operations of
+FND04-C03-01. The following details fix the particular codes used
+here. Addition, multiplication and truncated subtraction follow
+by iterating successor, addition and predecessor, respectively,
+where predecessor returns the old counter in the successor clause.
+The zero test has initial value one and successor value zero.
+These give comparisons and a numerical conditional. To test all
+positions below $b$, accumulate the product of their truth values
+starting with one. Negating a universal test gives existential
+search. Starting with $b$, replace the accumulator by the current
+position at the first success, leaving it unchanged afterwards.
+The final value $b$ signals failure. Substitution permits bounds
+depending on the other arguments.
+
+Put $T(0)=0$, $T(j+1)=T(j)+j+1$ and
+$\prpair{x}{y}=T(x+y)+y$. The consecutive intervals
+$[T(j),T(j+1))$ have lengths $j+1$. Given $u$, find the first
+$j\le u$ with $u<T(j+1)$. Then $y=u-T(j)$ and $x=j-y$ are the
+two recovered coordinates, denoted by $\prj0(u),\prj1(u)$ in order.
+Both are at most $u$. A fixed tuple is coded by nesting pairs to
+the right with a singleton coded by its member. The empty tuple
+uses zero when its arity is understood.
+
+For variable length let zero denote the empty string and
+$1+\prpair{a}{v}$ the string with head $a$ and tail $v$. Read
+both components as zero on the empty string. A nonempty tail code
+is strictly smaller than the original code. Iterating the tail
+operation $i$ times and reading the head gives component $i$,
+numbered from zero, with default zero. The first empty tail occurs
+by step $u$ on code $u$, giving the length. For any primitive
+recursive list of entries indexed below a supplied length, iterate
+prepending in reverse order. Choosing the entries by comparison
+with the replacement position or with a cut between two strings
+gives replacement and concatenation. We leave a string unchanged
+under replacement outside its length. All loops have bounds set
+by the input data.
+\end{proof}
+
+Use the finite scheme codes of FND04-C03-01, recording the arity and
+adding tag five with the single child of arity one higher for search.
+Child codes decrease, so parsing with the code as depth bound and
+re-encoding tests validity. Induction recovers each original tree,
+including a primitive tree regarded as partial. Unpacking ignores the
+input in arity zero and is the identity in arity one.
+
+For comparison with unary partial-recursion codes using a different
+pairing, unpack and then push the arguments onto a stack starting
+at zero, pairing the old stack with the next entry. Compile in order
+of increasing subcode. A projection pops to its entry, composition
+strictly builds the stack of argument values, recursion takes the
+last entry as counter and supplies the old stack extended by the step
+number and previous result, and search begins at zero. These finite
+code operations are computable, and induction gives equality even
+on divergence. Conversely, use the primitive recursive bounded
+evaluator for unary codes (the fuel evaluator
+\texttt{Nat.Partrec.Code.evaln}). For a given arity build the packed input
+from the projections and search for the first pair of fuel and output
+at which this evaluator succeeds with that output. Return the second
+coordinate. Soundness and eventual success on convergent inputs give
+exactly the original partial value. The code and arity are inserted
+by finite syntax operations. Thus the usual unary-code characterization
+of partial computability (\texttt{Nat.Partrec.Code.exists\_code})
+applies also to these trees, and totality
+means a value on every tuple.
+
+
+For a fixed arity, unpack the input into its coordinates and
+repack in the target convention of FND04, D01. In the reverse
+direction do the same with the two conventions exchanged. The
+projection laws give back the tuple at each coordinate. Finite
+iteration of the primitive recursive projections and pairings
+therefore supplies both index translations, also at arity zero.
+
+
+\section{From numerical definitions to machine code}
+
+A register program is a finite list indexed from zero. There are
+registers $R_0,R_1,\ldots$ containing natural numbers. An instruction
+has one of the forms
+\[
+ \halt,\qquad \inc(r,i),\qquad \dec(r,i,j).
+\]
+The second adds one to $R_r$ and jumps to $i$. The third, on a
+positive value, subtracts one and jumps to $i$. On zero it leaves
+the register at zero and jumps to $j$. An absent instruction enters
+a permanent loop. Start at position zero with input in $R_0$ and
+zeros elsewhere. Halting returns $R_0$. A tuple input is packed by
+the fixed-arity convention above.
+
+\begin{result}{FND05-C01-02}{Registers and partial recursion}\MGspot{result.FND05-CompileBlocks}\MGspot{proof.FND05-CompileBlocks}
+The partial numerical functions of register programs are exactly
+the partial recursive functions. Both translations are effective
+and preserve the domain as well as the value.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-02}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RegisterMacros}\MGspot{proof.FND05-RegisterMacros}%
+\begin{proof}
+First allow separate input registers. An unconditional jump uses
+a decrement with equal targets on a reserved zero register. A
+clearing loop decrements until it sees zero. To transfer a counter
+into another one, increment the destination once per successful
+decrement. To copy, clear the destination and a temporary counter,
+increment both during the transfer, and then transfer the temporary
+back. Registers in these descriptions are distinct.
+
+Use the address immediately after a block for its exit. Adding a
+common offset to all jump targets embeds any finite block trace
+between a prefix of that length and an arbitrary suffix, with exactly
+the same step count, by induction on the trace. Thus exit traces
+concatenate. The same induction permits any change of an untouched
+register throughout the trace. In particular registers above the raw
+instruction-string code are fresh by the component bounds, and cells
+outside a block's declared live and scratch cells are preserved if
+the block uses only those cells. Loading by $n$ increments adds $n$.
+Instruction-wise relocation, concatenation and all these macro codes
+are primitive recursive by bounded tabulation.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BoundedRun}\MGspot{proof.FND05-BoundedRun}%
+Compile a numerical definition to a block which preserves the
+inputs, leaves the answer in a fresh register and returns its
+scratch registers to zero on exit. Basic functions use clearing,
+copying and incrementing. For composition compute the arguments in
+disjoint work areas, run the outer block on the results and clear
+the intermediate registers. For primitive recursion copy the
+recursion argument into a countdown register. Initialize the
+accumulator by the base block and a counter $i$ by zero. On each
+successful countdown decrement evaluate the step block on the
+preserved parameters, $i$ and the accumulator. Replace the latter
+by the new value, clear the temporary output and increment $i$.
+Induction identifies the accumulator after $i$ steps with the
+value at argument $i$. If a required block diverges the next step
+is never taken. For minimization run the test block on the
+successive counters starting at zero. A zero returns the counter.
+A positive result is cleared before incrementing the counter and
+repeating. This gives exactly the stipulated strict search.
+The blocks for the primitive recursive operations of
+\resref{FND05-C01-01} therefore unpack a single input into the
+separate registers. Transfer the final answer to $R_0$ after
+clearing it if needed. Allocation of fresh registers and relocation
+of jump addresses are finite list operations.
+
+Take disjoint output and work cells, allowing repeated input names.
+For tree code $q$ reserve $q(q+3)$ zero work cells consecutively
+above all inputs and the output. Indeed each child has code below
+$q$, and the difference from the preceding bound is $2q+2$ for
+$q>0$. At a node one needs at most the number of inner arguments
+(bounded by the code), or three cells for recursion, or one for
+copying or search, besides a reusable child area. Retain all argument
+values until the outer call finishes, then clear them. Induction
+therefore gives either an exit changing just the output, or arbitrarily
+long internal traces. For an invalid tree code return program number
+zero. In arity zero ignore the external input.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RegisterToExpr}\MGspot{proof.FND05-RegisterToExpr}%
+Conversely a fixed list uses only finitely many registers. Store
+their values up to the greatest one mentioned, including $R_0$,
+together with the instruction position and a tag for running,
+halted or permanently looping. By \resref{FND05-C01-01}, reading an
+instruction of this fixed list, testing a counter and updating a
+field are primitive recursive. Freeze the two terminal tags under
+further steps. Iterating this transition by primitive recursion
+produces the configuration after $s$ steps. Minimize over $s$ until
+the halted tag appears and read the output field. Missing targets
+never create a false witness. The recipe writes a numerical
+expression from a finite list, including the constants for that
+list, and so gives the other effective translation.
+\end{proof}
+
+Call the functions just identified \emph{partial computable} and
+the total ones \emph{computable}. All procedures below using
+bounded list operations and loops over successively larger stages
+can be implemented by the blocks in this proof. An unbounded loop
+gets a totality claim only with a termination argument.
+
+\begin{result}{FND05-C01-03}{Universal computation and normal form}
+There are primitive recursive functions $\boundedhalt(e,x,s)$
+and $\boundedout(e,x,s)$ giving the test for halting within $s$
+steps and the corresponding output, with default zero. For the
+numbering of programs below, universal partial evaluation has
+the form
+\[
+ \macode_e(x)\simeq \boundedout(e,x,\tau(e,x)),\qquad
+ \tau(e,x)\simeq\mu s\,\bigl[\,1-\boundedhalt(e,x,s)=0\,\bigr],
+\]
+where $\tau$ is undefined if the test never succeeds.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-03}%
+\begin{proof}
+Code instructions by zero for halt, $2\prpair r i+1$ for increment,
+and $2\prpair r{\prpair i j}+2$ for decrement. Every number
+$e=\prpair u v$ specifies the instruction string $u$ of
+\resref{FND05-C01-01}, with an ignored tag $v$. Write $\macode_e$
+for its unary partial function. Decoding parity and division by
+two use bounded search. Every register mentioned is at most $e$,
+so use a vector of length $e+1$, initialized by $x$ and zeros.
+The configuration also stores the current address and the three
+possible tags of \resref{FND05-C01-02}. Start with the running
+tag. In particular reading a halt instruction takes one step.
+First check the address against the program length, so that
+default zero for missing entries never acts as halt. Decode and
+apply the instruction otherwise. The record operations make this
+a single primitive recursive transition with parameter $e$.
+Induction on $s$ identifies the simulated execution, including
+unchanged halted configurations. Testing the tag and reading the
+first field on success gives the asserted functions. Successful
+tests stay successful with the same output. If all fail, the
+search diverges, even when the default field is zero. By
+\resref{FND05-C01-02} the evaluation expression itself has a
+register program.
+\end{proof}
+
+In particular the reverse translation can be made primitive recursive
+on the pair of arity and program number. Build the tuple term by
+successive pairing from the right (zero for no inputs), insert a
+numeral for the program in the fixed test and output schemes above,
+and apply search and composition. All syntax loops are bounded by
+the arity and numeral. Taking domains gives exactly the semidecidable
+predicates, and restricting to everywhere defined values gives the
+total computable functions.
+
+
+For instance, take a list with instructions
+$\dec(0,1,0)$ and $\halt$ in that order. On input zero it
+repeatedly takes the zero branch of instruction zero. On input
+one it reaches the halt instruction with $R_0=0$ and executes
+it on the second step. At time two the two output fields are
+both zero. The two halting bits are different. This distinction
+survives every subsequent simulation stage.
+
+\section{Tape simulation and a growth boundary}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Tape}\MGspot{proof.FND05-Tape}%
+Use a two-way infinite tape, a finite control, and distinguished
+blank and stroke symbols. A working transition writes a symbol,
+moves left or right or stays put and enters another state. A halt
+state has no transition. Initially the head is at the start of a
+run of $x$ strokes, and all other cells are blank. For $x=0$ use
+the blank tape. Read the output as the length of the run of
+strokes starting at the final head position and extending to the
+right. A nonstroke there gives zero. Arbitrary halting tapes thus
+have a determinate numerical meaning.
+
+Number the symbols blank, stroke, left marker, separator and right
+marker from zero in that order, and the motions left, right and stay
+likewise. Record the numbers $n,h$ of working and halting states,
+the initial state, then the five actions for each working state in
+order. Number working states first and encode an action as
+$15q+5d+a$ for next state, motion and written symbol. Read missing
+fields as zero, reject $n+h=0$, and otherwise reduce state numbers
+modulo $n+h$. Division with remainder recovers every genuine table.
+
+
+\begin{result}{FND05-C01-04}{Simulation on a single tape}
+A fixed finite alphabet with a blank, a stroke, a left marker, a
+separator and a right marker suffices for deterministic single-tape
+machines to compute exactly the register partial functions. There
+are effective translations preserving halting, output and divergence.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-04}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-TapeDecode}\MGspot{proof.FND05-TapeDecode}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-FieldShifts}\MGspot{proof.FND05-FieldShifts}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-TapeEncode}\MGspot{proof.FND05-TapeEncode}%
+\begin{proof}
+To simulate a tape in registers keep the control, the scanned symbol and
+two strings of symbols, nearest first, one on each side. Unstored
+cells are blank. To move right after writing $a$, push $a$ onto the
+left string and pop the new scanned symbol from the right string,
+taking a blank and leaving an empty string if necessary. Reflect
+this rule to move left. A stationary move changes just the scanned
+symbol and control. Store blanks explicitly when pushed. Starting
+from the unary input these updates are primitive recursive by
+\resref{FND05-C01-01}. At halt the run length is found by a scan
+bounded by one plus the stored right length. The right tail beyond
+that bound is blank. An induction on transitions and the register
+compilation of \resref{FND05-C01-02} give the first translation.
+
+For the reverse translation choose $k\ge1$ large enough for the
+registers used and store a single record
+\[
+ \triangleright\,1^{r_0}\#1^{r_1}\#\cdots\#1^{r_{k-1}}\,
+ \triangleleft .
+\]
+For $k=1$ there are no separators. Write the left marker one
+cell before the input and, at the first blank after the strokes,
+write $k-1$ separators and the right marker. Seek the left marker
+after each completed instruction. The current instruction and the
+number of separators still to be crossed are finite control
+information. The first symbol of a field tests emptiness.
+
+To increment, find the closing separator or right marker of the
+field. Replace it by a stroke, carrying the displaced symbol to
+the right. At each succeeding cell put down the carried symbol
+and take up its old contents, stopping just after depositing the
+right marker in a blank. For a positive decrement find the last
+stroke of the field. Fill the resulting hole by reading its right
+neighbor into the control, stepping back to write it and moving
+right again, now treating that neighbor as the hole. When the
+right marker has been copied, blank its old cell and return left.
+Each shift traverses a finite suffix exactly once in the direction
+of propagation. On a zero decrement simply select the zero target.
+A missing target goes to a stationary loop. To halt place the head
+immediately after the left marker. The output convention reads
+exactly $r_0$, including when the field is empty. These scans are
+finite-state instructions with loops on alphabet tests and fixed
+counts compiled into the states. They give an effective finite
+table. The record invariant holds at every simulated instruction,
+and each nonlooping simulation step takes finite time.
+\end{proof}
+
+For a quantitative variant let $L$ be the length between markers.
+Seek the selected field by counting its preceding separators. Insert
+or delete at its first stroke position instead of its last, since the
+strokes are identical. On insertion carry each displaced symbol one
+cell right through the right marker. On deletion read the next cell,
+move back to copy it and move right again, advancing to the next
+source until a blank is copied into the old marker position. Return
+to the left marker, using a separate exit for a zero decrement.
+The approach costs at most $L+1$ moves, the shift at most
+$3(L+2)$ including its turn, and the return at most $L+3$ including
+the exit. Thus the positive time is at most $5(L+2)$, regardless of
+exterior blank storage. The finite tables are primitive recursive
+in the program code by bounded listing of instructions, field counts,
+carry states and the five entries per state. At a missing address
+use a stationary loop. At an already halted boundary keep the
+configuration fixed. These conventions give a positive number of
+simulation steps even for a frozen register transition.
+
+
+The reverse simulation can take the machine code and any encoded
+current configuration as inputs. The transition lookup is a bounded
+scan of the table. A halted configuration is left fixed. To count
+output strokes one only needs to inspect the scanned cell and
+the explicitly stored right string, since the next untouched cell
+is blank. Thus the operations are uniform in the table as well as
+the configuration.
+
+
+The equivalence just established concerns specified mathematical
+models. Interpreting every informal algorithm as one of these
+programs is the separate Church--Turing thesis.
+
+\begin{result}{FND05-C01-05}{A total function outside primitive recursion}\MGspot{result.FND05-AckBound}\MGspot{proof.FND05-AckBound}
+Let $A_m(n)=\Ack(m,n)$, with
+\[
+ A_0(n)=n+1,\qquad A_{m+1}(0)=A_m(1),\qquad
+ A_{m+1}(n+1)=A_m(A_{m+1}(n)).
+\]
+Then $\Ack$ is total computable but not primitive recursive.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-05}%
+\begin{proof}
+The identity $A_{m+1}(n)=A_m^{\,n+1}(1)$, using iteration
+superscripts, defines total rows successively. Compute with a
+stack initially holding $m$ and a current number $n$. Pop $i$.
+If $i=0$ increment the current number. If $i>0$ and the current
+number is zero, set it to one and push $i-1$. Otherwise decrease
+the current number by one and push $i-1$ followed by $i$. Ordered
+induction first on $i$ and then on the argument proves that this
+call returns to the remaining stack with the value of $A_i$.
+The positive case first finishes the call with smaller argument
+and then the call at the lower row. Stop on the empty stack.
+This is a register algorithm by \resref{FND05-C01-01} and
+\resref{FND05-C01-02}.
+
+Every row is strictly increasing and exceeds its argument, by
+induction in the iteration identity. Since $A_m^n(1)\ge n+1$,
+$A_{m+1}(n)>A_m(n)$. Also $A_1(n)=n+2$ and $A_2(n)=2n+3$.
+We show that every primitive recursive $f$ is bounded by
+\[
+ A_j^{\,c}(M),\qquad M=\max(2,\vec x),\quad j\ge2,\quad c\ge1,
+\]
+with fixed $j,c$ depending on the expression. Basic functions
+have this bound. For composition take a common row by monotonicity,
+the largest inner iteration count, and add the outer count.
+For primitive recursion take common bounds for the base and step
+and set $M=\max(2,\vec x,n)$. Induction up to $n$ bounds the result
+by $A_j^{\,c(n+1)}(M)$, since each counter and fixed input is at
+most $M$. Choose $r$ with $2^r\ge2c+1$. Then
+$z=A_{j+1}^{\,r}(M)\ge(2c+1)M$, so
+\[
+ A_{j+1}(z)=A_j^{\,z+1}(1)\ge A_j^{\,c(n+1)}(M).
+\]
+Indeed the first $M$ iterations reach at least $M$ and at least
+$c(n+1)$ further iterations remain. This gives a fixed bound again.
+
+If the binary $\Ack$ had such a bound, take its first input to be
+$j+1$ and the second $n\ge\max(j+1,2c+2)$. The claimed estimate
+would give $A_{j+1}(n)\le A_j^c(n)$. But the first $n+1-c$
+iterations of $A_j$ starting at one reach at least
+$1+2(n+1-c)>n$. Strict increase through the remaining $c$
+iterations contradicts the estimate.
+\end{proof}
+
+\section{Specialization, fixed points and the choice of indices}
+
+Universal evaluation allows the program to be supplied as data.
+The operation going in the other direction will be equally useful.
+Given data today, we want to deliver a program that already
+contains them and that will accept the remaining input tomorrow.
+The production of the new program must terminate even when the
+program itself will diverge on every future input.
+
+\begin{result}{FND05-C01-06}{Parameterization and padding}
+There is a total computable $\freeze$ such that
+\[
+ \macode_{\freeze(e,a)}(x)\simeq\macode_e(\prpair a x).
+\]
+There is also a jointly injective total computable $\padding(e,b)$
+with $\macode_{\padding(e,b)}=\macode_e$. Both maps can be chosen
+primitive recursive for the displayed codes.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-06}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Acceptable}\MGspot{proof.FND05-Acceptable}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-UniformFamily}\MGspot{proof.FND05-UniformFamily}%
+\begin{proof}
+Use a fixed register block for pairing followed by the interpreter
+of \resref{FND05-C01-03} on the resulting data. Prefix instructions
+to put constants $a,e$ in two fresh registers by $a$ and $e$
+increments. Keep $x$ intact and supply the interpreter with the
+packed pair of $e$ and $\prpair a x$, clearing other registers.
+The blocks exist by \resref{FND05-C01-02}. Constructing the prefix,
+shifting the fixed block addresses and appending the blocks are
+primitive recursive operations of \resref{FND05-C01-01}. Use a
+zero tag. For padding set
+$\padding(\prpair u v,b)=\prpair u{\prpair v b}$. Both the old
+tag and $b$ can be read back, and execution never reads the tag.
+Repeated specialization fixes any given number of leading
+parameters.
+\end{proof}
+
+A numbering $(\psi_e)$ of all unary partial computable functions is
+\emph{acceptable} here if $(e,x)\mapsto\psi_e(x)$ is partial
+computable and there is a total computable specialization
+$\freeze_\psi$ satisfying the same parameter equation. The register
+numbering qualifies by \resref{FND05-C01-03} and
+\resref{FND05-C01-06}. Every uniform partial computable family
+$G(a,x)$ then has a total computable index map $a\mapsto e(a)$ in
+the numbering. Choose an index for its packed binary function and
+specialize. In particular we can translate program numbers from
+any one acceptable numbering to any other. There is no requirement
+that this first translation preserve distinct indices.
+
+\begin{result}{FND05-C01-07}{Parameterized self-reference}\MGspot{result.FND05-OracleFix}\MGspot{proof.FND05-OracleFix}
+For every acceptable $\psi$ and partial computable $F(a,i,x)$
+there is a total computable $p$ with
+$\psi_{p(a)}(x)\simeq F(a,p(a),x)$.
+More generally, given a computable finite length $k(a)$ and a
+partial computable $G(a,j,\vec i,x)$ there is a computable list
+$\vec p(a)$ of length $k(a)$ with
+\[
+ \psi_{p_j(a)}(x)\simeq G(a,j,\vec p(a),x)\qquad(j<k(a)).
+\]
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-07}%
+\begin{proof}
+For the first claim choose by specialization a computable $d(z,a)$
+giving an index for
+\[
+ x\longmapsto F\bigl(a,\psi_z(\prpair z a),x\bigr),
+\]
+with strict evaluation of the index argument. Only universal
+evaluation and the specialization property just verified for the
+standard numbering in \resref{FND05-C01-03} and
+\resref{FND05-C01-06} are needed of $\psi$.
+Choose $b$ with $\psi_b(\prpair z a)=d(z,a)$ and put
+$p(a)=d(b,a)$. The inner call on $\prpair b a$ is total and returns
+this very number, proving the first equation.
+
+Given $i,a$ form the string $L(i,a)$ with entries
+$\freeze_\psi(i,j)$ for $j<k(a)$ by the record construction
+of \resref{FND05-C01-01}, iterating the total specialization.
+Apply the first assertion to the prescription on packed inputs
+$\prpair j x$ given by $G(a,j,L(i,a),x)$. Its resulting index
+$p(a)$ computes that prescription with $i=p(a)$.
+The desired list is $L(p(a),a)$, by the defining equation of
+specialization. The construction also returns the empty list
+when $k(a)=0$.
+\end{proof}
+
+We record two observations for the oracle language used later.
+First, starting from primitive recursive maps
+and a query bit, allow strict composition, pairing and a loop whose
+output pair signals return on tag zero and repetition on any other
+tag. Strict recursion is generated by first evaluating the base and
+then looping on remaining count, parameter, step number and value.
+At zero return the value, otherwise evaluate the step, decrement
+the count and increment the step number. Induction proves the
+recursion equations. Search loops on parameter and candidate,
+returning the candidate on a zero test and incrementing otherwise.
+A blocked test blocks the loop, and infinite repetition has no value.
+
+Second, once the uniform interpreter and specialization have been
+established in \resref{FND05-C03-01}, write $s$ for the primitive
+recursive oracle specialization
+obtained by the same fixed prefix construction. Choose a fixed
+oracle program $b$ which on packed data $((z,e,a),x)$ computes
+$i=s(z,\langle z,e,a\rangle)$ and simulates program $e$ with
+the same oracle on $(a,i,x)$. Here triples are right nested.
+Then $p(e,a)=s(b,\langle b,e,a\rangle)$ is primitive recursive
+independently of the oracle and supplies precisely its own index
+in that simulation. With the graph of a total function $f$ as oracle
+one fixed program retrieves $f(i)$ by asking about $\prpair i j$
+for increasing $j$ starting at zero. Exactly one answer is positive.
+
+
+In choosing an index for a packed partial function here we use that
+the numbering covers all unary partial computable functions.
+Evaluation and specialization are then used to turn the chosen
+index into the required family.
+
+
+For example, if $f$ is a total computable transformation of
+indices, apply self-reference to $(i,x)\mapsto\psi_{f(i)}(x)$
+with a dummy parameter. We get $\psi_i=\psi_{f(i)}$.
+The numbers $i$ and $f(i)$ can differ, as they must when
+$f(i)=i+1$.
+
+\begin{result}{FND05-C01-08}{Rogers isomorphism}\MGspot{result.FND05-AvoidFinite}\MGspot{proof.FND05-AvoidFinite}
+Any two acceptable numberings of the unary partial computable
+functions are related by a computable permutation preserving
+their functions. Neither numbering can be injective as a map
+from indices to functions.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C01-08}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Matching}\MGspot{proof.FND05-Matching}%
+\begin{proof}
+Let $(\theta_e)$ be the source and $(\psi_e)$ the destination.
+Given a source index $e$ and a finite forbidden set $D$, we can
+translate $e$ to a $\psi$-index outside $D$. Indeed apply
+\resref{FND05-C01-07} with parameter $(e,D)$ and $|D|+1$ slots.
+The prescription in slot $j$ examines the list of its own
+indices. If all belong to $D$, it returns the constant $j$.
+Otherwise it simulates $\theta_e$ on its input. The first case
+would force two equal indices to compute different constants.
+In the second case every slot is correct and we can select the
+first outside $D$. This argument uses only the universal and
+parameter operations of \resref{FND05-C01-03} and
+\resref{FND05-C01-06} in the form required of acceptable
+numberings. Taking the already used outputs as $D$ at each step
+gives a total computable injection in each direction.
+
+Here is the matching argument, also useful for sets. Make two
+copies of $\cNat$, with directed edges from either side to the
+other given by the two injections. Each vertex has one outgoing
+and at most one incoming edge. A finite connected component of
+the underlying undirected graph is a directed cycle with equal
+numbers of vertices on the two sides. Indeed every forward orbit
+there eventually cycles, and each cycle vertex has already used
+its unique incoming edge. In an infinite component the forward
+orbit of every vertex has no repetition and visits both sides
+infinitely often.
+
+Build a finite matching at each stage, keeping paired vertices
+within the same component. Alternately start at the least unmatched
+vertex of the left and of the right side. Follow outgoing edges
+until reaching an unmatched vertex on the opposite side, then
+pair the two. In an infinite component only finitely many earlier
+pairs must be avoided. In a finite component the two remaining
+counts are equal and the orbit visits every vertex of the cycle.
+This proves termination at each stage. Every vertex eventually
+gets a partner by the least-unmatched rule. Running stages until
+a specified vertex is paired computes its partner, in either
+direction. Since an edge preserves the partial function, so does
+an entire component. The resulting bijection, read on the two
+copies of $\cNat$, is the required permutation. With identical
+numberings the forbidden-set construction already supplies
+arbitrarily many indices for every function.
+\end{proof}
+\endgroup

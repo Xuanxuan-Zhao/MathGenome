@@ -66,4 +66,6 @@ import MathGenome.AnalysisApproximationSpecialAsymptoticMicrolocalTransforms
 import MathGenome.PC2GeometryTransportA056
 import MathGenome.NotesSupplements057
 import MathGenome.Review057
+import MathGenome.OperatorAlgebrasStableHomotopyGeometricAnalysisTopology
+import MathGenome.PC2TopologyLogicD056
 /-! MathGenome v0.3.0: audited D05, D07 and D03 extensions over fixed Mathlib. -/

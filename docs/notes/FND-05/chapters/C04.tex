@@ -1,0 +1,674 @@
+\chapter{Information in a presentation}
+\begingroup
+\newcommand{\Kmod}{\mathbb N}
+\newcommand{\pbd}[2]{#1^{*}#2}
+\newcommand{\cdiag}{\mathrm{D}}
+\newcommand{\tpa}{\mathsf{PA}}
+\newcommand{\ciso}{\cong}
+\newcommand{\Mcode}[1]{\overline{#1}}
+
+The order of the natural numbers has no nonidentity automorphism.
+How hard can it be to recover the unique isomorphism between two
+copies of it? An order comparison answers one question at a time.
+Determining that there is \emph{nothing} between two points can
+require information about a computation that never stops. We will
+see this obstruction in a computable order, then turn the question
+around. When the structure itself lets us tell enough finite tuples
+apart, we can deliberately write an oracle into a presentation.
+
+\section{Diagrams and models}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Presentation}\MGspot{proof.FND05-Presentation}%
+A language here has a decidable set of symbol codes. The kind and
+finite arity of each symbol are computable, and equality is available.
+A presentation has a nonempty domain coded by distinct natural numbers.
+The domain is given, with its membership test. We work on all of
+$\Kmod$ when we vary a bijective enumeration. For a presentation $B$
+let $\cdiag(B)$ record which atomic sentences with additional names
+for the elements are true. A query has a yes or no answer. Giving
+the true atomic and negated atomic sentences is equivalent, since
+the syntax can be checked first. Use a fixed negative answer for
+ill-formed queries. The \emph{elementary diagram} allows arbitrary
+first-order formulas with named arguments. We call a presentation
+computable when its domain and atomic diagram are computable.
+
+\begin{result}{FND05-C04-01}{What an atomic diagram computes}
+On a decidable domain the atomic diagram and uniform access to the
+basic functions and relations compute each other. For an effective
+presentation by names with a decidable congruence, one can compute
+the domain of least representatives and the quotient operations and
+relations. All assertions hold relative to a common oracle.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-01}%
+\begin{proof}
+Encode terms and argument lists by the finite records of
+\resref{FND05-C01-01}. Compute from the leaves up, treating a
+constant as a nullary operation. A relation is tested on the
+resulting list, and equality is equality of domain codes. In the
+other direction, ask about a relation applied to names. For the
+value of a function on names, search the domain for a name $b$
+such that the corresponding equation with right side $b$ belongs
+to the diagram. Totality gives termination and equality gives
+uniqueness. These procedures use just the oracle calls of
+\resref{FND05-C03-01}.
+
+In the quotient version suppose the domain of names is decidable,
+the interpretations on names are computable, and equivalent arguments
+give equivalent values and identical relation answers. To reduce a
+name $a$, test names $b\leq a$ in increasing order until one
+equivalent to $a$ is found. The fixed points of reduction are the
+new domain. Reduce every function output and restrict every relation.
+This gives exactly the quotient because each class has one fixed
+point. Merely being able to enumerate equivalent pairs would leave
+the smaller rejected candidates unchecked.
+\end{proof}
+
+These are uniform oracle procedures even for a family of presentations
+with different oracles, provided the input procedures have common
+indices. Check membership, symbol kind and arity before searching
+for values and return a default on invalid operation inputs. Use
+a default also for reduction off the domain. On valid inputs the
+representative map is onto, its fibers are the equivalence classes,
+and reduction commutes with the operations and reflects relation
+truth. With an empty oracle the procedures are ordinary computations
+by answering every query negatively.
+
+
+\begin{result}{FND05-C04-02}{Effective completeness}\MGspot{result.FND05-HenkinDecisions}\MGspot{proof.FND05-HenkinDecisions}
+Suppose that a consistent theory $T$ in a computable language
+admits a decision procedure for $T\vdash\sigma$ on sentences.
+There is a model of $T$ on a finite initial segment or on $\Kmod$
+whose elementary diagram is decidable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-02}%
+\begin{proof}
+Introduce a computable infinite reserve of fresh constants. For any
+finite conjunction $p$ of sentences with such constants, replace just
+the distinct new constants occurring there by distinct fresh variables
+$\vec z$. By soundness and completeness in FND03-C02-01,
+\[
+ T\cup\{p\}\text{ is consistent}
+ \quad\Longleftrightarrow\quad T\nvdash\neg\exists\vec z\,p(\vec z).
+\]
+Indeed a realization of the existential closure supplies the new
+constants, and any interpretation of the constants supplies the
+tuple. This is a decision, uniform in $p$.
+
+Start with the empty conjunction. Visit every sentence in the larger
+language on a computable schedule. Add the sentence if consistent
+with the conjunction so far and $T$, and otherwise add its negation.
+Whenever the sentence being visited is existential and accepted,
+adjoin the corresponding instance with a fresh constant not yet
+used or occurring in that sentence. The same model with a witness
+assigned to that constant verifies consistency. Even an existential
+sentence that entered earlier as a consequence is processed in its
+own turn. No finite proof of a contradiction can use the union of
+the choices, since it would use just a finite stage. The union
+decides each sentence, hence contains all its consequences, including
+those of $T$. Its decision procedure simply runs to the given
+sentence's turn.
+
+Equivalently treat the free names of a formula as the added
+constants. Possibility in a model of $T$ under some assignment
+is exactly the test on its existential closure. Give malformed codes
+the negative answer. Any finite list of the resulting yes and no
+decisions is realized together in one model of $T$ with a common
+assignment, by taking a stage past their visits. Each accepted
+existential formula has a positive instance at a name by the
+witness step.
+
+
+Take the closed terms modulo provable equality in this completion.
+There are closed terms even if the original language has no constants.
+Relation truth and equality on terms are decidable, and function
+application is syntactic term formation. By \resref{FND05-C04-01}
+we obtain a decidable domain of representatives. The term-model
+truth argument of FND03-C02-01 applies here. In particular a true
+instance yields the existential sentence by logic, and a chosen
+existential sentence has its named witness. Thus a formula with
+parameters is tested by substituting the representative terms and
+running the completion procedure. Enumerating representatives in
+increasing order gives the claimed indexing. In the finite case
+we may fix the size as a number in the presentation. This last
+choice makes no claim to detect finiteness uniformly.
+\end{proof}
+
+\begin{result}{FND05-C04-03}{Two failures of decidability}\MGspot{result.FND05-NoComputableModel}\MGspot{proof.FND05-NoComputableModel}
+Some consistent computably enumerable theory in a computable language
+has no computable model. Some computable presentation has undecidable
+elementary diagram.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-03}%
+\begin{proof}
+Take the disjoint computably enumerable sets $A_0,A_1$ with no
+computable separator from \resref{FND05-C02-06}. Use a constant $d$
+and unary predicates $P_i$ for $i\in\Kmod$. Enumerate $P_i(d)$
+for $i\in A_0$ and $\neg P_i(d)$ for $i\in A_1$. The one-point
+structure with $P_i$ true exactly for $i\in A_0$ satisfies the
+axioms. Their deductive closure can also be enumerated by listing
+finite derivations from the growing finite axiom lists. In a
+computable model the test of $P_i(d)$ would separate the sets.
+
+For the second assertion use a single binary relation $R$ on
+$\Kmod$. Let $R(e,s)$ hold when $e$ lies in the stage $s$
+approximation to diagonal halting from \resref{FND05-C02-01}.
+The finite test gives a computable atomic diagram by
+\resref{FND05-C04-01}. The elementary queries
+$\exists y\,R(e,y)$ decide the set prohibited by
+\resref{FND05-C02-02}.
+\end{proof}
+
+\section{How much uniformity does an isomorphism require?}
+
+For a fixed computable $A$ on $\Kmod$, consider copies $B$ on the
+same domain. An isomorphism is computed as a total function. Given
+such a function, its inverse can be found by search. The three
+questions below differ in where the program can be chosen.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Computable categoricity.} For every computable $B$
+there exists a computable isomorphism $B\to A$.
+\item \emph{Relative computable categoricity.} For every $B$
+there exists an isomorphism $B\to A$ computable from $\cdiag(B)$.
+\item \emph{Uniform computable categoricity.} One program given
+$\cdiag(B)$ computes such an isomorphism for every $B$.
+\end{enumerate}
+The last implies the second, which implies the first. Versions
+using pairs of copies and the join of their diagrams follow by
+composition through $A$, and conversely by taking $A$ for one copy.
+Thus the relative version also says that for each oracle $X$ the
+$X$-computable copies are pairwise $X$-computably isomorphic. For
+a noncomputable $B$ use $X=\cdiag(B)$ for the converse.
+
+\begin{result}{FND05-C04-04}{Searching a back-and-forth system}
+Let an oracle enumerate a family of pairs of equal-length tuples in
+$B,A$ on $\Kmod$. Suppose the pairs agree on all atomic formulas and
+each pair admits a one-coordinate extension in the family for every
+choice of the new coordinate on either side. Given a pair in the
+family one can compute, in that oracle, an isomorphism extending it.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-04}%
+\begin{proof}
+Starting with the given pair, at even stage $2i$ put $i$ on the
+$B$ side. Enumerate from the beginning until a pair extending the
+current pair by one coordinate with that entry is printed. At stage
+$2i+1$ do the same on the $A$ side. This is sequential oracle search
+as in \resref{FND05-C03-01}. The extension hypotheses ensure success.
+Repetitions must agree by equality, and unequal entries stay unequal.
+The union is a bijection. Any finite list of arguments, including the
+value when testing a function, is present at some stage. Atomic
+agreement then preserves both truth and falsity of relations and
+all function values. The image of $i$ can be read by stage $2i$ and
+its preimage by $2i+1$.
+\end{proof}
+
+In particular the search program can be fixed before the signature
+or either structure is supplied. Its numerical input packs the
+enumeration index, the code of the initial list of pairs and the
+requested coordinate, in that order, pairing the first two first.
+The program needs the enumerated extension tests and the oracle,
+not a separate decision procedure for the full language.
+
+
+\begin{result}{FND05-C04-05}{Dense orders and the successor obstruction}\MGspot{result.FND05-UniformDLO}\MGspot{proof.FND05-UniformDLO}
+In the pure order language any two countable dense linear orders
+without endpoints on $\Kmod$ admit an isomorphism uniformly computable
+from their diagrams. The order of type $\omega$ fails computable
+categoricity. Its expansion by the successor function is computably
+categorical.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-05}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-InsertGaps}\MGspot{proof.FND05-InsertGaps}%
+\begin{proof}
+The interval analysis of FND03-C04-02 gives a back-and-forth family
+of pairs with the same weak order pattern. Namely, a repeated point
+is copied, and each new point goes into a specified gap or unbounded
+end interval. These patterns are decidable from the two diagrams.
+Apply \resref{FND05-C04-04} starting with the empty pair.
+
+Write $k_s$ for the $s$-th distinct number to appear in an enumeration
+of the diagonal halting set $K$. Such an enumeration can be produced
+by \resref{FND05-C02-01}, suppressing duplicates. Each search ends
+since $K$ is undecidable by \resref{FND05-C02-02}, hence infinite.
+Arrange the even numbers in their usual order and place $2s+1$
+strictly between $2k_s$ and $2k_s+2$. Thus $2n$ precedes $2s+1$
+exactly when $n\leq k_s$. Two odd entries are compared by their
+$k$-values. This is a computable order. Each gap holds at most
+one odd point, so every element has only finitely many predecessors.
+The infinite order has type $\omega$ by assigning each point its
+number of predecessors. But the two even points $2n,2n+2$ are
+adjacent exactly when $n\notin K$. A computable isomorphism with
+the usual order would decide adjacency.
+
+With the successor function given as a basic operation, fix the
+least element of a computable copy as a numerical constant. Its
+successive iterates give a computable bijection from the usual order.
+Choosing the first element here is a nonuniform step.
+\end{proof}
+
+\begin{result}{FND05-C04-06}{Transporting computable expansions}
+A computable $A$ on $\Kmod$ is computably categorical exactly when
+for every computable relation $R$ of finite arity on $A$ and every
+computable copy $B$ there is a computable $S$ on $B$ such that
+$(B,S)\ciso(A,R)$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-06}%
+\begin{proof}
+A computable isomorphism transports $R$ by substitution, giving the
+expanded diagram by \resref{FND05-C04-01}. Conversely take the
+binary $R=\{(n,n+1): n\in\Kmod\}$ in the external numbering of $A$.
+Pick an isomorphism of the expansions for the purpose of fixing
+the image $b$ of $0$ in $B$. Starting at $b$, search by $S$ for
+the unique successor, and repeat. By induction these values are
+exactly the images under the chosen isomorphism, now computed
+without access to that isomorphism.
+\end{proof}
+
+\section{From finite observations to definitions}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DenseClass}\MGspot{proof.FND05-DenseClass}%
+Let $M$ be countably infinite, with no computability assumption yet.
+Every bijection $g:\Kmod\to M$ gives a copy $\pbd gM$ by interpreting
+a tuple of indices according to its $g$-images. An injective tuple
+$p$ in $M$ determines the set $[p]$ of bijections beginning with $p$.
+Every such tuple has an extension to a bijection by continuing in any
+fixed enumeration and omitting used elements.
+
+\begin{result}{FND05-C04-07}{Density among enumerations}
+If countably many classes cover the bijections onto $M$, some
+class meets $[q]$ for every injective $q$ extending one fixed
+finite prefix $p$. Moreover a terminating computation on the
+diagram of $\pbd gM$ is witnessed by finitely many literals on
+a finite prefix of $g$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-07}%
+\begin{proof}
+If no class works, at stage $i$ extend the current prefix to one
+whose cylinder misses class $i$. Append the first unused element
+of a fixed enumeration. The union is then a bijection missing all
+classes. Even the choices of extensions can be made by their least
+codes in that enumeration, without any claim of effectiveness.
+
+By \resref{FND05-C03-01} a halting run uses only finitely many
+answers. For each valid atomic query about the pullback, replace
+the names for indices by variables for their images. Record the
+atom for a positive answer and its negation for a negative one,
+as permitted by \resref{FND05-C04-01}. Invalid queries have a
+fixed answer. Take a prefix long enough for every index used,
+including any indices in the input tuple that we wish to track.
+Require the prefix variables to be pairwise distinct. Every
+realization of these literals in $M$ gives a prefix all of whose
+extensions yield the same computation, by determinism.
+Conversely one can enumerate all potential finite witnesses for
+a fixed program and input, guessing finitely many answers,
+checking consistency on repeated queries and validity of the
+halting transcript. No test of realizability of the literals
+is needed in this enumeration.
+\end{proof}
+
+More generally request a finite list of input-output pairs and
+a minimum prefix length. Verify each transcript, compare repeated
+answers also across transcripts, reject affirmative answers to
+invalid queries and check all names against the common prefix
+length. All these tests are computable. For actual convergences
+take the maximum of the finitely many required lengths and the
+given minimum. Under a realizing assignment every extension of
+the prefix gives the same runs at every step, including the frozen
+states after halting.
+
+
+\begin{result}{FND05-C04-08}{Intrinsic enumeration}
+Let $R\subseteq M^k$. For every bijection $g$ suppose that
+$g^{-1}R$ is enumerable relative to $\cdiag(\pbd gM)$, with an
+index allowed to depend on $g$. This holds exactly when for some
+finite tuple $p$ of parameters there is a computably enumerable
+list of existential formulas $\theta_i(p,\vec x)$ such that
+\[
+ R(\vec a)\quad\Longleftrightarrow\quad
+ M\models\theta_i(p,\vec a)\text{ for some listed }i .
+\]
+A single operator working on all bijections corresponds exactly
+to a list without parameters.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-08}%
+\begin{proof}
+Given the list, hardwire the preimages of the parameters for the
+chosen copy. Dovetail the formulas and their witnesses, testing
+the quantifier-free matrices by the diagram. This enumerates the
+pullback, uniformly when the tuple is empty.
+
+For the converse view enumeration as a halting test by waiting
+for the specified output. Cover all bijections by the classes
+on which a particular program is correct for every tuple. Obtain
+$e,p$ from \resref{FND05-C04-07}, with $p$ empty if one operator
+always works. For each input $\vec n$ enumerate the finite
+witnesses to program $e$ accepting $\vec n$ as in that result,
+enlarging the length to include $p$ and all entries of $\vec n$.
+For a witness with literal conjunction $L$ on $\ell$ variables
+print the formula
+\[
+ \exists y_0\cdots y_{\ell-1}
+ \left(
+ L(\vec y)\ \land\ \vec y\upharpoonright |p|=p\
+ \land\ \bigwedge_{j<k} x_j=y_{n_j}
+ \right).
+\]
+Here $L$ includes distinctness. This is an effective syntactic
+list by the bounded simulation of \resref{FND05-C03-01}. If a
+formula holds, its witnessing prefix extends to a bijection on
+which $e$ is correct. Since acceptance persists, its designated
+tuple lies in $R$. Conversely choose any correct bijection over
+$p$. Every tuple in $R$ has preimages there, and the accepting
+run on those preimages provides a printed witness.
+\end{proof}
+
+The converse has in fact produced a restricted matrix consisting
+only of a diagram log, distinctness on an initial segment and
+identifications of parameter and argument positions. These matrices
+are particular quantifier-free matrices. In the other direction
+any additional quantifier-free condition can be checked by evaluating
+its atoms and Boolean operations during the witness search. The
+tuple codes in that search may be replaced by any effective
+fixed-arity presentation with computable inverse on its decidable
+range, by decoding and re-encoding printed tuples. This also covers
+the unique empty tuple.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-ScottSearch}\MGspot{proof.FND05-ScottSearch}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-ScottFamily}\MGspot{proof.FND05-ScottFamily}%
+An \emph{existential Scott family} over $p$ is a collection of
+finitary existential formulas with those parameters covering all
+finite tuples in their respective arities. Any two tuples satisfying
+the same member must be carried to each other by an automorphism
+fixing $p$ pointwise. An existential formula here may have a
+quantifier-free matrix with negated atoms. A computably enumerable
+family refers to the formula codes, using named positions for $p$.
+
+Here a single enumeration covers all arities. Include the arity in
+the code even for a variable not occurring in the formula. Keep
+parameter positions distinct from tuple positions by separate tags.
+
+
+\begin{result}{FND05-C04-09}{Scott families and uniformity}
+For a computable $A$ on $\Kmod$ the following are equivalent.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item $A$ is relatively computably categorical.
+\item For some finite $p$ in $A$, the expansion $(A,p)$ by
+constants is uniformly computably categorical.
+\item For some finite $p$, $A$ has a computably enumerable
+existential Scott family over $p$.
+\end{enumerate}
+Uniform computable categoricity of $A$ itself is equivalent to
+the family condition with empty $p$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-09}%
+\begin{proof}
+Given the family and an isomorphic copy $(B,p_B)$, enumerate
+pairs of tuples in the two structures satisfying a common member.
+Use the diagram of the named copy and the fixed computable $A$
+to test witnesses. Each enumerated pair extends to an isomorphism
+of the expansions. Indeed carry the first tuple across by any
+such isomorphism and use the Scott property in $A$ to adjust its
+image by an automorphism. Conversely every matched pair under an
+isomorphism is enumerated by coverage. Thus the empty pair is
+present and the system has both extension properties. The search
+of \resref{FND05-C04-04} is uniform. Given only an unnamed copy,
+the images $p_B$ can be chosen as finitely many indices depending
+on the copy. This gives the relative assertion.
+
+For clarity, a named diagram uniformly supplies the old diagram
+and the tuple of indices, by restricting queries and searching
+for the unique element equal to each constant. Conversely an
+unnamed diagram and that tuple decide the expanded diagram by
+replacing the constants with the indicated names. Hence passing
+the tuple as an extra program input gives the same uniformity.
+The expansion of the fixed computable structure is computable
+by this substitution. With no parameters both conversions use
+only the original diagram.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-ScottExtraction}\MGspot{proof.FND05-ScottExtraction}%
+Suppose now that the relative assertion holds. For each program
+$\Gamma$ let its class consist of the bijections $g:\Kmod\to A$
+for which $\Gamma^{\cdiag(\pbd gA)}$ is an isomorphism to $A$.
+These classes cover, so \resref{FND05-C04-07} gives a $\Gamma$
+whose class is dense above $p$. In the uniform case take the
+given operator and $p$ empty.
+
+Run the finite witness enumeration of \resref{FND05-C04-07} for
+this $\Gamma$, now requesting simultaneous convergence on the first
+$|p|$ positions \emph{and} on any chosen tuple $\vec n$ of positions.
+For each combined transcript use an existential formula asserting
+that a tuple of distinct witnesses realizing its literals begins
+with $p$ and has the given free variables at positions $\vec n$.
+The list is computably enumerable since $p$ is referred to by
+its parameter positions. A bijection in the class extending $p$
+makes the operator total and ensures coverage of every tuple.
+If $\vec a,\vec b$ satisfy the same printed formula, extend their
+two witnessing prefixes to bijections $g,h$ in the class. Denote
+the corresponding computed isomorphisms by $G,H$. Then $Gg^{-1}$
+and $Hh^{-1}$ are automorphisms of $A$. They send $(p,\vec a)$
+and $(p,\vec b)$ respectively to the same tuple of transcript
+outputs. Thus $(Hh^{-1})^{-1}Gg^{-1}$ fixes $p$ and sends
+$\vec a$ to $\vec b$. Including the parameter positions among
+the computations is precisely what ensures pointwise fixation.
+\end{proof}
+
+\section{Coding a set into a copy}
+
+The degree spectrum here is the set of Turing degrees of the atomic
+diagrams of copies on all of $\Kmod$, with genuine equality. If
+one allowed a variable subset of $\Kmod$ as domain, even an empty
+language could carry an arbitrary set in its domain codes.
+
+Indeed, for $X\subseteq\Kmod$ take all even numbers and the
+numbers $2n+1$ for $n\in X$. The resulting pure set is countably
+infinite by increasing enumeration, with no effectiveness asserted.
+Every permutation of the full pure set is an automorphism. On
+the variable domain, the query that name $k$ equals itself is
+answered positively exactly for a domain member, since invalid
+names give a negative answer. Conversely the domain test and
+numerical equality decide the entire atomic diagram. Membership
+at odd positions recovers $X$, while parity and one query to
+$X$ decide the domain. All these reductions use fixed programs
+independent of $X$.
+
+
+\begin{result}{FND05-C04-10}{Knight's spectrum theorem}\MGspot{result.FND05-KnightCoding}\MGspot{proof.FND05-KnightCoding}
+Let $M$ be countably infinite. Suppose that for every finite tuple
+there is a permutation fixing the tuple pointwise that is not an
+automorphism. Then for every $X$ computing a copy of $M$, there is
+a copy with diagram of exactly the degree of $X$. If this hypothesis
+fails, all copies on $\Kmod$ are computably isomorphic and have just
+one diagram degree.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-10}%
+\begin{proof}
+Identify $M$ with the given $X$-computable copy. For a tuple $u$
+of length $m$, let $d(u)$ be a binary word of length $m$.
+Use a fixed effective list of atomic formulas with variables among
+$x_0,x_1,\ldots$ (including equalities). For the first $m$ formulas
+record truth on $u$, using a fixed dummy bit if any required index
+is outside $m$. A formula distinguishing two tuples therefore
+appears once both tuples are extended sufficiently far. These
+finite words can be calculated with the basic diagram procedures
+of \resref{FND05-C04-01}.
+
+Extend a finite injective prefix $p$ of our desired enumeration.
+There exist two injective tuples $a,b$ of the same positive length,
+disjoint from $p$ and each other, with
+$d(p^\frown a)\ne d(p^\frown b)$. To see this, use a nonautomorphism
+permutation fixing $p$. Some atomic fact changes, using an equation
+with the output if a function is not preserved. List its distinct
+arguments outside $p$ in one tuple and their images in the other.
+Pad the first tuple with new points and the second with their
+images until the distinguishing test occurs. If the two tuples
+overlap, a third fresh tuple of their length has a different word
+from at least one of them. This proves existence, so a search with
+$X$ terminates. Truncate the pair to the first common length $h$
+at which the words differ. Rename to make the first word smaller
+in lexicographic order.
+
+At stage $s$ append the alternating list
+$a_0,b_0,\ldots,a_{h-1},b_{h-1}$ for bit $X(s)=0$, reversing
+each pair for bit $1$. Append also the least unused point. Starting
+empty, this gives an $X$-computable bijection $g$, since the extra
+point ensures surjectivity. The pullback diagram is computable
+from $X$ by finite calls as in \resref{FND05-C03-01}.
+
+The decoder starts at prefix length $k=0$. In the new presentation
+compare the words on its first $k$ indices followed respectively
+by the first $j$ even and odd offsets starting at $k$, for
+$j=1,2,\ldots$. The first inequality occurs at $j=h$, by the
+truncation. Its direction gives the bit. Replace $k$ by $k+2h+1$
+and repeat. The decoder used only the new diagram.
+
+In the remaining case choose a finite tuple $p$ in the first
+copy whose pointwise stabilizer consists of automorphisms, and
+fix its image under some isomorphism to a second copy. Map this
+tuple accordingly and match the two complements in increasing
+numerical order. This bijection is computable using the two
+finite tuples. Composing with the inverse of the chosen
+isomorphism gives a permutation fixing $p$, so the bijection is
+itself an isomorphism. It transfers each diagram to the other.
+\end{proof}
+
+\section{Arithmetic seen through a single operation}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-NonstandardSeparator}\MGspot{proof.FND05-NonstandardSeparator}%
+In this section the presentation has domain $\Kmod$, but the number
+used to name a point need not be the value of the corresponding
+numeral. Write $\Mcode n$ for the element represented internally
+by the $n$-th numeral. Arithmetic in the model is that of
+first-order Peano arithmetic with induction for all arithmetical
+formulas with parameters, as in FND04-C03-01.
+
+\begin{result}{FND05-C04-11}{Two obstructions in nonstandard arithmetic}
+In a nonstandard model of $\tpa$ on $\Kmod$, addition is
+noncomputable. Multiplication is also noncomputable, even when
+considered on its own.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C04-11}%
+\begin{proof}
+We will code a set by divisibility tests and give a different
+algorithm for reading those tests from each operation. Take
+$A_i=\{n:\varphi_n(n)=i\}$ for $i=0,1$ from
+\resref{FND05-C02-06}. Bounded simulation in \resref{FND05-C01-03}
+and the arithmetization in FND04-C03-01 give a single-valued
+partial graph in the standard naturals with an existential bounded
+matrix presentation (include the finite evaluation certificate).
+By FND04-C03-02 there is a formula $G$ representing it with
+provable uniqueness at each convergent standard input, already
+in Robinson arithmetic. Consequently in our model
+\[
+ n\in A_0\ \Longrightarrow\ G(\Mcode n,0),\qquad
+ n\in A_1\ \Longrightarrow\ \neg G(\Mcode n,0).
+\]
+This uses no assertion of correctness for nonstandard time bounds.
+
+In the model choose a nonstandard $b$. It exceeds every standard
+numeral, since by finite iteration of the predecessor property
+the elements below a fixed numeral are exactly the earlier
+numerals. Use the primitive recursive sequence
+\[
+ m_0=2,\qquad m_{j+1}=1+\prod_{i\le j} m_i .
+\]
+Its defining equations, finite products, division with remainder,
+cancellation and the coprime inverse calculation are available
+inside $\tpa$ by FND04-C03-01. Induction makes $m_i>1$, and
+$m_j$ has residue $1$ modulo $m_i$ whenever $i<j$. Thus these
+moduli are pairwise coprime in the model. There is an element $u$
+satisfying, for every $i<b$,
+\[
+ u\equiv
+ \begin{cases}0&\text{if }G(i,0),\\1&\text{otherwise}\end{cases}
+ \pmod {m_i}.
+\]
+Indeed, induct on the number of congruences already met. At the
+next modulus, add a multiple of the product of preceding moduli
+to attain the prescribed residue. This product is invertible
+modulo the next modulus since it has residue $-1$ there (the
+empty product is $1$). The induction formula can contain $G$.
+This argument works at the internal length $b$.
+
+More explicitly, for any arithmetic formula in place of $G(i,0)$
+use the internal sequence coding of FND04-C03-01 to keep the
+table $P_0=1$, $P_{i+1}=P_i(P_i+1)$ through the current length.
+The new modulus is $P_i+1$. Induction preserves positivity of the
+final product and divisibility of that product by every earlier
+modulus. If the old solution is $v$ and the next desired residue
+is $a$, add $P_i$ times the residue of $v+1+P_i-a$ modulo $P_i+1$.
+Here $a$ is zero or one, so subtraction is legitimate. This
+preserves the old residues and gives $a$ at the new modulus.
+Induction with parameters thus proves the existence of the coded
+table and a simultaneous solution for every internal length.
+The same recurrence externally is primitive recursive.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-AdditionReader}\MGspot{proof.FND05-AdditionReader}%
+For a standard $n$, the internal $m_{\Mcode n}$ is the numeral
+of the externally computable positive integer $m_n$. Thus
+$\{n:\Mcode{m_n}\mid u\}$ separates $A_0,A_1$. Put $m=m_n$.
+We show how to test this divisibility under either computability
+hypothesis.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PowerFactors}\MGspot{proof.FND05-PowerFactors}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-MultiplicationReader}\MGspot{proof.FND05-MultiplicationReader}%
+\paragraph{Using addition.}
+Fix the external names for $0,1,u$. For every element $q$,
+enumerated by its domain code, and every $r<m$ test
+\[
+ u=\underbrace{q+\cdots+q}_{m\ \text{terms}}+\Mcode r .
+\]
+The fixed numeral $\Mcode r$ is computed by repeated addition of
+$1$. Internal division guarantees success with a remainder below
+$\Mcode m$, necessarily standard. Uniqueness makes the divisibility
+test positive exactly when the first successful $r$ is zero.
+
+This works for any fixed $u$ and any computable sequence of positive
+moduli. Search in increasing order of pair codes for $(q,r)$,
+rejecting $r\ge m$. Thus even the least successful code is a
+total computable function of the input index.
+
+
+\paragraph{Using multiplication.}
+Fix just the names for $1,2$ and $c=2^u$. The last is a single
+constant of this presentation. Computing the function $u\mapsto
+2^u$ externally is unnecessary. Search all element codes $y$ and
+$r<m$ for
+\[
+ c=y^m\,2^r .
+\]
+Both exponents in the search are standard, so products suffice.
+Writing $u=\Mcode m q+\Mcode r$ internally gives a solution
+$y=2^q$ by the exponent laws, obtained by induction from the
+primitive recursive equations.
+
+For soundness of the search, $\tpa$ proves that if $vw=2^t$ then
+$v$ is a power of $2$. Induct on $t$ with both factors arbitrary.
+For zero both factors are $1$. At the successor step at least one
+factor is even, since multiplying two numbers of remainder $1$
+modulo $2$ gives an odd number. Cancel one $2$ and apply the
+hypothesis to the halved factorization. Restore that $2$ if $v$
+was halved. Since $m>0$, a successful $y$ divides $c$, hence
+$y=2^z$ internally. Strict increase of $2^t$, by induction and
+positivity, implies $u=\Mcode m z+\Mcode r$. Again the remainder
+gives the correct decision. Both algorithms contradict inseparability.
+
+In these arguments the primitive recursive power graph of
+FND04-C03-01 supplies a single arithmetic formula. In $\tpa$,
+induction on $j$ from the base and successor equations proves
+$x^{i+j}=x^i x^j$ and $(x^i)^j=x^{ij}$ for arbitrary internal
+arguments, using the sum law in the second induction. The same
+fixed name $c$ therefore works for every computable sequence of
+positive moduli. Searching pairs of codes produces a total computable
+choice of a successful pair for each index, and the factor argument
+applies to every successful pair.
+
+\end{proof}
+
+The distinction in this last argument is between constructing
+one object inside a model and computing that construction from
+the outside. The proof needs one fixed name for the encoded
+object. It would be a different assertion to ask for a uniform
+procedure producing that name from an arbitrary presentation.
+\endgroup

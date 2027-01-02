@@ -1,0 +1,444 @@
+\chapter{Trees, definitions and effective separation}
+\begingroup
+\newcommand{\BN}{\mathcal N}
+\newcommand{\anl}{\Sigma^1_1}
+\newcommand{\coa}{\Pi^1_1}
+\newcommand{\ddc}{\Delta^1_1}
+\newcommand{\wck}{\omega_1^{\mathrm{CK}}}
+\newcommand{\wo}{\mathrm{WO}}
+\newcommand{\Hyp}{\mathrm{HYP}}
+What can replace a search through a finite list when the witness is
+an infinite sequence? We record what a finite piece of a witness
+has already settled. The resulting tree also measures how hard it is
+to rule out every witness.
+
+\section{Witnesses and orders}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-KBOrder}\MGspot{proof.FND05-KBOrder}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Lightface}\MGspot{proof.FND05-Lightface}%
+Write $\BN=\mathbb N^{\mathbb N}$ with cylinders $[u]$ consisting of
+extensions of the finite string $u$. A real here means a member of
+$\BN$. Use \resref{FND05-C01-01} for finite strings and pairing, and
+interleave coordinates for finite products. A number coordinate may
+be read at once, or put first in a sequence. A tree is a prefix-closed
+set of finite strings, possibly empty. Its body $[T]$ consists of
+infinite paths. A tree on several coordinates reads them at equal
+lengths. Recursive means decidable by a program. A tree is well founded
+when it has no path. This is equivalent to well-foundedness for recursion
+from longer nodes to shorter ones. Indeed a set with no terminal
+member yields a path by repeatedly taking the least-coded proper
+extension in the set.
+
+For $m$ numbers and $r$ reals put the numbers first and put
+digit $i$ of column $j<r$ at $m+ir+j$. With no real columns fill
+the tail with zeros and record a finite sequence of empty rows
+by its length. For $r>0$ quotient and remainder invert this
+packing. Grouping a finite string into complete rows and flattening
+again discards exactly its last incomplete row. These are primitive
+recursive operations. A tree can be read serially by testing the
+complete rows, or synchronously by testing the flattened prefix.
+For positive width these prescriptions preserve paths since the
+complete row lengths are cofinal. Fixing a number header simply
+takes the section of strings whose concatenation after the header
+is in the original tree. Prefix closure handles the shorter tests.
+
+
+An arithmetic predicate uses number quantifiers and recursive tests
+with access to the displayed reals. The lightface class $\anl$ consists
+of $\exists y\in\BN\, R(x,y)$ with $R$ arithmetic and no unlisted real
+parameters. Its dual is $\coa$, their intersection $\ddc$. All these
+constructions relativize to a fixed oracle $z$ by giving each program
+that oracle and including it in each base join.
+
+\begin{result}{FND05-C05-01}{From formulas to trees}\MGspot{result.FND05-TreeNormalForm}\MGspot{proof.FND05-TreeNormalForm}
+The lightface analytic predicates, those of class $\anl$, are precisely
+projections of recursive trees. The conversion is uniform in formulas
+and displayed parameters. There are universal predicates $U(e,x)$ in
+the same class for each indicated input space.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-01}%
+\begin{proof}
+Move number quantifiers to the front by renaming variables and moving
+each quantifier past connectives in which its variable is absent,
+dualizing across negation. For each existential number quantifier record
+a function of the preceding universal choices. When the assertion holds,
+take successively the least number leaving the remaining assertion
+true. Conversely such choices answer every universal tuple. Put these
+functions and $y$ in columns of one real $w$. Now a fixed oracle test
+must accept every input $i$ coding a universal tuple.
+
+Give $w$ a separate clock column bounding each test, which the test
+itself does not read. At length $s$ examine $i<s$ whose clock entry is
+visible. Simulate for the smaller of $s$ and that bound, deferring a
+query outside the prefix. Reject a visible rejection or a failure to
+accept by a fully tested deadline. Check all shorter levels as well.
+This is primitive recursive on finite data by bounded simulation
+in \resref{FND05-C03-01}. Every false deadline is exposed at a finite
+level since a bounded run has finitely many queries. Actual accepting
+times supply clocks in the other direction. Real oracles can be read
+through their graphs by searching for the unique positive answer.
+The same bounded construction with the test number $e$ as data works
+even for partial tests and gives the universal family. A path condition
+itself uses just a universal number quantifier over a recursive test.
+\end{proof}
+
+More explicitly compile a test and its negation together. For a
+recursive atom run its decision program and check the requested
+bit. Negation swaps the two codes. For conjunction combine both
+positive tests by separate witness columns and a challenge selecting
+a side. The negative test selects one failing side by a witness
+digit. For an existential number use a witness digit and the
+remaining positive witness. Its negative uses a column for every
+number, testing the column selected by the challenge together with
+the remaining challenge data. Countable choice as below justifies
+assembling the columns. Each rule uses a fixed template with the
+child codes and required arity supplied by specialization, so a
+single primitive recursive map on tagged rule data implements them.
+Pair the extra real, witness and clock digits row by row for one
+projected real. Conversely specializing a fixed routine that reads
+a requested number of rows and calls a tree decider gives a
+primitive recursive transformation of the decider index.
+
+
+Existential real witnesses may be paired. A sequence of witnesses
+may be assembled by countable choice (FND02-C04-02). Thus analytic
+predicates are closed under uniform number quantification of either
+kind, finite intersections and unions, and projection. Duality gives
+both number closures for coanalytic predicates. Recursive preimages
+preserve both classes by substitution of the arithmetic computation
+graph. A c.e. union of cylinders is called effectively open. It and
+its complement have arithmetic tests.
+
+Indeed at stage $s$ simulate the stream on all arguments up to $s$
+for $s$ steps and test whether any printed string is an initial
+segment of the given real. This is a recursive test relative to
+the base and input. Membership is success at some stage and
+nonmembership is failure at every stage, by the stream and domain
+conversions of \resref{FND05-C02-01} and \resref{FND05-C03-02}.
+
+
+\begin{result}{FND05-C05-02}{Completeness of well-foundedness}
+For a uniformly primitive recursive family of trees on natural numbers,
+the index set of well-founded members can be $\coa$-complete under
+computable many-one maps. The set $\wo$ of real codes of countable
+well-orders is $\coa$-complete under computable transformations of
+names. The analytic and coanalytic classes differ.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-02}%
+\begin{proof}
+Code the field $D\subseteq\mathbb N$ and its strict order by bits.
+Require a linear order on the field, false off it. Besides these
+arithmetic checks require absence of an infinite descending sequence.
+A subset without least element would give such a sequence by successive
+least natural codes. Thus $\wo$ and absence of a tree path are coanalytic.
+Apply \resref{FND05-C05-01} to the complement of any coanalytic
+predicate. Pair the test index and integer input in the universal
+tree family. The tree is well founded exactly on the proposed set.
+For a real input $x$, the tree of witness prefixes at $x$ has each
+bit computable from a finite prefix of $x$.
+
+Order its nodes by putting every proper extension before its prefix and
+otherwise using the first unequal digits in natural order. This
+Kleene--Brouwer order is linear by lexicographic comparison with
+an end marker greater than every digit. A path descends. Conversely
+in an infinite descent remove a possible occurrence of the root.
+First digits stabilize by nonincrease. Discard the possible single
+occurrence of that one-digit prefix, and repeat within its cone.
+The stable prefixes give a path. This computable transformation
+therefore detects well-foundedness. Take order types as in FND02-C02-01.
+
+Finally $\{e:\neg U(e,e)\}$ for the universal integer predicate
+is coanalytic and cannot equal any analytic section $U(d,\cdot)$,
+by substitution of $d$. The obstruction transfers to $\BN$ by taking
+the first digit and the computable section $n\mapsto(n,0,\ldots)$.
+\end{proof}
+
+For instance use bit $\langle 0,i\rangle$ for field membership
+and $\langle i+1,j\rangle$ for the strict relation. Splitting the
+pair inverts this naming in both directions. From any oracle for
+a set of node codes one can uniformly answer the field and
+Kleene--Brouwer comparison queries by decoding the two words and
+checking membership. To extend a supported linear order to all
+numbers put the omitted numbers last in natural order. This too
+is uniform in the name. A descent either stays forever in that
+last part, which is impossible, or eventually descends in the
+original field. Hence the extension preserves well-foundedness.
+
+
+For the index reduction the input integer is written into a fixed
+tree-test template. Pairing with a fixed program index and this
+specialization of code are primitive recursive. In the relative
+case the same index transformation works, but the test of a node
+may query the parameter. Only in the unrelativized family do we
+assert primitive recursive membership jointly in index and node.
+
+
+A recursive ordinal is the type of a recursive well-order on a
+recursive subset of $\mathbb N$. These types form an initial segment
+because any proper initial segment of a well-order is specified by one
+element. Adjoining a greatest point shows there is no largest type.
+Their supremum $\wck$ is countable by countability of programs and
+countable choice. Write $\omega_1^x$ for the analogous bound using $x$.
+
+\begin{result}{FND05-C05-03}{Effective boundedness}
+Every lightface analytic $A\subseteq\wo$ has all its order types
+strictly below one recursive ordinal. This holds relatively as well.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-03}%
+\begin{proof}
+Use a witnessing tree $T$ by \resref{FND05-C05-01}. Form a tree
+of lists of triples $(u_i,v_i,d_i)$. The pairs lie in $T$,
+strictly extending their predecessors, and the order information
+in $u_i$ verifies that $d_i$ belongs to the field and, for $i>0$,
+is below $d_{i-1}$. Require the relevant bits actually to be visible.
+This recursive tree has no path, since one would supply both an
+order in $A$ and a descent. By \resref{FND05-C05-02} its
+Kleene--Brouwer order has recursive type $\gamma$.
+Fix a witness for one order in $A$. Along that witness every element
+may occur first and every smaller element may be appended by taking
+long enough prefixes. The position of any such node ending in $d$
+is at least the position of $d$ in the given order, by induction
+using the earlier positions of its extensions (FND02-C02-01).
+Thus the root position bounds the given order type and is below $\gamma$.
+\end{proof}
+
+\section{Compiling a separator}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BorelSyntax}\MGspot{proof.FND05-BorelSyntax}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BorelTruth}\MGspot{proof.FND05-BorelTruth}%
+A recursive Borel code is a recursive well-founded tree with recursive
+labels for countable unions, intersections and basic clopen tests
+(cylinders, their complements and constants). Empty unions are false
+and empty intersections true. Complement interchanges the operations
+and complements the leaves.
+
+Require a root, and allow children only at operation nodes. Labels
+need be computed only on nodes. Use paired tags for union and
+intersection, truth and falsity, and each cylinder and its complement.
+Flipping each tag preserves validity. If the true nodes form a
+subset $A$ of the tree, taking its complement within the tree
+satisfies the dual rules, by the quantifier laws also at empty
+operations.
+
+
+\begin{result}{FND05-C05-04}{Separation and the Suslin--Kleene theorem}\MGspot{result.FND05-BorelSeparator}\MGspot{proof.FND05-BorelSeparator}
+Disjoint lightface analytic sets have a separator containing the first
+and missing the second. Its recursive Borel code is uniform in their
+tree indices. Sets with recursive Borel codes are precisely $\ddc$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-04}%
+\begin{proof}
+Let $T,S$ represent the sets by \resref{FND05-C05-01}. Adjoin roots
+if necessary. For $(u,v)\in T$, $(u,w)\in S$ at equal lengths seek
+a separator $B_{uvw}$ of the projections through these nodes. Use
+\[
+ B_{uvw}=\bigcup_{(a,i):\, (ua,vi)\in T}
+ \left([ua]\cap
+ \bigcap_{j:\, (ua,wj)\in S} B_{ua,vi,wj}\right).
+\]
+The synchronous tree has no path, since one would give simultaneous
+witnesses at a common input. Inserting finitely many operation levels
+per step leaves it well founded. Addresses and labels are checked from
+the root by finite tests, without testing well-foundedness.
+
+These address tests and the label calculation, with a constant
+default outside the tree, are total even without the disjointness
+promise. Specializing their fixed programs to the two tree indices
+gives primitive recursive transformations by \resref{FND05-C03-01}.
+Only validity as a well-founded separator needs disjointness.
+
+By well-founded induction (FND01-C04-03) a path in the first tree
+supplies a disjunct surviving every second-tree extension. A path
+in the second defeats every disjunct with the correct digit by its
+actual next witness digit, and every other disjunct by the cylinder test.
+
+For fixed input a truth assignment to all nodes exists uniquely by
+well-founded recursion. Its correctness is arithmetic even at countable
+unions. Existence of an assignment with root true or with root false
+gives the two analytic definitions. Conversely separate a $\ddc$ set
+from its analytic complement. The separator must equal the set.
+\end{proof}
+
+\begin{result}{FND05-C05-05}{Transfinite jumps and hyperarithmetic sets}\MGspot{result.FND05-JumpHierarchy}\MGspot{proof.FND05-JumpHierarchy}
+A set of natural numbers is $\ddc$ exactly when it is computable from
+the join of a jump hierarchy along some recursive well-order.
+For a real apply this assertion to its graph.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-05}%
+\begin{proof}
+For a recursive well-order $L$ put
+\[
+ H_a=(\bigoplus_{b<_L a} H_b)',\qquad H=\bigoplus_{a\in L}H_a .
+\]
+Unused columns are zero. Existence and uniqueness follow from
+FND02-C02-02. Satisfaction of these equations is arithmetic by
+\resref{FND05-C03-01}. A set decided by $H$ is analytic by asking for
+a hierarchy satisfying the equations and a positive computation.
+The same description works for a negative computation. Here the order
+is fixed and known to be well founded.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-HierarchyEvaluator}\MGspot{proof.FND05-HierarchyEvaluator}%
+Conversely, for integer sets first take the preimage under the
+first-digit map and evaluate on $(n,0,0,\ldots)$. For reals the
+graph test and the value search of \resref{FND05-C03-01} give
+primitive recursive conversions of indices.
+For such a set of reals order a code from
+\resref{FND05-C05-04} by its recursive Kleene--Brouwer order
+from \resref{FND05-C05-02}.
+All children precede their parent. At a union node $a$ a search
+with the earlier join as oracle looks for a true child by interleaving
+evaluations.
+The success of this search is decided by $H_a$ using
+\resref{FND05-C03-02}. For an intersection search for a false child
+and negate. In the relative case a node's jump computes the earlier join
+and hence the base by \resref{FND05-C03-02}. Thus even the
+node and label tests are available from this single column.
+A leaf needs no child query. To ensure uniformity, make an ordinary
+program produce from a node and input the text of a one-column evaluator.
+That text asks the halting question for the indicated search. The
+search calls this producer on each child and runs its evaluator with
+the child column extracted from the earlier join.
+Apply \resref{FND05-C01-07} to the producer, which merely writes program
+text with its own index inserted and never waits for any child during
+production. Induction along $L$ proves totality and correctness on the
+specified columns. The root gives the reduction.
+The producer can be chosen primitive recursive on node code and
+integer input, since with its own fixed index as a constant it
+merely specializes a fixed interpreter template. In particular
+the evaluator reads labels at run time.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{proof}
+
+\section{How difficult can every path be?}
+
+Call a real hyperarithmetic when its graph satisfies the preceding
+characterization.
+
+\begin{result}{FND05-C05-06}{A tree without hyperarithmetic branches}\MGspot{result.FND05-HypClass}\MGspot{proof.FND05-HypClass}
+The class $\Hyp$ of hyperarithmetic reals is coanalytic. Some recursive
+tree on $\mathbb N$ has paths but has no hyperarithmetic path.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-06}%
+\begin{proof}
+By \resref{FND05-C05-05} one can ask for two integer indices, one
+computing a total code in $\wo$ and one which on \emph{every} hierarchy
+for it computes the given real. Totality of the order code is arithmetic.
+The well-order test is coanalytic by \resref{FND05-C05-02}, and the
+universal hierarchy clause has an arithmetic matrix. Number quantifiers
+preserve this class by \resref{FND05-C05-01}. Each successful pair
+describes just one real. Diagonalization therefore leaves a nonempty
+analytic complement. Take a tree projecting onto that complement and
+combine each pair of digits into one. A hyperarithmetic branch would
+have hyperarithmetic first projection by the reduction characterization,
+a contradiction.
+\end{proof}
+
+Indeed one need not existentially quantify a real for the order.
+Require the first index to give a total binary output and replace
+every bit of the proposed order name by its computation. The
+well-order and universal hierarchy requirements are then uniformly
+coanalytic in both integer indices. Existence and uniqueness of
+the hierarchy for a well-order prevent vacuity.
+
+
+\begin{result}{FND05-C05-07}{Gandy basis}\MGspot{result.FND05-BasisStep}\MGspot{proof.FND05-BasisStep}
+Every nonempty lightface analytic $A\subseteq\BN$ contains $x$ with
+$\omega_1^x=\wck$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-07}%
+\begin{proof}
+Begin with $A$. At step $e$, with current nonempty lightface analytic
+class $P$, ask externally whether some $x\in P$ makes oracle machine $e$
+fail to compute a total code in $\wo$. If so restrict to all such $x$.
+This is analytic by \resref{FND05-C05-02} and \resref{FND05-C05-01},
+since partiality is arithmetic and a descent has a real witness.
+Otherwise the image of $P$ under this total-on-$P$ procedure is
+analytic and contained in $\wo$. By \resref{FND05-C05-03} all its types
+are below one recursive ordinal. Keep $P$ in this case.
+
+To make the restrictions survive passage to the limit, retain tree
+presentations of $A$ and each successive restricted class.
+After step $e$ take a point of the restriction and witnesses through
+all trees so far, respecting the prefixes already fixed. This is
+possible because the current condition includes existence of such
+extensions. Fix a common input prefix and a prefix of each witness
+of length at least $e+1$, increasing their previous lengths.
+Intersect the restriction with that cylinder and with the projections
+through these prefixes. This is the next nonempty lightface analytic
+condition, since each finite choice is integer data. The choices
+are external (FND02-C04-02). The union input has actual witnesses in
+every recorded tree. Every well-order it computes thus has type below
+$\wck$, and it computes all recursive orders.
+\end{proof}
+
+Relative to $z$ enumerate the procedures with oracle the join of
+the base and the graph of the proposed real. Apply relative
+boundedness at the all-success steps. Every well-order computed
+from the final join then has type below $\omega_1^z$, while the
+join still computes all base-recursive orders. Taking suprema
+gives equality.
+
+
+\begin{result}{FND05-C05-08}{Perfect sets and countable sections}
+A lightface analytic set containing a nonhyperarithmetic real contains
+a nonempty closed set without isolated points. Every member of a
+countable lightface analytic set is hyperarithmetic. For a section
+with real parameter $z$ the latter assertion holds relative to $z$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-08}%
+\begin{proof}
+Remove $\Hyp$ using \resref{FND05-C05-06} and take a tree projecting
+onto the remaining nonempty analytic set by \resref{FND05-C05-01}.
+The projection through a node on a path cannot be a singleton.
+Otherwise for its sole point $x$ the tests that some path there has
+first coordinate with digit $n$ equal to $m$, or different from $m$,
+would define the graph and its complement analytically. This
+contradicts \resref{FND05-C05-05}. Thus choose two extending nodes
+on paths with incompatible input prefixes. Repeat on a full binary
+scheme, strictly increasing lengths, taking the first suitable pair
+in a natural coding without claiming a decision algorithm.
+Each binary branch gives an input with its witness. The inputs form
+the intersection over levels of the finite unions of the corresponding
+cylinders, since a point in that intersection determines a unique
+coherent branch. Thus they form a closed set and each can be varied
+after any level. The injection of binary sequences excludes countability
+by diagonalization. Relativize each test to $z$ for the last assertion.
+\end{proof}
+
+\begin{result}{FND05-C05-09}{Coanalytic selection of integers}
+For every lightface coanalytic $P(x,n)$ there is a lightface coanalytic
+$Q\subseteq P$ with exactly one value on each nonempty section.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C05-09}%
+\begin{proof}
+Use \resref{FND05-C05-01} and \resref{FND05-C05-02} to produce linear
+orders $L_{x,n}$, well ordered exactly on $P$. Choose the least type
+among successful candidates, breaking ties by the least integer
+(FND02-C02-01). Require $P(x,n)$ and forbid, for every $m$, an
+isomorphism of $L_{x,m}$ onto a proper initial segment of $L_{x,n}$,
+also forbidding an isomorphism onto the whole order for $m<n$.
+Each forbidden event is analytic since a real may list a map whose
+domain, range, order and initial-segment properties are arithmetic.
+An ill-founded rival cannot embed into a well-order. Thus the
+coanalytic test implements precisely the stated rule.
+\end{proof}
+
+This selector gives a definable graph. Even a singleton section can
+present a uniform computational obstruction. For example attach to
+$n$ the unique bit recording whether program $n$ halts on $n$.
+This graph is arithmetic and a uniform procedure would contradict
+\resref{FND05-C02-02}.
+\endgroup

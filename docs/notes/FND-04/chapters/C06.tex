@@ -1,0 +1,456 @@
+\chapter{Constructive consequence and proof-theoretic strength}
+\begingroup
+\newcommand{\ipc}{\mathsf{IPC}}
+\newcommand{\parith}{\mathsf{PA}}
+\newcommand{\harith}{\mathsf{HA}}
+\newcommand{\itrans}{^{\mathsf b}}
+\newcommand{\ntrans}{^{\mathsf n}}
+\newcommand{\fcs}{\Vdash}
+\newcommand{\TI}{\mathrm{TI}}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Intuitionistic}\MGspot{proof.FND04-Intuitionistic}%
+An embedding may change every formula. A conservativity assertion
+identifies a class on which one can recover the original formula.
+An ordinal comparison asks which induction arguments a system can
+carry out. We specify the formula class even in this last comparison.
+
+\section{Worlds of partial information}
+
+Let $(W,\leq)$ be a nonempty preorder. Give each propositional
+letter $p$ an upward-closed subset of $W$. Write $w\fcs p$ for
+membership. No world forces $\bot$. A conjunction requires both
+conjuncts at that world and a disjunction requires one of the two.
+Implication looks ahead,
+\[
+ w\fcs A\to B\quad\Longleftrightarrow\quad
+ \text{for every }v\geq w,\quad v\fcs A\ \Longrightarrow\ v\fcs B.
+\]
+Thus $w\fcs\neg A$ means that no future world, including $w$,
+forces $A$. Failure to force $A$ now leaves this question open.
+
+Regard letters as nullary relations in a language without functions
+or equality. Use the propositional rules of \resref{FND04-C01-02}
+at every node, including intermediate formulas, with distinct
+assumption labels on a finite support drawn from the premise set.
+Each such check is also a check in the larger deduction calculus
+by induction on the rules, keeping labels and discharges unchanged.
+
+
+\begin{result}{FND04-C06-01}{Persistence and implication}
+Forcing is persistent along the preorder. On upward-closed sets
+implication is right adjoint to intersection with its antecedent.
+Every intuitionistic propositional deduction is sound for local
+consequence on these models.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-01}%
+\begin{proof}
+Atoms are persistent by construction. Absurdity is nowhere
+forced, and unions and intersections of upward-closed sets are
+upward closed. For implication, every successor of a successor is
+a successor by transitivity. Thus all forcing sets are upward
+closed by induction. For upward-closed $U,V$ put
+\[
+ U\Rightarrow V=\{w\mid \{v\mid v\geq w\}\cap U\subseteq V\}.
+\]
+For upward-closed $H$, inclusion $H\subseteq U\Rightarrow V$
+gives $H\cap U\subseteq V$ by reflexivity. Conversely every
+successor of a point in $H$ lies in $H$, giving the reverse
+implication. This identifies the right adjoint of FND07-D02-01
+on this particular lattice.
+
+Use the deduction presentation of \resref{FND04-C01-02}. A world
+forcing all hypotheses forces any selected one. Pairing, projections,
+injections and cases follow from intersection and union, while
+absurdity elimination has no counterexample. In implication
+introduction move to an arbitrary successor forcing the antecedent.
+The undischarged hypotheses persist there, so the premiss yields
+the consequent. Application uses the present world itself as a
+successor. This proves soundness by induction.
+\end{proof}
+
+\begin{result}{FND04-C06-02}{Small intuitionistic countermodels}\MGspot{result.FND04-PrimeWorld}\MGspot{proof.FND04-PrimeWorld}
+If $\Gamma\not\vdash_{\ipc} C$ for finite $\Gamma$, there is a
+finite rooted partially ordered countermodel with at most $2^m$
+worlds, where $m$ counts the distinct subformulas of
+$\Gamma\cup\{C\}$. Excluded middle and double-negation elimination
+already fail on a two-point chain.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-02}%
+\begin{proof}
+Let $F$ be the subformula set. A world is a subset $w\subseteq F$
+such that $w$ does not derive absurdity, contains each member of
+$F$ derivable from $w$, and contains $B$ or $D$ whenever it
+contains $B\lor D$. Order worlds by inclusion. An atom of $F$
+is forced by membership and other atoms are nowhere forced.
+
+For $S\subseteq F$ and $E\in F$ with $S\not\vdash E$, choose a
+maximal subset of $F$ extending $S$ that still fails to prove
+$E$. Such a subset exists by finiteness. It cannot prove absurdity
+and is relatively closed under consequence by insertion of
+deductions. If it contains $B\lor D$ but neither disjunct,
+adjoining either proves $E$ by maximality. Cases would give $E$
+already. Thus it is a world.
+
+At every world forcing agrees with membership for formulas of $F$.
+Prove this by induction. The atomic clause and absurdity are clear,
+conjunction uses projections and pairing, and disjunction uses the
+prime property just proved and the injections. If $B\to D$ is in
+$w$, any extension containing $B$ contains $D$ by application.
+If it is absent, $w,B\not\vdash D$ by discharge and relative
+closure. The preceding construction supplies an extension forcing
+$B$ and failing $D$. This proves the implication step. Apply the
+construction with $S=\Gamma$ and $E=C$. Restrict to this world's
+upward cone, leaving all successors of each retained world unchanged.
+This gives the required root and bound. Mere agreement on atoms
+would lose the possible extensions used in the implication step.
+
+On $u<v$ force $p$ only at $v$. At $u$ neither $p$ nor $\neg p$
+is forced, whereas $\neg\neg p$ is forced since neither world
+forces $\neg p$. Soundness from \resref{FND04-C06-01} now gives
+both nonderivabilities.
+\end{proof}
+
+\section{A translation preserving local consequence}
+
+In classical modal semantics $\Box B$ is true when $B$ is true
+at every accessible world. Take the system $\mathsf{S4}$, with
+reflexive and transitive accessibility. Necessitation applies to
+theorems.
+
+\begin{result}{FND04-C06-03}{The box embedding}
+For a finite set of propositional hypotheses, define
+\[
+ p\itrans=\Box p,\qquad \bot\itrans=\bot,\qquad
+ (A\to B)\itrans=\Box(A\itrans\to B\itrans),
+\]
+commuting with $\land,\lor$. Then
+$\Gamma\vdash_{\ipc} C$ if and only if
+$\Gamma\itrans\vdash_{\mathsf{S4}} C\itrans$ with local consequence.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-03}%
+\begin{proof}
+In a classical model on a preorder, give $p$ the intuitionistic
+valuation consisting of worlds satisfying $\Box p$. This set
+is upward closed by transitivity. By induction the intuitionistic
+forcing of $B$ is exactly the classical truth of $B\itrans$
+at the same point. For the atomic case this is the definition,
+the clauses for absurdity, conjunction and disjunction coincide,
+and the boxed material implication tests precisely the successors
+in the forcing clause. Thus \resref{FND04-C06-01} gives local
+semantic consequence in all these models, and
+\resref{FND04-D04-04} gives the modal derivation. Conversely
+take the countermodel of \resref{FND04-C06-02} and use its
+upward-closed atom sets as ordinary modal valuations. By persistence
+and reflexivity each such $p$ agrees with $\Box p$. The same
+induction gives a modal countermodel. The soundness direction of
+the modal correspondence excludes a modal derivation. No step
+necessitates an undischarged local assumption.
+
+For any supply of letters the finite premises and conclusion
+involve only finitely many of them by syntax induction. Number
+these injectively by naturals and extend the numbering arbitrarily
+elsewhere. Any such numbering works. In the reverse argument assign
+each used number its unique occurring letter's upward set, and set
+unused valuations empty. In the forward argument pull boxed truth
+sets back by the numbering. For numerical letters use the identity.
+
+\end{proof}
+
+\section{Interpreting classical deductions}
+
+For a first-order formula write $A\ntrans$ for the translation
+given by
+\[
+\begin{aligned}
+ P(\vec t)\ntrans&=\neg\neg P(\vec t),&
+ \bot\ntrans&=\bot,\\
+ (A\land B)\ntrans&=A\ntrans\land B\ntrans,&
+ (A\to B)\ntrans&=A\ntrans\to B\ntrans,\\
+ (A\lor B)\ntrans&=\neg\neg(A\ntrans\lor B\ntrans),&
+ (\exists x A)\ntrans&=\neg\neg\exists x A\ntrans,\\
+ (\forall x A)\ntrans&=\forall x A\ntrans .
+\end{aligned}
+\]
+An equation counts as an atom. A formula $H$ is \emph{stable}
+if $\neg\neg H\to H$ is derivable in the indicated intuitionistic
+system.
+
+\begin{result}{FND04-C06-04}{Stability and classical recovery}
+Every $A\ntrans$ is intuitionistically stable. Translation commutes
+with capture-avoiding substitution, preserves the free variables,
+and is classically equivalent to $A$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-04}%
+\begin{proof}
+No new variable is introduced. Induction on the formula, renaming
+bound variables as in \resref{FND04-C01-01}, gives the substitution
+identity. Classically eliminate the double negations and use the
+inductive equivalences under the corresponding operations.
+
+For stability work in the deduction calculus of
+\resref{FND04-C01-02}. Every $\neg H$ is stable, for from
+$\neg\neg\neg H$ and $H$ we get a contradiction by supplying
+$\neg\neg H$. This covers every double-negated output. Also
+$\neg\neg\bot$ contradicts $\bot\to\bot$. From
+$\neg\neg(U\land V)$ infer $\neg\neg U$ and $\neg\neg V$
+since either component's refutation refutes the pair. Use
+component stability and pair. From $\neg\neg(U\to V)$ and $U$
+obtain $\neg\neg V$, since $\neg V$ would refute $U\to V$.
+Stability of $V$ suffices. Finally $\neg\neg\forall x V$
+gives $\neg\neg V[a/x]$ at any fresh $a$, by the same
+refutation argument. Apply stability there and generalize.
+
+For simultaneous substitution the names to avoid at a binder
+depend only on the free names in the body other than the bound
+one and their substitution images. These data are unchanged by
+translation, so the same deterministic renaming gives literal
+equality of the two results.
+
+\end{proof}
+
+\begin{result}{FND04-C06-05}{Negative translation with assumptions}
+A classical first-order derivation from $\Gamma$ of $C$ converts
+effectively to an intuitionistic derivation of $C\ntrans$ from
+$\Gamma\ntrans$. Conversely such an intuitionistic deduction
+implies the original classical consequence.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-05}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-HA}\MGspot{proof.FND04-HA}%
+\begin{proof}
+A useful operation with stable target $K$ is to turn
+$\neg\neg H$ and $H\to K$ into $K$. Indeed $\neg K$ would
+give $\neg H$, so stability applies. Translate the deduction
+from the leaves upwards. Hypotheses, conjunction, implication,
+absurdity elimination and both universal rules translate directly,
+using \resref{FND04-C06-04} for instances and freshness.
+For either disjunction introduction inject and then introduce
+double negation. For existential introduction package the same
+term and then introduce double negation. For their eliminations
+the translated minor deductions give a proof of the translated
+target $K$ from the unnegated disjunction or existential by
+ordinary cases or unpacking. Discharge this major hypothesis
+and use the stable-target operation on its double negation.
+At reductio the translated subdeduction supplies absurdity under
+$\neg A\ntrans$. Discharging gives $\neg\neg A\ntrans$, from
+which stability gives $A\ntrans$. If equality is logical, translate
+reflexivity by double-negation introduction. For replacement from
+$t=u$ and $B(t)$ to $B(u)$, assume $t=u$ temporarily and use
+replacement in $B\ntrans$ to obtain $B\ntrans(u)$ from
+$B\ntrans(t)$. Discharge the equation and apply the stable-target
+operation to $\neg\neg(t=u)$. This argument needs no decidability
+of equality. Conversely classical logic
+includes all the intuitionistic rules, and classical recovery
+applied to the hypotheses and the conclusion completes the proof.
+
+Keep rule annotations, including intermediate formulas and changes
+of bound names. A successful check yields such annotations by
+induction on the check, and erasing them recovers the check by the
+same rules. The conversion recurses on this finite annotated tree,
+preserving assumption labels and choosing auxiliary labels fresh.
+Bound-name changes translate to bound-name changes by syntax
+induction. Thus the equivalence holds on the very same list of
+labels with translated entries. Repeated labels violate distinctness
+on both sides. For a premise set only finitely many entries occur.
+In the converse direction choose an original preimage for each
+used translated assumption and insert its classical recovery proof.
+
+\end{proof}
+
+\section{Arithmetic and the extent of conservativity}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-HAEquality}\MGspot{proof.FND04-HAEquality}%
+Use $0,S,+,\times,=$ with equality replacement. The nonlogical
+axioms are the universal closures of $Sx\ne0$,
+$Sx=Sy\to x=y$ and
+\[
+ x+0=x,\qquad x+Sy=S(x+y),\qquad
+ x\times0=0,\qquad x\times Sy=(x\times y)+x.
+\]
+Use induction for every formula $A(x,\vec z)$ with arbitrary
+parameters, in the form
+\[
+ \bigl(A(0)\land\forall x(A(x)\to A(Sx))\bigr)\to\forall x A(x).
+\]
+With intuitionistic rules this is $\harith$ and with classical rules
+it is $\parith$. Excluded middle gives reductio by cases on the
+goal, and conversely reductio gives $B\lor\neg B$ since its
+negation refutes each disjunct. If a presentation includes the
+predecessor axiom, it follows even in $\harith$ by induction on
+$x$ in $x=0\lor\exists y(x=Sy)$, using $x$ as the successor's
+witness.
+
+\begin{result}{FND04-C06-06}{Arithmetic conservativity}\MGspot{result.FND04-NegativeArithmetic}\MGspot{proof.FND04-NegativeArithmetic}
+If $\Gamma\vdash_{\parith} C$ then
+$\Gamma\ntrans\vdash_{\harith} C\ntrans$, and conversely.
+In particular the two theories are equiconsistent. On formulas
+built from equations and $\bot$ by $\land,\to,\forall$ they
+prove the same consequences from assumptions of this class.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-06}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ClassicalBridge}\MGspot{proof.FND04-ClassicalBridge}%
+\begin{proof}
+First $\harith$ proves
+$\forall x\forall y(x=y\lor x\ne y)$. Induct on $x$ with $y$
+universally quantified. At $x=0$ use the predecessor alternative
+for $y$, reflexivity and the successor axiom with symmetry.
+At $Sx$ split $y$ again. Zero is impossible, and for $y=Sz$ use
+the induction hypothesis on $x,z$, with congruence and injectivity.
+
+This proof uses only the arithmetic axioms and induction on the
+displayed arithmetic formula. It therefore works unchanged with
+any finite list of additional predicate symbols. It gives no
+decision procedure for atoms of the new predicates.
+
+A decidable equation is stable by cases, so it is equivalent
+to its translation. Consequently all displayed equations, successor
+axioms and their universal closures have provable translations.
+For equality replacement the first premiss translates to a
+double-negated equation. Recover the equation and replace in
+the translated formula by the substitution identity. Reflexivity
+translates by double-negation introduction. The induction axiom
+translates literally into induction for $A\ntrans$. This proves
+the first direction by \resref{FND04-C06-05}, and the proof there
+also gives the converse. Since $\bot$ is unchanged the consistency
+statement follows. On the specified negative class, equivalence
+to the original formula in $\harith$ follows inductively from
+the equation case by congruence under the three constructors.
+Apply these equivalences to all assumptions and to the goal.
+
+The comparison with translated conclusions works unchanged for
+any finite list of additional predicate arities with full induction
+in that language. No new predicate is used in deciding equations
+and none requires a decision principle.
+
+
+We record explicitly the classical proof convention for this
+comparison. On sentences, including universal closures of results
+with parameters, $\parith$ and $\parith[X]$ here give the same
+theorems as the Hilbert presentation of \resref{FND04-C03-03},
+with the same induction language. For the direction from Hilbert
+to deduction, a propositional tautology follows by taking cases
+on each substituted letter by excluded middle. At each complete
+assignment derive the formula for a true value and its negation
+for a false value, by induction on the truth table. For negation
+use the decision of its argument, and for implication use either
+a false antecedent or a true consequent to prove it, and a true
+antecedent with a false consequent to refute it. These connectives
+suffice for the expanded classical syntax. Universal instantiation
+is elimination, and from $\forall x(A\to B)$ and $A$ derive $B$
+at a fresh letter and generalize when $x$ is absent from $A$.
+Equality axioms follow by reflexivity and replacement. Modus ponens
+is application and generalization is allowed since the nonlogical
+axioms are sentences. The extra predecessor axiom follows as above.
+
+Conversely, in a classical model of those closed axioms natural
+deduction preserves truth under every assignment. The propositional
+rules follow by their truth tables, including reductio. For fresh
+universal introduction vary the fresh value arbitrarily, and for
+existential elimination use a witnessing value. Neither variation
+changes the other assumptions or the required conclusion.
+Instantiation and packing use the value of the term by FND03-C01-02,
+and equality is actual identity. Thus a closed consequence follows
+by the Hilbert completeness theorem FND03-C02-01, applied to the
+set of sentence axioms in the indicated set-sized language. Any
+proof certificates required for its finitely many axiom uses are
+available by the specified arithmetic presentation.
+
+Specifically expand bottom as $\neg\forall x\,(x=x)$, implication
+to bottom as negation, conjunction as $\neg(A\to\neg B)$,
+disjunction as $\neg A\to B$ and the existential as
+$\neg\forall x\,\neg A$. These classical equivalences follow by
+cases and the quantifier rules, so structural induction recovers
+the original formula from the expansion in classical deduction.
+The expansions preserve free names. With no additional assumptions
+one may generalize all free names in either calculus and specialize
+the closure back to the original names. Thus the comparison includes
+open conclusions. For any finite predicate list and either choice
+of induction scope, label the basic and allowed induction leaves
+by their respective certificates, preserving every logical node.
+Conversely erase these labels, since the zero extra-axiom test
+admits no further leaf. This gives the certificate equivalence
+for that same scope.
+
+\end{proof}
+
+A translated existential carries an outer
+double negation. Removing it would require an additional argument,
+and a proof of such a translation alone supplies no numeral.
+
+\section{Which ordinal is being measured?}
+
+Fix the standard natural numbers externally. An arithmetical
+presentation $P=(D,R)$ consists of parameter-free formulas $D(x)$
+and $R(y,x)$ defining, in the standard interpretation, a subset of
+the naturals and a strict well-order on it. The displayed variables
+are its input places. No proof of well-foundedness in the theory
+being measured is presumed. For $B(x)$ write
+\[
+\begin{aligned}
+ \mathrm{Prog}_P(B)
+ &=\forall x\bigl(D(x)\to
+   ((\forall y((D(y)\land R(y,x))\to B(y)))\to B(x))\bigr),\\
+ \TI_P(B)&=\mathrm{Prog}_P(B)\to\forall x(D(x)\to B(x)).
+\end{aligned}
+\]
+Close additional parameters universally. An open predicate $X$
+is a new unary symbol with no extra axioms, allowed in induction
+and equality replacement. In $\harith[X]$ call a formula
+\emph{negative relative to $X$} if built from equations, $\bot$
+and $\neg X(t)$ by $\land,\to,\forall$. This includes
+$\neg\neg X(t)$. These formulas are provably equivalent to their
+translations, using $\neg X(t)\leftrightarrow\neg\neg\neg X(t)$.
+
+\begin{result}{FND04-C06-07}{What an ordinal comparison preserves}
+Suppose $\harith$ proves that $D,R$ agree pointwise with their
+negative translations. For this presentation the following have
+the same force.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $\parith[X]$ proves $\TI_P(X)$.
+\item $\parith[X]$ proves $\TI_P(B)$ for every formula $B$.
+\item $\harith[X]$ proves $\TI_P(B)$ for every formula negative
+relative to $X$.
+\end{enumerate}
+Even allowing all arithmetical presentations, the sets of order
+types witnessed by (i) and by (iii) coincide, hence so do their
+ordinal suprema.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C06-07}%
+\begin{proof}
+Given (i), first rename its predicate to an unused letter $Y$.
+Substitute the formula $B$ for $Y$ in the proof, choosing bound
+and eigenvariables apart from the parameters of $B$. Logical
+steps remain steps, replacement for $Y$ becomes replacement for
+$B$, and induction instances are allowed for the new formulas by
+full induction. This yields (ii). The argument of
+\resref{FND04-C06-06} works with $X$ present. It uses decidability
+only for equations, and keeps $X(t)$ translated as $\neg\neg X(t)$.
+Translation of $\TI_P(B)$ therefore gives
+$\TI_{P\ntrans}(B\ntrans)$ where $P\ntrans=(D\ntrans,R\ntrans)$.
+For the negative $B$ of (iii) use the equivalences for $B,D,R$
+to obtain (iii). Taking $B(x)=\neg\neg X(x)$ in (iii) and passing
+to classical logic gives (i), even without the presentation assumption.
+
+These implications between proof conditions use only the syntactic
+restrictions on the input places and absence of $X$ in $D,R$.
+Agreement here means both implications with the translated formula
+provable in pure arithmetic with its input places as parameters.
+The external well-order is needed only on taking order types.
+
+
+For an arbitrary presentation satisfying (i), perform the same
+translation from (ii) without restoring $D,R$. It yields (iii)
+for $P\ntrans$, which presents exactly the original standard order
+by classical equivalence. The converse just proved keeps the
+presentation. By FND02-C02-01 of \emph{Axiomatic Set Theory}, each such
+well-order has a unique ordinal as order type. These ordinals form
+a set since pairs of formulas form a set. By the supremum statement
+of the same result their union is their supremum, so equality of
+the sets gives equality of their suprema.
+\end{proof}
+
+The quantitative calculation in the chapter on ordinal analysis
+uses (i). The comparison just proved does not identify (iii) with
+intuitionistic induction for the unnegated predicate $X$.
+A further distinction is that a supremum need not itself be
+attained by any presentation with the specified proof property.
+\endgroup

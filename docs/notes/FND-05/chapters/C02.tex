@@ -1,0 +1,429 @@
+\chapter{Enumeration and the boundaries of decision}
+\begingroup
+\newcommand{\eNat}{\mathbb N}
+\newcommand{\ePair}[2]{\langle #1,#2\rangle}
+\newcommand{\cenum}{computably enumerable}
+\newcommand{\fhal}{\mathsf H}
+\newcommand{\fout}{\mathsf V}
+\newcommand{\ePad}{\mathsf{pad}}
+\newcommand{\eGraph}{\operatorname{graph}}
+\newcommand{\eDom}{\operatorname{dom}}
+\newcommand{\ered}{\leq_{\mathrm m}}
+\newcommand{\eredo}{\leq_{1}}
+\newcommand{\eBB}{\mathsf B}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Enumeration}\MGspot{proof.FND05-Enumeration}%
+On a dovetailed search, a single positive answer is decisive,
+while the absence of answers after a million stages may tell us
+nothing. This asymmetry controls which assertions about a program
+we can certify. It also provides a way to organize undecidable
+problems by the information needed to solve them.
+
+\section{Searching with and without a time bound}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-EnumConversions}\MGspot{proof.FND05-EnumConversions}%
+A set $A\subseteq\eNat$ is \emph{decidable} if its characteristic
+function is computable. A \emph{semidecision} of $A$ is a partial
+computable procedure halting exactly on $A$. Write
+\[
+ W_e=\eDom(\varphi_e),\qquad
+ W_{e,s}=\{x\le s:\fhal(e,x,s)=1\},
+\]
+with the register numbering and simulation of
+\resref{FND05-C01-03}. Call the $W_e$ the \emph{\cenum} (c.e.)
+sets. For relations use the fixed tuple coding. An enumeration
+may repeat entries and may produce no entries at all.
+Formally an output stream is a total computable function on stages,
+with zero for silence and $x+1$ for an occurrence of $x$.
+
+\begin{result}{FND05-C02-01}{Enumeration and finite witnesses}
+For a set of natural numbers the following presentations are
+equivalent, with effective conversions.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item the domain of a partial computable function,
+\item the range of a partial computable function,
+\item the set of entries of a computable output stream,
+\item $\{x:\exists u\, R(x,u)\}$ for a primitive recursive $R$.
+\end{enumerate}
+The sets $W_{e,s}$ are uniformly computable finite increasing
+approximations to $W_e$. The nonempty c.e.\ sets are exactly the
+ranges of total computable functions. A partial function is
+computable exactly when its graph is c.e. A set is decidable
+exactly when it and its complement are c.e.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-01}%
+\begin{proof}
+By \resref{FND05-C01-03}, an input belongs to $W_e$ precisely when
+some finite simulation succeeds. This gives (iv) and proves
+$W_e=\bigcup_s W_{e,s}$ with the stated monotonicity. In (iv),
+search successive $u$ for a witness and on success return $x$.
+This gives both (i) and (ii). In (ii) let $e$ compute the given
+partial function. At stage $\ePair x s$ output
+$\fout(e,x,s)+1$ if $\fhal(e,x,s)=1$, and zero otherwise.
+Every genuine output eventually appears, and every appearance
+arises from a halting computation. In (iii) simply wait for the
+specified entry. The conversions use the operations of
+\resref{FND05-C01-01}, the register blocks of
+\resref{FND05-C01-02} and specialization
+\resref{FND05-C01-06}. In particular a primitive recursive
+presentation is supplied by an expression for $R$. If $R$ is
+only given by a total computable test, the same search still
+gives a domain and hence a new primitive recursive presentation.
+
+For a nonempty stream, find its first entry, use it at all silent
+stages, and read the actual entry at other stages. The preliminary
+search halts by the promise. A total function has the value at
+zero, explaining the exception for the empty set.
+
+To enumerate the graph of $\varphi_e$ include the output value
+in the stream construction, printing the pair of input and output.
+Given a c.e.\ graph, wait for a pair with the required first
+coordinate and return the second. Single-valuedness ensures that
+any such pair is correct. Finally, run the two complementary
+semidecisions for $s$ steps at stage $s$ and report the side
+which halts. Exactly one ever does. A decision procedure yields
+the two tests by looping on the unwanted answer.
+\end{proof}
+
+A partial computation accepting just the members gives a domain
+index. Conversely the indexed computation itself semidecides the
+domain by discarding its output. Likewise a Boolean decision test
+and a numerical characteristic function are interconverted by
+coding false and true as zero and one. The programs for all these
+conversions can be produced from the input index by specialization.
+For arity zero there is only the empty tuple, with code zero.
+Composing reductions composes their computable maps, and preserves
+injectivity when both reductions are one-one.
+
+
+Two useful operations come for free. A computable preimage of a
+c.e.\ set is c.e., by computing the argument before testing it.
+An existential projection of a c.e.\ relation is c.e., by dropping
+the other coordinates when printing. To search countably many
+partial tests for a success, at stage $s$ try tests numbered
+through $s$ for $s$ steps each. Any successful computation
+appears at a stage at least as large as its number and run time.
+One test that never stops cannot obstruct a later success.
+
+For the image under a total computable map apply the map to each
+printed entry, keeping silent stages silent. In particular a fixed
+selection of tuple coordinates may repeat or reorder them or select
+none, in which case the new tuple has code zero. For a projected
+domain one may also return the first successful witness in the
+stage search. Specializing these procedures to the supplied program
+numbers gives total transformations of indices whether or not
+the promised input properties hold.
+
+
+\section{Completeness and changes of questions}
+
+A \emph{many-one reduction} $A\ered B$ is a total computable map
+$f$ with $x\in A$ if and only if $f(x)\in B$. A \emph{one-one
+reduction} $A\eredo B$ requires also injectivity. Composition works
+for each notion, as is seen by applying the membership equivalence
+twice. A c.e.\ set is complete for one of these reductions if
+every c.e.\ set reduces to it in that sense. A procedure with
+an oracle for $B$ may ask for membership in $B$ as a step and
+act on either answer.
+
+\begin{result}{FND05-C02-02}{Three complete halting sets}
+Each of the following is undecidable and one-one complete among
+c.e.\ sets:
+\[
+ K=\{e:\varphi_e(e)\downarrow\},\qquad
+ K_0=\{e:\varphi_e(0)\downarrow\},\qquad
+ H=\{\ePair e x:\varphi_e(x)\downarrow\}.
+\]
+For each such set its complement can be decided with a single
+oracle query to it, but has no many-one reduction to it.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-02}%
+\begin{proof}
+Universal simulation \resref{FND05-C01-03} semidecides all three.
+If $K$ were decidable, a program with index $b$ could halt on
+exactly those $x$ for which $x\notin K$. At $x=b$ its defining
+condition contradicts the definition of $K$.
+
+Fix $W_a$. By \resref{FND05-C01-06} obtain uniformly in $x$
+an index $q(x)$ for the program which ignores its argument and
+runs $\varphi_a(x)$. Put $p(x)=\ePad(q(x),x)$. The index $p(x)$
+is injective in $x$ and on either input $p(x)$ or input zero
+it halts precisely for $x\in W_a$. For $H$ use $x\mapsto
+\ePair a x$. In particular the undecidability of $K$ transfers
+to the other two sets.
+
+For any of the three, negating the oracle's answer decides the
+complement. A many-one reduction of the complement would make
+it c.e.\ by the preimage operation of \resref{FND05-C02-01}.
+The complementary tests would decide the set.
+\end{proof}
+
+More explicitly, query $R_0=x$ once. On a positive answer
+decrement to zero and halt. On a negative answer decrement to
+zero, increment once and halt. Both clearing loops terminate and
+the only recorded pair is the input and its membership bit.
+
+
+\begin{result}{FND05-C02-03}{Myhill isomorphism}
+If $A\eredo B$ and $B\eredo A$, a computable permutation of
+$\eNat$ maps $A$ onto $B$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-03}%
+\begin{proof}
+Use the two injective reductions as the forward edges between
+the two copies of $\eNat$ in the matching construction of
+\resref{FND05-C01-08}. Mark membership in $A$ on the left and
+in $B$ on the right. Each edge joins vertices with equal marks,
+so the marks agree along undirected paths. The effective matching
+therefore preserves the marks without a test of either set.
+\end{proof}
+
+\section{What can a finite computation certify?}
+
+Let $\mathcal P$ be a class of unary partial computable functions.
+Its index set is $I=\{e:\varphi_e\in\mathcal P\}$. By
+\emph{extensionality}, replacing a program by another with the
+same graph never changes membership. Whether the list of
+instructions has even length, for example, need not be extensional.
+
+Indeed a single halt and two consecutive halts both give the
+identity, with opposite parities of program length.
+
+
+\begin{result}{FND05-C02-04}{Rice's theorem}
+If $\mathcal P$ is nonempty and does not contain every unary
+partial computable function, $I$ is undecidable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-04}%
+\begin{proof}
+Complement the class if necessary so that the nowhere-defined
+function is outside it. Choose $f$ in the class. Given $e$,
+produce by \resref{FND05-C01-06} a program which on input $x$
+waits for $\varphi_e(e)$ to converge and then returns $f(x)$
+if that converges. Its function is $f$ on the positive side of
+$K$, and is nowhere defined on the negative side. A decision
+procedure for $I$ or its complement would decide $K$, contrary
+to \resref{FND05-C02-02}.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-FiniteGraphs}\MGspot{proof.FND05-FiniteGraphs}%
+For partial functions write $\sigma\subseteq f$ for inclusion
+of graphs. Code a finite partial function by a list of pairs
+in strictly increasing order of the first coordinate. A lookup
+halts with the listed value on its finite domain and diverges
+elsewhere.
+
+Encode the list of pair codes as in \resref{FND05-C01-01}.
+Reading the list and splitting every pair inverts this operation
+in both directions even before checking the order. For an arbitrary
+list take the first matching entry and loop if there is none.
+Specialization supplies its program uniformly. Strict increase,
+checked by a finite scan, ensures agreement with all listed pairs.
+
+
+\begin{result}{FND05-C02-05}{Rice--Shapiro theorem}
+The index set $I$ is c.e.\ if and only if there is a c.e.\
+family $D$ of finite partial functions such that for every partial
+computable $f$,
+\[
+ f\in\mathcal P
+ \quad\Longleftrightarrow\quad
+ \exists\sigma\in D\ \sigma\subseteq f .
+\]
+Allowing an arbitrary family of finite witnesses makes this
+characterization false.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-05}%
+\begin{proof}
+Suppose $I$ is c.e. First, $\mathcal P$ is upward closed within
+the partial computable functions. Otherwise choose $f\subseteq g$
+with $f$ inside and $g$ outside. Given $e$, uniformly produce a
+program on $x$ which runs $f(x)$ and $\varphi_e(e)$ in parallel.
+If $f(x)$ returns first, output that value. If the diagonal
+computation returns first, switch to $g(x)$, with either rule
+on ties. When $e\notin K$ this realizes $f$. When $e\in K$
+it realizes $g$, since any early answer agrees with $g$.
+By \resref{FND05-C01-06} the reduction is computable, contradicting
+nonenumerability of the complement of $K$ in \resref{FND05-C02-02}.
+
+Next take $f=\varphi_b\in\mathcal P$. Suppose no finite restriction
+is in the class. At stage $s$ offer the pairs
+$(x,\fout(b,x,s))$ with $x\le s$ and $\fhal(b,x,s)=1$, but only
+while $\fhal(e,e,s)=0$. This uses \resref{FND05-C01-03}. Waiting
+for the pair for a given input gives a partial computable function,
+uniformly in $e$. It is $f$ when $e\notin K$ and a finite restriction
+when $e\in K$. This again makes the complement of $K$ c.e.
+Thus every $f$ in the class has a finite restriction there.
+The code of a finite table can be turned effectively into an
+index for its lookup program. Testing those indices for membership
+in $I$ enumerates exactly the finite tables belonging to the class,
+by \resref{FND05-C02-01}. Upward closure proves the equivalence.
+
+Conversely run the enumeration of $D$ and the enumeration of the
+given program's graph together. At each stage inspect every table
+seen so far for inclusion in the finite graph seen so far. Any
+finite included table will eventually pass, including an empty
+one. This semidecides $I$.
+
+For the final assertion take the property that the domain meets
+$\eNat\setminus K$.
+A single graph pair witnesses membership. The partial functions
+with domain $\{n\}$ and value zero have indices computable from
+$n$. Semideciding the property on these indices would semidecide
+the complement of $K$.
+\end{proof}
+
+For example, the property of taking value seven somewhere has a
+single-pair witness $(x,7)$, with all possible such tables
+effectively listed. Its index set is c.e.\ but undecidable.
+Having an infinite domain, in contrast, has no finite witness.
+Every proposed finite table extends both to itself and to a total
+computable function, by answering zero on unlisted inputs.
+Neither a uniform time limit nor a bound on the size of a
+witness is part of the semidecidability criterion.
+
+\section{Inseparability, productivity and simplicity}
+
+A separator of disjoint $A,B$ is a set $C$ containing $A$ and
+disjoint from $B$. The following pair has no decidable separator,
+even though each member can be enumerated.
+
+\begin{result}{FND05-C02-06}{Effective inseparability}
+The sets $A_i=\{e:\varphi_e(e)=i\}$ for $i=0,1$ are disjoint
+c.e.\ sets. There is a total computable $p(u,v)$ which lies
+outside $W_u\cup W_v$ whenever $A_0\subseteq W_u$,
+$A_1\subseteq W_v$ and $W_u\cap W_v=\varnothing$. In particular
+no decidable separator exists.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-06}%
+\begin{proof}
+The finite tests of \resref{FND05-C01-03} recognize the two
+possible outputs, and determinism precludes both. By
+\resref{FND05-C01-07} choose $d=p(u,v)$ uniformly so that on
+any input the program waits for $d$ to be enumerated in $W_u$
+or $W_v$, returning one in the first case and zero in the second.
+Use \resref{FND05-C02-01} and any fixed tie rule.
+Under the hypotheses membership in $W_u$ would give
+$d\in A_1\subseteq W_v$, and membership in $W_v$ would give
+$d\in A_0\subseteq W_u$. Both are impossible. A decidable separator
+and its complement would supply two such supersets covering
+everything.
+\end{proof}
+
+A set $P$ is \emph{productive} if some partial computable $p$
+satisfies
+\[
+ W_e\subseteq P\quad\Longrightarrow\quad
+ p(e)\downarrow\ \text{and}\ p(e)\in P\setminus W_e .
+\]
+A c.e.\ set with productive complement is called \emph{creative}.
+
+\begin{result}{FND05-C02-07}{Creativity and completeness}
+For a c.e.\ set $A$, creativity is equivalent to many-one
+completeness among the c.e.\ sets.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-07}%
+\begin{proof}
+The complement of $K$ has productive function $e\mapsto e$.
+Indeed $W_e\subseteq\overline K$ rules out $e\in W_e$, which
+would mean $e\in K$. Hence $e$ itself is in $\overline K$
+and outside $W_e$. Suppose $f$ reduces $K$ to $A$.
+Obtain an index $b(e)$ for $f^{-1}(W_e)$ effectively by
+\resref{FND05-C01-06} and \resref{FND05-C02-01}. If
+$W_e\subseteq\overline A$, then $b(e)$ is in $\overline K$
+and outside this preimage. Thus $f(b(e))$ witnesses productivity
+of $\overline A$.
+
+Conversely, let $p$ witness productivity of $\overline A$.
+By \resref{FND05-C01-07} choose an index $d=d(x)$ uniformly in
+$x$ for a domain defined as follows. Wait for $x$ to enter $K$
+and for $p(d)$ to converge. Halt on input $z$ precisely if both
+events occur and $z=p(d)$. If $p(d)$ diverged, $W_d$ would be
+empty and productivity would force convergence. Thus
+$x\mapsto p(d(x))$ is total. For $x\notin K$ the domain is
+empty, hence $p(d)\in\overline A$. For $x\in K$ the domain is
+$\{p(d)\}$, so $p(d)$ cannot lie in $\overline A$ without
+violating productivity. This reduces $K$ to $A$. Completeness
+now follows from \resref{FND05-C02-02}.
+\end{proof}
+
+\begin{result}{FND05-C02-08}{A simple set}\MGspot{result.FND05-SimpleConstruction}\MGspot{proof.FND05-SimpleConstruction}
+There is a c.e.\ set $S$ such that $\eNat\setminus S$ is infinite
+and $S\cap W_e$ is nonempty whenever $W_e$ is infinite.
+Every set satisfying these three conditions is undecidable and
+not many-one complete among the c.e.\ sets.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-08}%
+\begin{proof}
+Give requirement $e$ a single opportunity to put a number into
+$S$. At stage $s$, for each $e\le s$ that has not yet acted,
+look in $W_{e,s}$ for an element $x>2e$. When there is one,
+put the least such $x$ into $S$ and mark $e$ as having acted,
+even if $x$ is already present. These finite operations give
+a c.e.\ set by \resref{FND05-C02-01}. If $W_e$ is infinite,
+some suitable witness eventually appears. Either an earlier
+witness has already served or this one serves at that stage.
+Among $0,\ldots,2n$ there are at most $n$ selected numbers,
+since only $e<n$ can contribute. This proves coinfiniteness.
+
+For any such $S$, a decision procedure would make its infinite
+complement c.e., a contradiction. If $S$ were many-one complete,
+\resref{FND05-C02-07} would make its complement productive.
+Starting with the empty list, compute an index for the finite set
+listed so far, apply productivity and append the new element.
+Indices for finite sets are uniform by the presentation conversions
+of \resref{FND05-C02-01}. Every call converges and gives a fresh
+element of the complement. The resulting infinite c.e.\ subset of
+the complement is again impossible.
+\end{proof}
+
+Such an $S$ is called \emph{simple}. This construction alone says
+nothing about whether the halting problem can be solved by a
+sequence of adaptive questions about $S$.
+
+\section{An extremal function}
+
+\begin{result}{FND05-C02-09}{Maximal blank-tape output}
+Use the fixed alphabet and output convention of
+\resref{FND05-C01-04}. Let $\eBB(n)$ be the greatest unary
+output of a machine starting on a blank tape, halting with at most
+$n$ working states in its transition table. Include zero as a
+possible score for every bound. The function $\eBB$ is not computable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-09}%
+\begin{proof}
+Merge all halting states into a single halting state, adding an
+unused one if necessary. Redirect every incoming transition and
+the initial state accordingly. This leaves the tape and head at
+termination unchanged and preserves divergence. Up to numbering
+there are now finitely many tables at the given working-state bound.
+Their halting scores together with zero have a greatest element,
+even at bound zero. If the maximum function were computable, a fixed machine
+with $c$ working states would compute $x\mapsto\eBB(2x)+1$
+on unary input by \resref{FND05-C01-04}. For each $x>0$, prefix
+$x$ writing states, each writing one stroke and moving right,
+then a fixed rewind routine. This routine steps left, continues
+left across strokes until the first blank, then steps right into
+the original initial state. The tape and head now constitute the
+required input up to translation. The prefixed machine uses
+$x+c+d$ working states for a constant $d$ independent of $x$.
+Choose $x\ge c+d$ positive. This machine has at most $2x$ working
+states and produces more than $\eBB(2x)$, contrary to maximality.
+
+
+
+
+
+
+
+
+
+
+
+\end{proof}
+
+The extra factor two absorbs the cost of preparing the input.
+A maximum of finitely many unknown scores need not reveal any
+individual score, so a reduction using just one machine's failure
+to halt would not prove the assertion.
+\endgroup

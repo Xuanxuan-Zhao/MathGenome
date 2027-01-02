@@ -1,0 +1,863 @@
+\chapter{Constructing enumerable degrees}
+\begingroup
+\newcommand{\plim}{\mathbin{\upharpoonright}}
+\newcommand{\pcomp}{\leq_{\rm T}}
+\newcommand{\pequiv}{\equiv_{\rm T}}
+\newcommand{\pncomp}{\nleq_{\rm T}}
+\newcommand{\plt}{<_{\rm T}}
+\newcommand{\pexp}{\mathsf{expand}}
+\newcommand{\pst}{\mathsf{stay}}
+
+\section{How to preserve a diagonal computation}
+
+An enumerator can change a negative answer to a positive one once.
+It cannot undo the change. If the set being enumerated is itself
+used as an oracle, a single new element may invalidate many apparent
+computations at once. The following constructions arrange for the
+computations needed in a proof to survive these changes.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-StageApprox}\MGspot{proof.FND05-StageApprox}%
+We work with the finite sets $W_{e,s}$ from \resref{FND05-C02-01}.
+An enumerated set $A$ is represented by computably given nested
+finite sets $A_s$ with union $A$. At a fixed stage the oracle
+$A_s$ answers no outside that finite set. A computation
+$\Phi_{e,s}^{A_s}(x)$ has time bound $s$. Its use is one above
+the largest query, or zero if there is none, as in
+\resref{FND05-C03-01}. A restraint $u$ on $A$ asks for no further
+entries strictly below $u$. If respected, it protects all current
+computations of use at most $u$. Conversely, if a computation
+with the final $A$ converges, the stage simulations eventually
+see it with its actual use, since each finite initial segment
+of $A_s$ eventually stops changing.
+
+Here it suffices that membership in the stage set be computable
+uniformly in the stage and number. Waiting for membership enumerates
+the union in the domain sense of \resref{FND05-C02-01}. None of the
+prefix tests requires finding a bound on the whole finite set.
+
+
+Order requirements by natural numbers, the smaller number having
+higher priority. At stage $s$ consider at most the first $s+1$
+requirements. A reset cancels a lower priority strategy's current
+plans and restraints. It leaves intact all elements already
+enumerated. We shall verify for each construction why any discarded
+information can be replaced.
+
+\begin{result}{FND05-D01-01}{The Friedberg--Muchnik theorem}
+There are computably enumerable sets $A_0,A_1$ of incomparable
+Turing degrees. Both degrees lie strictly between the computable
+degree and that of the halting problem.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-01}%
+\begin{proof}
+The requirement at position $2e+i$, $i=0,1$, is
+\[
+ R_{e,i}\colon\qquad \Phi_e^{A_{1-i}}\ne A_i .
+\]
+On the right we mean the total characteristic function. Begin with
+empty sets, no restraints and no witnesses. Each witness is chosen
+fresh, greater than the stage number, all earlier witnesses and all
+current restraints. A discarded witness is never chosen again.
+Only its owner can enumerate it.
+
+At stage $s$ visit the requirements in priority order. A satisfied
+strategy retaining its restraint does nothing. An unassigned
+strategy chooses a witness $x$. For a waiting witness $x$, test
+whether $\Phi_{e,s}^{A_{1-i,s}}(x)$ returns zero. If it does,
+put $x$ into $A_i$, restrain $A_{1-i}$ up to the use of this run,
+mark the strategy satisfied, reset all lower strategies and end
+the stage. Otherwise go on. These are finite operations by
+\resref{FND05-C03-01}, so the two sets are enumerable by
+\resref{FND05-C02-01}.
+
+Between two resets a strategy acts at most once. By induction
+on priority, each strategy is reset finitely often. After the
+last action above it, every sufficiently long stage visits it.
+Its eventual witness is larger than any restraint still held
+by a higher strategy, since a new higher restraint would have
+reset it. When the strategy acts, all lower witnesses are
+discarded, so later lower entries respect its restraint. The
+oracle computation stays zero and the witness now belongs to
+$A_i$. If the strategy waits forever, its witness stays out.
+A final zero computation on that input would eventually have
+been seen and acted upon. In both cases the requirement holds.
+
+If one set were computable it would be computable from the other.
+Each is reducible to $K=\varnothing'$ by \resref{FND05-C03-02}.
+If either computed $K$, it would compute the other. This proves
+both strict bounds.
+\end{proof}
+
+An enumerable set is \emph{low} if $A'\pequiv K$. Its jump then
+decides no more sets than ordinary halting, even though $A$ itself
+can be noncomputable.
+
+\begin{result}{FND05-D01-02}{A low simple set}
+There is a simple $A$ with $A'\pequiv K$. Thus $A$ is computably
+enumerable, has infinite complement, and meets every infinite
+computably enumerable set.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-02}%
+\begin{proof}
+Interleave two lists, in order $L_0,P_0,L_1,P_1,\ldots$.
+$L_e$ seeks to preserve a run of $\Phi_e^A(e)$.
+$P_e$ asks to meet $W_e$ if it is infinite. Start with no
+restraints, all flags zero and $A$ empty. At stage $s$ visit
+the indicated finite initial segment in priority order.
+\begin{itemize}[leftmargin=*]
+\item If $L_e$ has flag zero and sees a convergent stage run,
+set its flag to one and restrain the use. Keep the flag and
+restraint until a reset.
+\item A $P_e$ with $W_{e,s}\cap A_s\ne\varnothing$ is done. Otherwise
+look in $W_{e,s}$ for an $x>2e$ above all higher restraints.
+If found, put the least such $x$ into $A$, clear all lower
+$L$ flags and restraints, and end the stage.
+\end{itemize}
+Current flags are tested using \resref{FND05-C03-01} and the
+finite lists in \resref{FND05-C02-01}. A positive requirement
+acts at most once because its intersection persists. Thus each
+$L_e$ has finitely many resets, and its flag eventually settles.
+A final flag one protects an actual computation. A final flag
+zero implies divergence, since a converging computation would
+eventually be seen. Define the flag to be zero also before the
+first visit. The total computable array of flags approximates
+$A'$ pointwise, so $A'\pcomp K$ by \resref{FND05-C03-04}.
+The reverse inequality is jump monotonicity in
+\resref{FND05-C03-02}.
+
+Every infinite $W_e$ has an element above $2e$ and all eventual
+higher restraints, so $P_e$ succeeds. Among $0,\ldots,2n$ at
+most $n$ entries can occur, because only $P_e$ with $e<n$ can
+contribute and each does so at most once. This proves coinfiniteness.
+Thus $A$ is simple and in particular noncomputable by
+\resref{FND05-C02-08}.
+\end{proof}
+
+\section{Paths and domination}
+
+A tree on bits is a prefix-closed set of finite binary strings.
+A path has every prefix in the tree. An infinite such tree has
+nodes at arbitrarily large lengths, since a finite number of
+binary levels contains only finitely many nodes.
+
+\begin{result}{FND05-D01-03}{The relative low basis theorem}
+For any $X$, every infinite $X$-computable binary tree has a
+path $P$ with $(P\oplus X)'\pequiv X'$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-03}%
+\begin{proof}
+Use $X'$ to maintain indices for infinite $X$-computable trees
+$T_e$ starting with the given one. Infinitude is decidable by
+$X'$ on these indices. Finiteness is witnessed by a missing
+level and testing a level requires finitely many $X$-decisions,
+so apply \resref{FND05-C03-02}.
+
+At stage $e$ consider the subtree $U$ of those $\sigma\in T_e$
+for which $\Phi_e^{\sigma\oplus X}(e)$ has no convergent witness
+within $|\sigma|$ steps. An even query outside the supplied string
+cannot be answered and the attempted run then gives no witness.
+By \resref{FND05-C03-01} a witness persists to all extensions.
+Thus $U$ is a tree and its $X$-decision index is obtained uniformly.
+If it is infinite retain $U$ and record zero. Otherwise retain
+$T_e$ and record one. In the first case every path retained
+gives divergence. In the second, any path giving divergence
+would have supplied a node of $U$ at every level.
+
+In the retained tree choose the lexicographically first string
+of length $e+1$ whose comparable nodes form an infinite subtree.
+Such a string exists because the finitely many subtrees at that
+level cover all longer nodes. Use $X'$ for these finite choices
+and let $T_{e+1}$ consist of those comparable nodes. The new stem
+extends all previous stems. Their union $P$ is a path through each
+tree, and the recorded bits are exactly $(P\oplus X)'$. The
+calculation of these bits is uniform in $X'$ and the original
+index. Monotonicity gives the other reduction. In particular
+the use of the jump to select a path does not assert that an
+$X$-computable path must exist.
+\end{proof}
+
+The index transformation itself just writes the input indices into
+the construction. It need not decide in advance that the input
+tree is infinite or that its membership test is total. These are
+hypotheses for correctness of the resulting program.
+
+
+Call $A$ \emph{high} if $\varnothing''\pcomp A'$. To recognize
+highness from ordinary functions we compare running times with a
+single bound computed from $A$.
+
+\begin{result}{FND05-D01-04}{Martin's domination theorem}\MGspot{result.FND05-MartinDegree}\MGspot{proof.FND05-MartinDegree}
+An oracle $A$ is high exactly when it computes a total function
+$d$ such that for every total computable $f$, one has
+$d(n)>f(n)$ for all sufficiently large $n$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-04}%
+\begin{proof}
+The totality index set has the degree of $\varnothing''$ by
+\resref{FND05-C03-05} and \resref{FND05-C03-03}, since each is complete
+for its respective dual class under many-one reductions and
+a final bit flip computes a complement in either direction
+(\resref{FND05-C03-02}). Suppose first that $A$
+is high. By \resref{FND05-C03-04} there is a total $A$-computable
+bit array $b(e,s)$ tending to the true totality judgment.
+On input $n$ find the first $s\geq n$ at which every $e\leq n$
+with $b(e,s)=1$ halts on $n$ within $s$ steps. This is a finite
+test using \resref{FND05-C03-01}. For the fixed $n$ all finitely
+many judgments eventually stabilize and all the required runs
+then finish, so the search succeeds. Return one plus the maximum
+of zero and the outputs just obtained. For fixed total $e$ and
+all large $n\geq e$, every $s\geq n$ has $b(e,s)=1$, giving
+the desired strict bound.
+
+Conversely let $d$ be such a bound. Test at $n$ whether the
+first $n+1$ inputs of $\varphi_e$ all halt within $d(n)$ steps.
+If total, the maximum of their actual halting times is itself
+a total computable function of $n$, for this fixed $e$. The
+tests eventually succeed. If partial they eventually fail at
+the first divergent input. Hence the tests approximate totality
+in $A$ and the limit lemma computes totality in $A'$, as required.
+\end{proof}
+
+\section{Splitting an enumeration}
+
+A split of $C$ sends each new element to exactly one of two
+enumerations. Once $x$ has appeared in $C$, we cannot wait
+forever before choosing a side. We shall protect one more
+important calculation whenever the two sides disagree about
+where to send $x$.
+
+\begin{result}{FND05-D01-05}{Sacks splitting with avoidance}\MGspot{result.FND05-SplitStages}\MGspot{proof.FND05-SplitStages}
+Given computably enumerable $C$ and noncomputable computably
+enumerable $B$, there is a disjoint computably enumerable split
+$C=C_0\cup C_1$ into two low sets, neither of which computes $B$.
+For noncomputable $C$, taking $B=C$ yields two nonzero degrees
+strictly below that of $C$ whose join is its degree.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-05}%
+\begin{proof}
+Fix finite approximations as in \resref{FND05-C02-01}. Arrange
+that $C$ receives at most one new element at a stage, by placing
+first appearances in a queue and processing the first pending
+element at each step. Every waiting element has finitely many
+predecessors. Use all requirements
+\[
+ N_{e,i}\colon\ \Phi_e^{C_i}\ne B,\qquad
+ L_{e,i}\colon\ \text{settle the jump test }\Phi_e^{C_i}(e)
+ \qquad(i=0,1)
+\]
+in a computable priority order of type $\omega$. Each has a
+restraint on its own side, initially zero. A reset sets its
+restraint and all its other records to their initial values.
+
+At stage $s$, before assigning the next element, update the
+first $s+1$ requirements using the current split.
+For $L_{e,i}$ with no saved run, save the first convergence
+seen in the stage simulation and restrain its use.
+For $N_{e,i}$ form the length
+\[
+ \ell=\max\{k\leq s:(\forall x<k)\
+                 \Phi_{e,s}^{C_{i,s}}(x)\downarrow=B_s(x)\}.
+\]
+If $\ell$ exceeds the largest length recorded since the last
+reset, record the new length and raise the restraint to the
+maximum of the old one and all the uses in this agreement.
+The initial recorded length is zero. All operations use only
+finite computations by \resref{FND05-C03-01}.
+
+If the next element is $z$, find the highest priority requirement
+whose restraint exceeds $z$. Assign $z$ to the opposite side
+from this requirement, or to side zero if no restraint exceeds
+$z$. Reset every requirement on the receiving side whose
+restraint exceeded $z$. Thus any requirement that is reset was
+overruled by a strictly higher one. No entry other than this
+assignment is made.
+
+For an explicit primitive recursive schedule one can instead decode
+$s$ by a primitive recursive pairing into $(z,t)$ and offer $z$
+just if it belongs to $W_{c,t}$ and is in neither piece yet,
+where $W_c=C$. Every actual entry is eventually offered or already
+assigned. Use positions $4e,4e+1$ for the two $N$ strategies and
+$4e+2,4e+3$ for the two $L$ strategies. Read missing records as
+zero. Scan in increasing input order up to the first failure or
+the stage bound, taking the maximum use over precisely the successful
+initial interval. The temporary record survives unchanged into
+the next stage unless reset, in which case it becomes zero.
+All scans, including the search for the highest opposing restraint,
+are bounded. Primitive recursion on stages therefore gives primitive
+recursive records, reset tests and saved-run flags. Throughout an
+interval without reset the restraint never decreases and each entry
+on that side respects it, so every protected run persists.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-SplitInjury}\MGspot{proof.FND05-SplitInjury}%
+We prove by induction on priority that resets are finite and
+restraints stabilize. Given this for the finitely many higher
+requirements, take a bound on all their restraints. After the
+last entry of $C$ below this bound no further reset is possible
+for the given requirement. For $L$ a run can then be saved
+only once. For $N$, assume instead that there are infinitely
+many record increases after this last reset. The run on each
+input below a record length is preserved from that moment
+onward. A later record must agree with it because the run is
+deterministic. Since there are arbitrarily late records and
+$B_s(x)$ converges to $B(x)$, the first such recorded answer
+after the last reset is correct. Hardwire a stage after that
+reset, then on input $x$ search for a later record longer than
+$x$ and read its answer. This would decide $B$. Hence there are
+only finitely many increases. This completes the induction.
+
+Each $N$ succeeds. Equality with $B$ would eventually give
+agreement to any specified finite length, contrary to the bound
+on the records. Each $L$ has a final saved run exactly when the
+final computation converges. Its saved-run flag gives a computable
+limit approximation to the jump of its side. Apply
+\resref{FND05-C03-04} and \resref{FND05-C03-02} to get lowness.
+
+Each $C_i$ is computable in $C$ by asking membership and, on a
+positive answer, waiting to see which side receives the input.
+Conversely the join computes $C$ by union. When $B=C$, neither
+side computes the union. If either side were computable the
+other would compute it, a contradiction.
+\end{proof}
+
+In particular take $C=B=K$, using the ordinary enumerable
+presentation of the empty-oracle jump from \resref{FND05-C03-02}.
+Both pieces are low, but their join has degree that of $K$.
+Its jump consequently has degree that of $K'$ by monotonicity
+in both directions. Strictness of the jump shows that the join
+is not low.
+
+
+\section{Protecting one side of an agreement}
+
+For a minimal pair we need to prevent all noncomputable common
+lower bounds. A demand to preserve \emph{both} sides of every
+growing agreement could leave no room to make either set
+noncomputable. It suffices to preserve one side until the next
+agreement, at which time both sides again give the same values.
+
+\begin{result}{FND05-D01-06}{A minimal pair of enumerable degrees}\MGspot{result.FND05-PairStages}\MGspot{proof.FND05-PairStages}
+There are noncomputable computably enumerable $A_0,A_1$ such
+that any set computable from each of them is computable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-06}%
+\begin{proof}
+Assign one requirement to each level $n$ of a binary tree of
+strategies. At even levels use all pairs $(e,j)$ for the requests
+\[
+ N_{e,j}\colon\quad
+ \Phi_e^{A_0}=\Phi_j^{A_1}=f\ \text{total}
+     \ \Longrightarrow\ f\text{ is computable}.
+\]
+At odd levels use all $(k,i)$ for the requests
+$P_{k,i}\colon\ \varphi_k\ne A_i$, $i=0,1$. Each list uses a
+computable ordering without repetitions. A node is a finite
+string of earlier outcomes, its length the level. At an $N$
+level outcomes are $\pexp$ to the left and $\pst$ to the right.
+At a $P$ level there is just one continuation, which we may code
+as bit zero. Incomparable nodes are ordered left to right by
+their first differing bit. A $P$ requirement has one global
+flag shared by all its nodes, initially unset. Allocate a
+disjoint infinite computable pool of numbers to each $P$ node
+$\beta$, using $\langle\operatorname{code}(\beta),m\rangle$
+from \resref{FND05-C01-01}. No other node can enumerate a
+number from this pool.
+
+Each $N$ node $\alpha$ stores an integer $h_\alpha$ and a restraint
+$u_\alpha$ for both sets, initially zero. At stage $s$ compute
+a path through levels $0,\ldots,s$ before making any entry.
+For a visited $N_{e,j}$ node $\alpha$ test whether for all
+$x\leq h_\alpha$ the two stage computations are defined and
+equal. On success raise $u_\alpha$ to the maximum of its old
+value and the uses on both sides for these inputs. Increment
+$h_\alpha$ and go left. On failure keep both records and go
+right. At a $P$ node just follow its single continuation.
+Unvisited nodes keep their data. Tests are finite by
+\resref{FND05-C03-01}.
+
+For each visited $P_{k,i}$ node $\beta$ define a bound as the
+maximum of zero and the following restraints after the updates.
+\begin{enumerate}[leftmargin=*]
+\item Use $u_\alpha$ for every $N$ node $\alpha$ incomparable
+with and to the left of $\beta$.
+\item Use $u_\alpha$ for each $N$ ancestor $\alpha$ of $\beta$
+where the path took the $\pst$ outcome.
+\end{enumerate}
+Only finitely many nodes have ever been assigned a nonzero record.
+A node $\beta$ is eligible if its global flag is unset and some
+$x\leq s$ in its pool exceeds its bound and has
+$\varphi_{k,s}(x)\downarrow=0$. Among eligible visited nodes,
+act for the one of smallest level. Put its least such $x$ into
+$A_i$ and set the requirement's global flag permanently. Make
+no further entry that stage. If none is eligible, do nothing.
+This gives effective enumerations as in \resref{FND05-C02-01}.
+
+For an explicit primitive recursive implementation use level $2n$
+for the pair decoded from $n$ and level $4k+2i+1$ for $P_{k,i}$.
+Store only updated nodes, reading absent records as zero. A record
+counts toward the bound precisely when its node ends just before
+a right turn on the tested path or takes the left turn there after
+the same preceding bits. Only $N$ nodes have nonzero records.
+Thus scanning the stored list computes exactly the required maximum.
+The path, tests of agreement and maximum use through the old height
+inclusive, pool tests, first eligible level and least eligible
+number use only bounded loops. Primitive recursion on the stage
+gives the whole array of records and actions.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PairPath}\MGspot{proof.FND05-PairPath}%
+For verification start at the root. At each visited-infinitely-often
+$N$ node follow $\pexp$ if that outcome occurs infinitely often
+on its visits, and follow $\pst$ otherwise. Follow the only
+continuation at $P$. This constructs an infinite path all of
+whose prefixes are visited infinitely often. For a fixed prefix
+$\gamma$ of the path, only finitely many stages go left of it.
+Indeed each such deviation occurs at one of finitely many
+earlier $\pst$ choices where the left outcome occurs only
+finitely often. Thus the records of all nodes strictly to the
+left of $\gamma$ are bounded jointly, since only finitely many
+were visited on those finitely many stages.
+
+Consider a $P$ node $\beta$ on this path. Its bound on visits
+is bounded, by the previous observation and because each
+ancestor where the path takes $\pst$ expands only finitely
+often. If the global flag is ever set, the zero output is
+defeated by a permanent entry. Otherwise suppose
+$\varphi_k=A_i$. A member $x$ of the pool above the bound
+stays out forever and hence has output zero. At all sufficiently
+late visits the node is eligible. The finitely many earlier
+$P$ levels can each act at most once, so eventually it acts.
+This contradiction settles every $P$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PairAgreement}\MGspot{proof.FND05-PairAgreement}%
+Now suppose both computations at a true-path $N$ node $\alpha$
+give the same total $f$. There must be infinitely many expansions,
+since any fixed finite amount of agreement eventually becomes
+visible on all visits. Fix a stage after all deviations to the
+left of $\alpha$ and all actions of earlier $P$ levels. Between
+two successive expansions at this node the following invariant
+holds. At the first expansion the two computations agree on
+the first $h_\alpha$ inputs, using the incremented value.
+The single possible entry at that stage can destroy these
+calculations on at most one side. On every intervening stage
+the path visits $\alpha$ with outcome $\pst$ or lies to its
+right. An acting node below $\alpha$ in the first case respects
+$u_\alpha$ by the second rule. An acting node to the right in
+the second case respects it by the first rule. Earlier levels
+no longer act. Thus one whole side of the agreement survives
+until the next expansion. At that expansion both sides again
+agree on the old inputs and therefore have their old values.
+
+Consequently all later expansion values on these inputs equal
+the first ones, and convergence with the final oracles makes
+these values $f$'s. To compute $f(x)$ hardwire the finite node
+$\alpha$ and the chosen stage bound. Search the computable stage
+record for a later expansion there with incremented length
+greater than $x$, then output the agreed value. The search halts
+under the totality hypothesis. This uses neither the infinite
+path of outcomes nor an oracle for recognizing it. It proves the
+implication at every $N$ and completes the construction.
+\end{proof}
+
+For the agreement calculation at a particular node the hypotheses
+are infinitely many visits, finitely many deviations to its left,
+and the given common total function. With these facts and a late
+enough stage fixed as constants, the search need not test whether
+the node is on the true path.
+
+
+\section{Correct initial segments in a changing enumeration}
+
+The last two theorems require a way to pass information through
+stages that may later turn out to be wrong. The following stage
+order is computed solely from the enumeration seen so far.
+Which stages remain correct forever can be decided using the
+set itself.
+
+\begin{result}{FND05-D01-07}{True stages for an enumeration}
+For any computable nested finite approximation $(D_s)$ of a
+computably enumerable $D$, there is a computable rooted order
+on stages with an infinite chain of true stages decidable in $D$.
+Each stage $s$ carries a length $d_s$ tending to infinity.
+A true stage gives the final $D$ below $d_s$, and every later
+stage extends it in the order. The ancestors of a true stage
+are true, and consecutive true stages are parent and child.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-07}%
+\begin{proof}
+Use a finite approximation as in \resref{FND05-C02-01}.
+Put $d_0=0$ and, for $s>0$, set
+\[
+ d_s=\min\bigl(\{s\}\cup(D_s\setminus D_{s-1})\bigr).
+\]
+Use the order
+\[
+ s\preccurlyeq t\quad\Longleftrightarrow\quad
+ s\leq t\ \text{ and }\ d_s\leq d_v
+                   \ \text{for every }s<v\leq t .
+\]
+The test is finite and $0$ is below every stage. Transitivity
+follows by concatenating intervals and using $d_s\leq d_t$
+on extensions. If $s<t$ are both below $v$, then $s$ lies
+below $t$ by restriction of the test interval. Hence strict
+ancestors of each positive stage are a nonempty finite chain
+with a greatest element, its parent. When $s\preccurlyeq t$,
+no number below $d_s$ has entered between those stages, so all
+runs using this prefix are preserved by \resref{FND05-C03-01}.
+
+The lengths tend to infinity because each finite initial
+segment receives only finitely many new entries. Call a stage
+true if $D_s\plim d_s=D\plim d_s$. This is decidable in $D$
+and equivalent to $s\preccurlyeq t$ for every $t\geq s$,
+since the artificial bound $t$ at later stages exceeds $d_s$.
+Every tail of the sequence of lengths has a least value
+attained at a stage, which is therefore true. Thus true stages
+are unbounded. An ancestor of a true stage is true by
+transitivity together with the order test up to that stage.
+All true stages are comparable, so two consecutive ones have
+no intermediate ancestor.
+\end{proof}
+
+The parent can move far back in ordinary time. In particular, if a
+change to a second enumeration occurs during an interval of false
+stages, it is seen again when that enumeration is compared at
+consecutive true stages.
+
+Indeed let $u>0$ be a false stage where $y$ first enters any
+second increasing approximation. Take the last true stage $s<u$
+and the first true stage $t>u$. Then $p(t)=s$ for the parent map,
+and $y$ is new relative to $s$ but already present at $t-1$.
+
+Such gaps can be arbitrarily long even with strictly ordered
+enumerable degrees. Approximate $D=\mathbb N$ by entering $k$
+at stage $2^{k+1}$. These stages are true, since their lengths
+are $k$ and all smaller numbers are present. Every intervening
+stage has length equal to its stage number and still misses $k+1$,
+so is false. Approximate $C$ by entering $2u$ at each stage $u$
+and enumerating $2e+1$ for $e$ in a fixed undecidable enumerable
+halting set. Thus $D\plt C$. For consecutive powers as above,
+take $u=s+1$ and $y=2u$. The changes just described occur with
+$t-p(t)=2^{k+1}$ unbounded.
+
+
+\section{Prescribing the jump of an enumerable set}
+
+The ordinary jump inversion proof decides now whether any finite
+extension would lead to a halt. A computable enumerator is unable
+to ask this question. We encode a limit into each column and
+protect jump computations of higher priority. Only finitely many
+places in a column will need exceptional treatment.
+
+\begin{result}{FND05-D01-08}{Sacks jump inversion}\MGspot{result.FND05-ColumnLimit}\MGspot{proof.FND05-ColumnLimit}
+Let $J$ be enumerable in $K$ and suppose $K\pcomp J$.
+There is a computably enumerable $A$ such that $A'\pequiv J$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-08}%
+\begin{proof}
+By \resref{FND05-C03-03} write
+\[
+ x\in J\quad\Longleftrightarrow\quad
+       \exists b\ \forall z\ R(x,b,z)
+\]
+with decidable $R$. Uniformly produce a nondecreasing computable
+array $m_x(s)$ bounded exactly for $x\in J$. Take the least
+$b\leq s$ passing the tests $z\leq s$, with default $s+1$.
+A rejected candidate stays rejected, and each false candidate
+is eventually rejected. Thus a least true candidate bounds the
+array, while in its absence the array tends to infinity.
+
+Use a computable bijective pairing with
+$\langle x,y\rangle\geq y$, for example the triangular pairing
+$\frac12(x+y)(x+y+1)+y$, whose successive diagonals partition the
+naturals. Start $A_0=\varnothing$. At stage $s$ the prefix bound
+$d_s$ of \resref{FND05-D01-07} for this very enumeration is
+known from $A_s$ and the preceding approximation. For $e\leq s$
+test whether
+\[
+ \Phi_{e,s}^{A_s}(e)\downarrow
+               \quad\text{with use at most }d_s .
+\]
+If so call the test active and let $r_e(s)$ be that use.
+Otherwise put $r_e(s)=0$. Retain the active bit to distinguish
+a convergent run with no queries. For $e>s$ use zero.
+Obtain $A_{s+1}$ by adding exactly the following eligible numbers
+to $A_s$:
+\[
+ \langle x,y\rangle,\qquad
+ x\leq s,\quad y<m_x(s),\quad
+ \langle x,y\rangle\geq\max\bigl(\{0\}\cup\{r_e(s):e<x\}\bigr).
+\]
+All additions are simultaneous. The tests are bounded simulations
+as in \resref{FND05-C03-01}, so this is a computable finite-stage
+enumeration in the sense of \resref{FND05-C02-01}.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-ColumnJump}\MGspot{proof.FND05-ColumnJump}%
+For verification let $u_e$ be the actual use of $\Phi_e^A(e)$
+if it converges, and zero if it diverges. At all sufficiently
+late true stages $r_e(s)=u_e$. Indeed, every active test at a
+true stage is correct, and any actual convergence eventually
+fits the time and length bounds. Consequently if $x\notin J$,
+every $y\geq M_x=\max(\{0\}\cup\{u_e:e<x\})$ eventually enters
+column $x$ at a true stage's update. If $x\in J$, its column
+is finite since $m_x$ is bounded. Thus
+\[
+ J(x)=\lim_y\bigl(1-A(\langle x,y\rangle)\bigr).
+\]
+The limit lemma \resref{FND05-C03-04} gives $J\pcomp A'$.
+
+For the upper reduction we describe exactly what $J$ computes by
+induction on $e$. At the start of step $e$ suppose it has found
+the jump bits and actual uses at smaller indices, and has
+ordinary programs deciding the earlier columns. First produce
+an ordinary decision program for column $e$.
+\begin{itemize}[leftmargin=*]
+\item If $e\in J$, find a bound on $m_e$ by asking $K$ for
+successive $b$ whether $\exists s\ m_e(s)>b$. Stop at a
+negative answer. Below that bound ask $K$ which entries
+actually appear in this column.
+\item If $e\notin J$, every place at least $M_e$ belongs to
+the column, as just proved. Ask $K$ about the finitely many
+smaller places.
+\end{itemize}
+These are ordinary enumerable questions by
+\resref{FND05-C03-02}, and $J$ computes $K$. Only a finite
+table and a default answer are needed for each column.
+In particular no query to $J$ or $K$ is needed to run the
+resulting programs.
+
+Now ask $K$ whether there is a stage $s\geq e$ where the test
+for $e$ is active with use $u$, and on every position below $u$
+in columns $0,\ldots,e$ the approximation $A_s$ agrees with
+the computed final tables. This is an ordinary enumerable test
+using the programs just obtained as finite constants.
+Actual convergence gives such a stage since its use is finite.
+Conversely a witness stage protects the computation forever.
+The specified earlier columns cannot change below $u$ because
+the enumeration is increasing. At the update, all later columns
+$x>e$ respect $r_e(s)=u$. Hence the run is still present at
+$s+1$. No position below $u$ has changed, so $d_{s+1}\geq u$
+and the run is again active. Induction proves that the entire
+prefix survives. In the positive case search for a witnessing
+stage and use its $u$ as the actual use. In the negative case
+record zero and divergence. This completes the induction and
+computes each bit of $A'$ in $J$.
+\end{proof}
+
+The approximation and the lower reduction use only enumerability
+of $J$ relative to $K$. For the upper reduction, encode each of
+the finitely many columns by its finite exceptional table and a
+default bit. Encode that list in column order. Reading it is an
+ordinary computation. The search for a matching stage is thus
+uniformly enumerable with that table as an integer parameter.
+After deciding existence using $K$, search in the positive case
+for the first match and read the use there. The preservation
+argument gives the actual final use. In the negative case record
+the default for divergence. Only the production of the tables and
+the decisions about existence use $J$.
+
+
+
+\section{Finding room in every enumerable interval}
+
+Fix computably enumerable $D\plt C$. An additional enumeration
+$A$ should supply information unavailable in $D$ while leaving
+some information in $C$ unavailable even in $A\oplus D$.
+We will arrange that $A$ is computable from $C\oplus D$ by
+allowing a number to enter $A$ only when an assigned question
+about $C$ has just been answered positively along the stage
+order of $D$. Using the ordinary immediately preceding stage
+instead would miss a change first seen at a false stage.
+
+\begin{result}{FND05-D01-09}{Sacks density}\MGspot{result.FND05-DensityStages}\MGspot{proof.FND05-DensityStages}
+If $D$ and $C$ are computably enumerable and $D\plt C$, there
+is a computably enumerable $E$ such that $D\plt E\plt C$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D01-09}%
+\begin{proof}
+Take computable finite approximations $D_s,C_s$ as in
+\resref{FND05-C02-01}. Apply \resref{FND05-D01-07} to $D_s$.
+Use its lengths $d_s$, order $\preccurlyeq$ and parent $p(s)$
+for $s>0$. The construction computes the tree up to each current
+stage. It never tests whether a stage is true. Reserve the term
+\emph{ancestor} for the order on stages, and use
+\emph{priority} for the following fixed list
+$N_0,P_0,N_1,P_1,\ldots$:
+\[
+ N_i\colon\ \Phi_i^{A\oplus D}\ne C,\qquad
+ P_i\colon\ \Phi_i^D\ne A.
+\]
+Their two purposes differ. An $N_i$ protects present initial
+agreement. A $P_i$ assigns fresh positions of $A$ to bits of
+$C$ when it sees initial agreement. If its proposed reduction
+were correct, $D$ could recognize when a bit of $C$ had to
+stop changing.
+
+\medskip
+\noindent\textbf{Data attached to a stage.}
+Each stage has a record for each of the first $s+1$ requirements.
+The $N$ records give numerical restraints on $A$. The $P$
+records consist of markers $(y,x)$ assigning position $x$ of
+$A$ to question $y\in C$. A new position is always larger than
+its stage of assignment, its question, and every position ever
+assigned, including on other branches. A global counter suffices
+for this choice. Thus an assigned position has exactly one
+owner and one question. For a given $P_i$ and question $y$ there
+will be at most one marker on any chain of stages. Different
+branches may use different positions for the same question.
+
+For example assign $x=s^3+is+y+1$ at stage $s>0$ to $P_i$
+and question $y$. Here $2i+1\le s$ and $y<s$, so the positions
+are distinct within a stage and precede all positions for the next
+stage. Equivalently the marker is made exactly at the first ancestor
+on its chain whose agreement length exceeds $y$, counting the
+current stage itself when testing coverage.
+
+
+Use $A_s$ for the finite set after the entries at stage $s$,
+with $A_0=\varnothing$ and no records at stage zero. At stage
+$s>0$ perform the following two steps in order.
+
+\medskip
+\noindent\textbf{Entries.}
+Inspect the records at all strict ancestors of $s$. For every
+marker $(y,x)$ of $P_i$ in those records put $x$ into $A$ if
+\[
+  y\in C_s\setminus C_{p(s)}
+  \quad\text{and}\quad
+  x\geq r
+  \quad\text{for every restraint }r
+  \text{ of a higher priority }N
+  \text{ on those ancestors}.
+\]
+Here higher priority means higher than $P_i$.
+Keep all previous entries, including entries made on branches
+no longer followed. The resulting set is $A_s$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DensityUpper}\MGspot{proof.FND05-DensityUpper}%
+\medskip
+\noindent\textbf{New records.}
+In all simulations allow $s$ steps and require every query to
+$D_s$ to be strictly below $d_s$. For a join query this is a
+condition on the decoded $D$ coordinate. Require every query
+to $A_s$ to be below $s$. As in \resref{FND05-C03-01}, a run
+exceeding its available prefix gives no convergence in this test.
+\begin{itemize}[leftmargin=*]
+\item For $N_i$ record the length $\ell_i(s)\leq s$ of the
+longest initial interval on which $\Phi_i^{A_s\oplus D_s}$
+converges in the test and agrees with $C_s$. Record as its
+restraint one above the largest $A$ coordinate queried in these
+runs, with zero for none. This restraint is at most $s$.
+\item For $P_i$ compute the corresponding length $k_i(s)\leq s$
+of agreement of $\Phi_i^{D_s}$ with $A_s$. For each $y<k_i(s)$
+for which $P_i$ has no marker on the strict ancestors of $s$,
+assign a new marker $(y,x)$ at $s$. There is no need to assign
+a second marker if its position already entered $A$.
+\end{itemize}
+Use zero lengths and restraints and empty lists for requirements
+not yet considered. This completes the stage. We have described
+a computable enumeration because all ancestor tests, records,
+simulations and updates used at any stage are finite and effective.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DensityN}\MGspot{proof.FND05-DensityN}%
+\medskip
+\noindent\textbf{Computing the enumeration from the endpoints.}
+For input $x$, use $C$ to find a stage after which $C_s$ is
+correct through $x$ inclusive, by comparing that finite prefix
+with $C$. Use $D$ to find a true stage $t>x$ after this
+settlement. At every $s>t$, the parent $p(s)$ is at least $t$
+in ordinary time since $t$ is an ancestor of $s$. Any marker
+at position $x$ has question $y<x$. Hence for that marker there
+can be no further change of $C$ between parent and child. No new
+marker at position $x$ can be appointed either. Thus
+$A(x)=A_t(x)$ and $A\pcomp C\oplus D$.
+
+\medskip
+\noindent\textbf{Induction along the priority list.}
+For $N_i$ we prove the lengths $\ell_i(s)$ are bounded on true
+stages. For $P_i$ we prove the lengths $k_i(s)$ are bounded on
+true stages. Each assertion implies the associated inequality,
+since equality of the final functions would eventually give
+agreement through every fixed finite segment. Indeed $d_s$
+tends to infinity, the simulations acquire enough time, and each
+of the finitely many required oracle and output bits settles.
+We also prove boundedness of the true restraints of each $N_i$.
+A bound on length alone does not immediately bound uses, so
+we establish both bounds in the same induction.
+A verified $P_i$ assigns only finitely many markers at true
+stages, since those stages are a chain and each question
+receives at most one assignment on a chain.
+
+Consider $N_i$ and assume the assertions for its predecessors.
+The finitely many higher priority $P$ requirements assign only
+finitely many positions on true stages. Take a time $s_0$ after
+all entries that ever occur at those positions. This constant
+exists even though the construction need not know it.
+For any true stage $s>s_0$ the $A$ prefix protected by the
+restraint of $N_i$ at $s$ is permanent. In fact any later entry
+is made using a marker on the ancestor chain of the later stage.
+That chain includes $s$. For a lower priority $P$ the entry
+test respects this restraint. For a higher priority $P$ the
+marker was either assigned at or before $s$ on this chain,
+in which case its assignment was at a true stage and its possible
+entry is already past, or assigned later than $s$, in which
+case its position exceeds $s$ and hence the restraint. This
+argument also covers later entries made at false stages.
+All $D$ coordinates queried at $s$ are already correct by
+truth. Consequently each of the $\ell_i(s)$ agreements at
+$s$ gives the final value of the corresponding oracle run.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DensityP}\MGspot{proof.FND05-DensityP}%
+If the true lengths were unbounded, $D$ could compute $C(x)$.
+Hardwire $s_0$, find a true $s>s_0$ with $\ell_i(s)>x$, and
+read $C_s(x)$. The answer is permanent as a computation, and
+arbitrarily late true agreements at $x$ show it equals $C(x)$.
+This contradicts $C\pncomp D$. The lengths are therefore
+bounded. After $s_0$ each input contributing to a true
+agreement contributes only the use of its fixed final run.
+There are only finitely many such inputs. Together with the
+finitely many earlier records this bounds the true restraints,
+as required.
+
+Now consider $P_i$. Let $b$ bound all true restraints of the
+finitely many higher priority $N$ requirements. If the true
+lengths $k_i(s)$ are unbounded, then $\Phi_i^D=A$. Indeed each
+run contributing to such an agreement at a true stage already
+uses correct $D$ answers and each bit of $A_s$ stabilizes.
+Also every $y$ has a marker on the true chain, since a true
+agreement longer than $y$ supplies one unless it is already
+present. For $y>b$ its position $x$ is larger than $b$.
+
+Under this supposition the following $D$-algorithm decides
+$C(y)$ for $y>b$. Search true stages for the assignment of
+this marker. Next find a true stage $s$ at or after the
+assignment with $k_i(s)>x$. Both searches terminate by
+unboundedness. If $y\in C_s$ return yes. Otherwise $x$ is
+absent from $A_s$ since this position can be entered only
+with a positive answer about $y$. The agreement at $s$ gives
+$\Phi_i^D(x)=0$, so by the supposed equality $x$ can never
+enter $A$. If $y$ entered $C$ later, take the first true stage
+$t>s$ with $y\in C_t$. Its parent is the preceding true stage
+and still omits $y$. The marker lies on the strict ancestors
+of $t$, all of which are true. Their higher restraints are
+at most $b<x$. Thus the entry rule would put $x$ into $A$,
+a contradiction. Return no. Hardwiring the remaining finitely
+many bits through $b$ now gives $C\pcomp D$, impossible.
+This proves boundedness for $P_i$ and completes the induction.
+
+Finally take $E=A\oplus D$, computably enumerable by interleaving.
+The join property of \resref{FND05-C03-02} gives
+$D\pcomp E\pcomp C$ since $D\pcomp C$.
+Every proposed computation of $A$ from $D$ was defeated by
+some $P_i$, and every computation of $C$ from $E$ by some
+$N_i$. Both comparisons are strict.
+\end{proof}
+
+There are two different uses of a true stage in these proofs.
+For jump inversion a correct stage supplies a genuine converging
+computation, and finite column tables make a search for such a
+run possible. For density the earlier endpoint itself can recognize
+correct stages. On that chain a single new positive answer about
+the upper endpoint gives permission to change the constructed set.
+The ancestor test ensures that a change first noticed off the
+chain is still available on it.
+\endgroup

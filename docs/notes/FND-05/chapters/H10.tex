@@ -1,0 +1,226 @@
+\chapter{From register runs to polynomial equations}
+\begingroup
+A register program has finitely many instructions. A successful run
+can visit an instruction arbitrarily often. How can one fixed polynomial
+check every visit? We put all values of one register into a single
+integer. Then we check all increments in one equality, all decrements
+in another, and do the same for the finitely many control transfers.
+
+\section{Reading a whole word at once}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-FiniteDioph}\MGspot{proof.FND05-FiniteDioph}%
+Our variables range over $\mathbb N$, including zero. A Diophantine
+description of a relation has the form
+\[
+             \exists y_1,\ldots,y_m\quad P(\vec x,\vec y)=0
+             \qquad(P\in\mathbb Z[\vec X,\vec Y]).
+\]
+Use fresh witnesses at each occurrence. Sums of squares implement
+conjunctions and products implement disjunctions, since unused witnesses
+can be filled with zeros. One can introduce values of functions with
+such graphs by existential quantification. Inequalities use a slack
+variable, with an extra $1$ for strict inequality. Thus, for $b>0$, both
+quotient and remainder are available through $a=bq+r$, $r<b$.
+
+For total natural-number operations add the alternative $b=0$
+with quotient zero and remainder $a$. For an empty conjunction
+use $0=0$ and for an empty disjunction use $1=0$. Thus the same
+rules apply to all finite index sets, including when substituting
+a family of functions by introducing their graph witnesses.
+
+
+\begin{result}{FND05-C02-10}{Digit tests by one equation}
+The graphs of exponentiation, the binomial coefficient (zero above the
+diagonal), binary digit inclusion $u\preceq v$ and bitwise intersection
+$u\mathbin{\&}v$ have Diophantine descriptions.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-10}%
+\begin{proof}
+We use the proved power graph in Mathlib, \texttt{Dioph.pow\_dioph}
+applied to the two coordinate projections \texttt{Dioph.proj\_dioph}.
+The convention is $0^0=1$. To check the interface, \texttt{DiophFn}
+puts the output at the extra coordinate and \texttt{Dioph} quantifies
+a family of auxiliary naturals. Even when its index type is infinite,
+the integer polynomial uses only finitely many indices. Indeed a
+constant has empty support, a projection has singleton support and
+a binary polynomial operation uses the union of the two supports.
+Restrict to these indices, and extend a finite witness by zero in the
+opposite direction. This gives exactly the format above.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BinomialDigits}\MGspot{proof.FND05-BinomialDigits}%
+For $b=2^{n+1}$ take the digit at place $k$ of $(1+b)^n$ in base $b$.
+Expanding the $n$ factors by subsets shows that the coefficient at $k$
+is $\binom nk$, bounded by $2^n<b$. There are no carries. The digit is
+the quotient by $b^k$ reduced modulo $b$.
+
+Write $v=\sum_{i\in I}2^i$ and let $u\preceq v$ mean that every set bit
+of $u$ belongs to $I$. Modulo two, repeated squaring gives
+\[
+            (1+X)^v=\prod_{i\in I}(1+X^{2^i}).
+\]
+A power $X^u$ occurs once precisely under the stated inclusion,
+by uniqueness of binary expansion. Thus $u\preceq v$ is the oddness of
+$\binom vu$. Two numbers $a,b$ have disjoint bits exactly when
+$a\preceq a+b$. Indeed, overlap makes the lowest place of overlap
+zero in the sum, as no lower bit carries into that place. Without
+overlap, addition simply takes the union. Finally require
+$u=w+a$, $v=w+b$, with $w,a,b$ pairwise disjoint. These conditions
+say exactly that $w$ consists of the common bits.
+\end{proof}
+
+\section{A parallel check of one computation}
+
+\begin{result}{FND05-C02-11}{A polynomial certificate for a run}\MGspot{result.FND05-ColumnConstraints}\MGspot{proof.FND05-ColumnConstraints}\MGspot{result.FND05-RegisterCertificate}\MGspot{proof.FND05-RegisterCertificate}
+For each fixed finite register program of \resref{FND05-C01-02},
+halting from a specified entry label and initial register tuple is
+expressible by a single existential polynomial condition on the tuple.
+The final registers may also be prescribed.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-11}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PackedRows}\MGspot{proof.FND05-PackedRows}%
+\begin{proof}
+Give halt labels a stationary self-loop and assign consecutive numerical
+labels. Regard any exceptional rejecting instruction as a permanent
+nonhalting loop. Guess a number $t$ of transitions and a base $B=2^b$,
+$b\ge2$, larger than twice every label. Guess one column $X$ for each
+register and one for the program counter $P$. Place row $i$ at weight
+$B^i$, for $0\le i\le t$. Define
+\[
+       U=(B^t-1)/(B-1),\qquad V=U+B^t,\qquad
+       X\preceq (B/2-1)V .
+\]
+Impose the last constraint on every column, including $P$.
+It bounds each digit strictly below $B/2$ and forbids higher rows.
+Read row zero by remainder modulo $B$ and the last row by quotient
+by $B^t$. Require the initial configuration and a halt label at the end.
+For every column put $X^-=X\bmod B^t$ and $X^+=\lfloor X/B\rfloor$.
+These align source and target rows, both indexed by $0,\ldots,t-1$.
+
+Indeed in any base $B>1$ a sum of $n$ digits below $B$ splits
+at position $i$ into a remainder below $B^i$ and a multiple of
+$B^i$. Division and one more remainder recover digit $i$ for
+$i<n$. The sum of $n$ unit digits is $(B^n-1)/(B-1)$ by
+telescoping, also for $n=0$. For a power of two the digits are
+disjoint binary blocks, so the mask condition is equivalent to
+precisely the displayed restrictions on the digits. The same
+reasoning for a unit mask allows just zero and one in each block.
+
+
+Split each conditional instruction into its two edges. Each edge $e$
+gets a selector $S_e\preceq U$. Require pairwise disjoint selectors
+and $\sum_e S_e=U$. An edge is thereby assigned to each transition
+exactly once. For this edge set
+\[
+          [X]_e=X\mathbin{\&}\big((B-1)S_e\big).
+\]
+Since each digit of $S_e$ is $0$ or $1$, multiplication fills the
+selected blocks with ones and leaves the others zero. For an edge
+$i\to j$ impose
+\[
+             [P^-]_e=iS_e,\qquad [P^+]_e=jS_e .
+\]
+Unchanged registers satisfy $[X^-]_e=[X^+]_e$. For an increment require
+$[X^+]_e=[X^-]_e+S_e$. For the positive decrement branch require
+$[X^-]_e=[X^+]_e+S_e$, which already tests positivity. For the zero
+branch require both masked columns zero for the tested register.
+A halt loop leaves every register unchanged.
+
+These are finitely many tests by \resref{FND05-C02-10}. The spare bit
+in each row guarantees that no test addition can carry into the next
+row. Digitwise equality therefore recovers the actual sequence of
+configurations. Conversely, for any finite halting run choose $b$ large
+enough for all its entries, form the columns and select the actual edges.
+For $t=0$ all selectors vanish and the sole row must already halt.
+The preliminary polynomial rules finish the construction.
+\end{proof}
+
+For clarity, collapse every missing address, including a missing
+entry, to the one rejecting label equal to the program length.
+Use any finite register set containing register zero, all touched
+registers and all requested input and output positions. Values
+outside it never affect a transition. Keep all columns, selectors,
+$b,t$ and endpoint coordinates free for now. The test on this
+whole tuple is Diophantine by finite conjunction and a finite
+disjunction over actual halt labels. Selector disjointness prevents
+carries even in their sum, and after selection the increment
+identity works in any base at least four since each selected
+digit plus one is still below the base.
+
+For fixed $t$ the test, with the other auxiliary data existentially
+bound, says exactly that after $t$ register steps the current
+instruction is halt and the indicated registers have their final
+values. In particular the instruction need not yet have been read.
+The stationary loops represent the frozen transitions after it is
+read. Thus an actual halt flag is obtained at latest one step
+later, and a raised flag implies the instruction is still halt.
+Quantify $t$, set unlisted initial registers to zero and quantify
+unrequested final values. This gives the condition for any finite
+choice of input and output coordinates.
+
+
+\begin{result}{FND05-C02-12}{Diophantine representation and the tenth problem}\MGspot{result.FND05-DPRM}\MGspot{proof.FND05-DPRM}
+For every finite arity, a relation on natural numbers is computably
+enumerable exactly when it is Diophantine. No algorithm decides whether
+an input integer-coefficient polynomial in finitely many variables has
+a zero in the naturals. The same holds for zeros in the integers.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C02-12}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PolyCodes}\MGspot{proof.FND05-PolyCodes}%
+\begin{proof}
+Given a c.e. relation, choose a recognizing program by
+\resref{FND05-C02-01}. Starting with the arguments in separate registers,
+first run the fixed tuple encoder by \resref{FND05-C01-02}, resetting
+scratch registers, and then run the recognizer. This avoids an
+assumption about the Diophantine nature of the encoder.
+Use \resref{FND05-C02-11} with those input registers and zeros elsewhere.
+Conversely one can search all witness tuples in boxes of increasing
+size. Integer polynomial evaluation is effective by keeping positive
+and negative summands separately.
+
+In arity zero the forward tuple encoder supplies zero. In the
+reverse direction reject every nonzero tuple code in that arity
+by looping, and on zero search using the empty tuple. For positive
+arity every code unpacks uniquely.
+
+
+Apply the representation to the fixed undecidable halting set of
+\resref{FND05-C02-02}. Fix its polynomial once. Substitution of a numeral
+for the input variable is effective, so a decision procedure for
+solvability would decide halting. The reduction requires no search for
+the polynomial during a call. For integer solutions replace each remaining
+natural variable by a sum of four squares of fresh integer variables.
+Nonnegativity is automatic, every positive value occurs by GEO03-D01-04,
+and zero occurs at four zeros. The two solvability questions therefore
+agree on the transformed instance.
+\end{proof}
+
+One precise syntax records arity and a postfix list of variables,
+integer literals, subtraction and multiplication. Evaluate with
+a stack of pairs representing differences. Multiply $(a,b)$ and
+$(c,d)$ as $(ac+bd,ad+bc)$ and subtract as $(a+d,b+c)$.
+Read missing entries as zero and take the final top, defaulting
+to zero. Substitution of a numeral replaces variable zero by a
+literal and lowers the other indices by one. For the four-square
+transformation replace variable $i$ by the postfix expression for
+the sum of the squares at $4i$ through $4i+3$, expressing addition
+by two subtractions, and quadruple the arity. All these list scans
+are primitive recursive. Induction on an expression shows that its
+instructions push exactly its value over any previous stack, and
+that the replacements emit the corresponding substituted expression.
+Searching all natural lists of the recorded length for equal output
+components semidecides solvability even under the default convention.
+In arity zero only the empty list is tested. Undecidability already
+holds when the proposed solver need answer only on genuine expressions.
+
+
+A hypothetical solver need only answer correctly and halt on
+well-formed polynomial codes. The reduction produces such a code
+at every input, since all substitutions, sums and products in the
+construction preserve valid polynomial syntax.
+
+
+The only arithmetic representation imported in the digit argument is
+the graph of powering. The number of auxiliary columns depends on the
+program. Their digit width and length depend on the witness run and
+are themselves quantified variables.
+\endgroup

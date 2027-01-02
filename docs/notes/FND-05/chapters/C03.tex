@@ -1,0 +1,804 @@
+\chapter{Oracles, quantifiers and degrees}
+\begingroup
+\newcommand{\Nora}{\mathbb N}
+\newcommand{\Omach}{\Phi}
+\newcommand{\ojump}[2]{#1^{(#2)}}
+\newcommand{\oless}{\leq_{\rm T}}
+\newcommand{\oequiv}{\equiv_{\rm T}}
+\newcommand{\omin}{\leq_{\rm m}}
+\newcommand{\ofin}{2^{<\omega}}
+\newcommand{\osig}[1]{\Sigma^0_{#1}}
+\newcommand{\opi}[1]{\Pi^0_{#1}}
+\newcommand{\odel}[1]{\Delta^0_{#1}}
+\newcommand{\oi}[1]{\mathsf{#1}}
+
+\section{What a finite computation reveals}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Oracle}\MGspot{proof.FND05-Oracle}%
+Giving a program the answers to all ordinary halting questions
+still leaves it with a halting problem of its own. Exactly one new
+alternation of number quantifiers pays for the extra information
+in the new halting test. A useful way to see the cost is to write
+out a transcript of a run. A positive oracle answer may have a
+short certificate even when the corresponding negative answer
+involves an assertion about \emph{every} possible certificate.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-SequenceTrees}\MGspot{proof.FND05-SequenceTrees}%
+Identify a set of natural numbers with its characteristic function,
+with value one on the set. Add to the register language a query
+instruction that branches according to the membership of a register
+value in a fixed set $X$. Denote its partial numerical functions by
+$\Omach_e^X$. We allow ordinary programs to ignore the new
+instruction. The \emph{use} of a converging computation is zero for
+no queries, and otherwise one more than the largest queried number.
+In $\Omach_e^\sigma$ a binary string $\sigma$ answers queries at
+indices strictly below its length. A run requesting an unavailable
+answer produces no output. A subscript $s$ on the operator allows
+at most $s$ simulated steps.
+
+Double an ordinary instruction code and use
+$2\langle r,\langle i,j\rangle\rangle+1$ for a query on $R_r$
+with yes and no destinations $i,j$. Keep the program tag. An
+unanswered query enters the permanent loop. Prepend each answered
+query to a log, coding $(n,b)$ as $2n+b$ for $b=0,1$. The log
+never affects control. Pair the time bound with the string code
+of the log for a transcript.
+
+
+\begin{result}{FND05-C03-01}{Finite oracle computations}\MGspot{result.FND05-OBCompiler}\MGspot{proof.FND05-OBCompiler}\MGspot{result.FND05-OBCore}\MGspot{proof.FND05-OBCore}\MGspot{result.FND05-OBMachine}\MGspot{proof.FND05-OBMachine}\MGspot{result.FND05-OBParameters}\MGspot{proof.FND05-OBParameters}\MGspot{result.FND05-OBReductions}\MGspot{proof.FND05-OBReductions}\MGspot{result.FND05-OracleBlocks}\MGspot{proof.FND05-OracleBlocks}\MGspot{result.FND05-OracleRuns}\MGspot{proof.FND05-OracleRuns}
+Bounded simulation is uniform, with a primitive recursive check of
+a proposed finite computation apart from comparing the recorded
+answer bits with the oracle. There are a universal oracle program,
+uniform specialization and subroutine composition. Every convergent
+run with use $u$ persists with its value and use under agreement
+below $u$. Along a chain of strings of unbounded lengths a computation
+with the union oracle converges exactly when some string already
+witnesses convergence.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-01}%
+\begin{proof}
+Use the record operations of \resref{FND05-C01-01} and the bounded
+register simulation of \resref{FND05-C01-03}. At a query record
+the index and the branch bit. Check the index against the specified
+register, the bit against the two possible values, and the next
+instruction against the selected successor. At other instructions
+use the old transition test. A finite loop checks the initial state,
+all transitions, and the final halt. Agreement of every recorded
+bit with $X$ makes this the actual run, by induction on its length.
+Equally, one can record a whole initial segment covering all queries,
+so that repeated questions are answered consistently.
+
+One exact check replays the program using the first matching
+answer in the proposed log and no answer at missing indices.
+Require the indicated output and equality of the entire resulting
+log with the proposed one. If the proposed answers agree with the
+oracle, induction reproduces the actual run in either direction.
+The step and bounded iteration are primitive recursive whenever
+the possibly partial answer table is supplied by a primitive
+recursive function of parameters and index with a missing-answer
+symbol. For an arbitrary full oracle the bounded interpreter returns
+zero on timeout and one plus the value on success. After a halt
+the whole state including the log is frozen.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OraclePrograms}\MGspot{proof.FND05-OraclePrograms}%
+An interpreter simulates each old transition by ordinary register
+code from \resref{FND05-C01-02}, and at a query copies the simulated
+index into its own query register and takes the appropriate branch.
+Running without a time bound gives universal evaluation, including
+failure to return. The prelude specializing ordinary inputs in
+\resref{FND05-C01-06} still works, and the ignored tag of that
+numbering still permits injective padding. To simulate a query by a second
+procedure, save the state, evaluate that procedure on the query
+index, and restore the state with the resulting branch. When the
+second procedure computes the required characteristic function,
+every such call returns the correct bit. Thus halting and divergence
+are preserved. All code transformations act on finite instructions
+without access to $X$.
+
+On a fixed convergent run every queried index is below $u$. The
+sequence of configurations is unchanged when the answers there
+are unchanged. In a chain one eventually has at least $u$ bits.
+Conversely a run on a string uses only bits already present in
+the union.
+\end{proof}
+
+Here are details about uniformity of the code operations. Use a
+block with input and output in register $r$ and all higher registers
+initially zero. It must preserve the lower registers, clear the
+higher ones on return and never halt on an undefined call, in
+any placement and with any incoming log. Shift both destinations
+of queries when relocating. Induction on walks then embeds ordinary
+exit traces and concatenates placed blocks as in
+\resref{FND05-C01-02}. A primitive recursive operation on lower
+registers can write its answer into a fresh higher one by that
+compilation.
+
+Generate families from primitive recursive operations and the
+query bit by strict composition, strict pairing and the tagged
+loop described after \resref{FND05-C01-07}. All have blocks by
+induction. Use a temporary higher output and move back for a
+basic map. For a query branch before clearing the old input and
+write the selected bit. Concatenate for composition. For pairing
+keep the input below two successive work registers, copy it to each
+in turn, run the corresponding block, pair the results and clean up.
+For a loop inspect the returned tag, move the payload back and
+either exit or repeat. Finite returns follow by induction on the
+number of repetitions. An undefined inner call or infinitely many
+positive-time repetitions prevent a halt. Taking $r=0$ and appending
+halt gives a single index for the whole family.
+
+Conversely the interpreter itself is generated. Its loop carries
+the coded simulation state, taking an ordinary primitive recursive
+step or fetching the required answer, and returns only at halt.
+One can equally fetch by a generated function on a parameter and
+query, provided it gives the required characteristic bit on every
+index. Using the interpreter for that function implements substitution.
+Freezing a supplied index in the interpreter therefore includes
+every uniformly programmed family, so the strict recursion and search
+constructions apply to them too.
+
+For a fixed block prepend the code to pair a constant with the input,
+clean the work area and relocate the block. This gives primitive
+recursive index maps by bounded list operations, in particular for
+specialization, strict composition and substitution with program
+numbers as parameters. Doubling the individual ordinary instruction
+codes embeds an ordinary program for any answer table. A fixed
+interpreter can also try candidates through stage $s$ for $s$ steps
+each and return the pair of a successful candidate and its value.
+Freezing the test index gives a primitive recursive dovetailing
+transformation. Finally a function's graph is decided on a pair by
+computing the function at the first coordinate and comparing with
+the second. The comparison is primitive recursive and so is the
+index transformation. Retrieval in the reverse direction was
+described after \resref{FND05-C01-07}.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-DegreeOrder}\MGspot{proof.FND05-DegreeOrder}%
+Write $A\oless X$ if some $\Omach_e^X$ is the total characteristic
+function of $A$. The same notation for a numerical function asks
+for that total function itself. The equivalence classes for mutual
+reducibility are \emph{Turing degrees}. A set is $X$-enumerable
+if a program with oracle $X$ lists exactly its elements, with
+repetitions and silent steps allowed. Define
+\[
+ X\oplus Y=\{2x:x\in X\}\cup\{2y+1:y\in Y\},\qquad
+ X'=\{e:\Omach_e^X(e)\downarrow\}.
+\]
+Use $\ojump X0=X$ and $\ojump X{n+1}=(\ojump Xn)'$.
+Put $K=\varnothing'$. Ordinary halting tests and this choice of
+$K$ are interchangeable by compiling programs that omit queries
+or that answer every query negatively.
+
+\begin{result}{FND05-C03-02}{Relative enumeration, degrees and jump}\MGspot{result.FND05-RelativeEnumeration}\MGspot{proof.FND05-RelativeEnumeration}
+The $X$-enumerable sets are precisely oracle program domains and
+projections of $X$-decidable relations. A set is $X$-decidable
+exactly when both sides are $X$-enumerable. Turing degrees form
+an upper semilattice with join induced by $\oplus$. The set $X'$
+is $X$-enumerable and complete for that class under ordinary total
+computable injective reductions. We have $X<_{\rm T}X'$ and
+$A\oless B$ implies $A'\omin B'$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-02}%
+\begin{proof}
+The parallel searches of \resref{FND05-C02-01} work by the
+interpreter in \resref{FND05-C03-01}. Search an enumeration for
+the input, or at step $s$ list the inputs at most $s$ seen to halt
+within $s$ steps. The latter bounded test gives the projection
+description. Conversely search the prospective witness values of
+a decidable relation. Run the two searches for opposite answers
+together to decide membership.
+
+To serialize a batch use a stage coding its number and an entry
+position, remaining silent outside the batch. To compare the two
+diagonal halting sets in either direction first freeze the original
+program and input in the respective simulation of ordinary or
+empty-oracle code. Ignore the new input. Setting the original input
+to the original index gives both many-one reductions.
+
+
+The single query and the subroutine construction give reflexivity
+and transitivity. Selecting even or odd indices recovers both
+summands. Conversely an oracle computing the summands computes
+the join by a parity test. This universal property makes the
+operation independent of representatives.
+
+Simulate the diagonal run to enumerate $X'$. For an $X$-enumerable
+set with domain index $i$, send $x$ to code ignoring its input and
+simulating $\Omach_i^X(x)$. Use the padding of
+\resref{FND05-C01-06} as extended above to record $x$ injectively.
+This transformation uses no oracle. It applies to $X$ itself.
+If $X$ decided its jump, the oracle program returning zero
+precisely when the decider says its input lies outside $X'$ and
+looping otherwise would contradict its own diagonal behavior.
+Finally substitute the fixed $B$-procedure for $A$ in each program
+testing $\Omach_e^A(e)\downarrow$. The new domain test reduces
+to $B'$ by the same code transformation.
+\end{proof}
+
+\section{Alternating searches}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-Hierarchy}\MGspot{proof.FND05-Hierarchy}%
+For $n\geq 1$, $\osig n(X)$ uses $n$ alternating nonempty blocks
+of unbounded number quantifiers starting existentially over an
+$X$-decidable matrix. Tuples are coded into single numbers. Allow
+dummy variables. Write $\opi n(X)$ for the dual class and
+$\odel n(X)$ for their intersection. Without an oracle letter the
+oracle is empty. The classes describe subsets of the standard
+naturals and their finite powers.
+
+\begin{result}{FND05-C03-03}{Post's theorem at every finite level}
+For each $X$ and each positive $n$,
+\[
+ \begin{aligned}
+ A\in\osig n(X)&\iff A\text{ is enumerable in }\ojump X{n-1},\\
+ A\in\odel n(X)&\iff A\oless\ojump X{n-1}.
+ \end{aligned}
+\]
+The definitions agree with the corresponding arithmetic hierarchies
+using bounded matrices and a predicate for $X$. The set $\ojump Xn$
+is one-one complete for $\osig n(X)$ and lies outside $\opi n(X)$.
+The two classes at level $n$ are incomparable by inclusion, each
+properly contains their intersection, and even their union is
+properly contained in $\odel{n+1}(X)$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BoundedMatrix}\MGspot{proof.FND05-BoundedMatrix}%
+\begin{proof}
+First check the convention about matrices. For an oracle computation
+the finite record of \resref{FND05-C03-01} can include, in addition,
+a coded table of all pairs of queries and answers. Primitive recursive
+record checks have existential bounded-matrix graphs by
+FND04-C03-01. To compare against the predicate $X$ under a bounded
+quantifier one may supply a residue-coded list, as there, of the
+indices and bits, with the primitive recursive check verifying
+that it reproduces the transcript. Extracting a residue is bounded
+by the supplied dividend and modulus, using a bounded quotient.
+The remaining comparison for each entry with $X$ is therefore
+bounded arithmetic in $X$. Existence of an accepting run has an
+existential bounded-matrix description, and so does existence of a
+rejecting run. For a total decision procedure we can choose either
+the first description or the negation of the second, merging the
+new block with the last block of the displayed prefix. Conversely
+bounded arithmetic is decided by finite loops. In particular
+a set is arithmetical in $X$ exactly when it occurs at some finite
+level. For this last assertion, pushing negations inward and
+renaming bound variables allows quantifiers to move across
+conjunction and disjunction when the other operand omits the
+variable, by the truth conditions over a nonempty domain.
+
+In particular the ternary relation saying that a specified program
+on a specified input returns a specified number uses just one
+existential block before a bounded matrix. A fixed formula reads
+only finitely many parameter values. Both positive-level prefix
+conventions exclude level zero. When passing to numerical codes of
+nullary relations throughout the induction, test that the code is
+zero before accepting it. The unique empty tuple supplies the
+converse translation.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BlockClosure}\MGspot{proof.FND05-BlockClosure}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-PostInduction}\MGspot{proof.FND05-PostInduction}%
+We detail a closure fact for use in the induction. A finite list
+of instances of one uniform predicate of the same prefix form,
+with length and parameters
+computed from the input in $X$, can be conjoined within that form.
+Take at each block a tuple of witnesses or of challenges, one entry
+per requirement. This works by induction from the common first
+block. Existence of a vector is equivalent to existence in each
+coordinate by finite choice. Requiring a conjunction for all vectors
+is equivalent to requiring each conjunct for every value of its
+coordinate. Lists can be padded with zeros and the empty conjunction
+is true. All projection and coding tests are effective by
+\resref{FND05-C01-01}. The same conclusion for disjunction follows
+by duality. One consequence is closure under bounded tests over
+indices of such lists.
+
+At $n=1$ the projection characterization in \resref{FND05-C03-02}
+proves the first equivalence. At any established level $n$ the jump
+$\ojump Xn$ is therefore complete for $\osig n(X)$ by the same
+result. In particular it decides all predicates in that class and
+its dual. An extra existential block over a $\opi n(X)$ predicate
+gives an enumeration in $\ojump Xn$.
+
+For the converse put $H=\ojump Xn$. Acceptance by an $H$-program
+is existence of a finite halting transcript whose positive answers
+all belong to $H$ and whose negative answers all lie outside $H$.
+The positive condition is $\osig n(X)$ and the negative one
+$\opi n(X)$ by the list argument. Move the leading existential
+block of the positive condition next to the transcript. The
+remaining positive part has at most $n-1$ blocks starting universally
+and may be padded to $n$. Conjoin with the negative condition and
+the record check. This gives $\osig{n+1}(X)$, including when the
+positive or negative list is empty. The second equivalence at each
+level follows from two-sided enumeration.
+
+If $\ojump Xn$ were in the dual class, it would be decidable in
+$\ojump X{n-1}$, contradicting strictness in
+\resref{FND05-C03-02}. Its complement witnesses the reverse
+noninclusion. The next ambiguous level includes both classes
+because their predicates are decided by $\ojump Xn$. The tagged
+join of this jump with its complement belongs to neither class
+at level $n$, since restricting to even or odd arguments would
+put the wrong side in that class.
+\end{proof}
+
+The alternating classes here start at positive levels. A zero
+remaining block count in the recursive test means that the
+matrix is read on the tuple already accumulated. It does not
+define an additional external pointclass at level zero.
+
+
+Here and below a limit of integers in a computation means that each
+output eventually stops changing. There is no demand for a
+computable time by which this happens.
+
+\begin{result}{FND05-C03-04}{The limit lemma}
+A total numerical function $f$ is computable in $X'$ exactly when
+$f(x)=\lim_s g(x,s)$ for a total $X$-computable $g$. The two
+index constructions are uniform under the respective hypotheses.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-04}%
+\begin{proof}
+Approximate $X'$ by the indices at most $s$ whose diagonal
+computations halt by $s$ with oracle $X$, using
+\resref{FND05-C03-02}. Run the given procedure on $x$ for $s$
+steps with this approximation, returning zero on timeout.
+The correct run has finite use and time. For all sufficiently
+large $s$ its answers are correct throughout by
+\resref{FND05-C03-01}.
+
+Conversely, for each $s$ compute $g(x,s)$ and ask whether some
+$t>s$ has $g(x,t)\ne g(x,s)$. The jump computes $X$ and answers
+this $X$-enumerable question by \resref{FND05-C03-02}. Stop
+at the first negative answer. The existence of a final value
+guarantees that this happens. Each construction uses only fixed
+instructions and the given index.
+\end{proof}
+
+\section{Five tests on program domains}
+
+Write $W_e=\operatorname{dom}\varphi_e$ and let $W_{e,s}$ be its
+finite approximation from \resref{FND05-C02-01}. A many-one
+reduction to an index set must produce the index before it knows
+the answer. In the following constructions the enumerator described
+on input $x$ prints a set. Searching that enumeration for an
+argument gives a program with that domain. Specialization by
+\resref{FND05-C01-06} gives the required total transformation
+of $x$.
+
+\begin{result}{FND05-C03-05}{Emptiness, totality and finiteness}
+The indices $\oi{EMP}$ of empty domains are $\opi1$-complete,
+the indices $\oi{TOT}$ of total programs are $\opi2$-complete,
+and the indices $\oi{FIN}$ of finite domains are
+$\osig2$-complete, all under many-one reductions.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-05}%
+\begin{proof}
+Using the finite domains of \resref{FND05-C02-01}, the upper
+bounds follow respectively from no finite stage
+containing an element, every input eventually being listed,
+and the existence of a bound on all elements listed at all
+stages. The input and stage in the last condition form one
+universal block.
+
+Use the normal forms of \resref{FND05-C03-03}. For
+$\forall t\,R(x,t)$ with decidable $R$, list zero on finding
+a failure. For $\forall n\exists t\,R(x,n,t)$, halt on $n$
+on finding such a $t$. For $\exists n\forall t\,R(x,n,t)$,
+at each stage $s$ list the least $n\leq s$ passing all tests
+$t\leq s$, or $s+1$ if none passes. The least permanent witness,
+if present, eventually wins every stage. If none exists, every
+fixed finite group of candidates eventually fails, so the
+printed values are unbounded. Each program is obtained uniformly
+by the specialization in \resref{FND05-C01-06}.
+\end{proof}
+
+\begin{result}{FND05-C03-06}{Moving holes}
+For each $\osig3$ predicate there is a uniform enumeration
+with finite complement on the positive instances and infinite
+complement on the negative ones. Thus $\oi{COF}$, the indices
+of cofinite domains, is $\osig3$-complete under many-one
+reductions.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-06}%
+\begin{proof}
+The upper bound is the formula saying that above some threshold
+every input enters at some stage. Write the given predicate as
+$\exists i\forall n\exists t\,R(x,i,n,t)$ with decidable matrix
+as in \resref{FND05-C03-03}. For $i\leq s$ measure
+\[
+ L_i(s)=\max\{k\leq s:(\forall n<k)(\exists t\leq s)\,R(x,i,n,t)\},
+\]
+using zero before $i$ is considered. This sequence is nondecreasing
+and unbounded precisely for a good $i$.
+
+At stage $s$ keep one distinct marker for each $j\leq s$. Move
+every old marker $j$ for which some $i\leq j$ has increased its
+measure. Print each abandoned position. Assign each moved or new
+marker a fresh position greater than $s$ and all positions used
+so far. Print every number at most $s$ not currently marked.
+Fresh positions have never been printed, and a missing number
+must remain marked forever once its own stage has passed.
+If there is a least good $i$, every marker with index at least
+$i$ moves infinitely and the complement has at most $i$ elements.
+If no $i$ is good, each marker is moved only finitely often
+and leaves a distinct permanent hole. The enumeration uses
+only bounded tests at each stage, and
+\resref{FND05-C02-01} and \resref{FND05-C01-06} give its index.
+\end{proof}
+
+The input may be any fixed finite tuple. Hardwire its code into
+the stage program to obtain the index uniformly. To obtain a
+single-output stream, queue all the newly enumerated entries in
+their stage order and emit the first waiting entry, pausing when
+the queue is empty. Each entry has only finitely many predecessors.
+This gives exactly the same set as the domain index.
+
+
+\begin{result}{FND05-C03-07}{The cost of recognizing decidable domains}
+The index set $\oi{REC}=\{e:W_e\text{ is decidable}\}$ is
+$\osig3$-complete under many-one reductions.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-07}%
+\begin{proof}
+By \resref{FND05-C02-01}, membership says that for some $j$,
+$W_e$ and $W_j$ are disjoint and cover the naturals.
+Disjointness is universal over bounded observations and
+coverage asks for a stage for every argument, giving the upper
+bound of \resref{FND05-C03-03}.
+
+Reduce $\oi{COF}$ from \resref{FND05-C03-06}. For each $n$ let
+$h_n(s)$ be the $(n+1)$-st missing number of the finite
+$W_{e,s}$, in increasing order. These positions are computed by
+search, and are nondecreasing. They stabilize exactly for those
+$n$ for which the final complement has at least $n+1$ elements.
+Indeed a bounded position has a limit and all smaller positions
+eventually settle, while each actually missing initial list
+bounds the corresponding positions.
+
+For $n\leq s$ associate a fresh finite block with $h_n(s)$ when
+first seen or whenever it changes. A block has an unprinted
+sentinel followed by $n+1$ places labeled $0,\ldots,n$. Blocks
+are allocated consecutively from zero without gaps, and all
+positions of an abandoned block are printed. In each current
+block print the places already seen in a fixed enumeration of
+an undecidable enumerable halting set from \resref{FND05-C02-02}.
+Repeat this update at every stage. The code of this enumerator
+is uniform by \resref{FND05-C01-06}.
+
+If $W_e$ is cofinite, only finitely many blocks ever become
+permanent. The new set is cofinite and hence decidable, without
+any uniform requirement on its decider. Otherwise every $n$
+has a permanent block. Given a decider for the new set, simulate
+allocations till a block for $n$ has a sentinel the decider says
+is missing. This block can never be abandoned. Query its place
+$n$ to decide the original halting question. This contradiction
+proves the reduction.
+\end{proof}
+
+\section{Choosing oracles by finite extensions}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-BinaryTrees}\MGspot{proof.FND05-BinaryTrees}%
+A finite bit string specifies a basic open set of binary sequences,
+the sequences extending it. We write $\sigma\preceq\tau$ for
+extension to the right and $\sigma^\frown b$ for appending a bit.
+A perfect set here is closed with no isolated points. The
+constructions that follow make choices using facts about
+arbitrary future extensions. Where only existence is asserted,
+these choices need not be computable. We can always use the least
+code among the successful finite choices.
+
+Over any alphabet use words for finite lists, streams for infinite
+sequences and trees for prefix-closed sets of words. A path has
+every initial word in the tree. A cylinder consists of streams
+with the specified initial word, equivalently agreement on its
+length. These cylinders form a basis because every finite set
+of coordinate conditions is covered by an initial segment.
+For a tree of pairs the projection consists of streams admitting
+a second stream such that every initial word of the coordinatewise
+pairing belongs to the tree.
+
+Encode a bit word by the string of its zero-one values. This is
+injective, so the characteristic sequence of the tree codes tests
+membership exactly. Sets and bit streams recover one another by
+taking the positions of the ones and the membership bits. Starting
+with the empty word and prefixing each possible bit lists exactly
+the words of each successive length. Testing that finite list for
+a node decides whether the level is inhabited. By prefix closure
+all levels are inhabited exactly when lengths are unbounded, or
+equivalently when there are infinitely many nodes, since boundedly
+many levels have finite union.
+
+
+\begin{result}{FND05-C03-08}{A perfect antichain}
+There is a nonempty perfect set of binary sequences any two
+distinct members of which have incomparable Turing degrees.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-08}%
+\begin{proof}
+For incompatible strings $\sigma,\tau$ and index $e$, let
+$x=|\tau|$. If some extension of $\sigma$ gives
+$\Omach_e(x)$ a convergent value, take it and append to $\tau$
+a bit different from that value. If none does, every infinite
+extension of $\sigma$ gives divergence on $x$ by
+\resref{FND05-C03-01}. Either choice ensures
+$\Omach_e^A\ne B$ for all extensions $A,B$ of the two strings.
+The conclusion survives all further extensions.
+
+Begin with the empty string. At stage $s$ split every current
+string by appending the two alternative bits. For each ordered
+pair of distinct new strings and each $e\leq s$ apply the
+preceding extension procedure to the current versions of that
+pair, one test after another. The finite list left at stage end
+is the next level. Take the intersection over levels of the
+unions of their basic open sets. It is closed, since at any
+failed level a sufficiently long prefix rules out every string
+on that level. Every sequence of choices of successive children
+has a unique union of unbounded length. Taking the other child
+at an arbitrarily late level shows that no such union is isolated.
+Two different unions are on different stems at all sufficiently
+late levels, so every reduction index is defeated in both
+directions.
+\end{proof}
+
+A single set can store a sequence of columns
+$A_i=\{x:\langle i,x\rangle\in A\}$. Computing each prescribed
+set from some coding need not require uniform access to the
+column correction data as a function of $i$. The next proof
+uses exactly this distinction.
+
+\begin{result}{FND05-C03-09}{Exact pairs and failure of meets}\MGspot{result.FND05-ExactColumns}\MGspot{proof.FND05-ExactColumns}
+For every nondecreasing sequence of degrees there are two degrees
+whose common lower bounds are exactly the degrees below some
+member of the sequence. Two degrees need not have a greatest
+lower bound.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-09}%
+\begin{proof}
+Choose representatives $A_0\oless A_1\oless\cdots$. Construct
+$B,C$ in columns. Before stage $n$ their columns $i<n$ are
+permanently fixed, differing in finitely many places from $A_i$
+on each side. Outside those columns only finitely many bits
+on each side are prescribed. At stage $n$ consider the $n$-th
+pair $(e,j)$ of oracle programs.
+
+Ask if for some input $x$ two finite strings respecting the
+respective prescriptions, including the completed columns
+wherever the strings meet them, give
+$\Omach_e(x)$ and $\Omach_j(x)$ distinct convergent outputs.
+If so prescribe all the indicated bits on their respective
+sides. These runs are permanent by \resref{FND05-C03-01}.
+If no such pair exists, add no bits in this step. Now fill
+column $n$ on both sides with $A_n$ except where bits are
+already prescribed. This restores the invariant. Every bit
+is eventually assigned.
+
+Use $n=\langle e,j\rangle$. Immediately before filling the column
+choose a common bound $b$ above all the finite prescriptions on
+both sides. Fixing the final bits below $b$ and all columns below
+$n$ preserves any disagreement chosen, or the impossibility of a
+disagreement if none was found. Relative to $A_n$ the left
+restrictions are decidable using finitely many corrections and
+the fixed prefix. Search all compatible left strings and time
+bounds and return the first witnessed output. This partial search
+succeeds exactly when some full oracle respecting those restrictions
+gives convergence, since every compatible string extends to such an
+oracle and every convergence has a finite witness.
+
+
+Each $A_n$ is computable from either side, by hardwiring the
+finite corrections for that particular $n$. Suppose now
+$\Omach_e^B=\Omach_j^C$ is a common total function. At their
+stage the disagreement choice was impossible. To compute
+the value on $x$, search finite extensions on the $B$ side
+alone for a convergent run on $x$. The fixed earlier columns
+and their finite corrections are decidable with $A_n$ by
+composition, and the finite outstanding prescriptions can
+also be put into the program. The search terminates because
+the actual $B$ gives a run. Its output must agree with a
+finite witness from the actual $C$, since otherwise the pair
+would have permitted disagreement. Thus the common function
+is computable from $A_n$. This proves the description of the
+lower bounds.
+
+Take the sequence of successive jumps of the empty set. It is
+strictly increasing by \resref{FND05-C03-02}. A greatest common
+lower bound would be below some member and above its strictly
+larger successor, which is impossible.
+\end{proof}
+
+One can also make every nontrivial piece of computable information
+about a sequence sufficient to recover the sequence. The key is
+to thin a tree so that a purported reduction either makes no
+distinctions at all or tells us which child was chosen at every
+branch.
+
+\begin{result}{FND05-C03-10}{A minimal nonzero degree}\MGspot{result.FND05-SplitTree}\MGspot{proof.FND05-SplitTree}
+Some noncomputable set $A$ has the property that every
+$B\oless A$ is computable or satisfies $A\oless B$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-10}%
+\begin{proof}
+Work with a total computable map $T:\ofin\to\ofin$ taking proper
+extensions to proper extensions and siblings to incompatible
+strings. Its paths are the unions of $T$ on successive prefixes
+of infinite binary sequences. Every image node extends to such a
+path. Restricting to all descendants of an image node with a fixed
+index string gives another map of the same kind.
+
+For a fixed $e$, call a pair of image nodes a split if on some
+input their finite-oracle $e$-computations converge with different
+outputs. Such nodes are incompatible by \resref{FND05-C03-01}.
+There are two possibilities.
+\begin{enumerate}[leftmargin=*]
+\item Some image node has no split among its descendants, including
+itself. Restrict to that node. If $\Omach_e$ is total along a
+remaining path, its values are computable without the path. On
+each input search all descendant image nodes and time bounds for
+a convergence. The given path supplies one. A different output
+would give a split.
+\item Every image node has a split above it. Begin with the
+original root. At each retained node search for a split above it,
+using bounded simulations in parallel. Make the two nodes found
+its two children, recording the witnessing input and outputs.
+All these searches terminate by assumption and are ordinary
+algorithms by \resref{FND05-C01-02}. They give a new computable
+map of the same kind with paths among the old ones. From the
+total output of $\Omach_e$ on any new path one recovers the path.
+At the root and at each subsequent node repeat the successful
+search. The output on the witnessing input selects exactly one
+child. Their lengths tend to infinity.
+\end{enumerate}
+
+Start with the identity map. At stage $e$ thin by the appropriate
+case, then restrict to one of the two immediate image children
+of the new root. Choose a child incompatible with $\varphi_e$
+if this is a total binary sequence, and either child otherwise.
+Only finite data are used to specify the chosen restriction.
+There need be no algorithm for determining the correct case.
+Each individual map remains computable.
+
+The sequence $A$ of growing roots avoids every total computable
+binary function. To see that it stays on every earlier tree,
+fix that tree and a level $k$ of its index strings. Every later
+root is extendible to an earlier path. Once its length exceeds
+the maximum length at level $k$, it extends a unique image at
+that level. These choices agree under restriction, so $A$ is
+an earlier path. Apply the dichotomy at the stage of any total
+characteristic function obtained from $A$.
+\end{proof}
+
+The same thinning argument works for any total numerical output
+of the functional. With access to its graph one recovers an output
+value by searching the possible values in order. Totality ensures
+that this search stops. At a splitting node compare the two
+different predicted numerical values with the value so recovered.
+There is no requirement that the output be binary.
+
+
+\begin{result}{FND05-C03-11}{Friedberg jump inversion}
+For every $B\geq_{\rm T}K$ there exists $A$ with
+$A'\oequiv A\oplus K\oequiv B$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-11}%
+\begin{proof}
+From the current string $\sigma_e$, beginning with the empty one,
+ask whether some extending string $\tau$ gives a finite witness
+to $\Omach_e^\tau(e)\downarrow$. This is an ordinary enumerable
+question by \resref{FND05-C03-01}, so $K$ decides it by
+\resref{FND05-C03-02}. On a positive answer take the string
+from the first witness in a fixed effective search. On a
+negative answer put $\tau=\sigma_e$. Set
+$\sigma_{e+1}=\tau^\frown B(e)$ and take $A$ to be the union.
+
+The answers are exactly the bits of $A'$ because a negative
+answer excludes convergence on any path extending the stem.
+Oracle $B$ computes $K$ and hence the entire construction, so
+$A'\oless B$. Conversely $K$ recovers the intermediate $\tau$
+from each reconstructed $\sigma_e$. Reading $A(|\tau|)$ then
+recovers $B(e)$ and $\sigma_{e+1}$. Thus $B\oless A\oplus K$.
+The remaining inequality $A\oplus K\oless A'$ follows from jump
+monotonicity and the join property in \resref{FND05-C03-02}.
+There was no requirement that $A$ be enumerable.
+\end{proof}
+
+In fact the extension question is undecidable even with empty
+starting string. From an ordinary index produce an oracle program
+ignoring its oracle and input and running the ordinary diagonal
+computation. It admits a finite convergence witness from the empty
+string exactly when that computation halts. Hence the joint problem
+on pairs of index and string code is undecidable as well. Use any
+effective list coding with its inverse on genuine codes, reading
+failed decodings as the empty string.
+
+
+\section{Can a single formula recognize all arithmetic sets?}
+
+The bounded levels in \resref{FND05-C03-03} describe sets of
+numbers. We now ask about the \emph{class} of all sets obtained
+by allowing any finite level. A predicate letter $G$ names the
+candidate set. Number quantifiers may refer to that predicate
+at arguments depending on earlier quantifiers.
+
+\begin{result}{FND05-C03-12}{Addison's definability boundary}\MGspot{result.FND05-ArithmeticForcing}\MGspot{proof.FND05-ArithmeticForcing}
+No sentence of first-order arithmetic with one additional unary
+predicate $G$ and fixed numerical parameters holds in the
+standard naturals exactly for the arithmetical subsets $G$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C03-12}%
+\begin{proof}
+For a fixed sentence $\theta$ write its formulas using only
+atoms, negation, disjunction and existential quantification.
+Treat parameters and free number variables by assignments.
+A finite string $p$ forces an arithmetic atom if it is true,
+and forces $G(t)$ if the value of $t$ is below $|p|$ with bit
+one. For the other cases put
+\[
+\begin{aligned}
+ p\Vdash\neg\psi
+   &\iff \text{no }q\succeq p\text{ forces }\psi,\\
+ p\Vdash\psi\lor\eta
+   &\iff p\Vdash\psi\text{ or }p\Vdash\eta,\\
+ p\Vdash\exists x\,\psi
+   &\iff \text{for some }a\in\Nora,\ p\Vdash\psi[a/x].
+\end{aligned}
+\]
+Induction gives persistence under extension. For each fixed
+subformula, forcing is arithmetic in the string code and assignment.
+Indeed the atomic tests are computable using
+\resref{FND05-C01-01}, hence arithmetic by
+\resref{FND05-C03-03}. The three clauses add first-order
+operations on codes. Since only finitely many subformulas occur,
+the relation is arithmetic also with their indices as an extra
+input. This is a fixed finite list of definitions. No uniform
+truth predicate of unbounded complexity is used, in agreement
+with FND04-C03-04.
+
+Only the finitely many variable indices occurring in a formula
+matter to forcing, by induction including the assignment update
+at a quantifier. Consequently one can replace any assignment by
+a finite list through the largest such index, read as zero beyond
+its end. For arbitrary numerical string codes read exactly the
+entries equal to one as true, and compare these bits when testing
+extension. Normalization of the entries then changes no forcing
+test.
+
+
+Say that a real decides the list if for each subformula instance
+some prefix forces it or its negation. Any string extends to a
+decision of a given instance, since either a forcing extension
+exists or the string already forces the negation. On a real
+deciding the list, truth of each instance is equivalent to its
+being forced by some prefix. For atoms use a long enough prefix.
+Disjunction and existence pass through the equivalence by
+choosing the disjunct or witness. For negation, a prefix forcing
+the negation rules out forcing of the operand anywhere on this
+real by persistence. Conversely if the operand is false the
+decision for that operand must force its negation.
+
+There is an arithmetic real deciding the list. Enumerate its
+instances effectively, and starting from the empty string
+always take the least coded deciding extension and append a zero.
+The decision tests for this finite list are computable in one
+fixed finite jump by \resref{FND05-C03-03}. Thus the union is
+computable in that jump and is arithmetic. If $\theta$ recognized
+exactly the arithmetic reals, this union would satisfy $\theta$,
+so some prefix $p$ would force $\theta$.
+
+Starting instead at $p$, decide the same successive instances.
+After each decision append a bit differing at its position from
+the corresponding member of a countable list of all arithmetic
+reals. Such a list exists by listing the arithmetic formulas
+with one free number variable and numerical parameters and
+taking their actual extensions. The construction here need not
+be effective. The resulting real decides the list of instances,
+is not arithmetic by the chosen bits, and satisfies $\theta$ by
+persistence and the truth equivalence. This is a contradiction.
+\end{proof}
+
+The extension arguments allow irreversible choices about an infinite
+future. To obtain degrees with an enumerable representative we have
+to replace these choices with computable stages at which a number,
+once put into the set, can never be removed.
+\endgroup

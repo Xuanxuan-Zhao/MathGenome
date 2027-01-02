@@ -1,0 +1,465 @@
+\chapter{Reduction, types and termination}
+\begingroup
+\newcommand{\fv}{\operatorname{FV}}
+\newcommand{\pal}{\mathrel{\Rightarrow_{\!p}}}
+\newcommand{\Norm}{\mathsf{SN}}
+\newcommand{\redb}{\mathrel{\to_\beta}}
+\newcommand{\manyb}{\mathrel{\to_\beta^*}}
+
+Two questions about computation pull in different directions. If a term
+returns an answer, can a different order of evaluation change it? And
+will every order of evaluation return an answer? For the first question
+we can forget the types. For the second we will allow even quantification
+over types, but we must keep track of what a variable of each type can do.
+
+\section{Binding and residuals}
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Alpha}\MGspot{proof.FND04-Alpha}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Binding}\MGspot{proof.FND04-Binding}%
+An untyped term is a variable \(x\), an application \(M\,N\), or an
+abstraction \(\lambda x.M\). Application associates to the left. The
+body of an abstraction extends as far to the right as the punctuation
+allows. There are countably many variable names. Draw a pointer from
+each variable occurrence to its nearest enclosing binder of that name,
+if there is one. The remaining leaves carry free names. Two terms are
+\emph{alpha equal} if they give the same tree after bound names are
+erased and pointers retained. Thus alpha equality is decidable. A free
+name and a bound occurrence at the same depth are distinguished.
+
+For a finite assignment \(\sigma\), extended by the identity on all
+other names, \(M[\sigma]\) replaces the free leaves simultaneously.
+In particular \(M[N/x]\) replaces \(x\) by \(N\). With two sorts of
+variables we use disjoint name sets, allowing a binder to bind only its
+own sort. For instance a type name in an annotation can be bound by an
+enclosing type abstraction.
+
+
+More generally, each node may carry a finite list of binder slots and
+a finite list of children. A mask specifies which slots are in scope
+in each child. A bound pointer must refer to a visible slot of the
+correct sort. A free leaf carries both its sort and its name. For a
+decision procedure on general trees the sorts and constructor labels
+must admit equality tests. These are immediate for the untyped syntax.
+
+\begin{result}{FND04-C02-01}{Names and simultaneous substitution}
+The operation on alpha classes is well defined and satisfies
+\[
+ \fv(M[\sigma])=\bigcup_{x\in\fv(M)}\fv(\sigma x),\qquad
+ M[1]=M,\qquad M[\sigma][\tau]=M[\sigma;\tau],
+ \quad(\sigma;\tau)x=(\sigma x)[\tau].
+\]
+These laws hold for any of our finite binding trees with specified
+scopes and well-sorted replacements.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-01}%
+\begin{proof}
+Use structural recursion on finite trees as in \textit{Mathematical
+Structures, Elementary Set Constructions and Number Systems},
+FND01-C04-04. The finite list of enclosing binders can be passed as an
+argument by having a subtree return a function of that list. Looking
+up the nearest binder produces exactly the pointers above. Conversely
+give all binder nodes distinct names outside the finite set of free
+names and read each bound occurrence from its pointer. This realizes
+the same tree and proves that freshening a representative is always
+possible. Fresh renaming generates precisely this equivalence, since two
+representatives of the same tree can be given a common list of entirely
+new names, from the outside in.
+
+At each free leaf graft a separate copy of the assigned tree, preserving
+its internal pointers and leaving its free leaves free. The result is
+independent of all chosen names. A named implementation first chooses
+binders fresh for the free names of all replacements and for the support
+of the assignment. It then descends under each such binder with that
+binder fixed. The only surviving free leaves are those in the grafts,
+giving the union in the statement. Identity grafts have one leaf. In
+two grafts, the second replaces exactly the free leaves in each copy
+inserted by the first. Grafting the composite therefore gives identical
+pointers. The argument uses the scope of each binder at its particular
+child positions, so it applies also to an annotation outside the
+binder's scope and a body inside it.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Beta}\MGspot{proof.FND04-Beta}%
+One useful instance of composition, for \(x\) fresh for the support and
+free range of \(\sigma\), is
+\[
+ (M[N/x])[\sigma]=(M[\sigma])[N[\sigma]/x].
+\]
+The free range here refers to the finitely many nonidentity entries.
+
+A beta step contracts \((\lambda x.M)N\) to \(M[N/x]\) at any
+position, including in a body. Write \(\redb\) for one such step and
+\(\manyb\) for its reflexive transitive closure. Contracting a redex may
+erase a second one, or copy it many times. To compare orders, define a
+parallel step \(\pal\) by
+\[
+ x\pal x,\qquad
+ \frac{M\pal M'}{\lambda x.M\pal\lambda x.M'},\qquad
+ \frac{M\pal M'\quad N\pal N'}{M N\pal M' N'},\qquad
+ \frac{M\pal M'\quad N\pal N'}{(\lambda x.M)N\pal M'[N'/x]}.
+\]
+In particular a whole tree can be left fixed, by induction. Define
+\(M^\star\) recursively by descending through variables and
+abstractions, and putting
+\[
+ (L N)^\star=
+ \begin{cases}
+ P^\star[N^\star/x]&L=\lambda x.P,\\
+ L^\star N^\star&\text{otherwise}.
+ \end{cases}
+\]
+The test inspects the original left child.
+
+\begin{result}{FND04-C02-02}{Parallel contraction and complete developments}
+If \(M\pal M'\) and \(\sigma x\pal\tau x\) for each free \(x\),
+then \(M[\sigma]\pal M'[\tau]\). Moreover \(M\pal N\) implies
+\(N\pal M^\star\). Thus any two parallel steps out of one term
+join by one parallel step each, and the two multi-step relations
+for parallel and ordinary beta coincide.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-02}%
+\begin{proof}
+No parallel step introduces a new free name, by induction on the rules
+and \resref{FND04-C02-01}. Induct again on those rules for substitution.
+A variable uses its assigned step. Abstraction fixes one common fresh
+binder and application uses the two induction hypotheses. At the
+contracting rule take \(x\) fresh. After the hypotheses for \(M,N\),
+the new contraction has target
+\((M'[\tau])[N'[\tau]/x]\), which is \((M'[N'/x])[\tau]\) by
+composition. This proves the first assertion.
+
+For the second assertion induct on the step. Variables and
+abstractions follow by their own rules. An application-preserving
+step with a nonabstraction on the original left uses application
+again. If the original left was \(\lambda x.P\), its parallel step
+necessarily produced \(\lambda x.P'\), with \(P'\pal P^\star\)
+by induction. Now contract the root, using the step of the argument
+to its development. Finally, if the root was contracted already, the
+target is \(P'[Q'/x]\). By the first assertion this goes in parallel
+to \(P^\star[Q^\star/x]\), including all copies of \(Q'\).
+This common target gives the diamond.
+
+One ordinary step is parallel, using identity steps elsewhere.
+In the other direction, simulate each premise by finitely many ordinary
+steps in its own position and perform the root contraction last when
+the rule requests it. This proves both inclusions.
+\end{proof}
+
+We count changes of bound names alone as zero steps. A single step
+between representatives must still contain a contraction, even when
+its source and target represent the same term.
+
+
+\begin{result}{FND04-C02-03}{Church-Rosser and uniqueness of normal forms}
+Two untyped terms are beta convertible, that is, joined by a finite
+zigzag of steps, exactly when they have a common reduct. Each class
+has at most one beta normal form up to alpha equality.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-03}%
+\begin{proof}
+By \resref{FND04-C02-02}, two outgoing chains of lengths \(m,n\)
+in the parallel relation complete to an \(m\) by \(n\) rectangular
+grid. Start with the chains on the top and left edges. Fill each square
+from its top and left edges by the diamond, row by row. The opposite
+corner gives confluence, also when either chain is empty. Common
+reducibility is therefore transitive. Indeed if the targets for
+\(L,M\) and \(M,N\) are \(P,Q\), join \(P,Q\) from their common
+source \(M\). Common reducibility is also symmetric and reflexive,
+contains every step and implies convertibility. Two normal forms that
+join must already agree.
+\end{proof}
+
+\begin{result}{FND04-C02-04}{Fixed points and divergence}\MGspot{result.FND04-Poly}\MGspot{proof.FND04-Poly}
+Every untyped \(f\) has a uniform fixed point up to beta equality.
+A term may have a normal form and admit an infinite reduction.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-04}%
+\begin{proof}
+Set \(Y=\lambda g.(\lambda x.g(x x))(\lambda x.g(x x))\).
+Freshening \(x\), let \(D=\lambda x.f(x x)\). Then
+\(Y f\redb D D\redb f(D D)\), also a reduct of \(f(Y f)\).
+On the other hand \(\Omega=(\lambda x.x x)(\lambda x.x x)\)
+contracts only to itself. In \((\lambda x.y)\Omega\), with \(x\ne y\),
+the root gives the unique normal form \(y\) by
+\resref{FND04-C02-03}, whereas the argument admits infinitely many steps.
+\end{proof}
+
+\section{An explicit polymorphic calculus}
+
+Let \(\Delta\) be a finite list of distinct type variables and
+\(\Gamma\) a finite list of distinct term variables with types over
+\(\Delta\). We can also allow a decidable stock of inert atomic type
+constants \(o\). Types and annotated terms have grammars
+\[
+ \begin{aligned}
+ A,B&::=o\mid X\mid A\to B\mid \forall X.A,\\
+ M,N&::=x\mid \lambda x:A.M\mid M N\mid \Lambda X.M\mid M[A].
+ \end{aligned}
+\]
+Here \(M[A]\) without a substitution slash denotes type application.
+Arrows associate to the right. Bound type variables are fresh for the
+outer contexts. The judgment \(\Delta;\Gamma\vdash M:A\) uses lookup,
+arrow introduction and elimination, and the last two rules below.
+We display the term rules with \(\Delta\) suppressed where unchanged.
+\[
+ \frac{\Gamma,x:A\vdash M:B}{\Gamma\vdash\lambda x:A.M:A\to B}
+ \qquad
+ \frac{\Gamma\vdash M:A\to B\quad\Gamma\vdash N:A}{\Gamma\vdash M N:B}
+\]
+\[
+ \frac{\Delta,X;\Gamma\vdash M:A}{\Delta;\Gamma\vdash\Lambda X.M:\forall X.A}
+ \qquad
+ \frac{\Delta;\Gamma\vdash M:\forall X.A\quad\Delta\vdash B\ \mathrm{type}}
+      {\Delta;\Gamma\vdash M[B]:A[B/X]} .
+\]
+The abstraction over \(X\) requires \(\Gamma\) already well formed
+over \(\Delta\). The argument \(B\) can itself be quantified.
+Equality of types is alpha equality. The additional beta rule is
+\((\Lambda X.M)[B]\redb M[B/X]\). There are no steps internal to
+types. Deleting quantifiers, type abstraction and type application
+gives the simple arrow calculus.
+
+\begin{result}{FND04-C02-05}{Polymorphic substitution and preservation}
+Well-typed simultaneous replacements of type and term variables
+preserve judgments with the corresponding replacement of result
+types. Each beta step preserves the assigned type in its original
+context in either calculus.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-05}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CandidateOps}\MGspot{proof.FND04-CandidateOps}%
+\begin{proof}
+Induction on the last rule first gives weakening by fresh declarations,
+since lookup remains valid and an introduced binder can be renamed away
+from the extension. Now let \(\theta\) assign types over \(\Delta'\)
+to \(\Delta\), and assign to each \(x:A\) in \(\Gamma\) a term
+\(\sigma x\) of type \(A[\theta]\) over \(\Delta';\Gamma'\).
+Induct on the derivation, replacing type names throughout the given term
+and then grafting the assigned terms. Lookup gives precisely the premise
+on \(\sigma x\). Arrow introduction adds a fresh \(x:A[\theta]\)
+mapped to itself and weakens the other replacements. Application keeps
+the matching domain. Type introduction extends \(\theta\) by a fresh
+fixed \(X\), weakening all assigned terms. This \(X\) is absent from
+\(\Gamma'\). For elimination, the resulting type
+\(A[\theta][B[\theta]/X]\) agrees with \((A[B/X])[\theta]\)
+by \resref{FND04-C02-01}.
+
+By the shapes of the rules, the typing of a redex supplies the indicated
+typing of its body and of its argument. The two root steps are instances
+of the substitutions just proved. A step below the root leaves a premise
+with its original type by induction on the position. Reapply the rule.
+No quantified type enters the proof for simple terms with simple
+substitutions.
+\end{proof}
+
+A nameless representation keeps two depths, one for each sort.
+Passing under a term abstraction increases only the term depth and
+only in the body. Passing under type abstraction increases the type
+depth, including in all annotations in the body. Free leaves retain
+their names. Thus literal equality of these trees tests equality up
+to bound names.
+
+
+\section{Reducibility without a size paradox}
+
+Work on the set of \emph{raw} annotated terms with both reductions,
+allowing free names. A term is in \(\Norm\) if there is no infinite
+reduction starting at it. Such a term has a longest reduction length
+\(h(M)\). Indeed there are only finitely many redex positions. If
+lengths were unbounded, repeatedly taking the first successor of
+unbounded lengths in a fixed ordering would give an infinite branch.
+
+Call variables and both kinds of applications \emph{neutral}, even
+when a contraction is possible at the root. A candidate \(R\) is a
+set of terms satisfying
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+\item \(R\subseteq\Norm\).
+\item If \(M\in R\) and \(M\redb M'\), then \(M'\in R\).
+\item A neutral \(M\) belongs to \(R\) if all its immediate reducts do.
+\end{enumerate}
+In particular all variables belong to all candidates. Write
+\[
+ R\Rightarrow S=\{M:\ \text{for every }N\in R,\ M N\in S\}.
+\]
+For candidates \(S_{B,R}\) indexed by every raw type \(B\) and every
+candidate \(R\), set
+\[
+ \mathcal Q(S)=
+ \{M:\ \text{for all }B,R,\ M[B]\in S_{B,R}\}.
+\]
+The type assigned to a type variable and the candidate used to
+interpret it will be separate pieces of information.
+
+\begin{result}{FND04-C02-06}{Reducibility candidates for arrows and quantifiers}
+The set \(\Norm\), the arrow operation on candidates and
+\(\mathcal Q\) on candidate families give candidates. In any candidate
+\(S\), membership of \(M[N/x]\) with \(N\in\Norm\) implies membership
+of \((\lambda x:A.M)N\), and membership of \(M[B/X]\) implies
+membership of \((\Lambda X.M)[B]\).
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-06}%
+\begin{proof}
+For \(\Norm\) the tail of any infinite sequence is infinite, giving
+the closure and neutral conditions. If \(M\in R\Rightarrow S\),
+apply to a variable. Every reduction in \(M\) lifts to the function
+position, so \(M\in\Norm\). Closure follows by reducing in that
+position. For a neutral \(M\) whose reducts lie in the arrow, fix
+\(N\in R\) and induct on \(h(N)\). Each reduct of \(M N\) is
+\(M' N\), in \(S\) by hypothesis, or \(M N'\), in \(S\) by closure
+of \(R\) and induction. Neutrality of \(M\) excludes an outer
+contraction. Apply (iii) in \(S\). For \(\mathcal Q\), one test,
+say a type variable and \(\Norm\), gives termination. A step in
+\(M\) lifts to every test. If \(M\) is neutral, the reducts of
+\(M[B]\) are exactly the tests of reducts of \(M\), so (iii) holds.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-FundamentalF}\MGspot{proof.FND04-FundamentalF}%
+A step in a body remains a step after substitution. At a root this is
+the composition law of \resref{FND04-C02-01} with fresh binders,
+and for inner steps it follows by descent to the redex. Also, reducing
+an assigned term once induces zero or more steps in the result, one
+per free occurrence. Hence membership of either contractum implies
+\(M\in\Norm\). For the term redex induct on \(h(M)+h(N)\).
+Its root reduct belongs to \(S\). For a step in the body or argument
+the corresponding contractum lies in \(S\) by the observations and
+(ii). The new redex belongs to \(S\) by induction. Now (iii) gives
+the original application. For the type redex induct on \(h(M)\)
+with only the body and root cases, since \(B\) has no steps.
+\end{proof}
+
+\begin{result}{FND04-C02-07}{Strong normalization for simple and polymorphic terms}
+Every well-typed term of System F is strongly normalizing for full
+beta reduction. This includes open terms and the simple arrow fragment.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-07}%
+\begin{proof}
+Give each free type name \(X\) a candidate \(\rho X\).
+Interpret an atom by \(\Norm\), \(X\) by \(\rho X\), and an arrow by
+the corresponding candidate arrow. Set
+\[
+ [\![ \forall X.A]\!]_\rho=
+ \mathcal Q\big(([\![ A]\!]_{\rho[X:=R]})_{B,R}\big).
+\]
+Here and below \([\![\) and \(]\!]\) enclose a semantic
+interpretation. At the quantifier the recursion calls only the
+proper subexpression \(A\), even when the instantiating type is
+more complex. All candidates range over a subset of the power set of
+raw terms. By \resref{FND04-C02-06} every interpretation is a candidate.
+It depends only on the values at free type names, by induction.
+The same induction gives
+\[
+ [\![ A[B/X]]\!]_\rho
+ =[\![ A]\!]_{\rho[X:=[\![ B]\!]_\rho]} .
+\]
+For \(X\) this is the replacement. For any other leaf it does nothing,
+arrows use both hypotheses, and under \(\forall Y\) choose \(Y\)
+fresh for \(B,X\). Updating \(Y\) then leaves the interpretation of
+\(B\) unchanged and commutes with updating \(X\).
+
+Independently of \(\rho\), substitute arbitrary raw types by
+\(\theta\) for the free type variables. Next substitute terms
+\(\sigma x\in[\![ A]\!]_\rho\) for each \(x:A\)
+in \(\Gamma\). We claim the instance of every derivable
+\(\Delta;\Gamma\vdash M:C\) lies in \([\![ C]\!]_\rho\).
+Induct on the typing. Variables are covered. The term elimination
+is application in the arrow candidate. Type elimination at \(B\)
+tests with the actual type \(B[\theta]\) and the candidate
+\([\![ B]\!]_\rho\). The displayed equation identifies
+the result candidate.
+
+For arrow introduction, test on an arbitrary member \(N\) of the
+domain candidate. Extend the assignment of terms by \(x:=N\).
+The induction hypothesis puts the contractum in the codomain candidate.
+The term \(N\) normalizes, so head expansion gives the test.
+For type introduction take \emph{any} test \(B,R\), extending
+\(\theta\) by \(X:=B\) and \(\rho\) by \(X:=R\). The old term
+assignments remain valid because \(X\) is absent from the types of
+\(\Gamma\). In both introduction cases rename the binder fresh for
+the old replacements before forming the instance. Thus substitution
+in its body gives exactly the instance for the extended assignment.
+Type head expansion finishes the last case.
+
+Take identity substitutions and assign \(\Norm\) to free type
+variables. Variables meet every candidate. The claim and (i) prove
+termination. By \resref{FND04-C02-05} reductions stay in the same
+typing judgment. A simple derivation and its reductions use the same
+rules inside System F.
+\end{proof}
+
+\begin{result}{FND04-C02-08}{Checking types and deciding beta equality}\MGspot{result.FND04-PolyCheck}\MGspot{proof.FND04-PolyCheck}
+With finite contexts and decidable symbols, annotated terms in the two
+calculi have decidable type checking. On well-typed inputs beta
+normalization yields unique normal forms and decides beta equality.
+There is no closed term of \(\forall X.X\).
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C02-08}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PolyChurch}\MGspot{proof.FND04-PolyChurch}%
+\begin{proof}
+Check type formation by testing free names against \(\Delta\).
+Synthesize a variable's type by lookup and an abstraction's type
+by checking its annotation and synthesizing the body type in the
+extended context. At application require an arrow and compare the
+synthesized argument type with the domain. At type abstraction check
+the body under a fresh type name and bind it in the resulting type.
+At type application require a universal type and perform the specified
+substitution. All recursive calls are on strict subtrees. Each operation
+is forced by the last typing rule and conversely builds that rule, so
+the procedure decides typing and determines the type up to alpha.
+
+For annotated confluence extend the parallel rules of
+\resref{FND04-C02-02} by descent through \(\Lambda X\), by keeping a
+type application while descending in its operator, and by the rule
+\[
+ (\Lambda X.M)[B]\pal M'[B/X]\quad\text{if }M\pal M'.
+\]
+Keep annotations fixed. The parallel substitution argument for type
+names has no reductions in the assigned types. At the new root the
+required equality is composition after freshening \(X\). For term
+substitution freshen \(X\) away from the assigned terms as well. For
+the development of \(L[B]\) inspect the original \(L\). If it was
+\(\Lambda X.M\), use \(M^\star[B/X]\). Keeping the application
+allows this contraction on the next step, while contracting it at
+once gives a parallel step to the same target by substitution.
+For all other \(L\) take \(L^\star[B]\), reached by descent.
+The new cases simulate by ordinary steps inside the operator followed
+by the optional root step. The grid argument of
+\resref{FND04-C02-03} now applies to the full raw syntax.
+By \resref{FND04-C02-07} choosing the first redex repeatedly
+terminates on typed terms. Comparing the resulting binding trees decides
+convertibility. Preservation from \resref{FND04-C02-05} keeps the
+joining reductions typed when both terms had the same type.
+
+In a typed normal form, peeling off all applications of both kinds
+leaves either a variable or an abstraction. With applications present
+an abstraction at the head would give a redex at the first application,
+since arrow and universal types are distinct. Thus a closed normal
+form begins with an abstraction. For \(\forall X.X\) it must be
+\(\Lambda X.M\) with \(M:X\) and no term declarations. Neither
+kind of abstraction has this atomic type, and there is no possible
+head variable. Normalization and preservation rule out an inhabitant.
+\end{proof}
+
+\paragraph{An alternative normalization procedure.}
+The implemented comparison iterates complete developments and stops
+at the first stationary round. A round on a nonnormal input can be
+simulated by a \emph{nonempty} finite reduction. Indeed one contracts
+inside the children and then contracts the original root if it was a
+redex. At least one such position exists. An endless sequence of
+changing rounds would concatenate to an infinite reduction. A
+stationary round on a nonnormal term would give a nonempty loop,
+also impossible by strong normalization. Thus on typed inputs the
+first stationary term is normal. Confluence identifies it with the
+term obtained by the first-redex procedure. In the simple fragment
+all these steps remain simple. Comparison as raw syntax can use
+inputs typed in different contexts, while a join in one specified
+judgment requires both inputs to have that judgment. The argument
+excluding an inhabitant of $\forall X.X$ needs an empty term context
+but allows free type parameters.
+
+
+The checker first rejects a repeated context name, a declaration
+with a free type name outside the type context, or a polymorphic
+constructor in the simple fragment. In the simple parallel relation
+both endpoints are simple. Developments preserve this grammar by
+structural induction, using simple substitution at a redex. A
+nonsimple term is isolated in the restricted relation, so the only
+chain starting there is the zero-step chain.
+
+\endgroup

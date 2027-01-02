@@ -1,0 +1,615 @@
+\chapter{Realizers, witnesses and limits of selection}
+\begingroup
+\newcommand{\haar}{\mathsf{HA}}
+\newcommand{\hap}{\mathsf{HA}_{\mathrm{bin}}}
+\newcommand{\rforces}{\Vdash}
+\newcommand{\rrp}{\Vdash_{\mathrm p}}
+\newcommand{\appl}[2]{#1\mathbin{\cdot}#2}
+\newcommand{\frs}{\mathrm{fst}}
+\newcommand{\snd}{\mathrm{snd}}
+\newcommand{\fnz}{\mathrm{NZ}}
+\newcommand{\zeros}{\mathrm{Zero}}
+\newcommand{\evenz}{\mathrm{EvenZero}}
+\newcommand{\oddz}{\mathrm{OddZero}}
+
+When a derivation concludes $\exists y\,A(y)$, two requests are
+easy to confuse. Can we compute a number together with evidence
+interpreting its matrix? Can we exhibit a number whose instance
+is \emph{provable in the same theory}? We use two interpretations
+of one program construction to answer these questions separately.
+
+\section{Programs and partial application}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Kleene}\MGspot{proof.FND04-Kleene}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Pair}\MGspot{proof.FND04-Pair}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PairData}\MGspot{proof.FND04-PairData}%
+Write $\appl{e}{a}\simeq b$ for computation of program $e$ at $a$
+with value $b$, and $(\appl{e}{a})\mathord\downarrow$ for convergence.
+Equality between two partial computations means agreement of
+domains and values. Application associates to the left. Fix a
+primitive recursive pairing $\langle a,b\rangle$ with primitive
+recursive projections $\frs,\snd$. For example use the triangular
+enumeration of pairs by $a+b$ and then by $b$. Recover $s=a+b$
+as the largest $s\leq n$ with $s(s+1)/2\leq n$, then subtract
+the triangular number for $b$ and subtract $b$ from $s$ for $a$.
+The difference between successive triangular numbers is $s+1$,
+giving exactly the desired range. All these bounded operations
+use primitive recursion. A tuple of fixed length is coded by
+iterated pairing.
+
+Use zero for the empty tuple, the entry itself for a singleton,
+and pair the head with the code of the nonempty tail otherwise.
+The first $s$ with $n<T(s+1)$ for $T(s)=s(s+1)/2$ is unique
+with $T(s)\le n<T(s+1)$ and is at most $n$. The two recovered
+coordinates are bounded by $s$ and re-pair to $n$. A right fold
+carrying an emptiness bit computes the tuple code primitively
+recursively even on variable-length lists. With length known,
+induction on it shows that repeated projection and re-pairing
+converts in either direction between this and the library convention,
+so precomposition preserves even partial evaluation on the tuple.
+
+
+\begin{result}{FND04-D01-01}{Application and abstraction on indices}
+Natural-number indices with Kleene application support effective
+abstraction, insertion of parameters, pairing, projection, branching
+and finite iteration of partial programs. The resulting computation
+is defined whenever every call it makes is defined.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-01}%
+\begin{proof}
+We specify exactly the imported computation facts. In Mathlib
+revision \path{56a005855ea17e0b0958f73ec801ae140b0a1679},
+\path{Mathlib/Computability/PartrecCode.lean}, use
+\path{Nat.Partrec.Code.exists_code} and
+\path{Nat.Partrec.Code.eval_part} for indices and partial recursive
+universal evaluation, and \path{Nat.Partrec.Code.smn} for effective
+specialization. Use the natural coding of these finite programs,
+decoding unused numbers to a fixed program. Equivalently take the
+code type with its primitive recursive encoding and optional decoding,
+returning the code for zero on a failed decode. Specializing always
+returns a valid code. All tuples may be converted between primitive
+recursive pairing conventions by projecting and pairing again.
+For instance, before specializing a code that expects triangular
+pairs, precompose its evaluation with the map sending a library
+pair to the triangular pair of the same coordinates. This changes
+neither convergence nor the returned value on a given tuple.
+We use just the external numerical records of \resref{FND04-C03-01}
+and recursion on the natural numbers (FND01-D01-01). No internal
+totality of an arbitrary program is assumed.
+
+For the denumerable program coding in that file the fallback is
+unreachable. The denumerable decoding identity gives a successful
+decode at every natural number, with primitive recursive inverse
+enumeration and the original program recovered on its encoding.
+Conversely each section of the universal evaluator at a fixed
+index is partial recursive.
+
+
+Explicitly there is a total computable function $s(e,a)$ with
+\[
+ \appl{s(e,a)}{b}\simeq \appl{e}{\langle a,b\rangle}.
+\]
+For a partial recursive body $H(\vec a,b)$ take a code for its
+paired version, then specialize at the tuple $\vec a$. Write the
+result $[b]H(\vec a,b)$. Computing this index terminates even for
+a body diverging everywhere. For bodies built using the program
+operations here this construction is effective on their syntax.
+Projections, pairing and arithmetic use their primitive recursive
+codes. Composition evaluates the required intermediate results
+and then the outer function by the code constructor for composition.
+For a conditional compute the test first, select one of the two
+indices by a primitive recursive branch and apply just that index.
+Iteration with start $u$ and step $h$ uses the partial primitive
+recursion constructor for
+\[
+ v_0=u,\qquad v_{i+1}\simeq \appl{(\appl{h}{i})}{v_i}.
+\]
+Induction on the finite bound shows convergence provided the
+successive calls on the reached inputs converge. These operations
+give the required codes by composition with universal evaluation.
+
+Sequential composition is defined exactly when the first call
+returns a value on which the second converges. In particular,
+to pair two outputs or apply the first to the second, first run
+both programs on the common input, propagating either failure.
+For branching use the first branch at zero and the second otherwise.
+Specializing the total computation $(e,a)\mapsto s(e,a)$ in its
+first input also gives a computable map from $e$ to a program
+returning $s(e,a)$ on every $a$.
+
+
+In particular $K=[a][b]a$ and
+$S=[a][b][c]((\appl{a}{c})\cdot(\appl{b}{c}))$
+satisfy $K\cdot a\cdot b=a$ and
+$S\cdot a\cdot b\cdot c\simeq
+(a\cdot c)\cdot(b\cdot c)$, with every $K\cdot a$ and
+$S\cdot a\cdot b$ defined. This is the partial combinatory
+algebra called Kleene's first model. Here the index identifies
+a program. Two different indices may compute the same function.
+\end{proof}
+
+\section{Two interpretations of a proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Realizability}\MGspot{proof.FND04-Realizability}%
+Use the precise arithmetic and induction scheme of
+\resref{FND04-C06-06}. Interpret free variables by numbers, or
+equivalently replace them by the corresponding numerals $\bar n$.
+Write $|t|$ for the numerical value of a closed term. The ordinary
+relation $e\rforces B$ on closed formulas is given by the following
+table. A displayed application required to realize anything must
+converge.
+\[
+\begin{array}{c|l}
+ B&\text{condition on }e\\ \hline
+ t=u& |t|=|u|\\
+ \bot&\text{never}\\
+ A\land C&\frs(e)\rforces A,\quad\snd(e)\rforces C\\
+ A\lor C&\frs(e)=0\text{ and }\snd(e)\rforces A,\ \text{or}\
+          \frs(e)=1\text{ and }\snd(e)\rforces C\\
+ A\to C&\text{for every }d\rforces A,\quad e\cdot d\rforces C\\
+ \forall x A&\text{for every }n,\quad e\cdot n\rforces A(\bar n)\\
+ \exists x A&\snd(e)\rforces A(\overline{\frs(e)})
+\end{array}
+\]
+For the second relation $e\rrp B$ require $\haar\vdash B$
+\emph{and} the same table using $\rrp$ at every recursive occurrence.
+For example a realizer of $A\to C$ in the second reading includes
+the requirement $\haar\vdash A\to C$, even when no input realizes
+$A$. This requirement is a mathematical property of the index and
+formula. No decision procedure for provability is supposed.
+
+\begin{result}{FND04-D01-02}{Two readings of realizability}
+In both readings the realizing numbers are unchanged by replacing
+closed arithmetic terms by any others with the same values.
+Substitution under an assignment agrees with extending the
+assignment by the value of the substituted term.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-02}%
+\begin{proof}
+Every closed term $t$ satisfies $\haar\vdash t=\overline{|t|}$.
+For $0$ use reflexivity, and for $S$ use congruence. For sums of
+numerals iterate the second argument by the two defining equations.
+For products do the same and at each successor use the addition
+calculation. This gives a finite equality proof for each term.
+Thus value-preserving replacement preserves closed provability
+in both directions by equality replacement after bound-letter
+renaming.
+
+Ordinary atomic truth is unchanged. In a conjunction or disjunction
+the tested components and tags do not change. In an implication
+the induction hypothesis gives exactly the same domain of required
+inputs and the same sets of permitted outputs. At either quantifier
+apply induction at each numeral, including the numeral given by the
+first projection at an existential. The additional proof condition
+is unchanged by the first paragraph, so this induction works also
+for $\rrp$. Term evaluation commutes with substitution by induction
+through $0,S,+,\times$ using their numerical operations from
+\resref{FND04-D01-01}. After instantiating the free variables the
+substituted term therefore has the value assigned to the new
+variable. The replacement assertion gives the last claim.
+
+The argument applies to a simultaneous substitution $\sigma$.
+Close all its relevant images under the original assignment before
+replacing them by their values. Only finitely many images occur.
+Renaming first avoids capture and no image is substituted into
+another. The resulting assignment sends $x$ to the original value
+of $\sigma(x)$, also giving replacement of open terms equal under
+that assignment.
+
+\end{proof}
+
+\begin{result}{FND04-D01-03}{Uniform realizers for arithmetic}
+From a derivation $\Gamma\vdash_{\haar} C$ with finitely many
+labelled assumptions one obtains a partial recursive program on
+the numerical assignment and a tuple of assumption realizers.
+For either reading it converges and realizes $C$ whenever the
+tuple realizes $\Gamma$ in that reading.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-LogicalRealizers}\MGspot{proof.FND04-LogicalRealizers}%
+\begin{proof}
+Use the deduction rules of \resref{FND04-C01-02}. At each
+subdeduction its free numerical variables are inputs, ordered in
+advance. Unused inputs may be ignored, and a free variable local
+to a premiss with no prescribed value may be set to zero.
+Eigenparameters will be supplied explicitly below. Renaming apart
+ensures that a fresh input leaves the old assumptions unchanged.
+All program operations below are those of \resref{FND04-D01-01}.
+
+One observation deals with the proof condition throughout the
+induction. On $\rrp$-inputs there are actual closed proofs of
+the instantiated open assumptions. For the current subdeduction
+substitute its assigned numerals into the deduction, renaming
+bound and eigenvariables first. Insert these closed proofs at
+the corresponding labelled hypotheses. This yields a closed
+$\haar$-proof of the instantiated conclusion. This works even
+when the last rule discharges assumptions, since only the
+remaining open assumptions are replaced. Hence it suffices at
+each node to construct the output required by its table, with
+the chosen relation in the recursive clauses.
+
+For a hypothesis project from the tuple. Copying, forgetting and
+reordering inputs take care of structural uses. For conjunction
+evaluate both programs and pair, or take the required projection.
+For a disjunction introduction tag the result by $0$ or $1$.
+For cases first evaluate the major program, then run the branch
+selected by the tag with the second projection as the additional
+hypothesis. Its input satisfies the induction hypothesis and the
+other branch is never evaluated.
+
+For implication introduction, given the parameters and old
+tuple, return the index obtained by abstracting the extra
+assumption realizer in the premiss program. This construction
+itself is total. On every realizing argument the premiss program
+converges by induction. For application first evaluate the
+function and the argument, then apply. Convergence of the last
+operation is exactly the implication clause. At absurdity
+elimination return any number. A realizing tuple would already
+give an impossible realizer of the major deduction.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-InductionRealizers}\MGspot{proof.FND04-InductionRealizers}%
+For universal introduction abstract over the fresh numerical
+input. Every number leaves the old assumptions realized, so
+each required evaluation converges. Instantiate a universal by
+applying to the numerical value of the chosen term. For existential
+introduction pair this value with the instance realizer.
+Both uses of a term are valid by \resref{FND04-D01-02}. To
+eliminate existence, evaluate the major deduction, pass its
+first projection as the fresh parameter and its second as the
+additional assumption realizer to the minor program. The
+conclusion and other assumptions are independent of that
+parameter, and the minor program converges by induction.
+
+Reflexivity and all true defining equations accept the number
+zero at each numerical assignment. A successor cannot equal
+zero, so its inequality accepts a constant implication program.
+For injectivity, a realizer of $Sx=Sy$ implies that the assigned
+numbers agree, and zero realizes $x=y$ in the ordinary reading.
+For the proof reading this equation is also provable at equal
+numerals. Use the constant-zero function. For the proof
+condition on an axiom or its universal closure use the axiom
+itself. Universal closures of these programs use successive
+abstractions. At equality elimination use the existing realizer
+of the formula being transported. The equation guarantees equal
+values, so \resref{FND04-D01-02} applies.
+
+Finally let $p$ realize the induction premiss
+$A(0)\land\forall i(A(i)\to A(Si))$. Return the program on $n$
+which iterates
+\[
+ v_0=\frs(p),\qquad v_{i+1}=(\snd(p)\cdot i)\cdot v_i
+ \quad (i<n)
+\]
+and outputs $v_n$. Induction in the metatheory shows that $v_i$
+is defined and realizes $A(\bar i)$ at every reached stage.
+Indeed the universal step is defined at $i$ and the implication
+is defined on this $v_i$. For $\rrp$, provability of the universal
+conclusion follows from the provable premiss and induction in
+$\haar$. Abstract over $p$ for the axiom form. This verifies the
+entire induction scheme with parameters and completes the
+construction.
+
+More generally take a single numerical input $u$, with each variable
+read by a fixed computable function of $u$. Allow any admissibility
+condition on the reading and $u$, and a supplied program per
+hypothesis valid on that domain. Run it at a hypothesis leaf.
+When extending the input by an argument, pair it with $u$, project
+$u$ for old readers and require the new argument to realize its
+assumption when applicable. A fresh numerical parameter instead
+overrides one reader. The preceding induction thus requires no
+test of admissibility and gives one program for both readings.
+
+In particular pair the tuple of values in any list covering all
+free names of assumptions and conclusion with the tuple of
+assumption realizers in context order. Use the first occurrence
+of each requested name and the position of each distinct label.
+For a deduction from the set of listed formulas, assign each used
+hypothesis one corresponding position, duplicating it if needed.
+Unmentioned local variables can be given zero.
+
+\end{proof}
+
+\begin{result}{FND04-D01-04}{Provable disjuncts and numerical witnesses}
+A closed $\haar$-theorem $B\lor C$ has a provable disjunct.
+A closed theorem $\exists y\,A(y)$ has a provable numeral
+instance. A proof of $\forall x\exists y\,A(x,y)$ with no other
+free variables yields a total recursive function $f$ such that
+$\haar\vdash A(\bar n,\overline{f(n)})$ for every $n$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-04}%
+\begin{proof}
+Apply \resref{FND04-D01-03} with empty tuple and the $\rrp$
+reading. For a disjunction the tag selects the formula and
+the second component forces its provability. For existence the
+first projection gives the numeral and the second forces its
+instance to be provable. For a universal existence take the
+resulting index $e$ and compute $f(n)=\frs(e\cdot n)$. The
+universal clause proves external totality and each second
+projection gives the stated proof condition. If the actual
+finite proof is desired, enumerate finite labelled deduction
+trees and test the rules, including eigenvariable freshness and
+instances of induction marked by their formula. With explicit
+rule and formula annotations these are finite syntactic tests.
+The search stops by the proved existence. The conclusion concerns
+each numeral instance and imposes no assertion that $\haar$
+itself proves totality of this chosen index.
+\end{proof}
+
+\section{Searching a binary sequence}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BinaryTheory}\MGspot{proof.FND04-BinaryTheory}%
+Introduce a second sort of binary sequences. In the theory
+$\hap$ the objects of this sort are variables $\alpha,\beta,\ldots$
+with evaluation $\alpha(n)$ of number sort. Close the sequence
+terms also under the even subsequence $E\alpha$, with defining
+axiom $(E\alpha)(n)=\alpha(2n)$, using $2n=n\times 2$.
+This records the particular closure needed below. Add the axioms
+\[
+ \forall\alpha\forall n\bigl(\alpha(n)=0\lor\alpha(n)=1\bigr),
+ \qquad
+ \forall\alpha\forall\beta
+ \bigl((\forall n\,\alpha(n)=\beta(n))\to\alpha=\beta\bigr).
+\]
+Use equality replacement for both sorts, allow quantification over
+both, and allow induction on numbers for all expanded formulas.
+We impose no sequence comprehension axiom. The interpretation
+below specifies the objects and the information given with each
+object.
+
+Use the finite labelled intuitionistic rules of \resref{FND04-C01-02}
+with names consisting of a sort and an index. Instantiation and
+replacement respect that sort, and freshness tests exclude the
+whole name. Identify bound names by nearest binding position.
+Use the six basic arithmetic axioms of \resref{FND04-C06-06},
+closing number parameters of induction first and sequence
+parameters outside them.
+
+
+\begin{result}{FND04-D01-05}{Binary sequences and names}\MGspot{result.FND04-BinaryLanguage}\MGspot{proof.FND04-BinaryLanguage}
+In ordinary realizability interpret sequences by all total
+recursive binary sequences, each named by any index computing it.
+This validates the rules of $\hap$, binary range, extensionality
+and full numerical induction.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-05}%
+\begin{proof}
+A name $i$ for $\alpha$ satisfies $i\cdot n=\alpha(n)$ for every
+$n$. A universal quantifier over this sort requires a program
+defined on \emph{every} name and producing a realizer of the
+instance for the named sequence. An existential supplies such
+a name and an instance realizer. Equality of sequences is
+pointwise equality of the mathematical functions, realized by
+any number when true and by none otherwise. We use ordinary
+realizability throughout this extension.
+
+For fixed assignments the set of realizers of any formula
+depends only on the assigned sequences. Indeed number terms
+evaluate identically for equal sequences by induction through
+application and arithmetic. Atomic truth is therefore independent
+of names. The connective clauses combine only the resulting
+sets, and the quantifier clauses test or supply names from the
+same fixed collection for each bound object. This proves
+independence by induction, even though a program \emph{returning}
+a realizer may depend on the name. It justifies equality
+replacement without any test of equality of indices.
+
+Use the proof of \resref{FND04-D01-03} with assignments now
+carrying names. Evaluation of number terms terminates because
+all named functions are total. For a sequence variable use its
+assigned name. For $E\alpha$ compute the index
+$[n](i\cdot(2n))$ from a name $i$ by \resref{FND04-D01-01}.
+This names the required subsequence, and zero realizes its
+pointwise defining equation. Equal inputs yield equal subsequences,
+so equality replacement also covers the new term constructor.
+Universal introduction abstracts over the name
+and its premiss applies to every valid name. Elimination supplies
+the name of the indicated sequence term. Existential introduction
+pairs such a name with evidence, and elimination unpacks it as a
+fresh input, whose choice cannot affect the conclusion. All
+connective operations are unchanged, and the same finite iteration
+proves numerical induction with the extra names as parameters.
+
+For binary range evaluate $i\cdot n$ and tag the appropriate
+equation with this bit, giving zero for its evidence. If the
+premiss of extensionality is realized, evaluating at each $n$
+forces actual equality of the two values. Hence the functions
+are equal and the constant-zero output realizes the conclusion.
+Abstraction over the names gives the displayed axioms.
+
+For precision an ambient assignment may store arbitrary numerical
+functions in sequence slots. Quantifiers range through valid names,
+and a number names itself. By structural induction, term evaluation
+and realization depend only on free slots and simultaneous sorted
+substitution evaluates the images in the old assignment. At each
+binder choose its name fresh for the other images, so updating that
+slot leaves their values unchanged. In the purely numerical
+fragment these clauses give ordinary realization verbatim.
+
+Given computable readers for individual slots, term induction
+compiles a partial program returning a name whenever the readers
+supply valid names on the free slots. Application uses totality on
+that domain and even-subsequence abstraction gives the indicated
+partial computation even before assuming totality. Pair the names
+in any covering list with the assumption evidence in label order
+as in \resref{FND04-D01-03}. For unused local sequence variables
+supply a constant-zero program. No other ambient slot requires
+a name. Thus one program handles all choices of valid names and
+each closed axiom has a realizer independent of the assignment.
+
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Omniscience}\MGspot{proof.FND04-Omniscience}%
+For compactness put
+\[
+\begin{aligned}
+ Z(\alpha)&=\forall n\,\alpha(n)=0,&
+ N(\alpha)&=\exists n\,\alpha(n)=1,\\
+ U(\alpha)&=\forall i\forall j\bigl(
+  (\alpha(i)=1\land\alpha(j)=1)\to i=j\bigr),\\
+ Z_0(\alpha)&=\forall n\,\alpha(2n)=0,&
+ Z_1(\alpha)&=\forall n\,\alpha(2n+1)=0 .
+\end{aligned}
+\]
+The four principles in question are the universal closures over
+$\alpha$ of these formulas.
+\[
+\begin{array}{c|l}
+ \mathrm{MP}&\neg\neg N(\alpha)\to N(\alpha)\\
+ \mathrm{LPO}& Z(\alpha)\lor N(\alpha)\\
+ \mathrm{WLPO}&Z(\alpha)\lor\neg Z(\alpha)\\
+ \mathrm{LLPO}&U(\alpha)\to(Z_0(\alpha)\lor Z_1(\alpha))
+\end{array}
+\]
+Here MP is Markov search, LPO the limited principle of omniscience,
+and the last two its weak and lesser variants.
+
+\begin{result}{FND04-D01-06}{Comparing search and omniscience}\MGspot{result.FND04-OmniLogic}\MGspot{proof.FND04-OmniLogic}
+In $\hap$, LPO is equivalent to the conjunction of WLPO and MP.
+WLPO implies LLPO. MP has a uniform recursive realizer in the
+sequence interpretation.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-06}%
+\begin{proof}
+Binary range gives $\neg N(\alpha)\leftrightarrow Z(\alpha)$.
+At each $n$ the alternative $\alpha(n)=1$ is impossible under
+$\neg N$, and the reverse direction uses $0\ne1$. Thus LPO
+supplies either $Z$ or its refutation and, given $\neg\neg N$,
+only the $N$ branch can survive. Conversely WLPO supplies $Z$
+or $\neg Z$, and the latter gives $\neg\neg N$ and hence $N$
+by MP.
+
+Assume $U(\alpha)$ and apply WLPO to $E\alpha$. Its positive
+answer yields $Z_0$. With $\neg Z_0$, suppose an odd position
+has value one. Every even position must then have value zero
+by binary range and $U$, contradicting $\neg Z_0$. Thus every
+odd position is zero. The parity fact used here is provable
+in $\haar$. The equations give $2n=n+n$ by induction showing
+$0+n=n$, and $Sx+y=S(x+y)$ by induction on $y$, so
+$2(Sn)=S(S(2n))$. Induct on $n$ in $\forall m\,2n\ne S(2m)$.
+For zero use the successor axiom. For a successor split $m$
+into zero or a successor, then use injectivity once or twice,
+respectively, to get a contradiction.
+
+For the computational assertion let $i$ be a name and suppose
+the double negation is realized. If no number realized $N$,
+every index would realize $\neg N$ vacuously, so the double
+negation would require an output realizing absurdity. Hence
+in the classical metatheory some position has value one.
+Return the index which, on a proposed double-negation realizer,
+searches $i\cdot0,i\cdot1,\ldots$ for a one and returns the
+first position paired with zero. Each test terminates by
+\resref{FND04-D01-05}. The search terminates on the required
+inputs by the preceding argument. The search is partial recursive
+by minimization of the binary test, with abstraction over $i$.
+\end{proof}
+
+\begin{result}{FND04-D01-07}{Separating Markov search from omniscience}
+No uniform recursive realizer exists for LLPO, hence neither for
+WLPO nor LPO. The theory $\hap+\mathrm{MP}$ is consistent and
+proves none of these three principles.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-07}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ParityDiagonal}\MGspot{proof.FND04-ParityDiagonal}%
+\begin{proof}
+Suppose $r$ realizes LLPO. For every binary sequence with at most
+one one, a \emph{fixed} program $u=[i][j][d]0$ realizes $U$.
+Indeed if the input $d$ realizes both equations then the
+positions agree. Hence on every name $a$ for such a sequence
+\[
+ b(a)=\frs((r\cdot a)\cdot u)
+\]
+is defined and is a bit. Output $0$ requires all even positions
+to be zero and output $1$ requires all odd positions to be zero.
+We construct a name which contradicts its own answer.
+
+Fix a program for the partial recursive $b$. On input $(a,n)$
+test its bounded evaluations at $a$ for bounds up to $n$.
+Here we use \path{Nat.Partrec.Code.primrec_evaln} and
+\path{Nat.Partrec.Code.evaln_complete} from the same file as
+\resref{FND04-D01-01}. The bounded evaluator is primitive recursive,
+and a value occurs at some bound exactly when it is the value of
+the full computation. If no value occurs output zero. Otherwise
+let $k$ be the first successful bound and $j$ the returned value.
+Define $F(a,n)$ to be one exactly if $j$ is a bit and $n=2k+j$,
+and zero otherwise. This is a total recursive binary function
+and for any $a$ it has at most one one. If $b(a)=j$ is a bit,
+the position $2k+j$ really is tested with a large enough bound,
+since $2k+j\geq k$.
+
+For completeness obtain the required self-reference directly
+from specialization. Take an index $d$ for the paired computation
+$(x,n)\mapsto F(s(x,x),n)$, where $s$ is from
+\resref{FND04-D01-01}. Put $a=s(d,d)$. Then
+\[
+ a\cdot n=d\cdot\langle d,n\rangle=F(a,n).
+\]
+This is the instance of the second recursion theorem
+(\path{Nat.Partrec.Code.fixed_point}$_2$) needed here. In particular
+$a$ is a valid name before we know anything about convergence of
+$b(a)$. Hence $b(a)$ must return a bit $j$. The sequence now has
+a one at the very parity which $j$ declares empty, a contradiction.
+
+By \resref{FND04-D01-06}, realizers of either stronger principle
+would yield a realizer of LLPO via the validated deductions of
+\resref{FND04-D01-05}. A proof in the extension can take the MP
+realizer as its axiom input. Neither absurdity nor any of the
+three principles can be its output. This proves both assertions.
+\end{proof}
+
+\section{What can be selected?}
+
+\begin{result}{FND04-D01-08}{Choice and its extensional boundary}\MGspot{result.FND04-TwoChoice}\MGspot{proof.FND04-TwoChoice}
+A realizer of $\forall n\exists m\,B(n,m)$ gives an external
+computable selector with realized instances. In intuitionistic
+set theory with separation and pairing, extensional choice for
+inhabited subsets of a two-element set implies excluded middle
+for every formula admitted in separation.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D01-08}%
+\begin{proof}
+As in the program construction of \resref{FND04-D01-03}, evaluate
+the realizer on $n$ and project a number and evidence. This
+defines a total computable function on natural numbers, with
+the second projection realizing the corresponding instance.
+This conclusion requires no object in the language denoting
+that function.
+
+For either reading and fixed other parameters take both projections
+$f(n),g(n)$ of the very same run. Both functions are total computable
+and $g(n)$ realizes the matrix with the universal variable set to
+$n$ and then the existential variable set to $f(n)$.
+
+
+For the other assertion fix any separation formula $P$ and choose
+auxiliary names above all its free indices. Separate by absurdity
+from an arbitrary set to obtain an empty set $0$. Pair it with
+itself to form $1=\{0\}$. These differ since $0\in1$ but $0\notin0$.
+Pair the two to obtain $2=\{0,1\}$. By separation form
+
+\[
+ U=\{i\in2\mid i=0\lor P\},\qquad
+ V=\{i\in2\mid i=1\lor P\}.
+\]
+Both are inhabited. It suffices to have a function choosing an
+element of each member of the pair $\{U,V\}$, with equal inputs
+giving equal outputs. Compare the chosen elements, which have
+decidable equality by the two cases in $2$. If equal, their
+common value is either zero, in which case its membership in
+$V$ forces $P$, or one, in which case membership in $U$ forces
+$P$. If unequal then $P$ would give $U=V$ by extensionality
+and hence identical choices. Thus $\neg P$. This yields
+$P\lor\neg P$. In particular a choice made from the numerical
+name of an object cannot in general be treated as a choice
+depending only on the object represented by that name.
+
+Indeed the local choice premise supplies $a\in U$ and $b\in V$
+with $U=V\to a=b$ directly. From a choice graph take the two
+values separately, using membership of the ordered pairs
+$\{\{U\},\{U,a\}\}$ and $\{\{V\},\{V,b\}\}$ in that graph.
+Its agreement clause on valid outputs gives the same implication.
+All witnesses can be discharged by existential elimination since
+the auxiliary names are fresh for $P$. This uses just the indicated
+separations, pairing, extensionality and either choice premise.
+
+\end{proof}
+\endgroup

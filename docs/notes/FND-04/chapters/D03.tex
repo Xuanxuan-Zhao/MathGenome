@@ -1,0 +1,677 @@
+\chapter{Paths, equivalences and the circle}
+\begingroup
+\newcommand{\UU}{\mathcal U}
+\newcommand{\El}{\mathsf{El}}
+\newcommand{\Id}{\mathsf{Id}}
+\newcommand{\rr}{\mathsf{refl}}
+\newcommand{\ttheory}{\mathsf T}
+\newcommand{\ap}{\mathsf{ap}}
+\newcommand{\tr}{\mathsf{tr}}
+\newcommand{\fib}{\mathsf{fib}}
+\newcommand{\ctr}{\mathsf{isContr}}
+\newcommand{\propT}{\mathsf{isProp}}
+\newcommand{\eqv}{\mathsf{isEquiv}}
+\newcommand{\ha}{\mathsf{happly}}
+\newcommand{\idte}{\mathsf{idtoeqv}}
+\newcommand{\ua}{\mathsf{ua}}
+\newcommand{\enc}{\mathsf{encode}}
+\newcommand{\dec}{\mathsf{decode}}
+\newcommand{\mm}[1]{\lVert #1\rVert}
+\newcommand{\zz}{\mathbb Z}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PathOps}\MGspot{proof.FND04-PathOps}%
+Until the last section we construct expressions of the object theory
+\(\ttheory\) from \resref{FND04-C04-02}, with the stated additional
+rules in each section. A proof of an identity is a term of an identity
+type. We write \(p:x=y\) for such a term and reserve \(\equiv\)
+for judgmental computation. In particular a chain of equalities between
+paths uses higher identities. The notation for operations introduced
+by formulas may be expanded by \resref{FND04-C04-03}.
+
+\section{The information in a path}
+
+If \(B\) is a family over \(A\) and \(p:x=y\), write
+\(p_*^B:B(x)\to B(y)\) for transport, omitting \(B\) when clear.
+For \(f:A\to D\) write \(\ap_f(p):f(x)=f(y)\). In a composite
+\(p\cdot q\) traverse \(p\) first. A homotopy \(f\sim g\) between
+sections means a term of \(\prod_x f(x)=g(x)\), with the product
+binding the entire identity type. A map has a quasi-inverse if it
+has an inverse up to a homotopy in each direction.
+
+\begin{result}{FND04-D03-01}{Path induction and change of fiber}
+In \(\ttheory\) paths admit unit, inverse and associative composition
+laws up to identities. Transport and the action of functions preserve
+composition pointwise up to identities. For \(v=(x,u)\) and
+\(w=(y,t)\) in \(\sum_{x:A}B(x)\) there are mutually inverse maps
+up to homotopy
+\[
+ (v=w)\ \longleftrightarrow\
+ \sum_{p:x=y} (p_*^B u=t).
+\]
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-01}%
+\begin{proof}
+Use \(J\), also called path induction. To give data depending on an
+endpoint \(y\) and a path \(p:x=y\), it suffices to give the data
+at \(x,\rr_x\). Define transport at reflexivity to be the identity,
+inverse and \(\ap\) at reflexivity to be reflexivity, and composition
+by induction on the second path with \(p\cdot\rr\equiv p\).
+The other unit law and both inverse laws reduce by induction on \(p\)
+to reflexivity. Associativity follows by induction on the last path.
+These operations also apply to identity types themselves. Thus one
+may replace equals in a formula by transport or act on an identity by a
+function, and one may cancel a common factor by composing with its
+inverse and using associativity and the unit laws.
+
+Induction on \(q\) gives
+\((p\cdot q)_*u=q_*(p_*u)\) and
+\(\ap_f(p\cdot q)=\ap_f(p)\cdot\ap_f(q)\). Induction on \(p\)
+gives preservation of inverses and
+\(\ap_{g\circ f}(p)=\ap_g(\ap_f(p))\). No equality of functions
+is needed to compare these values. A section \(s\) has dependent
+action \(p_*s(x)=s(y)\), defined by reflexivity at reflexivity.
+For ordinary functions \(f,g:A\to D\) and \(H:f\sim g\), path
+induction and the unit laws give
+\[
+ \ap_f(p)\cdot H(y)=H(x)\cdot\ap_g(p).
+\]
+For \(D(x)=(f(x)=b)\) the same induction gives the useful rule
+\(p_*^D r=(\ap_f p)^{-1}\cdot r\).
+
+Map a path of pairs by path induction to
+\((\rr_x,\rr_u)\) at reflexivity, where the endpoint pair is
+allowed to vary. Conversely induct first on \(p\) and then on the
+remaining path \(u=t\), taking reflexivity of the pair as base
+value. The composite on pair paths is the identity by path induction.
+The opposite composite is the identity by the two successive inductions.
+Pair eta lets us apply the formulas to arbitrary pairs. The first
+component of the forward map agrees with \(\ap_{\pi_1}\) by induction.
+\end{proof}
+
+In any extension retaining the old formation, computation and
+inference rules, the same derivations remain valid. Induct up the
+finite rule tree, sending the premisses to the extension before
+reapplying their original rule.
+
+
+Write
+\[
+ \ctr(C)=\sum_{c:C}\prod_{z:C}(c=z),\qquad
+ \fib_f(b)=\sum_{x:A}(f(x)=b),\qquad
+ \eqv(f)=\prod_{b:B}\ctr(\fib_f(b)).
+\]
+Here \(f:A\to B\). The type of equivalences \(A\simeq B\) is
+\(\sum_{f:A\to B}\eqv(f)\). We call a term of \(\ctr(C)\)
+a contraction and its first entry a center.
+
+\begin{result}{FND04-D03-02}{Equivalences and contractible fibers}
+In \(\ttheory\) contractible fibers yield a quasi-inverse and a
+quasi-inverse yields contractible fibers. This supplies constructions
+both ways without asserting equality of the two types of data.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-02}%
+\begin{proof}
+Given contractions, write the center over \(b\) as
+\((g b,\epsilon_b)\). The contraction over \(f a\) evaluated at
+\((a,\rr)\) gives a path whose first projection is \(g(f a)=a\).
+
+Conversely write the quasi-inverse data as
+\(\eta_a:g(f a)=a\) and \(\epsilon_b:f(g b)=b\).
+The evident center may lack a convenient compatibility between the
+two homotopies. Replace the second by
+\[
+ \epsilon'_b =
+ \epsilon_{f(g b)}^{-1}\cdot \ap_f(\eta_{g b})\cdot\epsilon_b.
+\]
+We verify \(\epsilon'_{f a}=\ap_f(\eta_a)\).
+Naturality of \(\eta\) from \resref{FND04-D03-01} applied to
+\(\eta_a\) and cancellation of \(\eta_a\) give
+\(\ap_{g f}(\eta_a)=\eta_{g f a}\), where juxtaposition here denotes
+composition of functions. Hence for \(q=\ap_f(\eta_a)\) we have
+\(\ap_f(\eta_{g f a})=\ap_{f g}(q)\). Naturality of \(\epsilon\)
+gives \(\ap_{f g}(q)\cdot\epsilon_{f a}=\epsilon_{f g f a}\cdot q\).
+Substitution proves the compatibility.
+
+Use center \((g b,\epsilon'_b)\). To join it to \((a,p)\) induct on
+\(p:f(a)=b\), varying \(b\). At reflexivity take \(\eta_a\) as
+first path. Transporting the second entry along it gives
+\((\ap_f\eta_a)^{-1}\cdot\epsilon'_{f a}=\rr\). The pair path
+construction finishes the contraction.
+\end{proof}
+
+Two elementary consequences will be useful. A retract of a contractible
+type is contractible. Indeed if \(i:D\to C,\ r:C\to D\) and
+\(r i\sim 1_D\), take \(r(c)\) as center, apply \(r\) to the path
+from \(c\) to \(i(d)\), and append the retraction homotopy.
+Also the type \(\sum_{y:A}(x=y)\) is contractible at
+\((x,\rr_x)\), directly by path induction. The version with the
+other endpoint fixed follows by reversing paths.
+
+\section{From univalence to extensionality}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-IdToEquiv}\MGspot{proof.FND04-IdToEquiv}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Univalence}\MGspot{proof.FND04-Univalence}%
+Path induction gives
+\[
+ \idte_{A,B}:(A=_{\UU}B)\longrightarrow(\El(A)\simeq\El(B))
+\]
+using the identity equivalence at reflexivity. The underlying map acts
+as transport in \(\El\), by the same induction. Write codes as their
+small types when no confusion arises. In this section assume an object
+term of
+\(\prod_{A,B:\UU}\eqv(\idte_{A,B})\), called univalence.
+By \resref{FND04-D03-02} it gives \(\ua(e):A=_{\UU}B\)
+and a path \(\idte(\ua(e))=e\). For sections \(f,g\) of \(B(x)\)
+write \(\ha:(f=g)\to\prod_x(f(x)=g(x))\) for evaluation of
+a path at each argument, defined by path induction.
+
+\begin{result}{FND04-D03-03}{Univalence implies function extensionality}\MGspot{result.FND04-WeakFunext}\MGspot{proof.FND04-WeakFunext}
+For \(A\) small and \(B\) a family of small types on \(A\),
+univalence implies that \(\ha\) is an equivalence.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-03}%
+\begin{proof}
+First, if \(e:X\simeq Y\) is an equivalence of small types and
+\(D\) is any type, postcomposing with
+its underlying map gives an equivalence
+\((D\to X)\to(D\to Y)\). This assertion is a type depending on the
+\emph{whole} equivalence. Transport it along \(\idte(\ua(e))=e\).
+It suffices to prove it for \(\idte(p)\) with \(Y,p:X=Y\)
+varying. By path induction it is postcomposition with identity,
+judgmentally identity by product eta. Its fibers contract by
+\resref{FND04-D03-02}. In particular we have not had to turn a
+homotopy of maps \(D\to X\) into their equality.
+
+Suppose each \(B(x)\) is contractible. The projection
+\(p:\sum_xB(x)\to A\) has the section of centers as a quasi-inverse.
+One composite computes, and for the other the contraction in the
+fiber over \(x\) gives a pair path with first path reflexivity.
+Thus \(p\) is an equivalence. The preceding assertion makes the
+following fiber contractible:
+\[
+ C=\sum_{s:A\to\sum_xB(x)} (p\circ s=1_A).
+\]
+The map from \(\prod_x B(x)\) sending \(u\) to
+\((\lambda x.(x,u(x)),\rr)\) has retraction
+\[
+ (s,h)\longmapsto
+ \lambda x.\big(\ha(h)(x)\big)_*^B(\pi_2(s(x))).
+\]
+On the displayed input the composite computes to \(u\) by product eta.
+Consequently \(\prod_x B(x)\) contracts. This argument uses only
+one composite of the comparison maps. The other composite might have
+required the very extensionality we are proving.
+
+Now fix \(f:\prod_x B(x)\) with no contraction hypothesis on \(B(x)\).
+Put \(P(g)=\prod_x(f(x)=g(x))\) and
+\(r=\lambda x.\rr_{f(x)}\). By the preceding paragraph
+\(\prod_x\sum_{y:B(x)}(f(x)=y)\) is contractible, since each family
+member is a path singleton. Its retract
+\[
+ E=\sum_{g:\prod_xB(x)}P(g)
+\]
+contracts as well. The inclusion pairs the two components pointwise and
+the retraction takes both projections pointwise. The required composite
+computes by pair and product eta.
+
+To see exactly why this proves the assertion, let \(e=(f,r)\).
+If \(h_z:c=z\) contracts \(E\), set \(k_z=h_e^{-1}\cdot h_z\).
+Then \(k_e=\rr\) by the inverse law. For \(u:P(g)\) put
+\(q(u)=\ap_{\pi_1}(k_{(g,u)}):f=g\).
+The second component of the path of pairs in \resref{FND04-D03-01}
+says \(q(u)_*^P r=u\). By path induction, \(v_*^P r=\ha(v)\)
+for \(v:f=g\). Thus \(\ha(q(u))=u\). Conversely \(q(\ha(v))=v\)
+by induction on \(v\), since at reflexivity this is projection of
+\(k_e=\rr\). These homotopies give the equivalence.
+\end{proof}
+
+In the first step $D$ is held fixed while $Y$ and the path vary.
+The motive may be large, so no code for $D$ was used. Similarly the
+identification of the underlying function of $\idte(p)$ with transport
+can be made as a path of functions. Induct on $p$, using reflexivity
+of the identity function at the base. This use of path induction does
+not presuppose function extensionality.
+
+
+\section{Propositions, sets and truncation}
+
+Put \(\propT(A)=\prod_{x,y:A}(x=y)\). In the object language, being
+a proposition does not assert inhabitation. A set is a type in which
+each identity type is a proposition. Start the truncation hierarchy at
+level \(-2\), meaning contractible, and at each next level require
+all identity types to have the preceding level.
+
+\begin{result}{FND04-D03-04}{Truncation levels and decidable equality}
+Already in \(\ttheory\), propositions are exactly the types of level
+\(-1\), sets are the types of level \(0\), and each finite level
+implies its successor. Every type with decidable equality is a set.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-04}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Hedberg}\MGspot{proof.FND04-Hedberg}%
+\begin{proof}
+A contraction \(h_z:c=z\) supplies \(h_x^{-1}\cdot h_y:x=y\).
+For a proposition and fixed \(x\) there is a contraction centered at
+\(x\), with paths \(h_y:x=y\). The path \(h_x^{-1}\cdot h_y\)
+equals every \(p:x=y\) by induction on \(p\), reducing to the
+inverse law at reflexivity. Thus the identity type contracts.
+Conversely centers of the identity types supply the proposition
+witness. These observations give the first levels and show that a
+proposition is a set. Induction on the level now applies the preceding
+implication to each path type. This uses the laws of
+\resref{FND04-D03-01}.
+
+For decidable equality let each decision supply either \(x=y\)
+or a map \((x=y)\to\mathbf 0\). Define \(d_{xy}:(x=y)\to(x=y)\)
+by returning the chosen path in the positive case, and eliminating
+the contradiction from the input path in the negative case. It is
+weakly constant, meaning \(d_{xy}(p)=d_{xy}(q)\) for every \(p,q\),
+by the same case distinction. Define
+\[
+ c_{xy}(p)=d_{xx}(\rr_x)^{-1}\cdot d_{xy}(p).
+\]
+This remains weakly constant and \(c_{xx}(\rr_x)=\rr_x\).
+By induction on \(p\) with endpoint \(y\) varying we have
+\(c_{xy}(p)=p\). Thus \(p=q\). This argument, often called
+Hedberg's theorem, made no general assumption that loops are trivial.
+\end{proof}
+
+When the hierarchy is indexed by natural numbers, index zero denotes
+level $-2$. Thus the tests for propositions and sets have indices one
+and two, respectively.
+
+
+Add a small propositional truncation \(\mm A\) for small \(A\),
+a map \(a\mapsto |a|\) and a witness of \(\propT(\mm A)\).
+Its dependent elimination rule extends \(d:\prod_a D(|a|)\)
+to a section over \(\mm A\) when every \(D(t)\) is a small
+proposition. Its value at \(|a|\) equals \(d(a)\) by a specified
+path. These are object rules stable under substitution.
+
+\begin{result}{FND04-D03-05}{Propositional truncation and unique choice}
+With these rules and univalence, for small \(A\) and a small
+proposition \(P\), restriction is an equivalence
+\[
+ (\mm A\to P)\ \simeq\ (A\to P).
+\]
+If each \(B(x)\) is a small proposition and \(A\) is small,
+\(\prod_{x:A}\mm{B(x)}\) yields a section of \(B\).
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-05}%
+\begin{proof}
+Use the constant motive \(P\) to extend a map \(A\to P\).
+Restriction after extension is homotopic to the identity by the
+point computation and \resref{FND04-D03-03}. Extension after
+restriction agrees at each \(t:\mm A\) with the original map because
+both values lie in \(P\). Apply the same extensionality and then
+\resref{FND04-D03-02}. For unique choice extend
+\(1_{B(x)}:B(x)\to B(x)\) and apply the extension to the supplied
+truncation at each \(x\). Any two resulting sections are equal by
+pointwise propositionality and extensionality. In particular this
+works for witnesses \(\sum_y R(x,y)\) when \(y\) ranges over a set,
+each \(R(x,y)\) is a proposition and any two witnesses have equal
+first entries. A first-entry path transports one proof to the other
+by propositionality, so the pair path formula gives the required
+proposition. Its identity types then contract by \resref{FND04-D03-04}.
+\end{proof}
+
+One may take the truncation operation, its point map, propositionality
+and the eliminator with its path as four successive parameters of a
+context. Substitution transports each parameter with its prescribed
+type. Applying the transported operations to a particular code recovers
+the individual truncation used in the argument. In particular the
+existence of these parameters is a hypothesis.
+
+
+\section{The code family of the circle}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CircleRules}\MGspot{proof.FND04-CircleRules}%
+Work again with \(\ttheory\) and small univalence. We no longer need
+propositional truncation. Add the small circle \(S^1\) with
+\(b:S^1,\ \ell:b=b\). Its dependent induction principle takes a
+family \(D(x)\) of types, an element \(d:D(b)\), and a path
+\(\ell_*^D d=d\). It supplies \(s:\prod_{x:S^1}D(x)\)
+with \(s(b)\equiv d\) and a path identifying its dependent action on
+\(\ell\) with the specified path. The motive may be large. For a
+constant family \(Y\) this gives a map \(s:S^1\to Y\) for any
+\(d:Y,\ p:d=d\), with \(\ap_s(\ell)=p\). Indeed transport in
+a constant family has a pointwise path to the identity by induction
+on the transporting path. Compose that path with \(p\) for the
+dependent input. By path induction dependent action in a constant
+family is the same transport correction followed by ordinary action.
+Cancel the correction in the computation rule. All these rules are
+stable under substitution.
+
+
+More precisely the additional rules include congruence of both the
+section and its loop witness under judgmentally equal data. They
+permit weakening, substitution of a single typed argument, replacement
+by a judgmentally equal argument, and reindexing of typing and
+equality judgments along a list checked component by component.
+Any rule system including these and the base rules admits the same
+derivations. No judgmental computation for the loop has been added.
+
+\begin{result}{FND04-D03-06}{Integer transport on the circle}\MGspot{result.FND04-IntSet}\MGspot{proof.FND04-IntSet}
+Signed naturals give a small set \(\zz\) with a successor equivalence.
+There is a small family \(C(x)\) over the circle with \(C(b)\equiv\zz\)
+and \(\ell_*^C n=S(n)\) for successor \(S\).
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-06}%
+\begin{proof}
+Use \(\zz=\mathbb N+\mathbb N\), writing \(P n\) for \(n\) in
+the left copy and \(M n\) for \(-1-n\) in the right. In particular
+\(0=P0\) when the type is \(\zz\). Define
+\[
+\begin{array}{lll}
+ S(Pn)=P(s n),&S(M0)=P0,&S(M(s n))=M n,\\
+ T(Mn)=M(s n),&T(P0)=M0,&T(P(s n))=P n .
+\end{array}
+\]
+These are case and natural-number recursions. On left inputs,
+\(TS(Pn)=P n\), while \(ST(P0)=P0\) and \(ST(P(s n))=P(s n)\).
+On right inputs \(ST(Mn)=M n\), with
+\(TS(M0)=M0\) and \(TS(M(s n))=M(s n)\). Thus \(S\) gives
+an equivalence \(e\) by \resref{FND04-D03-02}.
+
+For decidability on naturals, \(0\) and any successor are separated
+by transporting \(*\) in the small family with value \(\mathbf 1\)
+at zero and \(\mathbf 0\) at successors. Two successors have equal
+predecessors whenever they are equal, by applying the predecessor
+function (zero at zero). Conversely apply \(s\) to a path of
+predecessors. Thus induction on the first natural with case analysis
+on the second decides equality, using reflexivity at two zeros.
+For \(\zz\) use the tag family with values \(\mathbf 1,\mathbf 0\)
+to separate opposite tags, reversing paths if needed. Within a tag,
+apply the function forgetting the tag to reflect equality and the
+injection to preserve it. Hence \resref{FND04-D03-04} shows that
+\(\zz\) is a set.
+
+Use the circle rule with target \(\UU\), value the code of \(\zz\)
+and path \(\ua(e)\) at that code. Decode the resulting function
+\(c:S^1\to\UU\) to obtain \(C\). For any path \(p\), transport
+in \(C\) is pointwise transport in \(\El\) along \(\ap_c(p)\),
+by induction on \(p\). On the loop this is the underlying action of
+\(\idte(\ua(e))\). Its path to \(e\), evaluated on \(n\), gives
+\(\ell_*^C n=S(n)\). The inverse loop acts by \(T\), since
+\(\ell_*\) and \((\ell^{-1})_*\) compose to identity pointwise by
+\resref{FND04-D03-01} and \(T S\sim 1\).
+\end{proof}
+
+\begin{result}{FND04-D03-07}{Encoding and decoding loops}
+In this extension, for every \(x:S^1\) there is an equivalence
+\[
+ (b=x)\simeq C(x).
+\]
+At \(b\) it takes concatenation of loops to addition on \(\zz\).
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-07}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-LoopDecode}\MGspot{proof.FND04-LoopDecode}%
+\begin{proof}
+Put \(\enc_x(p)=p_*^C 0\). At \(b\) define a map \(L:\zz\to(b=b)\)
+by recursion,
+\[
+ L(P0)=\rr_b,\qquad
+ L(P(s n))=L(Pn)\cdot\ell,\qquad
+ L(M0)=\ell^{-1},\qquad L(M(s n))=L(Mn)\cdot\ell^{-1}.
+\]
+For all \(m\) we have \(L(Sm)=L(m)\cdot\ell\).
+It computes on \(P n\), uses \(\ell^{-1}\cdot\ell=\rr\)
+on \(M0\), and uses associativity and cancellation on \(M(s n)\).
+
+To extend \(L\), take \(D(x)=C(x)\to(b=x)\).
+For \(p:x=y\) and \(u:D(x)\), induction on \(p\) gives
+\[
+ (p_*^D u)(n)=u((p^{-1})_*^C n)\cdot p .
+\]
+At reflexivity this is the right unit law. On \(\ell\) the right
+side becomes \(L(Tn)\cdot\ell=L(S(Tn))=L(n)\) by
+\resref{FND04-D03-06}. By \resref{FND04-D03-03} these pointwise
+paths give \(\ell_*^D L=L\). Induction on the circle now yields
+\(\dec_x:C(x)\to (b=x)\), with \(\dec_b\equiv L\).
+
+The path \(\dec_x(\enc_x(p))=p\) follows by induction on \(p\)
+with varying endpoint, reducing to \(L(0)=\rr_b\).
+At the base point \(\enc_b(L(m))=m\) follows by the two
+natural-number inductions. The zero case is reflexivity, the first
+negative value uses \(T0=M0\), and appending \(\ell\) or
+\(\ell^{-1}\) applies \(S\) or \(T\) by transport composition.
+For the extension to every \(x\), take the family
+\[
+ H(x)=\prod_{n:C(x)}\big(\enc_x(\dec_x(n))=n\big).
+\]
+We just constructed \(h:H(b)\). Both \(\ell_*^H h\) and \(h\)
+are functions with pointwise values in identity types of the set
+\(\zz\). These types are propositions, so extensionality gives the
+path \(\ell_*^H h=h\) required by circle induction. This proves
+the second homotopy everywhere. The equivalence now follows from
+\resref{FND04-D03-02}.
+
+Explicitly, signed addition is defined by
+\(m+P n=S^n(m)\) and \(m+M n=T^{n+1}(m)\), where iteration is
+natural-number recursion. For a loop \(q\), replace \(q\) by
+\(L(\enc_b(q))\) using the first homotopy. The same inductions on
+signed input, now starting at \(m\) in place of zero, show
+\(q_*^C m=m+\enc_b(q)\). Hence by transport composition
+\[
+ \enc_b(p\cdot q)=q_*^C(\enc_b(p))=\enc_b(p)+\enc_b(q).
+\]
+All identities used here are internal paths, even when written in
+the notation of ordinary integer arithmetic.
+\end{proof}
+
+\section{An external model of a smaller fragment}
+
+There is a useful test of the distinction between an internal
+calculation and a model. In a set interpretation with ordinary
+identity, a two-element set has just one identity proof at its code
+but two self-bijections. We can change the interpretation of paths by
+allowing a groupoid of codes. A groupoid is a category in which every
+arrow has an inverse. A discrete groupoid on a set has those elements
+as objects and only identity arrows.
+
+\begin{result}{FND04-D03-08}{A groupoid interpretation of univalence for sets}\MGspot{result.FND04-GContext}\MGspot{proof.FND04-GContext}
+In ZFC with a strongly inaccessible cardinal, groupoids interpret the
+product, sum and identity fragment of \(\ttheory\), with a universe
+closed under those small operations and univalence for its decoded
+types. The decoded types are discrete. This statement excludes circle
+and truncation rules.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D03-08}%
+\begin{proof}
+We give the operations explicitly. Use set-sized groupoids as contexts,
+the terminal groupoid for the empty context, and functors for
+substitutions. A type over \(G\) is a strict assignment of a groupoid
+\(A_\gamma\) to each object and a functor \(A_u:A_\gamma\to A_\delta\)
+to each \(u:\gamma\to\delta\), which preserves identity and composition
+as equalities. Thus \(A_{u^{-1}}\) is a strict inverse. In this proof
+\(v u\) means first \(u\), then \(v\). Define \(G.A\) on pairs, with
+arrows and composition
+\[
+ (u,h):(\gamma,a)\to(\delta,a'),\quad h:A_u a\to a',
+ \qquad (v,k)(u,h)=(v u,k\,A_v h).
+\]
+Strictness gives associativity, identity pairs and inverses
+\((u^{-1},A_{u^{-1}}h^{-1})\). A term is a functorial section, namely
+objects \(a_\gamma\) with arrows \(a_u:A_u a_\gamma\to a_\delta\)
+satisfying \(a_1=1,\ a_{v u}=a_v A_v(a_u)\).
+A functor to \(G.A\) is exactly a functor to \(G\) paired with a
+section after reindexing, by inspection of these equations.
+Reindex by precomposition on both objects and arrows.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GSums}\MGspot{proof.FND04-GSums}%
+Let \(B\) be a type over \(G.A\). In the fiber at \(\gamma\) write
+\(B_\gamma\) for its restriction to \(A_\gamma\) on arrows
+\((1,h)\). The sum is the groupoid \(A_\gamma.B_\gamma\).
+Its action on \(u\) sends \((a,t)\) to
+\((A_u a,B_{(u,1_a')}t)\), where \(1_a'\) denotes the identity
+of \(A_u a\). On an arrow \((h,k)\) it applies \(A_u\) to \(h\)
+and the horizontal functor \(B_{(u,1)}\) at the target of \(h\) to
+\(k\). This is well typed because
+\[
+ (u,1)(1,h)=(1,A_u h)(u,1)
+\]
+with identities at the appropriate objects. This equation and
+functoriality give strict composition. Sections of the sum have
+components \(a_\gamma,t_\gamma\) and arrows \(a_u,t_u\) where
+\(t_u:B_{(u,a_u)}t_\gamma\to t_\delta\).
+Thus pairing and projections simply pack or unpack the data, giving
+both equations.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GProducts}\MGspot{proof.FND04-GProducts}%
+The product at \(\gamma\) is the groupoid of sections of
+\(B_\gamma\). Arrows \(s\to t\) are families
+\(m_a:s(a)\to t(a)\) with
+\[
+ m_b s_h=t_h B_{(1,h)}m_a\qquad(h:a\to b).
+\]
+Composition and inverse are pointwise, with this equation preserved
+by composition and by moving the two invertible \(m\)'s across the
+equality. Along \(u\), reindex inputs by \(A_{u^{-1}}\) and apply
+\(B_{(u,1)}\) on outputs, section arrows and components. The displayed
+horizontal equation gives the required source for each arrow, and
+\((v u)^{-1}=u^{-1}v^{-1}\) and strictness give the identity and
+composition laws.
+
+A section \(w\) over \(G.A\) restricts vertically to a section
+\(s_\gamma\) on \(A_\gamma\). Its horizontal arrows \(w_{(u,1)}\)
+at \(a=A_{u^{-1}}b\) form components at \(b\) of an arrow
+\(m_u:(\prod B)_u s_\gamma\to s_\delta\). The horizontal equation
+gives their naturality and composing horizontal arrows gives the section
+law. Conversely use these components and then the vertical section
+arrows to obtain
+\[
+ w_{(u,h)}=(s_\delta)_h\,
+ B_{(1,h)}\big((m_u)_{A_u a}\big)
+\]
+at a source \((\gamma,a)\). To compose two such formulas, interchange
+the middle vertical and horizontal steps by naturality of \(m_v\).
+The two horizontal steps then compose by the law for \(m\) and the
+two vertical steps by the law for \(s\), giving precisely
+\(w_{(v u,k A_v h)}\). Identity follows from the two identity laws.
+The constructions are inverse because \((u,h)=(1,h)(u,1)\).
+This gives abstraction and its inverse. Application at an arbitrary
+argument reindexes that inverse along the argument section. Thus both
+beta and eta hold strictly.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GIdentity}\MGspot{proof.FND04-GIdentity}%
+For identity take the discrete groupoid on arrows \(p:a\to b\)
+of \(A_\gamma\). Over \((u,h,k)\), with \(h:A_u a\to a'\) and
+\(k:A_u b\to b'\), send \(p\) to \(k(A_u p)h^{-1}\).
+Substitution of the formula for a composite verifies the action law.
+Reflexivity uses identity arrows. For based \(J\) fix a section \(a\).
+In the context of triples \(z=(\gamma,b,p:a_\gamma\to b)\)
+there is a reflexivity inclusion \(i\) of \(G\), a projection \(r\)
+to \(G\), and an arrow \(\alpha_z:i r z\to z\) over identity with
+endpoint arrow \(p\). It is natural, since an arrow from \(z\)
+to \(z'\) over \(u\) with endpoint arrow \(k\) satisfies
+\(k(A_u p)=p'a_u\), exactly the naturality square. Also
+\(\alpha_{i\gamma}=1\). Given motive \(D\) and section \(d\)
+over reflexivity, set
+\[
+ J_z=D_{\alpha_z}d_{r z},\qquad
+ J_w=D_{\alpha_{z'}}d_{r w}\quad(w:z\to z').
+\]
+Naturality gives the correct source \(D_w J_z\) and the section
+composition law follows by applying that same square to two successive
+arrows and using the law for \(d\). Restriction to \(i\) is literally
+\(d\), including its arrow action.
+
+For the universe use the constant groupoid of all sets in
+\(V_\kappa\) and all bijections between them. It is set-sized.
+Decode by sending a set to its discrete groupoid and a bijection
+to the corresponding functor. We fix a representation convention
+to ensure strict decoding. Give the objects of each constructed
+small discrete fiber injective names in a small set. For a sum name
+the object by the ordered pair of its component names. For a product
+use the graph of its values indexed by the input names. Section
+arrows in a discrete fiber, when they exist, are forced, so the
+graph does determine the section. For an identity fiber name the
+unique possible proof by the empty set. All these names lie in
+small sets by \resref{FND04-C04-06}.
+
+Use the range of the naming map as code. Its discrete groupoid
+is isomorphic to the original fiber by naming and reading back.
+Conjugate each action by the two endpoint isomorphisms. On arrows
+this uses the unique possible identity arrows. Intermediate inverse
+maps cancel in composition and in the computation and eta equations.
+On objects the conjugated action is a bijection, which supplies
+exactly the arrow of the code family. Decoding this chosen
+representation now agrees literally on both objects and arrows.
+
+
+
+
+
+
+
+
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GCodes}\MGspot{proof.FND04-GCodes}%
+
+
+
+
+
+
+
+
+
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GInterpret}\MGspot{proof.FND04-GInterpret}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-GUnivalence}\MGspot{proof.FND04-GUnivalence}%
+All operations above are fiber formulas or formulas for a given base
+arrow. Precomposing the base assignment, including in the reflexivity
+square and the discrete representation convention, gives exactly
+the same formulas evaluated at the image object or arrow. They realize
+the lifts and composition in \resref{FND04-C04-01}. Induction on
+syntax thus gives the substitution equation. Induction on rule trees
+validates formation, terms and computation as just checked, congruence
+by equality of inputs, and conversion by equality of the families.
+
+Finally a path of codes \(X,Y\) is a bijection. The transport defined
+by \(J\) acts by that bijection because \(D_{\alpha_z}\) for the
+decoding motive is precisely the action on \(p\). A map between the
+decoded types is a function with forced identity actions. Its fiber
+over \(y\) is discrete with one object per preimage, and a discrete
+groupoid has a contraction exactly when it has one object, then
+uniquely. Hence equivalences, in the contractible-fiber sense of
+\resref{FND04-D03-02}, form a discrete groupoid with one object per
+bijection. The map \(\idte\) is bijective on these objects. Its fibers
+have unique contractions. As the codes vary their transport carries
+each unique witness to the unique witness at the other end, so they
+form a section. This interprets univalence for the specified universe.
+
+The distinction in scope is essential. If the small circle above were
+interpreted in this discrete universe, its base loop type would be a
+singleton, whereas the internal calculation produces all signed
+integers. The groupoid construction concerns the stated smaller fragment.
+\end{proof}
+
+\paragraph{Contexts and the obstruction from a swap.}
+For the empty context the representing functor is unique by
+terminality. Given a realizing environment for an extension, its
+prefix thus determines a unique functor by induction. The last
+component is a section after reindexing along that functor. Pairing
+it with the functor gives the unique lift to the extended context,
+since the projections determine both objects and arrows. In
+particular the same construction applied to the values of a typed
+substitution gives the required functor for that substitution.
+
+There is a second direct test of the scope restriction. At a two-point
+code take the path given by interchanging its two elements. A small
+discrete circle would have only the identity loop at its base. Any
+map from it to the groupoid of codes must send that loop to an identity.
+The circle recursor into the universe with the prescribed interchange
+would have to identify the identity with the swap. In the discrete
+identity fiber these distinct bijections have no connecting arrow.
+
+
+For a change of codes by bijections $u:X\to X'$ and $v:Y\to Y'$,
+the induced bijection is $f\mapsto v f u^{-1}$. This is both the
+identity-family action and the action on the classified equivalences,
+since the contraction witnesses are unique. At reflexivity it gives
+the identity bijection. Transporting this value along the based
+$J$ square thus gives precisely the bijection naming the given path.
+
+\endgroup

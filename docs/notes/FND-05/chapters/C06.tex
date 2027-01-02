@@ -1,0 +1,595 @@
+\chapter{Theories, arithmetic and decision procedures}
+\begingroup
+\newcommand{\qNat}{\mathbb N}
+\newcommand{\qInt}{\mathbb Z}
+\newcommand{\qQ}{\mathsf Q}
+\newcommand{\qCn}{\operatorname{Cn}}
+\newcommand{\qnum}[1]{\overline{#1}}
+\newcommand{\qcode}[1]{\ulcorner #1\urcorner}
+
+When can we recognize a theorem from its syntax? There are three
+distinct questions. One can check a proof with all its certificates,
+search for such a proof, or decide in finite time whether any
+proof exists. We first compare these tasks. We then change the
+language or semantics, keeping track of which algorithms survive.
+
+\section{Certificates, completeness and weak arithmetic}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-EffectiveSyntax}\MGspot{proof.FND05-EffectiveSyntax}%
+Use classical first-order logic on nonempty domains. An effective
+signature supplies decidable symbol codes with computable sorts
+of symbols and finite arities. Variables and logical symbols have
+their own disjoint codes. A theory consists of sentences and is
+closed under first-order consequence. Its decision problem uses
+codes of sentences, with a negative answer on ill-formed inputs.
+Completeness of a theory means that for every sentence it contains
+the sentence or its negation.
+
+\begin{result}{FND05-C06-01}{Certificates and Craig reaxiomatization}
+For a theory $T$ in an effective signature these conditions are
+equivalent:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $T$ is computably enumerable.
+\item $T=\qCn(B)$ for a computably enumerable set $B$ of sentences.
+\item $T=\qCn(D)$ for a decidable set $D$ of sentences.
+\end{enumerate}
+If $T$ is also consistent and complete, these conditions imply
+that $T$ is decidable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-01}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-CertificateSearch}\MGspot{proof.FND05-CertificateSearch}%
+\begin{proof}
+The record operations of \resref{FND05-C01-01} support a traversal
+of a candidate formula from leaves to root. At each node check the
+tag, symbol and number and kinds of children. At a binder delete
+its variable from the set of free variables of the body. This
+decides well-formedness and sentencehood. It works with infinitely
+many possible symbols because each actual input uses only finitely
+many, with terminating symbol tests.
+
+For instance encode a tagged node by one plus the pair of its
+tag and the pair of its two data fields. Encode lists by folding
+a reserved node tag from the right over zero. Distinguish free
+names from bound positions. Inversion on smaller subcodes proves
+injectivity. Return a default on failed parses. Traversal also
+computes capture-free substitution and universal closure of a
+chosen name. By induction their interpretations respectively
+substitute the realized terms into the assignment and range over
+all updates at the chosen name. To adjoin constants indexed by a
+decidable set, pair old function codes with leading zero and new
+indices with leading one, leaving relation codes unchanged. Inverse
+pairing and the given membership test decide the new alphabet.
+
+
+Assume (ii). Use the sound and strongly complete Hilbert calculus
+of FND03-C02-01. By \resref{FND05-C02-01}, $B$ has a presentation
+$x\in B\leftrightarrow\exists n\,R(x,n)$ with $R$ primitive
+recursive. Require a witness at each nonlogical leaf. For the
+finite arithmetic language FND04-C03-03 gives the primitive
+recursive decorated proof test. In general we need only a
+computable test. Use the same tree traversal, annotating each
+logical leaf with the schema, variables and formulas or terms
+of its proposed instance. Check tautologies by the truth table
+on the finitely many propositional letters in the certificate.
+For quantifier and equality axioms recompute the indicated
+substitution by tree traversal, checking the free-variable and
+capture conditions. Fresh renaming, when needed, uses a variable
+above all those in the data. Compare conclusions with the two
+premises of modus ponens or the indicated generalization of one
+premise. All nonlogical assumptions are sentences. Every ordinary
+proof has these finite annotations, and erasing accepted data
+gives an ordinary proof. Searching for a decorated proof of the
+input therefore semidecides exactly the consequences of $B$.
+This proves (i).
+
+The checker may return the positive code of the concluding formula
+and zero on failure. For every axiom in $B$ choose its least
+certificate, with arbitrary values off $B$. This choice need not
+be computable. Decorating any finite derivation with those witnesses
+returns its conclusion. Conversely every nonzero return gives a
+derivation by erasure, also for open conclusions. For sentences the
+cited completeness theorem identifies these with semantic consequences.
+
+
+Given (i), now take $R$ to witness membership in $T$ itself.
+For a sentence $\sigma$ let $C_0(\sigma)=\sigma$ and
+$C_{n+1}(\sigma)=\sigma\land C_n(\sigma)$. Use an actual
+conjunction constructor, or its fixed parseable expansion. Put
+\[
+ D=\{C_n(\sigma):R(\qcode{\sigma},n),\ \sigma\text{ a sentence}\}.
+\]
+To decide a candidate of syntactic size $l$, try $n\le l$ and
+all its sentence subformulas as $\sigma$, including the candidate
+itself. Check the reconstructed tree and the certificate. Every
+presentation of that tree is among the trials. No unique parsing
+of the number of copies is needed. Each accepted conjunction
+is equivalent to a theorem of $T$, and each theorem has such a
+conjunction in $D$. Closure proves (iii), which immediately
+implies (ii).
+
+Finally, on a sentence $\sigma$ wait until $\sigma$ or
+$\neg\sigma$ occurs in the enumeration of $T$. Completeness
+ensures termination and consistency prevents conflicting answers.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-QSeparation}\MGspot{proof.FND05-QSeparation}%
+Write $\qQ$ for the seven-axiom Robinson arithmetic of
+FND04-C03-02. In the language $0,S,+,\cdot,=$ its axioms are the
+universal closures of
+\[
+ \begin{gathered}
+ Sx\ne0,\quad Sx=Sy\to x=y,\quad
+ x\ne0\to\exists y\,x=Sy,\\
+ x+0=x,\quad x+Sy=S(x+y),\quad
+ x\cdot0=0,\quad x\cdot Sy=x\cdot y+x .
+ \end{gathered}
+\]
+The numeral $\qnum n$ is $S^n0$. A theory extending $\qQ$ may
+have more symbols, with the original arithmetic syntax retained
+effectively.
+
+\begin{result}{FND05-C06-02}{Separating by arithmetical provability}
+For disjoint c.e.\ sets $A,B$ there is an arithmetic formula
+$\alpha(v)$ such that
+\[
+ n\in A\ \Longrightarrow\ \qQ\vdash\alpha(\qnum n),\qquad
+ n\in B\ \Longrightarrow\ \qQ\vdash\neg\alpha(\qnum n).
+\]
+Every consistent extension of $\qQ$ has undecidable theorem set,
+and every consistent c.e.-axiomatized extension is incomplete.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-02}%
+\begin{proof}
+Take indices for the two domains by \resref{FND05-C02-01}.
+Search for the first stage at which one of the two bounded
+simulations of \resref{FND05-C01-03} succeeds. Return zero for
+$A$ and one for $B$. The graph is expressed by the existence of
+a stage with the indicated success and no earlier success.
+The bounded simulation and all earlier tests form one primitive
+recursive test, so FND04-C03-01 gives an existential presentation
+with bounded matrix. Standard inputs have at most one output.
+By FND04-C03-02 there is a formula $G$ such that on each
+convergent standard input $n$ with output $b$,
+\[
+ \qQ\vdash\forall y\,(G(\qnum n,y)\leftrightarrow y=\qnum b).
+\]
+Take $\alpha(v)=G(v,0)$ and use $\qQ\vdash S0\ne0$.
+No internal proof that every search terminates is needed.
+
+For the diagonal pair of \resref{FND05-C02-06}, membership of
+$\alpha(\qnum n)$ in any consistent extension gives a separator,
+because both the positive and negative proofs carry over.
+Decidability of that extension would therefore give a computable
+separator. This proves the undecidability conclusion of
+FND04-C03-05 by the separation argument and extends it to the
+effective expanded syntax here. A complete consistent extension
+with c.e.\ axioms would now be decidable by \resref{FND05-C06-01}.
+\end{proof}
+
+For comparison, all the sentences true in the standard arithmetic
+structure form a consistent complete extension. The last conclusion
+shows exactly why that theory cannot serve as a c.e.\ presentation.
+
+The transfer also works along any fixed signature homomorphism
+carrying the axioms into the extension. Its finitely many arithmetic
+symbol images can be hardwired, and translation preserves proofs.
+For any effective coding, enumerability of true arithmetic itself
+would already furnish a computably enumerable axiomatization by
+closure, so this too is excluded.
+
+
+\section{How many relation symbols?}
+
+Changing from unary to binary relations allows finite records to
+be represented \emph{inside a structure}. This change suffices to
+encode an arbitrary instance of first-order satisfiability. There
+will be no assumption of finiteness on the structures sought.
+
+\begin{result}{FND05-C06-03}{Relational coding in one graph}\MGspot{result.FND05-RemoveFunctions}\MGspot{proof.FND05-RemoveFunctions}
+For every finite first-order signature one can effectively send
+a sentence to an equisatisfiable sentence using a single binary
+relation $E$, without equality. Directed edges and loops are
+allowed, and domains are nonempty.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-03}%
+\begin{proof}
+We give three translations. All fresh variables can be chosen
+above the current finite list of names. The syntax manipulations
+use \resref{FND05-C01-01} and the semantic inductions use
+FND03-C01-01.
+
+Fix the symbol orders once for the finite languages. They give
+effective presentations, and translation between any two effective
+presentations of these finite alphabets is a finite lookup at
+each node. Thus the same choices of output syntax work in every
+presentation. Use tagged tree codes, injective by decoding, and
+a fixed default on malformed input.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RemoveEquality}\MGspot{proof.FND05-RemoveEquality}%
+\paragraph{Replace functions by graphs.}
+For every function $f$ introduce a relation $G_f(\vec x,y)$ and
+assert totality and single-valuedness, including for constants
+where $\vec x$ is empty. Translate a term to a value formula
+$V_t(y)$. Use $y=x$ for a variable $x$, and use
+\[
+ \exists\vec z\left(
+   \bigwedge_i V_{t_i}(z_i)\land G_f(\vec z,y)\right)
+ \quad\text{for }t=f(\vec t).
+\]
+In every atom introduce values for its arguments by existential
+quantification and test the atom on those values. Propagate this
+translation through the connectives and quantifiers. The graph
+axioms make every term have exactly one value by induction.
+The result, conjoined with those axioms, is therefore equivalent
+under the expansion by graphs and under the converse recovery of
+functions.
+
+\paragraph{Remove equality.}
+Replace all equations, including in the graph axioms, by a new
+binary predicate $I$. Require $I$ to be an equivalence relation
+and, for every other $k$-ary relation $R$, require
+\[
+ \forall\vec x\,\forall\vec y\,
+ \left(\bigwedge_{i=1}^{k} I(x_i,y_i)\ \longrightarrow\
+   (R(\vec x)\leftrightarrow R(\vec y))\right).
+\]
+Identity realizes these axioms in the forward direction.
+Conversely, pass to equivalence classes. The displayed condition
+makes each relation independent of representatives, and $I$
+becomes equality of classes. Induction transfers all formulas,
+using the surjectivity of the quotient at quantifiers.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-GraphTags}\MGspot{proof.FND05-GraphTags}%
+\paragraph{Tag elements and tuples.}
+We now have finitely many relations, including $I$, and no
+equality. Introduce existentially bound graph vertices as markers
+$d$, $t_R$ and $b_{R,i}$ for each relation and argument position.
+Write $D(x)$ for $E(d,x)$. Relativize each original quantifier
+to $D$ and require $\exists x\,D(x)$. Translate an atom
+$R(x_1,\ldots,x_k)$ to
+\[
+ \exists u\left(E(t_R,u)\land
+   \bigwedge_{i=1}^{k}\exists z\,
+    (E(u,z)\land E(b_{R,i},z)\land E(z,x_i))\right).
+\]
+With no arguments this simply asks for a successor of $t_R$.
+The internal quantifiers of this atom translation range over
+the entire graph.
+
+Given a relational structure, take its elements and disjoint
+fresh vertices for all markers, one tuple vertex for each true
+tuple of each relation and a fresh slot vertex for each position
+of each such tuple. Draw edges from $d$ to all elements, from
+$t_R$ to its tuple vertices, from each tuple to its slots, and
+from each $b_{R,i}$ to the corresponding slots. Each slot points
+to its true element. Draw no other edges. The translated atom
+then holds precisely on the intended tuples. Conversely, in
+\emph{any} graph with witnessing markers, take the nonempty
+set $D$ as domain and the displayed formulas as definitions of
+its relations. Induction on the relativized formula proves the
+translation correct in this direction. We never need to express
+that the markers are distinct in the equality-free language.
+\end{proof}
+
+For the forward expansion one may reserve a disjoint vertex for
+every auxiliary name, including unused ones, so their assignment
+is injective and disjoint from the copy of the domain. In the
+transfer induction on an open formula it suffices that the free
+source variables be assigned the images of their given values,
+that $D$ be exactly the image, and that the tuple tests agree on
+images. At a quantified variable every element of $D$ has a
+preimage, so the induction works in both directions. Binding all
+markers and using fresh local names then leaves no free name for
+a sentence.
+
+
+For the implementation put the output position first in a function
+graph. The displayed convention puts it last. The fixed rotation
+$(x_1,\ldots,x_n,y)\mapsto(y,x_1,\ldots,x_n)$ is computably
+invertible, including for a nullary function. Rotating the argument
+list in both the graph axioms and the value formulas preserves the
+interpretation by induction on terms.
+
+
+\begin{result}{FND05-C06-04}{The monadic boundary}\MGspot{result.FND05-Monadic}\MGspot{proof.FND05-Monadic}
+In a language whose only nonlogical symbols are $k$ unary
+predicates, a satisfiable sentence has a model of size at most
+$2^k$ without equality. With equality and $r$ distinct variable
+names in the sentence, the bound is $\max(1,r)2^k$.
+Satisfiability is decidable in each of these fragments.
+It is undecidable with one binary relation even without equality.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-04}%
+\begin{proof}
+Partition a model by the $k$ truth values at each point.
+Without equality keep one point of each nonempty color.
+Assignments matching colors agree on all atomic formulas and
+any new value of a variable can be matched by a point of the
+same color on either side. Induction through the Boolean and
+quantifier clauses transfers the sentence.
+
+With equality retain up to $\max(1,r)$ points in each color,
+keeping every point of smaller classes. Match assignments by
+color and the complete pattern of equalities among their
+variables. For a quantifier discard the old assignment to its
+variable. At most $r-1$ distinct values are then in use.
+A proposed witness equal to one of them must receive the
+corresponding match. For a fresh witness an unused point of the
+same color is available, since either the class has been kept
+in full or it still has at least $r$ members. This argument
+works in both directions and proves the induction with equality.
+A sentence with no variables requires only a nonempty domain.
+Exhaustively test the finite tables of unary relations at sizes
+from one to the stated bound, evaluating quantifiers by loops
+over each finite domain.
+
+On numerical input also require successful parsing and re-encoding,
+no free names and no equality when forbidden. The inverse parsing
+gives injectivity of these codes.
+
+
+If satisfiability with one binary relation were decidable,
+\resref{FND05-C06-03} would decide satisfiability of the
+conjunction of the seven axioms of $\qQ$ and the negation of
+any proposed arithmetic theorem. Unsatisfiability is equivalent
+by FND03-C02-01 to provability from $\qQ$. The standard naturals
+model the seven axioms, so $\qQ$ is consistent. This contradicts
+\resref{FND05-C06-02}.
+\end{proof}
+
+\section{Eliminating an additive quantifier}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-AffineNormalize}\MGspot{proof.FND05-AffineNormalize}%
+Counting by residue classes, rather than bounding the size of a
+model, gives a decision procedure for a quite different fragment.
+Allow integer affine expressions and the tests $u\le v$ and
+$m\mid u$ with $m$ a fixed positive integer. Coefficients in
+this section are constant integers. Thus $3x-2y+5$ is permitted
+and $xy$ is not.
+
+\begin{result}{FND05-C06-05}{Integer elimination with congruences}
+Over $\qInt$, one existential quantifier on a Boolean combination
+of affine inequalities and fixed positive modulus congruences can
+be removed effectively, leaving a Boolean combination of the
+same kind in the remaining variables.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-05}%
+\begin{proof}
+Pass to disjunctive normal form and distribute the existential
+quantifier. Equality is two weak inequalities. Replace a negated
+weak inequality $u\not\le v$ by $v+1\le u$, and
+$m\nmid u$ by the disjunction of $m\mid u-r$ for $1\le r<m$.
+For modulus one this disjunction is false. The residue assertion
+uses integer division. Repeatedly subtract $m$ from a nonnegative
+integer until the remainder is below $m$. For a negative integer
+negate the quotient and remainder for its absolute value and
+adjust once if the remainder is negative. Two remainders in
+$[0,m)$ differing by a multiple of $m$ must agree.
+
+In one conjunction pull out the conditions independent of $x$.
+Write each remaining inequality as $a x\le t$ and divisibility
+as $m\mid(a x+t)$, with $a\ne0$ and $t$ independent of $x$.
+Take $L$ to be the product of all $|a|$ occurring, with empty
+product one. Replace $x$ by a new variable $z=Lx$ and add
+$L\mid z$. For an occurrence with coefficient $a$, multiply
+the inequality by $h=L/|a|$, or transform its divisibility to
+\[
+ hm\mid \bigl(\operatorname{sgn}(a)z+h t\bigr).
+\]
+Multiplication by $h>0$ preserves the inequality and multiplying
+both dividend and modulus by $h$ preserves divisibility by
+cancellation. Since $L\mid z$ also suffices for reconstruction
+of $x$, the quantified problem now has only lower bounds
+$\ell_i\le z$, upper bounds $z\le u_j$ and congruences
+$m_k\mid(z-r_k)$, after changing signs as necessary.
+
+One may choose the same positive $L$ for the entire disjunction,
+multiplying the absolute values of the nonzero coefficients from
+all its parts. Each part still uses an integral positive multiplier.
+Thus replacing $x$ by $Lx$ in the normalized test gives pointwise
+equivalence, as well as equivalence after existential quantification.
+For a numerical implementation read a finite list of atoms and
+negated-conjunction gates from the right, with references into
+the already evaluated tail. Missing references and an empty result
+mean false. Reserve modulus code zero for a weak inequality. Compute
+both polarities of each gate by De Morgan's laws and finite
+distribution, obtaining the same normalization for arbitrary lists.
+
+
+Let $M$ be the product of the positive moduli, including $L$.
+If there is a lower bound, substitute each of the finitely many
+values
+\[
+ z=\ell_i+d,\qquad 0\le d<M,
+\]
+in the entire conjunction and take the disjunction. In fact for
+any fixed values of the parameters with a witness $z_0$, choose
+a largest lower bound $\ell_i$ and let $d$ be the remainder
+of $z_0-\ell_i$ modulo $M$. Then $\ell_i+d$ satisfies all
+lower bounds, is at most $z_0$ and has exactly the same residues.
+If there are only upper bounds use $u_j-d$ for each $j$ instead,
+taking a smallest upper bound and the remainder of $u_j-z_0$.
+If neither bound exists test $0,\ldots,M-1$. In every case a
+successful candidate supplies a witness. All substitutions
+preserve the permitted expression types. The procedure acts on
+finite strings as in \resref{FND05-C01-01}, with signed coefficients
+coded by signs and magnitudes. Products and the finite lists of
+cases can be formed without knowing the free parameters.
+
+In fact these operations are primitive recursive. Finite disjunction
+concatenates lists and conjunction forms their Cartesian product.
+Iterate over gates, coefficients and lists by primitive recursion,
+then tabulate substitutions below the computed positive period
+for each listed bound. This gives the output in disjunctive normal
+form without an unbounded search.
+
+\end{proof}
+
+\begin{result}{FND05-C06-06}{Presburger decidability}
+Truth in $(\qNat,0,1,+,\le)$ is decidable. Every unary subset
+definable there with fixed number parameters is ultimately periodic.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-06}%
+\begin{proof}
+Interpret number variables in $\qInt$ with restriction $x\ge0$
+at every quantifier. Translate terms to affine expressions by
+addition. Replace universal quantifiers by negated existentials.
+Starting at the innermost quantifier apply \resref{FND05-C06-05}
+until there are none. Closed affine tests are decidable. The
+auxiliary language has not added multiplication of two variables.
+On nonnegative assignments an integer inequality can be written
+by moving negative terms to the other side. An affine divisibility
+$m\mid(u-v)$ with $u,v$ nonnegative can likewise be expressed
+by $\exists p\,\exists q\,(u+mp=v+mq)$ over the naturals,
+since every integer is a difference of two naturals.
+
+For one free variable substitute the fixed parameters. Every
+affine inequality in $x$ is constant in truth value for all
+sufficiently large $x$, by the sign of its coefficient. A
+congruence modulo $m$ has period $m$ even when its coefficient
+is not a unit. Above a common threshold the product of the moduli,
+or one if there are none, is a period of the Boolean combination.
+\end{proof}
+
+For a precise sentence test store a sum as a list, with the empty
+list for zero, token zero for one and token $i+1$ for variable $i$.
+Concatenation represents addition. Use weak comparison, NAND and
+existential quantification with the newest variable at position
+zero. Equality uses two comparisons, negation is NAND with repeated
+input, and conjunction is negated NAND. These suffice for the
+remaining connectives and universal quantification. Reject malformed
+codes and nonclosed expressions before applying the decision test.
+
+
+\section{Two meanings of a truth predicate}
+
+Here arithmetic means the standard structure on $\qNat$ with
+$0,S,+,\cdot$. By an \emph{arithmetical} set we mean one definable
+there by a first-order formula, allowing finitely many numerical
+parameters, which can be replaced by numerals.
+
+\begin{result}{FND05-C06-07}{Truth by implicit definition}
+There is a first-order sentence in arithmetic with one additional
+unary predicate $P$ whose unique expansion of the standard
+arithmetic structure interprets $P$ as the set of codes of true
+arithmetic sentences. That set is not arithmetical.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-07}%
+\begin{proof}
+Use negation, implication and universal quantification as the
+logical constructors besides equations. By FND04-C03-03 the
+recognizers of arithmetic sentences, decomposition into immediate
+parts, and substitution of numerals are primitive recursive.
+One may evaluate a coded closed term by reading its tree from
+the leaves up, recording the successive values and applying
+successor, addition or multiplication at each constructor.
+This is primitive recursion on the finite traversal using
+\resref{FND05-C01-01}. FND04-C03-01 makes all these tests and
+operations arithmetically definable. They refer only to the
+original arithmetic language.
+
+Require $P(u)$ to imply that $u$ is a sentence code. Require for
+every code of a closed equation that $P$ hold exactly when the
+two term values agree. For each negation of a sentence require
+the opposite truth value, and for each implication of sentences
+require the Boolean implication of their truth values. For
+universal sentences require
+\[
+ P(\qcode{\forall v\,B})\ \longleftrightarrow\
+ \forall n\,P(\operatorname{inst}(\qcode B,v,n)).
+\]
+Here the displayed notation abbreviates a single quantified
+clause over codes of a variable, a body and a sentence. Its guard
+tests that the sentence has exactly the indicated parse, and
+$\operatorname{inst}$ forms the code of the body with $\qnum n$
+substituted for free occurrences of that variable. Each of the
+other clauses has a similar guard. Function notation can be
+expanded by quantifying the unique numerical outputs of the
+defining graphs. The conjunction is finite.
+
+Actual arithmetic truth satisfies the clauses. The value of a
+numeral is the number it denotes, and substituting it for a free
+variable has the same effect as assigning that number. The latter
+assertion follows first on terms by evaluation, then on formulas
+by the connective clauses and by leaving a rebinding of the
+variable untouched. Every expansion satisfying the clauses must
+agree with truth by induction on the number of logical constructors.
+A substituted numeral may lengthen the term but adds no logical
+constructor. Nonsentence codes were excluded, proving uniqueness.
+Nondefinability in the original language is FND04-C03-04.
+\end{proof}
+
+\begin{result}{FND05-C06-08}{Full second-order validity}\MGspot{result.FND05-FullSecondOrder}\MGspot{proof.FND05-FullSecondOrder}
+In the fixed arithmetic signature the set of codes of sentences
+valid in full second-order semantics is not arithmetical. In
+particular it is not computably enumerable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-C06-08}%
+\begin{proof}
+Let $B$ be the conjunction of injectivity of successor, exclusion
+of zero from its range, the four recursion equations for addition
+and multiplication from $\qQ$, and
+\[
+ \forall X\bigl((X(0)\land\forall x(X(x)\to X(Sx)))
+                   \to\forall x\,X(x)\bigr).
+\]
+In a full model every subset of the domain is available to $X$.
+In particular the actual set of finite iterates of successor on
+zero contains zero and is successor-closed. Hence it is the whole
+domain. No two distinct iterates coincide, by cancellation and
+exclusion of zero from the range. The map $n\mapsto S^n0$ is a
+bijection, and external induction on the second argument with the
+recursion equations proves it respects addition and multiplication.
+The standard structure satisfies $B$. Transporting term values,
+Boolean operations and witnesses along the bijection now gives
+for every first-order arithmetic sentence $\sigma$
+\[
+ \qNat\models\sigma\quad\Longleftrightarrow\quad
+ (B\to\sigma)\text{ is valid under full semantics}.
+\]
+
+The transformation on codes is primitive recursive by
+\resref{FND05-C01-01} and the syntax operations of FND04-C03-03,
+sending nonsentence inputs to a fixed contradiction. Use
+disjoint tags for second-order variables and their applications.
+
+For example use tags $10$ through $16$ in order for a first-order
+formula, relation application, negation, implication, conjunction,
+number quantification and relation quantification. Record the
+relation name with its arity and check the argument count. Inverse
+parsing with the input code as depth bound succeeds on each genuine
+tree by induction on smaller subcodes. Re-encoding and testing that
+neither sort of variable occurs free recognizes exactly the sentence
+codes.
+
+The graph of this transformation is arithmetical by FND04-C03-01.
+An arithmetical validity predicate could therefore be pulled back
+by existentially quantifying the output with its graph, contradicting
+FND04-C03-04. Every c.e.\ relation is arithmetical by the primitive
+recursive projection of \resref{FND05-C02-01} and FND04-C03-01.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OmittedIterates}\MGspot{proof.FND05-OmittedIterates}%
+Full semantics entered at a single identifiable step, the choice
+of the external set of standard iterates. In a two-sorted
+axiomatic theory there need not be a set variable ranging over
+that very subset. Counting the strength of such theories requires
+specifying the available set-existence principles.
+
+For an example add a constant $b$ to first-order Peano arithmetic
+and require $b\ne\qnum n$ for every standard $n$. Every finite
+part has a standard model by choosing a sufficiently large number,
+so compactness gives a model $M$ of the whole theory. Take as set
+sort all subsets of $M$ definable with number parameters, with
+actual membership. This family contains the empty set. Replacing
+each set parameter by its defining formula gives arithmetic
+comprehension, and induction for the resulting formulas gives the
+induction axiom for every set in the family. Thus this is a model
+of two-sorted arithmetic with arithmetical comprehension and the
+restricted interpretation of $B$ holds. The external set of finite
+successor iterates contains zero, is successor-closed and omits
+$b$. It cannot belong to the family by that induction axiom.
+On exactly the same number structure it refutes full $B$.
+
+\endgroup

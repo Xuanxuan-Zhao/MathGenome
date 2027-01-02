@@ -1,0 +1,1516 @@
+\chapter{Recovering sets from mathematical objects}
+\begingroup
+\newcommand{\raBase}{\mathsf{RCA}_0}
+\newcommand{\raTree}{\mathsf{WKL}_0}
+\newcommand{\raAr}{\mathsf{ACA}_0}
+\newcommand{\raTr}{\mathsf{ATR}_0}
+\newcommand{\raPi}{\Pi^1_1\text{-}\mathsf{CA}_0}
+\newcommand{\raNat}{\mathbb N}
+\newcommand{\raQ}{\mathbb Q}
+\newcommand{\raRan}{\operatorname{rng}}
+\newcommand{\raKB}{<_{\mathrm{KB}}}
+
+An open cover has a finite subcover. A bounded monotone sequence
+has a limit. Both statements about the unit interval can be proved
+by successively cutting intervals in half. To see the difference in
+their strength, ask what information can be extracted from any
+solution. A finite cover argument will let us separate two disjoint
+enumerations. A limit can reveal the entire range of an injection,
+including negative answers.
+
+\section{The base theory}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RM}\MGspot{proof.FND05-RM}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMLogic}\MGspot{proof.FND05-RMLogic}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMLogicDerivation}\MGspot{proof.FND05-RMLogicDerivation}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMLogicOrder}\MGspot{proof.FND05-RMLogicOrder}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMLogicSemantics}\MGspot{proof.FND05-RMLogicSemantics}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMAcaBridge}\MGspot{proof.FND05-RMAcaBridge}%
+We work in classical two-sorted arithmetic with numbers, sets of
+numbers, and membership. A set of pairs is coded by one set of
+numbers, as are sequences of sets via their columns. A function
+is a graph with exactly one output at every input in its stated
+domain. Unless explicitly called external, all constructions in
+this chapter are made in the indicated system. In particular,
+a quantifier over sets ranges over the sets of the system.
+
+Use the usual basic arithmetic of $0,1,+,\cdot,< $ with discrete
+order, successor $x+1$, nonzero elements successors, and the
+addition and multiplication recursion laws. Equivalently one may
+use the equations of Robinson arithmetic with the usual definition
+of order and the induction below. The following conventions specify
+the schemes used here.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item A bounded formula uses membership tests and only number
+quantifiers bounded by terms. A $\Sigma^0_1$ formula prefixes
+such a formula by existential number quantifiers. Arithmetic
+formulas allow arbitrary number quantification. All may use fixed
+number and set parameters.
+\item $\raBase$ adds $\Sigma^0_1$ induction and $\Delta^0_1$
+comprehension. For the latter, if $\Sigma^0_1$ predicates $P,Q$
+satisfy $\forall n\,(P(n)\leftrightarrow\neg Q(n))$, one may
+form $\{n:P(n)\}$. As usual comprehension does not permit the
+set being formed as a parameter in its definition.
+\item $\raAr$ allows comprehension for every arithmetic predicate.
+Then arithmetic induction follows by forming the set for the
+induction formula and applying induction to membership. We do
+not assume induction for arbitrary formulas with set quantifiers.
+\end{itemize}
+
+Include set extensionality and close scheme instances universally
+over remaining parameters. Equivalence of schemes over a base
+means derivability of every instance in each direction. Analytic
+prefixes may use a finite list of set variables. For coanalytic
+comprehension use universal set prefixes or negations of analytic
+formulas. Reserve fresh variables for the sets to be formed.
+
+Here are the logical conventions behind these derivations.
+An extra theory proving each premise can reproduce a derivation
+by replacing each premise occurrence by its proof and copying the
+remaining rules. This gives weakening, composition and transfer
+of schemes. From a universal closure instantiate back to the open
+formula. To substitute terms and set names simultaneously, first
+generalize over the finitely many free parameters, use temporary
+names outside the formula and all substituted data, then instantiate.
+The premises are sentences, so generalization is allowed. Bound
+names can likewise be changed to unused names by instantiation and
+generalization. For semantics, induction on terms and formulas
+identifies substitution with evaluating under the resulting two
+assignments. At a binder take a fresh name, then update just that
+coordinate. This also proves invariance under bound renaming.
+Induction on a derivation gives soundness, since instantiation uses
+this substitution law and generalization ranges over all assignments.
+In particular a closed comprehension instance requires each parameter
+assignment to have its specified section in the given set sort.
+
+In arithmetic syntax express $m\le n$ by $z+m=n$ for some $z$
+and $m<n$ by $z+S(m)=n$ for some $z$. These comparisons are
+treated as bounded primitives. In arbitrary structures these are
+the difference tests just stated. In a canonically ordered additive
+commutative monoid with linear order, successor and no maximum they
+are exactly the ordinary comparisons, since $m<n$ means $S(m)\le n$.
+A bound term omitting the bound variable retains its value under
+the update, giving the usual guarded quantifier clauses.
+
+The version of arithmetic comprehension based on Robinson arithmetic,
+extensionality and induction for set membership gives this chapter's
+$\raAr$. It gives induction for each arithmetic formula by the
+membership argument above, and its comprehension for the positive
+predicate implies each conditional $\Delta^0_1$ instance. Conversely
+membership has an empty existential prefix, so its induction is
+already in $\raBase$. Replacing premises gives the same derivability
+for open formulas as well.
+
+
+Write $[k]=\{i:i<k\}$. At several points we need finite data
+depending on a number $k$ of the system. Arguing separately for
+each standard integer would not establish those assertions.
+
+\begin{result}{FND05-D03-01}{Finitary calculations in the base theory}
+In $\raBase$, bounded families of true existential number assertions
+with bounded matrices have a common bound on witnesses. For a
+$\Sigma^0_1$ predicate there is a finite truth table on each
+$[k]$. Primitive recursion with given set oracles is available.
+A deterministic search with decidable steps and proved termination
+has a set-coded graph.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-01}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMRecords}\MGspot{proof.FND05-RMRecords}%
+\begin{proof}
+We explain why the finite records used in \resref{FND05-C01-01}
+can be used with just the stated induction. All arguments in this
+proof permit additional set parameters.
+
+\paragraph{Records before recursion.}
+The map $(x,y)\mapsto (x+y)^2+x+1$ has disjoint successive
+sum intervals and bounded inverse tests. Use a fixed default off
+its range. Associativity, commutativity, cancellation and
+distributivity follow by induction on one operand from the
+recursion laws, with the equations in the induction bounded.
+Division by $m>0$ is obtained by bounded induction on $u$,
+keeping $u=qm+r$, $q,r\leq u$, $r<m$, and carrying at $m$.
+Uniqueness follows from the order of the successive multiples.
+
+For variable length use a triple $(l,b,d)$ with entries
+$b\bmod (1+(i+1)d)$ for $i<l$. Reading and comparing entries are
+bounded operations. To append an entry $v$, choose $d'>b+v+1$
+divisible by all $1,\ldots,l+1$. For the first $j$ divisors the
+existence assertion for $d'$ is $\Sigma^0_1$, and multiplication
+by $j+1$ passes to the next assertion. Put $m_i=1+(i+1)d'$ for
+$i\leq l$. We record details of the modular calculation because
+no total factorial or list-building function is needed at this
+point.
+
+If $a,m$ are positive and coprime with $m>1$, take the least
+positive residue $r$ of $ta$ for $t<m$. The list has a positive
+residue since $m$ does not divide $a$. Residues of multiples are
+closed modulo $m$ under sums and differences by reducing the
+coefficient. Dividing $m$ and $a$ by $r$ therefore leaves
+remainders which are residues of multiples and are smaller than
+$r$. Both vanish. Hence $r=1$, and the inverse can be found by
+bounded search. If $i<j$, a common divisor $g>1$ of $m_i,m_j$
+is prime to $d'$, and divides $(j-i)d'$. Inverting $d'$ modulo
+$g$ gives $g\mid j-i$, whence $g\mid d'$, impossible.
+
+For the first $j$ desired entries assert existence of numbers
+$B,M$ with $M>0$, $B$ having those residues, $M$ divisible by
+the first $j$ moduli and invertible modulo each remaining modulus.
+The desired residues are old reads or $v$, all below the new
+moduli. The conditions after the existential block are bounded,
+including the modular inverse tests. Start with $0,1$. Add $Mt$
+to $B$ using the inverse modulo $m_j$ to fit the next entry,
+and replace $M$ by $Mm_j$. Inverses on later moduli multiply.
+Thus $\Sigma^0_1$ induction gives an appended record. If unique
+coding is desired, replace each record by the numerically least
+equivalent one within its own code bound, comparing lengths and
+entries. This choice depends just on the list.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMTables}\MGspot{proof.FND05-RMTables}%
+\paragraph{Bounds and finite tables.}
+If $\forall i<k\,\exists y\,R(i,y)$ for bounded $R$, induct
+on $j\leq k$ on the assertion
+$\exists b\,\forall i<j\,\exists y<b\,R(i,y)$, increasing $b$
+for the next witness. Several witnesses can be paired. More
+generally let $P(i)=\exists y\,R(i,y)$ with no totality assumption.
+Consider the numbers $j$ for which there is a record of $j$
+distinct $i<k$ with witnesses for $P(i)$. This is a $\Sigma^0_1$
+condition. It holds at zero and fails at $k+1$ by the finite
+pigeonhole principle. For clarity, with a purported record fixed,
+one can count occupied values by marking an array of $k$ bits
+initially zero, adding a mark for each fresh value. Existence of
+direct records of the successive arrays and counts is proved by
+$\Sigma^0_1$ induction using append, and bounded induction on the
+record verifies the number of marks. The condition must have a
+greatest successful $j$. Otherwise it would pass from every
+success to the next by truncating a longer record, contradicting
+induction. The indices of a maximal record are exactly the true
+entries. This finite table need not be available as a sequence
+of correct tables for all $k$.
+
+Taking a number larger than all the witness components on that
+maximal record bounds witnesses simultaneously for the true entries
+alone, including when the original formula has a finite block of
+existential variables. For no true entries any bound suffices.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMGraphs}\MGspot{proof.FND05-RMGraphs}%
+\paragraph{Graphs and total searches.}
+Zero, successor, projections and queries to given sets have
+bounded graphs. Composition of total functions with existential
+graphs uses one finite tuple of witnesses. For primitive recursion
+use a record of values and witnesses for the initial and transition
+graphs through the requested length. Existence of such a record
+is $\Sigma^0_1$ and follows by appending a value and a certificate.
+Two records agree by bounded induction on their entries, using
+the assumed uniqueness for each transition. Thus the graph has
+an existential definition. Inequality to the result has one too,
+by providing the distinct output. Comprehension gives its set.
+The same reasoning on finite deterministic runs applies to a
+search once termination has been proved. A step test decided
+by two complementary existential conditions can first be made
+a set. The witness-bound argument also permits moving bounded
+universal quantifiers over existential checks into this form.
+
+These observations allow finite loops, relative primitive recursive
+subroutines and tests with known total algorithms in the induction
+arguments below. A computation with a fixed program and supplied
+sets has an existential halting predicate by the same records.
+For $\Delta^0_1$ decisions one may run the two witness searches
+in parallel. The equivalence hypothesis ensures exactly one
+succeeds.
+
+More generally, positive combinations formed by conjunction,
+disjunction, existential number quantification and bounded universal
+loops reduce to existential formulas with bounded matrix. Combine
+the witnesses, fill unused ones arbitrarily and use the common
+bound for the loop. For possibly partial deterministic transitions
+require a unique initial value when defined, at most one next value,
+no step out of a terminal configuration and existence of a terminating
+history on every allowed input. Comparing two histories up to their
+shorter length now gives equality of outputs, since neither can
+continue past the other's end. This proves the graph assertion without
+requiring a transition at every state.
+
+We can now also use exactly the earlier external codes inside the
+base. For the triangular pair of $x,y$ use the bounded equation
+$2z=(x+y)(x+y+1)+2y$. The diagonal starts $T_j$ satisfy
+$2T_j=j(j+1)$ by recursion. For each $z$ bounded search finds the
+unique $j\le z$ with $T_j\le z<T_{j+1}$. Subtraction gives
+$y=z-T_j$ and $x=j-y$, both at most $z$. Fold a residue record
+from right to left with the pair followed by successor for strings,
+starting at zero. For fixed tuples use the last entry itself at
+the last step and plain pairing thereafter. Use zero for an empty
+tuple. The recorded suffixes are unique by bounded induction.
+Repeated projections recover the entries, with each nonempty
+string tail strictly smaller. Thus any string code reaches zero
+within its own bound, and every code unpacks at any fixed positive
+tuple length. With the length fixed, codes agree exactly when
+the entries agree. Reading past the end gives zero. Rebuild from
+the recorded entries to replace a position or concatenate two
+strings, leaving the original code unchanged for an out-of-range
+replacement. The graph argument above applies to all these loops.
+
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMArithmetic}\MGspot{proof.FND05-RMArithmetic}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMReals}\MGspot{proof.FND05-RMReals}%
+For real numbers we use a rational sequence $x_i$ with
+$|x_i-x_j|\leq 2^{-i}+2^{-j}$, regarding $2^{-i}$ as its
+error allowance. Two names agree when
+$|x_i-y_j|\leq 2^{-i}+2^{-j}$ for all $i,j$. Strict order means
+that one upper bound lies strictly below a lower bound for the
+other name. These tests are unchanged by replacement of names.
+For example, an intermediate name in two equality tests gives
+an extra $2^{1-k}$ using its $k$-th term, and any strict positive
+rational gap exceeds that error for some $k$. The same estimate
+proves transitivity of equality and invariance of strict order.
+One may use strict comparisons with rationals as positive searches.
+All rationals here are pairs of signed integers and positive
+denominators modulo cross multiplication. Integer signs, products
+and comparisons use finite calculations.
+
+More explicitly use triples $(p,n,d)$ for $(p-n)/(d+1)$,
+taking denominator one for integers. Pack by triangular pairs,
+compare by cross multiplication and retain the least equivalent
+code by bounded search up to the supplied code. Thus equality
+on canonical names is numerical equality. These domains are
+unbounded since the distinct natural values through $k+1$ cannot
+all have codes at most $k$. Common denominators give addition,
+negation exchanges the two numerator entries and multiplication
+uses the numerator pair $(pp'+nn',pn'+np')$. Clearing positive
+denominators reduces the ring and order laws, including compatibility
+with equality, to the semiring laws above. For rational inversion
+exchange denominator and nonzero absolute numerator, retaining
+the sign. Use zero at zero to totalize the operation. Normalize
+after each operation. For $r\ge2$ primitive recursion gives $r^i>i$
+and the partial geometric sums $1-1/r^i$, since the next difference
+is $(r-1)/r^{i+1}$. Given a positive rational margin, the same
+power bound gives an index making $2/r^i$ smaller by cross
+multiplication.
+
+
+\begin{result}{FND05-D03-02}{An intermediate value in the base}\MGspot{result.FND05-RMExtension}\MGspot{proof.FND05-RMExtension}
+In $\raBase$ give the values of a function on the rationals of
+$[0,1]$ by a single table of fast real names and give a modulus
+$\mu$ such that
+\[
+ |p-q|\leq 2^{-\mu(k)}
+ \quad\Longrightarrow\quad |f(p)-f(q)|\leq 2^{-k}.
+\]
+If $f(0)<0<f(1)$, the continuous extension has a zero.
+The conclusion also holds with signs exchanged.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-02}%
+\begin{proof}
+By \resref{FND05-D03-01} replace $\mu(k)$ by the running maximum
+of $\mu(i)$ for $i\leq k$ together with $k$. For a name of $x$
+clamp each approximant to $[0,1]$, which does not enlarge error.
+At precision $k$ take the approximant $p$ at index $\mu(k+2)+2$
+and use the $(k+2)$-nd output approximant for $f(p)$. For
+$\ell\geq k$ the two input approximants are within
+$2^{-\mu(k+2)}$ of each other, even for different names of
+the same point. Hence the two answers differ by at most
+$2\cdot 2^{-k-2}+2^{-\ell-2}$. This gives a well-defined fast
+name extending the rational values. If
+$|x-y|\leq 2^{-\mu(k+1)-1}$, sufficiently late approximants
+differ by at most $2^{-\mu(k+1)}$, hence the extended values
+differ by at most $2^{-k-1}$ by passing the rational inequalities
+to all finer precisions. This supplies continuity.
+
+If a rational zero exists, take it. Otherwise at each rational
+point a race between the two strict sign tests terminates.
+Bisect repeatedly, retaining a closed half with negative left
+and positive right endpoint according to the midpoint sign.
+Induction on the existence of a finite run with its sign
+certificates and \resref{FND05-D03-01} give the entire sequence.
+The left endpoints form a fast name, since later ones stay in
+the current interval of width $2^{-i}$ at step $i$. The right
+endpoints give the same real. Either strict sign there would,
+by the modulus and a rational margin for the sign, persist at
+both endpoints for large $i$, a contradiction. Negation treats
+the reverse signs. The initial case distinction does not decide
+whether a presented function has a rational zero.
+\end{proof}
+
+The evaluation graph takes an arbitrary fast input name. Computing
+the requested output entries with two spare places uses only
+positive precision indices of the normalized modulus. Agreement
+with a zero is tested by membership of zero in every closed error
+interval. This specifies a witness condition, without requiring
+a uniform rule for finding a zero.
+
+
+\section{Binary paths and compactness}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMTrees}\MGspot{proof.FND05-RMTrees}%
+A tree is a set of finite sequences closed under initial segments.
+An infinite tree here has nodes of every length. A path is a
+function all of whose initial segments belong to the tree. Write
+$\raTree$ for $\raBase$ plus the assertion that every infinite
+tree on $\{0,1\}$ has a path. We call that assertion weak
+K\"onig's lemma.
+
+Use the least equivalent triple for each node, coding it by
+pairing the length with the pair of residue data. The tree set
+contains only such canonical codes. A path graph agrees with the
+entries of a node at each length. In a general numerical tree one
+can bound the labels separately at each node, require that at most
+two labels occur, or supply one total function bounding the labels
+at each position. We distinguish these conditions below.
+
+
+\begin{result}{FND05-D03-03}{Weak paths and separation}\MGspot{result.FND05-RMSeparation}\MGspot{proof.FND05-RMSeparation}
+Over $\raBase$ weak K\"onig's lemma is equivalent to the following
+scheme. For disjoint $\Sigma^0_1$ predicates $P,Q$ there is a set
+$S$ with $P\subseteq S$ and $S\cap Q=\varnothing$, interpreting
+the inclusions as formulas.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-03}%
+\begin{proof}
+At length $k$, require bit $i<k$ to be $1$ for a witness to
+$P(i)$ below $k$, and $0$ for a witness to $Q(i)$ below $k$.
+Use the records of \resref{FND05-D03-01}. These requirements
+never conflict and persist at greater lengths. The permissible
+strings form an infinite binary tree, and a path separates.
+
+Conversely let $T$ be an infinite binary tree. For every string
+$\sigma$, watch the two children. Evidence of death of a child
+is a height at least the length of that child with \emph{no} extension of that height in $T$.
+The test at each height is finite. Declare $P(\sigma)$ if the
+left child is first seen dead and $Q(\sigma)$ if the right child
+is first seen dead, giving the left child priority in a tie.
+Both predicates have a finite first-stage witness and are disjoint.
+Go right if $\sigma\in S$, left otherwise. If the current node
+has extensions of all heights, at most one child can die since
+two bounds would give a common bound. A death forces us to the
+other child, which therefore has extensions of all heights.
+
+To verify this at all stages without stronger induction, if the
+constructed path ever reaches a dead node then some prefix has
+a finite death witness. There is a least such prefix length by
+the finite truth table of \resref{FND05-D03-01} through the given
+one. It is positive since $T$ is infinite. Its predecessor cannot
+lead to it by the preceding rule. Every node outside $T$ is
+already dead at its own length. The resulting recursively
+determined sequence is therefore a path.
+\end{proof}
+
+\begin{result}{FND05-D03-04}{Open covers of the unit interval}\MGspot{result.FND05-RMDyadicCover}\MGspot{proof.FND05-RMDyadicCover}
+Over $\raBase$, $\raTree$ is equivalent to the assertion that
+any sequence of rational open intervals covering all coded reals
+in $[0,1]$ has a finite subcover.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-04}%
+\begin{proof}
+The binary principle of \resref{FND05-D03-03} applies to the
+following tree. Give a string $\sigma$ of length $k$ its closed
+dyadic cell $I_\sigma$ by repeated bisection. Keep $\sigma$
+if none of the first $k$ intervals contains its whole cell, as
+tested by strict rational inequalities at both endpoints. A
+failed test for membership persists on extensions. If some
+level is empty the first $k$ intervals already cover $[0,1]$.
+Indeed the finitely many closed cells tile the interval. To
+locate a coded point, take the last grid endpoint no greater
+than the point, using a finite table of the strict comparisons
+from \resref{FND05-D03-01}. Include the last endpoint in the
+last cell.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMCantorCover}\MGspot{proof.FND05-RMCantorCover}%
+Thus failure of a finite subcover yields an infinite tree.
+Its path gives nested cells whose left endpoints are a fast
+name of a point in all the cells. Membership of this point
+in a particular open interval puts both endpoints of every
+sufficiently late cell strictly inside, by its positive rational
+margin and the widths $2^{-k}$. Once the interval is among
+the first $k$, this contradicts the tree test.
+
+For the other direction let $T$ be an infinite binary tree with
+no path. Form closed cells $J_\sigma$ starting from $[0,1]$ by
+retaining the left and right thirds. List all removed middle
+thirds as \emph{open} intervals. For every $\sigma\notin T$ list
+also the interval obtained from $J_\sigma$ by extending both
+ends by $3^{-|\sigma|}/4$ and taking the interior. This misses
+all other cells of that level since the intervening gaps have
+length at least $3^{-|\sigma|}$. A listing by all strings can
+use an interval outside $[0,1]$ for an unused entry.
+
+A point avoiding all middle thirds determines a sequence of
+retained cells. In the current cell it lies on one side of the
+middle third, including its endpoints, so compare it strictly
+to the midpoint by parallel searches. This comparison always
+terminates and indicates the unique retained child containing
+the point. To make the recursive search total without an
+induction on real membership, use at a cell of width $w$ an
+approximant with error less than $w/12$ and compare it with
+the midpoint. This bounded rule agrees with the strict test for
+a point in either retained child. If the point ever left the
+chosen cells, a first failure, detected by strict inequalities
+and the finite table lemma, would contradict avoidance of the
+gap. Avoiding the extra intervals would therefore give a path
+in $T$. The listed intervals cover.
+
+No finite part covers. Choose $k$ larger than all the depths
+in that finite part and take the left endpoint of the cell
+of a node in $T$ at level $k$. It lies in no deleted gap
+and at each relevant level it lies in the cell for an initial
+segment in $T$, outside every enlargement for a missing string.
+This contradiction proves the reversal.
+\end{proof}
+
+\section{Arithmetic comprehension from a single set}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMOracle}\MGspot{proof.FND05-RMOracle}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMOracleBounded}\MGspot{proof.FND05-RMOracleBounded}%
+To code the jump use a numbered deterministic oracle machine
+with a query instruction, finite programs and numerical input.
+Its index set $X'$ consists of the $e$ halting on input $e$
+with oracle $X$. The necessary use of this numbering \emph{inside}
+the base is checked in the next proof.
+
+\begin{result}{FND05-D03-05}{Ranges and jumps}
+Over $\raBase$, arithmetic comprehension, existence of the range
+of every injection $\raNat\to\raNat$, and existence of $X'$ for
+every $X$ are equivalent.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-05}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMProjection}\MGspot{proof.FND05-RMProjection}%
+\begin{proof}
+Both a range and the jump are arithmetic. In the latter case
+require a coded finite sequence of configurations beginning at
+the input and ending in a halt, with valid steps, including the
+actual oracle answers. Such a record is checked by the finite
+procedures of \resref{FND05-D03-01}.
+
+Suppose ranges exist. For a predicate $P(n)=\exists y\,R(n,y)$
+with bounded $R$ use a stage $s$ for each pair $(n,y)$ by its
+injective record code. Output $2n$ if $y$ is the first witness.
+At all other stages including unused codes output $2s+1$.
+Distinct even outputs and the stage tag on odd ones ensure an
+injection, and $P(n)$ is equivalent to membership of $2n$ in its
+range. Thus $\Sigma^0_1$ comprehension holds with parameters.
+
+If jumps exist, first combine the finitely many set parameters
+into the tagged columns of one $X$ by bounded comprehension.
+Given $n$, form the program which ignores its input and tests
+$R(n,0),R(n,1),\ldots$ with those columns, halting at a success.
+To see the uniformity in the base, hardwire $n$ by an initial
+block of $n$ increments in a fresh register. The matrix is fixed.
+Its terms are evaluated using addition and multiplication loops,
+atoms by comparison and the indicated queries, and bounded
+quantifiers by iterating their tests through the bound. A counter
+loop can be implemented by decrementing a copy of its bound,
+copying by moving units into a destination and a temporary
+register and then restoring from the temporary register. The
+program text and relocated jump targets are thus primitive
+recursive in $n$. Correct evaluation of each bounded subformula
+follows by induction on the finite loop using the record lemma.
+In particular a witness gives a finite halting run, by combining
+the tested runs through that witness. Any halting record exhibits
+a successful test by verification of its successive loop counters.
+Membership of the resulting index in $X'$ therefore defines
+$P(n)$, again giving $\Sigma^0_1$ comprehension.
+
+To compare exactly with the oracle indices of \resref{FND05-C03-01},
+use the triangular and string codes constructed above. Rebuild an
+instruction list to relocate both branch targets, and concatenate
+lists by the same string operations. The finite history includes
+a positive register width sufficient for all registers used, the
+addresses and the register rows. Check the initial row, each
+in-range fetch, the designated change and all unchanged cells.
+Require the final fetch to be a halt instruction and return its
+register zero. A missing instruction cannot end a successful
+history. Reading that final halt gives the halted state one step
+later. Induction on the history and, conversely, recording an
+actual finite run give exactly the ordinary output and domain
+tests on the standard numbers. Requiring output zero or one gives
+the corresponding bit test. All these certificates have the
+existential form of \resref{FND05-D03-01}.
+
+An alternative parameter convention keeps the text fixed. Pack
+the finite numerical parameters by pairing each new parameter on
+the left of the preceding tag, starting with zero. Pair the text
+code with this tag. For a fixed number of parameters the equation
+for the resulting index is bounded by the candidate code when
+decoding, and formation is primitive recursive. Although instruction
+fetch ignores the tag, the diagonal run begins with this very
+index in its input register. A fixed prelude can therefore recover
+the parameters in reverse order and start the same successive
+witness tests. This gives the jump reduction with a bounded graph
+for the parameterized index as well.
+
+
+Finally use induction in the metatheory on the \emph{fixed}
+arithmetic formula. Bounded truth sets with free arguments coded
+by tuples exist in the base. From truth sets one takes Boolean
+combinations there. Projecting away a number variable is
+$\Sigma^0_1$ comprehension relative to the preceding set, and
+complementing before and after projection treats a universal
+quantifier. This derives each required instance.
+\end{proof}
+
+\begin{result}{FND05-D03-06}{Monotone sequences}\MGspot{result.FND05-RMIncreasing}\MGspot{proof.FND05-RMIncreasing}
+Over $\raBase$ arithmetic comprehension is equivalent to convergence
+to a coded real for every nondecreasing rational sequence with
+a rational upper bound.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-06}%
+\begin{proof}
+In $\raAr$ form the set of rational $q$ such that some term
+exceeds $q$. Starting with a rational strictly below the first
+term and the given upper bound, bisect, retaining a lower endpoint
+in this set and an upper endpoint outside. After a finite initial
+shift make the widths at most $2^{-k}$ at step $k$. The nested
+intervals give a name by \resref{FND05-D03-01}. At every step
+some term exceeds the lower endpoint, and all later terms then
+lie in that interval. The named point is the limit.
+
+Conversely let $f$ be injective and set
+\[
+ a_s=\sum_{i<s}2\cdot 3^{-f(i)-1}.
+\]
+The sums are nondecreasing and bounded by $1$ by comparison
+with the finite geometric sum through the largest exponent
+present. Let $x$ be a limit with name $x_j$. For input $n$,
+put $w=2\cdot 3^{-n-1}$. Search for $s,j$ such that
+$x_j+2^{-j}<a_s+w$. Convergence and arbitrarily fine names
+ensure success, by making both errors less than $w/4$.
+If $f(i)=n$ for some $i\geq s$, every term after $i$ is
+at least $a_s+w$, contradicting the strict upper bound on
+the limit. Hence $n$ is in the range exactly when it occurs
+before the found $s$. This total decision gives the set by
+\resref{FND05-D03-01}. Apply \resref{FND05-D03-05}.
+\end{proof}
+
+One may test convergence using any positive rational gap instead
+of a prescribed dyadic error. Choose a dyadic error strictly
+smaller than the gap. Conversely use half the requested dyadic
+error as the rational gap. Both changes of precision use only
+integer arithmetic on the given codes.
+
+
+\begin{result}{FND05-D03-07}{Two meanings of binary branching}\MGspot{result.FND05-RMBranching}\MGspot{proof.FND05-RMBranching}
+Over $\raBase$ the path principle for infinite finitely branching
+trees on $\raNat$ is equivalent to arithmetic comprehension,
+even when each node has at most two immediate successors.
+If a numerical bound on labels at each level is supplied as
+a function, the path principle for these bounded trees is
+equivalent to weak K\"onig's lemma.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-07}%
+\begin{proof}
+In the first statement finite branching means that for each
+node the labels of its immediate successors are bounded, without
+a given function of bounds. In $\raAr$ mark the nodes that
+have extensions of every greater length. The root is marked.
+Some child of each marked node is marked, since otherwise one
+can take a common bound on heights of extensions of the finitely
+many children. Here the marks are arithmetic and a bound can
+be found for each unmarked child by arithmetic least search,
+then maximized over the finite list. Iterating the least marked
+child gives a path by \resref{FND05-D03-01}.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMBoundedBranching}\MGspot{proof.FND05-RMBoundedBranching}%
+To reverse, fix an injection $f$ and use strings $\sigma$ of
+natural numbers. At length $k$ require for every $i<k$
+\[
+ \begin{aligned}
+ \sigma(i)=0&\quad\Longrightarrow\quad
+             (\forall j<k)\ f(j)\ne i,\\
+ \sigma(i)=j+1&\quad\Longrightarrow\quad f(j)=i .
+ \end{aligned}
+\]
+The conditions are hereditary and decidable. At each level use
+the witnesses found below $k$ and zeros elsewhere to see that it
+is nonempty. There is at most one nonzero successor label at
+each node by injectivity, so the branching hypothesis holds
+(the two possible labels have a bound by cases on existence).
+Along a path, a zero rules out every later witness, and a
+positive entry exhibits one. Reading the positive positions
+gives $\raRan(f)$. Use \resref{FND05-D03-05}.
+
+For the bounded version take labels at position $i$ below
+$b(i)$, increasing the bound if necessary to be positive.
+Encode each such label by a binary block of length $b(i)+1$
+with a single $1$ at the label position, numbering from zero.
+For a binary prefix of length $n$ compute the least number
+$k$ of blocks of total length at least $n$ (zero for $n=0$).
+Keep it if a length $k$ node has a coding extending that prefix.
+There are only finitely many candidates, enumerated relative
+to $b$ by \resref{FND05-D03-01}. This is a binary tree by
+restriction. Unbounded lengths give a binary path by the
+principle in \resref{FND05-D03-03}. Reading complete blocks
+recovers a path in the original tree. The converse uses
+$b(i)=2$.
+\end{proof}
+
+\section{Two subspace principles}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMVector}\MGspot{proof.FND05-RMVector}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OmittedLine}\MGspot{proof.FND05-OmittedLine}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMLineEnumeration}\MGspot{proof.FND05-RMLineEnumeration}%
+A countable field and a countable vector space are given by sets of
+codes with equality of codes, distinguished constants and the graphs
+of their operations. A subspace is a \emph{set} of vectors containing
+zero and closed under sums and scalar multiples. In the base,
+one can enumerate multiples of a nonzero vector, but that alone
+does not supply the set of its multiples. This distinction is
+responsible for a difference in strength even over the rational
+field.
+
+In the coded space, binary operation graphs take a pair of input
+codes and give a unique output in the indicated sort. Compute
+finite linear combinations by recording partial sums from zero
+and appending each scalar product. A list is independent if every
+combination giving zero has only zero coefficients. It spans the
+specified subspace if its entries belong to that subspace and each
+member is such a combination. For rational rows take the empty
+list for zero and read missing coordinates as zero.
+
+In particular a nonzero vector $v$ gives a total enumeration on
+all numbers. At a scalar code $a$ give $av$, and at a noncode
+give the zero vector. Membership in its exact graph is bounded
+by the pair code, using the given domain and operation sets.
+Its range consists precisely of the multiples, since zero is one
+of them. If the range is supplied as a set it contains $v$ and is
+closed by the vector laws. A second independent vector cannot
+belong, so in that case the range is a nonzero proper subspace.
+
+
+\begin{result}{FND05-D03-08}{A quotient with protected vectors}
+In $\raBase$ let $P,Q$ be disjoint $\Sigma^0_1$ predicates.
+Let $v_0,v_1,\ldots$ enumerate all finitely supported rational
+vectors on formal generators $e_0,e_1,\ldots$. There is a
+presented rational quotient $V$, with a coded quotient map
+$u\mapsto [u]$, in which $[e_0],[e_1]$ are independent. There
+is an injective assignment $(i,j,n)\mapsto h$ above both
+supports and above $1$ with the following properties.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item If $P(n)$ and $[v_i]\ne0$, then $[e_h]$ is a nonzero
+multiple of $[v_i]$. If $Q(n)$ and $[v_j]\ne0$, it is a
+nonzero multiple of $[v_j]$.
+\item If neither predicate holds, $[e_h]$ is outside the
+span of all $[e_t]$ with $t<h$.
+\end{enumerate}
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-08}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMProtection}\MGspot{proof.FND05-RMProtection}%
+\begin{proof}
+Read the indicated enumeration as coded data. Finite records
+give each support. To find an index of a proposed vector, search
+the enumeration, which is onto by hypothesis. With the usual
+primitive recursive listing one can also encode a vector directly.
+Use row vectors of rational coefficients, with trailing zero
+entries omitted. All finite operations below use
+\resref{FND05-D03-01}. Arrange the triples in a computable
+list and choose the next $h$ greater than $1$, both support
+maxima when present, and every earlier choice. The crucial
+point is that later equations can only substitute lower
+indices for higher ones.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMReduction}\MGspot{proof.FND05-RMReduction}%
+\paragraph{Finite stages.}
+At each stage retain a finite list of rules, with distinct left
+indices, of the form
+\[
+ e_h \longmapsto \lambda v,\qquad
+ 0\ne\lambda\in\raQ,\qquad \operatorname{supp}(v)\subseteq[h].
+\]
+Write $N(u)$ for the normal form under the current rules.
+Starting at the greatest index occurring in $u$, eliminate the
+coefficient at each ruled index by substitution, in descending
+order. All resulting entries lie at unruled indices. This linear
+map fixes combinations of unruled generators. It kills each
+$e_h-\lambda v$, since reducing the left and right sides gives
+the same vector. Conversely the difference $u-N(u)$ is a
+finite linear combination of these differences, by adding the
+successive changes in the reduction. Thus the unruled generators
+are a basis of the finite-stage quotient. In particular reducing
+a vector with support below $h$ keeps its support below $h$.
+
+At stage $s$ visit all triples of list index at most $s$ that
+have no rule yet. Use bounded tests for witnesses to $P(n)$ or
+$Q(n)$ of code at most $s$. If neither has been seen, do nothing.
+If one has been seen, let $v$ be the vector selected by the
+corresponding clause of the statement. If $N(v)=0$, skip the
+triple. Otherwise try adjoining $e_h\mapsto\lambda v$ for a
+nonzero $\lambda$. Require that each $v_t$ with $t\leq s$
+whose current normal form is nonzero remains nonzero.
+
+To check that a choice exists, work in the current normal
+coordinates. The new reduction replaces the free coordinate
+$e_h$ by $\lambda N(v)$. It is the old normal form followed
+by this replacement. This follows either by reducing each
+generator in increasing order or by the kernel description
+above. The vectors $e_h,N(v)$ are independent because $h$
+is unruled and $N(v)$ is nonzero with lower support. If a
+nonzero vector $u$ in normal coordinates is killed, it equals
+$a(e_h-\lambda N(v))$ with $a\ne0$. Its $h$-coordinate determines
+$a$, and then $N(v)\ne0$ determines $\lambda$. So at most $s+1$
+values are excluded. Testing $1,\ldots,s+2$ suffices. Add the
+first successful rule and proceed to the next triple using
+the updated list. This is a bounded finite loop over records
+with a primitive recursive stage transition on the supplied
+finite data. If the enumeration is given by its graph, first
+retrieve its required finite segment by total search as in
+\resref{FND05-D03-01}.
+
+\paragraph{Deciding the limiting quotient.}
+Forms may change later even when their status as zero does not.
+For $v_t$, test for zero at the end of stage $t$. Let $U$
+be the set of vectors with a positive zero test. If a duplicate
+code is allowed, use a fixed index for the test. Once zero, a
+vector stays zero by the substitution description. A nonzero
+test at stage $t$ for $v_t$ persists by the protection at all
+later steps. These are bounded inductions on a finite history
+of substitutions, available uniformly in the final stage.
+Thus the test is equivalent to vanishing at some stage and
+independent of repetitions. For two elements of $U$, go to
+a stage by which both vanish. Their sum and each scalar multiple
+then vanish as well. Hence $U$ is a subspace with a membership
+test in the base.
+
+For $[u]$ take the least code of a vector differing from $u$
+by a member of $U$, bounded by the code of $u$. Its fixed points
+form the domain. Reduce results of sums and scalar multiples
+to these representatives. Closure of $U$ makes the operations
+well-defined and the vector space equations descend from the
+free space. Every finite relation in the quotient holds at
+a finite stage, by the zero test. Neither $e_0$ nor $e_1$
+is ever ruled, so the two stay independent. The same argument
+applied to the $h$-coordinate shows the second assertion.
+For the first, if the selected vector is nonzero in the quotient
+it never reduces to zero. Once the witness has appeared and
+the triple is visited, the required rule is present. Its
+equality persists in $V$.
+\end{proof}
+
+At the syntactic level use fresh number variables above all the
+parameter indices in the two matrices. A finite existential block
+is a single witness by coding the tuple and checking each projection.
+In a coded finite run, the initial record is fixed and the transition
+determines the next record. Induction on the common length makes
+any two such runs agree there. Thus each separately specified output
+graph is functional. The finitely many graph assertions may equally
+be collected by tagging the requested graph.
+
+
+\begin{result}{FND05-D03-09}{Subspaces of presented vector spaces}
+Over $\raBase$ consider all countable vector spaces over countably
+infinite fields having two linearly independent vectors.
+The existence in each of a nonzero proper subspace is equivalent
+to weak K\"onig's lemma. Requiring such a subspace with a finite
+basis is equivalent to arithmetic comprehension. Both reversals
+already work over $\raQ$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-09}%
+\begin{proof}
+Throughout, linear independence of $v,w$ means that $av+bw=0$
+implies $a=b=0$ for scalars $a,b$. A finite basis is a finite
+independent list spanning the indicated subspace.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMSubspace}\MGspot{proof.FND05-RMSubspace}%
+\paragraph{A subspace by binary choices.}
+Fix independent $v,w$. Use bits for membership, requiring $0,v$
+inside and $w$ outside, forcing non-domain entries outside.
+At length $k$ impose each of these conditions whose coordinates
+are present and check closure under vector addition and under
+scalars of code below $k$ whenever all vector codes in that
+instance are below $k$. These are finite tests with the structure
+as a parameter. The tree is infinite. For each $k$ separately,
+by \resref{FND05-D03-01} obtain the finite truth table of
+$\exists a\,(x=av)$ for the first $k$ codes in the domain.
+These bits meet the tests, including exclusion of $w$.
+Weak K\"onig's lemma gives a path, which meets every condition
+since each one is eventually tested. With arithmetic comprehension
+one can directly take the set of all multiples of $v$,
+with basis $(v)$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMSubspaceReverse}\MGspot{proof.FND05-RMSubspaceReverse}%
+\paragraph{A separator by subspace membership.}
+Given disjoint $P,Q$, apply the first subspace hypothesis to
+the quotient of \resref{FND05-D03-08}. Choose $[v_i]$ nonzero
+inside the subspace $W$ and $[v_j]$ outside. Both are nonzero.
+The set of $n$ such that $[e_{h(i,j,n)}]\in W$ exists by
+the coded operations. It includes $P$ and avoids $Q$, since
+a nonzero scalar multiple of a vector outside $W$ is still
+outside by multiplication by the inverse scalar. This gives
+\resref{FND05-D03-03}.
+
+A total enumeration of all rational rows used here is already
+available in the base. Decode each string, retaining it if all
+entries are canonical rational codes and its last entry, if any,
+is nonzero. Otherwise return the empty row. This hits every
+row. For an existential block of witnesses a single bound on
+all its components gives the one-witness form used in the
+construction, by bounding each component and then quantifying
+that bound.
+
+
+\paragraph{A range by membership in one line.}
+Take $P(n)$ to be membership in the range of a given injection
+and $Q$ always false. Obtain a nonzero proper $W$ with finite
+basis $b_0,\ldots,b_{r-1}$. Its first basis vector, say
+$b_0=[v_i]$, spans a line whose membership is decidable relative
+to the supplied data. Reject points outside $W$. Inside $W$
+search for a coordinate tuple on the basis. Spanning gives
+termination, and independence ensures that the remaining
+coordinates vanish exactly for members of the line. This
+gives the line as a set by \resref{FND05-D03-01}. For each
+$n$ test $[e_{h(i,i,n)}]$ in that line. If $P(n)$ holds the
+test succeeds. Otherwise it fails by lower support and the
+second clause of \resref{FND05-D03-08}. This recovers the
+range, giving \resref{FND05-D03-05}.
+\end{proof}
+
+\section{An arity threshold}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMRamseyUpper}\MGspot{proof.FND05-RMRamseyUpper}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMSingletonRamsey}\MGspot{proof.FND05-RMSingletonRamsey}%
+Write $[H]^r$ for the increasing $r$-tuples from a set $H$.
+Ramsey's theorem for arity $r$ and $k$ colors asserts that
+for each coloring $c:[\raNat]^r\to[k]$ there is an infinite
+$H$ on which all these tuples have one color. Infinite for
+a subset of $\raNat$ means unbounded.
+
+\begin{result}{FND05-D03-10}{Ramsey's theorem at fixed arities}
+For every fixed standard $r\geq3$ and fixed standard $k\geq2$,
+the corresponding Ramsey assertion is equivalent over $\raBase$
+to arithmetic comprehension. For $r=1$ every fixed positive
+standard number of colors suffices for the assertion to be
+provable in $\raBase$ itself.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-10}%
+\begin{proof}
+For singletons, if each color class were bounded one could
+choose the fixed finite number of bounds and take their maximum.
+An unbounded color class itself is a set by the given coloring.
+This argument uses a fixed number of choices.
+
+\paragraph{Upper bound.}
+In $\raAr$ pass from the theorem for $r$ to that for $r+1$.
+Given $c$ on $(r+1)$-tuples, we choose
+$x_0<x_1<\cdots$ so that for each $r$-tuple of chosen points
+the color given by any later last point is fixed. The following
+construction avoids forming a sequence of independently chosen
+infinite sets.
+
+A finite record consists of the points already chosen and a color
+$d(u)$ for each $r$-tuple $u$ among them. The current reservoir
+consists of all $y$ above these points satisfying $c(u,y)=d(u)$
+for every recorded tuple. At the empty record take all numbers.
+The property that a record has unbounded reservoir is a single
+arithmetic predicate in its code and $c$, hence has a truth set.
+Maintain that property. Pick the least $x$ in the current
+reservoir, and consider the new $r$-tuples formed by adding $x$.
+Each remaining $y>x$ in the reservoir gives a finite vector of
+colors for those new tuples. Some vector has unboundedly many
+such $y$. In fact if all were bounded then arithmetic induction
+over the finite list of possible vectors gives a common bound,
+contrary to the invariant. Use the truth set to select the first
+extension of the record with unbounded reservoir. Recursive
+iteration is justified by \resref{FND05-D03-01}, with the
+arithmetic invariant proving continuation. All later choices
+respect the recorded colors.
+
+The color of an $r$-tuple of indices is now the recorded color
+of its points, read by the stage at which the last was chosen.
+Apply the arity $r$ assertion to this coloring and take the
+points with indices in its infinite homogeneous set. Their set
+exists even by bounded search in the increasing enumeration.
+On any $(r+1)$ of these points the color is that of the first
+$r$. This proves the upper bound by a metatheoretic induction
+to any fixed arity.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMRamseyReverse}\MGspot{proof.FND05-RMRamseyReverse}%
+\paragraph{Lower bound.}
+Given an injection $f$, color $a<b<c$ by $1$ exactly when
+\[
+             (\exists i)\ (b\leq i<c\ \land\ f(i)<a).
+\]
+For any fixed $a$ in an infinite homogeneous $H$, choose $a+2$
+larger elements of $H$ in increasing order. If the color were
+$1$, the $a+1$ successive disjoint intervals would give $a+1$
+distinct values below $a$. The finite records and counting
+argument of \resref{FND05-D03-01} exclude this, even for a
+variable $a$. Thus the color is zero. For input $n$ choose
+$a,b$ in $H$ with $n<a<b$. A witness $f(i)=n$ with $i\ge b$
+would be detected by a third point above $i$. Testing $i<b$
+therefore decides the range. Invoke \resref{FND05-D03-05}.
+For larger fixed arity color by the first three entries, using
+only two colors. Every triple from an infinite set can be
+extended within it. This transfers the reversal.
+\end{proof}
+
+Two conventions for tuple codes occur here. One pairs a prefix
+with its last entry, the other pairs the first entry with the
+remaining tuple. For each fixed arity decode the entries by the
+respective projections and rebuild them in their original order.
+Projection after pairing shows by finite induction that these
+maps are inverse on valid tuples. They preserve increasing order
+and the color after transporting the coloring. Literal equality
+of the two codes is not required.
+
+
+The argument for triples uses a first point to supply a bound
+and two further points to delimit a search interval. It gives
+no reversal for pairs. Nor does iteration of a proof a fixed
+number of times establish one assertion with a universally
+quantified arity.
+
+\section{Trees for set quantifiers}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMWellOrder}\MGspot{proof.FND05-RMWellOrder}%
+An analytic or $\Sigma^1_1$ predicate has a leading existential
+block of set variables followed by an arithmetic formula. A
+coanalytic or $\Pi^1_1$ predicate is the negation of such a
+predicate, up to logical equivalence. Both allow set and number
+parameters. A coded well-order is a linear order on a set of
+numbers with no coded infinite strictly descending sequence.
+Equivalently every nonempty subset has a least element in that
+order. Indeed from a subset without a least element choose the
+numerically least remaining smaller member at each step.
+Conversely the range of a descending sequence need not be assumed
+available in the base. One may take a numerically strictly
+increasing subsequence still descending in the given order, by
+successive searches for a later numerical value above the current
+one. Existence follows from distinctness and finite counting.
+The new range exists by bounded search and has no least element
+in the given order.
+
+\begin{result}{FND05-D03-11}{Trees and the descending-sequence test}\MGspot{result.FND05-RMAnalyticTree}\MGspot{proof.FND05-RMAnalyticTree}
+In $\raAr$, for each analytic predicate $P(n)$ there is a single
+coded sequence of trees $T_n$ on $\raNat$ such that $P(n)$
+holds exactly when $T_n$ has a path. Also a tree $T$ on $\raNat$
+has no path exactly when the Kleene--Brouwer order of $T$ is
+a well-order.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-11}%
+\begin{proof}
+By \resref{FND05-D03-05} arithmetic truth sets and projections
+for any fixed finite formula are available.
+
+\paragraph{Coding witnesses.}
+Combine existentially quantified sets into one by tagging.
+For the arithmetic matrix use a prenex string of number
+quantifiers with a quantifier-free matrix, expanding bounded
+quantifiers if necessary. This is a finite logical rewriting,
+moving a quantifier past a connective when its variable is
+absent from the other operand, with fresh bound names. For a
+fixed witness set $X$, truth of the number prefix is equivalent
+to existence of number functions supplying each existential
+move from the preceding universal moves so that the last test
+passes for all choices of the universal moves.
+
+Here the existence of the functions has a direct arithmetic
+proof. Work from the outermost existential choice inward.
+Once earlier functions are fixed, take the least number for
+which the remaining quantified suffix is true at the given
+previous universal moves, with default zero if there is none.
+The graph is arithmetic relative to $X$, the original parameters
+and the preceding graphs, so it exists. At every history reached
+from a true prefix the chosen suffix stays true. Conversely,
+substitution of successful functions supplies witnesses for the
+existentials, from any preceding universal choices. There are
+only a fixed number of such substitutions.
+
+Package the bits of $X$ and the number-function values as a
+single sequence $g$ of natural numbers by the finite records
+of \resref{FND05-D03-01}. Reserve disjoint computable slots for
+each column and each argument tuple. Require the set slots to
+contain only $0,1$. For a finite string $s$ test the visible
+set bits and examine universal tuples with codes below $|s|$.
+At each tuple run the matrix test using the visible slots,
+deferring that test if it asks for a missing slot. Arithmetic
+operations on known numbers and original parameter queries
+are decidable. Reject any completed failed test. For an empty
+universal block test its unique empty tuple as the length grows.
+These instructions form a tree, since each witnessed failure
+persists. They are arithmetic uniformly in $n,s$, so give the
+tree sequence with the original parameters. A successful
+package gives a path. Along any path each specified tuple
+eventually has all of its finitely many queries answered,
+giving success. The path recovers the set and function graphs
+by comprehension. This proves the equivalence with parameters.
+We can and do include the empty string in every tree.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMKleeneBrouwer}\MGspot{proof.FND05-RMKleeneBrouwer}%
+\paragraph{Linearizing a tree.}
+Declare $s\raKB t$ if $s$ properly extends $t$, or if at their
+first difference $s$ has the smaller entry. This is lexicographic
+order with an end symbol larger than every number. Comparing
+three strings through their first differences proves transitivity,
+and the first unequal entries compare distinct strings. Prefixes
+along a path descend.
+
+For the converse let $s_0,s_1,\ldots$ strictly descend. Form
+the set $E$ of strings which are prefixes of every $s_i$ from
+some point on. This uses arithmetic comprehension. The empty
+string lies in $E$. For $u\in E$ take a tail having prefix $u$.
+The exact string $u$ occurs at most once, hence a further tail
+consists of proper extensions. Their next entries are nonincreasing
+in the natural order. Their least attained value exists by
+arithmetic comprehension and least search, and once reached
+persists. Thus some child of $u$ lies in $E$. Iterating the
+least such child gives a path in $T$. The eventual-prefix
+set is the reason the proof here is placed in $\raAr$.
+\end{proof}
+
+Before the finite-query construction expand any equality of set
+parameters to agreement at every numerical argument by extensionality.
+After prenexing, the remaining matrix tests set membership at
+finitely many numerical arguments for each fixed candidate tuple.
+This is the finite information used by the tree.
+
+
+Let $L$ be a coded well-order. Write
+\[
+ H_a=\{m:(a,m)\in H\},\qquad
+ H_{<a}=\{(b,m)\in H:b<_L a\}.
+\]
+Here pairs represent their number codes. Arithmetic transfinite
+recursion asserts, for each arithmetic formula $\theta(a,m,Z)$
+with additional fixed parameters, existence of $H$ on $L$ with
+\[
+             m\in H_a\ \longleftrightarrow\
+                        \theta(a,m,H_{<a}) \qquad(a\in L).
+\]
+Take $H$ empty off the specified columns. We denote by $\raTr$
+the extension of the base by this scheme.
+
+\begin{result}{FND05-D03-12}{Transfinite recursion and analytic separation}\MGspot{result.FND05-RMATRtoSep}\MGspot{proof.FND05-RMATRtoSep}\MGspot{result.FND05-RMSepToATR}\MGspot{proof.FND05-RMSepToATR}
+Over $\raBase$, $\raTr$ is equivalent to separation of every
+two disjoint analytic predicates with parameters by a set.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-12}%
+\begin{proof}
+Recursion on a one-point order gives arithmetic comprehension
+by ignoring the history. Conversely the separation scheme alone
+already supplies arithmetic comprehension by separating an
+arithmetic predicate from its complement, both made analytic
+using dummy set variables. Thus in each direction we may use
+\resref{FND05-D03-05} and \resref{FND05-D03-11}.
+
+\paragraph{A recursion which separates.}
+Represent the two predicates by path existence in trees $T_n,U_n$.
+For each $n$ pair strings $s\in T_n,t\in U_n$ of equal length
+by pairing corresponding coordinates. Make one tree with a new
+root, a first coordinate $n$ and then the paired coordinates.
+A path would exhibit both witnesses for its first coordinate,
+contrary to disjointness. Its Kleene--Brouwer order is therefore
+a coded well-order. Each child precedes its parent in this order.
+
+Use arithmetic transfinite recursion to assign one bit
+$B(n,s,t)$ at each pair node, with the top root assigned a
+dummy value. A column can be empty for false and $\{0\}$ for
+true. The bit is true exactly when
+\[
+ \exists i\ \bigl(s^\frown i\in T_n\ \land\
+  \forall j\,(t^\frown j\in U_n\ \longrightarrow\
+           B(n,s^\frown i,t^\frown j))\bigr).
+\]
+This is arithmetic in the restricted history since all child
+bits are there. Take the set of $n$ for which the empty pair
+has true bit.
+
+If $T_n$ has a path but the initial bit is false, use the next
+entry of that path for $i$. Falsity supplies a right child with
+a false pair bit. Choosing the numerically first such $j$ each
+time gives a path through $U_n$. The recursive choices are
+decidable searches in the supplied sets, with continuation
+proved by the false-bit invariant as in \resref{FND05-D03-01}.
+If $U_n$ has a path and the bit is true, follow that path on
+the right and select on the left an $i$ satisfying the displayed
+universal condition. The test of the universal condition has an
+arithmetic truth set in the completed bit assignment. Hence the
+least such $i$ can be selected recursively, keeping the bit true
+and producing a path in $T_n$. Both contradictions give separation.
+
+\paragraph{A separation which recurses.}
+Fix $L,\theta$. A set $G$ solves through $a\in L$ if it has
+columns only at $b\leq_L a$ and satisfies the displayed recursion
+equations on that initial segment. This is an arithmetic condition
+on $G,a$. Two solutions through $a$ must agree. Otherwise take
+the $L$-least column of disagreement, using arithmetic comprehension
+for the disagreement set. The histories there agree and the two
+equations then force the same column.
+
+For a pair $(a,m)$ form the analytic predicates that some solution
+through $a$ contains $m$ at $a$, and that some solution through
+$a$ omits it. Require $a\in L$ in both. They are disjoint by
+uniqueness. Let $H$ be the separator restricted to the columns
+of $L$, with the first predicate included. At any $a$ admitting
+a solution through $a$, the separator's entire $a$-th column
+is forced to be the solution's column.
+
+Now form the \emph{arithmetic} set of $a$ for which the equation
+fails somewhere for $H$. If nonempty let $a$ be its least member.
+Keep the earlier columns of $H$ and adjoin the column defined
+arithmetically by $\theta(a,m,H_{<a})$. This set solves through
+$a$, so the separator agrees with that column, contradicting
+failure. This avoids any induction on the assertion that some
+set solving an initial segment exists.
+\end{proof}
+
+\begin{result}{FND05-D03-13}{Comprehension from well-founded indices}
+Over $\raBase$, $\raPi$, the scheme of coanalytic comprehension,
+is equivalent to existence for every sequence of trees on $\raNat$
+of the set of indices of trees with no path.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-13}%
+\begin{proof}
+Having no path is a universal set assertion with arithmetic
+matrix. For the converse first recover arithmetic comprehension.
+Given an injection $f$, for each $n$ make the tree of the empty
+string and the nonempty strings whose first entry $j$ satisfies
+$f(j)=n$. This family exists by \resref{FND05-D03-01}. A witness
+gives a path by padding with zeros, and the first coordinate of
+a path is a witness. Complementing the well-founded indices thus
+gives the range, and \resref{FND05-D03-05} applies. For any
+coanalytic predicate represent its analytic complement by the
+tree sequence of \resref{FND05-D03-11}. Exactly the desired
+indices are well-founded. This use of trees allows arbitrary
+natural labels, already needed for the first-coordinate code.
+\end{proof}
+
+\section{Models with prescribed information}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMModelData}\MGspot{proof.FND05-RMModelData}%
+We first work \emph{inside} the base, and then ask which collections
+of actual sets of natural numbers can serve as its set domain.
+
+Take a coded countable first-order language with equality and a
+complete consistent theory $T$ given as the \emph{set of its
+sentences closed under deduction}. Use classical logic for nonempty
+structures. Sentence membership is then a decision relative to $T$.
+A formula $\delta(\vec x)$ is consistent with $T$ when
+$\exists\vec x\,\delta$ belongs to $T$. It isolates a type when
+it is consistent and for every formula $\psi(\vec x)$ the theory
+contains one of
+\[
+ \forall\vec x\,(\delta\to\psi),\qquad
+ \forall\vec x\,(\delta\to\neg\psi).
+\]
+Unused variables are allowed. A covering list of isolating formulas
+contains for every consistent $\psi$ a same-arity $\delta$ implying
+$\psi$ modulo $T$. A model is atomic when every finite tuple
+realizes an isolating formula. A full satisfaction set gives truth
+for all formula codes and coded argument tuples, obeying the
+atomic, Boolean and quantifier clauses.
+
+Code each language symbol by kind, index and arity, requiring a
+unique arity for each kind and index. For arity $k$ allow free
+variable indices below $k$. Record the list by a total graph
+from indices to arity and formula, allowing repetitions.
+Function tables give unique domain values for every legal
+argument tuple. The satisfaction set is tested on legal pairs
+of formulas and tuples. At a universal binder it must hold on
+every update of the appropriate coordinate by a domain element.
+If coordinate $i$ is beyond the supplied tuple, extend through
+$i$, keeping the old entries and permitting arbitrary values
+in the unused slots.
+
+
+\begin{result}{FND05-D03-14}{An atomic model from a uniform list}\MGspot{result.FND05-RMSyntax}\MGspot{proof.FND05-RMSyntax}\MGspot{result.FND05-RMSyntaxCore}\MGspot{proof.FND05-RMSyntaxCore}\MGspot{result.FND05-RMSyntaxParsing}\MGspot{proof.FND05-RMSyntaxParsing}\MGspot{result.FND05-RMSyntaxSubst}\MGspot{proof.FND05-RMSyntaxSubst}\MGspot{result.FND05-RMSyntaxTransport}\MGspot{proof.FND05-RMSyntaxTransport}\MGspot{result.FND05-RMTruthBinder}\MGspot{proof.FND05-RMTruthBinder}\MGspot{result.FND05-RMTruthPass}\MGspot{proof.FND05-RMTruthPass}\MGspot{result.FND05-RMTruthRename}\MGspot{proof.FND05-RMTruthRename}
+In $\raBase$ every complete consistent countable theory supplied
+with a covering list of isolating formulas has a countable atomic
+model with a full satisfaction set.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-14}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMDecisionCoherence}\MGspot{proof.FND05-RMDecisionCoherence}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMDecisionOpening}\MGspot{proof.FND05-RMDecisionOpening}%
+\begin{proof}
+We adapt the finite-constraint construction of
+\resref{FND05-C04-02}. In the base we use only decisions about
+sentences in the supplied $T$. We never infer satisfiability from
+a consistency assertion. Syntax, simultaneous substitution with
+fresh variables and finite conjunctions are computed by finite
+record operations from \resref{FND05-D03-01}. For example, one
+may choose fresh variable indices above every index in the input,
+rebuild formulas from their subformula lists, and use the same
+renaming on bound occurrences.
+
+Here are details of the uniform syntax argument within the base.
+On the finite traversal record whether the item is a term, an
+argument list of the required length or a formula. At each
+occurrence consult the nearest matching binder, testing the
+free-variable bound only if there is none. The symbol checks
+consult the given language set. Failed decompositions are rejected,
+so the finite procedure gives the set of all pairs of arity and
+legal formula by \resref{FND05-D03-01}. Repeated closure by
+quantifiers and folding a finite list into a conjunction likewise
+have unique outputs by induction on the recorded steps.
+
+For simultaneous substitution retain a stack of pairs of old
+and new binders and a finite table of images of the free slots.
+Use the corresponding new binder for a bound occurrence and the
+table for a free one. Choosing successive fresh binders deterministically
+gives a single-valued graph. The same traversal witnesses both
+substitution and renaming by this table. Any other legal choice
+gives a well-formed result at the requested target arity.
+For clarity, compare two traversals whose free images agree except
+that an image $X$ in the first becomes $Y$ in the second.
+At a free leaf this is just substitution of $Y$ for $X$.
+At a bound leaf the two matching stack entries pair the new
+binders. The term-list and connective steps concatenate these
+certificates and a quantifier pushes the new pair. This proves
+by induction on the traversal that the second result is an
+allowed capture-free instance of the first. Equal tables give
+the identity instance even with different ambient arities, also
+when one traversal leaves the original formula unchanged.
+
+Opening a binder $i$ over $k$ slots requires body arity
+$\max(k,i+1)$. Give it a new name $s$ above the table entries
+and the table's residue dividend. In the body override the
+slot for $i$ by $s$, keeping all other slots. The same stack
+comparison works for this extended table. In particular if two
+existentials differ only by bound renaming, an instance of one
+body at a given name is an instance of the other at that name
+with the same output code. Indeed remove the outer binder pair,
+send both of its occurrences to the given name and retain the
+chosen inner binder names, respecting shadowing. Thus the
+quantifier test is independent of these choices.
+
+The logical checks are on finite derivations. Generalization and
+instantiation pass between derivability and membership of the
+universal closure in $T$. First renaming free variables to temporary
+ones and then instantiating gives the same implication for any
+simultaneous substitution, including repeated names. Two allowed
+outputs imply one another by bound renaming. Equality substitution
+gives replacement of equals in instances. Propositional logic
+composes implications, combines their conclusions by conjunction,
+and forbids opposite conclusions from a consistent antecedent.
+Induction on the finite fold or chain, testing the relevant closed
+implications directly in $T$, extends these rules to the entire
+record. An accepted instance implies its existential closure by
+logic. Allowing an unused extra variable preserves consistency by
+nonemptiness, and a forced existential permits an instance at that
+fresh variable by closing the conjunction existentially.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMPrincipal}\MGspot{proof.FND05-RMPrincipal}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMSyntaxWitness}\MGspot{proof.FND05-RMSyntaxWitness}%
+\paragraph{Principal commitments.}
+Think of a list of variables as prospective element names,
+possibly equal in the model. Maintain an isolating formula
+$\delta_s$ for its first $s$ names. Start with an isolating
+sentence covering truth, found by search. Arrange that
+\[
+ T\vdash \forall x_0\cdots x_s\,
+       (\delta_{s+1}(x_0,\ldots,x_s)\to
+        \delta_s(x_0,\ldots,x_{s-1})).
+\]
+Schedule every pair consisting of an existential formula and
+a tuple of name indices of the right length for its free
+variables, repeatedly. For instance at stage $s$ decode $s$
+as a pair of a task and an extra number, leaving invalid stages
+idle. Ignore a task until all its tuple entries are below $s$.
+
+For a current task $\exists y\,\psi(\vec x_{\vec i},y)$
+test whether $\delta_s$ implies it, by asking for the universal
+closure in $T$. If yes, require also
+$\psi(\vec x_{\vec i},x_s)$ of the next formula. The conjunction
+with $\delta_s$ is consistent, since the existential closure
+of $\delta_s$ is in $T$ and the tested implication yields the
+new existential closure by predicate logic. If no or idle,
+simply allow an extra variable. In either case search the list
+for the first same-arity isolating formula implying the
+requirement. This search ends by coverage. The induction
+assertion that a finite run exists with the required membership
+certificates is $\Sigma^0_1$ relative to $T$ and the list.
+Each entry is isolating by the promise on the list, without
+including that universal assertion in the induction. The graph
+of the run exists by \resref{FND05-D03-01}.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMDecisions}\MGspot{proof.FND05-RMDecisions}%
+\paragraph{Decisions for all formulas.}
+Given a formula $\psi$ with arguments at indices $\vec i$,
+test the implication from $\delta_s$ for the first $s$ large
+enough to contain those names. Use simultaneous substitution of
+the tuple into the free variables. Denote this decision by
+$D(\psi,\vec i)$. A decision made at any later stage gives the
+same answer. Indeed the later commitment implies the earlier,
+and the earlier one fixes one of $\psi,\neg\psi$.
+Transitivity through a finite chain uses only induction on
+the later stage for membership of the relevant universally
+closed implication in $T$. The preservation step is a
+propositional implication with generalization. Thus the table
+$D$ is a set and respects each logical consequence on its names
+used below. Pass to a common stage, combine the implications
+there, and use consistency of that stage. In particular it
+respects the Boolean truth clauses. A positive existential
+decision eventually has a scheduled witness by construction.
+Conversely a positive instance implies the existential decision
+by logic.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-RMTruth}\MGspot{proof.FND05-RMTruth}%
+\paragraph{The domain and its truth set.}
+Define $i\sim j$ when $D$ affirms equality of the names.
+The equality axioms give an equivalence relation and let
+equivalent names be substituted in each decision. Take the
+least representative of each class by bounded search.
+For each function symbol and argument tuple, search for the
+first output name satisfying its graph equation in $D$. The
+existential clause supplies a witness to this logical existence,
+and equality makes its class unique. Constants are included.
+Use the representatives as the domain and these reduced values
+as operations. Relations are given by $D$ on their atomic tests.
+
+Term values agree with graph equations in $D$ by induction
+through a finite evaluation record, applying congruence at
+each function node. This uses induction on membership in
+the already constructed table, with intermediate values
+recorded. Consequently all atomic decisions agree with the
+resulting structure. The Boolean and witness arguments above,
+using replacement by representatives, give the remaining
+satisfaction clauses for the restriction of $D$ to that domain.
+Each sentence of $T$ is affirmed. The construction avoided
+building a truth hierarchy by iterating jumps.
+
+For the quantifier check, an updated tuple retains every old
+coordinate other than the bound one. At a newly required position
+fill unused intervening entries by any representative. The opening
+calculation above shows the instance is independent of those
+entries. The existential decision is witnessed by a name, hence
+by its representative, and every positive representative instance
+implies that decision. Negating gives precisely the universal
+clause for all allowed updates.
+
+
+Every initial segment of names satisfies its commitment.
+For a tuple taken with possible repetitions from those $s$
+names, use the formula
+\[
+ \exists z_0\cdots z_{s-1}
+ \left(\delta_s(\vec z)\land
+        \bigwedge_{j<k} y_j=z_{i_j}\right).
+\]
+It is realized and isolates the tuple. Substituting those
+positions into any test on $\vec y$ gives a test decided
+by $\delta_s$, and the displayed equalities transfer that
+decision. This also covers the empty tuple.
+\end{proof}
+
+In the coded syntax a variable outside the free support may be
+filled arbitrarily. Indeed compare two assignments agreeing on
+the free support. A variable lookup at a used position agrees,
+the constructor tables preserve agreement, and at a quantifier
+extend both lists by the same trial value. Induction on the finite
+parsing record proves independence of unused entries. The induction
+is on the coded record inside the base theory, so this argument
+does not presume that all codes in a model have externally standard
+length.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OmegaIdeal}\MGspot{proof.FND05-OmegaIdeal}%
+We now work in the external metatheory. An $\omega$-model has
+the standard natural numbers as its first sort and a nonempty
+family $\mathcal I$ of their subsets as its second sort, with
+actual membership. A \emph{Turing ideal} is a nonempty such
+family closed downwards under Turing reducibility and closed
+under binary join. Call $X$ low if $X'$ has the degree of
+$\varnothing'$.
+
+\begin{result}{FND05-D03-15}{Standard-number models and two strict gaps}
+An $\omega$-model satisfies $\raBase$ exactly when $\mathcal I$
+is a Turing ideal. Among those models, $\raTree$ means that
+each infinite binary tree in the ideal has a path in the ideal,
+and $\raAr$ means closure under jump. Both inclusions among the
+three classes of models are strict.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND05-D03-15}%
+\begin{proof}
+All arithmetic statements with parameters in the model have
+their ordinary truth values, since the number domain and its
+operations are standard. Every induction instance in the base
+therefore holds. Given the base, joins exist by bounded
+comprehension. A total oracle decision using a set of the model
+has complementary existential computation tests by
+\resref{FND05-C03-01} and the records of \resref{FND05-D03-01}.
+Comprehension places its decided set in the model. Conversely
+in an ideal, combine the finitely many set parameters by joins.
+Dovetailing complementary witness searches for each
+$\Delta^0_1$ definition decides its set relative to that join,
+as in \resref{FND05-C03-02}. This supplies comprehension.
+The path clause is exactly the interpretation of the tree
+assertion, and the jump equivalence follows from
+\resref{FND05-D03-05}.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OmegaComputable}\MGspot{proof.FND05-OmegaComputable}%
+The computable sets form an ideal but cannot separate the two
+computably enumerable predicates of \resref{FND05-C02-06}.
+They are existential in the model by finite computation records.
+Thus \resref{FND05-D03-03} rules out $\raTree$.
+
+In this interpretation the internal record and external word
+versions of a binary tree are uniformly interconvertible. Check
+canonical form and binary entries, then decode and recode the
+same word. The reverse direction forms the least residue record
+by the finite operations of \resref{FND05-D03-01}. A bit set
+decides its path graph by checking pair codes. A path graph
+recovers each bit by testing for value one. The trajectory check
+in \resref{FND05-D03-05} likewise identifies the internal diagonal
+test with ordinary oracle halting on the standard numbers.
+
+For the first inseparable predicate every fixed finite initial
+truth table belongs to the computable ideal, by finiteness.
+The existential presentation and the finite table lemma apply
+there with fresh variable indices. A single computable set giving
+all these tables would decide the predicate at $i$ by consulting
+entry $i$ of the table of length $i+1$. This would itself be a
+computable separator.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND05-OmegaLow}\MGspot{proof.FND05-OmegaLow}%
+For the second gap build an increasing sequence in Turing degree
+of low sets $Z_s$, starting with $Z_0=\varnothing$. At each stage
+address one pair $(i,e)$ with $i\leq s$, arranging that every
+pair occurs, for example by successive finite diagonals.
+If program $e$ with $Z_i$ decides an infinite binary tree $T$,
+then $T$ is computable in $Z_s$. Apply the relative low basis
+theorem \resref{FND05-D01-03} to obtain a path $P$ with
+\[
+                     (Z_s\oplus P)'\equiv_T Z_s'.
+\]
+Set $Z_{s+1}=Z_s\oplus P$. If the program does not so decide a
+tree put $Z_{s+1}=Z_s$. These cases are taken externally and
+need no effective test. Even the choice of $P$ can be specified
+by the least index computing a suitable path from
+$\varnothing'$, since the displayed equivalence and
+\resref{FND05-C03-02} give $P\leq_T(Z_s\oplus P)'\equiv_T
+\varnothing'$. Each next set stays low.
+
+Let $\mathcal I$ consist of all sets reducible to some $Z_i$.
+The increasing sequence ensures closure under join. Every infinite
+binary tree in the ideal occurs at one of the scheduled pairs,
+so its chosen path belongs to the ideal. Yet $\varnothing'$
+cannot belong. If $\varnothing'\leq_T Z_i$, jump monotonicity
+gives $\varnothing''\leq_T Z_i'\equiv_T\varnothing'$,
+contradicting strictness in \resref{FND05-C03-02}. Hence this
+model satisfies $\raTree$ and fails $\raAr$. For the inclusion
+in the other direction, arithmetic comprehension supplies the
+binary path assertion by the marked-node construction in
+\resref{FND05-D03-07}.
+\end{proof}
+
+The first ideal also gives a concrete failure of forming the line
+as a set. In that model apply \resref{FND05-D03-08} to the
+inseparable pair. The resulting space over the rationals has
+two independent vectors and no nonzero proper subspace in the
+model, since the subspace membership argument of
+\resref{FND05-D03-09} would produce a computable separator.
+For the first independent vector the enumeration graph described
+at the start of the subspace discussion belongs to the model
+and has exactly one output at every input. Its external range
+is the set of multiples. If the range belonged to the model,
+it would be a nonzero proper subspace there, a contradiction.
+By soundness the assertion that every such rational space has
+the indicated line as a set is not provable in $\raBase$.
+
+
+The ideal in the last proof was closed under joins by construction.
+Knowing separately that two sets are low would not by itself
+have justified that step. This illustrates the same issue that
+arose with finite truth tables in the base. A sequence of
+compatible choices can have substantially more content than
+the individual existence assertions.
+\endgroup

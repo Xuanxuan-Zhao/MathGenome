@@ -1,0 +1,966 @@
+\chapter{Arithmetic, proof certificates, and incompleteness}
+\begingroup
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Thm}{\mathsf{Pr}}
+\newcommand{\Chk}{\mathsf{Proof}}
+\newcommand{\num}[1]{\overline{#1}}
+\newcommand{\gn}[1]{\ulcorner #1\urcorner}
+\newcommand{\bn}[1]{\num{\gn{#1}}}
+\newcommand{\Bnd}{\Delta_0}
+\newcommand{\preds}{\mathrm{pred}}
+\newcommand{\test}{\mathrm{test}}
+\newcommand{\quo}{\mathrm{quo}}
+\newcommand{\subn}{\mathrm{inst}}
+
+\section{What the coding must accomplish}
+
+A witness that a purported axiom was printed at a specified stage is
+finite data. An assertion that the search for that axiom will run
+forever has quite a different status. Attaching the former data to
+a proof makes it possible to check even a proof in a theory whose
+axioms we cannot decide. We shall need two levels of verification.
+For a particular natural number a weak arithmetic can check the
+certificate. For the second incompleteness theorem we need a
+single argument \emph{inside} arithmetic about a variable certificate.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Arithmetic}\MGspot{proof.FND04-Arithmetic}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Hilbert}\MGspot{proof.FND04-Hilbert}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-HilbertSyntax}\MGspot{proof.FND04-HilbertSyntax}%
+Our logic is the classical calculus of \emph{Model Theory},
+FND03-C02-01. It uses propositional tautologies, universal
+instantiation, distribution
+$\forall x(A\to B)\to(A\to\forall x B)$ for $x$ not free in $A$,
+reflexivity and substitution of equals, modus ponens and
+generalization. We use the rules in its statement and proof as a
+specification of syntax. The finite arithmetic constructions below
+can be read directly as proof instructions. When the Lean development
+checks a closed implication in all models of its hypotheses, it passes
+back to a proof by the strong completeness theorem of FND03-C02-01.
+Conjunction and existence may be expanded using
+
+negation, implication and the universal quantifier. All nonlogical
+axioms are sentences. A bar denotes a numeral, so $\num n=S^n0$.
+Corner brackets denote a natural number, and $\bn A$ is the
+\emph{term} naming that number.
+
+In the language $0,S,+,\cdot,=$ use the universal closures of
+\begin{align*}
+ Sx&\ne0, & Sx=Sy&\to x=y, & x\ne0&\to\exists y\,x=Sy,\\
+ x+0&=x, & x+Sy&=S(x+y),\\
+ x\cdot0&=0, & x\cdot Sy&=x\cdot y+x .
+\end{align*}
+These seven axioms specify $\QQ$. We write $x\le y$ for
+$\exists z\,(z+x=y)$ and $x<y$ for $Sx\le y$. We count these two
+comparisons as elementary when speaking of bounded formulas.
+A bound may depend on the preceding variables but must omit the
+variable it binds. A $\Bnd$ formula is built from arithmetic
+atoms and comparisons by Boolean operations and bounded
+quantification. A $\Sigma_1$ presentation is a block of existential
+quantifiers followed by such a matrix, allowing an empty block.
+$\PA$ adds the universal closures of
+\[
+  \bigl(A(0)\land\forall x(A(x)\to A(Sx))\bigr)\to\forall x A(x)
+\]
+for all formulas, with parameters. When a finite list of new
+predicate letters is explicitly admitted, induction in the expanded
+language is specified separately. Induction and all existential
+completeness assertions about \emph{arithmetic} formulas below use
+only the arithmetic letters.
+
+\section{Finite data inside arithmetic}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PR}\MGspot{proof.FND04-PR}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PRScheme}\MGspot{proof.FND04-PRScheme}%
+Call zero, successor, projections, and the functions obtained from
+these by composition and primitive recursion \emph{primitive
+recursive}. Recursion with additional arguments has equations
+\[
+ f(\vec x,0)=g(\vec x),\qquad
+ f(\vec x,Sj)=h(\vec x,j,f(\vec x,j)).
+\]
+Externally we use the recursion theorem on the naturals in
+\emph{Mathematical Structures, Elementary Set Constructions and
+Number Systems}, FND01-D01-01. Its induction over subsets does
+not supply any extra axiom about models of $\PA$.
+
+\begin{result}{FND04-C03-01}{Finite records and primitive recursion}
+Every fixed primitive recursive function has a $\Sigma_1$ graph
+which $\PA$ proves total and single valued, with the displayed
+defining equations for each construction step. Finite lists can be
+coded with primitive recursive reading, length and extension, with
+their access and extension identities provable in $\PA$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-01}%
+\begin{proof}
+We give the arithmetic of the coding first so that use of a list
+in proving the recursion clause has no circularity.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PABase}\MGspot{proof.FND04-PABase}%
+\paragraph{Elementary arithmetic in the base.}
+In $\PA$, induction on $y$ gives $0+y=y$ and $Sx+y=S(x+y)$.
+Induction on the last argument now gives associativity and, using
+these two identities, commutativity of addition. Cancelling the
+same addend follows by peeling paired successors by induction on
+that addend. The multiplication equations give $0y=0$ and
+$(Sx)y=xy+y$ by induction on $y$. For the second step expand
+$(Sx)(Sy)=(xy+y)+Sx=x(Sy)+Sy$. Expanding the last argument in
+$x(y+z)$ proves distributivity by induction on $z$. The identities
+for $0y,(Sx)y$ give commutativity by induction on $y$, and
+distributivity then gives associativity by induction on the last
+factor. Induction on $x$, with $y$ arbitrary and split as zero or
+a successor, gives trichotomy by cancelling paired successors
+in the defining differences. A positive summand cannot leave a
+number unchanged by cancellation and $Sx\ne0$. Differences add,
+and multiplication distributes over a difference expressed as
+a sum. This proves transitivity, invariance under translation and
+strict preservation by a positive factor. The least-number principle
+for any formula follows by induction on a bound $b$ on a witness,
+keeping the least witness so far, if any.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Records}\MGspot{proof.FND04-Records}%
+For $m>0$, induction on $u$ gives $u=qm+r$, $r<m$.
+Start with $q=r=0$, and at the next step use $(q,Sr)$ if $Sr<m$
+and $(Sq,0)$ if $Sr=m$. Two different quotients would make the
+two sums differ by at least one, since the smaller one's remainder
+is below $m$. Cancellation gives uniqueness of the remainder.
+Write $\beta(b,d,i)$ for the remainder of $b$ modulo
+$m_i=1+(i+1)d$. This is a bounded graph since the quotient and
+remainder are at most $b$. A code for a list of length $l$ will
+contain $l,b,d$ and will read $\beta(b,d,i)$ for $i<l$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PAUnits}\MGspot{proof.FND04-PAUnits}%
+\paragraph{A finite congruence construction.}
+All the inductions in this paragraph are first order. Signed
+coefficients mean differences of two naturals, with equalities
+cross-added. For positive $a,b$, take the least positive signed
+linear combination $g$ of $a,b$, which exists since $a$ qualifies.
+Division of $a$ and $b$ by $g$ leaves signed linear combinations
+strictly below $g$, so both remainders vanish. Every common divisor
+divides $g$. In particular coprime numbers have a combination
+equal to $1$. Reducing the coefficient of $a$ modulo $b$ gives
+an inverse of $a$ modulo $b$ when they are coprime. For a
+difference of naturals reduce each and add $b$ before subtracting
+if necessary. Multiplying two inverse identities modulo $b$ proves
+that a product of two units remains a unit.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PARecordExist}\MGspot{proof.FND04-PARecordExist}%
+Given a required length $L$ and bound $K$, choose $d>K$ divisible
+by every positive integer at most $L$. Induct on $L$, starting at
+$K+1$ and multiplying a previous choice by $L+1$ in the step.
+If $i<j<L$ then $m_i,m_j$ are coprime. A common divisor $g$
+divides $(j-i)d$ and is prime to $d$ since $g\mid m_i$.
+Inverting $d$ modulo $g$ gives $g\mid j-i$, hence $g\mid d$ and
+$g=1$. Here and below the assertion modulo $1$ is automatic.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PACollect}\MGspot{proof.FND04-PACollect}%
+Suppose a formula, possibly with parameters, defines exactly one
+desired entry $u_i\le K$ for each $i<L$. Induct on $j\le L$ to
+construct $b,M$ satisfying
+\[
+ b\equiv u_i\pmod{m_i}\quad(i<j),\quad M>0,\quad
+ m_i\mid M\ (i<j),\quad M\text{ prime to }m_i\ (j\le i<L).
+\]
+Initially take $0,1$. At $j<L$ adjust $b$ to $b+Mt$, choosing a
+nonnegative residue $t$ by the inverse of $M$ modulo $m_j$ to
+obtain $u_j$. Replace $M$ by $Mm_j$. The assertions for future
+indices follow from the product-of-units identity. All $u_i$
+are below $m_i$, which turns congruences into the required reads.
+This construction applies to the old entries and one appended
+entry, bounded by the old $b$ plus the new entry. It also applies
+when unique entries are only known to exist: induction on $j$
+first gives a common bound for the first $j$ by increasing the
+previous bound by the new entry. There is no quantification over
+a function in the argument. Each fixed formula for the entries
+gives an instance of the induction scheme.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Pack}\MGspot{proof.FND04-Pack}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-Graph}\MGspot{proof.FND04-Graph}%
+\paragraph{The complexity of the graphs.}
+A tuple can be packed by iterating
+$\langle x,y\rangle=(x+y)^2+x+1$. The intervals for successive
+sums $s$ are disjoint since $s^2+s+1<(s+1)^2+1$.
+Both components are strictly smaller than the pair. Its decoding
+uses bounded search with a default value for codes outside the range.
+More generally bounded search through a primitive recursive test is
+primitive recursive: store the first success or the current failure
+flag, updating it once per step. Tests for equality and order use
+predecessor, truncated subtraction obtained by iterating predecessor,
+and the zero test. Finite Boolean operations use arithmetic on bits.
+For the congruence construction, the pair-code and remainder
+operations are primitive recursive by these searches. An extension
+function can choose $d=(K+1)L!$ and the least suitable $b$ below
+$\prod_{i<L}m_i$, since reducing a solution modulo this product
+retains all the reads. The factorial and product are primitive
+recursions. The existence proof for their graphs will use the
+congruence argument above, which itself used neither function.
+
+The initial functions have equation graphs. For composition insert
+existentially quantified intermediate values and conjoin the graphs.
+Totality and uniqueness follow by successively applying those of
+the constituents. For the recursion equations use the graph
+\[
+ \exists b,d\ 
+ \left[
+ G(\vec x,\beta_0)\land
+ \forall i< n\,H(\vec x,i,\beta_i,\beta_{i+1})
+ \land y=\beta_n
+ \right],\qquad \beta_i=\beta(b,d,i).
+\]
+Remainder terms here are eliminated by bounded quantifiers.
+The initial value and the extension construction give existence
+by induction on $n$. Induction on the common part of two records
+gives pointwise equality by uniqueness for $G,H$. Restriction and
+extension of a record give the two equations.
+
+To put the graph in the promised form, a bounded universal in front
+of an existential block can be crossed as follows. If
+$\forall i<n\,\exists\vec w\,D(i,\vec w)$, induction on $j\le n$
+gives $B$ with $\forall i<j\,\exists\vec w\le B\,D(i,\vec w)$:
+at the step add the new witnesses to the old bound. Thus one can
+put $\exists B$ in front and leave all the witness quantifiers
+bounded. The converse is immediate. This argument, ordinary
+prenexing of finite conjunctions and bounded reading of records
+give a $\Sigma_1$ graph at every construction step. It follows
+also that one can use these functions as definitional abbreviations
+in $\PA$. Replace an application by its uniquely determined graph
+value, working inside out. Each instance of induction translates
+to induction for the expanded formula. This explains precisely
+what internal computations using the abbreviations assert.
+\end{proof}
+
+\paragraph{Coding conventions.}
+Store a record as the pair of $l$ with the pair of $b,d$. A read at
+$i\ge l$ returns zero. Restriction to $n$ positions changes the length
+to $\min(l,n)$ and keeps $b,d$. On malformed pair codes both projections
+return zero, so test validity by re-encoding rather than inspecting
+the projections for zero. A list of constructor arguments uses a
+different representation, nested pairs ending in zero. Its tail after
+$i$ projections represents the list with its first $i$ entries removed.
+Induction on the list proves this and recovers the whole list if its
+length is supplied.
+
+For a recursion scheme store the arity, constructor tag and arguments,
+including the earlier schemes in a composition or recursion. Check
+the child arities and projection bounds when reading a node. The
+constructor codes of the children are smaller, so a table indexed by
+codes suffices to decide validity. In a valid code, induction over the
+constructors recovers the original scheme. Conversely, re-encoding a
+decoded scheme can give the input only if the latter is a valid
+constructor code. The vector and finite-index conventions for the
+inputs agree by tabulating a finite tuple and reading it back at
+each coordinate. These conversions are bounded list operations.
+
+
+In the standard structure each instance of induction holds by
+ordinary induction applied to the subset defined with the chosen
+parameters. In any model of $\PA$ the graph of a fixed scheme uses
+slot zero for its output and slots $1,\ldots,n$ for its inputs.
+Totality and uniqueness give a function on this model. The initial
+and composition equations and the two recursion equations follow
+from the graph proof, so these functions give the simultaneous
+interpretation of the added symbols. When eliminating them choose
+new variables locally and quantify them. There is then no new free
+variable, and induction on the translated formula is an instance
+of the old scheme. The positive formulas used here start with
+bounded matrices and use conjunction, existential quantification
+and bounded universal quantification. For a weak upper bound use
+the strict successor bound. Separate the bound variables before
+merging existential blocks. In a graph read, uniqueness permits
+replacement by the designated value in either direction.
+
+For the particular extension operation divide a simultaneous
+solution by the product of the moduli. Its remainder has the same
+entries. Bounded search up to that product therefore finds a first
+solution, and its defining test proves each old read and the last
+new read. These verifications require no validity test on the
+original record beyond decoding its three numerical fields.
+
+
+\section{What seven axioms can check}
+
+\begin{result}{FND04-C03-02}{Numeralwise representation in Robinson arithmetic}\MGspot{result.FND04-LeastGraph}\MGspot{proof.FND04-LeastGraph}\MGspot{result.FND04-QFinite}\MGspot{proof.FND04-QFinite}
+Let $\exists\vec w\,D(\vec x,y,\vec w)$, with $D$ bounded, define
+a partial function on $\NN$. There is a formula $F$ such that for
+each convergent standard input $\vec a$ with output $c$,
+\[
+ \QQ\vdash\forall y\,(F(\num{\vec a},y)\leftrightarrow y=\num c).
+\]
+This applies to primitive recursive functions and to searches
+through primitive recursive certificates with unique output.
+Every primitive recursive relation has an arithmetic $\Sigma_1$
+representative for which $\QQ$ proves every true closed numeral
+instance and refutes every false one.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-02}%
+\begin{proof}
+For fixed $m$, the predecessor axiom used $m$ times proves in $\QQ$
+\[
+ x=\num0\ \lor\ \cdots\ \lor\ x=\num{m-1}
+       \ \lor\ \exists z\,x=S^m z .
+\]
+In the last case $\num m\le x$ by the addition equations. Also
+$\QQ$ proves that $x\le\num m$ implies one of the equations
+$x=\num i$ for $i\le m$. Indeed, apply the same split with $m+1$.
+In the last case $z+x$ would be an $(m+1)$-fold successor, which
+cannot equal $\num m$. These are finite external constructions of
+proofs, with no variable induction in $\QQ$. The strict version for
+$x<\num m$ follows by applying the argument to $Sx$.
+
+The equations evaluate closed terms, and cancellation of paired
+successors decides closed equalities. Comparisons of numerals are
+proved by the witnessing difference or refuted by the preceding
+finite split and numeral inequalities. Structural induction on a
+fixed bounded formula now gives the correct proof or refutation at
+every standard tuple. A bounded universal with a true matrix at all
+the finitely many candidates uses the split and substitution of
+equals. A false one uses a single numeral counterexample. Use
+negation for bounded existentials.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-EnumPrograms}\MGspot{proof.FND04-EnumPrograms}%
+Put $E(\vec x,y,t)$ equal to
+$y\le t\land\exists\vec w\le t\,D(\vec x,y,\vec w)$, and put
+\[
+ F(\vec x,y):=\exists t\bigl(
+ E(\vec x,y,t)\land
+ \forall u<t\,\forall v\le u\,\neg E(\vec x,v,u)\bigr).
+\]
+At a convergent input take the least standard successful bound $m$.
+All assertions in the matrix at $t=\num m,y=\num c$ are proved by
+the preceding test. For arbitrary $t$ split at $m+1$. Each smaller
+standard $t$ is excluded by finite inspection, using $y\le t$.
+At $t=\num m$ inspection gives $y=\num c$. In the remaining case
+$\num m<t$, the known witness at $m$ contradicts minimality.
+This last exclusion needs no information about a possibly
+nonstandard computation. The desired equivalence follows by
+equality substitution. For a relation use the graph of its
+characteristic function from \resref{FND04-C03-01} and specify
+output $1$. For any such provably functional total graph, $\PA$
+proves the least-bound version equivalent to the original one:
+take the least successful bound by induction, then use uniqueness.
+We will use this bridge for the proof test.
+\end{proof}
+
+\paragraph{From models back to derivations.}
+For the semantic version of the last implication, work in an arbitrary
+model of $\PA$. If there is any witness, least-number induction selects
+the least bound. Uniqueness of the output then identifies the two
+graphs. Universally close the implication before applying completeness.
+In passing to the named syntax of FND03-C02-01, retain the names of
+free leaves and replace each bound leaf by the position of its nearest
+binder. Induction on the constructors commutes this translation with
+substitution and preserves realization. Conversely choose fresh
+names on reading back the binding positions. Corresponding axiom
+instances translate in either direction up to bound renaming. Modus
+ponens and generalization are preserved node by node. A hypothesis
+discharged using the deduction theorem is a sentence, so generalization
+in that argument satisfies the free-variable side condition.
+
+
+For clarity, our effective presentations can be described either
+by primitive recursive certificates or by enumeration programs.
+For the latter use a finite program with natural-number registers,
+increment, zero-test with conditional decrement and jump, and
+output instructions. Encode the program counter and the finitely
+many registers by nested pairs. The single-step function is a finite
+case split of primitive recursive operations. Iterating it $s$ times
+is primitive recursive, with halting states left fixed, so an output
+at a given step has a primitive recursive test. In the opposite
+direction such programs evaluate each primitive recursive function.
+One copies a register by moving its contents unit by unit to a
+destination and a spare and restoring from the spare. Composition
+uses disjoint blocks of cleared work registers. In recursion, copy
+the input counter, initialize the value and index, then iterate
+the step block on copies, increment the index and decrement the
+counter until zero. The assertion follows by induction on the
+construction of the function. To enumerate all true certificates
+run through all pair codes, skipping invalid ones. To search for a
+certificate for a fixed input increase the witness code until the
+test succeeds. These arguments fix the meaning of effectiveness
+without requiring a universality theorem for a separate machine
+model.
+
+\section{The presentation of proofs}
+
+
+An output during enumeration records a value and continues. A final
+answer is separately marked and its state is absorbing. Thus a bounded
+test for whether an output has occurred includes the stage of the
+output and works for a computation which never halts.
+
+
+The program counter starts at zero. Input registers receive the
+tuple in order and unused registers start at zero. A fetch past
+the instruction list is interpreted as a halt reading register zero.
+In enumerating a relation one may output the input component alone
+at each successful certificate, allowing repetitions.
+
+\begin{result}{FND04-C03-03}{Certified axioms and coded proof trees}
+Fix a finite arithmetic signature, possibly with extra predicate
+letters. Give a theory by a primitive recursive test for certificates
+of its additional axioms. Syntax, capture-avoiding substitution and
+checking decorated Hilbert proof trees are primitive recursive.
+Adding certificates for an enumerated axiom set gives exactly the
+same theorems. $\PA$ verifies the proof constructors and the
+closed numeral substitutions used below.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-SyntaxCodes}\MGspot{proof.FND04-SyntaxCodes}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ProofCheck}\MGspot{proof.FND04-ProofCheck}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ArithLeafCodes}\MGspot{proof.FND04-ArithLeafCodes}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ArithSubAgreement}\MGspot{proof.FND04-ArithSubAgreement}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ArithTraversalBound}\MGspot{proof.FND04-ArithTraversalBound}%
+\begin{proof}
+We detail a coding because the choice of proof predicate matters in
+the second theorem. We use the syntax and substitution conventions
+of \emph{Model Theory}, FND03-C01-01 and FND03-C01-02. A node is a
+pair of a tag with a payload. Use distinct successive tags, in the
+order variable, zero, successor, sum, product, equality, negation,
+implication, universal quantifier, and then any added predicates in
+signature order. A variable carries its index, zero carries $0$,
+and the other nodes carry their child codes in order, right nested
+with terminator $0$. A quantifier also carries the variable index
+first. The length is prescribed by the tag. Use the pairing of
+\resref{FND04-C03-01}. Each proper child has smaller code.
+Metasyntactic abbreviations are always expanded before coding.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PARecCodes}\MGspot{proof.FND04-PARecCodes}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ArithCodes}\MGspot{proof.FND04-ArithCodes}%
+\paragraph{Recursion on codes.}
+For a recursion which reads results for smaller numbers, store in
+order the values for $0,\ldots,k-1$, compute the next value using
+that list and append it. Ordinary recursion on $k$ implements this
+procedure whenever the update is primitive recursive. $\PA$ proves
+the defining identities by induction on the length, since appending
+preserves earlier entries. In particular we can check well-formedness
+bottom up, returning failure on malformed nodes. We can compute the
+maximum variable index, occurrence and free occurrence of an index:
+a binary node takes the union of the free occurrences and a binder
+deletes its bound index. Finite sets here can be lists with repeated
+entries removed by the bounded earlier-occurrence test. With a fixed
+free index $i$ and a closed term $r$, substitution replaces variable
+$i$ by $r$, passes through each connective and function, and leaves
+the entire subtree under a binder of $i$ unchanged. Computing
+$\num n$ itself is iteration of the successor constructor.
+
+For substitution of an open term use a preliminary traversal.
+Above every position in the original tree retain the stack of
+old and new indices of enclosing binders. Assign the binder visited
+at position $j$ a fresh index $M+j+1$, where $M$ exceeds all indices
+of the inputs. A bound occurrence looks up the nearest match in
+the stack. A free occurrence is left alone. For an explicit
+primitive recursive time bound, use the list of pending enter and
+exit instructions of a depth-first traversal. At entry push the
+children in reverse order above an exit instruction, at exit combine
+the results. With maximal arity $k\ge2$ and starting code $c$ there
+are at most $1+k+\cdots+k^c$ occurrences, since codes decrease
+along paths. Twice this many steps suffice. Thus even a traversal
+with a changing stack is a bounded iteration. Free substitution
+after this renaming cannot capture a variable. One may keep the
+old names when the term is already free for substitution. We accept
+variants of a substitution differing by bound names, checked by
+comparing the trees with each bound variable represented by the
+distance to its binder and each free one by its original index.
+This is the same stack procedure. For closed terms we always use
+the unchanged binders when \emph{building} proofs.
+
+Here $k$ bounds the arities of the extra predicates as well.
+For the comparison use leaf codes $2j+1$ at binding distance $j$,
+starting at zero, and $2i$ at a free name $i$. The stack test and
+the pointer comparison agree by induction through the constructors.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PAInst}\MGspot{proof.FND04-PAInst}%
+The equations used internally follow from these algorithms, not
+from an internal satisfaction predicate. For example, if $U_i(c,n)$
+substitutes the numeral for $n$, the equations for a universal node
+are
+\[
+ U_i(\forall_j c,n)=
+ \begin{cases}
+     \forall_j c & j=i,\\
+     \forall_j U_i(c,n)&j\ne i .
+ \end{cases}
+\]
+Here a formula symbol in a code equation stands for its constructor.
+For well-formed input this is exactly the table update. $\PA$
+proves by strong induction on the code that $U$ preserves
+well-formedness and deletes the selected free occurrences.
+At a variable use the test of its index and closedness of a numeral,
+proved by induction on $n$. At any other nonbinding node take the
+child conclusions. At a binder apply the displayed two cases.
+The same induction shows commutation of substitutions of closed
+terms at different indices: the variable cases use closedness,
+and either binder may cancel the operation at its own index.
+For a fixed formula $A(\vec x)$ let $\subn_A(\vec n)$ be its code
+after these numeral substitutions. In particular the code of
+$A(\num{\vec n},S\num k)$ is
+$\subn_A(\vec n,k+1)$ identically in $\PA$.
+
+\paragraph{The checker.}
+A proof node carries its conclusion and a tag with data, again by
+nested pairs. The following list fixes the accepted tags. A node
+with a failed test receives bit $0$, and an accepted node receives
+bit $1$.
+\begin{enumerate}[leftmargin=*]
+\item A logical leaf gives its scheme and instantiating data. A
+propositional leaf can carry a propositional pattern and the list
+of formulas replacing its letters. Check the pattern by the finite
+truth table over its letters, then check that the replacement gives
+the conclusion. For universal instantiation and equality substitution
+the data give the open formula, index and terms. Use the substitution
+test above. For distribution check the absent free occurrence.
+Reflexivity checks two identical terms.
+\item A base leaf selects one of the seven closures. An induction
+leaf, when the presentation includes induction, gives the formula,
+its distinguished variable and the list of remaining free variables.
+Construct the displayed induction sentence and close its parameters
+in index order. Use the syntactically free successor substitution
+for the step. These tests require only the computations above.
+\item An additional-axiom leaf gives $e$ and checks that its
+conclusion $a$ is a sentence and $E(a,e)=1$, for the specified
+primitive recursive axiom tester $E$.
+\item A modus ponens node gives two accepted subtrees with conclusions
+$A\to B$ and $A$ and has conclusion $B$. A generalization node
+supplies the index and an accepted subtree and prefixes its
+conclusion by the declared quantifier.
+\end{enumerate}
+Read the choice of base and induction schemes as part of the
+presentation. Predicates with several arguments and tuple
+certificates use the same bounded checks. The bottom-up table
+gives a primitive recursive bit $V_T(p,a)$ checking the entire
+tree and the root conclusion $a$. Each valid proof from the
+enumeration can be decorated by choosing for each additional
+axiom an actual enumerating step. Erasing the data gives the
+converse. Duplicating previously used lines as needed turns a
+finite list proof into a tree, and listing subtrees before roots
+recovers a line proof.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ProofRep}\MGspot{proof.FND04-ProofRep}%
+Write $\Chk_T(p,a)$ for the $\Sigma_1$ bit-$1$ representative of
+$V_T$ constructed in \resref{FND04-C03-02} and
+\[
+         \Thm_T(a):=\exists p\,\Chk_T(p,a).
+\]
+For the internal uses take the presentation with the seven
+closures and induction enabled. In $\PA$ the bit and its arithmetic
+representative agree by the least-bound argument. The equations
+for the proof-table update then give, for the node constructor
+$M$ for modus ponens,
+\[
+ \Chk_T(p,\mathrm{imp}(a,b))\land\Chk_T(q,a)
+ \ \longrightarrow\ \Chk_T(M(b,p,q),b).
+\]
+Indeed the pair identities recover the two earlier entries of
+the table and exactly the two prescribed conclusion codes.
+Likewise prefixing a quantifier gives the generalization identity.
+For a fixed closed universal theorem with a fixed proof, attach
+a universal-instantiation leaf and apply modus ponens. The test
+of this new leaf is the equality of the computed replacement
+with $\subn_A$, just verified. Repeating gives a proof of the
+numeral instance with a code primitive recursive in the numerals.
+$\PA$ verifies the starting proof by its true numeral test and the
+new nodes by these identities. This verifies all fixed proof
+templates with varying numeral parameters that we use below.
+\end{proof}
+
+A representation fixes both the numerical checker and its graph.
+The internal argument uses the graph equations at variable inputs.
+In the model version these give the same constructor equations in
+every model of $\PA$. They imply the corresponding universally
+closed implications by the completeness argument above. Choosing a
+graph afresh by reference only to its values on standard numerals
+would not justify this step.
+
+
+\paragraph{Reading the proof tags.}
+The syntax for this check takes negation, implication and universal
+quantification as primitive. Falsity expands as the negation of
+$\forall x\,(x=x)$. A pattern has letter, negation and implication
+nodes. At a letter read its entry in the replacement table. At the
+other two nodes form the same connective on the filled children.
+The data tags in a proof, distinct from those for formula syntax,
+are as follows.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule Tag & Rule & Data following the tag\\\midrule
+0 & Tautology & Arity, pattern, replacement list\\
+1 & Instantiation & Variable, matrix, term, output\\
+2 & Distribution & Variable and the two formulas\\
+3 & Reflexivity & Term\\
+4 & Equality & Variable, matrix, two terms, two instances\\
+5 & Basic axiom & Sentence code\\
+6 & Induction & Variable, matrix, parameter list\\
+7 & Extra axiom & Certificate\\
+8 & Modus ponens & Implication proof, antecedent proof\\
+9 & Generalization & Variable and proof\\\bottomrule
+\end{tabular}
+\end{center}
+The containing node separately records the conclusion. Thus in
+any model of $\PA$ the extra-axiom leaf for a fixed sentence accepts
+a possibly variable certificate exactly when its axiom test gives
+one. The equations compare the actual bit graphs on these inputs.
+One common family of graphs is chosen for all finite signatures and
+presentations. In table computations involving both coordinates,
+the border at stage $j$ stores the row history of length $j+1$ and
+the column history of length $j$ as a pair, counting their common
+corner just once. Each read uses the appropriate projection and
+the earlier-entry identity, giving the two-table update by induction.
+
+
+\section{Sentences that refer to their own codes}
+
+\begin{result}{FND04-C03-04}{The diagonal lemma and the boundary of truth}\MGspot{result.FND04-Diagonal}\MGspot{proof.FND04-Diagonal}
+For every formula $B(v)$ with at most the displayed free variable
+there is a sentence $L$ with $\QQ\vdash L\leftrightarrow B(\bn L)$.
+No arithmetic formula defines truth in $\NN$ of all sentences of
+arithmetic. For each fixed bound on the number of quantifier blocks
+in a prenex sentence, truth on that class is arithmetically definable.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-04}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BoundedTruth}\MGspot{proof.FND04-BoundedTruth}%
+\begin{proof}
+Let $d(n)$ substitute the numeral for $n$ into the formula coded by
+$n$ at a fixed variable $x$, with default $0$ on bad codes.
+This is primitive recursive by \resref{FND04-C03-03}. Take its
+representative $D$ from \resref{FND04-C03-02}. Set
+\[
+ P(x):=\exists y\,(D(x,y)\land B(y)),\quad
+ m=\gn{P(x)},\quad L=P(\num m).
+\]
+Use fresh variable names in constructing $P$. Then
+$d(m)=\gn L$, and the uniqueness at input $\num m$ gives the
+equivalence in $\QQ$. If $B$ negates a putative truth predicate,
+evaluation in $\NN$ gives a contradiction, since the seven axioms
+hold there and each of the logical steps preserves truth under
+all assignments.
+
+For the positive assertion encode a finite assignment by a list
+of variable-value pairs, reading the last occurrence. Evaluation
+of quantifier-free formulas is primitive recursive by the
+bottom-up construction: variables read the assignment, arithmetic
+nodes compute their values and Boolean nodes apply their truth
+tables. Each quantifier block can be evaluated by a single
+number quantifier over codes of lists of exactly the required
+length. Use implication from validity of the list in a universal
+block and conjunction with validity in an existential block.
+Append the assigned variables in occurrence order, so a later
+binding of the same index overrides an earlier one. All actual
+tuples have codes. For a fixed number of blocks this produces a
+finite formula, using the arithmetic graphs for each effective
+test and update. Induction over the blocks from the matrix
+outwards proves correctness. Take the finite disjunction over
+the possible lengths and starting quantifiers, with the syntax
+test for each case. No uniform bound was given for arbitrary
+sentences, which is exactly where this construction stops.
+\end{proof}
+
+The matrix for this last evaluation has no quantifiers. It should
+be distinguished from an arithmetic bounded formula, in which
+bounded quantifiers are permitted.
+
+
+\begin{result}{FND04-C03-05}{Essential undecidability and the first incompleteness theorem}\MGspot{result.FND04-Undecidable}\MGspot{proof.FND04-Undecidable}
+A consistent extension $T$ of $\QQ$ cannot have a decidable theorem
+set. For an effectively presented such $T$, a particular arithmetic
+sentence $G$ is true in $\NN$ and unprovable in $T$. If $T$ is
+$\omega$-consistent, $T$ cannot prove $\neg G$ either.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-05}%
+\begin{proof}
+A decision program, halting with output $0$ or $1$, gives a
+numeralwise representative $P$ for its positive answers by
+\resref{FND04-C03-02}. Apply \resref{FND04-C03-04} to $\neg P$.
+If the resulting $L$ is provable, $P(\bn L)$ is provable already
+in $\QQ$, contradicting $L$. If unprovable, $\QQ$ proves
+$\neg P(\bn L)$ and hence $L$, also impossible. This argument
+regards theoremhood as a set of codes with the fixed syntax above.
+In particular a consistent effective extension cannot be complete,
+since searching for a proof of either sign would then decide each
+sentence. Universal closure decides the case of an open theorem.
+
+For the explicit sentence use the certified predicate of
+\resref{FND04-C03-03}. Obtain
+$G\leftrightarrow\neg\Thm_T(\bn G)$ in $\QQ$.
+A proof of $G$ with standard code $p$ would give
+$\QQ\vdash\Chk_T(\num p,\bn G)$, contradicting consistency.
+Thus there is no standard proof. This makes the right hand side
+true in $\NN$, and the equivalence in $\QQ$ then makes $G$ true
+there. For each standard $n$, $\QQ$ refutes
+$\Chk_T(\num n,\bn G)$. A proof of $\neg G$ would establish
+$\exists p\,\Chk_T(p,\bn G)$. This is excluded by
+$\omega$-consistency, which forbids a proved existential together
+with refutations of every standard instance of its matrix. The
+first half used no such extra hypothesis.
+\end{proof}
+
+It is enough that a putative decider halt on sentence codes, returning
+one for a theorem and any value other than one otherwise. Replace
+the output by its equality test against one, and reject invalid
+codes by the syntax check. For an open formula test its universal
+closure, using generalization and specialization. Equivalently a
+total computable characteristic function has a program whose
+bounded simulation is primitive recursive in the input, time
+bound and proposed output. A certificate is such a bound at which
+the simulation has returned that output. Determinism gives uniqueness,
+so \resref{FND04-C03-02} applies directly.
+
+
+\begin{result}{FND04-C03-06}{Rosser incompleteness}
+Every consistent extension of $\QQ$ with primitive recursive axiom
+certificates has a sentence neither provable nor refutable there.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-06}%
+\begin{proof}
+Let $N(x,y)$ numeralwise represent the function taking a sentence
+code to the code of its negation, with default $0$. Diagonalize by
+\resref{FND04-C03-04} on the formula
+\[
+ \forall p\bigl(\Chk_T(p,x)\to
+   \exists y\,(N(x,y)\land \exists q\le p\,\Chk_T(q,y))\bigr).
+\]
+The uniqueness clause of \resref{FND04-C03-02} gives in $\QQ$
+\[
+ R\ \leftrightarrow\
+ \forall p\bigl(\Chk_T(p,\bn R)\to
+                    \exists q\le p\,\Chk_T(q,\bn{\neg R})\bigr).
+\]
+If $p_0$ proves $R$, no number proves $\neg R$. In particular
+$\QQ$ refutes the finitely many negative-proof tests up to $p_0$
+and proves the positive test at $p_0$. Its finite initial-segment
+lemma therefore proves $\neg R$, impossible. If $q_0$ proves
+$\neg R$, there is no proof of $R$. In $\QQ$ split an arbitrary
+$p$ into one of the numerals below $q_0$ or a number of the form
+$S^{q_0}z$. Each of the former tests for a proof of $R$ is
+refuted. In the latter case $\num{q_0}\le p$ and the test for
+the negative proof at $\num{q_0}$ is proved. This proves the
+universal statement, hence $R$, again impossible. The unbounded
+quantifier was handled by a finite proof at a \emph{fixed} bound.
+\end{proof}
+
+\section{From individual proofs to a uniform arithmetical assertion}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CertificateRules}\MGspot{proof.FND04-CertificateRules}%
+Write $\Box_T A$ for the formula $\Thm_T(\bn A)$ when $A$ is a
+sentence. In particular $\Box_T\Box_T A$ refers to the code of
+the expanded arithmetic formula $\Thm_T(\bn A)$. We keep the
+checker, the graph defining it and the coding fixed throughout.
+In the remainder of the chapter $T$ includes $\PA$ by the base
+and induction tags in \resref{FND04-C03-03}. Extra predicate symbols
+and certified additional axioms are permitted. No correctness
+assumption about these axioms is used.
+
+\begin{result}{FND04-C03-07}{Formalized existential completeness and the derivability conditions}
+For every arithmetic $\Sigma_1$ formula $A(\vec x)$,
+\[
+ \PA\vdash\forall\vec x\,
+ \bigl(A(\vec x)\to\Thm_T(\subn_A(\vec x))\bigr).
+\]
+For all sentences $B,C$ of the language of $T$ we have
+\begin{align*}
+ T\vdash B&\quad\Longrightarrow\quad\PA\vdash\Box_T B,\\
+ \PA&\vdash\Box_T(B\to C)\to(\Box_T B\to\Box_T C),\\
+ \PA&\vdash\Box_T B\to\Box_T\Box_T B .
+\end{align*}
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-07}%
+\begin{proof}
+The first condition uses the fixed numeral code of a given finite
+proof. The second follows by existential quantification in the
+modus ponens identity of \resref{FND04-C03-03}. To prove the third
+we need to produce proofs on a variable input. We give the details
+of this operation.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-AtomicCertificates}\MGspot{proof.FND04-AtomicCertificates}%
+\paragraph{A calculus for building certificates.}
+For the next argument use the internal abbreviation
+\[
+ [A](\vec a):=\Thm_T(\subn_A(\vec a)).
+\]
+Thus $[A](\vec a)$ speaks about the numeral instance, whereas
+$A(\vec a)$ in an arithmetic implication speaks about the values
+themselves. If a fixed universal closure
+$A_1(\vec x)\to\cdots\to A_k(\vec x)\to B(\vec x)$ has a proof
+in $\PA$, then $\PA$ proves
+\[
+ [A_1](\vec a)\land\cdots\land[A_k](\vec a)\to[B](\vec a).
+ \tag{*}
+\]
+Indeed use its instantiated proof tree from
+\resref{FND04-C03-03}, then compose $k$ times with the supplied
+proofs. The template with $k=0$ is included. Variables not free
+in a particular formula can be omitted from its tuple. In
+particular $(*)$ applies at successor values, since the term
+$S\num n$ is literally $\num{n+1}$. It does not identify a sum
+of numerals with its evaluated numeral. The following argument
+provides the required equality proofs.
+
+\paragraph{Closed computations.}
+In $\PA$ we first show that for every $a,b$ there are checked
+proofs of the following two equalities of terms:
+\[
+ \num a+\num b=\num{a+b},\qquad
+ \num a\cdot\num b=\num{ab}.
+\]
+Formally the first assertion is
+$\forall a,b\,[x+y=z](a,b,a+b)$. Induct on $b$. The base is the
+addition axiom. In the step apply $(*)$ to
+$x+y=z\to x+Sy=Sz$, and use $a+Sb=S(a+b)$ in the metaarithmetic
+$\PA$ to identify the output code. For multiplication start with
+$x\cdot0=0$ and use
+\[
+ x\cdot y=z\to(z+x=w\to x\cdot Sy=w)
+\]
+with the already obtained sum certificate. For each fixed term $t$
+structural induction now gives
+$\PA\vdash\forall\vec a\,[t(\vec x)=z](\vec a,t(\vec a))$.
+For a variable or zero use reflexivity, for a successor use
+congruence, and at a binary operation use the two input equality
+certificates and the evaluated binary equality. These are fixed
+instances of $(*)$.
+
+We also need proofs distinguishing different numerals. $\PA$
+proves
+\[
+ \forall a,b\ (a\ne b\to[x\ne y](a,b)).
+\]
+Induct on $a$ with $b$ arbitrary. If either is zero and the other
+a successor use nonzeroness and symmetry. For two successors
+apply the induction hypothesis to the predecessors and $(*)$ to
+$x\ne y\to Sx\ne Sy$. Equal numerals use reflexivity. If $a\le b$,
+write $d+a=b$ and use the addition certificate and existential
+introduction to get $[x\le y](a,b)$. If $b<a$, write $Sd+b=a$.
+The sum certificate and the fixed arithmetic theorem
+$Sz+y=x\to\neg(x\le y)$ give the negative certificate, since
+$Sd$ is a numeral successor. Strict comparisons use the successor
+definition. Substitution of equals with the computed term values
+therefore proves both sign assertions for atomic formulas.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BoundedCertificates}\MGspot{proof.FND04-BoundedCertificates}%
+\paragraph{Bounded formulas.}
+For each fixed bounded arithmetic $D$ we prove, by external
+structural induction, the following two theorems \emph{in} $\PA$,
+with all free parameters universally closed:
+\[
+ D(\vec a)\to[D](\vec a),\qquad
+ \neg D(\vec a)\to[\neg D](\vec a).
+ \tag{**}
+\]
+At a Boolean operation use the finite truth table. Each row is a
+fixed propositional implication from the relevant signed inputs to
+the signed output and gives an instance of $(*)$. For example
+the false row of implication uses $P,\neg Q$ to give
+$\neg(P\to Q)$. For bounded quantification put
+\[
+ B(\vec x,y)=\forall u<y\,D(\vec x,u).
+\]
+Inside $\PA$ prove $B(\vec a,k)\to[B](\vec a,k)$ by induction
+on $k$. For $0$ use the fixed theorem $B(\vec x,0)$. For $Sk$ use
+the truth of $B(\vec a,k)$ and $D(\vec a,k)$, then the induction
+hypothesis and the positive assertion for $D$. Combine the
+certificates by $(*)$ for
+\[
+ B(\vec x,y)\to\bigl(D(\vec x,y)\to B(\vec x,Sy)\bigr).
+\]
+This is a fixed theorem by $u<Sy\to (u<y\lor u=y)$ in $\PA$.
+In the false case take $u<k$ with $\neg D(\vec a,u)$. The
+comparison certificate and the negative assertion for $D$ give
+$[\neg B](\vec a,k)$ by universal instantiation and propositional
+logic. If the bound is a term, transfer the result by the computed
+equality for that term. A non-strict bound uses the fixed
+equivalence with a strict successor bound. Bounded existentials
+use the corresponding negated universal, transporting both signs
+by the fixed logical equivalences. This completes $(**)$.
+In particular the proof at a variable bound uses induction on
+proof \emph{existence}, not a rule with arbitrarily many premises.
+
+\paragraph{The existential block.}
+If $A(\vec a)=\exists\vec u\,D(\vec a,\vec u)$ holds, choose the
+witnesses in the arithmetic argument. The positive half of $(**)$
+gives $[D](\vec a,\vec u)$. Apply $(*)$ to the fixed theorem
+$D(\vec x,\vec u)\to A(\vec x)$ and discharge the witnesses.
+This proves the stated uniform completeness. By construction
+$\Thm_T(\bn B)$ is itself a $\Sigma_1$ sentence of pure arithmetic,
+even when $B$ has extra predicate letters. Applying the result to
+this particular sentence gives exactly the third condition.
+\end{proof}
+
+Any duplicate-free list covering the free names can be used, since
+substitution at an absent name changes nothing and closed substitutions
+at distinct names commute. The inclusion of arithmetic into a larger
+signature preserves each original tag and thus the code by induction.
+This is why a fixed template can use extra predicate letters while
+the inductions on the checking computations remain arithmetic.
+
+
+An easy mistake here would be to apply the first condition to a
+proof whose code is still quantified over. Its input is an actual
+derivation in the metatheory. The bounded induction in $(**)$ is
+the step allowing the last implication to be proved uniformly.
+
+\begin{result}{FND04-C03-08}{Loeb's theorem and second incompleteness}
+For the preceding $T$ and its specified proof predicate, every
+sentence $A$ satisfies
+\[
+ T\vdash\Box_T(\Box_T A\to A)\to\Box_T A,\qquad
+ T\vdash\Box_T A\to A\quad\Longrightarrow\quad T\vdash A .
+\]
+If $T$ is consistent, $T\nvdash\mathrm{Con}_T$ for
+$\mathrm{Con}_T:=\neg\Box_T(0=S0)$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-C03-08}%
+\begin{proof}
+Suppress the subscript on the box. By \resref{FND04-C03-04}
+choose $L$ with $T\vdash L\leftrightarrow(\Box L\to A)$.
+All subsequent box manipulations are the three conditions of
+\resref{FND04-C03-07}. Internalize the forward implication and
+distribute twice to obtain in $T$
+\[
+ \Box L\to\Box(\Box L\to A),\qquad
+ \Box L\to(\Box\Box L\to\Box A).
+\]
+Positive introspection gives $\Box L\to\Box A$. Under the
+assumption $\Box A\to A$ this implies $\Box L\to A$, hence $L$
+by the reverse fixed-point implication. We have proved
+$T\vdash(\Box A\to A)\to L$. Internalizing this theorem and
+distributing once gives
+$\Box(\Box A\to A)\to\Box L$, which implies the asserted
+internal formula. If $\Box A\to A$ is actually a theorem, the
+first condition, this formula and two applications of modus ponens
+give $A$. Set $A$ to $0=S0$. Proving the indicated consistency
+statement would give $\Box A\to A$ and hence $A$, contrary to
+consistency because $\QQ$ proves $\neg A$.
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PresentationDependence}\MGspot{proof.FND04-PresentationDependence}%
+The consistency sentence here names this specific checker. Equality
+of external theorem sets alone gives no internal proof translation.
+
+\paragraph{Two presentations of the same theory.}
+Here is a concrete obstruction. Write $P$ for the displayed
+presentation of $\PA$, let $B$ abbreviate $0=S0$, and put
+$U=P+\neg\Box_P B$. Give this one extra axiom certificate zero.
+The standard model satisfies $P$ and by soundness no standard proof
+of $B$ in $P$ exists. Thus it also satisfies $U$.
+Let $S$ retain the base and induction tags of $P$ and allow $B$
+as an additional axiom precisely on presentation of a checked
+$U$-proof of $B$. The extra test is primitive recursive by
+\resref{FND04-C03-03}. Since $U$ is consistent, there is no such
+standard certificate. Consequently $S$ and $P$ have exactly the
+same theorems.
+
+Keep the same graph construction for the checkers. In $\PA$ one has
+$\Box_U B\to\Box_S B$. In fact from a code $e$ accepted by the
+$U$-checker at $B$ build the single additional-axiom leaf for $S$
+with certificate $e$. The leaf equation tests precisely that same
+bit at $B$. If $P$ proved $\Box_S B\to\Box_P B$, then $U$ would
+prove $\neg\Box_U B$ using its one additional axiom. This contradicts
+\resref{FND04-C03-08} applied to $U$. The implication therefore
+cannot be proved in either $P$ or $S$. Even an internal theorem
+$\forall p\,(\Chk_S(p,\gn B)\to\Thm_P(\gn B))$, with the displayed
+codes written as numerals, would imply that forbidden implication
+by existential elimination. A purported uniform translation valid
+at all conclusion codes fails already at this one.
+
+\endgroup

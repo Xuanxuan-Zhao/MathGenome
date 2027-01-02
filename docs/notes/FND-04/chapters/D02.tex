@@ -1,0 +1,929 @@
+\chapter{The induction ordinal of arithmetic}
+\begingroup
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\PAX}{\mathsf{PA}[X]}
+\newcommand{\ACAz}{\mathsf{ACA}_0}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\OOt}{\mathcal O}
+\newcommand{\wl}{\mathbin{\triangleleft}}
+\newcommand{\wle}{\mathbin{\unlhd}}
+\newcommand{\pwr}{\mathsf w}
+\newcommand{\ti}{\mathsf{TI}}
+\newcommand{\pg}{\mathsf{Prog}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\dual}[1]{\overline{#1}}
+\newcommand{\drv}[2]{\vdash^{#1}_{#2}}
+\newcommand{\htp}{\operatorname{pos}}
+\newcommand{\cons}{\mathsf{node}}
+
+\section{An ordinal measured by induction}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-InductionOrders}\MGspot{proof.FND04-InductionOrders}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-PredicateSub}\MGspot{proof.FND04-PredicateSub}%
+Let $\PAX$ be first-order Peano arithmetic with an additional
+uninterpreted unary predicate $X$ and induction for \emph{all}
+formulas of this expanded language. A presentation $R=(D,<_{R})$
+uses arithmetic formulas without $X$, with any fixed numerical
+parameters replaced by their numerals. Externally $<_{R}$ must be
+a strict well-order on the subset of $\NN$ defined by $D$. We
+write, with all restricted quantifiers expanded by $D$,
+\begin{align*}
+ \pg_R(Y)&:=\forall n\in D\
+   \bigl((\forall m\in D\,(m<_{R}n\to Y(m)))\to Y(n)\bigr),\\
+ \ti_R(Y)&:=\pg_R(Y)\to\forall n\in D\,Y(n).
+\end{align*}
+Here $Y$ stands for a formula with a distinguished argument.
+Additional parameters are allowed with universal closure. We
+measure strength by
+\[
+ \sup\{\,\operatorname{otp}(R):
+     R\text{ is such a presentation and }\PAX\vdash\ti_R(X)\,\}.
+\]
+The predicate $X$ gives a single test for all formula instances.
+A proof can be transformed by replacing occurrences of $X(t)$
+by a formula at $t$, with fresh parameter names and bound names.
+Each logical scheme is preserved by capture-free substitution,
+each arithmetic axiom stays fixed and each induction instance
+becomes an allowed induction instance. Renaming generalization
+variables away from the new parameters preserves that rule.
+
+Leave occurrences of $X$ in the inserted formula untouched.
+Even intuitionistically the predecessor conditions using
+$(E\land R)\to B$ and $E\to(R\to B)$ are interchangeable.
+In one direction assume $E,R$, pair them and apply the first arrow,
+then discharge twice. Conversely project both assumptions from a
+pair and apply the second arrow. Generalize at a fresh predecessor.
+Given either induction implication and progressivity in the other
+convention, convert the predecessor hypothesis at an arbitrary
+point and apply that progressivity. This gives progressivity in
+the first convention and hence the same conclusion. Instantiate
+any outer parameter block at fresh names and generalize again.
+No order assumptions are needed for these two deductions.
+
+
+The lower bound is a calculation in a primitive recursive order.
+The upper bound takes a finite arithmetic derivation, expands its
+number quantifiers, and counts the height left after removing cuts.
+The last inference will then constrain the order being analyzed.
+
+\section{Terms and their elementary arithmetic}
+
+\begin{result}{FND04-D02-01}{Effective Cantor terms below epsilon zero}\MGspot{result.FND04-CantorEmbedding}\MGspot{proof.FND04-CantorEmbedding}\MGspot{result.FND04-CantorSurjection}\MGspot{proof.FND04-CantorSurjection}\MGspot{result.FND04-CantorCodes}\MGspot{proof.FND04-CantorCodes}
+The recursively formed nonincreasing lists of Cantor exponents,
+ordered lexicographically, have primitive recursive codes and
+comparison and order type $\varepsilon_0$. $\PA$ verifies their
+finite ordering, addition, interval decomposition and size
+properties below without assuming their well-foundedness.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-01}%
+\begin{proof}
+Denote the set of codes by $\OOt$. The empty list $0$ is a term.
+For nonempty lists require
+\[
+   a=[a_0,\ldots,a_{l-1}],\qquad
+   a_i\in\OOt,\qquad a_{i+1}\wle a_i .
+\]
+Compare by the first different entry, a proper prefix coming first.
+Write $\wl$ for this comparison and $\wle$ for its reflexive
+closure. Put $\pwr(a)=[a]$ and $1=\pwr(0)$. In displays with
+terms we distinguish numeric indices $i,k,l$ from terms $a,b,c$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CantorCompare}\MGspot{proof.FND04-CantorCompare}%
+\paragraph{Codes and the internal comparison.}
+Code a cons cell by the pairing of \resref{FND04-C03-01}, putting
+the head in the first slot and the tail in the second. Codes
+outside the range of a cell and different from $0$ are rejected.
+The two children of a cell are smaller in \emph{natural-number}
+order. For comparison forget sortedness temporarily and tabulate,
+up to each numerical bound $n$, the comparison of all pairs of
+structurally valid codes $\le n$. At a new pair with maximum $n$
+compare two nonempty heads from the previous table and, if equal,
+read the tail comparison there. For zero versus a cell use the
+prefix convention. At the same stage certify sortedness if head
+and tail are terms and either the tail is empty or its head is at
+most the given head. This uses only entries at smaller bounds.
+A finite table is a list of rows, and one can extend it by a new
+row and column by bounded loops. Induction on the bound proves
+stability of the entries, since the earlier entries used by the
+update have already stabilized. The graphs and these recursions
+are available in $\PA$ by \resref{FND04-C03-01}.
+
+For total tables use zero projections on failed decoding.
+At every nonzero code take one plus the tail length, and compare
+zero as strictly below every nonzero code. For two nonzero codes
+use the strict head test or, on numerically equal heads, the strict
+tail test, even on failed decodings. Test successful decoding
+separately for validity. Thus every recursive lookup reduces the
+relevant numerical maximum. Induction gives stable entries on the
+whole square, all tests returning bits. Peeling off cells proves
+length and lexicographic comparison for lists of arbitrary numbers
+by induction on combined length. Peeling off valid cells gives
+exactly sorted lists of terms. Projections recover the unique list,
+with reads past its end returning zero.
+
+Write comparison bits at paired indices and validity bits separately
+at their own indices, through the code of $(n,n)$ and through $n$
+respectively, padding unused places by zero. Pairing increases in
+each argument. The access equations of \resref{FND04-C03-01} and
+stability thus recover the bits on the square and line in $\PA$.
+For any graphs representing these functions in the standard model,
+setting output to $1$ defines the domain and comparison, using
+input names $1$ and $1,2$ respectively.
+
+
+Induction on the maximum numerical code in a comparison proves
+trichotomy and equality only for identical codes. Indeed the head
+comparison decides the unequal case, and equal heads leave the
+tail comparison. For transitivity use the same induction on three
+codes. A zero first term is immediate. Among three nonempty terms
+with the first at most the second and the second at most the
+third, the three heads are ordered by the induction hypothesis.
+Strict increase anywhere decides the result. Equality throughout
+reduces to the three tails. This also proves that the recursive
+test agrees with the first-difference test by removing equal
+heads. All reasoning through lists below is bounded inspection or
+ordinary induction on their lengths. For example the length is
+computed by following the tail for at most the numerical code
+many steps.
+
+Every nonempty term $a=[e]^\frown t$ strictly exceeds
+both $e$ and $t$ in $\wl$. To see $e\wl a$ induct on the code of
+$a$. If $e$ is nonempty its head is strictly below $e$ by the
+induction hypothesis on $e$, and the first entry decides. If
+$e=0$ use the prefix convention. To see $t\wl a$, skip the
+initial copies of $e$ in $t$. Either $t$ ends first or its first
+smaller entry faces another $e$ in $a$. This strict comparison
+will be important for the tree application.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CantorAdd}\MGspot{proof.FND04-CantorAdd}%
+\paragraph{Addition and an interval.}
+Define $b+0=b$. For nonempty $d$ with first entry $e$ truncate
+$b$ just before the first entry strictly below $e$ and append $d$.
+The resulting list is sorted. All operations are primitive
+recursive: scan the list up to its length, record the retained
+prefix and prepend its entries in reverse order to the new suffix.
+The empty term is a two-sided identity. Associativity is a
+two-case calculation. For $d,f$ nonempty let $e,h$ be their first
+entries. If $h$ exceeds $e$, adding $f$ to $b+d$ deletes all of
+$d$ and the remaining entries of $b$ below $h$. Adding $d+f=f$
+to $b$ has the same effect. If $h\wle e$, the retained prefix of
+$b$ survives, and the truncation acts on $d$ exactly as in $d+f$.
+Zero summands need no truncation.
+
+Extend addition to arbitrary codes keeping both zero identities.
+For two nonzero codes return the second if the first head tests
+strictly below the second head. Otherwise prepend the first head
+to the sum of the first tail and the second code. The first input
+decreases numerically in the only recursive call. Thus the cut and
+retention equations on cells hold without sorting hypotheses.
+Likewise the list of copies starts at zero and prepends the given
+number at each successor, even if it does not code a term.
+
+
+For fixed $b$ this addition is strictly increasing in the right
+argument. For two nonempty summands with equal first entries the
+same prefix is kept. For first entries $e\wl h$ the prefix for
+$h$ is shorter or equal. Immediately after it, the result for
+$e$ has an entry below $h$, while the result for $h$ has $h$.
+Comparing $b$ with $b+d$ for $d\ne0$ uses the same test or the
+proper prefix test. In particular
+\[
+  b\wle c\wl b+\pwr(a)
+   \quad\Longrightarrow\quad
+  c=b+d\ \text{ for a term }d\wl\pwr(a).
+  \tag{1}
+\]
+Indeed let $P$ be the prefix of $b$ with entries at least $a$.
+Then $b=P^\frown T$ and $b+\pwr(a)=P^\frown[a]$. Any intermediate
+$c$ must retain $P$, or its first difference with $P$ would
+place it outside the interval. Its remaining suffix $U$ has all
+entries strictly below $a$ and $T\wle U$. If $T$ is a prefix of
+$U$, use the remaining suffix as $d$. Otherwise take $d$ to start
+at the first difference in $U$. Its leading entry is larger than
+the corresponding entry in $T$ and no larger than each entry in
+the common prefix. Thus the truncation rule gives exactly $c$.
+
+A nonempty $d\wl\pwr(a)$ with head $e$ has $e\wl a$ and
+\[
+        d\wl \pwr(e)\cdot(l+1),\qquad l=\operatorname{length}(d).
+        \tag{2}
+\]
+Here the right multiple is the list of $l+1$ copies of $e$,
+by induction on the number of copies using addition. Compare at
+the first smaller entry or the end of $d$. This proves all these
+finite laws inside $\PA$. No descent through $\wl$ has been used.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-CantorType}\MGspot{proof.FND04-CantorType}%
+\paragraph{External order type.}
+Now use transfinite induction, ordinal arithmetic with Cantor normal
+form, and the fixed-point construction for normal functions from
+\emph{Axiomatic Set Theory}, FND02-C02-02, FND02-C02-03 and
+FND02-C02-04 respectively. Let
+\[
+   \theta_0=1,\qquad \theta_{k+1}=\omega^{\theta_k},\qquad
+   \varepsilon_0=\sup_{k<\omega}\theta_k .
+\]
+Continuity gives the fixed point, and induction bounds every
+$\theta_k$ by every positive fixed point. Interpret a list as
+the ordinal sum of $\omega$ raised to its interpreted entries,
+with empty sum zero. At each finite node this sum is below
+$\varepsilon_0$: for a nonempty list with leading exponent
+$\gamma$ its value is below $\omega^{\gamma+1}$, and
+$\gamma+1<\varepsilon_0$ by the induction on nodes and the limit
+property. The comparison agrees with ordinal comparison.
+After a common prefix, a suffix led by $\gamma$ is smaller than
+a suffix led by a larger exponent by the same bound. Addition
+of the common prefix is strictly increasing in the remaining
+argument. Equal lists give equal sums and the prefix case follows
+by positivity of nonempty sums. This verifies order preservation
+recursively, since all exponent comparisons involve smaller codes.
+
+For surjectivity induct on $\xi<\varepsilon_0$. At $\xi>0$ each
+exponent $\gamma$ in its Cantor normal form is below $\xi$:
+transfinite induction gives $\gamma\le\omega^\gamma$ by strict
+increase and continuity, equality is excluded below the first
+fixed point, and $\omega^\gamma\le\xi$. Use the induction
+hypothesis on these exponents and repeat each according to its
+finite coefficient. Uniqueness of the normal form and comparison
+give the claimed order type.
+\end{proof}
+
+\section{Why every fixed initial segment works}
+
+For a term $a$ write $Y{<}a$ for
+$\forall c\in\OOt\,(c\wl a\to Y(c))$. Write $\pg(Y)$ for
+progressivity on all terms, and $\ti_{<a}(Y)$ for induction on
+the proper segment below $a$. All variables in a comparison of
+terms in the next proof are restricted to $\OOt$.
+
+\begin{result}{FND04-D02-02}{Internal induction on every fixed proper segment}\MGspot{result.FND04-ProgressLift}\MGspot{proof.FND04-ProgressLift}
+For each standard term $a$ and every formula $Y$ of the language
+of $\PAX$, with parameters, $\PAX\vdash\ti_{<a}(Y)$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-02}%
+\begin{proof}
+For a fixed formula $Y$ form another formula
+\[
+ JY(a):=\forall b\ \bigl((Y{<}b)\to(Y{<}(b+\pwr(a)))\bigr).
+\]
+We claim $\PAX$ proves $\pg(Y)\to\pg(JY)$. Work within
+$\PAX$, using \resref{FND04-D02-01}. Suppose $Y$ progressive,
+$JY(e)$ for every $e\wl a$, and $Y{<}b$. To show $Y(c)$ for all
+$c\wl b+\pwr(a)$, the only new cases are $b\wle c$. By (1)
+write $c=b+d$. If $d=0$ use progressivity at $b$. Otherwise
+take the head $e\wl a$ of $d$. Ordinary induction on the number
+$k$ gives
+\[
+       Y{<}\bigl(b+\pwr(e)\cdot k\bigr)
+\]
+for every $k$: the base is the given segment and the step applies
+$JY(e)$ there, using associativity. Bound (2) and strict increase
+on the right now give $Y(c)$. This proves the claim including
+the case $a=0$.
+
+For any fixed term $a$, suppose as a metatheoretic hypothesis that
+$\PAX$ proves segment induction below $a$ for every formula.
+Given $\pg(Y)$, apply that hypothesis to the particular formula
+$JY$. The claim gives $JY(e)$ for each $e\wl a$, so progressivity
+of $JY$ gives $JY(a)$ itself. Taking $b=0$ gives $Y{<}\pwr(a)$.
+This proves the step with globally progressive $Y$. To start from
+progressivity only on the required segment below $s$, use the
+formula $Z(c):=(c\wl s\to Y(c))$. It is progressive globally:
+when $c\wl s$ all predecessors are in the segment by transitivity,
+and outside the segment the implication is true. The conclusion
+for $Z$ below $s$ gives exactly the desired one for $Y$.
+
+Induction below $1$ uses only the empty term. The metatheoretic
+step just proved gives all fixed finite towers of $\pwr$ over $1$.
+Each standard $a$ lies below some such tower by the order-type
+calculation. The particular comparison is provable by evaluating
+its finite code in $\PA$. Apply the result for the tower to $Z$
+with $s=a$ and restrict, obtaining the theorem. The number of
+iterations of $J$ depends on the chosen tower. This construction
+has not proved a single induction assertion for the entire order.
+\end{proof}
+
+\section{A calculus with number instances as premises}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaAlpha}\MGspot{proof.FND04-OmegaAlpha}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaNamedSub}\MGspot{proof.FND04-OmegaNamedSub}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaStructural}\MGspot{proof.FND04-OmegaStructural}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaCalc}\MGspot{proof.FND04-OmegaCalc}%
+Work externally in ordinary classical mathematics. A sequent is
+a finite set of closed formulas read as a disjunction. Put formulas
+in negation normal form, interpreting $\to$ as negation of the
+antecedent joined to the consequent by disjunction. Write
+$\dual A$ for the De Morgan dual, exchanging the two signs of a
+literal, $\land$ with $\lor$, and $\forall$ with $\exists$.
+We identify bound-name variants and reduce every closed arithmetic
+subterm to its numeral, including closed subterms below binders.
+Substituting a closed term and then reducing has the same effect
+as substituting its value and reducing. This follows by induction
+on the term and then the formula, since any newly closed term is
+evaluated by its operation on the same values. A predicate literal
+is therefore $Xn$ or $\neg Xn$, with $n$ standing for its numeral.
+A closed arithmetic literal has a determined truth value.
+
+At depth $d$ allow an environment $\rho$ taking names to numerals
+or terms still containing indices below $d$. Evaluate an operation
+just when all its arguments are numerical. Under a binder send its
+name to index zero and raise older indices by one.
+A bound occurrence is determined by its nearest binding position
+and a free occurrence by its name, so syntax induction gives
+identical normal forms for bound-name variants.
+
+Writing $N_\rho$ for this normalization, we have
+\[
+ N_\rho(A[t/x])=N_{\rho[x\mapsto N_\rho(t)]}(A).
+\]
+For variables this is the update rule and for operations both sides
+evaluate the same normalized arguments. At a quantifier rename its
+binder fresh for $x,t$. The extended environment then evaluates $t$
+to its old value with indices raised, by term induction, exactly the
+update on the other side. Connectives commute with the translation.
+Index substitution fixes the newest index under a binder and raises
+the other images. The same induction gives the instance obtained
+by first binding $x$ and then replacing index zero with the value
+of $t$. Numerical environments give ordinary term values.
+
+
+The rank of a literal is zero. A compound formula has rank one plus
+the maximum rank of its immediate formulas, ignoring the size of
+terms. Regard $\forall x A(x)$ as a conjunction indexed by
+$n\in\NN$ with components $A(n)$, and $\exists x A(x)$ as the
+corresponding disjunction. Binary connectives use indices $0,1$.
+Write $\drv{\alpha}{r}\Gamma$ for a derivation with ordinal bound
+$\alpha$ and cuts of rank \emph{strictly} below the natural number
+$r$. Every premise must have bound strictly below the bound of
+the conclusion. Initial sequents are those containing a true
+arithmetic literal or a pair $Xn,\neg Xn$. They have bound zero
+or any larger bound. The rules, with $\Gamma,A$ denoting union, are
+\[
+ \frac{(\Gamma,C,C_i)_{i\in I}}{\Gamma,C}
+       \ C=\bigwedge_{i\in I} C_i,\qquad
+ \frac{\Gamma,C,C_j}{\Gamma,C}
+       \ C=\bigvee_{i\in I} C_i\quad(j\in I),\qquad
+ \frac{\Gamma,A\qquad\Gamma,\dual A}{\Gamma}\ \mathrm{cut}.
+\]
+Retaining the principal formula in the premises allows repeated
+use. This is a recursive definition on the bound. A family of
+premises can be combined at the supremum of the successor bounds.
+Enlarging the end sequent, the height bound or the allowed cut rank
+preserves derivability. For the first assertion add the formulas at
+each node, using induction on the old bound. For the others the
+same tree suffices. These observations also apply to the additional
+rule introduced below.
+
+Induction on formulas shows that duality is involutive and commutes
+with index substitution. Neither operation changes rank, and rank
+of a translation is independent of depth and environment. Dual
+components have the same indices and each component has smaller
+rank than its parent. The supremum of successor bounds is the least
+common strict bound, also for the empty family. A tree built without
+the additional rule remains available when it is enabled.
+
+
+\begin{result}{FND04-D02-03}{Embedding arithmetic with a free predicate}
+For every proof in $\PAX$ there are a finite $r$ and an ordinal
+$\alpha<\varepsilon_0$, independent of the numbers assigned to
+free variables, such that every closed numeral instance of its
+conclusion has a derivation with bounds $\alpha,r$ in this calculus.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-03}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaBasic}\MGspot{proof.FND04-OmegaBasic}%
+\begin{proof}
+Use the Hilbert system specified in \resref{FND04-C03-03} with
+the seven axioms, the expanded induction scheme and no additional
+axioms. We first record three elementary constructions.
+
+\begin{enumerate}[leftmargin=*]
+\item A true arithmetic sentence without $X$ has a cut-free
+derivation at height at most its rank. For a conjunction all
+components are true, and for a disjunction choose a true component.
+Induct on rank using weakening. This argument uses external
+arithmetic truth to produce a tree, with no assertion that such
+trees are effectively selected.
+\item $\Gamma,A,\dual A$ has a cut-free derivation at height at
+most twice the rank of $A$. The literal case is initial. For
+conjunctive $A$ take each component $A_i$ and use the induction
+hypothesis with the complementary component of $\dual A$.
+Introduce the disjunction $\dual A$, then the conjunction $A$.
+For disjunctive $A$ exchange the two signs.
+\item When adjoining a finite disjunction to a sequent already
+proved with its disjuncts as separate members, weaken by the
+disjunction, then use the disjunction rule once for each member
+to remove it. A member also occurring as context can be left
+there. In particular proofs of $\Gamma,A,B$ yield proofs of
+$\Gamma,A\lor B$ with at most two extra steps.
+\end{enumerate}
+
+Item 3 works for any finite list of components of a number-indexed
+disjunction. Weaken by the disjunction and remove each listed
+occurrence by its own index, retaining duplicates still needed in
+the context. A list of length $k$ costs at most $k$ levels, including
+zero for the empty list.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaLogical}\MGspot{proof.FND04-OmegaLogical}%
+\paragraph{Logical axioms.}
+For a propositional tautology with substituted formulas $B_i$,
+fix a valuation of its propositional letters. Adjoin the context
+containing $\dual{B_i}$ for each true letter and $B_i$ for each
+false one. In this context obtain the signed version of each
+subformula agreeing with its value by induction, starting with
+item 2. In negation normal form a true conjunction requires both
+components, a true disjunction one. The dual of a false formula
+uses precisely the opposite rule. This proves the tautology in
+each such context. Cut on the $B_i$ one letter at a time between
+contexts differing just at that letter, eliminating all the
+additional signs. The number of steps and the ranks depend only
+on the axiom instance before numeral substitution.
+
+Universal instantiation uses the identity sequent for $A(n)$,
+where $n$ is the value of the term, to derive
+$\exists x\,\dual{A(x)},A(n)$ and hence the implication. For
+distribution derive
+\[
+ \exists x\,(A\land\dual{B(x)}),\ \dual A,\ \forall x B(x).
+\]
+For each $n$ the identity sequents for $A$ and $B(n)$ give
+$A\land\dual{B(n)}$ in the context $\dual A,B(n)$. Introduce
+the existential with $n$, then the universal, since $A$ does
+not contain $x$ free. Use item 3 to pack the result as the axiom.
+Reflexivity is initial. For substitution of equals, unequal
+numerical values make the negative equality initial. Equal values
+give the identity sequent for the same normalized formula on the
+two sides of the substitution. Pack the disjuncts as before.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaInduction}\MGspot{proof.FND04-OmegaInduction}%
+\paragraph{Arithmetic axioms and induction.}
+The seven arithmetic sentences are true, so item 1 applies.
+For an induction formula $A$ assign its parameters arbitrary
+numerals and put
+\[
+   \Gamma=\{\dual{A(0)},\ \exists i\,(A(i)\land\dual{A(Si)})\}.
+\]
+We can derive $\Gamma,A(n)$ with a finite height for each $n$
+and a common cut-rank bound. The base is item 2. For the step,
+derive
+$\Gamma,\dual{A(n)},A(n+1)$ by introducing the existential in
+$\Gamma$ with witness $n$. Its conjunction is available by
+the identity sequents for $A(n)$ and $A(n+1)$ in the indicated
+context. Cut against the preceding derivation on $A(n)$. Its
+rank is independent of $n$. Thus at bound $\omega$ we may infer
+$\Gamma,\forall n A(n)$. Packing the disjuncts and universally
+closing the parameters adds finitely many levels. In particular
+a quantifier in $A$ costs no additional cut rank when the induction
+step is iterated.
+
+For rank $d$ use cut bound $d+1$ and height $2d+2+n$ at instance $n$.
+The step sequent before cutting costs at most $2d+2$ by identity,
+conjunction and existential introduction, so each cut adds just
+one to the running bound. Above $\omega$ two binary packings cost
+at most four levels and closing any list of $k$ variables costs
+at most another $k$.
+
+
+\paragraph{Rules.}
+Generalization is the number-indexed conjunction rule on the
+family of instances. For modus ponens with premises $A\to B,A$,
+derive $\dual{(A\to B)},\dual A,B$ by conjunction from the
+identity sequents, then cut on $A\to B$ and on $A$. Choose any
+common numerical assignment extending the conclusion assignment,
+using zero for extra variables. Uniform bounds for the premises
+give a uniform bound for these two cuts. There are finitely many
+proof nodes. Taking finite maxima and adding finitely many levels
+above $\omega$ keeps every resulting bound below $\varepsilon_0$
+by \resref{FND04-D02-01}. The ranks throughout have a common
+finite bound, increased by one where needed for the strict
+cut convention.
+
+With or without the extra rule below, if both premises of modus
+ponens have bound $\alpha$ and the implication has rank below $r$,
+the auxiliary conjunction has finite height and the antecedent
+has smaller rank. The two cuts therefore suffice at the same cut
+bound $r$ and height $\max(\omega,\alpha)+2$.
+
+\end{proof}
+
+\section{Adding a progression rule and removing cuts}
+
+For a binary relation $\prec$ on $\NN$ allow the extra rule
+\[
+       \frac{(\Gamma,Xn,Xm)_{m\prec n}}{\Gamma,Xn}
+          \quad(\mathrm P).
+\]
+A point with no predecessors gives a rule with no premises.
+For a restricted domain we may restrict this rule to $n\in D$,
+taking predecessors in $D$. The sole new principal formula is a
+\emph{positive} atom. In particular the rule will never introduce
+a negative atom at a cut.
+
+\begin{result}{FND04-D02-04}{Rank reduction with a progression rule}
+For this extended calculus,
+\[
+       \drv{\alpha}{r+1}\Gamma\quad\Longrightarrow\quad
+       \drv{\omega^\alpha}{r}\Gamma .
+\]
+Thus every finite cut rank can be eliminated below
+$\varepsilon_0$ if the initial bound is below $\varepsilon_0$.
+The resulting bound is uniform in the relation and the end sequent.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-04}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaInvert}\MGspot{proof.FND04-OmegaInvert}%
+\begin{proof}
+All inductions on ordinal bounds here use FND02-C02-02 of
+\emph{Axiomatic Set Theory}. We give the reduction in an order
+that avoids commuting both sides of a cut at once.
+
+\paragraph{Inversion.}
+If $\drv{\alpha}{r}\Gamma,C$ with $C=\bigwedge_i C_i$, then
+$\drv{\alpha}{r}\Gamma,C_j$ for each $j$. When $C\in\Gamma$
+this is weakening. Otherwise replace $C$ by $C_j$ by induction
+on $\alpha$. A literal initial sequent remains initial. At a
+last introduction of $C$ use its $j$th premise and perform the
+replacement there, where $C_j$ already occurs. At any other
+last inference perform it on each premise and restore any
+auxiliary occurrence of $C$ needed there by weakening. The
+principal member, if any, is still in $\Gamma$, so the same
+inference works. This includes cuts and $(\mathrm P)$.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaCut}\MGspot{proof.FND04-OmegaCut}%
+\paragraph{Reduction of a cut of rank $r$.}
+Orient its two sides so that $C$ is disjunctive, a false
+arithmetic literal or a negative predicate literal. One of $C$
+and $\dual C$ has the required form. If the rank is $r$, we show
+\[
+ \drv{\alpha}{r}\Gamma,C,\qquad
+ \drv{\beta}{r}\Gamma,\dual C
+ \qquad\Longrightarrow\qquad
+ \drv{\beta+\alpha}{r}\Gamma .
+ \tag{3}
+\]
+Induct on $\alpha$, allowing arbitrary common context and second
+bound. If either designated cut member belongs to $\Gamma$, the
+corresponding derivation already suffices. If the first tree is
+initial, either $\Gamma$ is initial or the designated negative
+literal was paired with its positive dual in $\Gamma$. The latter
+case was just covered. A false arithmetic literal cannot be the
+true literal of an initial sequent.
+
+If the last inference is not on $C$, apply the induction hypothesis
+to its premises, weakening the second tree with the appropriate
+auxiliary formulas in each case. The resulting bounds
+$\beta+\alpha_i$ are strictly smaller than $\beta+\alpha$ since
+$\alpha_i<\alpha$. Repeat the inference, also when it is a cut
+of rank below $r$ or the progression rule. The case of an empty
+family of premises is immediate.
+
+If the inference is on $C$, by the orientation it must be a
+disjunction rule, with premise $\Gamma,C,C_j$ at $\alpha'<\alpha$.
+The induction hypothesis gives $\Gamma,C_j$ at $\beta+\alpha'$.
+Inversion on the second tree gives $\Gamma,\dual{C_j}$ at
+$\beta$. Cut on $C_j$, whose rank is strictly below $r$.
+Both bounds are strictly below $\beta+\alpha$, since here
+$\alpha>0$. This proves (3). In particular if the cut is on
+$Xn$ the induction is on the \emph{negative} side. No truth
+assignment to $X$ and no inversion of $(\mathrm P)$ is needed.
+
+\paragraph{One rank down.}
+Induct on the old bound $\alpha$. After transforming the premises
+their bounds are at most $\omega^{\alpha_i}<\omega^\alpha$.
+Repeat the last inference unless it is a cut of rank exactly $r$.
+For such a cut apply (3) in the indicated orientation. The sum
+of the two new bounds is still below $\omega^\alpha$: by Cantor
+normal form both leading exponents are below $\alpha$, and the
+sum is bounded by two copies of the larger power when the two
+bounds are the displayed powers. There is no cut when $\alpha=0$.
+This proves the promised step. Finite iteration stays below the
+fixed point by \resref{FND04-D02-01}.
+\end{proof}
+
+\section{Reading a bound off the last rule}
+
+\begin{result}{FND04-D02-05}{Boundedness and the exact induction ordinal}
+The supremum of the order types of arithmetical well-order
+presentations $R$ with $\PAX\vdash\ti_R(X)$ is exactly
+$\varepsilon_0$. Each such order type is strictly smaller than
+$\varepsilon_0$. In particular $\PAX$ does not prove induction for
+$X$ on the entire order of Cantor terms.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-05}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaSingleton}\MGspot{proof.FND04-OmegaSingleton}%
+\begin{proof}
+Let $R$ be such a well-order on $D$. In the extended calculus take
+$(\mathrm P)$ on $D$ with predecessors according to $<_{R}$.
+There is a derivation of $\pg_R(X)$ of uniformly bounded finite
+height without cuts. In negation normal form its $n$th component
+is the disjunction of
+\[
+ \dual{D(n)},\qquad
+ E(n):=\exists m\,(D(m)\land m<_{R}n\land\neg Xm),\qquad Xn.
+\]
+If $n\notin D$, the first disjunct has a proof by arithmetic
+truth as in \resref{FND04-D02-03}. If $n\in D$, use $(\mathrm P)$
+in context $\dual{D(n)},E(n)$. At each predecessor $m$ the true
+arithmetic formulas $D(m),m<_{R}n$ have bounded-height proofs,
+and $\neg Xm$ is available by the identity sequent in context
+$Xm$. Introduce the conjunction and the existential. This gives
+precisely the premise with both $Xn$ and $Xm$. Pack the
+disjunctions and use the universal rule. The bound depends only
+on the two arithmetic formulas.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-OmegaPosition}\MGspot{proof.FND04-OmegaPosition}%
+Write $U=\forall n\,(D(n)\to Xn)$. The given finite proof embeds
+as a proof of $\pg_R(X)\to U$ by \resref{FND04-D02-03}. Its
+modus ponens construction with the preceding proof gives $U$.
+For each $n\in D$ we have $\dual U,Xn$ by using $D(n)$ and the
+identity sequent with witness $n$. Cut on $U$. This constructs
+derivations of the singleton sequents $Xn$ with a common bound
+below $\varepsilon_0$ and a common finite cut rank. By
+\resref{FND04-D02-04} they have one common cut-free bound
+$\alpha<\varepsilon_0$.
+
+So far we have needed only the arithmetic presentation and the
+proof of its induction test. The common singleton bound holds even
+without the well-order assumption. We use that assumption now.
+
+
+For $n\in D$ let $\htp(n)$ be the order type of its predecessors.
+A cut-free derivation at bound $\gamma$ of a finite set of positive
+atoms $Xn$ with $n\in D$ must contain in its end sequent some
+$Xn$ with $\htp(n)\le\gamma$. Induct on $\gamma$. The sequent
+cannot be initial or result from a logical rule. The last rule
+must be $(\mathrm P)$ on some $Xj$ in that sequent. If no end
+member works, the induction hypothesis on each premise must
+select the added $Xm$. Thus $\htp(m)<\gamma$ for every
+$m<_{R}j$, giving
+\[
+   \htp(j)=\sup_{m<_{R}j}(\htp(m)+1)\le\gamma ,
+\]
+also with empty predecessor set. This contradiction proves the
+claim. Applied to the singletons it gives
+$\operatorname{otp}(R)\le\alpha+1<\varepsilon_0$.
+
+Conversely the arithmetic presentations of the segments below
+the fixed towers have induction by \resref{FND04-D02-02}, and
+their order types are cofinal by \resref{FND04-D02-01}.
+The same calculation gives the order type of the entire order,
+so it cannot admit the indicated proof. Both halves of the
+supremum calculation used the same class of presentations.
+
+Any presentation agreeing on the domain and on comparisons of
+terms has the same external order type by the identity isomorphism.
+The upper bound rules out its own induction test without requiring
+arithmetic to prove the agreement.
+
+\end{proof}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-TwoSort}\MGspot{proof.FND04-TwoSort}%
+The well-foundedness in this upper bound was supplied by the external
+metatheory. It is not an induction scheme of the object theory.
+
+\section{Adding sets without changing the arithmetic parameter}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-ACA}\MGspot{proof.FND04-ACA}%
+Use a classical two-sorted theory $\ACAz$ with number arithmetic,
+set extensionality, set induction
+\[
+ (0\in U\land\forall n\,(n\in U\to Sn\in U))
+          \ \to\ \forall n\,(n\in U)
+\]
+for every set $U$, and comprehension for every formula with
+number quantifiers and any finite list of number and set parameters.
+A set being defined is absent from the defining formula. Sets
+are subsets of the number sort in a model, without a requirement
+that every subset occur. This is the first-order, two-sorted
+reading of the axioms. Comprehension and set induction yield
+induction for each arithmetical formula with parameters by applying
+induction to its extension.
+
+Take the seven basic number axioms and use the Hilbert rules of
+\resref{FND04-C03-03} for numbers and their analogues for sets,
+with variables as the only set terms. Use separate free-name lists
+and binder stacks for the two sorts, renaming any binder that would
+capture a substituted name. Close number names first and set names
+outside them, in increasing order within each block from outside to
+inside. Arithmetical formulas may contain set equality but no set
+quantifier. For the bounded fragment start with number equality,
+numerical comparisons and membership, and allow Boolean operations
+and number quantifiers bounded strictly or weakly by a term free
+of the bound name, up to renaming. Set equality requires an unbounded
+extensional test. A finite initial block of existential number
+quantifiers over a bounded formula gives the $\Sigma_1$ fragment.
+
+For any sentence theory a finite proof tree gives validity at all
+assignments in every model of the theory. Substitution evaluates at
+the updated assignment by structural induction since binders avoid
+capture. This verifies both instantiation schemes and replacement
+of equals in either sort. Distribution uses independence of the
+omitted free name. Reflexivity and tautologies are valid, modus
+ponens preserves truth, and either generalization follows by varying
+that coordinate since all hypotheses are sentences. This proves
+the claim by tree induction. In the induction argument above choose
+a fresh set name for the extension and use its defining equivalence
+at zero, at an arbitrary number and at its successor. Set induction
+then transfers the whole implication. Discharge the fresh witness
+and close the remaining parameters.
+
+
+\begin{result}{FND04-D02-06}{Arithmetical comprehension with a parameter}
+If $\ACAz$ proves $\forall U\,A(U)$ for arithmetical $A$ with no
+other free variables, then $\PAX$ proves $A(X)$ with membership
+in $U$ replaced by $X$. Conversely every such $\PAX$ theorem
+gives the corresponding universally closed $\ACAz$ theorem.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-06}%
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-DefinableExpansion}\MGspot{proof.FND04-DefinableExpansion}%
+\begin{proof}
+Use the first-order presentation of $\PAX$ from
+\resref{FND04-D02-03}. Replace set equality by extensional equality
+throughout. If the predicate sentence is unprovable, classical
+strong completeness from \emph{Model Theory}, FND03-C02-01,
+gives a structure $(M,X^M)$ satisfying $\PAX$ and its negation.
+The language is finite and the axioms are sentences of that
+calculus. Take as second sort all sets
+\[
+  \{a\in M:(M,X^M)\models B(a,\vec b)\},
+   \qquad\vec b\in M^{<\omega},
+\]
+for first-order formulas $B$ in this language. The set $X^M$
+itself occurs. Membership is actual membership and extensionality
+is automatic. Given finitely many such sets as parameters of an
+arithmetical formula, replace each membership atom by its defining
+formula with the parameters, first renaming bound variables.
+Induction on the formula verifies satisfaction after substitution:
+the atomic case is the definition of membership and the number
+quantifiers range over the same $M$. Its extension therefore
+belongs to the second sort. For any set in that sort the induction
+axiom follows from the corresponding expanded induction instance
+in $(M,X^M)$. Thus this is a model of the stated axioms refuting
+$\forall U\,A(U)$. Each logical rule preserves truth in this
+two-sorted model, contradicting the putative proof. Conversely,
+replace $X$ by membership in an arbitrary set, using the derived
+arithmetical induction at each induction line, and generalize.
+\end{proof}
+
+Here sentence proofs are unaffected by attaching or erasing the
+certificates of \resref{FND04-C03-03}, since each arithmetic or
+induction axiom used has its certificate. The only possible set
+equality in the one-parameter matrix is $U=U$, translated as
+$\forall n\,(Xn\leftrightarrow Xn)$. Reverse replacement recovers
+a provably equivalent formula by reflexivity. This also covers
+a vacuous parameter. Starting with a predicate sentence, the two
+translations recover the sentence up to bound names.
+
+
+\section{A combinatorial statement beyond the bound}
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BinaryTrees}\MGspot{proof.FND04-BinaryTrees}%
+A finite ordered full binary tree is a leaf $*$ or an ordered pair
+$\cons(s,t)$ of trees. Use the following embedding relation:
+a leaf embeds into every tree. A pair embeds into a pair if it
+embeds into one child of the target, or if its left and right
+children embed into the respective target children. A pair never
+embeds into a leaf. Write $\preceq$ for this relation. A sequence
+is bad if no earlier tree embeds into a later one.
+
+\begin{result}{FND04-D02-07}{Binary trees and the limit of arithmetical comprehension}
+Every infinite sequence of finite ordered full binary trees has
+$i<j$ with $t_i\preceq t_j$. Its assertion for all set-coded
+sequences is unprovable in $\ACAz$.
+\end{result}
+\par\Needspace{3.4\baselineskip}\MGspot{proof.FND04-D02-07}%
+\begin{proof}
+First we prove the sequence assertion externally. Then we compare
+the two recursive orders inside arithmetic and show why the
+comprehension scheme cannot prove that assertion.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-MinimalBad}\MGspot{proof.FND04-MinimalBad}%
+\paragraph{Truth in ordinary mathematics.}
+Use finite trees as in FND01-C04-04 of \emph{Mathematical
+Structures, Elementary Set Constructions and Number Systems}.
+The relation is reflexive by induction on the tree. For
+transitivity suppose $s\preceq t\preceq u$ and induct on the
+size of $u$. The leaf cases are immediate. If $t$ embeds into
+a child of $u$, use the induction hypothesis there and then dive.
+Otherwise the children of $t$ embed respectively into those
+of $u$. When $s$ embeds into one child of $t$, apply transitivity
+in the corresponding child of $u$ and dive. In the pairing case
+apply transitivity in both children and pair.
+
+Suppose a bad sequence exists. Recursively choose each next tree
+to be of least size among those allowing an infinite bad
+continuation after the chosen finite prefix. Break ties by least
+numerical code, using $0$ for a leaf and the pairing in
+\resref{FND04-C03-01} for a node. A candidate exists by induction
+on the prefix length. The chosen sequence is bad because every
+finite prefix admits such a continuation. No tree in it is a leaf.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-TreeWqo}\MGspot{proof.FND04-TreeWqo}%
+Let $S$ be the union of the proper subtrees of these $t_i$.
+Every infinite sequence in $S$ has an increasing pair. Otherwise
+a bad sequence in $S$ has distinct elements by reflexivity.
+Assign each its least containing index. These indices have only
+finitely many terms below each fixed bound, since each of finitely
+many trees has finitely many subtrees. Pass to a subsequence
+$u_0,u_1,\ldots$ with strictly increasing containing indices
+$i_0,i_1,\ldots$. Then
+\[
+       t_0,\ldots,t_{i_0-1},u_0,u_1,\ldots
+\]
+is bad. An embedding across the join would give an embedding
+into $t_{i_j}$ by repeated diving. This contradicts minimality at
+$i_0$, since $u_0$ is a proper subtree of $t_{i_0}$.
+
+In any sequence in $S$ some element embeds into infinitely many
+later elements. Otherwise, after finitely many choices skip all
+their finitely many later successors and choose a new element,
+producing a bad sequence. Reapply this fact to the infinite
+subsequence of successors at each stage. Taking the least eligible
+index each time gives an infinite subsequence all of whose earlier
+members embed into later ones. Apply this to the left children
+of the $t_i$. Along the selected indices the right children
+have an increasing pair by the property of $S$. Pairing gives
+the contradiction.
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-TreeCodes}\MGspot{proof.FND04-TreeCodes}%
+\paragraph{The arithmetic comparison.}
+The tree test and embedding test are primitive recursive: compute
+tree validity on increasing codes, then for each target code
+tabulate the answers for all source codes up to the given source
+bound, using the earlier target rows for diving and pairing.
+Children have smaller codes than their parent. The table identities
+are provable by ordinary induction as in \resref{FND04-D02-01}.
+
+Use bits throughout, setting the embedding bit to zero if either
+code fails the tree test. A nonzero code passes exactly if it
+decodes and both children pass. Induction on the code gives a tree
+precisely for passing codes, unique by positivity and injectivity
+of pairing. Induction on the target then identifies the positive
+entries exactly with embeddings. Store validity by code and the
+square through $n$ by paired index (target, source), padding unused
+positions through the code of $(n,n)$ by zero. Reading these records
+recovers the tests through that bound since adding columns does not
+change earlier target computations on smaller sources.
+
+In fact every term of $\OOt$ is already a tree with the same
+code. Under this identification $0$ is a leaf and
+$[e]^\frown t$ is the pair with children $e,t$. Arithmetic proves
+\[
+     a,b\in\OOt,\quad a\preceq b \quad\Longrightarrow\quad a\wle b.
+     \tag{4}
+\]
+Induct on the numerical code of the target, with arbitrary source.
+For a leaf source the claim follows from minimality of $0$.
+For a pair source the target must be a pair. In the diving case
+the induction hypothesis gives $a$ at most one child, and both
+children are strictly below $b$ in $\wl$ by
+\resref{FND04-D02-01}. In the pairing case the head and the
+tail comparisons follow from the induction hypothesis applied
+to the two targets. Lexicographic comparison gives (4). All the
+induction here uses the ordinary number order.
+
+Fix these same arithmetic tests in the sentence about sequences.
+For a set $G$ read the entry $a$ at $i$ by membership of the code
+of $(i,a)$ in $G$. The sentence denies, for every $G$, the conjunction
+of total single-valuedness, tree validity at every entry, and failure
+of embedding at every pair of entries with increasing indices.
+Nonpair members of $G$ are immaterial.
+
+
+\par\Needspace{3.4\baselineskip}\MGspot{result.FND04-BadDescent}\MGspot{proof.FND04-BadDescent}%
+\paragraph{From failure of induction to a bad sequence.}
+Work now in $\ACAz$. If induction along $\OOt$ fails for a set
+$U$, it is progressive with a nonempty complement in $\OOt$.
+For each missing term $a$ there is a smaller missing term, or
+progressivity would put $a$ in $U$. Choose the least in
+\emph{numerical} order among the smaller missing terms. This
+defines a total arithmetical operation with parameter $U$ by
+returning $0$ outside the missing terms. Existence of each least
+choice follows by ordinary induction on a bound for a witness.
+
+
+\Needspace{19\baselineskip}
+
+Starting with the least numerically missing term, the formula
+saying that a finite coded list starts there and follows this
+operation through step $k$ is arithmetical. Induction on $k$
+and list extension from \resref{FND04-C03-01} give existence of
+such a list. Induction on the common length gives agreement of
+all its entries with those of any other list of the same length.
+Arithmetical comprehension on pairs $(k,a)$ with such a list
+ending in $a$ at step $k$ gives the graph of an infinite sequence.
+Restricting a length-$k+2$ record to length $k+1$ verifies the
+successor equation. Induction shows that all entries are missing
+terms and that the sequence strictly descends in $\wl$,
+using transitivity for nonadjacent entries. By (4) this is a
+bad sequence of binary trees.
+
+Thus a proof in $\ACAz$ of the tree assertion would give
+$\forall U\,\ti_{\OOt}(U)$ there. The matrix is arithmetical
+with the single parameter $U$, so \resref{FND04-D02-06} would
+give $\PAX\vdash\ti_{\OOt}(X)$, contradicting
+\resref{FND04-D02-05}. The first part of the proof chose a
+continuation by a property quantifying over infinite sequences.
+The argument inside $\ACAz$ needed comprehension only for the
+explicit arithmetic recursion on an already given set.
+\end{proof}
+\endgroup
